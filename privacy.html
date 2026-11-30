@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Privacy Policy | Wreckship</title>
-  <meta name="description" content="Read the Wreckship Privacy Policy detailing data collection, cookies, Google AdSense compliance, and user rights.">
+  <meta name="description" content="Read the Wreckship Privacy Policy detailing data collection, cookies, analytics preferences, and user rights.">
   <link rel="icon" type="image/png" href="/favicon.png">
 
   <!-- Google Consent Mode v2 Default Initialization -->
@@ -32,14 +32,9 @@
       gtag('consent', 'default', defaultConsent);
     })();
   </script>
-
-  <!-- Google AdSense -->
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5454138632654579"
-    crossorigin="anonymous"></script>
-
-  <!-- Security Headers -->
+<!-- Security Headers -->
   <meta http-equiv="Content-Security-Policy"
-    content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://threejs.org https://pagead2.googlesyndication.com https://adservice.google.com https://www.googletagservices.com https://tpc.googlesyndication.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://threejs.org https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net; connect-src 'self' https://threejs.org https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net; frame-src 'self' https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://www.google.com;">
+    content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://threejs.org https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://threejs.org https://www.google-analytics.com https://www.googletagmanager.com; connect-src 'self' https://threejs.org https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.google-analytics.com https://analytics.google.com https://www.googletagmanager.com; frame-src 'self';">
   <meta http-equiv="X-Content-Type-Options" content="nosniff">
   <meta http-equiv="X-Frame-Options" content="DENY">
   <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -51,14 +46,7 @@
     rel="stylesheet">
   <link rel="stylesheet" href="/pages.css">
   <script defer src="/cookie-consent.js"></script>
-  <script defer src="/adsense-ad.js"></script>
-  <script>
-    document.addEventListener('DOMContentLoaded', function() {
-      if (window.WreckshipAd && document.getElementById('pageAdSlot')) {
-        WreckshipAd.renderInto(document.getElementById('pageAdSlot'));
-      }
-    });
-  </script>
+  <script defer src="/analytics.js"></script>
 </head>
 
 <body>
@@ -75,6 +63,7 @@
       <ul class="site-nav">
         <li><a href="index.html">Home</a></li>
         <li><a href="about.html">About</a></li>
+        <li><a href="attribution.html">Attribution</a></li>
         <li><a href="contact.html">Contact</a></li>
         <li><a href="privacy.html" class="active" aria-current="page">Privacy Policy</a></li>
         <li><a href="cookies.html">Cookie Policy</a></li>
@@ -85,9 +74,9 @@
   <main id="main-content" class="page-container">
     <article class="content-card">
       <h1>Privacy Policy</h1>
-      <div class="last-updated">Last updated: July 26, 2026</div>
+      <div class="last-updated">Last updated: November 30, 2026</div>
 
-      <p>Wreckship (“we,” “us,” or “our”) operates <a href="https://www.wreckship.me">https://www.wreckship.me</a> (the “Website”). This Privacy Policy explains what information we collect, how we use it, how third-party vendors (including Google AdSense) use cookies, and the choices available to you.</p>
+      <p>Wreckship (“we,” “us,” or “our”) operates <a href="https://www.wreckship.me">https://www.wreckship.me</a> (the “Website”). This Privacy Policy explains what information we collect, how we use it, how cookies and optional analytics work on the Website, and the choices available to you.</p>
 
       <div class="cookie-notice-box">
         <p>For detailed information on managing cookie preferences or revoking consent, please visit our <a href="/cookies">Cookie Policy</a> or click <a href="#cookie-settings" class="open-cookie-settings">Cookie Settings</a> anytime.</p>
@@ -108,27 +97,14 @@
       </ul>
       <p>This data helps us evaluate map render performance, improve wreck database search responsiveness, and understand global audience interest across historical maritime categories.</p>
 
-      <h2>Third-party advertising & Google AdSense Compliance</h2>
-      <p>Wreckship uses Google AdSense and third-party advertising partners to serve advertisements when you visit our Website.</p>
-      <ul>
-        <li><strong>Use of Cookies by Third-Party Vendors:</strong> Third-party vendors, including Google, use cookies, device identifiers, or similar technologies to serve ads based on your prior visits to Wreckship or other websites on the Internet.</li>
-        <li><strong>Personalized Advertising:</strong> Google’s use of advertising cookies enables it and its partners to serve ads to users based on their visits to Wreckship and/or other sites across the web.</li>
-        <li><strong>Consent Mode v2:</strong> We implement Google Consent Mode v2 to respect your privacy preferences before advertising technologies execute. Non-essential cookies and ad personalization technologies are defaulted to denied unless explicitly granted by you.</li>
-      </ul>
-
-      <h2>Opting Out of Targeted Advertising</h2>
-      <p>You have full control over targeted advertising and cookie consent. You can opt out of personalized advertising through any of the following methods:</p>
-      <ul>
-        <li><strong>Google Ad Personalization:</strong> Opt out of Google’s personalized ads by visiting <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer">Google Ads Settings</a>.</li>
-        <li><strong>Industry Opt-Out Portals:</strong> Opt out of targeted advertising from participating third-party ad networks via the Digital Advertising Alliance (<a href="https://www.aboutads.info/choices" target="_blank" rel="noopener noreferrer">AboutAds Choices</a>) or European Interactive Digital Advertising Alliance (<a href="https://www.youronlinechoices.com/" target="_blank" rel="noopener noreferrer">YourOnlineChoices</a>).</li>
-        <li><strong>Wreckship Preference Controls:</strong> Adjust your choices at any time by opening your <a href="#cookie-settings" class="open-cookie-settings">Cookie Settings</a>.</li>
-      </ul>
+      <h2>Advertising</h2>
+      <p>Wreckship does not currently display third-party advertisements. We do not load Google AdSense or other ad networks on this Website.</p>
 
       <h2>How we use information</h2>
       <p>We use collected information to operate, maintain, secure, and improve Wreckship; understand Website usage and map performance; respond to messages; diagnose WebGL and data rendering errors; protect against security threats; measure audience engagement; and comply with legal obligations.</p>
 
       <h2>How we share information</h2>
-      <p>We may share aggregated or pseudonymous technical data with service providers that assist us in hosting, securing, analyzing, maintaining, or advertising the Website. We may also disclose information when required by law, to enforce our rights, or in connection with a corporate reorganization.</p>
+      <p>We may share aggregated or pseudonymous technical data with service providers that assist us in hosting, securing, analyzing, or maintaining the Website. We may also disclose information when required by law, to enforce our rights, or in connection with a corporate reorganization.</p>
       <p>We do not sell personal information for monetary consideration.</p>
 
       <h2>Data retention</h2>
@@ -145,16 +121,14 @@
       <p>We deploy reasonable administrative, technical, and physical safeguards designed to protect your information. However, no electronic transmission over the Internet can be guaranteed to be 100% secure.</p>
 
       <h2>Third-party links</h2>
-      <p>Wreckship includes links to external sources, historical archives, museums, and advertising partners. We are not responsible for the privacy practices, content, or policies of third-party websites.</p>
+      <p>Wreckship includes links to external sources, historical archives, and museums. We are not responsible for the privacy practices, content, or policies of third-party websites.</p>
 
       <h2>Changes to this policy</h2>
       <p>We may update this Privacy Policy from time to time. The updated version will be posted on this page with a revised “Last updated” date.</p>
 
       <h2>Contact us</h2>
       <p>If you have questions about this Privacy Policy, email us at <a href="mailto:eshtiaqahmad27@gmail.com">eshtiaqahmad27@gmail.com</a>.</p>
-
-      <div id="pageAdSlot" style="min-height:100px; margin: 24px 0;"></div>
-      <address class="address-block">
+<address class="address-block">
         Eshtiaq Ahmad<br>
         Bangladesh<br>
         Email: <a href="mailto:eshtiaqahmad27@gmail.com">eshtiaqahmad27@gmail.com</a><br>
@@ -168,6 +142,7 @@
       <ul class="footer-nav">
         <li><a href="index.html">Home</a></li>
         <li><a href="about.html">About</a></li>
+        <li><a href="attribution.html">Attribution</a></li>
         <li><a href="contact.html">Contact</a></li>
         <li><a href="privacy.html">Privacy Policy</a></li>
         <li><a href="cookies.html">Cookie Policy</a></li>

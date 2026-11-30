@@ -24,3 +24,25 @@ Filter entries by ship classification:
 Tracks confirmed fatality counts, total passengers/crew aboard, and estimated losses for historical analysis.
 •	JSON & CSV Formats
 Ready-to-use structured data formats for seamless integration into web applications, REST APIs, or Python/Pandas analytical pipelines.
+
+## Incident ingest automation
+
+Catalogue file: `data/incidents.js`
+
+```bash
+# Validate
+python3 scripts/ingest_incidents.py validate
+
+# Import CSV / JSON drops
+python3 scripts/ingest_incidents.py from-incoming --dry-run
+python3 scripts/ingest_incidents.py from-csv samples/incidents.example.csv
+
+# Pull recently modified Wikidata shipwrecks
+python3 scripts/ingest_incidents.py from-wikidata --since 2025-01-01 --dry-run
+
+# Add one record
+python3 scripts/ingest_incidents.py add --name "Vessel" --date 2024-01-01 --lat 1 --lon 2 --desc "Short incident summary here." --src https://example.com
+```
+
+A weekly GitHub Action (`.github/workflows/ingest-wikidata.yml`) can pull Wikidata updates automatically.
+

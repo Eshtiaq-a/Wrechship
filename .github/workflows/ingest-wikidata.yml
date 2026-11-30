@@ -1,0 +1,47 @@
+name: Ingest Wikidata shipwrecks
+
+on:
+  schedule:
+    # Weekly Monday 06:00 UTC
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Pull recently modified Wikidata shipwrecks
+        run: |
+          SINCE=$(date -u -d '14 days ago' +%F)
+          python3 scripts/ingest_incidents.py from-wikidata --since "$SINCE" --limit 300
+
+      - name: Validate catalogue
+        run: python3 scripts/ingest_incidents.py validate
+
+      - name: Commit catalogue updates
+        run: |
+          if git diff --quiet -- data/incidents.js data/ingest_state.json; then
+            echo "No catalogue changes"
+            exit 0
+          fi
+          git config user.name "Eshtiaq_Ah"
+          git config user.email "eshtiaqahmad14@gmail.com"
+          git add data/incidents.js data/ingest_state.json
+          git commit -m "chore: ingest newly modified Wikidata shipwrecks"
+          git push

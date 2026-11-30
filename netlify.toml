@@ -13,6 +13,11 @@
     Cache-Control = "public, max-age=31536000, immutable"
 
 [[headers]]
+  for = "/data/*"
+  [headers.values]
+    Cache-Control = "public, max-age=3600, must-revalidate"
+
+[[headers]]
   for = "/*.css"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
@@ -45,4 +50,9 @@
 [[redirects]]
   from = "/cookies.html"
   to = "/cookies"
+  status = 301
+
+[[redirects]]
+  from = "/attribution.html"
+  to = "/attribution"
   status = 301

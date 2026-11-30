@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Data &amp; Attribution — Wreckship</title>
+  <meta name="description" content="Sources, licences, and attribution for the Wreckship shipwreck catalogue and map.">
+  <link rel="icon" type="image/png" href="/favicon.png">
+
+  <!-- Google Consent Mode v2 Default Initialization -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    (function() {
+      var defaultConsent = {
+        'analytics_storage': 'denied',
+        'ad_storage': 'denied',
+        'ad_user_data': 'denied',
+        'ad_personalization': 'denied',
+        'wait_for_update': 500
+      };
+      try {
+        var stored = localStorage.getItem('wreckship_cookie_consent');
+        if (stored) {
+          var parsed = JSON.parse(stored);
+          if (parsed && typeof parsed === 'object') {
+            defaultConsent = parsed;
+          }
+        }
+      } catch (e) {}
+      gtag('consent', 'default', defaultConsent);
+    })();
+  </script>
+  <!-- Security Headers -->
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://threejs.org https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://threejs.org https://www.google-analytics.com https://www.googletagmanager.com; connect-src 'self' https://threejs.org https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.google-analytics.com https://analytics.google.com https://www.googletagmanager.com; frame-src 'self';">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta http-equiv="X-Frame-Options" content="DENY">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="/pages.css">
+  <script defer src="/cookie-consent.js"></script>
+  <script defer src="/analytics.js"></script>
+</head>
+
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <header class="site-header">
+    <div class="brand-group">
+      <a href="index.html" class="brand" aria-label="Wreckship Home">
+        <span class="dot"></span>
+        <span class="brand-title">WRECKSHIP</span>
+      </a>
+      <span class="brand-tagline">| 3D Interactive Map</span>
+    </div>
+    <nav aria-label="Main Navigation">
+      <ul class="site-nav">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="attribution.html" class="active" aria-current="page">Attribution</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="privacy.html">Privacy Policy</a></li>
+        <li><a href="cookies.html">Cookie Policy</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content" class="page-container">
+    <article class="content-card">
+      <h1>Data &amp; Attribution</h1>
+      <div class="subtitle">Where the catalogue comes from</div>
+
+      <p>Wreckship is an independent educational project. Records are curated and merged from openly documented sources. Positions and casualty figures can be incomplete or disputed — do not use this site for navigation or diving safety.</p>
+
+      <h2>Primary sources currently used</h2>
+      <ul>
+        <li><strong>Curated incident catalogue</strong> — manually reviewed maritime disasters and wrecks maintained in <code>data/incidents.js</code>.</li>
+        <li><strong>EMODnet Human Activities — Heritage Ship Wrecks</strong> — European coastal wreck points (notably France and Ireland coverage in our import). Please cite EMODnet / original data originators when reusing those rows. Licence terms follow each originator’s metadata (commonly CC BY 4.0 for EMODnet products unless otherwise noted).</li>
+        <li><strong>Wikidata</strong> — optional automated ingest of shipwreck items (CC0). Wikipedia article links, when present, remain under their own licences (typically CC BY-SA).</li>
+        <li><strong>Linked references</strong> — individual records may cite Wikipedia, museum, hydrographic, or news sources listed in each incident’s <code>src</code> field.</li>
+      </ul>
+
+      <h2>Software &amp; assets</h2>
+      <ul>
+        <li>Three.js (MIT) via cdnjs</li>
+        <li>Planet textures from the Three.js examples set (threejs.org)</li>
+        <li>Fonts: Oswald and IBM Plex (SIL Open Font License) via Google Fonts</li>
+      </ul>
+
+      <h2>What we do not use</h2>
+      <p>Wreckship does not scrape or redistribute proprietary databases such as wrecksite.eu chart packages. Do not contribute copyrighted hydrographic extracts that you are not licensed to share.</p>
+
+      <h2>Corrections</h2>
+      <p>If you find an error or can provide a reliable source, email <a href="mailto:eshtiaqahmad27@gmail.com">eshtiaqahmad27@gmail.com</a>.</p>
+
+      <div class="last-updated">Last updated: November 30, 2026</div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <nav aria-label="Footer Navigation">
+      <ul class="footer-nav">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="attribution.html">Attribution</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="privacy.html">Privacy Policy</a></li>
+        <li><a href="cookies.html">Cookie Policy</a></li>
+        <li><a href="#cookie-settings" class="open-cookie-settings">Cookie Settings</a></li>
+      </ul>
+    </nav>
+    <div class="footer-copy">&copy; 2026 Wreckship. All rights reserved.</div>
+  </footer>
+</body>
+
+</html>
