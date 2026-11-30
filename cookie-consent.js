@@ -1,5 +1,6 @@
 /**
  * Wreckship Cookie Consent & Google Consent Mode v2 Manager
+ * Ads are disabled site-wide; consent only covers analytics.
  */
 (function () {
   const STORAGE_KEY = 'wreckship_cookie_consent';
@@ -8,6 +9,9 @@
     if (typeof window.gtag === 'function') {
       window.gtag('consent', 'update', consentState);
     }
+    window.dispatchEvent(new CustomEvent('wreckship-consent-updated', {
+      detail: consentState
+    }));
   }
 
   function getStoredConsent() {
@@ -27,13 +31,14 @@
     }
   }
 
-  function createConsentState(analytics, advertising) {
+  function createConsentState(analytics) {
     const grantedOrDenied = (val) => (val ? 'granted' : 'denied');
     return {
       analytics_storage: grantedOrDenied(analytics),
-      ad_storage: grantedOrDenied(advertising),
-      ad_user_data: grantedOrDenied(advertising),
-      ad_personalization: grantedOrDenied(advertising)
+      // Advertising remains denied while ads are removed from the product.
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied'
     };
   }
 
@@ -42,7 +47,6 @@
 
     const stored = getStoredConsent();
 
-    // Banner Element
     const banner = document.createElement('div');
     banner.id = 'wreckshipConsentBanner';
     banner.className = 'consent-banner';
@@ -54,18 +58,17 @@
         <div class="consent-banner-text">
           <h3 class="consent-banner-title">Cookie & Privacy Choices</h3>
           <p class="consent-banner-desc">
-            Wreckship uses essential cookies to operate. We may also use analytics & advertising cookies (including Google AdSense) to understand site usage and deliver personalized ads. You can accept all, reject non-essential cookies, or customize your preferences anytime. View our <a href="privacy/index.html">Privacy Policy</a> and <a href="cookies/index.html">Cookie Policy</a>.
+            Wreckship uses essential cookies to operate. Optional analytics cookies help us understand how the map is used so we can improve it. We do not show ads. You can accept analytics, reject non-essential cookies, or customize your preferences anytime. View our <a href="privacy/index.html">Privacy Policy</a> and <a href="cookies/index.html">Cookie Policy</a>.
           </p>
         </div>
         <div class="consent-banner-actions">
-          <button id="consentAcceptAll" class="consent-btn consent-btn-primary">Accept All</button>
+          <button id="consentAcceptAll" class="consent-btn consent-btn-primary">Accept Analytics</button>
           <button id="consentRejectNonEssential" class="consent-btn consent-btn-secondary">Reject Non-Essential</button>
           <button id="consentCustomize" class="consent-btn consent-btn-outline">Customize</button>
         </div>
       </div>
     `;
 
-    // Modal Element
     const modal = document.createElement('div');
     modal.id = 'wreckshipConsentModal';
     modal.className = 'consent-modal-overlay';
@@ -81,7 +84,7 @@
           <button id="consentModalClose" class="consent-modal-close" aria-label="Close cookie settings">&times;</button>
         </div>
         <div class="consent-modal-body">
-          <p class="consent-modal-intro">Manage your privacy choices below. Essential cookies are required for fundamental site operation and cannot be disabled.</p>
+          <p class="consent-modal-intro">Manage your privacy choices below. Essential cookies are required for fundamental site operation and cannot be disabled. Advertising cookies are not used.</p>
 
           <div class="consent-category">
             <div class="consent-category-header">
@@ -103,16 +106,6 @@
             </div>
             <p class="consent-category-desc">Allows us to analyze site performance, vessel searches, and traffic trends to improve Wreckship.</p>
           </div>
-
-          <div class="consent-category">
-            <div class="consent-category-header">
-              <label class="consent-toggle-label">
-                <input type="checkbox" id="consentAdToggle">
-                <span class="consent-toggle-title">Advertising & Personalization Cookies</span>
-              </label>
-            </div>
-            <p class="consent-category-desc">Used by advertising partners (including Google AdSense) to serve, measure, limit, and personalize advertisements.</p>
-          </div>
         </div>
         <div class="consent-modal-footer">
           <button id="consentSaveCustom" class="consent-btn consent-btn-primary">Save Preferences</button>
@@ -123,17 +116,12 @@
     document.body.appendChild(banner);
     document.body.appendChild(modal);
 
-    if (!stored) {
-      banner.style.display = 'block';
-    } else {
-      banner.style.display = 'none';
-    }
+    banner.style.display = stored ? 'none' : 'block';
 
     const analyticsToggle = document.getElementById('consentAnalyticsToggle');
-    const adToggle = document.getElementById('consentAdToggle');
 
-    function applyConsent(analytics, advertising) {
-      const state = createConsentState(analytics, advertising);
+    function applyConsent(analytics) {
+      const state = createConsentState(analytics);
       saveConsent(state);
       updateConsent(state);
       banner.style.display = 'none';
@@ -141,17 +129,16 @@
     }
 
     document.getElementById('consentAcceptAll').addEventListener('click', function () {
-      applyConsent(true, true);
+      applyConsent(true);
     });
 
     document.getElementById('consentRejectNonEssential').addEventListener('click', function () {
-      applyConsent(false, false);
+      applyConsent(false);
     });
 
     document.getElementById('consentCustomize').addEventListener('click', function () {
-      const current = getStoredConsent() || { analytics_storage: 'denied', ad_storage: 'denied' };
+      const current = getStoredConsent() || { analytics_storage: 'denied' };
       analyticsToggle.checked = current.analytics_storage === 'granted';
-      adToggle.checked = current.ad_storage === 'granted';
       modal.style.display = 'flex';
     });
 
@@ -166,17 +153,15 @@
     });
 
     document.getElementById('consentSaveCustom').addEventListener('click', function () {
-      applyConsent(analyticsToggle.checked, adToggle.checked);
+      applyConsent(analyticsToggle.checked);
     });
 
-    // Global listener for Cookie Settings links
     document.addEventListener('click', function (e) {
       const target = e.target.closest('a[href="#cookie-settings"], .open-cookie-settings, [data-open-cookie-settings]');
       if (target) {
         e.preventDefault();
-        const current = getStoredConsent() || { analytics_storage: 'denied', ad_storage: 'denied' };
+        const current = getStoredConsent() || { analytics_storage: 'denied' };
         analyticsToggle.checked = current.analytics_storage === 'granted';
-        adToggle.checked = current.ad_storage === 'granted';
         modal.style.display = 'flex';
       }
     });
