@@ -46,3 +46,7 @@ python3 scripts/ingest_incidents.py add --name "Vessel" --date 2024-01-01 --lat 
 
 A weekly GitHub Action (`.github/workflows/ingest-wikidata.yml`) can pull Wikidata updates automatically.
 
+## Google Search Console
+
+Do **not** delete `googled1ce53816b48a1c1.html`. Google requires this ownership verification file to remain on the site permanently.
+
