@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://www.wreckship.me/sitemap.xml
+
+# Disallow local tooling / QA pages
+Disallow: /tests.html
+Disallow: /validate_data.html
+Disallow: /data/incoming/
