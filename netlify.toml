@@ -51,3 +51,8 @@
   from = "/cookies.html"
   to = "/cookies"
   status = 301
+
+[[redirects]]
+  from = "/attribution.html"
+  to = "/attribution"
+  status = 301

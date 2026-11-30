@@ -33,9 +33,10 @@
     })();
   </script>
 <script defer src="/cookie-consent.js"></script>
+  <script defer src="/analytics.js"></script>
 <!-- Security Headers -->
   <meta http-equiv="Content-Security-Policy"
-    content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://threejs.org; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://threejs.org; connect-src 'self' https://threejs.org https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; frame-src 'self';">
+    content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://threejs.org https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://threejs.org https://www.google-analytics.com https://www.googletagmanager.com; connect-src 'self' https://threejs.org https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.google-analytics.com https://analytics.google.com https://www.googletagmanager.com; frame-src 'self';">
   <meta http-equiv="X-Content-Type-Options" content="nosniff">
   <meta http-equiv="X-Frame-Options" content="DENY">
   <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -1347,6 +1348,8 @@
         <div id="incidentList"></div>
 <footer class="footer-links-bar" aria-label="Sidebar Footer Navigation">
           <a href="about/index.html" onclick="window.location.href='about/index.html';">About</a>
+          <span class="sep">·</span>
+          <a href="attribution/index.html" onclick="window.location.href='attribution/index.html';">Attribution</a>
           <span class="sep">·</span>
           <a href="contact/index.html" onclick="window.location.href='contact/index.html';">Contact</a>
           <span class="sep">·</span>
