@@ -58,7 +58,7 @@
         <div class="consent-banner-text">
           <h3 class="consent-banner-title">Cookie & Privacy Choices</h3>
           <p class="consent-banner-desc">
-            Wreckship uses essential cookies to operate. Optional analytics cookies help us understand how the map is used so we can improve it. We do not show ads. You can accept analytics, reject non-essential cookies, or customize your preferences anytime. View our <a href="privacy/index.html">Privacy Policy</a> and <a href="cookies/index.html">Cookie Policy</a>.
+            Wreckship uses essential cookies to operate. Optional analytics cookies help us understand how the map is used so we can improve it. We do not show ads. You can accept analytics, reject non-essential cookies, or customize your preferences anytime. View our <a href="/privacy/">Privacy Policy</a> and <a href="/cookies/">Cookie Policy</a>.
           </p>
         </div>
         <div class="consent-banner-actions">

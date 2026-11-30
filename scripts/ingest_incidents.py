@@ -100,6 +100,29 @@ def normalize_name(name: str) -> str:
     return re.sub(r"\s+", " ", (name or "").strip().lower())
 
 
+def strip_markup(value: str) -> str:
+    """Remove HTML/script-ish markup from catalogue text fields."""
+    cleaned = re.sub(r"<[^>]*>", "", value or "")
+    cleaned = cleaned.replace("<", "").replace(">", "")
+    cleaned = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f]", "", cleaned)
+    return re.sub(r"\s+", " ", cleaned).strip()
+
+
+def safe_http_url(value: str) -> str | None:
+    raw = (value or "").strip()
+    if not raw:
+        return None
+    try:
+        parsed = urllib.parse.urlparse(raw)
+    except Exception:
+        return None
+    if parsed.scheme not in {"http", "https"}:
+        return None
+    if not parsed.netloc:
+        return None
+    return raw
+
+
 def record_key(rec: dict[str, Any]) -> str:
     name = normalize_name(str(rec.get("name", "")))
     date = str(rec.get("date", "")).strip().lower()
@@ -132,10 +155,10 @@ def valid_coords(lat: Any, lon: Any) -> bool:
 
 
 def normalize_record(raw: dict[str, Any]) -> dict[str, Any] | None:
-    name = str(raw.get("name") or "").strip()
+    name = strip_markup(str(raw.get("name") or ""))
     if not name or name.lower() in {"unknown", "n/a", "ship"}:
         # Still allow Unknown if coords+desc are rich, but prefer skipping blanks
-        if not str(raw.get("desc") or "").strip():
+        if not strip_markup(str(raw.get("desc") or "")):
             return None
 
     lat = raw.get("lat")
@@ -151,7 +174,7 @@ def normalize_record(raw: dict[str, Any]) -> dict[str, Any] | None:
     if deaths is None or deaths == "":
         deaths = "Unknown"
     elif isinstance(deaths, str):
-        deaths = deaths.strip() or "Unknown"
+        deaths = strip_markup(deaths) or "Unknown"
         if re.fullmatch(r"-?\d+", deaths):
             deaths = int(deaths)
     elif isinstance(deaths, float) and deaths.is_integer():
@@ -162,9 +185,9 @@ def normalize_record(raw: dict[str, Any]) -> dict[str, Any] | None:
         src = [src] if src.strip() else []
     if not isinstance(src, list):
         src = []
-    src = [str(s).strip() for s in src if str(s).strip()]
+    src = [u for u in (safe_http_url(str(s)) for s in src) if u]
 
-    desc = str(raw.get("desc") or "").strip()
+    desc = strip_markup(str(raw.get("desc") or ""))
     if len(desc) < 11:
         # Keep short but useful; worker filters <10 later. Pad lightly if empty.
         if not desc:
@@ -176,14 +199,17 @@ def normalize_record(raw: dict[str, Any]) -> dict[str, Any] | None:
     if precision not in {"exact", "approx"}:
         precision = "approx"
 
+    sea = strip_markup(str(raw.get("sea") or "international waters")) or "international waters"
+    event_date = strip_markup(str(raw.get("date") or "Unknown")) or "Unknown"
+
     return {
         "name": name or "Unknown",
-        "date": str(raw.get("date") or "Unknown").strip() or "Unknown",
+        "date": event_date,
         "lat": round(float(lat), 6),
         "lon": round(float(lon), 6),
         "cls": cls,
         "deaths": deaths,
-        "sea": str(raw.get("sea") or "international waters").strip() or "international waters",
+        "sea": sea,
         "precision": precision,
         "desc": desc[:600],
         "src": src[:8],

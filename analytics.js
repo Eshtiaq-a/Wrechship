@@ -1,9 +1,8 @@
 /**
  * Consent Mode v2 + Google Tag Manager / GA4 for Wreckship.
  *
- * GTM loads on every visit so Google Tag Assistant can detect the container.
- * Consent defaults stay denied until the visitor grants analytics — tags that
- * need storage will not fully fire until then.
+ * Tags load only after the visitor grants analytics_storage.
+ * Search Console ownership is verified via googled1ce53816b48a1c1.html.
  */
 (function (window, document) {
   'use strict';
@@ -44,8 +43,6 @@
 
   function loadGtm() {
     if (gtmLoaded || !hasValidGtmId()) return;
-    // Homepage installs the official GTM snippet in <head> for Search Console.
-    // Do not inject a second container copy.
     if (document.querySelector('script[src*="googletagmanager.com/gtm.js"]')) {
       gtmLoaded = true;
       return;
@@ -69,7 +66,6 @@
   function configureGa4() {
     if (gaConfigured || !hasValidGaId()) return;
     gaConfigured = true;
-    // Direct GA4 config as a backup if the GTM container does not yet fire a GA4 tag.
     gtag('js', new Date());
     gtag('config', GA_MEASUREMENT_ID.trim(), { anonymize_ip: true });
   }
@@ -89,26 +85,25 @@
     configureGa4();
   }
 
-  function syncFromConsent() {
-    var consent = readConsent();
-    if (analyticsAllowed(consent) && typeof window.gtag === 'function') {
+  function applyConsent(consent) {
+    if (typeof window.gtag === 'function' && consent) {
       window.gtag('consent', 'update', consent);
+    }
+    if (analyticsAllowed(consent)) {
+      bootTags();
     }
   }
 
   window.addEventListener('wreckship-consent-updated', function (ev) {
-    if (ev && ev.detail && typeof window.gtag === 'function') {
-      window.gtag('consent', 'update', ev.detail);
-    }
+    applyConsent(ev && ev.detail ? ev.detail : readConsent());
   });
 
-  // Install tags immediately so detectors see GTM/GA; Consent Mode still gates storage.
-  bootTags();
-  syncFromConsent();
+  // Only boot tags when analytics was previously granted.
+  applyConsent(readConsent());
 
   window.WreckshipAnalytics = {
     getGtmId: function () { return GTM_CONTAINER_ID; },
     getMeasurementId: function () { return GA_MEASUREMENT_ID; },
-    sync: syncFromConsent
+    sync: function () { applyConsent(readConsent()); }
   };
 })(window, document);

@@ -2,13 +2,6 @@
 <html lang="en">
 
 <head>
-  <!-- Google Tag Manager (required position for Search Console GTM verification) -->
-  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-  })(window,document,'script','dataLayer','GTM-MBNTN2HP');</script>
-  <!-- End Google Tag Manager -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>WRECKSHIP — Shipwrecks &amp; Major Maritime Incidents | 3D Interactive Map</title>
@@ -83,7 +76,7 @@
   <script defer src="/analytics.js"></script>
 <!-- Security Headers -->
   <meta http-equiv="Content-Security-Policy"
-    content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://threejs.org https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://threejs.org https://www.google-analytics.com https://www.googletagmanager.com; connect-src 'self' https://threejs.org https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.google-analytics.com https://analytics.google.com https://www.googletagmanager.com; frame-src 'self' https://www.googletagmanager.com;">
+    content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://threejs.org https://upload.wikimedia.org https://*.wikimedia.org https://www.google-analytics.com https://www.googletagmanager.com; connect-src 'self' https://en.wikipedia.org https://cdnjs.cloudflare.com https://threejs.org https://www.google-analytics.com https://analytics.google.com https://www.googletagmanager.com; frame-src 'self' https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests">
   <meta http-equiv="X-Content-Type-Options" content="nosniff">
   <meta http-equiv="X-Frame-Options" content="DENY">
   <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -1391,10 +1384,6 @@
 </head>
 
 <body>
-  <!-- Google Tag Manager (noscript) -->
-  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MBNTN2HP"
-  height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
-  <!-- End Google Tag Manager (noscript) -->
   <!-- On This Day Tour HUD Controls -->
   <div id="tourControls">
     <span id="tourText">On This Day Tour</span>
@@ -1598,6 +1587,25 @@
       "use strict";
 
       // INCIDENTS loaded from data/incidents.js
+
+      function escapeHtml(value) {
+        return String(value == null ? '' : value)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function safeHttpUrl(raw) {
+        try {
+          const u = new URL(String(raw), window.location.origin);
+          if (u.protocol !== 'http:' && u.protocol !== 'https:') return null;
+          return u.href;
+        } catch (err) {
+          return null;
+        }
+      }
 
       /* ============================= DATE NORMALIZATION ENGINE ============================= */
       const MONTH_MAP = {
@@ -1818,7 +1826,7 @@
           el.className = 'chip active';
           el.dataset.cls = k;
           el.style.color = m.css;
-          el.innerHTML = '<span class="sw" style="background:' + m.css + '"></span>' + m.label;
+          el.innerHTML = '<span class="sw" style="background:' + escapeHtml(m.css) + '"></span>' + escapeHtml(m.label);
           el.onclick = () => {
             if (activeFilters.size === 1 && activeFilters.has(k)) {
               activeFilters = new Set(Object.keys(CLASS_META));
@@ -1908,7 +1916,7 @@
 
           const m = CLASS_META[inc.cls] || CLASS_META.unknown;
           const yearDisplay = incidentYear(inc) !== null ? incidentYear(inc) : 'Unknown';
-          row.innerHTML = '<span class="sw" style="background:' + m.css + '"></span><div class="rt"><div class="nm">' + inc.name + '</div><div class="yr">' + yearDisplay + ' · ' + m.label + '</div></div>';
+          row.innerHTML = '<span class="sw" style="background:' + escapeHtml(m.css) + '"></span><div class="rt"><div class="nm">' + escapeHtml(inc.name) + '</div><div class="yr">' + escapeHtml(yearDisplay) + ' · ' + escapeHtml(m.label) + '</div></div>';
           row.onclick = () => selectIncident(inc, true);
           row.onkeydown = (e) => { if (e.key === 'Enter') selectIncident(inc, true); };
           frag.appendChild(row);
@@ -2014,10 +2022,10 @@
 
           item.innerHTML = `
             <div class="search-drop-name">
-              <span>${inc.name}</span>
-              <span class="search-drop-badge" style="background:${meta.css}22; color:${meta.css}; border: 1px solid ${meta.css}55;">${meta.label}</span>
+              <span>${escapeHtml(inc.name)}</span>
+              <span class="search-drop-badge" style="background:${escapeHtml(meta.css)}22; color:${escapeHtml(meta.css)}; border: 1px solid ${escapeHtml(meta.css)}55;">${escapeHtml(meta.label)}</span>
             </div>
-            <div class="search-drop-meta">${yearStr} · ${inc.sea}</div>
+            <div class="search-drop-meta">${escapeHtml(yearStr)} · ${escapeHtml(inc.sea)}</div>
           `;
 
           item.addEventListener('mousedown', (e) => {
@@ -2128,34 +2136,41 @@
         srcEl.innerHTML = '';
         if (inc.src && inc.src.length > 0) {
           inc.src.forEach(url => {
+            const safeUrl = safeHttpUrl(url);
+            if (!safeUrl) return;
             const a = document.createElement('a');
             a.className = 'srcLink';
-            a.href = url;
+            a.href = safeUrl;
             a.target = '_blank';
             a.rel = 'noopener noreferrer';
-            let cleanTitle = url;
-            if (url.includes('wikipedia.org')) {
-              cleanTitle = decodeURIComponent(url.split('/').pop().replace(/_/g, ' ').replace(/\(.*\)/, '').trim());
-              if (url.includes('/wiki/')) wikiTitle = url.split('/wiki/')[1];
+            let cleanTitle = safeUrl;
+            if (safeUrl.includes('wikipedia.org')) {
+              cleanTitle = decodeURIComponent(safeUrl.split('/').pop().replace(/_/g, ' ').replace(/\(.*\)/, '').trim());
+              if (safeUrl.includes('/wiki/')) wikiTitle = safeUrl.split('/wiki/')[1].split(/[?#]/)[0];
             }
-            a.textContent = (url.includes('wikipedia.org') ? 'Wikipedia: ' + cleanTitle : url) + ' →';
+            a.textContent = (safeUrl.includes('wikipedia.org') ? 'Wikipedia: ' + cleanTitle : safeUrl) + ' →';
             srcEl.appendChild(a);
           });
         }
 
         if (wikiTitle) {
-          const api = `https://en.wikipedia.org/w/api.php?action=query&prop=pageimages&format=json&piprop=original|thumbnail&pithumbsize=600&titles=${wikiTitle}&origin=*`;
+          const api = `https://en.wikipedia.org/w/api.php?action=query&prop=pageimages&format=json&piprop=original|thumbnail&pithumbsize=600&titles=${encodeURIComponent(wikiTitle)}&origin=*`;
           fetch(api).then(r => r.json()).then(data => {
             const pages = data.query?.pages;
             if (pages) {
               const first = Object.keys(pages)[0];
               if (first !== '-1') {
-                if (pages[first].thumbnail) {
-                  imgEl.src = pages[first].thumbnail.source;
-                  imgEl.style.display = 'block';
-                } else if (pages[first].original) {
-                  imgEl.src = pages[first].original.source;
-                  imgEl.style.display = 'block';
+                const thumb = pages[first].thumbnail && pages[first].thumbnail.source;
+                const original = pages[first].original && pages[first].original.source;
+                const imgUrl = safeHttpUrl(thumb || original);
+                if (imgUrl) {
+                  try {
+                    const host = new URL(imgUrl).hostname;
+                    if (host === 'upload.wikimedia.org' || host.endsWith('.wikimedia.org')) {
+                      imgEl.src = imgUrl;
+                      imgEl.style.display = 'block';
+                    }
+                  } catch (err) { /* ignore bad image URL */ }
                 }
               }
             }
@@ -2836,7 +2851,7 @@
             const yearStr = year !== null ? year : 'an unknown year';
 
             container.title = "Click anywhere on this box to start an interactive tour of today's incidents!";
-            container.innerHTML = `<strong>On this day in ${yearStr} (${currentIndex + 1}/${matches.length}):</strong> ${inc.name} — ${inc.sea}. <a href="#" id="onThisDayLink" style="color:var(--military); text-decoration:none; margin-left:5px; white-space: nowrap;">View details ➤</a> <span style="display:block; font-size:0.8em; color:var(--text-dim); opacity: 0.6; margin-top:4px; font-style:italic;">🎬 Click card to start map tour</span>`;
+            container.innerHTML = `<strong>On this day in ${escapeHtml(yearStr)} (${currentIndex + 1}/${matches.length}):</strong> ${escapeHtml(inc.name)} — ${escapeHtml(inc.sea)}. <a href="#" id="onThisDayLink" style="color:var(--military); text-decoration:none; margin-left:5px; white-space: nowrap;">View details ➤</a> <span style="display:block; font-size:0.8em; color:var(--text-dim); opacity: 0.6; margin-top:4px; font-style:italic;">🎬 Click card to start map tour</span>`;
 
             document.getElementById('onThisDayLink').onclick = (e) => {
               e.preventDefault();
@@ -3065,6 +3080,8 @@
         // Dynamically load Three.js after the list is rendered
         const script = document.createElement('script');
         script.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
+        script.integrity = 'sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu';
+        script.crossOrigin = 'anonymous';
         script.onload = () => {
           initGlobe();
           openWreckFromUrl();

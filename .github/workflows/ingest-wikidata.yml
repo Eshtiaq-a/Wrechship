@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: write
+  pull-requests: write
 
 jobs:
   ingest:
@@ -34,14 +35,28 @@ jobs:
       - name: Validate catalogue
         run: python3 scripts/ingest_incidents.py validate
 
-      - name: Commit catalogue updates
+      - name: Open PR for catalogue updates
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           if git diff --quiet -- data/incidents.js data/ingest_state.json; then
             echo "No catalogue changes"
             exit 0
           fi
+          BRANCH="chore/wikidata-ingest-$(date -u +%Y%m%d-%H%M%S)"
           git config user.name "Eshtiaq_Ah"
           git config user.email "eshtiaqahmad14@gmail.com"
+          git checkout -b "$BRANCH"
           git add data/incidents.js data/ingest_state.json
           git commit -m "chore: ingest newly modified Wikidata shipwrecks"
-          git push
+          git push -u origin "$BRANCH"
+          gh pr create \
+            --base main \
+            --head "$BRANCH" \
+            --title "chore: Wikidata shipwreck ingest $(date -u +%Y-%m-%d)" \
+            --body "$(cat <<'EOF'
+          Automated weekly Wikidata ingest.
+
+          **Do not merge without review.** Catalogue fields are rendered in the map UI — confirm names, seas, descriptions, and source URLs look safe (no HTML/script payloads, only http(s) links).
+          EOF
+          )"

@@ -4,7 +4,5 @@ Allow: /googled1ce53816b48a1c1.html
 
 Sitemap: https://www.wreckship.me/sitemap.xml
 
-# Disallow local tooling / QA pages
-Disallow: /tests.html
-Disallow: /validate_data.html
+# Incoming drop folder is not a public content surface
 Disallow: /data/incoming/
