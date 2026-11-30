@@ -315,6 +315,59 @@
       letter-spacing: .12em;
     }
 
+    header .top-site-nav {
+      pointer-events: auto;
+      flex: 0 1 auto;
+      display: flex;
+      justify-content: flex-start;
+      margin-left: 28px;
+      margin-right: 12px;
+      min-width: 0;
+    }
+
+    #headerNavContainer {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-width: 0;
+    }
+
+    header .top-site-nav ul {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    header .top-site-nav a {
+      color: var(--text-dim);
+      text-decoration: none;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: .04em;
+      padding: 6px 10px;
+      border-radius: 4px;
+      border-bottom: 2px solid transparent;
+      transition: color .15s ease, background .15s ease, border-color .15s ease;
+    }
+
+    header .top-site-nav a:hover,
+    header .top-site-nav a:focus-visible {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    header .top-site-nav a.active {
+      color: var(--ferry);
+      font-weight: 600;
+      border-bottom-color: var(--ferry);
+    }
+
     #menuBtn {
       display: none;
       pointer-events: auto;
@@ -1217,6 +1270,35 @@
         display: none;
       }
 
+      header {
+        padding: 12px 14px;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      header .brand h1 {
+        font-size: 18px;
+      }
+
+      header .tagline {
+        display: none;
+      }
+
+      header .top-site-nav {
+        order: 3;
+        flex: 1 1 100%;
+        justify-content: flex-start;
+      }
+
+      header .top-site-nav ul {
+        gap: 2px;
+      }
+
+      header .top-site-nav a {
+        font-size: 11px;
+        padding: 5px 8px;
+      }
+
       #footNote {
         display: none;
       }
@@ -1333,8 +1415,17 @@
     <header>
       <div class="brand">
         <h1><span class="dot"></span>WRECKSHIP</h1>
-        <div class="tagline">Shipwrecks & Major Maritime Incidents — 3D Map</div>
+        <div class="tagline">| 3D Interactive Map</div>
       </div>
+      <nav class="top-site-nav" aria-label="Main Navigation">
+        <ul>
+          <li><a href="/" class="active" aria-current="page">Map</a></li>
+          <li><a href="/wrecks/">Wrecks</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/attribution/">Attribution</a></li>
+          <li><a href="/contact/">Contact</a></li>
+        </ul>
+      </nav>
       <div id="headerNavContainer" style="pointer-events: auto;"></div>
       <button id="menuBtn" aria-label="Open incident list">☰</button>
       <div class="stats">
