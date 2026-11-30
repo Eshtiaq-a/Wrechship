@@ -13,9 +13,9 @@
   --accent: #4fa8ff;
   --ferry: #2dd4bf;
   --military: #e8734a;
-  --font-display: 'Oswald', "Arial Narrow", sans-serif;
-  --font-body: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
-  --font-mono: 'IBM Plex Mono', 'SFMono-Regular', Consolas, monospace;
+  --font-display: 'Bricolage Grotesque', 'Avenir Next Condensed', 'Segoe UI', sans-serif;
+  --font-body: 'Source Sans 3', 'Source Sans Pro', 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace;
 }
 
 *, *::before, *::after {
@@ -94,9 +94,9 @@ body {
 .brand-title {
   font-family: var(--font-display);
   font-size: 1.5rem;
-  font-weight: 700;
+  font-weight: 800;
   color: var(--text);
-  letter-spacing: 0.05em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
@@ -330,7 +330,7 @@ a:focus-visible {
   border-top: 1px solid var(--line-bright, rgba(45, 212, 191, 0.35));
   box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.6);
   padding: 16px 24px;
-  font-family: var(--font-body, 'IBM Plex Sans', sans-serif);
+  font-family: var(--font-body, 'Source Sans 3', sans-serif);
 }
 
 .consent-banner-content {
@@ -343,7 +343,7 @@ a:focus-visible {
 }
 
 .consent-banner-title {
-  font-family: var(--font-display, 'Oswald', sans-serif);
+  font-family: var(--font-display, 'Bricolage Grotesque', sans-serif);
   font-size: 1.15rem;
   color: var(--ferry, #2dd4bf);
   margin-bottom: 4px;
@@ -373,7 +373,7 @@ a:focus-visible {
 }
 
 .consent-btn {
-  font-family: var(--font-mono, 'IBM Plex Mono', monospace);
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
   font-size: 0.825rem;
   font-weight: 600;
   padding: 8px 16px;
@@ -456,7 +456,7 @@ a:focus-visible {
 }
 
 .consent-modal-title {
-  font-family: var(--font-display, 'Oswald', sans-serif);
+  font-family: var(--font-display, 'Bricolage Grotesque', sans-serif);
   font-size: 1.35rem;
   color: var(--text, #e0e5ec);
   margin-bottom: 0;
