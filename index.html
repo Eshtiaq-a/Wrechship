@@ -1604,7 +1604,23 @@
         const lo = Math.abs(lon).toFixed(4) + "°" + (lon >= 0 ? "E" : "W");
         return la + ", " + lo;
       }
-      function fmtDeaths(n) { return n > 0 ? n.toLocaleString() + " (est.)" : "None reported"; }
+      function fmtDeaths(n) {
+        if (n === null || n === undefined || n === '' || n === '-' || n === 'Unknown' || n === 'unknown') {
+          return 'Unknown';
+        }
+        if (typeof n === 'number') {
+          if (!Number.isFinite(n)) return 'Unknown';
+          if (n <= 0) return 'None reported';
+          return n.toLocaleString() + ' (est.)';
+        }
+        const s = String(n).trim();
+        if (!s) return 'Unknown';
+        // Preserve ranges / annotated figures such as "4800-7000" or "500+".
+        if (/^\d[\d,.\s+\-–—to]*\d/.test(s) || /^\d+\+?$/.test(s) || /\d/.test(s)) {
+          return s;
+        }
+        return s;
+      }
 
       function resetToNormalState() {
         activeFilters = new Set(Object.keys(CLASS_META));
