@@ -2214,39 +2214,30 @@
         renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
         renderer.setSize(window.innerWidth, window.innerHeight);
 
-        // ── Starfield & Local Timezone Celestial System ──
+        // ── Lightweight starfield + optional moon (perf-first) ──
         let starMaterials = [];
         let celestialGlows = {};
         let saturnRingsMesh = null;
-
-        // Interactive Moon Manual Rotation state
         window.moonGroup = null;
         window.moonMesh = null;
 
-        // Star glow texture (soft circular gradient)
-        function makeStarTexture(coreColor, glowColor) {
-          const c = document.createElement('canvas'); c.width = 64; c.height = 64;
+        function makeStarTexture() {
+          const c = document.createElement('canvas'); c.width = 32; c.height = 32;
           const ctx = c.getContext('2d');
-          const g = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
-          g.addColorStop(0, coreColor);
-          g.addColorStop(0.15, coreColor);
-          g.addColorStop(0.4, glowColor);
-          g.addColorStop(1, 'rgba(0,0,0,0)');
-          ctx.fillStyle = g;
-          ctx.fillRect(0, 0, 64, 64);
+          const g = ctx.createRadialGradient(16, 16, 0, 16, 16, 16);
+          g.addColorStop(0, 'rgba(255,255,255,1)');
+          g.addColorStop(0.4, 'rgba(220,230,255,0.55)');
+          g.addColorStop(1, 'rgba(255,255,255,0)');
+          ctx.fillStyle = g; ctx.fillRect(0, 0, 32, 32);
           return new THREE.CanvasTexture(c);
         }
+        const starTex = makeStarTexture();
 
-        const starTexWhite = makeStarTexture('rgba(255,255,255,1)', 'rgba(200,220,255,0.3)');
-        const starTexBlue = makeStarTexture('rgba(180,210,255,1)', 'rgba(120,160,255,0.25)');
-        const starTexWarm = makeStarTexture('rgba(255,230,190,1)', 'rgba(255,200,140,0.2)');
-
-        // Layer 1: Super Dense dim background stars (12000 stars)
-        (function () {
-          const count = 12000;
+        (function buildStarfield() {
+          const count = 2800;
           const pos = new Float32Array(count * 3);
           for (let i = 0; i < count; i++) {
-            const r = 80 + Math.random() * 200;
+            const r = 55 + Math.random() * 140;
             const th = Math.random() * Math.PI * 2;
             const ph = Math.acos(2 * Math.random() - 1);
             pos[i * 3] = r * Math.sin(ph) * Math.cos(th);
@@ -2256,243 +2247,23 @@
           const geo = new THREE.BufferGeometry();
           geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
           const mat = new THREE.PointsMaterial({
-            map: starTexWhite, size: 0.4, transparent: true, opacity: 0.25,
+            map: starTex, size: 0.85, transparent: true, opacity: 0.55,
             blending: THREE.AdditiveBlending, depthWrite: false
           });
           starMaterials.push(mat);
           scene.add(new THREE.Points(geo, mat));
         })();
 
-        // Layer 2: Medium white/blue shimmering stars (6000 stars)
-        (function () {
-          const count = 6000;
-          const pos = new Float32Array(count * 3);
-          for (let i = 0; i < count; i++) {
-            const r = 70 + Math.random() * 180;
-            const th = Math.random() * Math.PI * 2;
-            const ph = Math.acos(2 * Math.random() - 1);
-            pos[i * 3] = r * Math.sin(ph) * Math.cos(th);
-            pos[i * 3 + 1] = r * Math.sin(ph) * Math.sin(th);
-            pos[i * 3 + 2] = r * Math.cos(ph);
-          }
-          const geo = new THREE.BufferGeometry();
-          geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-          const mat = new THREE.PointsMaterial({
-            map: starTexBlue, size: 0.7, transparent: true, opacity: 0.35,
-            blending: THREE.AdditiveBlending, depthWrite: false
-          });
-          starMaterials.push(mat);
-          scene.add(new THREE.Points(geo, mat));
-        })();
-
-        // Layer 3: Prominent colorful stars (2000 stars)
-        (function () {
-          const count = 2000;
-          const pos = new Float32Array(count * 3);
-          const colors = new Float32Array(count * 3);
-          for (let i = 0; i < count; i++) {
-            const r = 65 + Math.random() * 160;
-            const th = Math.random() * Math.PI * 2;
-            const ph = Math.acos(2 * Math.random() - 1);
-            pos[i * 3] = r * Math.sin(ph) * Math.cos(th);
-            pos[i * 3 + 1] = r * Math.sin(ph) * Math.sin(th);
-            pos[i * 3 + 2] = r * Math.cos(ph);
-            const roll = Math.random();
-            if (roll < 0.5) { colors[i * 3] = 1; colors[i * 3 + 1] = 1; colors[i * 3 + 2] = 1; }
-            else if (roll < 0.8) { colors[i * 3] = 0.7; colors[i * 3 + 1] = 0.82; colors[i * 3 + 2] = 1; }
-            else { colors[i * 3] = 1; colors[i * 3 + 1] = 0.85; colors[i * 3 + 2] = 0.6; }
-          }
-          const geo = new THREE.BufferGeometry();
-          geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-          geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
-          const mat = new THREE.PointsMaterial({
-            map: starTexWhite, size: 1.35, transparent: true, opacity: 0.45,
-            vertexColors: true, blending: THREE.AdditiveBlending, depthWrite: false
-          });
-          starMaterials.push(mat);
-          scene.add(new THREE.Points(geo, mat));
-        })();
-
-        // Layer 4: Radiant beacon stars (450 stars)
-        (function () {
-          const count = 450;
-          const pos = new Float32Array(count * 3);
-          for (let i = 0; i < count; i++) {
-            const r = 70 + Math.random() * 140;
-            const th = Math.random() * Math.PI * 2;
-            const ph = Math.acos(2 * Math.random() - 1);
-            pos[i * 3] = r * Math.sin(ph) * Math.cos(th);
-            pos[i * 3 + 1] = r * Math.sin(ph) * Math.sin(th);
-            pos[i * 3 + 2] = r * Math.cos(ph);
-          }
-          const geo = new THREE.BufferGeometry();
-          geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-          const mat = new THREE.PointsMaterial({
-            map: starTexWarm, size: 2.3, transparent: true, opacity: 0.55,
-            blending: THREE.AdditiveBlending, depthWrite: false
-          });
-          starMaterials.push(mat);
-          scene.add(new THREE.Points(geo, mat));
-        })();
-
-        // Milky Way nebula band (8000 stars)
-        (function () {
-          const count = 8000;
-          const pos = new Float32Array(count * 3);
-          for (let i = 0; i < count; i++) {
-            const r = 90 + Math.random() * 130;
-            const th = Math.random() * Math.PI * 2;
-            const spread = 0.25 + Math.random() * 0.3;
-            const ph = Math.PI / 2 + (Math.random() - 0.5) * spread;
-            const x = r * Math.sin(ph) * Math.cos(th);
-            const y = r * Math.sin(ph) * Math.sin(th) * 0.85 + r * Math.cos(ph) * 0.52;
-            const z = r * Math.cos(ph) * 0.85 - r * Math.sin(ph) * Math.sin(th) * 0.52;
-            pos[i * 3] = x; pos[i * 3 + 1] = y; pos[i * 3 + 2] = z;
-          }
-          const geo = new THREE.BufferGeometry();
-          geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-          const mat = new THREE.PointsMaterial({
-            map: starTexBlue, size: 1.9, transparent: true, opacity: 0.2,
-            color: 0x667fa8, blending: THREE.AdditiveBlending, depthWrite: false
-          });
-          starMaterials.push(mat);
-          scene.add(new THREE.Points(geo, mat));
-        })();
-
-        // ── Distant Planets System (Sun Removed) ──
         const spaceGroup = new THREE.Group();
         scene.add(spaceGroup);
 
-        // 1. The Moon (Photorealistic NASA Standard, Sleek Smaller Size, Manually Rotatable)
+        // Simple moon using remote texture only (no heavy procedural canvases / outer planets)
         moonGroup = new THREE.Group();
-        const moonPos = new THREE.Vector3(7.5, 4.8, 0); // Positioned top-right elegantly
-        moonGroup.position.copy(moonPos);
+        moonGroup.position.set(7.5, 4.8, 0);
         spaceGroup.add(moonGroup);
-
-        function makePhotorealisticMoonTexture() {
-          const c = document.createElement('canvas'); c.width = 2048; c.height = 1024;
-          const ctx = c.getContext('2d');
-
-          // Base lunar highland regolith color
-          ctx.fillStyle = '#c8cad2';
-          ctx.fillRect(0, 0, 2048, 1024);
-
-          // Regolith noise texture
-          for (let i = 0; i < 8000; i++) {
-            const x = Math.random() * 2048;
-            const y = Math.random() * 1024;
-            const r = 1 + Math.random() * 8;
-            ctx.fillStyle = Math.random() < 0.5 ? 'rgba(242, 244, 250, 0.25)' : 'rgba(110, 115, 122, 0.25)';
-            ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
-          }
-
-          // Authentic Lunar Maria (Volcanic Basaltic Plains)
-          const maria = [
-            { x: 500, y: 500, rx: 280, ry: 200, rot: -0.1 },
-            { x: 650, y: 350, rx: 220, ry: 160, rot: 0.15 },
-            { x: 950, y: 380, rx: 170, ry: 140, rot: -0.1 },
-            { x: 1050, y: 480, rx: 190, ry: 150, rot: 0.05 },
-            { x: 1400, y: 400, rx: 130, ry: 110, rot: -0.2 },
-            { x: 1150, y: 650, rx: 130, ry: 100, rot: 0.1 },
-            { x: 650, y: 700, rx: 160, ry: 130, rot: -0.15 },
-            { x: 420, y: 680, rx: 120, ry: 100, rot: 0.2 }
-          ];
-
-          maria.forEach(m => {
-            ctx.save();
-            ctx.translate(m.x, m.y);
-            ctx.rotate(m.rot);
-            const mg = ctx.createRadialGradient(0, 0, 15, 0, 0, Math.max(m.rx, m.ry));
-            mg.addColorStop(0.0, 'rgba(25, 28, 34, 0.94)');
-            mg.addColorStop(0.5, 'rgba(42, 46, 54, 0.82)');
-            mg.addColorStop(0.85, 'rgba(75, 80, 90, 0.45)');
-            mg.addColorStop(1.0, 'rgba(200, 202, 210, 0.0)');
-            ctx.fillStyle = mg;
-            ctx.beginPath();
-            ctx.ellipse(0, 0, m.rx, m.ry, 0, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.restore();
-          });
-
-          // Tycho Crater & Radial Ejecta Ray Filaments
-          const tychoX = 720, tychoY = 820;
-          ctx.strokeStyle = 'rgba(255, 255, 255, 0.45)';
-          ctx.lineWidth = 2.5;
-          for (let a = 0; a < Math.PI * 2; a += Math.PI / 18) {
-            const length = 350 + Math.random() * 450;
-            ctx.beginPath();
-            ctx.moveTo(tychoX, tychoY);
-            ctx.lineTo(tychoX + Math.cos(a) * length, tychoY + Math.sin(a) * length);
-            ctx.stroke();
-          }
-          ctx.fillStyle = '#ffffff';
-          ctx.beginPath(); ctx.arc(tychoX, tychoY, 18, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = '#1a1d22';
-          ctx.beginPath(); ctx.arc(tychoX, tychoY, 12, 0, Math.PI * 2); ctx.fill();
-
-          // Copernicus Crater & Rays
-          const copX = 620, copY = 460;
-          ctx.strokeStyle = 'rgba(255, 255, 255, 0.35)';
-          ctx.lineWidth = 2;
-          for (let a = 0; a < Math.PI * 2; a += Math.PI / 12) {
-            ctx.beginPath();
-            ctx.moveTo(copX, copY);
-            ctx.lineTo(copX + Math.cos(a) * 220, copY + Math.sin(a) * 220);
-            ctx.stroke();
-          }
-          ctx.fillStyle = '#ffffff';
-          ctx.beginPath(); ctx.arc(copX, copY, 16, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = '#1a1d22';
-          ctx.beginPath(); ctx.arc(copX, copY, 10, 0, Math.PI * 2); ctx.fill();
-
-          // Thousands of impact craters
-          for (let i = 0; i < 1200; i++) {
-            const x = Math.random() * 2048;
-            const y = Math.random() * 1024;
-            const r = 1.5 + Math.random() * 12;
-            ctx.fillStyle = 'rgba(255, 255, 255, 0.7)';
-            ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
-            ctx.fillStyle = 'rgba(22, 26, 32, 0.75)';
-            ctx.beginPath(); ctx.arc(x + r * 0.2, y + r * 0.2, r * 0.75, 0, Math.PI * 2); ctx.fill();
-          }
-
-          return new THREE.CanvasTexture(c);
-        }
-
-        function makeMoonBumpMap() {
-          const c = document.createElement('canvas'); c.width = 1024; c.height = 512;
-          const ctx = c.getContext('2d');
-          ctx.fillStyle = '#808080';
-          ctx.fillRect(0, 0, 1024, 512);
-
-          for (let i = 0; i < 800; i++) {
-            const x = Math.random() * 1024;
-            const y = Math.random() * 512;
-            const r = 2 + Math.random() * 10;
-            ctx.fillStyle = '#ffffff';
-            ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
-            ctx.fillStyle = '#000000';
-            ctx.beginPath(); ctx.arc(x + 1, y + 1, r * 0.75, 0, Math.PI * 2); ctx.fill();
-          }
-          return new THREE.CanvasTexture(c);
-        }
-
-        const ultraMoonTex = makePhotorealisticMoonTexture();
-        const moonBumpTex = makeMoonBumpMap();
-
-        const moonMat = new THREE.MeshPhongMaterial({
-          map: ultraMoonTex,
-          bumpMap: moonBumpTex,
-          bumpScale: 0.08,
-          shininess: 6,
-          emissive: 0x0a0f18
-        });
-
-        // Smaller, elegant Moon size (radius 0.95)
-        window.moonMesh = new THREE.Mesh(new THREE.SphereGeometry(0.95, 64, 64), moonMat);
+        const moonMat = new THREE.MeshPhongMaterial({ color: 0xc8cad2, shininess: 4, emissive: 0x0a0f18 });
+        window.moonMesh = new THREE.Mesh(new THREE.SphereGeometry(0.85, 32, 32), moonMat);
         moonGroup.add(window.moonMesh);
-
-        // Load NASA High-Res Moon Map if available online
         const moonLoader = new THREE.TextureLoader();
         moonLoader.crossOrigin = 'anonymous';
         moonLoader.load(
@@ -2501,114 +2272,24 @@
           undefined,
           () => { }
         );
-
-        const moonGlowMat = new THREE.SpriteMaterial({
-          map: starTexBlue, color: 0xb0c4de, transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending
-        });
-        const moonGlow = new THREE.Sprite(moonGlowMat);
-        moonGlow.position.set(0, 0, 0);
-        moonGlow.scale.set(4.2, 4.2, 1);
+        const moonGlow = new THREE.Sprite(new THREE.SpriteMaterial({
+          map: starTex, color: 0xb0c4de, transparent: true, opacity: 0.45, blending: THREE.AdditiveBlending
+        }));
+        moonGlow.scale.set(3.6, 3.6, 1);
         moonGroup.add(moonGlow);
         celestialGlows.moon = moonGlow;
 
-        // 2. Mars (Red Planet)
-        const marsPos = new THREE.Vector3(-170, -35, -150);
-        const marsMesh = new THREE.Mesh(
-          new THREE.SphereGeometry(1.4, 24, 24),
-          new THREE.MeshStandardMaterial({ color: 0xcc4422, roughness: 0.7, emissive: 0x441100 })
-        );
-        marsMesh.position.copy(marsPos);
-        spaceGroup.add(marsMesh);
-
-        const marsGlowMat = new THREE.SpriteMaterial({
-          map: starTexWarm, color: 0xff5533, transparent: true, opacity: 0.7, blending: THREE.AdditiveBlending
-        });
-        const marsGlow = new THREE.Sprite(marsGlowMat);
-        marsGlow.position.copy(marsPos);
-        marsGlow.scale.set(5.5, 5.5, 1);
-        spaceGroup.add(marsGlow);
-        celestialGlows.mars = marsGlow;
-
-        // 3. Jupiter (Gas Giant)
-        const jupiterPos = new THREE.Vector3(170, -50, -190);
-        const jupiterMesh = new THREE.Mesh(
-          new THREE.SphereGeometry(3.8, 32, 32),
-          new THREE.MeshStandardMaterial({ color: 0xd4a373, roughness: 0.5, emissive: 0x332211 })
-        );
-        jupiterMesh.position.copy(jupiterPos);
-        spaceGroup.add(jupiterMesh);
-
-        const jupiterGlowMat = new THREE.SpriteMaterial({
-          map: starTexWarm, color: 0xeeaa55, transparent: true, opacity: 0.65, blending: THREE.AdditiveBlending
-        });
-        const jupiterGlow = new THREE.Sprite(jupiterGlowMat);
-        jupiterGlow.position.copy(jupiterPos);
-        jupiterGlow.scale.set(10, 10, 1);
-        spaceGroup.add(jupiterGlow);
-        celestialGlows.jupiter = jupiterGlow;
-
-        // 4. Saturn (Ringed Planet)
-        const saturnPos = new THREE.Vector3(-130, 75, -200);
-        const saturnMesh = new THREE.Mesh(
-          new THREE.SphereGeometry(2.5, 28, 28),
-          new THREE.MeshStandardMaterial({ color: 0xe6ccb2, roughness: 0.6, emissive: 0x222211 })
-        );
-        saturnMesh.position.copy(saturnPos);
-        spaceGroup.add(saturnMesh);
-
-        // Saturn Rings
-        const ringGeo = new THREE.RingGeometry(3.2, 5.8, 32);
-        const ringMat = new THREE.MeshBasicMaterial({ color: 0xd4c29a, side: THREE.DoubleSide, transparent: true, opacity: 0.75 });
-        saturnRingsMesh = new THREE.Mesh(ringGeo, ringMat);
-        saturnRingsMesh.position.copy(saturnPos);
-        saturnRingsMesh.rotation.x = 1.2;
-        saturnRingsMesh.rotation.y = 0.4;
-        spaceGroup.add(saturnRingsMesh);
-
-        const saturnGlowMat = new THREE.SpriteMaterial({
-          map: starTexWarm, color: 0xddccaa, transparent: true, opacity: 0.6, blending: THREE.AdditiveBlending
-        });
-        const saturnGlow = new THREE.Sprite(saturnGlowMat);
-        saturnGlow.position.copy(saturnPos);
-        saturnGlow.scale.set(8.5, 8.5, 1);
-        spaceGroup.add(saturnGlow);
-        celestialGlows.saturn = saturnGlow;
-
-        // ── Local Timezone Dynamic Star Control System ──
         window.updateCelestialTimeSystem = function () {
           const now = new Date();
-          const hour = now.getHours() + now.getMinutes() / 60; // 0.0 to 24.0 in user's local timezone
-
-          // Determine Night Factor:
-          // Peak Night (20:00 - 05:00): nightFactor = 1.0 (Dense night sky, high star density)
-          // Peak Day (08:00 - 17:00): nightFactor = 0.0 (Fewer, subtle daytime stars)
-          // Dawn / Dusk transitions in between
+          const hour = now.getHours() + now.getMinutes() / 60;
           let nightFactor = 0;
-          if (hour >= 20 || hour <= 5) {
-            nightFactor = 1.0;
-          } else if (hour > 5 && hour < 8) {
-            nightFactor = 1.0 - (hour - 5) / 3.0; // Dawn
-          } else if (hour >= 8 && hour <= 17) {
-            nightFactor = 0.0; // Day
-          } else if (hour > 17 && hour < 20) {
-            nightFactor = (hour - 17) / 3.0; // Dusk
-          }
-
-          // Stars density & visibility based strictly on user local timezone:
-          // Daytime (nightFactor = 0.0): starBase opacity = 0.12 (few, faint stars)
-          // Nighttime (nightFactor = 1.0): starBase opacity = 0.95 (dense, vibrant starry sky)
-          const starBase = 0.12 + 0.83 * nightFactor;
-          if (starMaterials[0]) starMaterials[0].opacity = starBase * 0.40;
-          if (starMaterials[1]) starMaterials[1].opacity = starBase * 0.65;
-          if (starMaterials[2]) starMaterials[2].opacity = starBase * 0.95;
-          if (starMaterials[3]) starMaterials[3].opacity = starBase * 0.90;
-          if (starMaterials[4]) starMaterials[4].opacity = starBase * 0.45; // Milky Way band
-
-          // Planets & Moon Glow adapt to nighttime
-          if (celestialGlows.moon) celestialGlows.moon.material.opacity = 0.15 + 0.70 * nightFactor;
-          if (celestialGlows.mars) celestialGlows.mars.material.opacity = 0.15 + 0.65 * nightFactor;
-          if (celestialGlows.jupiter) celestialGlows.jupiter.material.opacity = 0.15 + 0.65 * nightFactor;
-          if (celestialGlows.saturn) celestialGlows.saturn.material.opacity = 0.15 + 0.65 * nightFactor;
+          if (hour >= 20 || hour <= 5) nightFactor = 1.0;
+          else if (hour > 5 && hour < 8) nightFactor = 1.0 - (hour - 5) / 3.0;
+          else if (hour >= 8 && hour <= 17) nightFactor = 0.0;
+          else if (hour > 17 && hour < 20) nightFactor = (hour - 17) / 3.0;
+          const starBase = 0.18 + 0.72 * nightFactor;
+          if (starMaterials[0]) starMaterials[0].opacity = starBase;
+          if (celestialGlows.moon) celestialGlows.moon.material.opacity = 0.15 + 0.55 * nightFactor;
         };
 
         globeGroup = new THREE.Group();
@@ -2960,9 +2641,6 @@
         // Realtime User Timezone Celestial Updates
         if (typeof window.updateCelestialTimeSystem === 'function') {
           window.updateCelestialTimeSystem();
-        }
-        if (typeof saturnRingsMesh !== 'undefined' && saturnRingsMesh) {
-          saturnRingsMesh.rotation.z += 0.0003;
         }
 
         // Pulse markers
