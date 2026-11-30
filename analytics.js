@@ -7,8 +7,7 @@
 (function (window, document) {
   'use strict';
 
-  // TODO: replace with your GA4 ID, e.g. 'G-XXXXXXXXXX'
-  var GA_MEASUREMENT_ID = '';
+  var GA_MEASUREMENT_ID = 'G-9R3LR5SSL3';
 
   var STORAGE_KEY = 'wreckship_cookie_consent';
   var loaded = false;
