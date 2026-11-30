@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
+Allow: /googled1ce53816b48a1c1.html
 
 Sitemap: https://www.wreckship.me/sitemap.xml
 

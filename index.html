@@ -2,6 +2,13 @@
 <html lang="en">
 
 <head>
+  <!-- Google Tag Manager (required position for Search Console GTM verification) -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-MBNTN2HP');</script>
+  <!-- End Google Tag Manager -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>WRECKSHIP — Shipwrecks &amp; Major Maritime Incidents | 3D Interactive Map</title>
@@ -1302,6 +1309,10 @@
 </head>
 
 <body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MBNTN2HP"
+  height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
   <!-- On This Day Tour HUD Controls -->
   <div id="tourControls">
     <span id="tourText">On This Day Tour</span>
@@ -1387,6 +1398,8 @@
         </div>
         <div id="incidentList"></div>
 <footer class="footer-links-bar" aria-label="Sidebar Footer Navigation">
+          <a href="wrecks/index.html" onclick="window.location.href='wrecks/index.html';">Wrecks</a>
+          <span class="sep">·</span>
           <a href="about/index.html" onclick="window.location.href='about/index.html';">About</a>
           <span class="sep">·</span>
           <a href="attribution/index.html" onclick="window.location.href='attribution/index.html';">Attribution</a>
@@ -2911,6 +2924,44 @@
         });
       }
 
+      function normalizeWreckKey(value) {
+        return String(value || '')
+          .toLowerCase()
+          .replace(/^(rms|ss|mv|ms|mts|mtv|uss|hms|hmcs|ins|pns|ijn|sms|sv|rv)\s+/i, '')
+          .replace(/[^\w\s\-]/g, '')
+          .replace(/[\s_]+/g, '-')
+          .replace(/-+/g, '-')
+          .replace(/^-|-$/g, '');
+      }
+
+      function findIncidentFromQuery(raw) {
+        if (!raw) return null;
+        const q = String(raw).trim().toLowerCase();
+        const qSlug = normalizeWreckKey(raw);
+        const pool = (INCIDENTS_CLEAN && INCIDENTS_CLEAN.length) ? INCIDENTS_CLEAN : ALL_INCIDENTS;
+        let match = pool.find(inc => String(inc.name || '').toLowerCase() === q);
+        if (match) return match;
+        match = pool.find(inc => normalizeWreckKey(inc.name) === qSlug);
+        if (match) return match;
+        match = pool.find(inc => String(inc.name || '').toLowerCase().includes(q));
+        return match || null;
+      }
+
+      function openWreckFromUrl() {
+        try {
+          const params = new URLSearchParams(window.location.search);
+          const raw = params.get('wreck') || params.get('q');
+          if (!raw) return;
+          const inc = findIncidentFromQuery(raw);
+          if (inc) {
+            if (typeof searchInput !== 'undefined' && searchInput) searchInput.value = inc.name;
+            selectIncident(inc, true);
+          }
+        } catch (err) {
+          console.warn('Unable to open wreck from URL', err);
+        }
+      }
+
       function finishBoot() {
         buildChips();
         updateYearUI();
@@ -2925,6 +2976,7 @@
         script.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
         script.onload = () => {
           initGlobe();
+          openWreckFromUrl();
         };
         document.body.appendChild(script);
       }

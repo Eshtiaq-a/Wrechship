@@ -44,6 +44,12 @@
 
   function loadGtm() {
     if (gtmLoaded || !hasValidGtmId()) return;
+    // Homepage installs the official GTM snippet in <head> for Search Console.
+    // Do not inject a second container copy.
+    if (document.querySelector('script[src*="googletagmanager.com/gtm.js"]')) {
+      gtmLoaded = true;
+      return;
+    }
     gtmLoaded = true;
 
     var id = GTM_CONTAINER_ID.trim();
@@ -57,24 +63,6 @@
       firstScript.parentNode.insertBefore(script, firstScript);
     } else {
       document.head.appendChild(script);
-    }
-
-    // noscript fallback iframe (helpful for some Google detectors / no-JS users)
-    function injectNoscript() {
-      if (document.getElementById('wreckship-gtm-noscript')) return;
-      var ns = document.createElement('noscript');
-      ns.id = 'wreckship-gtm-noscript';
-      ns.innerHTML =
-        '<iframe src="https://www.googletagmanager.com/ns.html?id=' + encodeURIComponent(id) +
-        '" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe>';
-      if (document.body) {
-        document.body.insertBefore(ns, document.body.firstChild);
-      }
-    }
-    if (document.body) {
-      injectNoscript();
-    } else {
-      document.addEventListener('DOMContentLoaded', injectNoscript);
     }
   }
 
