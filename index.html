@@ -3059,20 +3059,34 @@
       }
 
       function updateMarkerVisibility() {
-        // Since markerObjects are now THREE.Points grouped by category,
-        // we hide filtered incidents by moving their vertices to (0,0,0) (hidden inside globe).
+        // Recompute stacks using only currently visible wrecks so fan-out
+        // stays correct after category / year / search filters change.
+        if (typeof annotateStacks === 'function' && INCIDENTS_CLEAN && INCIDENTS_CLEAN.length) {
+          const visibleIncidents = INCIDENTS_CLEAN.filter(passesFilter);
+          stackStats = annotateStacks(visibleIncidents);
+        }
+
+        // Hide filtered incidents by moving their vertices to (0,0,0) (inside globe),
+        // and refresh display positions for the ones that remain.
         markerObjects.forEach(points => {
           const list = points.userData.list;
-          const origPos = points.userData.originalPositions;
           const posAttr = points.geometry.attributes.position;
+          const origPos = points.userData.originalPositions;
 
           let visibleCount = 0;
           for (let i = 0; i < list.length; i++) {
             const inc = list[i];
             if (passesFilter(inc)) {
-              posAttr.array[i * 3] = origPos[i * 3];
-              posAttr.array[i * 3 + 1] = origPos[i * 3 + 1];
-              posAttr.array[i * 3 + 2] = origPos[i * 3 + 2];
+              const disp = displayLatLon(inc);
+              const pos = latLonToVector3(disp.lat, disp.lon, RADIUS * 1.008);
+              posAttr.array[i * 3] = pos.x;
+              posAttr.array[i * 3 + 1] = pos.y;
+              posAttr.array[i * 3 + 2] = pos.z;
+              if (origPos) {
+                origPos[i * 3] = pos.x;
+                origPos[i * 3 + 1] = pos.y;
+                origPos[i * 3 + 2] = pos.z;
+              }
               visibleCount++;
             } else {
               posAttr.array[i * 3] = 0;
@@ -3083,6 +3097,9 @@
           posAttr.needsUpdate = true;
           points.visible = visibleCount > 0;
         });
+
+        if (typeof updateMarkerSizes === 'function') updateMarkerSizes();
+        if (typeof closeClusterPicker === 'function') closeClusterPicker();
       }
 
       let pulseTime = 0;
