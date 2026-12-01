@@ -2590,7 +2590,7 @@
           const tex = makeShipIcon(cls, m.color);
 
           const mat = new THREE.PointsMaterial({
-            map: tex, size: 0.55, transparent: true, depthTest: true, depthWrite: false, sizeAttenuation: true, alphaTest: 0.1
+            map: tex, size: 0.36, transparent: true, depthTest: true, depthWrite: false, sizeAttenuation: true, alphaTest: 0.1
           });
 
           const posArray = new Float32Array(list.length * 3);
@@ -2606,10 +2606,12 @@
 
           const points = new THREE.Points(geo, mat);
           // Store fanned display positions to restore them when filter changes
-          points.userData = { isMarkers: true, list: list, baseSize: 0.55, originalPositions: posArray.slice() };
+          points.userData = { isMarkers: true, list: list, baseSize: 0.36, originalPositions: posArray.slice() };
           globeGroup.add(points);
           markerObjects.push(points);
         });
+
+        updateMarkerSizes();
 
         // Create target crosshair
         const tmMat = new THREE.SpriteMaterial({ map: makeTargetTexture(), transparent: true, depthTest: false, depthWrite: false, blending: THREE.AdditiveBlending });
@@ -2637,9 +2639,9 @@
         window.addEventListener('resize', onResize);
 
         // zoom buttons
-        document.getElementById('zoomInBtn').onclick = () => { camera.position.z = Math.max(camera.position.z - 1, 6.5); };
-        document.getElementById('zoomOutBtn').onclick = () => { camera.position.z = Math.min(camera.position.z + 1, 25); };
-        document.getElementById('resetBtn').onclick = () => { camera.position.z = 13; globeGroup.rotation.x = 0.3; globeGroup.rotation.y = 0; };
+        document.getElementById('zoomInBtn').onclick = () => { camera.position.z = Math.max(camera.position.z - 1, 6.5); updateMarkerSizes(); };
+        document.getElementById('zoomOutBtn').onclick = () => { camera.position.z = Math.min(camera.position.z + 1, 25); updateMarkerSizes(); };
+        document.getElementById('resetBtn').onclick = () => { camera.position.z = 13; globeGroup.rotation.x = 0.3; globeGroup.rotation.y = 0; updateMarkerSizes(); };
         document.getElementById('autoRotateBtn').onclick = function () {
           autoRotate = !autoRotate;
           userManuallyStoppedRotation = !autoRotate;
@@ -2768,6 +2770,45 @@
         e.preventDefault();
         camera.position.z += e.deltaY * 0.01;
         camera.position.z = Math.max(6.5, Math.min(25, camera.position.z));
+        updateMarkerSizes();
+      }
+
+      /**
+       * Shrink icons when zoomed out / in dense stacks; grow them when close.
+       * Camera z ranges ~6.5 (near) to 25 (far).
+       */
+      function updateMarkerSizes() {
+        if (!markerObjects.length || !camera) return;
+        const z = camera.position.z;
+        const near = 6.5;
+        const far = 25;
+        const zoomT = Math.max(0, Math.min(1, (far - z) / (far - near)));
+        // Zoomed out: small dots; zoomed in: readable ship icons.
+        const zoomSize = 0.18 + 0.42 * zoomT;
+
+        markerObjects.forEach(points => {
+          const list = points.userData.list || [];
+          let maxStack = 1;
+          let visible = 0;
+          for (let i = 0; i < list.length; i++) {
+            const sz = list[i]._stackSize || 1;
+            if (sz > maxStack) maxStack = sz;
+            // Count non-hidden points (filters move hidden ones to origin).
+            const px = points.geometry.attributes.position.array[i * 3];
+            const py = points.geometry.attributes.position.array[i * 3 + 1];
+            const pz = points.geometry.attributes.position.array[i * 3 + 2];
+            if (px !== 0 || py !== 0 || pz !== 0) visible += 1;
+          }
+          // Density softens size when many wrecks share a stack or category cloud.
+          let dens = 1;
+          if (maxStack >= 8) dens = 0.72;
+          else if (maxStack >= 4) dens = 0.82;
+          else if (visible > 800) dens = 0.88;
+
+          const size = zoomSize * dens;
+          points.material.size = size;
+          points.userData.baseSize = size;
+        });
       }
       function onResize() {
         camera.aspect = window.innerWidth / window.innerHeight;
@@ -2836,6 +2877,7 @@
           globeGroup.rotation.y = startY + (ty - startY) * ease;
           if (targetZoom !== null && targetZoom !== undefined) {
             camera.position.z = startZoom + (targetZoom - startZoom) * ease;
+            updateMarkerSizes();
           }
           if (t < 1) requestAnimationFrame(step);
         }
