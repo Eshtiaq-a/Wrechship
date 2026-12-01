@@ -1807,6 +1807,31 @@
 
         return { stackCount, stackedWrecks, uniqueLocations: groups.size };
       }
+
+      /**
+       * Spiral display offset for stacked wrecks. True lat/lon stay unchanged
+       * for the detail panel; only the globe pin is shifted so each wreck shows.
+       */
+      const STACK_BASE_RADIUS_DEG = 0.018;
+      const STACK_RING_STEP_DEG = 0.012;
+      const STACK_GOLDEN_ANGLE = 2.399963229728653; // radians
+
+      function displayLatLon(inc) {
+        const size = inc._stackSize || 1;
+        if (size < 2) {
+          return { lat: inc.lat, lon: inc.lon };
+        }
+        const idx = inc._stackIndex || 0;
+        const ring = Math.floor(idx / 6);
+        const radiusDeg = STACK_BASE_RADIUS_DEG + ring * STACK_RING_STEP_DEG;
+        const angle = idx * STACK_GOLDEN_ANGLE;
+        const cosLat = Math.cos(inc.lat * Math.PI / 180);
+        const lonScale = Math.max(0.25, Math.abs(cosLat));
+        return {
+          lat: inc.lat + Math.cos(angle) * radiusDeg,
+          lon: inc.lon + (Math.sin(angle) * radiusDeg) / lonScale
+        };
+      }
       function fmtCoords(lat, lon) {
         const la = Math.abs(lat).toFixed(4) + "°" + (lat >= 0 ? "N" : "S");
         const lo = Math.abs(lon).toFixed(4) + "°" + (lon >= 0 ? "E" : "W");
@@ -2570,7 +2595,9 @@
 
           const posArray = new Float32Array(list.length * 3);
           for (let i = 0; i < list.length; i++) {
-            const pos = latLonToVector3(list[i].lat, list[i].lon, RADIUS * 1.008);
+            // Fan stacked wrecks into a small spiral so every pin is visible.
+            const disp = displayLatLon(list[i]);
+            const pos = latLonToVector3(disp.lat, disp.lon, RADIUS * 1.008);
             posArray[i * 3] = pos.x; posArray[i * 3 + 1] = pos.y; posArray[i * 3 + 2] = pos.z;
           }
 
@@ -2578,7 +2605,7 @@
           geo.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
 
           const points = new THREE.Points(geo, mat);
-          // Store base positions to restore them when filter changes
+          // Store fanned display positions to restore them when filter changes
           points.userData = { isMarkers: true, list: list, baseSize: 0.55, originalPositions: posArray.slice() };
           globeGroup.add(points);
           markerObjects.push(points);
