@@ -32,3 +32,6 @@ temp.js
 data/incoming/*
 !data/incoming/README.md
 !data/incoming/.gitkeep
+
+# Geocode cache is useful in CI/PRs — keep tracked when present.
+# (Do not ignore data/geocode_cache.json)

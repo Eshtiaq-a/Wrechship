@@ -1,0 +1,81 @@
+name: Auto-ingest new wrecks
+
+# Discovers newly documented shipwrecks from Wikipedia yearly lists + Wikidata,
+# merges them into data/incidents.js, and opens a review PR (never pushes main).
+
+on:
+  schedule:
+    # Daily 05:15 UTC
+    - cron: "15 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: auto-ingest-new-wrecks
+  cancel-in-progress: false
+
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Discover and merge new wrecks
+        run: |
+          python3 scripts/ingest_incidents.py auto \
+            --years 2 \
+            --lookback-days 60 \
+            --limit 300 \
+            --max-geocode 120
+
+      - name: Validate catalogue
+        run: python3 scripts/ingest_incidents.py validate
+
+      - name: Open PR for catalogue updates
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if git diff --quiet -- data/incidents.js data/ingest_state.json data/geocode_cache.json; then
+            echo "No catalogue changes"
+            exit 0
+          fi
+          BRANCH="chore/auto-wrecks-$(date -u +%Y%m%d-%H%M%S)"
+          git config user.name "Eshtiaq_Ah"
+          git config user.email "eshtiaqahmad14@gmail.com"
+          git checkout -b "$BRANCH"
+          git add data/incidents.js data/ingest_state.json data/geocode_cache.json
+          git commit -m "chore: auto-ingest newly documented shipwrecks"
+          git push -u origin "$BRANCH"
+          gh pr create \
+            --base main \
+            --head "$BRANCH" \
+            --title "chore: auto-ingest new wrecks $(date -u +%Y-%m-%d)" \
+            --body "$(cat <<'EOF'
+          Automated discovery pipeline for newly documented wrecks.
+
+          **Sources**
+          - Wikipedia `List of shipwrecks in YYYY`
+          - Wikidata (recently modified + recent sinking dates)
+          - Optional drops in `data/incoming/`
+
+          **Review checklist**
+          - [ ] Names / descriptions look legitimate (no HTML/script junk)
+          - [ ] Coordinates land in plausible waters
+          - [ ] Source URLs are http(s) only
+          - [ ] Merge when ready — the live map reads `data/incidents.js`
+          EOF
+          )"

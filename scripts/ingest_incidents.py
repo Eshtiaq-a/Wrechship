@@ -6,6 +6,10 @@ Add shipwreck / maritime-incident records to data/incidents.js without
 hand-editing the catalogue.
 
 Examples:
+  # Full automatic pipeline (Wikipedia year lists + Wikidata)
+  python3 scripts/ingest_incidents.py auto --dry-run
+  python3 scripts/ingest_incidents.py auto
+
   # Dry-run pull of recently touched Wikidata shipwrecks
   python3 scripts/ingest_incidents.py from-wikidata --since 2025-01-01 --dry-run
 
@@ -34,7 +38,7 @@ import sys
 import urllib.parse
 import urllib.request
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Iterable
 
@@ -43,6 +47,13 @@ DATA_JS = ROOT / "data" / "incidents.js"
 IO_JS = ROOT / "scripts" / "incidents_io.mjs"
 STATE_FILE = ROOT / "data" / "ingest_state.json"
 UA = "WreckshipIngest/1.0 (https://www.wreckship.me; educational shipwreck catalogue)"
+
+# Local import for Wikipedia discovery
+sys.path.insert(0, str(ROOT / "scripts"))
+try:
+    from wikipedia_shipwrecks import discover_wikipedia_years  # type: ignore
+except Exception:  # pragma: no cover
+    discover_wikipedia_years = None  # type: ignore
 
 VALID_CLS = {
     "military",
@@ -260,10 +271,19 @@ def save_state(state: dict[str, Any]) -> None:
     STATE_FILE.write_text(json.dumps(state, indent=2) + "\n", encoding="utf-8")
 
 
-def http_get_json(url: str, timeout: int = 90) -> Any:
-    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json"})
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        return json.loads(resp.read().decode("utf-8"))
+def http_get_json(url: str, timeout: int = 90, retries: int = 3) -> Any:
+    import time as _time
+
+    last_err: Exception | None = None
+    for attempt in range(retries):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json"})
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                return json.loads(resp.read().decode("utf-8"))
+        except Exception as exc:  # noqa: BLE001 — network soft-fail with backoff
+            last_err = exc
+            _time.sleep(2 ** attempt)
+    raise RuntimeError(last_err)
 
 
 def parse_wkt_point(value: str) -> tuple[float, float] | None:
@@ -274,6 +294,50 @@ def parse_wkt_point(value: str) -> tuple[float, float] | None:
     lon = float(m.group(1))
     lat = float(m.group(2))
     return lat, lon
+
+
+def _wikidata_binding_to_row(b: dict[str, Any]) -> dict[str, Any] | None:
+    label = b.get("itemLabel", {}).get("value")
+    coord = b.get("coord", {}).get("value")
+    parsed = parse_wkt_point(coord or "")
+    if not label or not parsed:
+        return None
+    lat, lon = parsed
+    when = (b.get("when") or {}).get("value")
+    date = when[:10] if when else "Unknown"
+    deaths_raw = (b.get("deaths") or {}).get("value")
+    deaths: Any = "Unknown"
+    if deaths_raw is not None:
+        try:
+            deaths = int(float(deaths_raw))
+        except ValueError:
+            deaths = str(deaths_raw)
+    article = (b.get("article") or {}).get("value")
+    item = b.get("item", {}).get("value")
+    desc = (b.get("desc") or {}).get("value") or f"{label} — shipwreck recorded in Wikidata."
+    src = [u for u in (article, item) if u]
+    blob = f"{label} {desc}".lower()
+    cls = "cargo"
+    if "submarine" in blob:
+        cls = "submarine"
+    elif "submersible" in blob:
+        cls = "submersible"
+    elif any(k in blob for k in ("ferry", "passenger", "liner", "cruise")):
+        cls = "ferry"
+    elif any(k in blob for k in ("hms ", "uss ", "battleship", "destroyer", "frigate", "cruiser")):
+        cls = "military"
+    return {
+        "name": label,
+        "date": date,
+        "lat": lat,
+        "lon": lon,
+        "cls": cls,
+        "deaths": deaths,
+        "sea": "international waters",
+        "precision": "approx",
+        "desc": desc,
+        "src": src,
+    }
 
 
 def fetch_wikidata(since: str, limit: int) -> list[dict[str, Any]]:
@@ -303,51 +367,45 @@ LIMIT {int(limit)}
     data = http_get_json(url, timeout=120)
     rows = []
     for b in data.get("results", {}).get("bindings", []):
-        label = b.get("itemLabel", {}).get("value")
-        coord = b.get("coord", {}).get("value")
-        parsed = parse_wkt_point(coord or "")
-        if not label or not parsed:
-            continue
-        lat, lon = parsed
-        when = (b.get("when") or {}).get("value")
-        date = "Unknown"
-        if when:
-            date = when[:10]
-        deaths_raw = (b.get("deaths") or {}).get("value")
-        deaths: Any = "Unknown"
-        if deaths_raw is not None:
-            try:
-                deaths = int(float(deaths_raw))
-            except ValueError:
-                deaths = str(deaths_raw)
-        article = (b.get("article") or {}).get("value")
-        desc = (b.get("desc") or {}).get("value") or f"{label} — shipwreck recorded in Wikidata."
-        src = [article] if article else [b.get("item", {}).get("value")]
-        # Heuristic class from label/description
-        blob = f"{label} {desc}".lower()
-        cls = "cargo"
-        if "submarine" in blob:
-            cls = "submarine"
-        elif "submersible" in blob:
-            cls = "submersible"
-        elif any(k in blob for k in ("ferry", "passenger", "liner", "cruise")):
-            cls = "ferry"
-        elif any(k in blob for k in ("hms ", "uss ", "battleship", "destroyer", "frigate", "cruiser")):
-            cls = "military"
-        rows.append(
-            {
-                "name": label,
-                "date": date,
-                "lat": lat,
-                "lon": lon,
-                "cls": cls,
-                "deaths": deaths,
-                "sea": "international waters",
-                "precision": "approx",
-                "desc": desc,
-                "src": [s for s in src if s],
-            }
-        )
+        row = _wikidata_binding_to_row(b)
+        if row:
+            rows.append(row)
+    return rows
+
+
+def fetch_wikidata_by_sinking_date(since: str, limit: int) -> list[dict[str, Any]]:
+    """Fetch shipwrecks whose point-in-time (P585) is on/after since."""
+    since_dt = f"{since}T00:00:00Z"
+    query = f"""
+SELECT ?item ?itemLabel ?coord ?when ?deaths ?article ?desc WHERE {{
+  ?item wdt:P31/wdt:P279* wd:Q852190 ;
+        wdt:P625 ?coord ;
+        wdt:P585 ?when .
+  OPTIONAL {{ ?item wdt:P1120 ?deaths . }}
+  OPTIONAL {{ ?item schema:description ?desc . FILTER(LANG(?desc) = "en") }}
+  OPTIONAL {{
+    ?article schema:about ?item ;
+             schema:isPartOf <https://en.wikipedia.org/> .
+  }}
+  FILTER(?when >= "{since_dt}"^^xsd:dateTime)
+  SERVICE wikibase:label {{ bd:serviceParam wikibase:language "en". }}
+}}
+ORDER BY DESC(?when)
+LIMIT {int(limit)}
+"""
+    url = "https://query.wikidata.org/sparql?" + urllib.parse.urlencode(
+        {"format": "json", "query": query}
+    )
+    try:
+        data = http_get_json(url, timeout=120)
+    except Exception as exc:
+        print(f"wikidata sinking-date query failed: {exc}")
+        return []
+    rows = []
+    for b in data.get("results", {}).get("bindings", []):
+        row = _wikidata_binding_to_row(b)
+        if row:
+            rows.append(row)
     return rows
 
 
@@ -520,6 +578,81 @@ def cmd_from_incoming(args: argparse.Namespace) -> int:
     )
 
 
+def cmd_auto(args: argparse.Namespace) -> int:
+    """
+    End-to-end discovery pipeline for newly documented wrecks:
+      1) Wikipedia List of shipwrecks in YYYY (current + prior years)
+      2) Wikidata items modified recently
+      3) Wikidata items with recent sinking dates
+      4) Optional CSV/JSON drops in data/incoming/
+    """
+    if discover_wikipedia_years is None:
+        print("wikipedia discovery module unavailable", file=sys.stderr)
+        return 2
+
+    now = datetime.now(timezone.utc)
+    years = [now.year - i for i in range(max(1, int(args.years)))]
+    years = sorted(set(years), reverse=True)
+
+    all_rows: list[dict[str, Any]] = []
+    print(f"auto: wikipedia years={years}")
+    wiki_rows = discover_wikipedia_years(
+        years,
+        geocode=not args.skip_geocode,
+        max_geocode=int(args.max_geocode),
+    )
+    print(f"auto: wikipedia geocoded={len(wiki_rows)}")
+    all_rows.extend(wiki_rows)
+
+    since = args.since or (now - timedelta(days=int(args.lookback_days))).strftime("%Y-%m-%d")
+    print(f"auto: wikidata modified since={since}")
+    try:
+        wd_mod = fetch_wikidata(since, int(args.limit))
+        print(f"auto: wikidata modified={len(wd_mod)}")
+        all_rows.extend(wd_mod)
+    except Exception as exc:
+        print(f"auto: wikidata modified failed: {exc}")
+
+    print(f"auto: wikidata sinking-date since={since}")
+    wd_when = fetch_wikidata_by_sinking_date(since, int(args.limit))
+    print(f"auto: wikidata sinking-date={len(wd_when)}")
+    all_rows.extend(wd_when)
+
+    if not args.skip_incoming:
+        incoming_dir = ROOT / "data" / "incoming"
+        if incoming_dir.exists():
+            for path in sorted(incoming_dir.iterdir()):
+                if not path.is_file() or path.name.startswith("."):
+                    continue
+                if path.suffix.lower() == ".csv":
+                    print(f"auto: incoming csv {path.name}")
+                    all_rows.extend(read_csv(path))
+                elif path.suffix.lower() == ".json":
+                    print(f"auto: incoming json {path.name}")
+                    all_rows.extend(read_json(path))
+
+    before = len(run_node_load())
+    code = apply_and_maybe_write(
+        all_rows, dry_run=args.dry_run, strict_name_dedupe=not args.allow_name_dupes
+    )
+    after = before if args.dry_run else len(run_node_load())
+
+    state = load_state()
+    state["auto_last_run"] = now.isoformat()
+    state["auto_years"] = years
+    state["auto_since"] = since
+    state["auto_candidates"] = len(all_rows)
+    state["auto_catalogue_before"] = before
+    state["auto_catalogue_after"] = after
+    state["auto_dry_run"] = bool(args.dry_run)
+    if not args.dry_run:
+        save_state(state)
+    else:
+        # Still persist geocode cache via wikipedia module; keep state informative on stdout.
+        print(json.dumps({k: state[k] for k in state if k.startswith("auto_")}, indent=2))
+    return code
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(description="Ingest maritime incidents into data/incidents.js")
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -544,6 +677,20 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--limit", type=int, default=200, help="Max SPARQL rows")
     add_common(sp)
     sp.set_defaults(func=cmd_from_wikidata)
+
+    sp = sub.add_parser(
+        "auto",
+        help="Discover new wrecks from Wikipedia year lists + Wikidata and merge into the catalogue",
+    )
+    sp.add_argument("--years", type=int, default=2, help="Include current year and N-1 prior years")
+    sp.add_argument("--lookback-days", type=int, default=45, help="Wikidata lookback window")
+    sp.add_argument("--since", default="", help="Override Wikidata since date (YYYY-MM-DD)")
+    sp.add_argument("--limit", type=int, default=300, help="Max Wikidata rows per query")
+    sp.add_argument("--max-geocode", type=int, default=150, help="Max Nominatim lookups per run")
+    sp.add_argument("--skip-geocode", action="store_true", help="Skip Nominatim geocoding")
+    sp.add_argument("--skip-incoming", action="store_true", help="Ignore data/incoming drops")
+    add_common(sp)
+    sp.set_defaults(func=cmd_auto)
 
     sp = sub.add_parser("from-csv", help="Import incidents from a CSV file")
     sp.add_argument("path")

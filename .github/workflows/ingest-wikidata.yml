@@ -1,5 +1,8 @@
 name: Ingest Wikidata shipwrecks
 
+# Kept as a lighter weekly Wikidata-only job. Prefer the daily
+# auto-ingest-new-wrecks workflow for full discovery.
+
 on:
   schedule:
     # Weekly Monday 06:00 UTC

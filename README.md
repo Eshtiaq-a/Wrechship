@@ -71,23 +71,42 @@ Open [http://localhost:8080](http://localhost:8080).
 └── docs/images/            # README screenshots
 ```
 
-## Catalogue ingest
+## Automatic future-wreck pipeline
 
-```bash
-# Validate
-python3 scripts/ingest_incidents.py validate
+New wrecks are discovered daily and proposed as a pull request (nothing merges to `main` without review).
 
-# Import a CSV
-python3 scripts/ingest_incidents.py from-csv samples/incidents.example.csv --dry-run
-
-# Pull recent Wikidata shipwrecks
-python3 scripts/ingest_incidents.py from-wikidata --since 2025-01-01 --dry-run
-
-# Regenerate SEO wreck pages + sitemap
-python3 scripts/generate_wreck_pages.py
+```text
+Wikipedia year lists ─┐
+Wikidata (modified +  ├─► normalize/dedupe/geocode ─► data/incidents.js ─► PR
+  sinking dates)     ─┤
+data/incoming/ drops ─┘
 ```
 
-Drop files into `data/incoming/` and run `from-incoming` when batching imports. The weekly GitHub Action opens a **pull request** for Wikidata updates — review before merge.
+```bash
+# Preview what would be added
+python3 scripts/ingest_incidents.py auto --dry-run
+
+# Write new records into the catalogue
+python3 scripts/ingest_incidents.py auto
+
+# Validate
+python3 scripts/ingest_incidents.py validate
+```
+
+| Piece | Role |
+| --- | --- |
+| `scripts/wikipedia_shipwrecks.py` | Parses Wikipedia *List of shipwrecks in YYYY*, extracts facts, geocodes places via Nominatim |
+| `scripts/ingest_incidents.py auto` | Runs Wikipedia + Wikidata + incoming drops, merges safely |
+| `.github/workflows/auto-ingest-new-wrecks.yml` | Daily 05:15 UTC job → opens a review PR |
+| `data/geocode_cache.json` | Cached place → lat/lon lookups |
+
+Manual imports still work:
+
+```bash
+python3 scripts/ingest_incidents.py from-csv samples/incidents.example.csv --dry-run
+python3 scripts/ingest_incidents.py from-wikidata --since 2025-01-01 --dry-run
+python3 scripts/generate_wreck_pages.py
+```
 
 ## License
 
