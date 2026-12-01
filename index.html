@@ -1064,6 +1064,69 @@
       font-size: 10px;
     }
 
+    /* multi-wreck picker for overlapping / stacked markers */
+    #clusterPicker {
+      position: fixed;
+      z-index: 60;
+      min-width: 220px;
+      max-width: min(320px, 86vw);
+      max-height: min(340px, 55vh);
+      overflow: auto;
+      background: var(--panel-solid);
+      border: 1px solid var(--line-bright);
+      border-radius: 8px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      padding: 8px 0;
+      display: none;
+    }
+
+    #clusterPicker.open {
+      display: block;
+    }
+
+    #clusterPicker .cp-head {
+      padding: 4px 12px 8px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 4px;
+    }
+
+    #clusterPicker button.cp-item {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 0;
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 13px;
+      padding: 8px 12px;
+      cursor: pointer;
+    }
+
+    #clusterPicker button.cp-item:hover,
+    #clusterPicker button.cp-item:focus-visible {
+      background: rgba(45, 212, 191, 0.12);
+      outline: none;
+    }
+
+    #clusterPicker .cp-name {
+      font-weight: 600;
+      display: block;
+    }
+
+    #clusterPicker .cp-meta {
+      display: block;
+      margin-top: 2px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-dim);
+    }
+
     /* timeline scrubber */
     #timelineBottom {
       position: fixed;
@@ -1528,12 +1591,14 @@
       <button id="resetBtn" title="Reset view to default" class="wide">Default</button>
     </div>
 
-    <div id="hint">Drag to rotate · scroll to zoom · click a marker to open its record</div>
+    <div id="hint">Drag to rotate · scroll to zoom · click a marker to open its record · stacked pins open a list</div>
 
     <div id="tooltip">
       <div class="tt-name" id="ttName"></div>
       <div class="tt-year" id="ttYear"></div>
     </div>
+
+    <div id="clusterPicker" role="listbox" aria-label="Overlapping shipwrecks" hidden></div>
 
     <div id="timelineBottom">
       <div id="tlValue">All Years</div>
@@ -2262,6 +2327,7 @@
         overlayEl.classList.add('show');
       }
       function closeDetail(resetToDefault = false) {
+        closeClusterPicker();
         detailEl.classList.remove('open');
         overlayEl.classList.remove('show');
         selectedIncident = null;
@@ -2655,12 +2721,111 @@
       let hoveredSprite = null; // now stores the incident directly
       let hoverSprite = null;
       const tooltip = document.getElementById('tooltip');
+      const clusterPickerEl = document.getElementById('clusterPicker');
+
+      function wreckIdentity(inc) {
+        return String(inc.name || '') + '|' + String(inc.date || '') + '|' + inc.lat + '|' + inc.lon;
+      }
+
+      function collectWrecksAtHits(intersects) {
+        const found = [];
+        const seen = new Set();
+        for (let i = 0; i < intersects.length; i++) {
+          const hit = intersects[i];
+          const list = hit.object && hit.object.userData && hit.object.userData.list;
+          if (!list || hit.index == null) continue;
+          const inc = list[hit.index];
+          if (!inc || !passesFilter(inc)) continue;
+          const id = wreckIdentity(inc);
+          if (seen.has(id)) continue;
+          seen.add(id);
+          found.push(inc);
+        }
+        if (!found.length) return found;
+
+        // Include every visible mate from the same coordinate stack.
+        const primary = found[0];
+        if (primary._stackKey && (primary._stackSize || 1) > 1) {
+          for (let i = 0; i < INCIDENTS_CLEAN.length; i++) {
+            const inc = INCIDENTS_CLEAN[i];
+            if (inc._stackKey !== primary._stackKey || !passesFilter(inc)) continue;
+            const id = wreckIdentity(inc);
+            if (seen.has(id)) continue;
+            seen.add(id);
+            found.push(inc);
+          }
+        }
+        found.sort((a, b) => {
+          const ya = a._year !== -Infinity && a._year != null ? a._year : 0;
+          const yb = b._year !== -Infinity && b._year != null ? b._year : 0;
+          if (ya !== yb) return ya - yb;
+          return String(a.name || '').localeCompare(String(b.name || ''));
+        });
+        return found;
+      }
+
+      function closeClusterPicker() {
+        if (!clusterPickerEl) return;
+        clusterPickerEl.classList.remove('open');
+        clusterPickerEl.hidden = true;
+        clusterPickerEl.innerHTML = '';
+      }
+
+      function openClusterPicker(wrecks, clientX, clientY) {
+        if (!clusterPickerEl || !wrecks.length) return;
+        clusterPickerEl.innerHTML = '';
+        const head = document.createElement('div');
+        head.className = 'cp-head';
+        head.textContent = wrecks.length + ' shipwrecks here — pick one';
+        clusterPickerEl.appendChild(head);
+
+        wrecks.forEach(inc => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'cp-item';
+          btn.setAttribute('role', 'option');
+          const meta = CLASS_META[inc.cls] || CLASS_META.unknown;
+          const year = incidentYear(inc);
+          const nameEl = document.createElement('span');
+          nameEl.className = 'cp-name';
+          nameEl.textContent = inc.name || 'Unknown vessel';
+          const metaEl = document.createElement('span');
+          metaEl.className = 'cp-meta';
+          metaEl.textContent = (year !== null ? year : 'Unknown year') + ' · ' + meta.label;
+          btn.appendChild(nameEl);
+          btn.appendChild(metaEl);
+          btn.addEventListener('click', (ev) => {
+            ev.stopPropagation();
+            closeClusterPicker();
+            selectIncident(inc, true);
+          });
+          clusterPickerEl.appendChild(btn);
+        });
+
+        clusterPickerEl.hidden = false;
+        clusterPickerEl.classList.add('open');
+
+        const pad = 12;
+        const rect = clusterPickerEl.getBoundingClientRect();
+        let left = clientX + pad;
+        let top = clientY + pad;
+        if (left + rect.width > window.innerWidth - 8) left = Math.max(8, clientX - rect.width - pad);
+        if (top + rect.height > window.innerHeight - 8) top = Math.max(8, clientY - rect.height - pad);
+        clusterPickerEl.style.left = left + 'px';
+        clusterPickerEl.style.top = top + 'px';
+      }
 
       function onDown(e) {
         const rect = canvas.getBoundingClientRect();
         mouse.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
         mouse.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
         raycaster.setFromCamera(mouse, camera);
+
+        // Dismiss the multi-wreck picker when the user starts interacting again.
+        if (clusterPickerEl && clusterPickerEl.classList.contains('open')) {
+          const path = typeof e.composedPath === 'function' ? e.composedPath() : [];
+          if (!path.includes(clusterPickerEl)) closeClusterPicker();
+        }
 
         // Check if user clicked on Moon for manual 3D Moon rotation
         if (typeof window.moonMesh !== 'undefined' && window.moonMesh) {
@@ -2728,9 +2893,11 @@
             hoverSprite.visible = true;
             canvas.style.cursor = 'pointer';
 
-            // show tooltip
+            // show tooltip (note stacked mates when several share this spot)
             document.getElementById('ttName').textContent = inc.name;
-            document.getElementById('ttYear').textContent = incidentYear(inc) + ' · ' + CLASS_META[inc.cls].label;
+            const meta = CLASS_META[inc.cls] || CLASS_META.unknown;
+            const stackExtra = (inc._stackSize || 1) > 1 ? ' · ' + inc._stackSize + ' stacked' : '';
+            document.getElementById('ttYear').textContent = incidentYear(inc) + ' · ' + meta.label + stackExtra;
             tooltip.classList.add('show');
           }
           tooltip.style.left = e.clientX + 'px';
@@ -2751,7 +2918,7 @@
           return;
         }
         if (dragging && Math.abs(e.clientX - lastX) < 3 && Math.abs(e.clientY - lastY) < 3) {
-          // Click detection
+          // Click detection — open a picker when several wrecks sit under the cursor
           const rect = canvas.getBoundingClientRect();
           mouse.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
           mouse.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
@@ -2759,9 +2926,16 @@
           const visibleMarkers = markerObjects.filter(s => s.visible);
           const intersects = raycaster.intersectObjects(visibleMarkers);
           if (intersects.length > 0) {
-            const hit = intersects[0];
-            const inc = hit.object.userData.list[hit.index];
-            selectIncident(inc, true);
+            const wrecks = collectWrecksAtHits(intersects);
+            if (wrecks.length > 1) {
+              tooltip.classList.remove('show');
+              openClusterPicker(wrecks, e.clientX, e.clientY);
+            } else if (wrecks.length === 1) {
+              closeClusterPicker();
+              selectIncident(wrecks[0], true);
+            }
+          } else {
+            closeClusterPicker();
           }
         }
         dragging = false;
