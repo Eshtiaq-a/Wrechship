@@ -1,52 +1,99 @@
-wreck-ship
-An open-source historical database, geospatial tracker, and mapping toolkit for documented modern maritime disasters (civilian, military, and cargo wrecks) till  2026.
-currently we have 5649 authentic ship wreck data with exact coordinated .
+# Wreckship
 
-About The Project :
-wreck-ship provides structured, verified, and geospatial data on major shipwrecks across the globe. Designed for maritime historians, developers, researchers, and data visualizers, this project aggregates exact dates, times, geographic coordinates, vessel types, and casualty figures into a clean, queryable format.
-Whether you are building an interactive 3D globe, running temporal spatial queries, or analyzing maritime safety metrics across different historical eras, wreck-ship serves as a unified data source.
+Interactive 3D map and catalogue of documented shipwrecks and major maritime incidents.
 
+**Live site:** [https://www.wreckship.me](https://www.wreckship.me)
 
+![Wreckship 3D map](docs/images/map-desktop.png)
 
-Key Features
-•	Comprehensive Dataset (till 2026)
-Covers over a century of maritime history, including naval warfare losses, passenger liner tragedies, industrial cargo sinkings, and submarine incidents.
-•	Precise Geospatial Coordinates
-Every record contains verified latitude and longitude coordinates for wreck locations or final sinking sites, enabling map integrations (e.g., Leaflet, Mapbox, Deck.gl).
-•	High-Precision Timestamps
-Includes exact dates and local/UTC timestamps of collisions, torpedo impacts, or hull breaches whenever historically documented.
-•	Categorized Vessel Classification
-Filter entries by ship classification:
-•	Military (Battleships, Cruisers, Corvettes, Submarines)
-•	Civilian (Ocean Liners, Cruise Ships, Passenger Ferries)
-•	Cargo (Bulk Carriers, Ore Freighters, Container Ships)
-•	Casualty & Survival Metrics
-Tracks confirmed fatality counts, total passengers/crew aboard, and estimated losses for historical analysis.
-•	JSON & CSV Formats
-Ready-to-use structured data formats for seamless integration into web applications, REST APIs, or Python/Pandas analytical pipelines.
+## What it is
 
-## Incident ingest automation
+Wreckship is a static web app that plots thousands of maritime incidents on a WebGL globe. Visitors can search, filter by vessel class and year, open source-backed records, and browse curated SEO pages for notable wrecks.
 
-Catalogue file: `data/incidents.js`
+| Surface | What you get |
+| --- | --- |
+| `/` | 3D globe, search, filters, incident detail panel |
+| `/wrecks/` | Directory of 200 curated wreck pages |
+| `/wreck/<slug>/` | Per-wreck facts, coordinates, sources, map deep link |
+
+![Notable wrecks directory](docs/images/wrecks-directory.png)
+
+![RMS Titanic wreck page](docs/images/wreck-detail.png)
+
+## Dataset
+
+- **~5,660** incidents shown on the map (curated catalogue + EMODnet-derived records)
+- Fields: name, date, lat/lon, class, casualties, waters, precision, description, sources
+- **200** indexable wreck pages for major incidents
+- Catalogue file: [`data/incidents.js`](data/incidents.js)
+- CSV import template: [`samples/incidents.example.csv`](samples/incidents.example.csv)
+
+Vessel classes: Military, Passenger/Ferry, Submarine, Submersible, Cargo/Merchant, Environmental, Other, Unknown.
+
+## Stack
+
+- Vanilla HTML / CSS / JS (no framework build step)
+- [Three.js](https://threejs.org/) (WebGL globe)
+- Web Worker for catalogue normalize / dedupe (`worker.js`)
+- Netlify / Vercel static hosting
+- Google Analytics 4 + Tag Manager (consent-gated)
+- Optional ingest from Wikidata via Python (`scripts/ingest_incidents.py`)
+
+## Run locally
+
+```bash
+git clone https://github.com/Eshtiaq-a/Wrechship.git
+cd Wrechship
+python3 -m http.server 8080
+```
+
+Open [http://localhost:8080](http://localhost:8080).
+
+## Project layout
+
+```text
+├── index.html              # 3D map app
+├── pages.css               # Shared styles for content pages
+├── analytics.js            # GA4 / GTM (loads after analytics consent)
+├── cookie-consent.js
+├── worker.js               # Incident processing worker
+├── emodnet_data.js         # EMODnet-derived records
+├── data/incidents.js       # Curated catalogue
+├── wrecks/                 # Wreck directory
+├── wreck/<slug>/           # Generated wreck SEO pages
+├── about/ attribution/ contact/ privacy/ cookies/
+├── scripts/
+│   ├── ingest_incidents.py
+│   ├── generate_wreck_pages.py
+│   └── incidents_io.mjs
+├── samples/incidents.example.csv
+├── netlify.toml / _headers
+└── docs/images/            # README screenshots
+```
+
+## Catalogue ingest
 
 ```bash
 # Validate
 python3 scripts/ingest_incidents.py validate
 
-# Import CSV / JSON drops
-python3 scripts/ingest_incidents.py from-incoming --dry-run
-python3 scripts/ingest_incidents.py from-csv samples/incidents.example.csv
+# Import a CSV
+python3 scripts/ingest_incidents.py from-csv samples/incidents.example.csv --dry-run
 
-# Pull recently modified Wikidata shipwrecks
+# Pull recent Wikidata shipwrecks
 python3 scripts/ingest_incidents.py from-wikidata --since 2025-01-01 --dry-run
 
-# Add one record
-python3 scripts/ingest_incidents.py add --name "Vessel" --date 2024-01-01 --lat 1 --lon 2 --desc "Short incident summary here." --src https://example.com
+# Regenerate SEO wreck pages + sitemap
+python3 scripts/generate_wreck_pages.py
 ```
 
-A weekly GitHub Action (`.github/workflows/ingest-wikidata.yml`) can pull Wikidata updates automatically.
+Drop files into `data/incoming/` and run `from-incoming` when batching imports. The weekly GitHub Action opens a **pull request** for Wikidata updates — review before merge.
 
-## Google Search Console
+## License
 
-Do **not** delete `googled1ce53816b48a1c1.html`. Google requires this ownership verification file to remain on the site permanently.
+[MIT](LICENSE)
 
+## Contact
+
+- Product / research: eshtiaqahmad27@gmail.com
+- Technical: eshtiaqahmad14@gmail.com
