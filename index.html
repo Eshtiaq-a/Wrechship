@@ -1754,6 +1754,59 @@
         if (searchTerm && !i.name.toLowerCase().includes(searchTerm)) return false;
         return true;
       }
+
+      /* ============================================================================
+         STACK DETECTION — group wrecks that share nearly the same coordinates
+         so later steps can fan them out / scale / pick among them.
+         ============================================================================ */
+      const STACK_COORD_DECIMALS = 3; // ~100 m grouping tolerance
+      let stackStats = { stackCount: 0, stackedWrecks: 0, uniqueLocations: 0 };
+
+      function stackCoordKey(lat, lon) {
+        return Number(lat).toFixed(STACK_COORD_DECIMALS) + '|' + Number(lon).toFixed(STACK_COORD_DECIMALS);
+      }
+
+      /**
+       * Annotate each incident with stack membership metadata:
+       *   _stackKey, _stackSize, _stackIndex (stable 0..n-1 within the stack)
+       * Returns aggregate stats for debugging / later UI.
+       */
+      function annotateStacks(list) {
+        const groups = new Map();
+        for (let i = 0; i < list.length; i++) {
+          const inc = list[i];
+          const key = stackCoordKey(inc.lat, inc.lon);
+          let bucket = groups.get(key);
+          if (!bucket) {
+            bucket = [];
+            groups.set(key, bucket);
+          }
+          bucket.push(inc);
+        }
+
+        let stackCount = 0;
+        let stackedWrecks = 0;
+        groups.forEach((members, key) => {
+          const size = members.length;
+          if (size > 1) {
+            stackCount += 1;
+            stackedWrecks += size;
+          }
+          members.sort((a, b) => {
+            const ya = a._year !== -Infinity && a._year != null ? a._year : 0;
+            const yb = b._year !== -Infinity && b._year != null ? b._year : 0;
+            if (ya !== yb) return ya - yb;
+            return String(a.name || '').localeCompare(String(b.name || ''));
+          });
+          for (let i = 0; i < members.length; i++) {
+            members[i]._stackKey = key;
+            members[i]._stackSize = size;
+            members[i]._stackIndex = i;
+          }
+        });
+
+        return { stackCount, stackedWrecks, uniqueLocations: groups.size };
+      }
       function fmtCoords(lat, lon) {
         const la = Math.abs(lat).toFixed(4) + "°" + (lat >= 0 ? "N" : "S");
         const lo = Math.abs(lon).toFixed(4) + "°" + (lon >= 0 ? "E" : "W");
@@ -3069,6 +3122,11 @@
       }
 
       function finishBoot() {
+        // Detect near-identical coordinate stacks before the globe/list render.
+        stackStats = annotateStacks(INCIDENTS_CLEAN);
+        if (ALL_INCIDENTS !== INCIDENTS_CLEAN) {
+          annotateStacks(ALL_INCIDENTS);
+        }
         buildChips();
         updateYearUI();
         refreshUI();
