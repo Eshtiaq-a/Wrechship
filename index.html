@@ -1877,8 +1877,9 @@
        * Spiral display offset for stacked wrecks. True lat/lon stay unchanged
        * for the detail panel; only the globe pin is shifted so each wreck shows.
        */
-      const STACK_BASE_RADIUS_DEG = 0.018;
-      const STACK_RING_STEP_DEG = 0.012;
+      // Degrees on the globe — large enough that icons separate at mid zoom.
+      const STACK_BASE_RADIUS_DEG = 0.07;
+      const STACK_RING_STEP_DEG = 0.045;
       const STACK_GOLDEN_ANGLE = 2.399963229728653; // radians
 
       function displayLatLon(inc) {
@@ -1887,8 +1888,10 @@
           return { lat: inc.lat, lon: inc.lon };
         }
         const idx = inc._stackIndex || 0;
-        const ring = Math.floor(idx / 6);
-        const radiusDeg = STACK_BASE_RADIUS_DEG + ring * STACK_RING_STEP_DEG;
+        const ring = Math.floor(idx / 5);
+        // Grow the spiral for bigger stacks so later pins don't pile up.
+        const stackBoost = 1 + Math.min(1.4, (size - 2) * 0.08);
+        const radiusDeg = (STACK_BASE_RADIUS_DEG + ring * STACK_RING_STEP_DEG) * stackBoost;
         const angle = idx * STACK_GOLDEN_ANGLE;
         const cosLat = Math.cos(inc.lat * Math.PI / 180);
         const lonScale = Math.max(0.25, Math.abs(cosLat));
