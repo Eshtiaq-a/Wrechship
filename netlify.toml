@@ -85,3 +85,66 @@
   from = "/attribution.html"
   to = "/attribution"
   status = 301
+
+# BEGIN SEO_ALIAS_REDIRECTS (generated — do not edit by hand)
+[[redirects]]
+  from = "/wreck/dongfang-zhi-xing"
+  to = "/wreck/dong-fang-zhi-xing/"
+  status = 301
+
+[[redirects]]
+  from = "/wreck/dongfang-zhi-xing/"
+  to = "/wreck/dong-fang-zhi-xing/"
+  status = 301
+
+[[redirects]]
+  from = "/wreck/doña-paz"
+  to = "/wreck/dona-paz/"
+  status = 301
+
+[[redirects]]
+  from = "/wreck/doña-paz/"
+  to = "/wreck/dona-paz/"
+  status = 301
+
+[[redirects]]
+  from = "/wreck/do%C3%B1a-paz"
+  to = "/wreck/dona-paz/"
+  status = 301
+
+[[redirects]]
+  from = "/wreck/do%C3%B1a-paz/"
+  to = "/wreck/dona-paz/"
+  status = 301
+
+[[redirects]]
+  from = "/wreck/kursk"
+  to = "/wreck/k-141-kursk/"
+  status = 301
+
+[[redirects]]
+  from = "/wreck/kursk/"
+  to = "/wreck/k-141-kursk/"
+  status = 301
+
+[[redirects]]
+  from = "/wreck/kursk-k-141"
+  to = "/wreck/k-141-kursk/"
+  status = 301
+
+[[redirects]]
+  from = "/wreck/kursk-k-141/"
+  to = "/wreck/k-141-kursk/"
+  status = 301
+
+[[redirects]]
+  from = "/wreck/steuben"
+  to = "/wreck/general-von-steuben/"
+  status = 301
+
+[[redirects]]
+  from = "/wreck/steuben/"
+  to = "/wreck/general-von-steuben/"
+  status = 301
+
+# END SEO_ALIAS_REDIRECTS

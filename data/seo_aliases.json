@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "notes": "Verified same-incident aliases only. Do not add entries from name similarity alone. Inspect dates, coordinates, casualties, and source URLs first.",
+  "groups": [
+    {
+      "id": "dona-paz-1987",
+      "canonical_slug": "dona-paz",
+      "preferred_name": "MV Doña Paz",
+      "match_names": ["MV Doña Paz", "Doña Paz", "Dona Paz"],
+      "redirect_slugs": ["doña-paz"],
+      "rationale": "Same 1987-12-20 Tablas Strait collision with MT Vector; identical casualty figure; Wikipedia entity MV Doña Paz vs list-page ASCII spelling."
+    },
+    {
+      "id": "kursk-2000",
+      "canonical_slug": "k-141-kursk",
+      "preferred_name": "K-141 Kursk",
+      "match_names": ["K-141 Kursk", "Kursk (K-141)", "Kursk"],
+      "redirect_slugs": ["kursk-k-141", "kursk"],
+      "rationale": "Same Barents Sea submarine disaster 2000-08-12; shared Kursk submarine disaster Wikipedia source on richer rows; bare 'Kursk' cargo/Unknown row is a weaker duplicate of the same sinking."
+    },
+    {
+      "id": "steuben-1945",
+      "canonical_slug": "general-von-steuben",
+      "preferred_name": "SS General von Steuben",
+      "match_names": ["SS General von Steuben", "General von Steuben", "Steuben"],
+      "redirect_slugs": ["steuben"],
+      "rationale": "Same 1945-02-10 Baltic sinking by S-13; dedicated Wikipedia page vs shortened list-name aliases."
+    },
+    {
+      "id": "dong-fang-zhi-xing-2015",
+      "canonical_slug": "dong-fang-zhi-xing",
+      "preferred_name": "Dong Fang Zhi Xing",
+      "match_names": ["Dong Fang Zhi Xing", "Dongfang zhi Xing", "Dongfang zhi xing"],
+      "redirect_slugs": ["dongfang-zhi-xing"],
+      "rationale": "Same 2015-06-01 Yangtze passenger disaster; spelling/spacing variants and shared casualty count."
+    }
+  ]
+}

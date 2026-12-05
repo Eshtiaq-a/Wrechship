@@ -44,7 +44,7 @@ Baseline for organic discovery work. Static site; no application database.
 | Steuben | catalogue has `SS General von Steuben`, `General von Steuben`, `Steuben` | Same WWII sinking; SEO pages include overlapping aliases. |
 | USS Arizona | two catalogue rows (same Pearl Harbor event; one richer) + unrelated `Arizona 1981` cargo leak | Keep Arizona 1981 distinct; consolidate Pearl Harbor aliases carefully. |
 
-Do **not** merge on name similarity alone. Stage 2 should encode verified alias → canonical redirects only after scoring provenance (sources, dates, coords).
+Do **not** merge on name similarity alone. Stage 2 encodes verified alias → canonical redirects in `data/seo_aliases.json`, regenerates ASCII-folded canonical slugs, writes `noindex` redirect stubs, Netlify `301`s, sitemap exclusion of aliases, and visible “Also known as” on the canonical record.
 
 ## Performance / CWV risks
 

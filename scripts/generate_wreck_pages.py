@@ -13,17 +13,22 @@ import argparse
 import json
 import re
 import subprocess
+import unicodedata
 from datetime import date
 from html import escape
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 IO_JS = ROOT / "scripts" / "incidents_io.mjs"
+ALIAS_FILE = ROOT / "data" / "seo_aliases.json"
+NETLIFY_TOML = ROOT / "netlify.toml"
 WRECK_DIR = ROOT / "wreck"
 WRECKS_INDEX = ROOT / "wrecks" / "index.html"
 SITEMAP = ROOT / "sitemap.xml"
 SITE = "https://www.wreckship.me"
 TODAY = date.today().isoformat()
+ALIAS_REDIRECT_BEGIN = "# BEGIN SEO_ALIAS_REDIRECTS (generated — do not edit by hand)"
+ALIAS_REDIRECT_END = "# END SEO_ALIAS_REDIRECTS"
 
 PREFIX_RE = re.compile(
     r"^(rms|ss|mv|ms|mts|mtv|uss|hms|hmcs|hmnas|rfa|ins|pns|ijn|sms|ssv|sv|rv)\s+",
@@ -34,7 +39,7 @@ FAMOUS = re.compile(
     r"thistlegorm|costa\s*concordia|estonia|kursk|bismarck|hood|arizona|yamato|"
     r"britannic|carpathia|dona\s*paz|doña\s*paz|lancastria|cap\s*arcona|goya|"
     r"general\s*von\s*steuben|mary\s*rose|vasa|andrea\s*doria|ocean\s*osprey|"
-    r"exxon\s*valdez|deepwater|halifax\s*explosion",
+    r"exxon\s*valdez|deepwater|halifax\s*explosion|dong\s*fang",
     re.I,
 )
 
@@ -59,19 +64,54 @@ def deaths_num(val) -> int:
     return int(m.group(0)) if m else 0
 
 
+def ascii_fold(text: str) -> str:
+    return "".join(
+        ch for ch in unicodedata.normalize("NFKD", text or "") if not unicodedata.combining(ch)
+    )
+
+
 def normalize_name(name: str) -> str:
-    n = PREFIX_RE.sub("", (name or "").strip().lower())
+    n = ascii_fold(PREFIX_RE.sub("", (name or "").strip().lower()))
     n = re.sub(r"[^\w\s\-]", "", n)
     n = re.sub(r"\s+", " ", n).strip()
     return n
 
 
 def slugify(name: str) -> str:
-    n = PREFIX_RE.sub("", (name or "").strip().lower())
+    n = ascii_fold(PREFIX_RE.sub("", (name or "").strip().lower()))
     n = re.sub(r"[^\w\s\-]", "", n)
     n = re.sub(r"[\s_]+", "-", n).strip("-")
     n = re.sub(r"-{2,}", "-", n)
     return n[:80] or "wreck"
+
+
+def load_alias_config() -> dict:
+    if not ALIAS_FILE.exists():
+        return {"groups": []}
+    return json.loads(ALIAS_FILE.read_text(encoding="utf-8"))
+
+
+def build_alias_indexes(cfg: dict) -> tuple[dict[str, dict], dict[str, str]]:
+    """Map normalize_name → group, and redirect_slug → canonical_slug."""
+    by_name: dict[str, dict] = {}
+    redirect_to: dict[str, str] = {}
+    for group in cfg.get("groups") or []:
+        canonical = str(group.get("canonical_slug") or "").strip()
+        if not canonical:
+            continue
+        for raw in group.get("match_names") or []:
+            key = normalize_name(str(raw))
+            if key:
+                by_name[key] = group
+        for slug in group.get("redirect_slugs") or []:
+            s = str(slug).strip()
+            if s and s != canonical:
+                redirect_to[s] = canonical
+                # Also map percent-encoded unicode forms via ascii fold of slug path
+                folded = slugify(s.replace("-", " "))
+                if folded and folded != canonical:
+                    redirect_to[folded] = canonical
+    return by_name, redirect_to
 
 
 def score(rec: dict) -> float:
@@ -97,8 +137,14 @@ def score(rec: dict) -> float:
     return s
 
 
-def pick_top(records: list[dict], limit: int) -> list[dict]:
+def pick_top(
+    records: list[dict],
+    limit: int,
+    alias_by_name: dict[str, dict] | None = None,
+) -> list[dict]:
+    alias_by_name = alias_by_name or {}
     best: dict[str, dict] = {}
+    alias_names: dict[str, set[str]] = {}
     for rec in records:
         name = str(rec.get("name") or "").strip()
         if not name or name.lower() in {"unknown", "n/a", "ship"}:
@@ -110,14 +156,30 @@ def pick_top(records: list[dict], limit: int) -> list[dict]:
             continue
         if not (-90 <= lat <= 90 and -180 <= lon <= 180):
             continue
-        key = normalize_name(name)
-        if not key:
+        nkey = normalize_name(name)
+        if not nkey:
             continue
+        group = alias_by_name.get(nkey)
+        key = f"alias:{group['id']}" if group else nkey
         cand = dict(rec)
         cand["_score"] = score(cand)
+        if group:
+            cand["_alias_group"] = group
+            if group.get("preferred_name"):
+                # Prefer the human-facing canonical name when this row wins.
+                cand["_preferred_name"] = str(group["preferred_name"])
+            alias_names.setdefault(key, set()).add(name)
+            if group.get("preferred_name"):
+                alias_names[key].add(str(group["preferred_name"]))
         prev = best.get(key)
         if not prev or cand["_score"] > prev["_score"]:
+            # Preserve accumulated alias names across replacements.
+            if prev and prev.get("_alias_names"):
+                cand["_alias_names"] = set(prev["_alias_names"])
             best[key] = cand
+        if key in alias_names:
+            best[key].setdefault("_alias_names", set()).update(alias_names[key])
+            best[key]["_alias_names"].add(name)
     ranked = sorted(best.values(), key=lambda r: r["_score"], reverse=True)
     return ranked[:limit]
 
@@ -146,7 +208,7 @@ def cls_label(cls: str) -> str:
 
 
 def page_html(rec: dict, slug: str) -> str:
-    name = str(rec["name"])
+    name = str(rec.get("_preferred_name") or rec["name"])
     event_date = str(rec.get("date") or "Unknown")
     sea = str(rec.get("sea") or "international waters")
     desc = str(rec.get("desc") or "").strip()
@@ -157,6 +219,22 @@ def page_html(rec: dict, slug: str) -> str:
     lon = float(rec["lon"])
     src = rec.get("src") if isinstance(rec.get("src"), list) else []
     src = [str(s) for s in src if s]
+
+    aliases = sorted(
+        {
+            str(a).strip()
+            for a in (rec.get("_alias_names") or [])
+            if str(a).strip() and str(a).strip().casefold() != name.strip().casefold()
+        },
+        key=lambda s: s.lower(),
+    )
+    aliases_html = ""
+    if aliases:
+        aliases_html = (
+            "<p><strong>Also known as:</strong> "
+            + ", ".join(escape(a) for a in aliases)
+            + "</p>"
+        )
 
     title = f"{name} Shipwreck — Date, Location & Casualties | Wreckship"
     description = (
@@ -293,6 +371,7 @@ def page_html(rec: dict, slug: str) -> str:
       <p class="subtitle"><a href="/wrecks/">Notable wrecks</a> / {escape(name)}</p>
       <h1>{escape(name)}</h1>
       <div class="subtitle">{escape(cls)} · {escape(event_date)}</div>
+      {aliases_html}
 
       <p>{escape(desc)}</p>
 
@@ -332,6 +411,70 @@ def page_html(rec: dict, slug: str) -> str:
 </body>
 </html>
 """
+
+
+def redirect_page_html(canonical_slug: str, display_name: str) -> str:
+    target = f"/wreck/{canonical_slug}/"
+    abs_canon = f"{SITE}{target}"
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Redirecting to {escape(display_name)} | Wreckship</title>
+  <link rel="canonical" href="{abs_canon}">
+  <meta name="robots" content="noindex,follow">
+  <meta http-equiv="refresh" content="0;url={escape(target)}">
+  <script>location.replace({json.dumps(target)});</script>
+</head>
+<body>
+  <p>This record is filed under <a href="{escape(target)}">{escape(display_name)}</a>.</p>
+</body>
+</html>
+"""
+
+
+def write_netlify_alias_redirects(redirect_map: dict[str, str]) -> None:
+    """Replace the generated alias redirect block inside netlify.toml."""
+    block_lines = [ALIAS_REDIRECT_BEGIN]
+    for src, dest in sorted(redirect_map.items()):
+        if src == dest:
+            continue
+        block_lines.append("[[redirects]]")
+        block_lines.append(f'  from = "/wreck/{src}"')
+        block_lines.append(f'  to = "/wreck/{dest}/"')
+        block_lines.append("  status = 301")
+        block_lines.append("")
+        block_lines.append("[[redirects]]")
+        block_lines.append(f'  from = "/wreck/{src}/"')
+        block_lines.append(f'  to = "/wreck/{dest}/"')
+        block_lines.append("  status = 301")
+        block_lines.append("")
+        # Percent-encoded form for Unicode path segments (e.g. doña-paz)
+        from urllib.parse import quote
+
+        enc = quote(src, safe="-")
+        if enc != src:
+            block_lines.append("[[redirects]]")
+            block_lines.append(f'  from = "/wreck/{enc}"')
+            block_lines.append(f'  to = "/wreck/{dest}/"')
+            block_lines.append("  status = 301")
+            block_lines.append("")
+            block_lines.append("[[redirects]]")
+            block_lines.append(f'  from = "/wreck/{enc}/"')
+            block_lines.append(f'  to = "/wreck/{dest}/"')
+            block_lines.append("  status = 301")
+            block_lines.append("")
+    block_lines.append(ALIAS_REDIRECT_END)
+    block = "\n".join(block_lines) + "\n"
+
+    text = NETLIFY_TOML.read_text(encoding="utf-8") if NETLIFY_TOML.exists() else ""
+    if ALIAS_REDIRECT_BEGIN in text and ALIAS_REDIRECT_END in text:
+        pre = text.split(ALIAS_REDIRECT_BEGIN, 1)[0].rstrip() + "\n\n"
+        post = text.split(ALIAS_REDIRECT_END, 1)[1].lstrip("\n")
+        NETLIFY_TOML.write_text(pre + block + post, encoding="utf-8")
+    else:
+        NETLIFY_TOML.write_text(text.rstrip() + "\n\n" + block, encoding="utf-8")
 
 
 def index_html(pages: list[tuple[str, dict]]) -> str:
@@ -480,8 +623,11 @@ def main() -> int:
     parser.add_argument("--limit", type=int, default=200)
     args = parser.parse_args()
 
+    alias_cfg = load_alias_config()
+    alias_by_name, redirect_to = build_alias_indexes(alias_cfg)
+
     records = load_incidents()
-    top = pick_top(records, args.limit)
+    top = pick_top(records, args.limit, alias_by_name=alias_by_name)
 
     # Clean previous generated wreck pages (keep folder)
     if WRECK_DIR.exists():
@@ -501,7 +647,9 @@ def main() -> int:
     used_slugs: set[str] = set()
     pages: list[tuple[str, dict]] = []
     for rec in top:
-        base = slugify(str(rec["name"]))
+        group = rec.get("_alias_group") or {}
+        forced = str(group.get("canonical_slug") or "").strip()
+        base = forced or slugify(str(rec.get("_preferred_name") or rec["name"]))
         slug = base
         i = 2
         while slug in used_slugs:
@@ -513,9 +661,37 @@ def main() -> int:
         (out_dir / "index.html").write_text(page_html(rec, slug), encoding="utf-8")
         pages.append((slug, rec))
 
+        # Static redirect stubs for verified alias slugs (works without Netlify).
+        for alias_slug in group.get("redirect_slugs") or []:
+            a = str(alias_slug).strip()
+            if not a or a == slug or a in used_slugs:
+                continue
+            used_slugs.add(a)
+            redirect_to[a] = slug
+            alias_dir = WRECK_DIR / a
+            alias_dir.mkdir(parents=True, exist_ok=True)
+            display = str(rec.get("_preferred_name") or rec["name"])
+            (alias_dir / "index.html").write_text(
+                redirect_page_html(slug, display), encoding="utf-8"
+            )
+
+    # Ensure config-level redirects are recorded even if not selected in top-N.
+    for group in alias_cfg.get("groups") or []:
+        canonical = str(group.get("canonical_slug") or "").strip()
+        if not canonical:
+            continue
+        for alias_slug in group.get("redirect_slugs") or []:
+            a = str(alias_slug).strip()
+            if a and a != canonical:
+                redirect_to[a] = canonical
+
     WRECKS_INDEX.write_text(index_html(pages), encoding="utf-8")
     write_sitemap([slug for slug, _ in pages])
-    print(f"generated {len(pages)} wreck pages + /wrecks/ + sitemap.xml")
+    write_netlify_alias_redirects(redirect_to)
+    print(
+        f"generated {len(pages)} wreck pages + /wrecks/ + sitemap.xml + "
+        f"{len(redirect_to)} alias redirects"
+    )
     return 0
 
 

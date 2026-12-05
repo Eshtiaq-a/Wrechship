@@ -101,8 +101,18 @@ function count(re, text, flags = 'g') {
     return fs.statSync(path.join(wreckRoot, d)).isDirectory() &&
       fs.existsSync(path.join(wreckRoot, d, 'index.html'));
   });
-  if (dirs.length === 200) ok(`exactly 200 wreck SEO pages (${dirs.length})`);
-  else fail(`expected 200 wreck pages, found ${dirs.length}`);
+
+  const indexable = [];
+  const redirects = [];
+  for (const slug of dirs) {
+    const html = read(path.join('wreck', slug, 'index.html'));
+    if (/name="robots" content="noindex/i.test(html)) redirects.push(slug);
+    else indexable.push(slug);
+  }
+
+  if (indexable.length === 200) ok(`exactly 200 indexable wreck SEO pages (${indexable.length})`);
+  else fail(`expected 200 indexable wreck pages, found ${indexable.length}`);
+  if (redirects.length) ok(`${redirects.length} alias redirect stubs are noindex`);
 
   const titles = new Map();
   let missingCanon = 0;
@@ -111,18 +121,14 @@ function count(re, text, flags = 'g') {
   let hasRelated = 0;
   let multiCanon = 0;
 
-  for (const slug of dirs) {
+  for (const slug of indexable) {
     const html = read(path.join('wreck', slug, 'index.html'));
     const canons = [...html.matchAll(/<link rel="canonical" href="([^"]+)"/g)].map((m) => m[1]);
     if (canons.length !== 1) multiCanon += 1;
     const expected = `${SITE}/wreck/${slug}/`;
-    // Unicode slugs are stored as folder names; canonical should match folder.
-    if (!canons[0] || decodeURI(canons[0]) !== decodeURI(expected) && canons[0] !== expected) {
-      // Allow percent-encoded ñ etc.
-      const decodedCanon = canons[0] ? decodeURI(canons[0]) : '';
-      const decodedExpected = decodeURI(expected);
-      if (decodedCanon !== decodedExpected) missingCanon += 1;
-    }
+    const decodedCanon = canons[0] ? decodeURI(canons[0]) : '';
+    const decodedExpected = decodeURI(expected);
+    if (decodedCanon !== decodedExpected) missingCanon += 1;
     const title = extract('<title>(.*?)</title>', html) || '';
     titles.set(title, (titles.get(title) || 0) + 1);
     if (html.includes('og:image') && html.includes('favicon.png')) faviconOg += 1;
@@ -130,34 +136,59 @@ function count(re, text, flags = 'g') {
     if (/Related incidents/i.test(html)) hasRelated += 1;
   }
 
-  if (!missingCanon) ok('all wreck pages have matching self-canonical');
+  // Redirect stubs must point canonical at the target record, not themselves.
+  let badRedirectCanon = 0;
+  for (const slug of redirects) {
+    const html = read(path.join('wreck', slug, 'index.html'));
+    const canon = extract('<link rel="canonical" href="([^"]+)"', html) || '';
+    if (!canon.startsWith(`${SITE}/wreck/`) || decodeURI(canon) === decodeURI(`${SITE}/wreck/${slug}/`)) {
+      badRedirectCanon += 1;
+    }
+  }
+  if (redirects.length && !badRedirectCanon) ok('alias stubs canonicalise to the target record');
+  else if (badRedirectCanon) fail(`${badRedirectCanon} alias stubs have wrong canonical`);
+
+  if (!missingCanon) ok('all indexable wreck pages have matching self-canonical');
   else fail(`${missingCanon} wreck pages with missing/mismatched canonical`);
-  if (!multiCanon) ok('one canonical link per wreck page');
+  if (!multiCanon) ok('one canonical link per indexable wreck page');
   else fail(`${multiCanon} wreck pages with multiple canonical tags`);
 
   const dupTitles = [...titles.entries()].filter(([, n]) => n > 1);
-  if (!dupTitles.length) ok('wreck page titles are unique');
+  if (!dupTitles.length) ok('indexable wreck page titles are unique');
   else fail(`duplicate titles: ${dupTitles.slice(0, 3).map(([t]) => t).join(' | ')}`);
 
-  if (faviconOg === dirs.length) gap('all wreck OG images use favicon.png');
+  if (faviconOg === indexable.length) gap('all wreck OG images use favicon.png');
   if (!hasBreadcrumb) gap('no wreck pages expose BreadcrumbList JSON-LD');
   if (!hasRelated) gap('no wreck pages expose Related incidents module');
 }
 
-// --- alias candidates present (document only) ---
+// --- verified aliases ---
 {
-  const aliasPairs = [
-    ['wreck/doña-paz/index.html', 'wreck/dona-paz/index.html'],
-    ['wreck/k-141-kursk/index.html', 'wreck/kursk-k-141/index.html'],
+  const aliasCfg = JSON.parse(read('data/seo_aliases.json'));
+  if ((aliasCfg.groups || []).length >= 4) ok(`seo_aliases.json has ${aliasCfg.groups.length} verified groups`);
+  else fail('seo_aliases.json missing verified groups');
+
+  // Former duplicate pairs should not both be indexable.
+  const pairs = [
+    ['doña-paz', 'dona-paz'],
+    ['kursk-k-141', 'k-141-kursk'],
+    ['kursk', 'k-141-kursk'],
+    ['steuben', 'general-von-steuben'],
+    ['dongfang-zhi-xing', 'dong-fang-zhi-xing'],
   ];
-  for (const [a, b] of aliasPairs) {
-    if (exists(a) && exists(b)) {
-      gap(`duplicate SEO pages both live: ${a} and ${b} (stage 2 canonicalization)`);
-    }
+  for (const [alias, canon] of pairs) {
+    const aliasHtml = exists(`wreck/${alias}/index.html`) ? read(`wreck/${alias}/index.html`) : '';
+    const canonHtml = exists(`wreck/${canon}/index.html`) ? read(`wreck/${canon}/index.html`) : '';
+    if (!canonHtml) fail(`missing canonical page wreck/${canon}/`);
+    else if (/noindex/i.test(canonHtml)) fail(`canonical wreck/${canon}/ is noindex`);
+    if (aliasHtml && !/noindex/i.test(aliasHtml)) fail(`alias wreck/${alias}/ is still indexable`);
+    else if (aliasHtml) ok(`alias wreck/${alias}/ is noindex → ${canon}`);
   }
-  if (exists('wreck/kursk/index.html')) {
-    gap('wreck/kursk/ exists alongside K-141 Kursk pages — verify misclassified duplicate in stage 2');
-  }
+
+  const toml = read('netlify.toml');
+  if (toml.includes('BEGIN SEO_ALIAS_REDIRECTS')) ok('netlify.toml contains generated alias redirect block');
+  else fail('netlify.toml missing SEO alias redirect block');
+
   if (!exists('404.html')) gap('no custom 404.html');
 }
 
