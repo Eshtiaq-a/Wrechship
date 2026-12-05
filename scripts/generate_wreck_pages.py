@@ -510,12 +510,14 @@ def page_html(
   <meta property="og:url" content="{canonical}">
   <meta property="og:title" content="{escape(title)}">
   <meta property="og:description" content="{escape(description)}">
-  <meta property="og:image" content="{SITE}/favicon.png">
-  <meta property="og:image:alt" content="Wreckship — shipwrecks and maritime incidents map">
+  <meta property="og:image" content="{SITE}/assets/social/wrecks/{slug}.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{escape(name)} — Wreckship historical shipwreck record">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{escape(title)}">
   <meta name="twitter:description" content="{escape(description)}">
-  <meta name="twitter:image" content="{SITE}/favicon.png">
+  <meta name="twitter:image" content="{SITE}/assets/social/wrecks/{slug}.png">
   <link rel="icon" type="image/png" href="/favicon.png">
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -551,7 +553,7 @@ def page_html(
   <script defer src="/analytics.js"></script>
 {json_ld}
 </head>
-<body>
+<body data-page-type="record" data-record-slug="{escape(slug)}" data-record-category="{escape(normalize_cls(str(rec.get('cls') or '')))}">
   <a href="#main-content" class="skip-link">Skip to main content</a>
   <header class="site-header">
     <div class="brand-group">
@@ -603,7 +605,10 @@ def page_html(
       <p><strong>Waters:</strong> {escape(sea)}</p>
       <p><strong>Catalogue coordinates:</strong> {escape(lat_disp)}, {escape(lon_disp)} — educational placement only; not for navigation or dive planning.</p>
 
-      <p><a class="consent-btn consent-btn-primary" href="{map_link}">Explore on the 3D map</a></p>
+      <p class="record-actions">
+        <a class="consent-btn consent-btn-primary" id="mapOpenFromRecord" href="{map_link}">Explore on the 3D map</a>
+        <button type="button" class="consent-btn consent-btn-secondary" id="shareRecordBtn" data-share-title="{escape(name)}" data-share-url="{canonical}">Share this record</button>
+      </p>
 
       {sources_html}
 
@@ -621,6 +626,7 @@ def page_html(
       <ul class="footer-nav">
         <li><a href="/">Home</a></li>
         <li><a href="/wrecks/">Wrecks</a></li>
+        <li><a href="/explore/">Explore</a></li>
         <li><a href="/about/">About</a></li>
         <li><a href="/attribution/">Attribution</a></li>
         <li><a href="/privacy/">Privacy Policy</a></li>
@@ -629,6 +635,50 @@ def page_html(
     </nav>
     <div class="footer-copy">&copy; {date.today().year} Wreckship. All rights reserved.</div>
   </footer>
+  <script>
+    (function () {{
+      if (window.WreckshipAnalytics && typeof window.WreckshipAnalytics.track === 'function') {{
+        window.WreckshipAnalytics.track('record_view', {{
+          record_slug: document.body.getAttribute('data-record-slug') || '',
+          category: document.body.getAttribute('data-record-category') || '',
+          template_version: 'record-v2'
+        }});
+      }}
+      var mapBtn = document.getElementById('mapOpenFromRecord');
+      if (mapBtn) {{
+        mapBtn.addEventListener('click', function () {{
+          if (window.WreckshipAnalytics) {{
+            window.WreckshipAnalytics.track('map_open_from_record', {{
+              record_slug: document.body.getAttribute('data-record-slug') || '',
+              category: document.body.getAttribute('data-record-category') || ''
+            }});
+          }}
+        }});
+      }}
+      var shareBtn = document.getElementById('shareRecordBtn');
+      if (shareBtn) {{
+        shareBtn.addEventListener('click', async function () {{
+          var title = shareBtn.getAttribute('data-share-title') || document.title;
+          var url = shareBtn.getAttribute('data-share-url') || window.location.href;
+          if (window.WreckshipAnalytics) {{
+            window.WreckshipAnalytics.track('share_initiated', {{
+              record_slug: document.body.getAttribute('data-record-slug') || '',
+              method: (navigator.share ? 'native' : 'copy')
+            }});
+          }}
+          try {{
+            if (navigator.share) {{
+              await navigator.share({{ title: title, url: url }});
+            }} else if (navigator.clipboard && navigator.clipboard.writeText) {{
+              await navigator.clipboard.writeText(url);
+              shareBtn.textContent = 'Link copied';
+              setTimeout(function () {{ shareBtn.textContent = 'Share this record'; }}, 1600);
+            }}
+          }} catch (err) {{ /* user cancelled or clipboard blocked */ }}
+        }});
+      }}
+    }})();
+  </script>
 </body>
 </html>
 """
@@ -725,11 +775,14 @@ def index_html(pages: list[tuple[str, dict]]) -> str:
   <meta property="og:url" content="{canonical}">
   <meta property="og:title" content="{title}">
   <meta property="og:description" content="{description}">
-  <meta property="og:image" content="{SITE}/favicon.png">
+  <meta property="og:image" content="{SITE}/assets/social/og-wrecks.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Wreckship notable shipwrecks directory">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{title}">
   <meta name="twitter:description" content="{description}">
-  <meta name="twitter:image" content="{SITE}/favicon.png">
+  <meta name="twitter:image" content="{SITE}/assets/social/og-wrecks.png">
   <link rel="icon" type="image/png" href="/favicon.png">
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -769,7 +822,7 @@ def index_html(pages: list[tuple[str, dict]]) -> str:
   }}
   </script>
 </head>
-<body>
+<body data-page-type="directory">
   <a href="#main-content" class="skip-link">Skip to main content</a>
   <header class="site-header">
     <div class="brand-group">
@@ -820,6 +873,18 @@ def index_html(pages: list[tuple[str, dict]]) -> str:
     </nav>
     <div class="footer-copy">&copy; {date.today().year} Wreckship. All rights reserved.</div>
   </footer>
+  <script>
+    document.addEventListener('click', function (ev) {{
+      var a = ev.target && ev.target.closest ? ev.target.closest('a[href^="/wreck/"]') : null;
+      if (!a || !window.WreckshipAnalytics) return;
+      var href = a.getAttribute('href') || '';
+      var m = href.match(/^\\/wreck\\/([^\\/]+)\\/?/);
+      window.WreckshipAnalytics.track('directory_to_record_click', {{
+        record_slug: m ? m[1] : '',
+        referral_class: 'wrecks_directory'
+      }});
+    }});
+  </script>
 </body>
 </html>
 """
@@ -955,12 +1020,14 @@ def collection_page_html(spec: dict, members: list[tuple[str, dict]]) -> str:
   <meta property="og:url" content="{canonical}">
   <meta property="og:title" content="{escape(title)}">
   <meta property="og:description" content="{escape(description)}">
-  <meta property="og:image" content="{SITE}/favicon.png">
-  <meta property="og:image:alt" content="Wreckship — shipwrecks and maritime incidents map">
+  <meta property="og:image" content="{SITE}/assets/social/og-explore.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Wreckship explore maritime history collections">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{escape(title)}">
   <meta name="twitter:description" content="{escape(description)}">
-  <meta name="twitter:image" content="{SITE}/favicon.png">
+  <meta name="twitter:image" content="{SITE}/assets/social/og-explore.png">
   <link rel="icon" type="image/png" href="/favicon.png">
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -998,7 +1065,7 @@ def collection_page_html(spec: dict, members: list[tuple[str, dict]]) -> str:
   }}
   </script>
 </head>
-<body>
+<body data-page-type="collection" data-collection-slug="{escape(slug)}">
   <a href="#main-content" class="skip-link">Skip to main content</a>
   <header class="site-header">
     <div class="brand-group">
@@ -1076,11 +1143,14 @@ def explore_index_html(published: list[dict]) -> str:
   <meta property="og:url" content="{canonical}">
   <meta property="og:title" content="{title}">
   <meta property="og:description" content="{description}">
-  <meta property="og:image" content="{SITE}/favicon.png">
+  <meta property="og:image" content="{SITE}/assets/social/og-explore.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Wreckship explore maritime history">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{title}">
   <meta name="twitter:description" content="{description}">
-  <meta name="twitter:image" content="{SITE}/favicon.png">
+  <meta name="twitter:image" content="{SITE}/assets/social/og-explore.png">
   <link rel="icon" type="image/png" href="/favicon.png">
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -1115,7 +1185,7 @@ def explore_index_html(published: list[dict]) -> str:
   }}
   </script>
 </head>
-<body>
+<body data-page-type="explore">
   <a href="#main-content" class="skip-link">Skip to main content</a>
   <header class="site-header">
     <div class="brand-group">

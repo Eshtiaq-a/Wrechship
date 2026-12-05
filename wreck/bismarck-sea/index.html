@@ -13,12 +13,14 @@
   <meta property="og:url" content="https://www.wreckship.me/wreck/bismarck-sea/">
   <meta property="og:title" content="USS Bismarck Sea Shipwreck — Date, Location &amp; Casualties | Wreckship">
   <meta property="og:description" content="USS Bismarck Sea maritime incident (21 February 1945). Location: Philippine Sea. Casualties: Unknown. Explore this wreck on the Wreckship 3D map.">
-  <meta property="og:image" content="https://www.wreckship.me/favicon.png">
-  <meta property="og:image:alt" content="Wreckship — shipwrecks and maritime incidents map">
+  <meta property="og:image" content="https://www.wreckship.me/assets/social/wrecks/bismarck-sea.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="USS Bismarck Sea — Wreckship historical shipwreck record">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="USS Bismarck Sea Shipwreck — Date, Location &amp; Casualties | Wreckship">
   <meta name="twitter:description" content="USS Bismarck Sea maritime incident (21 February 1945). Location: Philippine Sea. Casualties: Unknown. Explore this wreck on the Wreckship 3D map.">
-  <meta name="twitter:image" content="https://www.wreckship.me/favicon.png">
+  <meta name="twitter:image" content="https://www.wreckship.me/assets/social/wrecks/bismarck-sea.png">
   <link rel="icon" type="image/png" href="/favicon.png">
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -106,7 +108,7 @@
   }
   </script>
 </head>
-<body>
+<body data-page-type="record" data-record-slug="bismarck-sea" data-record-category="cargo">
   <a href="#main-content" class="skip-link">Skip to main content</a>
   <header class="site-header">
     <div class="brand-group">
@@ -158,7 +160,10 @@
       <p><strong>Waters:</strong> Philippine Sea</p>
       <p><strong>Catalogue coordinates:</strong> 24.0392, 141.3136 — educational placement only; not for navigation or dive planning.</p>
 
-      <p><a class="consent-btn consent-btn-primary" href="/?wreck=bismarck-sea">Explore on the 3D map</a></p>
+      <p class="record-actions">
+        <a class="consent-btn consent-btn-primary" id="mapOpenFromRecord" href="/?wreck=bismarck-sea">Explore on the 3D map</a>
+        <button type="button" class="consent-btn consent-btn-secondary" id="shareRecordBtn" data-share-title="USS Bismarck Sea" data-share-url="https://www.wreckship.me/wreck/bismarck-sea/">Share this record</button>
+      </p>
 
       <h2>Source provenance</h2>
       <p>No public source links are attached to this catalogue entry yet.</p>
@@ -181,6 +186,7 @@
       <ul class="footer-nav">
         <li><a href="/">Home</a></li>
         <li><a href="/wrecks/">Wrecks</a></li>
+        <li><a href="/explore/">Explore</a></li>
         <li><a href="/about/">About</a></li>
         <li><a href="/attribution/">Attribution</a></li>
         <li><a href="/privacy/">Privacy Policy</a></li>
@@ -189,5 +195,49 @@
     </nav>
     <div class="footer-copy">&copy; 2026 Wreckship. All rights reserved.</div>
   </footer>
+  <script>
+    (function () {
+      if (window.WreckshipAnalytics && typeof window.WreckshipAnalytics.track === 'function') {
+        window.WreckshipAnalytics.track('record_view', {
+          record_slug: document.body.getAttribute('data-record-slug') || '',
+          category: document.body.getAttribute('data-record-category') || '',
+          template_version: 'record-v2'
+        });
+      }
+      var mapBtn = document.getElementById('mapOpenFromRecord');
+      if (mapBtn) {
+        mapBtn.addEventListener('click', function () {
+          if (window.WreckshipAnalytics) {
+            window.WreckshipAnalytics.track('map_open_from_record', {
+              record_slug: document.body.getAttribute('data-record-slug') || '',
+              category: document.body.getAttribute('data-record-category') || ''
+            });
+          }
+        });
+      }
+      var shareBtn = document.getElementById('shareRecordBtn');
+      if (shareBtn) {
+        shareBtn.addEventListener('click', async function () {
+          var title = shareBtn.getAttribute('data-share-title') || document.title;
+          var url = shareBtn.getAttribute('data-share-url') || window.location.href;
+          if (window.WreckshipAnalytics) {
+            window.WreckshipAnalytics.track('share_initiated', {
+              record_slug: document.body.getAttribute('data-record-slug') || '',
+              method: (navigator.share ? 'native' : 'copy')
+            });
+          }
+          try {
+            if (navigator.share) {
+              await navigator.share({ title: title, url: url });
+            } else if (navigator.clipboard && navigator.clipboard.writeText) {
+              await navigator.clipboard.writeText(url);
+              shareBtn.textContent = 'Link copied';
+              setTimeout(function () { shareBtn.textContent = 'Share this record'; }, 1600);
+            }
+          } catch (err) { /* user cancelled or clipboard blocked */ }
+        });
+      }
+    })();
+  </script>
 </body>
 </html>

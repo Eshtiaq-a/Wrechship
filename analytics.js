@@ -101,9 +101,36 @@
   // Only boot tags when analytics was previously granted.
   applyConsent(readConsent());
 
+  /**
+   * Privacy-safe product events. Never pass raw search text, coordinates,
+   * emails, or other PII. Events no-op until analytics consent is granted.
+   */
+  function track(eventName, params) {
+    if (!analyticsAllowed(readConsent())) return;
+    if (typeof eventName !== 'string' || !eventName) return;
+    var safe = {};
+    if (params && typeof params === 'object') {
+      Object.keys(params).forEach(function (key) {
+        var val = params[key];
+        if (val == null) return;
+        if (typeof val === 'string' || typeof val === 'number' || typeof val === 'boolean') {
+          safe[key] = val;
+        }
+      });
+    }
+    safe.event_source = 'wreckship_web';
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', eventName, safe);
+    } else {
+      window.dataLayer.push(Object.assign({ event: eventName }, safe));
+    }
+  }
+
   window.WreckshipAnalytics = {
     getGtmId: function () { return GTM_CONTAINER_ID; },
     getMeasurementId: function () { return GA_MEASUREMENT_ID; },
-    sync: function () { applyConsent(readConsent()); }
+    sync: function () { applyConsent(readConsent()); },
+    track: track,
+    isAnalyticsAllowed: function () { return analyticsAllowed(readConsent()); }
   };
 })(window, document);

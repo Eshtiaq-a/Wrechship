@@ -71,7 +71,8 @@ function count(re, text, flags = 'g') {
   else ok('homepage not noindex');
   if (html.includes('application/ld+json')) ok('homepage has JSON-LD');
   else fail('homepage missing JSON-LD');
-  if (html.includes('og:image') && html.includes('favicon.png')) {
+  if (html.includes('/assets/social/og-default.png')) ok('homepage uses branded OG card');
+  else if (html.includes('favicon.png') && html.includes('og:image')) {
     gap('homepage og:image still uses favicon.png (need 1200×630 brand card)');
   }
   if (!/<noscript[\s>]/i.test(html) && !/id="seo-intro"/.test(html)) {
@@ -164,7 +165,10 @@ function count(re, text, flags = 'g') {
     if (decodedCanon !== decodedExpected) missingCanon += 1;
     const title = extract('<title>(.*?)</title>', html) || '';
     titles.set(title, (titles.get(title) || 0) + 1);
-    if (html.includes('og:image') && html.includes('favicon.png')) faviconOg += 1;
+    if (/property="og:image" content="[^"]*favicon\.png"/i.test(html) ||
+        /name="twitter:image" content="[^"]*favicon\.png"/i.test(html)) {
+      faviconOg += 1;
+    }
     if (html.includes('BreadcrumbList')) hasBreadcrumb += 1;
     if (/Related incidents/i.test(html)) hasRelated += 1;
   }
@@ -190,7 +194,8 @@ function count(re, text, flags = 'g') {
   if (!dupTitles.length) ok('indexable wreck page titles are unique');
   else fail(`duplicate titles: ${dupTitles.slice(0, 3).map(([t]) => t).join(' | ')}`);
 
-  if (faviconOg === indexable.length) gap('all wreck OG images use favicon.png');
+  if (faviconOg === 0) ok('wreck pages no longer use favicon as OG image');
+  else gap(`${faviconOg} wreck OG images still use favicon.png`);
   if (hasBreadcrumb === indexable.length) ok('all indexable wreck pages expose BreadcrumbList JSON-LD');
   else fail(`BreadcrumbList missing on ${indexable.length - hasBreadcrumb} wreck pages`);
   if (hasRelated >= Math.floor(indexable.length * 0.8)) {
@@ -198,6 +203,16 @@ function count(re, text, flags = 'g') {
   } else {
     fail(`related incidents too rare: ${hasRelated}/${indexable.length}`);
   }
+  if (exists('assets/social/og-default.png') && exists('assets/social/og-explore.png')) {
+    ok('brand social cards exist under assets/social');
+  } else fail('missing brand social cards');
+}
+
+{
+  const analytics = read('analytics.js');
+  if (analytics.includes('track:') || analytics.includes('function track')) {
+    ok('analytics.js exposes consent-gated track()');
+  } else gap('no product analytics events defined yet (stage 5)');
 }
 
 // --- verified aliases ---
@@ -243,8 +258,8 @@ function count(re, text, flags = 'g') {
   if (consent.includes("ad_storage: 'denied'")) ok('consent keeps advertising denied');
   else fail('advertising consent not forced denied');
 
-  if (!/gtag\('event'/.test(analytics) && !/record_view/.test(analytics)) {
-    gap('no product analytics events defined yet (stage 5)');
+  if (analytics.includes('function track') || analytics.includes('track:')) {
+    ok('product track helper present in analytics.js');
   }
 }
 
