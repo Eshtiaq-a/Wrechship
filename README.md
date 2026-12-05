@@ -49,6 +49,17 @@ python3 -m http.server 8080
 
 Open [http://localhost:8080](http://localhost:8080).
 
+### SEO / discovery tooling
+
+```bash
+python3 scripts/generate_wreck_pages.py --limit 200
+python3 scripts/generate_social_cards.py   # requires Pillow
+node scripts/qa/seo_baseline.mjs
+python3 scripts/qa/seo_integrity_test.py
+```
+
+See `docs/seo-discovery-audit.md`, `docs/measurement-plan.md`, and `docs/seo-implementation-report.md`.
+
 ## Project layout
 
 ```text
