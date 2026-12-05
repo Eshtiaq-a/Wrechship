@@ -90,7 +90,8 @@ function count(re, text, flags = 'g') {
   const wreckLinks = count('href="/wreck/[^"]+/"', html);
   if (wreckLinks >= 150) ok(`/wrecks/ links to ${wreckLinks} wreck pages`);
   else fail(`/wrecks/ wreck links low: ${wreckLinks}`);
-  if (!html.includes('BreadcrumbList')) gap('/wrecks/ missing BreadcrumbList JSON-LD');
+  if (html.includes('BreadcrumbList')) ok('/wrecks/ has BreadcrumbList JSON-LD');
+  else fail('/wrecks/ missing BreadcrumbList JSON-LD');
   if (!exists('explore') && !html.includes('/explore/')) gap('no Explore / thematic collection IA yet');
 }
 
@@ -158,8 +159,13 @@ function count(re, text, flags = 'g') {
   else fail(`duplicate titles: ${dupTitles.slice(0, 3).map(([t]) => t).join(' | ')}`);
 
   if (faviconOg === indexable.length) gap('all wreck OG images use favicon.png');
-  if (!hasBreadcrumb) gap('no wreck pages expose BreadcrumbList JSON-LD');
-  if (!hasRelated) gap('no wreck pages expose Related incidents module');
+  if (hasBreadcrumb === indexable.length) ok('all indexable wreck pages expose BreadcrumbList JSON-LD');
+  else fail(`BreadcrumbList missing on ${indexable.length - hasBreadcrumb} wreck pages`);
+  if (hasRelated >= Math.floor(indexable.length * 0.8)) {
+    ok(`related incidents present on ${hasRelated}/${indexable.length} wreck pages`);
+  } else {
+    fail(`related incidents too rare: ${hasRelated}/${indexable.length}`);
+  }
 }
 
 // --- verified aliases ---

@@ -46,6 +46,16 @@
   <link rel="stylesheet" href="/pages.css">
   <script defer src="/cookie-consent.js"></script>
   <script defer src="/analytics.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.wreckship.me/"},
+      {"@type": "ListItem", "position": 2, "name": "Notable wrecks", "item": "https://www.wreckship.me/wrecks/"}
+    ]
+  }
+  </script>
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -69,6 +79,12 @@
   </header>
   <main id="main-content" class="page-container">
     <article class="content-card">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li aria-current="page">Notable wrecks</li>
+        </ol>
+      </nav>
       <h1>Notable shipwrecks</h1>
       <div class="subtitle">200 curated records with dedicated SEO pages</div>
       <p>These pages highlight major maritime disasters from the Wreckship catalogue. Open any record for facts and sources, or jump into the interactive 3D map.</p>
@@ -274,7 +290,7 @@
         <li><a href="/wreck/white-line/">White Line</a> <span style="color:var(--text-dim)">— 2026-01-03</span></li>
         <li><a href="/wreck/rona/">Rona</a> <span style="color:var(--text-dim)">— 2026-01-14</span></li>
       </ol>
-      <div class="last-updated">Updated: 2026-12-05</div>
+      <div class="last-updated">Directory regenerated: 2026-12-05</div>
     </article>
   </main>
   <footer class="site-footer">

@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-05T19:02:15.732Z",
-  "passCount": 33,
-  "gapCount": 9,
+  "generatedAt": "2026-12-05T19:04:14.246Z",
+  "passCount": 36,
+  "gapCount": 6,
   "failCount": 0,
   "passes": [
     "robots.txt declares absolute sitemap",
@@ -16,12 +16,15 @@
     "/wrecks/ self-canonical",
     "/wrecks/ has H1: Notable shipwrecks",
     "/wrecks/ links to 200 wreck pages",
+    "/wrecks/ has BreadcrumbList JSON-LD",
     "exactly 200 indexable wreck SEO pages (200)",
     "5 alias redirect stubs are noindex",
     "alias stubs canonicalise to the target record",
     "all indexable wreck pages have matching self-canonical",
     "one canonical link per indexable wreck page",
     "indexable wreck page titles are unique",
+    "all indexable wreck pages expose BreadcrumbList JSON-LD",
+    "related incidents present on 200/200 wreck pages",
     "seo_aliases.json has 4 verified groups",
     "alias wreck/doña-paz/ is noindex → dona-paz",
     "alias wreck/kursk-k-141/ is noindex → k-141-kursk",
@@ -41,11 +44,8 @@
   "gaps": [
     "homepage og:image still uses favicon.png (need 1200×630 brand card)",
     "homepage lacks crawlable noscript/SEO intro body beyond meta tags",
-    "/wrecks/ missing BreadcrumbList JSON-LD",
     "no Explore / thematic collection IA yet",
     "all wreck OG images use favicon.png",
-    "no wreck pages expose BreadcrumbList JSON-LD",
-    "no wreck pages expose Related incidents module",
     "no custom 404.html",
     "no product analytics events defined yet (stage 5)"
   ],

@@ -231,18 +231,142 @@ def cls_label(cls: str) -> str:
     }.get((cls or "").lower(), "Maritime incident")
 
 
-def page_html(rec: dict, slug: str) -> str:
+def normalize_cls(cls: str) -> str:
+    c = (cls or "").lower()
+    return {
+        "passenger_ferry": "ferry",
+        "cargo_merchant": "cargo",
+        "enviro": "environmental",
+    }.get(c, c)
+
+
+def event_year(rec: dict) -> int | None:
+    raw = str(rec.get("date") or "")
+    m = re.search(r"(18|19|20)\d{2}", raw)
+    return int(m.group(0)) if m else None
+
+
+def sea_tokens(sea: str) -> set[str]:
+    stop = {
+        "the", "of", "off", "near", "and", "in", "on", "to", "a", "an", "from",
+        "coast", "island", "islands", "river", "bay", "strait", "sea", "ocean",
+        "waters", "international", "unknown",
+    }
+    parts = re.split(r"[^a-z0-9]+", ascii_fold(sea or "").lower())
+    return {p for p in parts if len(p) > 2 and p not in stop}
+
+
+def casualty_note(val) -> tuple[str, str]:
+    """Return (display, certainty label). Never invent values."""
+    if val is None or val == "" or str(val).lower() in {"unknown", "n/a", "-"}:
+        return "Unknown", "unknown"
+    if isinstance(val, (int, float)):
+        n = int(val)
+        if n <= 0:
+            return "None reported", "reported"
+        return f"{n:,}", "estimate"
+    s = str(val).strip()
+    if re.search(r"[–—\-]|to|\+", s) or re.search(r"\best\b", s, re.I):
+        return s, "estimate/range"
+    if re.fullmatch(r"\d[\d,]*", s):
+        return s, "estimate"
+    return s, "as recorded"
+
+
+def related_incidents(
+    rec: dict,
+    slug: str,
+    pool: list[tuple[str, dict]],
+    limit: int = 5,
+) -> list[tuple[str, dict, str]]:
+    """Deterministic related links: category, shared waters tokens, nearby year."""
+    self_cls = normalize_cls(str(rec.get("cls") or ""))
+    self_year = event_year(rec)
+    self_sea = sea_tokens(str(rec.get("sea") or ""))
+    self_name = normalize_name(str(rec.get("_preferred_name") or rec.get("name") or ""))
+    scored: list[tuple[float, str, dict, str]] = []
+
+    for other_slug, other in pool:
+        if other_slug == slug:
+            continue
+        other_name = normalize_name(str(other.get("_preferred_name") or other.get("name") or ""))
+        if other_name and other_name == self_name:
+            continue
+        reasons: list[str] = []
+        pts = 0.0
+        other_cls = normalize_cls(str(other.get("cls") or ""))
+        if self_cls and other_cls and self_cls == other_cls:
+            pts += 3
+            reasons.append("same category")
+        shared = self_sea & sea_tokens(str(other.get("sea") or ""))
+        if shared:
+            pts += min(4.0, 1.5 * len(shared))
+            reasons.append("related waters")
+        oy = event_year(other)
+        if self_year is not None and oy is not None:
+            delta = abs(self_year - oy)
+            if delta == 0:
+                pts += 3
+                reasons.append("same year")
+            elif delta <= 5:
+                pts += 2
+                reasons.append("same period")
+            elif delta <= 15:
+                pts += 1
+                reasons.append("nearby period")
+        # Prefer better-documented neighbors when scores tie.
+        pts += min(2.0, score(other) / 400.0)
+        if pts < 3 or not reasons:
+            continue
+        # Cap explanation to the strongest two reasons for clarity.
+        reason = "; ".join(reasons[:2])
+        scored.append((pts, other_slug, other, reason))
+
+    scored.sort(
+        key=lambda row: (
+            -row[0],
+            abs((event_year(row[2]) or 0) - (self_year or 0)),
+            str(row[2].get("name") or "").lower(),
+        )
+    )
+    out: list[tuple[str, dict, str]] = []
+    seen_names: set[str] = set()
+    for _, other_slug, other, reason in scored:
+        key = normalize_name(str(other.get("_preferred_name") or other.get("name") or ""))
+        if key in seen_names:
+            continue
+        seen_names.add(key)
+        out.append((other_slug, other, reason))
+        if len(out) >= limit:
+            break
+    return out
+
+
+def page_html(
+    rec: dict,
+    slug: str,
+    related: list[tuple[str, dict, str]] | None = None,
+) -> str:
     name = str(rec.get("_preferred_name") or rec["name"])
     event_date = str(rec.get("date") or "Unknown")
     sea = str(rec.get("sea") or "international waters")
     desc = str(rec.get("desc") or "").strip()
-    deaths = fmt_deaths(rec.get("deaths"))
+    deaths_display, deaths_certainty = casualty_note(rec.get("deaths"))
     cls = cls_label(str(rec.get("cls") or ""))
     precision = str(rec.get("precision") or "approx")
+    precision_label = (
+        "exact (catalogue)"
+        if precision == "exact"
+        else "approximate (catalogue)"
+    )
     lat = float(rec["lat"])
     lon = float(rec["lon"])
+    # Keep published coordinate display at a safe archival precision.
+    lat_disp = f"{lat:.4f}"
+    lon_disp = f"{lon:.4f}"
     src = rec.get("src") if isinstance(rec.get("src"), list) else []
     src = [str(s) for s in src if s]
+    related = related or []
 
     aliases = sorted(
         {
@@ -263,12 +387,14 @@ def page_html(rec: dict, slug: str) -> str:
     title = f"{name} Shipwreck — Date, Location & Casualties | Wreckship"
     description = (
         f"{name} maritime incident ({event_date}). Location: {sea}. "
-        f"Casualties: {deaths}. Explore this wreck on the Wreckship 3D map."
+        f"Casualties: {deaths_display}. Explore this wreck on the Wreckship 3D map."
     )
     if len(description) > 160:
         description = description[:157] + "..."
     canonical = f"{SITE}/wreck/{slug}/"
     map_link = f"/?wreck={escape(slug)}"
+    iso_date = event_date if re.match(r"^\d{4}-\d{2}-\d{2}$", event_date) else None
+    date_published = iso_date or (str(event_year(rec)) if event_year(rec) else None)
 
     sources_html = ""
     if src:
@@ -276,22 +402,48 @@ def page_html(rec: dict, slug: str) -> str:
             f'<li><a href="{escape(u)}" rel="noopener noreferrer" target="_blank">{escape(u)}</a></li>'
             for u in src[:6]
         )
-        sources_html = f"<h2>Sources</h2>\n      <ul>{items}</ul>"
+        sources_html = (
+            "<h2>Source provenance</h2>\n"
+            "      <p>Links below are the catalogue citations for this entry. "
+            "Figures may disagree across sources; Wreckship does not invent missing values.</p>\n"
+            f"      <ul>{items}</ul>"
+        )
     else:
-        sources_html = "<h2>Sources</h2>\n      <p>No public source links are attached to this catalogue entry yet.</p>"
+        sources_html = (
+            "<h2>Source provenance</h2>\n"
+            "      <p>No public source links are attached to this catalogue entry yet.</p>"
+        )
+
+    related_html = ""
+    if related:
+        items = "".join(
+            "<li><a href=\"/wreck/{slug}/\">{name}</a>"
+            " <span class=\"related-reason\">— {reason}</span></li>".format(
+                slug=escape(rslug),
+                name=escape(str(rrec.get("_preferred_name") or rrec.get("name") or "Incident")),
+                reason=escape(reason),
+            )
+            for rslug, rrec, reason in related
+        )
+        related_html = f"""<h2>Related incidents</h2>
+      <p>Selected from neighbouring Wreckship records using category, waters, and period — not keyword stuffing.</p>
+      <ul class="related-list">
+        {items}
+      </ul>"""
 
     same_as = ""
     wiki = next((u for u in src if "wikipedia.org/wiki/" in u), None)
     if wiki:
         same_as = f',\n        "sameAs": ["{escape(wiki)}"]'
 
+    date_published_json = f',\n    "datePublished": "{escape(date_published)}"' if date_published else ""
+
     json_ld = f"""  <script type="application/ld+json">
   {{
     "@context": "https://schema.org",
     "@type": "Article",
     "headline": "{escape(name)} shipwreck",
-    "description": "{escape(description)}",
-    "datePublished": "{escape(event_date) if re.match(r'^\\d{{4}}-\\d{{2}}-\\d{{2}}$', event_date) else TODAY}",
+    "description": "{escape(description)}"{date_published_json},
     "author": {{
       "@type": "Organization",
       "name": "Wreckship"
@@ -306,12 +458,40 @@ def page_html(rec: dict, slug: str) -> str:
       "name": "{escape(sea)}",
       "geo": {{
         "@type": "GeoCoordinates",
-        "latitude": {lat},
-        "longitude": {lon}
+        "latitude": {lat_disp},
+        "longitude": {lon_disp}
       }}
     }}
   }}
+  </script>
+  <script type="application/ld+json">
+  {{
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {{
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "{SITE}/"
+      }},
+      {{
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Notable wrecks",
+        "item": "{SITE}/wrecks/"
+      }},
+      {{
+        "@type": "ListItem",
+        "position": 3,
+        "name": "{escape(name)}",
+        "item": "{canonical}"
+      }}
+    ]
+  }}
   </script>"""
+
+    what_happened = desc if desc else "No narrative summary is attached to this catalogue entry yet."
 
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -392,30 +572,44 @@ def page_html(rec: dict, slug: str) -> str:
 
   <main id="main-content" class="page-container">
     <article class="content-card">
-      <p class="subtitle"><a href="/wrecks/">Notable wrecks</a> / {escape(name)}</p>
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li><a href="/wrecks/">Notable wrecks</a></li>
+          <li aria-current="page">{escape(name)}</li>
+        </ol>
+      </nav>
       <h1>{escape(name)}</h1>
       <div class="subtitle">{escape(cls)} · {escape(event_date)}</div>
       {aliases_html}
 
-      <p>{escape(desc)}</p>
+      <h2>What happened</h2>
+      <p>{escape(what_happened)}</p>
 
       <h2>Key facts</h2>
-      <ul>
-        <li><strong>Date:</strong> {escape(event_date)}</li>
-        <li><strong>Waters:</strong> {escape(sea)}</li>
-        <li><strong>Coordinates:</strong> {lat:.5f}, {lon:.5f} ({escape(precision)})</li>
-        <li><strong>Casualties:</strong> {escape(deaths)}</li>
-        <li><strong>Category:</strong> {escape(cls)}</li>
-      </ul>
+      <table class="facts-table">
+        <tbody>
+          <tr><th scope="row">Date</th><td>{escape(event_date)}</td></tr>
+          <tr><th scope="row">Category</th><td>{escape(cls)}</td></tr>
+          <tr><th scope="row">Casualties</th><td>{escape(deaths_display)} <span class="certainty">({escape(deaths_certainty)})</span></td></tr>
+          <tr><th scope="row">Coordinate precision</th><td>{escape(precision_label)}</td></tr>
+        </tbody>
+      </table>
 
-      <p><a class="consent-btn consent-btn-primary" href="{map_link}">View on 3D map</a></p>
+      <h2>Location &amp; context</h2>
+      <p><strong>Waters:</strong> {escape(sea)}</p>
+      <p><strong>Catalogue coordinates:</strong> {escape(lat_disp)}, {escape(lon_disp)} — educational placement only; not for navigation or dive planning.</p>
+
+      <p><a class="consent-btn consent-btn-primary" href="{map_link}">Explore on the 3D map</a></p>
 
       {sources_html}
+
+      {related_html}
 
       <p style="margin-top:24px;color:var(--text-dim);font-size:0.95rem;">
         Wreckship is for educational and historical exploration only. Coordinates and casualty figures may be incomplete or disputed and must not be used for navigation or diving safety.
       </p>
-      <div class="last-updated">Page generated: {TODAY}</div>
+      <div class="last-updated">Template rendered: {TODAY} (does not imply the historical record changed)</div>
     </article>
   </main>
 
@@ -561,6 +755,16 @@ def index_html(pages: list[tuple[str, dict]]) -> str:
   <link rel="stylesheet" href="/pages.css">
   <script defer src="/cookie-consent.js"></script>
   <script defer src="/analytics.js"></script>
+  <script type="application/ld+json">
+  {{
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {{"@type": "ListItem", "position": 1, "name": "Home", "item": "{SITE}/"}},
+      {{"@type": "ListItem", "position": 2, "name": "Notable wrecks", "item": "{canonical}"}}
+    ]
+  }}
+  </script>
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -584,13 +788,19 @@ def index_html(pages: list[tuple[str, dict]]) -> str:
   </header>
   <main id="main-content" class="page-container">
     <article class="content-card">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li aria-current="page">Notable wrecks</li>
+        </ol>
+      </nav>
       <h1>Notable shipwrecks</h1>
       <div class="subtitle">{len(pages)} curated records with dedicated SEO pages</div>
       <p>These pages highlight major maritime disasters from the Wreckship catalogue. Open any record for facts and sources, or jump into the interactive 3D map.</p>
       <ol>
 {items}
       </ol>
-      <div class="last-updated">Updated: {TODAY}</div>
+      <div class="last-updated">Directory regenerated: {TODAY}</div>
     </article>
   </main>
   <footer class="site-footer">
@@ -680,10 +890,16 @@ def main() -> int:
             slug = f"{base}-{i}"
             i += 1
         used_slugs.add(slug)
+        pages.append((slug, rec))
+
+    for slug, rec in pages:
+        group = rec.get("_alias_group") or {}
         out_dir = WRECK_DIR / slug
         out_dir.mkdir(parents=True, exist_ok=True)
-        (out_dir / "index.html").write_text(page_html(rec, slug), encoding="utf-8")
-        pages.append((slug, rec))
+        related = related_incidents(rec, slug, pages)
+        (out_dir / "index.html").write_text(
+            page_html(rec, slug, related=related), encoding="utf-8"
+        )
 
         # Static redirect stubs for verified alias slugs (works without Netlify).
         for alias_slug in group.get("redirect_slugs") or []:
