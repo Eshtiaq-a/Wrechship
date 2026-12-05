@@ -21,9 +21,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 IO_JS = ROOT / "scripts" / "incidents_io.mjs"
 ALIAS_FILE = ROOT / "data" / "seo_aliases.json"
+COLLECTIONS_FILE = ROOT / "data" / "seo_collections.json"
 NETLIFY_TOML = ROOT / "netlify.toml"
 WRECK_DIR = ROOT / "wreck"
 WRECKS_INDEX = ROOT / "wrecks" / "index.html"
+EXPLORE_DIR = ROOT / "explore"
 SITEMAP = ROOT / "sitemap.xml"
 SITE = "https://www.wreckship.me"
 TODAY = date.today().isoformat()
@@ -563,6 +565,7 @@ def page_html(
       <ul class="site-nav">
         <li><a href="/">Map</a></li>
         <li><a href="/wrecks/">Wrecks</a></li>
+        <li><a href="/explore/">Explore</a></li>
         <li><a href="/about/">About</a></li>
         <li><a href="/attribution/">Attribution</a></li>
         <li><a href="/contact/">Contact</a></li>
@@ -780,6 +783,7 @@ def index_html(pages: list[tuple[str, dict]]) -> str:
       <ul class="site-nav">
         <li><a href="/">Map</a></li>
         <li><a href="/wrecks/" class="active" aria-current="page">Wrecks</a></li>
+        <li><a href="/explore/">Explore</a></li>
         <li><a href="/about/">About</a></li>
         <li><a href="/attribution/">Attribution</a></li>
         <li><a href="/contact/">Contact</a></li>
@@ -797,6 +801,7 @@ def index_html(pages: list[tuple[str, dict]]) -> str:
       <h1>Notable shipwrecks</h1>
       <div class="subtitle">{len(pages)} curated records with dedicated SEO pages</div>
       <p>These pages highlight major maritime disasters from the Wreckship catalogue. Open any record for facts and sources, or jump into the interactive 3D map.</p>
+      <p class="explore-callout">Prefer themes? Browse <a href="/explore/">Explore collections</a> by category, wartime period, or on-this-day matches.</p>
       <ol>
 {items}
       </ol>
@@ -808,6 +813,7 @@ def index_html(pages: list[tuple[str, dict]]) -> str:
       <ul class="footer-nav">
         <li><a href="/">Home</a></li>
         <li><a href="/wrecks/">Wrecks</a></li>
+        <li><a href="/explore/">Explore</a></li>
         <li><a href="/about/">About</a></li>
         <li><a href="/privacy/">Privacy Policy</a></li>
       </ul>
@@ -819,10 +825,11 @@ def index_html(pages: list[tuple[str, dict]]) -> str:
 """
 
 
-def write_sitemap(slugs: list[str]) -> None:
+def write_sitemap(slugs: list[str], collection_slugs: list[str] | None = None) -> None:
     static = [
         ("/", 1.0, "weekly"),
         ("/wrecks/", 0.9, "weekly"),
+        ("/explore/", 0.85, "weekly"),
         ("/about/", 0.7, "monthly"),
         ("/attribution/", 0.5, "monthly"),
         ("/contact/", 0.4, "yearly"),
@@ -840,6 +847,13 @@ def write_sitemap(slugs: list[str]) -> None:
         lines.append(f"    <changefreq>{freq}</changefreq>")
         lines.append(f"    <priority>{priority}</priority>")
         lines.append("  </url>")
+    for cslug in collection_slugs or []:
+        lines.append("  <url>")
+        lines.append(f"    <loc>{SITE}/explore/{cslug}/</loc>")
+        lines.append(f"    <lastmod>{TODAY}</lastmod>")
+        lines.append("    <changefreq>weekly</changefreq>")
+        lines.append("    <priority>0.82</priority>")
+        lines.append("  </url>")
     for slug in slugs:
         lines.append("  <url>")
         lines.append(f"    <loc>{SITE}/wreck/{slug}/</loc>")
@@ -850,6 +864,356 @@ def write_sitemap(slugs: list[str]) -> None:
     lines.append("</urlset>")
     lines.append("")
     SITEMAP.write_text("\n".join(lines), encoding="utf-8")
+
+
+def load_collections_config() -> dict:
+    if not COLLECTIONS_FILE.exists():
+        return {"collections": []}
+    return json.loads(COLLECTIONS_FILE.read_text(encoding="utf-8"))
+
+
+def record_month_day(rec: dict) -> tuple[int, int] | None:
+    raw = str(rec.get("date") or "").strip()
+    iso = re.match(r"^(\d{4})-(\d{2})-(\d{2})$", raw)
+    if iso:
+        return int(iso.group(2)), int(iso.group(3))
+    # e.g. 7 April 1945 / April 7, 1945
+    m = re.search(
+        r"(\d{1,2})\s+(january|february|march|april|may|june|july|august|september|october|november|december)\s+(\d{4})",
+        raw,
+        re.I,
+    )
+    months = {
+        "january": 1, "february": 2, "march": 3, "april": 4, "may": 5, "june": 6,
+        "july": 7, "august": 8, "september": 9, "october": 10, "november": 11, "december": 12,
+    }
+    if m:
+        return months[m.group(2).lower()], int(m.group(1))
+    m2 = re.search(
+        r"(january|february|march|april|may|june|july|august|september|october|november|december)\s+(\d{1,2}),?\s+(\d{4})",
+        raw,
+        re.I,
+    )
+    if m2:
+        return months[m2.group(1).lower()], int(m2.group(2))
+    return None
+
+
+def collection_matches(spec: dict, slug: str, rec: dict, today: date) -> bool:
+    ctype = spec.get("type")
+    if ctype == "on_this_day":
+        md = record_month_day(rec)
+        return bool(md and md[0] == today.month and md[1] == today.day)
+
+    classes = [normalize_cls(c) for c in (spec.get("match_cls") or [])]
+    if classes:
+        if normalize_cls(str(rec.get("cls") or "")) not in classes:
+            return False
+
+    y = event_year(rec)
+    y_from = spec.get("year_from")
+    y_to = spec.get("year_to")
+    if y_from is not None or y_to is not None:
+        if y is None:
+            return False
+        if y_from is not None and y < int(y_from):
+            return False
+        if y_to is not None and y > int(y_to):
+            return False
+    return True
+
+
+def collection_page_html(spec: dict, members: list[tuple[str, dict]]) -> str:
+    slug = spec["slug"]
+    title = f"{spec['title']} | Wreckship"
+    description = str(spec.get("description") or "")[:160]
+    canonical = f"{SITE}/explore/{slug}/"
+    h1 = escape(str(spec.get("h1") or spec["title"]))
+    intro = escape(str(spec.get("intro") or ""))
+    items = "\n".join(
+        "        <li><a href=\"/wreck/{s}/\">{n}</a> "
+        "<span style=\"color:var(--text-dim)\">— {d} · {c}</span></li>".format(
+            s=escape(s),
+            n=escape(str(r.get("_preferred_name") or r.get("name"))),
+            d=escape(str(r.get("date") or "Unknown")),
+            c=escape(cls_label(str(r.get("cls") or ""))),
+        )
+        for s, r in members
+    )
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{escape(title)}</title>
+  <meta name="description" content="{escape(description)}">
+  <link rel="canonical" href="{canonical}">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Wreckship">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="{canonical}">
+  <meta property="og:title" content="{escape(title)}">
+  <meta property="og:description" content="{escape(description)}">
+  <meta property="og:image" content="{SITE}/favicon.png">
+  <meta property="og:image:alt" content="Wreckship — shipwrecks and maritime incidents map">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{escape(title)}">
+  <meta name="twitter:description" content="{escape(description)}">
+  <meta name="twitter:image" content="{SITE}/favicon.png">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){{dataLayer.push(arguments);}}
+    (function() {{
+      var defaultConsent = {{
+        'analytics_storage': 'denied', 'ad_storage': 'denied',
+        'ad_user_data': 'denied', 'ad_personalization': 'denied', 'wait_for_update': 500
+      }};
+      try {{
+        var stored = localStorage.getItem('wreckship_cookie_consent');
+        if (stored) {{
+          var parsed = JSON.parse(stored);
+          if (parsed && typeof parsed === 'object') defaultConsent = parsed;
+        }}
+      }} catch (e) {{}}
+      gtag('consent', 'default', defaultConsent);
+    }})();
+  </script>
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://www.google-analytics.com https://www.googletagmanager.com; connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://www.googletagmanager.com; frame-src 'self' https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;600;700;800&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/pages.css">
+  <script defer src="/cookie-consent.js"></script>
+  <script defer src="/analytics.js"></script>
+  <script type="application/ld+json">
+  {{
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {{"@type": "ListItem", "position": 1, "name": "Home", "item": "{SITE}/"}},
+      {{"@type": "ListItem", "position": 2, "name": "Explore", "item": "{SITE}/explore/"}},
+      {{"@type": "ListItem", "position": 3, "name": "{escape(str(spec.get('h1') or spec['title']))}", "item": "{canonical}"}}
+    ]
+  }}
+  </script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <header class="site-header">
+    <div class="brand-group">
+      <a href="/" class="brand" aria-label="Wreckship Home"><span class="dot"></span><span class="brand-title">WRECKSHIP</span></a>
+      <span class="brand-tagline">| Explore</span>
+    </div>
+    <nav aria-label="Main Navigation">
+      <ul class="site-nav">
+        <li><a href="/">Map</a></li>
+        <li><a href="/wrecks/">Wrecks</a></li>
+        <li><a href="/explore/" class="active" aria-current="page">Explore</a></li>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/contact/">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="main-content" class="page-container">
+    <article class="content-card">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li><a href="/explore/">Explore</a></li>
+          <li aria-current="page">{h1}</li>
+        </ol>
+      </nav>
+      <h1>{h1}</h1>
+      <div class="subtitle">{len(members)} catalogue records · data-backed collection</div>
+      <p>{intro}</p>
+      <p><a href="/">Open the 3D map</a> · <a href="/wrecks/">All notable wrecks</a></p>
+      <ol>
+{items}
+      </ol>
+      <div class="last-updated">Collection generated: {TODAY}</div>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <nav aria-label="Footer Navigation">
+      <ul class="footer-nav">
+        <li><a href="/">Home</a></li>
+        <li><a href="/explore/">Explore</a></li>
+        <li><a href="/wrecks/">Wrecks</a></li>
+        <li><a href="/privacy/">Privacy Policy</a></li>
+      </ul>
+    </nav>
+    <div class="footer-copy">&copy; {date.today().year} Wreckship. All rights reserved.</div>
+  </footer>
+</body>
+</html>
+"""
+
+
+def explore_index_html(published: list[dict]) -> str:
+    links = "\n".join(
+        f'        <li><a href="/explore/{escape(c["slug"])}/">{escape(c["h1"])}</a>'
+        f' <span style="color:var(--text-dim)">— {int(c["_count"])} records</span></li>'
+        for c in published
+    )
+    canonical = f"{SITE}/explore/"
+    title = "Explore maritime history collections | Wreckship"
+    description = (
+        "Browse allowlisted Wreckship collections by vessel category, wartime period, "
+        "and on-this-day maritime history."
+    )
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{title}</title>
+  <meta name="description" content="{description}">
+  <link rel="canonical" href="{canonical}">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Wreckship">
+  <meta property="og:url" content="{canonical}">
+  <meta property="og:title" content="{title}">
+  <meta property="og:description" content="{description}">
+  <meta property="og:image" content="{SITE}/favicon.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{title}">
+  <meta name="twitter:description" content="{description}">
+  <meta name="twitter:image" content="{SITE}/favicon.png">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){{dataLayer.push(arguments);}}
+    (function() {{
+      var defaultConsent = {{
+        'analytics_storage': 'denied', 'ad_storage': 'denied',
+        'ad_user_data': 'denied', 'ad_personalization': 'denied', 'wait_for_update': 500
+      }};
+      try {{
+        var stored = localStorage.getItem('wreckship_cookie_consent');
+        if (stored) {{
+          var parsed = JSON.parse(stored);
+          if (parsed && typeof parsed === 'object') defaultConsent = parsed;
+        }}
+      }} catch (e) {{}}
+      gtag('consent', 'default', defaultConsent);
+    }})();
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;600;700;800&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/pages.css">
+  <script defer src="/cookie-consent.js"></script>
+  <script defer src="/analytics.js"></script>
+  <script type="application/ld+json">
+  {{
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {{"@type": "ListItem", "position": 1, "name": "Home", "item": "{SITE}/"}},
+      {{"@type": "ListItem", "position": 2, "name": "Explore", "item": "{canonical}"}}
+    ]
+  }}
+  </script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <header class="site-header">
+    <div class="brand-group">
+      <a href="/" class="brand" aria-label="Wreckship Home"><span class="dot"></span><span class="brand-title">WRECKSHIP</span></a>
+      <span class="brand-tagline">| Explore</span>
+    </div>
+    <nav aria-label="Main Navigation">
+      <ul class="site-nav">
+        <li><a href="/">Map</a></li>
+        <li><a href="/wrecks/">Wrecks</a></li>
+        <li><a href="/explore/" class="active" aria-current="page">Explore</a></li>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/contact/">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="main-content" class="page-container">
+    <article class="content-card">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li aria-current="page">Explore</li>
+        </ol>
+      </nav>
+      <h1>Explore maritime history</h1>
+      <div class="subtitle">Quality-controlled collections from the Wreckship catalogue</div>
+      <p>These hubs are allowlisted from verified coverage — categories, wartime periods, and calendar “on this day” matches — not auto-generated keyword combinations.</p>
+      <ul class="explore-list">
+{links}
+      </ul>
+      <p style="margin-top:20px"><a href="/wrecks/">Browse all notable wreck pages</a> · <a href="/">Open the 3D map</a></p>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <nav aria-label="Footer Navigation">
+      <ul class="footer-nav">
+        <li><a href="/">Home</a></li>
+        <li><a href="/explore/">Explore</a></li>
+        <li><a href="/wrecks/">Wrecks</a></li>
+        <li><a href="/privacy/">Privacy Policy</a></li>
+      </ul>
+    </nav>
+    <div class="footer-copy">&copy; {date.today().year} Wreckship. All rights reserved.</div>
+  </footer>
+</body>
+</html>
+"""
+
+
+def write_collections(pages: list[tuple[str, dict]]) -> list[str]:
+    cfg = load_collections_config()
+    today = date.today()
+    EXPLORE_DIR.mkdir(parents=True, exist_ok=True)
+    # Clean previous collection dirs except index
+    for child in list(EXPLORE_DIR.iterdir()):
+        if child.is_dir():
+            index = child / "index.html"
+            if index.exists():
+                index.unlink()
+            try:
+                child.rmdir()
+            except OSError:
+                pass
+
+    published: list[dict] = []
+    for spec in cfg.get("collections") or []:
+        slug = str(spec.get("slug") or "").strip()
+        if not slug:
+            continue
+        members = [
+            (s, r) for s, r in pages if collection_matches(spec, s, r, today)
+        ]
+        members.sort(
+            key=lambda pair: (
+                -(deaths_num(pair[1].get("deaths"))),
+                str(pair[1].get("date") or ""),
+                str(pair[1].get("name") or "").lower(),
+            )
+        )
+        # Keep collection pages scannable.
+        members = members[:120]
+        minimum = int(spec.get("min_records") or 1)
+        if len(members) < minimum:
+            print(f"skip collection {slug}: {len(members)} < min {minimum}")
+            continue
+        out_dir = EXPLORE_DIR / slug
+        out_dir.mkdir(parents=True, exist_ok=True)
+        (out_dir / "index.html").write_text(
+            collection_page_html(spec, members), encoding="utf-8"
+        )
+        meta = dict(spec)
+        meta["_count"] = len(members)
+        published.append(meta)
+
+    (EXPLORE_DIR / "index.html").write_text(
+        explore_index_html(published), encoding="utf-8"
+    )
+    return [c["slug"] for c in published]
 
 
 def main() -> int:
@@ -926,10 +1290,12 @@ def main() -> int:
                 redirect_to[a] = canonical
 
     WRECKS_INDEX.write_text(index_html(pages), encoding="utf-8")
-    write_sitemap([slug for slug, _ in pages])
+    collection_slugs = write_collections(pages)
+    write_sitemap([slug for slug, _ in pages], collection_slugs=collection_slugs)
     write_netlify_alias_redirects(redirect_to)
     print(
-        f"generated {len(pages)} wreck pages + /wrecks/ + sitemap.xml + "
+        f"generated {len(pages)} wreck pages + /wrecks/ + "
+        f"{len(collection_slugs)} collections + sitemap.xml + "
         f"{len(redirect_to)} alias redirects"
     )
     return 0

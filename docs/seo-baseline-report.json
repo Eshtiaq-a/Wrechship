@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-05T19:04:14.246Z",
-  "passCount": 36,
-  "gapCount": 6,
+  "generatedAt": "2026-12-05T19:05:26.724Z",
+  "passCount": 40,
+  "gapCount": 5,
   "failCount": 0,
   "passes": [
     "robots.txt declares absolute sitemap",
     "robots.txt disallows incoming drop folder",
     "sitemap uses correct xmlns",
-    "sitemap has 207 URLs",
+    "sitemap has 215 URLs",
     "all sitemap locs are absolute HTTPS on wreckship.me",
     "sitemap includes home and /wrecks/",
     "homepage self-canonical",
@@ -17,6 +17,10 @@
     "/wrecks/ has H1: Notable shipwrecks",
     "/wrecks/ links to 200 wreck pages",
     "/wrecks/ has BreadcrumbList JSON-LD",
+    "/wrecks/ links to Explore collections",
+    "/explore/ self-canonical",
+    "/explore/ has BreadcrumbList",
+    "published 7 allowlisted collections",
     "exactly 200 indexable wreck SEO pages (200)",
     "5 alias redirect stubs are noindex",
     "alias stubs canonicalise to the target record",
@@ -44,7 +48,6 @@
   "gaps": [
     "homepage og:image still uses favicon.png (need 1200×630 brand card)",
     "homepage lacks crawlable noscript/SEO intro body beyond meta tags",
-    "no Explore / thematic collection IA yet",
     "all wreck OG images use favicon.png",
     "no custom 404.html",
     "no product analytics events defined yet (stage 5)"

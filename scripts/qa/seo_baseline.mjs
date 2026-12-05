@@ -92,7 +92,39 @@ function count(re, text, flags = 'g') {
   else fail(`/wrecks/ wreck links low: ${wreckLinks}`);
   if (html.includes('BreadcrumbList')) ok('/wrecks/ has BreadcrumbList JSON-LD');
   else fail('/wrecks/ missing BreadcrumbList JSON-LD');
-  if (!exists('explore') && !html.includes('/explore/')) gap('no Explore / thematic collection IA yet');
+  if (html.includes('/explore/')) ok('/wrecks/ links to Explore collections');
+  else fail('/wrecks/ missing Explore link');
+}
+
+// --- explore collections ---
+{
+  if (!exists('explore/index.html')) fail('missing /explore/ index');
+  else {
+    const hub = read('explore/index.html');
+    if (extract('<link rel="canonical" href="([^"]+)"', hub) === `${SITE}/explore/`) {
+      ok('/explore/ self-canonical');
+    } else fail('/explore/ canonical wrong');
+    if (hub.includes('BreadcrumbList')) ok('/explore/ has BreadcrumbList');
+    else fail('/explore/ missing BreadcrumbList');
+  }
+  if (!exists('data/seo_collections.json')) fail('missing seo_collections.json allowlist');
+  else {
+    const cfg = JSON.parse(read('data/seo_collections.json'));
+    const published = [];
+    for (const spec of cfg.collections || []) {
+      const slug = spec.slug;
+      const path = `explore/${slug}/index.html`;
+      if (!exists(path)) continue;
+      const html = read(path);
+      const canon = extract('<link rel="canonical" href="([^"]+)"', html);
+      if (canon !== `${SITE}/explore/${slug}/`) fail(`bad canonical for ${slug}: ${canon}`);
+      if (!html.includes('<h1')) fail(`collection ${slug} missing H1`);
+      if (!html.includes('BreadcrumbList')) fail(`collection ${slug} missing BreadcrumbList`);
+      published.push(slug);
+    }
+    if (published.length >= 5) ok(`published ${published.length} allowlisted collections`);
+    else fail(`too few collections published: ${published.length}`);
+  }
 }
 
 // --- wreck pages sample + inventory ---
