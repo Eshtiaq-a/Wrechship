@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-05T19:09:28.814Z",
-  "passCount": 45,
-  "gapCount": 2,
+  "generatedAt": "2026-12-05T19:10:46.502Z",
+  "passCount": 47,
+  "gapCount": 0,
   "failCount": 0,
   "passes": [
     "robots.txt declares absolute sitemap",
@@ -14,6 +14,8 @@
     "homepage not noindex",
     "homepage has JSON-LD",
     "homepage uses branded OG card",
+    "homepage has crawlable SEO intro / noscript fallback",
+    "custom 404.html present",
     "/wrecks/ self-canonical",
     "/wrecks/ has H1: Notable shipwrecks",
     "/wrecks/ links to 200 wreck pages",
@@ -50,9 +52,6 @@
     "301 cookies.html → /cookies",
     "301 attribution.html → /attribution"
   ],
-  "gaps": [
-    "homepage lacks crawlable noscript/SEO intro body beyond meta tags",
-    "no custom 404.html"
-  ],
+  "gaps": [],
   "failures": []
 }

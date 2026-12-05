@@ -148,3 +148,10 @@
   status = 301
 
 # END SEO_ALIAS_REDIRECTS
+
+# Custom 404 — must remain last so static files still resolve first.
+[[redirects]]
+  from = "/*"
+  to = "/404.html"
+  status = 404
+

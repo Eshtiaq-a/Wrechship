@@ -75,9 +75,13 @@ function count(re, text, flags = 'g') {
   else if (html.includes('favicon.png') && html.includes('og:image')) {
     gap('homepage og:image still uses favicon.png (need 1200×630 brand card)');
   }
-  if (!/<noscript[\s>]/i.test(html) && !/id="seo-intro"/.test(html)) {
+  if (html.includes('id="seo-intro"') || /<noscript[\s>]/i.test(html)) {
+    ok('homepage has crawlable SEO intro / noscript fallback');
+  } else {
     gap('homepage lacks crawlable noscript/SEO intro body beyond meta tags');
   }
+  if (exists('404.html')) ok('custom 404.html present');
+  else gap('no custom 404.html');
 }
 
 // --- directory ---
@@ -242,7 +246,6 @@ function count(re, text, flags = 'g') {
   if (toml.includes('BEGIN SEO_ALIAS_REDIRECTS')) ok('netlify.toml contains generated alias redirect block');
   else fail('netlify.toml missing SEO alias redirect block');
 
-  if (!exists('404.html')) gap('no custom 404.html');
 }
 
 // --- consent gating ---
