@@ -137,6 +137,28 @@ def score(rec: dict) -> float:
     return s
 
 
+def is_seo_eligible(rec: dict) -> bool:
+    """Keep indexable pages on named, sourced, substantive incidents only."""
+    name = str(rec.get("name") or "").strip()
+    if not name or name.lower() in {"unknown", "n/a", "ship"}:
+        return False
+    if re.match(r"^unnamed\b", name, re.I):
+        return False
+    if re.match(r"^(two|three|four|several)\s+unknown\b", name, re.I):
+        return False
+    desc = str(rec.get("desc") or "").strip()
+    if len(desc) < 40:
+        return False
+    src = rec.get("src") if isinstance(rec.get("src"), list) else []
+    has_wiki = any("wikipedia.org" in str(u) for u in src)
+    # Allow famous names even if the winning row is light; otherwise require a source.
+    if not src and not FAMOUS.search(name):
+        return False
+    if not has_wiki and deaths_num(rec.get("deaths")) < 20 and not FAMOUS.search(name):
+        return False
+    return True
+
+
 def pick_top(
     records: list[dict],
     limit: int,
@@ -155,6 +177,8 @@ def pick_top(
         except (KeyError, TypeError, ValueError):
             continue
         if not (-90 <= lat <= 90 and -180 <= lon <= 180):
+            continue
+        if not is_seo_eligible(rec):
             continue
         nkey = normalize_name(name)
         if not nkey:
