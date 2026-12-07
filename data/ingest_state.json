@@ -8,5 +8,8 @@
   "auto_candidates": 157,
   "auto_catalogue_before": 3641,
   "auto_catalogue_after": 3768,
-  "auto_dry_run": false
+  "auto_dry_run": false,
+  "wikidata_last_since": "2026-11-23",
+  "wikidata_last_run": "2026-12-07T17:57:57.550421+00:00",
+  "wikidata_last_fetched": 56
 }
