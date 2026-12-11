@@ -5,17 +5,47 @@
     "lon": 25.7205887,
     "updated": "2026-12-01T04:43:56.285506+00:00"
   },
+  "andaman sea": {
+    "display_name": "Andaman Sea",
+    "lat": 10.0000001,
+    "lon": 94.9999999,
+    "updated": "2026-12-11T21:58:52.858449+00:00"
+  },
+  "antwerp": {
+    "display_name": "Antwerpen, Vlaanderen, Belgi\u00eb / Belgique / Belgien",
+    "lat": 51.2211097,
+    "lon": 4.3997081,
+    "updated": "2026-12-11T21:58:58.455414+00:00"
+  },
   "atlantic ocean": {
     "display_name": "\u0410\u0442\u043b\u0430\u043d\u0442\u0438\u043a\u0430\u0442\u04d9 \u0430\u043e\u043a\u0435\u0430\u043d",
     "lat": 13.581921,
     "lon": -38.320312,
     "updated": "2026-12-01T04:45:10.552276+00:00"
   },
+  "atlantic road": {
+    "display_name": "Atlanterhavsvegen, Vevang, Groravika, Hustadvika, M\u00f8re og Romsdal, 6494, Norge",
+    "lat": 63.0123856,
+    "lon": 7.3240126,
+    "updated": "2026-12-11T21:58:47.407284+00:00"
+  },
+  "bahrain port": {
+    "display_name": "NSA BAHRAIN - JEBEL ALI PORT, \u0627\u0644\u0645\u0646\u0637\u0642\u0629 \u0627\u0644\u062d\u0631\u0629 \u0634\u0645\u0627\u0644 \u062c\u0628\u0644 \u0639\u0644\u064a, \u062f\u0628\u064a, \u0627\u0644\u0625\u0645\u0627\u0631\u0627\u062a \u0627\u0644\u0639\u0631\u0628\u064a\u0629 \u0627\u0644\u0645\u062a\u062d\u062f\u0629",
+    "lat": 24.9795022,
+    "lon": 55.0508003,
+    "updated": "2026-12-11T21:58:14.125808+00:00"
+  },
   "balearic sea": {
     "display_name": "Mar Balear",
     "lat": 40.2678399,
     "lon": 2.214495,
     "updated": "2026-12-01T04:45:03.145723+00:00"
+  },
+  "bandar abbas": {
+    "display_name": "\u0634\u0647\u0631 \u0628\u0646\u062f\u0631\u0639\u0628\u0627\u0633, \u0628\u062e\u0634 \u0645\u0631\u06a9\u0632\u06cc \u0634\u0647\u0631\u0633\u062a\u0627\u0646 \u0628\u0646\u062f\u0631\u0639\u0628\u0627\u0633, \u0634\u0647\u0631\u0633\u062a\u0627\u0646 \u0628\u0646\u062f\u0631\u0639\u0628\u0627\u0633, \u0627\u0633\u062a\u0627\u0646 \u0647\u0631\u0645\u0632\u06af\u0627\u0646, \u0627\u06cc\u0631\u0627\u0646",
+    "lat": 27.1842023,
+    "lon": 56.2892533,
+    "updated": "2026-12-11T21:58:06.369087+00:00"
   },
   "bay of bengal": {
     "display_name": "Bay Of Bengal, White Lane, Charnock, Gleadless, Sheffield, South Yorkshire, England, S12 3GB, United Kingdom",
@@ -35,17 +65,41 @@
     "lon": -175.0,
     "updated": "2026-12-01T04:44:04.319309+00:00"
   },
+  "berth": {
+    "display_name": "Berth, Port of Los Angeles, Wilmington, Los Angeles, Los Angeles County, California, 90731, United States",
+    "lat": 33.7613138,
+    "lon": -118.2620251,
+    "updated": "2026-12-11T21:58:31.211770+00:00"
+  },
+  "black sea": {
+    "display_name": "\u10e8\u10d0\u10d5\u10d8, \u10da\u10d4\u10ee \u10d9\u10d0\u10e9\u10d8\u10dc\u10e1\u10d9\u10d8\u10e1 \u10e5\u10e3\u10e9\u10d0, \u10d8\u10e1\u10d0\u10dc\u10d8, \u10d6\u10d4\u10db\u10dd \u10d0\u10d5\u10da\u10d0\u10d1\u10d0\u10e0\u10d8, \u10db\u10d4\u10e2\u10e0\u10dd\u10db\u10e8\u10d4\u10dc\u10d8, \u10d8\u10e1\u10dc\u10d8\u10e1 \u10e0\u10d0\u10d8\u10dd\u10dc\u10d8, \u10d7\u10d1\u10d8\u10da\u10d8\u10e1\u10d8, 0144, \u10e1\u10d0\u10e5\u10d0\u10e0\u10d7\u10d5\u10d4\u10da\u10dd",
+    "lat": 41.6904899,
+    "lon": 44.8337297,
+    "updated": "2026-12-11T21:58:37.197633+00:00"
+  },
   "cape ann": {
     "display_name": "Cape Ann, Gloucester, Essex County, Massachusetts, United States",
     "lat": 42.6253018,
     "lon": -70.7151069,
     "updated": "2026-12-01T04:45:11.944216+00:00"
   },
+  "cape cod bay": {
+    "display_name": "Cape Cod Bay, Massachusetts, United States",
+    "lat": 42.0334366,
+    "lon": -70.4161409,
+    "updated": "2026-12-11T21:58:20.929018+00:00"
+  },
   "cape recife": {
     "display_name": "Cape Recife, Marine Drive, Noordhoek, Nelson Mandela Bay Ward 1, Gqeberha, Nelson Mandela Bay Metropolitan Municipality, Eastern Cape, 6031, South Africa",
     "lat": -34.0290205,
     "lon": 25.7006801,
     "updated": "2026-12-01T04:44:50.926554+00:00"
+  },
+  "carballo": {
+    "display_name": "Carballo, Berganti\u00f1os, A Coru\u00f1a, Galicia, Espa\u00f1a",
+    "lat": 43.2086195,
+    "lon": -8.6668237,
+    "updated": "2026-12-11T21:58:51.585341+00:00"
   },
   "caribbean sea": {
     "display_name": "Caribbean Sea",
@@ -59,11 +113,35 @@
     "lon": 50.5607579,
     "updated": "2026-12-01T04:44:58.987354+00:00"
   },
+  "chabahar port": {
+    "display_name": "shahid Kalantari port, \u06a9\u0645\u0631\u0628\u0646\u062f\u06cc \u062c\u0646\u0648\u0628\u06cc, \u0634\u0647\u0631 \u0686\u0627\u0628\u0647\u0627\u0631, \u0628\u062e\u0634 \u0645\u0631\u06a9\u0632\u06cc \u0634\u0647\u0631\u0633\u062a\u0627\u0646 \u0686\u0627\u0628\u0647\u0627\u0631, \u0634\u0647\u0631\u0633\u062a\u0627\u0646 \u0686\u0627\u0628\u0647\u0627\u0631, \u0627\u0633\u062a\u0627\u0646 \u0633\u06cc\u0633\u062a\u0627\u0646 \u0648 \u0628\u0644\u0648\u0686\u0633\u062a\u0627\u0646, 99717-66738, \u0627\u06cc\u0631\u0627\u0646",
+    "lat": 25.2888831,
+    "lon": 60.609347,
+    "updated": "2026-12-11T21:58:04.980577+00:00"
+  },
+  "coast": {
+    "display_name": "Coast, Kenya",
+    "lat": -2.4019905,
+    "lon": 39.7818662,
+    "updated": "2026-12-11T21:58:32.956306+00:00"
+  },
   "cologne": {
     "display_name": "K\u00f6ln, Nordrhein-Westfalen, Deutschland",
     "lat": 50.938361,
     "lon": 6.959974,
     "updated": "2026-12-01T04:45:07.534765+00:00"
+  },
+  "curtis creek": {
+    "display_name": "Curtis Creek, Baltimore, Maryland, United States",
+    "lat": 39.2209441,
+    "lon": -76.5647426,
+    "updated": "2026-12-11T21:58:50.022199+00:00"
+  },
+  "dakhla, western sahara": {
+    "display_name": "\u0627\u0644\u0635\u062d\u0631\u0627\u0621 \u0627\u0644\u063a\u0631\u0628\u064a\u0629, Oum Dreyga \u2d53\u2d4e \u2d37\u2d54\u2d49\u2d33\u2d30 \u0623\u0645 \u0627\u062f\u0631\u064a\u0643\u0629, ca\u00efdat d\u2019Oum Dreyga \u0642\u064a\u0627\u062f\u0629 \u0623\u0645 \u0627\u062f\u0631\u064a\u0643\u0629, Dakhla-Oued Ed-Dahab \u2d37\u2d30\u2d45\u2d4d\u2d30-\u2d61\u2d30\u2d37 \u2d37\u2d30\u2d40\u2d30\u2d31 \u0627\u0644\u062f\u0627\u062e\u0644\u0629-\u0648\u0627\u062f\u064a \u0627\u0644\u0630\u0647\u0628, Maroc \u2d4d\u2d4e\u2d56\u2d54\u2d49\u2d31 \u0627\u0644\u0645\u063a\u0631\u0628",
+    "lat": 24.1797324,
+    "lon": -13.7667848,
+    "updated": "2026-12-11T21:58:41.545682+00:00"
   },
   "dir\u00e9": {
     "display_name": "Dir\u00e9, Cercle de Dir\u00e9, Tombouctou, Mali",
@@ -71,11 +149,29 @@
     "lon": -3.3971368,
     "updated": "2026-12-01T04:44:57.494117+00:00"
   },
+  "djibouti. of": {
+    "display_name": "Ambassade d'Allemagne \u0633\u0641\u0627\u0631\u0629 \u062c\u0645\u0647\u0648\u0631\u064a\u0629 \u0623\u0644\u0645\u0627\u0646\u064a\u0627 \u0627\u0644\u0627\u062a\u062d\u0627\u062f\u064a\u0629, Route de la Siesta \u0637\u0631\u064a\u0642 \u0627\u0644\u0642\u064a\u0644\u0648\u0644\u0629, Zone Industrielle Sud \u0627\u0644\u0645\u0646\u0637\u0642\u0629 \u0627\u0644\u0635\u0646\u0627\u0639\u064a\u0629 \u062c\u0646\u0648\u0628, Djibouti \u062c\u064a\u0628\u0648\u062a\u064a",
+    "lat": 11.5643856,
+    "lon": 43.1632937,
+    "updated": "2026-12-11T21:58:40.052919+00:00"
+  },
+  "dongyin": {
+    "display_name": "\u6771\u5f15\u9109, \u9023\u6c5f\u7e23, \u81fa\u7063",
+    "lat": 26.3668216,
+    "lon": 120.4904165,
+    "updated": "2026-12-11T21:58:38.500001+00:00"
+  },
   "ecuador": {
     "display_name": "Ecuador",
     "lat": -1.3397668,
     "lon": -79.3666965,
     "updated": "2026-12-01T04:45:01.764742+00:00"
+  },
+  "efate": {
+    "display_name": "Efate, Shefa, Vanuatu",
+    "lat": -17.6739005,
+    "lon": 168.3648386,
+    "updated": "2026-12-11T21:58:28.279782+00:00"
   },
   "elbe river": {
     "display_name": "Elbe, Deutschland",
@@ -94,6 +190,12 @@
     "lat": 50.1654227,
     "lon": -5.0702332,
     "updated": "2026-12-01T04:45:31.760436+00:00"
+  },
+  "fujairah": {
+    "display_name": "\u0627\u0644\u0641\u062c\u064a\u0631\u0629, \u0627\u0644\u0625\u0645\u0627\u0631\u0627\u062a \u0627\u0644\u0639\u0631\u0628\u064a\u0629 \u0627\u0644\u0645\u062a\u062d\u062f\u0629",
+    "lat": 25.4147357,
+    "lon": 56.2313667,
+    "updated": "2026-12-11T21:58:15.432793+00:00"
   },
   "gambia": {
     "display_name": "Gambia",
@@ -143,10 +245,34 @@
     "lon": 126.5482545,
     "updated": "2026-12-01T04:45:30.508896+00:00"
   },
+  "kerala": {
+    "display_name": "Kerala, India",
+    "lat": 10.3528744,
+    "lon": 76.5120396,
+    "updated": "2026-12-11T21:58:25.446930+00:00"
+  },
+  "khor al zubair": {
+    "display_name": "\u062e\u0648\u0631 \u0627\u0644\u0632\u0628\u064a\u0631, \u0623\u0645 \u0642\u0635\u0631, \u0646\u0627\u062d\u064a\u0629 \u0627\u0645 \u0642\u0635\u0631, \u0642\u0636\u0627\u0621 \u0627\u0644\u0632\u0628\u064a\u0631, \u0645\u062d\u0627\u0641\u0638\u0629 \u0627\u0644\u0628\u0635\u0631\u0629, \u0627\u0644\u0639\u0631\u0627\u0642",
+    "lat": 30.1592823,
+    "lon": 47.899033,
+    "updated": "2026-12-11T21:58:34.456810+00:00"
+  },
   "koh khai-koh phi phi": {
     "error": "not_found",
     "lat": null,
     "lon": null
+  },
+  "konarak": {
+    "display_name": "\u06a9\u0646\u0627\u0631\u06a9, \u0628\u062e\u0634 \u0645\u0631\u06a9\u0632\u06cc \u0634\u0647\u0631\u0633\u062a\u0627\u0646 \u06a9\u0646\u0627\u0631\u06a9, \u0634\u0647\u0631\u0633\u062a\u0627\u0646 \u06a9\u0646\u0627\u0631\u06a9, \u0627\u0633\u062a\u0627\u0646 \u0633\u06cc\u0633\u062a\u0627\u0646 \u0648 \u0628\u0644\u0648\u0686\u0633\u062a\u0627\u0646, \u0627\u06cc\u0631\u0627\u0646",
+    "lat": 25.3604865,
+    "lon": 60.3981155,
+    "updated": "2026-12-11T21:58:10.934066+00:00"
+  },
+  "konarak, iran": {
+    "display_name": "\u06a9\u0646\u0627\u0631\u06a9, \u0628\u062e\u0634 \u0645\u0631\u06a9\u0632\u06cc \u0634\u0647\u0631\u0633\u062a\u0627\u0646 \u06a9\u0646\u0627\u0631\u06a9, \u0634\u0647\u0631\u0633\u062a\u0627\u0646 \u06a9\u0646\u0627\u0631\u06a9, \u0627\u0633\u062a\u0627\u0646 \u0633\u06cc\u0633\u062a\u0627\u0646 \u0648 \u0628\u0644\u0648\u0686\u0633\u062a\u0627\u0646, \u0627\u06cc\u0631\u0627\u0646",
+    "lat": 25.3604865,
+    "lon": 60.3981155,
+    "updated": "2026-12-11T21:58:07.900585+00:00"
   },
   "korea": {
     "display_name": "\ub300\ud55c\ubbfc\uad6d",
@@ -159,6 +285,12 @@
     "lat": 10.713684,
     "lon": 107.8020988,
     "updated": "2026-12-01T04:43:54.785148+00:00"
+  },
+  "laayoune": {
+    "display_name": "La\u00e2youne \u2d4d\u2d44\u2d62\u2d53\u2d4f \u0627\u0644\u0639\u064a\u0648\u0646, Pachalik de La\u00e2youne \u0628\u0627\u0634\u0648\u064a\u0629 \u0627\u0644\u0639\u064a\u0648\u0646, Province de La\u00e2youne \u0625\u0642\u0644\u064a\u0645 \u0627\u0644\u0639\u064a\u0648\u0646, Maroc \u2d4d\u2d4e\u2d56\u2d54\u2d49\u2d31 \u0627\u0644\u0645\u063a\u0631\u0628",
+    "lat": 27.154512,
+    "lon": -13.1953921,
+    "updated": "2026-12-11T21:58:03.658710+00:00"
   },
   "lake jungfernsee": {
     "error": "not_found",
@@ -177,11 +309,65 @@
     "lon": 19.9999957,
     "updated": "2026-12-01T04:44:56.037334+00:00"
   },
+  "misawa, japan": {
+    "display_name": "\u4e09\u6ca2\u5e02, \u9752\u68ee\u770c, \u65e5\u672c",
+    "lat": 40.6829377,
+    "lon": 141.3692113,
+    "updated": "2026-12-11T21:58:35.793217+00:00"
+  },
+  "mombasa": {
+    "display_name": "Mombasa, Tononoka ward, Mvita, Mombasa, 80100, Kenya",
+    "lat": -4.05052,
+    "lon": 39.667169,
+    "updated": "2026-12-11T21:59:01.351839+00:00"
+  },
+  "monuriki": {
+    "display_name": "Monuriki, Nadroga-Navosa, Western, Viti",
+    "lat": -17.609386,
+    "lon": 177.0351493,
+    "updated": "2026-12-11T21:58:45.731022+00:00"
+  },
   "new zealand": {
     "display_name": "New Zealand / Aotearoa",
     "lat": -41.5000831,
     "lon": 172.8344077,
     "updated": "2026-12-01T04:45:13.415539+00:00"
+  },
+  "newcastle": {
+    "display_name": "Newcastle upon Tyne, Tyne and Wear, North East, England, United Kingdom",
+    "lat": 54.9738474,
+    "lon": -1.6131572,
+    "updated": "2026-12-11T21:58:43.075417+00:00"
+  },
+  "nh\u1eadt l\u1ec7 river": {
+    "display_name": "S\u00f4ng Nh\u1eadt L\u1ec7, X\u00e3 Qu\u1ea3ng Ninh, \u0110\u1ed3ng H\u1edbi, T\u1ec9nh Qu\u1ea3ng Tr\u1ecb, Vi\u1ec7t Nam",
+    "lat": 17.3827488,
+    "lon": 106.6301379,
+    "updated": "2026-12-11T21:58:19.658200+00:00"
+  },
+  "novorossiysk": {
+    "display_name": "\u041d\u043e\u0432\u043e\u0440\u043e\u0441\u0441\u0438\u0439\u0441\u043a, \u0433\u043e\u0440\u043e\u0434\u0441\u043a\u043e\u0439 \u043e\u043a\u0440\u0443\u0433 \u041d\u043e\u0432\u043e\u0440\u043e\u0441\u0441\u0438\u0439\u0441\u043a, \u041a\u0440\u0430\u0441\u043d\u043e\u0434\u0430\u0440\u0441\u043a\u0438\u0439 \u043a\u0440\u0430\u0439, \u042e\u0436\u043d\u044b\u0439 \u0444\u0435\u0434\u0435\u0440\u0430\u043b\u044c\u043d\u044b\u0439 \u043e\u043a\u0440\u0443\u0433, 353900, \u0420\u043e\u0441\u0441\u0438\u044f",
+    "lat": 44.7239578,
+    "lon": 37.7690711,
+    "updated": "2026-12-11T21:58:48.705423+00:00"
+  },
+  "ohio river": {
+    "display_name": "Ohio River, United States",
+    "lat": 38.8197972,
+    "lon": -84.2289889,
+    "updated": "2026-12-11T21:58:54.405395+00:00"
+  },
+  "oman": {
+    "display_name": "\u0639\u0645\u0627\u0646",
+    "lat": 21.0000287,
+    "lon": 57.0036901,
+    "updated": "2026-12-11T21:58:09.433222+00:00"
+  },
+  "orban bay": {
+    "display_name": "Orban Duenen, 21, Fransmanshoek, Mossel Bay Ward 7, Mossel Bay Local Municipality, Garden Route District Municipality, Western Cape, South Africa",
+    "lat": -34.3039803,
+    "lon": 21.9267166,
+    "updated": "2026-12-11T21:58:16.860393+00:00"
   },
   "pacific ocean": {
     "display_name": "\u0627\u0644\u0645\u062d\u064a\u0637 \u0627\u0644\u0647\u0627\u062f\u0626",
@@ -213,6 +399,12 @@
     "lon": 98.3529292,
     "updated": "2026-12-01T04:45:22.999530+00:00"
   },
+  "pier": {
+    "display_name": "Pier, J\u00fcngersdorf, Langerwehe, Kreis D\u00fcren, Nordrhein-Westfalen, 52379, Deutschland",
+    "lat": 50.8080835,
+    "lon": 6.378868,
+    "updated": "2026-12-11T21:58:22.515532+00:00"
+  },
   "playa los cocos": {
     "display_name": "Playa Los Cocos, Urbanizaci\u00f3n Caribe, La Guaira, Parroquia Caraballeda, Municipio Vargas, La Guaira, 1165, Venezuela",
     "lat": 10.6172868,
@@ -224,6 +416,12 @@
     "lat": 20.1630824,
     "lon": 110.2350704,
     "updated": "2026-12-01T04:44:05.746414+00:00"
+  },
+  "ramsey bay": {
+    "display_name": "Ramsey Bay, Isle of Man",
+    "lat": 54.3409862,
+    "lon": -4.3526715,
+    "updated": "2026-12-11T21:58:59.736964+00:00"
   },
   "river nile": {
     "display_name": "River Nile, Mandai Boardwalk, Central Water Catchment, Mandai Nature Precinct, Central Water Catchment, North Region, Singapore, 729826, Singapore",
@@ -243,6 +441,12 @@
     "lon": 117.7655633,
     "updated": "2026-12-01T04:45:06.050034+00:00"
   },
+  "sea of azov": {
+    "display_name": "\u0410\u0437\u043e\u0432\u0441\u044c\u043a\u0435 \u043c\u043e\u0440\u0435 - \u0410\u0437\u043e\u0432\u0441\u043a\u043e\u0435 \u043c\u043e\u0440\u0435",
+    "lat": 46.196729,
+    "lon": 36.7357066,
+    "updated": "2026-12-11T21:58:44.455751+00:00"
+  },
   "sea of japan": {
     "display_name": "\u65e5\u672c\u6d77 / \u042f\u043f\u043e\u043d\u0441\u043a\u043e\u0435 \u043c\u043e\u0440\u0435 / \ub3d9\ud574 / \uc870\uc120\ub3d9\ud574",
     "lat": 43.0600172,
@@ -254,6 +458,11 @@
     "lat": 40.6895805,
     "lon": 28.323899,
     "updated": "2026-12-01T04:44:01.292971+00:00"
+  },
+  "sohwasado island": {
+    "error": "not_found",
+    "lat": null,
+    "lon": null
   },
   "south china sea": {
     "display_name": "\u5357\u6d77/Bi\u1ec3n \u0110\u00f4ng/South China Sea",
@@ -267,16 +476,46 @@
     "lon": 84.976797,
     "updated": "2026-12-01T04:44:41.145947+00:00"
   },
+  "sri lanka": {
+    "display_name": "Sri Lanka",
+    "lat": 7.5554942,
+    "lon": 80.7137847,
+    "updated": "2026-12-11T21:58:18.429198+00:00"
+  },
+  "strait": {
+    "display_name": "\u0411\u0435\u0440\u0438\u043d\u0433\u043e\u0432 \u043f\u0440\u043e\u043b\u0438\u0432 / Bering Strait, \u0427\u0443\u043a\u043e\u0442\u0441\u043a\u0438\u0439 \u0430\u0432\u0442\u043e\u043d\u043e\u043c\u043d\u044b\u0439 \u043e\u043a\u0440\u0443\u0433, \u0414\u0430\u043b\u044c\u043d\u0435\u0432\u043e\u0441\u0442\u043e\u0447\u043d\u044b\u0439 \u0444\u0435\u0434\u0435\u0440\u0430\u043b\u044c\u043d\u044b\u0439 \u043e\u043a\u0440\u0443\u0433, \u0420\u043e\u0441\u0441\u0438\u044f",
+    "lat": 65.8455661,
+    "lon": -169.3785432,
+    "updated": "2026-12-11T21:58:29.605078+00:00"
+  },
+  "strait of hormuz": {
+    "display_name": "\u062a\u0646\u06af\u0647 \u0647\u0631\u0645\u0632, \u0639\u0645\u0627\u0646",
+    "lat": 26.4494061,
+    "lon": 56.2027702,
+    "updated": "2026-12-11T21:58:12.423372+00:00"
+  },
   "sulu sea": {
     "display_name": "Sulu Sea",
     "lat": 9.0,
     "lon": 120.0,
     "updated": "2026-12-01T04:45:09.039246+00:00"
   },
+  "tac cau": {
+    "display_name": "T\u1eafc C\u1eadu, An B\u00ecnh, X\u00e3 B\u00ecnh An, T\u1ec9nh An Giang, Vi\u1ec7t Nam",
+    "lat": 9.8681453,
+    "lon": 105.119216,
+    "updated": "2026-12-11T21:59:02.958733+00:00"
+  },
   "thac ba lake": {
     "error": "not_found",
     "lat": null,
     "lon": null
+  },
+  "thang truong": {
+    "display_name": "Qu\u1ea3ng tr\u01b0\u1eddng Ba \u0110\u00ecnh, Ph\u01b0\u1eddng Ba \u0110\u00ecnh, Th\u00e0nh ph\u1ed1 H\u00e0 N\u1ed9i, 11120, Vi\u1ec7t Nam",
+    "lat": 21.0369867,
+    "lon": 105.8357925,
+    "updated": "2026-12-11T21:58:56.914394+00:00"
   },
   "toba, mie": {
     "display_name": "\u9ce5\u7fbd\u5e02, \u4e09\u91cd\u770c, 517-0011, \u65e5\u672c",
@@ -307,5 +546,11 @@
     "lat": 11.7371128,
     "lon": 11.9215454,
     "updated": "2026-12-01T04:43:59.530933+00:00"
+  },
+  "\u0111\u1ed3ng h\u1edbi": {
+    "display_name": "Th\u00e0nh ph\u1ed1 \u0110\u1ed3ng H\u1edbi, Ph\u01b0\u1eddng \u0110\u1ed3ng H\u1edbi, T\u1ec9nh Qu\u1ea3ng Tr\u1ecb, Vi\u1ec7t Nam",
+    "lat": 17.4494659,
+    "lon": 106.5911748,
+    "updated": "2026-12-11T21:58:27.038023+00:00"
   }
 }
