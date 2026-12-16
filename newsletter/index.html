@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Subscribe to Wreckship Newsletter</title>
+  <meta name="description" content="Get weekly shipwreck stories, historical deep dives, and exclusive maritime content delivered to your inbox. Join 2,000+ maritime researchers and enthusiasts.">
+  <link rel="canonical" href="https://www.wreckship.me/newsletter/">
+  <meta name="robots" content="index,follow">
+  
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Wreckship">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://www.wreckship.me/newsletter/">
+  <meta property="og:title" content="Subscribe to Wreckship Newsletter">
+  <meta property="og:description" content="Get weekly shipwreck stories and historical deep dives.">
+  
+  <link rel="icon" href="/favicon.png">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/pages.css">
+  <style>
+    :root {
+      --leadmagnet-color: #2dd4bf;
+    }
+    .newsletter-hero {
+      text-align: center;
+      padding: 4rem 1rem;
+    }
+    .newsletter-title {
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      background: linear-gradient(90deg, var(--ferry), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .newsletter-subtitle {
+      font-size: 1.25rem;
+      color: var(--text-dim);
+      margin-bottom: 2rem;
+    }
+    .leadmagnet-preview {
+      background: var(--panel-solid);
+      border-radius: 12px;
+      padding: 2rem;
+      margin: 2rem 0;
+      border: 1px solid var(--panel-border);
+    }
+    .leadmagnet-title {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+    .leadmagnet-bullets {
+      list-style: none;
+      padding: 0;
+    }
+    .leadmagnet-bullets li {
+      padding: 0.5rem 0;
+      border-bottom: 1px solid var(--panel-border);
+    }
+    .leadmagnet-bullets li:last-child {
+      border-bottom: none;
+    }
+    .email-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      max-width: 400px;
+      margin: 0 auto;
+    }
+    .email-input {
+      padding: 1rem;
+      border: 1px solid var(--panel-border);
+      border-radius: 8px;
+      font-size: 1rem;
+      background: var(--panel-solid);
+      color: var(--text);
+    }
+    .email-button {
+      padding: 1rem;
+      background: var(--ferry);
+      color: #000;
+      border: none;
+      border-radius: 8px;
+      font-family: var(--font-display);
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .email-button:hover {
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+  
+  <header class="site-header">
+    <a href="/" class="brand"><span class="dot"></span>WRECKSHIP</a>
+    <nav><a href="/">Map</a> <a href="/wrecks/">Wrecks</a></nav>
+  </header>
+  
+  <main id="main" class="page-container">
+    <section class="newsletter-hero">
+      <h1 class="newsletter-title">On This Day at Sea</h1>
+      <p class="newsletter-subtitle">
+        Weekly shipwreck stories, historical deep dives, and exclusive maritime content delivered to your inbox.
+      </p>
+      
+      <div class="leadmagnet-preview">
+        <h3 class="leadmagnet-title">Free: 50-Wreck KML Pack</h3>
+        <p>Download coordinates and details of famous shipwrecks for Google Earth, GPS devices, and dive planning.</p>
+        <ul class="leadmagnet-bullets">
+          <li>✅ Interactive 3D locations of 50 historical wrecks</li>
+          <li>✅ Coordinates, depths, and casualty data</li>
+          <li>✅ Free for personal and commercial use</li>
+          <li>✅ Updated monthly with new discoveries</li>
+        </ul>
+      </div>
+      
+      <form class="email-form" action="https://wreckship.substack.com" method="get">
+        <input type="email" name="email" placeholder="Enter your email..." required class="email-input" autocomplete="email">
+        <button type="submit" class="email-button">Get My Free KML Pack + Newsletter →</button>
+      </form>
+      
+      <p style="font-size: 0.85rem; color: var(--text-dim); margin-top: 1rem;">
+        We respect your privacy. Unsubscribe anytime. 2,400+ maritime researchers already subscribed.
+      </p>
+    </section>
+  </main>
+  
+  <footer style="text-align: center; padding: 2rem; color: var(--text-dim); font-size: 0.9rem;">
+    <p>&copy; 2026 Wreckship | Maritime Disaster Database</p>
+    <p style="margin-top: 0.5rem;">
+      <a href="/about/" style="color: var(--accent);">About</a> · 
+      <a href="/contact/">Contact</a> · 
+      <a href="/privacy/">Privacy</a>
+    </p>
+  </footer>
+</body>
+</html>
