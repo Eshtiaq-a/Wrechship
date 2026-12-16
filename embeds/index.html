@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Embed Wreckship Wreck Cards</title>
+  <meta name="description" content="Embed interactive shipwreck cards from Wreckship on your website or blog. Simple JavaScript with customizable themes and sizes.">
+  <link rel="canonical" href="https://www.wreckship.me/embeds/">
+  <meta name="robots" content="index,follow">
+  
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/pages.css">
+  <style>
+    .embeds-container { max-width: 800px; margin: 0 auto; padding: 2rem; }
+    .code-block { background: var(--panel-solid); border-radius: 8px; padding: 1rem; margin: 1rem 0; overflow-x: auto; font-family: var(--font-mono); font-size: 0.9rem; }
+    .example { background: var(--panel-solid); border-radius: 8px; padding: 1.5rem; margin: 1rem 0; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a href="/" class="brand"><span class="dot"></span>WRECKSHIP</a>
+  </header>
+  
+  <main id="main" class="embeds-container">
+    <h1>Embed Wreckship Wreck Cards</h1>
+    <p>Display interactive shipwreck information on your blog, article, or project. Visitors can click to explore the full wreck details on Wreckship.</p>
+    
+    <h2>Installation</h2>
+    <p>Add this script to your page (before </p><code></body></code> tag):</p>
+    <div class="code-block">
+&lt;script src="https://www.wreckship.me/embeds/wreck-card.js"&gt;&lt;/script&gt;
+    </div>
+    
+    <h2>Usage</h2>
+    <p>Embed a wreck card by adding this tag:</p>
+    <div class="code-block">
+&lt;wreckship-wreck-card data-slug="titanic"&gt;&lt;/wreckship-wreck-card&gt;
+    </div>
+    
+    <h3>Available Props</h3>
+    <ul>
+      <li><code>data-slug</code> - Wreck identifier (e.g., "titanic", "rms-titanic")</li>
+      <li><code>data-theme</code> - "light" or "dark" (default: light)</li>
+      <li><code>data-size</code> - "small", "medium", or "large" (default: medium)</li>
+    </ul>
+    
+    <h2>Example</h2>
+    <p>Default (light theme, medium size):</p>
+    <div style="opacity: 0.5;">
+      <script>
+        // Example card would render here
+        document.write('<div style="background:#f8fafc; border-left:4px solid #2dd4bf; padding:1.25rem; border-radius:8px; max-width:300px;"><div style="font-weight:700; margin-bottom:0.5rem;">RMS Titanic</div><div style="font-size:0.85rem; color:#64748b;">1912 • North Atlantic</div><div style="font-size:0.75rem; color:#475569; margin-top:0.75rem;">Source: Wreckship Database</div></div>');
+      </script>
+    </div>
+  </main>
+</body>
+</html>
