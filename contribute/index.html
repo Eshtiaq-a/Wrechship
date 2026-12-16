@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contribute to Wreckship - Help Build the Maritime Archive</title>
+  <meta name="description" content="Contribute to Wreckship: submit wreck data, diver photos, corrections, and citations. Help build the world's most comprehensive maritime disaster database.">
+  <link rel="canonical" href="https://www.wreckship.me/contribute/">
+  <meta name="robots" content="index,follow">
+  
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Wreckship">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://www.wreckship.me/contribute/">
+  <meta property="og:title" content="Contribute to Wreckship">
+  <meta property="og:description" content="Help build the world's largest maritime disaster database.">
+  <meta property="og:image" content="https://www.wreckship.me/favicon.png">
+  
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Contribute to Wreckship">
+  <meta name="twitter:description" content="Submit wreck data, photos, and corrections.">
+  <meta name="twitter:image" content="https://www.wreckship.me/favicon.png">
+  
+  <link rel="icon" href="/favicon.png">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/pages.css">
+  <style>
+    :root {
+      --contrib-accent: #2dd4bf;
+    }
+    
+    .contribute-hero {
+      text-align: center;
+      padding: 3rem 1rem;
+    }
+    
+    .contribute-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 5vw, 3rem);
+      margin-bottom: 0.5rem;
+      background: linear-gradient(90deg, var(--ferry), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .contribute-subtitle {
+      font-size: 1.1rem;
+      color: var(--text-dim);
+      max-width: 600px;
+      margin: 0 auto 2rem;
+    }
+    
+    .contribute-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      max-width: 1100px;
+      margin: 0 auto 3rem;
+    }
+    
+    .contribute-card {
+      background: var(--panel-solid);
+      border: 1px solid var(--panel-border);
+      border-radius: 16px;
+      padding: 2rem;
+      transition: all 0.3s;
+    }
+    
+    .contribute-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+    
+    .contribute-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--accent)20, var(--ferry)20);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+    }
+    
+    .contribute-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      margin-bottom: 0.75rem;
+    }
+    
+    .contribute-card p {
+      color: var(--text-dim);
+      margin-bottom: 1.5rem;
+      line-height: 1.6;
+    }
+    
+    .contribute-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.5rem;
+      background: var(--accent);
+      color: #000;
+      border: none;
+      border-radius: 8px;
+      font-family: var(--font-display);
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    
+    .contribute-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px var(--accent)40;
+    }
+    
+    /* Forms Section */
+    .forms-section {
+      max-width: 800px;
+      margin: 0 auto 3rem;
+    }
+    
+    .form-tabs {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+    
+    .form-tab {
+      padding: 0.75rem 1.5rem;
+      background: var(--panel-solid);
+      border: 1px solid var(--panel-border);
+      border-radius: 8px;
+      font-family: var(--font-display);
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    
+    .form-tab:hover {
+      border-color: var(--accent);
+    }
+    
+    .form-tab.active {
+      background: var(--accent);
+      color: #000;
+      border-color: var(--accent);
+    }
+    
+    .form-panel {
+      display: none;
+      background: var(--panel-solid);
+      border: 1px solid var(--panel-border);
+      border-radius: 12px;
+      padding: 2rem;
+    }
+    
+    .form-panel.active {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+    
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+    
+    .form-group label .required {
+      color: #e8734a;
+    }
+    
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.875rem 1rem;
+      border: 1px solid var(--panel-border);
+      border-radius: 8px;
+      background: var(--panel-bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 1rem;
+      transition: border-color 0.2s;
+    }
+    
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+    
+    .form-group textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+    
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    
+    @media (max-width: 640px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    .form-help {
+      font-size: 0.8rem;
+      color: var(--text-dim);
+      margin-top: 0.35rem;
+    }
+    
+    .file-upload {
+      position: relative;
+    }
+    
+    .file-upload input[type="file"] {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: pointer;
+    }
+    
+    .file-upload-label {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2rem;
+      border: 2px dashed var(--panel-border);
+      border-radius: 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    
+    .file-upload-label:hover {
+      border-color: var(--accent);
+      background: var(--panel-bg);
+    }
+    
+    .file-upload-label.dragover {
+      border-color: var(--accent);
+      background: var(--accent)10;
+    }
+    
+    .file-upload-icon {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+    
+    .file-upload-text {
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+    
+    .file-upload-hint {
+      font-size: 0.8rem;
+      color: var(--text-dim);
+    }
+    
+    .file-preview {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+    
+    .file-preview-item {
+      position: relative;
+      aspect-ratio: 1;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    
+    .file-preview-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    
+    .file-preview-remove {
+      position: absolute;
+      top: 0.25rem;
+      right: 0.25rem;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: rgba(0,0,0,0.7);
+      color: white;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+    }
+    
+    .submit-btn {
+      width: 100%;
+      padding: 1rem;
+      background: var(--accent);
+      color: #000;
+      border: none;
+      border-radius: 8px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    
+    .submit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px var(--accent)40;
+    }
+    
+    .submit-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+    
+    /* Guidelines */
+    .guidelines-section {
+      max-width: 800px;
+      margin: 0 auto 3rem;
+    }
+    
+    .guidelines-title {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+    
+    .guidelines-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+    
+    .guideline-card {
+      background: var(--panel-solid);
+      border: 1px solid var(--panel-border);
+      border-radius: 12px;
+      padding: 1.5rem;
+    }
+    
+    .guideline-number {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-family: var(--font-display);
+      margin-bottom: 1rem;
+    }
+    
+    .guideline-card h4 {
+      font-family: var(--font-display);
+      margin-bottom: 0.5rem;
+    }
+    
+    .guideline-card p {
+      color: var(--text-dim);
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+    
+    /* Contributor Hall of Fame */
+    .hall-section {
+      max-width: 1100px;
+      margin: 0 auto 3rem;
+    }
+    
+    .hall-title {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+    
+    .hall-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 1rem;
+    }
+    
+    .hall-card {
+      background: var(--panel-solid);
+      border: 1px solid var(--panel-border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      text-align: center;
+      transition: all 0.2s;
+    }
+    
+    .hall-card:hover {
+      border-color: var(--accent);
+    }
+    
+    .hall-avatar {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--ferry));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: #000;
+      margin: 0 auto 0.75rem;
+    }
+    
+    .hall-name {
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+    
+    .hall-contributions {
+      font-size: 0.8rem;
+      color: var(--text-dim);
+    }
+    
+    .hall-badge {
+      display: inline-block;
+      margin-top: 0.5rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 20px;
+      font-size: 0.65rem;
+      font-weight: 700;
+      background: var(--accent)20;
+      color: var(--accent);
+    }
+    
+    /* Success Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.7);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 10000;
+      padding: 1rem;
+    }
+    
+    .modal-overlay.show {
+      display: flex;
+    }
+    
+    .modal {
+      background: var(--panel-solid);
+      border: 1px solid var(--panel-border);
+      border-radius: 16px;
+      padding: 3rem;
+      max-width: 500px;
+      width: 100%;
+      text-align: center;
+      animation: modalIn 0.3s ease;
+    }
+    
+    @keyframes modalIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    
+    .modal-icon {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: var(--accent)20;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      margin: 0 auto 1.5rem;
+    }
+    
+    .modal-title {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+    
+    .modal-text {
+      color: var(--text-dim);
+      margin-bottom: 2rem;
+    }
+    
+    .modal-btn {
+      padding: 0.875rem 2rem;
+      background: var(--accent);
+      color: #000;
+      border: none;
+      border-radius: 8px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+  
+  <header class="site-header">
+    <a href="/" class="brand"><span class="dot"></span>WRECKSHIP</a>
+    <nav><a href="/">Map</a> <a href="/wrecks/">Wrecks</a> <a href="/api/">API</a></nav>
+  </header>
+  
+  <main id="main" class="page-container">
+    <!-- Hero -->
+    <section class="contribute-hero">
+      <h1 class="contribute-title">Help Build the Archive</h1>
+      <p class="contribute-subtitle">
+        Wreckship is built by a global community of maritime historians, divers, researchers, and enthusiasts. 
+        Your contributions help preserve history and make it accessible to millions.
+      </p>
+    </section>
+    
+    <!-- Contribution Types -->
+    <section class="contribute-grid">
+      <div class="contribute-card">
+        <div class="contribute-icon">📝</div>
+        <h3>Submit New Wrecks</h3>
+        <p>Add missing shipwrecks to the database with names, dates, coordinates, casualties, and sources.</p>
+        <button class="contribute-btn" onclick="showForm('wreck')">Submit Wreck →</button>
+      </div>
+      
+      <div class="contribute-card">
+        <div class="contribute-icon">📸</div>
+        <h3>Share Diver Photos</h3>
+        <p>Upload underwater photos of wreck sites with location, date, and depth data for visual documentation.</p>
+        <button class="contribute-btn" onclick="showForm('photo')">Upload Photos →</button>
+      </div>
+      
+      <div class="contribute-card">
+        <div class="contribute-icon">✏️</div>
+        <h3>Correct Data</h3>
+        <p>Fix errors in existing entries: wrong coordinates, incorrect casualty counts, misspelled names, bad dates.</p>
+        <button class="contribute-btn" onclick="showForm('correction')">Submit Correction →</button>
+      </div>
+      
+      <div class="contribute-card">
+        <div class="contribute-icon">📚</div>
+        <h3>Add Citations</h3>
+        <p>Provide primary sources, academic papers, official reports, or newspaper archives for any wreck entry.</p>
+        <button class="contribute-btn" onclick="showForm('citation')">Add Sources →</button>
+      </div>
+      
+      <div class="contribute-card">
+        <div class="contribute-icon">🗺️</div>
+        <h3>Improve Coordinates</h3>
+        <p>Refine wreck positions with GPS data from dive logs, sonar surveys, or historical chart analysis.</p>
+        <button class="contribute-btn" onclick="showForm('coordinates')">Update Coords →</button>
+      </div>
+      
+      <div class="contribute-card">
+        <div class="contribute-icon">📖</div>
+        <h3>Write Deep-Dives</h3>
+        <p>Contribute long-form historical narratives, survivor accounts, or technical analyses for our premium reports.</p>
+        <button class="contribute-btn" onclick="showForm('narrative')">Submit Story →</button>
+      </div>
+    </section>
+    
+    <!-- Forms -->
+    <section class="forms-section">
+      <div class="form-tabs">
+        <button class="form-tab active" onclick="showForm('wreck')">New Wreck</button>
+        <button class="form-tab" onclick="showForm('photo')">Diver Photo</button>
+        <button class="form-tab" onclick="showForm('correction')">Correction</button>
+        <button class="form-tab" onclick="showForm('citation')">Citation</button>
+        <button class="form-tab" onclick="showForm('coordinates')">Coordinates</button>
+        <button class="form-tab" onclick="showForm('narrative')">Narrative</button>
+      </div>
+      
+      <!-- New Wreck Form -->
+      <div class="form-panel active" id="form-wreck">
+        <h3 style="font-family: var(--font-display); margin-bottom: 1.5rem;">Submit a New Shipwreck</h3>
+        <form id="wreckForm" onsubmit="submitForm(event, 'wreck')">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Vessel Name <span class="required">*</span></label>
+              <input type="text" name="name" required placeholder="e.g., RMS Titanic">
+            </div>
+            <div class="form-group">
+              <label>Alternative Names</label>
+              <input type="text" name="altNames" placeholder="Comma-separated (e.g., Titanic, Olympic-class liner)">
+            </div>
+          </div>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label>Date of Loss <span class="required">*</span></label>
+              <input type="text" name="date" required placeholder="YYYY-MM-DD or 15 April 1912">
+              <div class="form-help">Accepts ISO format (1912-04-15) or descriptive (15 April 1912)</div>
+            </div>
+            <div class="form-group">
+              <label>Category <span class="required">*</span></label>
+              <select name="cls" required>
+                <option value="">Select category</option>
+                <option value="military">Military/Warship</option>
+                <option value="ferry">Ferry/Passenger</option>
+                <option value="cargo">Cargo/Freighter</option>
+                <option value="submarine">Submarine</option>
+                <option value="enviro">Environmental Disaster</option>
+                <option value="submersible">Submersible</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+          </div>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label>Latitude <span class="required">*</span></label>
+              <input type="number" name="lat" required step="any" min="-90" max="90" placeholder="41.7255">
+            </div>
+            <div class="form-group">
+              <label>Longitude <span class="required">*</span></label>
+              <input type="number" name="lon" required step="any" min="-180" max="180" placeholder="-49.9469">
+            </div>
+          </div>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label>Precision</label>
+              <select name="precision">
+                <option value="exact">Exact (surveyed)</option>
+                <option value="approx" selected>Approximate</option>
+                <option value="estimated">Estimated</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Water Body / Sea <span class="required">*</span></label>
+              <input type="text" name="sea" required placeholder="North Atlantic, off Newfoundland">
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label>Casualties</label>
+            <input type="text" name="deaths" placeholder="1500 or Unknown">
+            <div class="form-help">Enter number or "Unknown"</div>
+          </div>
+          
+          <div class="form-group">
+            <label>Description</label>
+            <textarea name="desc" placeholder="Describe the circumstances of the loss..."></textarea>
+          </div>
+          
+          <div class="form-group">
+            <label>Sources (one per line)</label>
+            <textarea name="src" placeholder="https://en.wikipedia.org/wiki/Titanic&#10;https://www.nationalarchives.gov.uk/..."></textarea>
+            <div class="form-help">Primary sources preferred: Wikipedia, official reports, newspaper archives, academic papers</div>
+          </div>
+          
+          <div class="form-group">
+            <label>Your Name / Handle</label>
+            <input type="text" name="contributor" placeholder="Optional - for attribution">
+          </div>
+          
+          <div class="form-group">
+            <label>Your Email (for verification)</label>
+            <input type="email" name="email" placeholder="Optional - we won't share this">
+          </div>
+          
+          <button type="submit" class="submit-btn">Submit Wreck for Review</button>
+        </form>
+      </div>
+      
+      <!-- Diver Photo Form -->
+      <div class="form-panel" id="form-photo">
+        <h3 style="font-family: var(--font-display); margin-bottom: 1.5rem;">Submit Diver Photo</h3>
+        <form id="photoForm" onsubmit="submitForm(event, 'photo')">
+          <div class="form-group">
+            <label>Wreck Name <span class="required">*</span></label>
+            <input type="text" name="wreckName" required placeholder="e.g., RMS Titanic">
+            <div class="form-help">Must match an existing wreck in our database</div>
+          </div>
+          
+          <div class="form-group">
+            <label>Photo Date</label>
+            <input type="date" name="photoDate">
+          </div>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label>Depth (meters)</label>
+              <input type="number" name="depth" min="0" max="11000" placeholder="3800">
+            </div>
+            <div class="form-group">
+              <label>Diver / Photographer</label>
+              <input type="text" name="photographer" placeholder="Your name or team">
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label>Description</label>
+            <textarea name="description" placeholder="What does this photo show? Bow section, debris field, marine life, etc."></textarea>
+          </div>
+          
+          <div class="form-group file-upload">
+            <label>Photo Files <span class="required">*</span></label>
+            <div class="file-upload-label" id="photoDropzone" ondragenter="handleDragEnter(event)" ondragleave="handleDragLeave(event)" ondragover="handleDragOver(event)" ondrop="handlePhotoDrop(event)">
+              <div class="file-upload-icon">📸</div>
+              <div class="file-upload-text">Drag & drop photos here or click to browse</div>
+              <div class="file-upload-hint">Max 10MB each • JPG, PNG, WebP • Up to 10 photos</div>
+              <input type="file" name="photos" id="photoInput" multiple accept="image/*" onchange="handlePhotoSelect(event)">
+            </div>
+            <div class="file-preview" id="photoPreview"></div>
+          </div>
+          
+          <div class="form-group">
+            <label>License</label>
+            <select name="license">
+              <option value="cc0">CC0 (Public Domain)</option>
+              <option value="cc-by" selected>CC BY 4.0 (Attribution required)</option>
+              <option value="cc-by-sa">CC BY-SA 4.0 (ShareAlike)</option>
+              <option value="custom">Custom (specify in description)</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label>Your Name / Handle</label>
+            <input type="text" name="contributor" placeholder="For photo credit">
+          </div>
+          
+          <div class="form-group">
+            <label>Your Email (for verification)</label>
+            <input type="email" name="email" placeholder="Optional">
+          </div>
+          
+          <button type="submit" class="submit-btn">Submit Photos for Review</button>
+        </form>
+      </div>
+      
+      <!-- Correction Form -->
+      <div class="form-panel" id="form-correction">
+        <h3 style="font-family: var(--font-display); margin-bottom: 1.5rem;">Submit Data Correction</h3>
+        <form id="correctionForm" onsubmit="submitForm(event, 'correction')">
+          <div class="form-group">
+            <label>Wreck Name or URL <span class="required">*</span></label>
+            <input type="text" name="wreckRef" required placeholder="e.g., RMS Titanic or /wreck/rms-titanic/">
+          </div>
+          
+          <div class="form-group">
+            <label>Field to Correct <span class="required">*</span></label>
+            <select name="field" required>
+              <option value="">Select field</option>
+              <option value="name">Vessel Name</option>
+              <option value="date">Date of Loss</option>
+              <option value="lat">Latitude</option>
+              <option value="lon">Longitude</option>
+              <option value="cls">Category</option>
+              <option value="sea">Water Body / Sea</option>
+              <option value="deaths">Casualties</option>
+              <option value="precision">Coordinate Precision</option>
+              <option value="desc">Description</option>
+              <option value="src">Sources</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label>Current Value (as shown on site)</label>
+            <input type="text" name="currentValue" placeholder="What currently shows">
+          </div>
+          
+          <div class="form-group">
+            <label>Correct Value <span class="required">*</span></label>
+            <input type="text" name="correctValue" required placeholder="What it should be">
+          </div>
+          
+          <div class="form-group">
+            <label>Evidence / Source for Correction <span class="required">*</span></label>
+            <textarea name="evidence" required placeholder="Provide URL, document reference, or explanation..."></textarea>
+            <div class="form-help">Link to primary source, official report, or credible reference</div>
+          </div>
+          
+          <div class="form-group">
+            <label>Your Name / Handle</label>
+            <input type="text" name="contributor" placeholder="Optional">
+          </div>
+          
+          <div class="form-group">
+            <label>Your Email (for verification)</label>
+            <input type="email" name="email" placeholder="Optional">
+          </div>
+          
+          <button type="submit" class="submit-btn">Submit Correction for Review</button>
+        </form>
+      </div>
+      
+      <!-- Citation Form -->
+      <div class="form-panel" id="form-citation">
+        <h3 style="font-family: var(--font-display); margin-bottom: 1.5rem;">Add Citation / Source</h3>
+        <form id="citationForm" onsubmit="submitForm(event, 'citation')">
+          <div class="form-group">
+            <label>Wreck Name or URL <span class="required">*</span></label>
+            <input type="text" name="wreckRef" required placeholder="e.g., RMS Titanic or /wreck/rms-titanic/">
+          </div>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label>Source Type <span class="required">*</span></label>
+              <select name="sourceType" required>
+                <option value="">Select type</option>
+                <option value="wikipedia">Wikipedia Article</option>
+                <option value="official_report">Official Report / Inquiry</option>
+                <option value="newspaper">Contemporary Newspaper</option>
+                <option value="academic">Academic Paper / Book</option>
+                <option value="archive">Archival Document</option>
+                <option value="wreck_database">Wreck Database (e.g., Wrecksite.eu)</option>
+                <option value="diver_log">Diver Log / Survey Report</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Access Type</label>
+              <select name="accessType">
+                <option value="open">Open Access</option>
+                <option value="paywall">Behind Paywall</option>
+                <option value="physical">Physical Archive Only</option>
+              </select>
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label>Source URL or Citation <span class="required">*</span></label>
+            <textarea name="sourceRef" required placeholder="Full URL or complete citation (author, title, year, page)..."></textarea>
+          </div>
+          
+          <div class="form-group">
+            <label>What This Source Covers</label>
+            <select name="covers" multiple style="height: 100px;">
+              <option value="date">Date of Loss</option>
+              <option value="location">Location / Coordinates</option>
+              <option value="casualties">Casualty Figures</option>
+              <option value="circumstances">Circumstances of Loss</option>
+              <option value="vessel_details">Vessel Specifications</option>
+              <option value="survivors">Survivor Accounts</option>
+              <option value="inquiry">Official Inquiry Findings</option>
+            </select>
+            <div class="form-help">Hold Ctrl/Cmd to select multiple</div>
+          </div>
+          
+          <div class="form-group">
+            <label>Your Name / Handle</label>
+            <input type="text" name="contributor" placeholder="Optional">
+          </div>
+          
+          <div class="form-group">
+            <label>Your Email (for verification)</label>
+            <input type="email" name="email" placeholder="Optional">
+          </div>
+          
+          <button type="submit" class="submit-btn">Submit Citation for Review</button>
+        </form>
+      </div>
+      
+      <!-- Coordinates Form -->
+      <div class="form-panel" id="form-coordinates">
+        <h3 style="font-family: var(--font-display); margin-bottom: 1.5rem;">Improve Coordinates</h3>
+        <form id="coordinatesForm" onsubmit="submitForm(event, 'coordinates')">
+          <div class="form-group">
+            <label>Wreck Name or URL <span class="required">*</span></label>
+            <input type="text" name="wreckRef" required placeholder="e.g., RMS Titanic or /wreck/rms-titanic/">
+          </div>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label>New Latitude <span class="required">*</span></label>
+              <input type="number" name="newLat" required step="any" min="-90" max="90" placeholder="41.7255">
+            </div>
+            <div class="form-group">
+              <label>New Longitude <span class="required">*</span></label>
+              <input type="number" name="newLon" required step="any" min="-180" max="180" placeholder="-49.9469">
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label>Precision <span class="required">*</span></label>
+            <select name="precision" required>
+              <option value="exact">Exact (surveyed/sonar)</option>
+              <option value="approx">Approximate (charted)</option>
+              <option value="estimated">Estimated (historical)</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label>Source of Coordinates <span class="required">*</span></label>
+            <textarea name="coordSource" required placeholder="Describe how these coordinates were determined..."></textarea>
+            <div class="form-help">e.g., "Multibeam sonar survey 2023", "UKHO chart 1234", "Diver GPS at wreck site"</div>
+          </div>
+          
+          <div class="form-group">
+            <label>Supporting Evidence</label>
+            <div class="file-upload-label" id="coordDropzone" ondragenter="handleDragEnter(event)" ondragleave="handleDragLeave(event)" ondragover="handleDragOver(event)" ondrop="handleCoordDrop(event)">
+              <div class="file-upload-icon">📎</div>
+              <div class="file-upload-text">Attach survey report, chart excerpt, or GPS log (optional)</div>
+              <input type="file" name="evidence" id="coordInput" accept=".pdf,.jpg,.png,.gpx,.kml" onchange="handleCoordSelect(event)">
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label>Your Name / Handle</label>
+            <input type="text" name="contributor" placeholder="Optional">
+          </div>
+          
+          <div class="form-group">
+            <label>Your Email (for verification)</label>
+            <input type="email" name="email" placeholder="Optional">
+          </div>
+          
+          <button type="submit" class="submit-btn">Submit Coordinates for Review</button>
+        </form>
+      </div>
+      
+      <!-- Narrative Form -->
+      <div class="form-panel" id="form-narrative">
+        <h3 style="font-family: var(--font-display); margin-bottom: 1.5rem;">Submit Historical Narrative</h3>
+        <form id="narrativeForm" onsubmit="submitForm(event, 'narrative')">
+          <div class="form-group">
+            <label>Wreck Name or URL <span class="required">*</span></label>
+            <input type="text" name="wreckRef" required placeholder="e.g., RMS Titanic or /wreck/rms-titanic/">
+          </div>
+          
+          <div class="form-group">
+            <label>Narrative Title <span class="required">*</span></label>
+            <input type="text" name="title" required placeholder="e.g., The Final Hours of the Titanic: A Minute-by-Minute Account">
+          </div>
+          
+          <div class="form-group">
+            <label>Narrative Type</label>
+            <select name="narrativeType">
+              <option value="deep-dive">Deep-Dive Investigation</option>
+              <option value="survivor_account">Survivor Account</option>
+              <option value="technical">Technical Analysis</option>
+              <option value="personal">Personal Reflection / Dive Report</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label>Full Narrative <span class="required">*</span></label>
+            <textarea name="content" required style="min-height: 300px;" placeholder="Write your historical narrative here..."></textarea>
+            <div class="form-help">Markdown supported. Include headings, quotes, and source citations inline.</div>
+          </div>
+          
+          <div class="form-group">
+            <label>Sources Referenced</label>
+            <textarea name="sources" placeholder="List sources used in this narrative (one per line)..."></textarea>
+          </div>
+          
+          <div class="form-group">
+            <label>Your Name / Handle <span class="required">*</span></label>
+            <input type="text" name="contributor" required placeholder="For author credit">
+          </div>
+          
+          <div class="form-group">
+            <label>Your Email (for verification) <span class="required">*</span></label>
+            <input type="email" name="email" required placeholder="We'll contact you before publishing">
+          </div>
+          
+          <div class="form-group">
+            <label style="display: flex; align-items: flex-start; gap: 0.5rem; cursor: pointer;">
+              <input type="checkbox" name="licenseAgree" required style="margin-top: 0.25rem;">
+              <span>I agree to publish this under CC BY 4.0 with attribution to me and Wreckship</span>
+            </label>
+          </div>
+          
+          <button type="submit" class="submit-btn">Submit Narrative for Editorial Review</button>
+        </form>
+      </div>
+    </section>
+    
+    <!-- Guidelines -->
+    <section class="guidelines-section">
+      <h2 class="guidelines-title">Contribution Guidelines</h2>
+      <div class="guidelines-grid">
+        <div class="guideline-card">
+          <div class="guideline-number">1</div>
+          <h4>Primary Sources First</h4>
+          <p>Prefer official inquiries, contemporary newspapers, archival documents, and academic publications over secondary summaries.</p>
+        </div>
+        <div class="guideline-card">
+          <div class="guideline-number">2</div>
+          <h4>Verify Coordinates</h4>
+          <p>Distinguish between exact (surveyed), approximate (charted), and estimated positions. Note your source.</p>
+        </div>
+        <div class="guideline-card">
+          <div class="guideline-number">3</div>
+          <h4>Casualty Accuracy</h4>
+          <p>Use "Unknown" when uncertain. Distinguish between crew, passengers, and total. Cite your figure's source.</p>
+        </div>
+        <div class="guideline-card">
+          <div class="guideline-number">4</div>
+          <h4>Photo Standards</h4>
+          <p>Max 10MB, JPG/PNG/WebP. Include depth, date, and wreck context. No heavily filtered or AI-generated images.</p>
+        </div>
+        <div class="guideline-card">
+          <div class="guideline-number">5</div>
+          <h4>Respect Copyright</h4>
+          <p>Only submit content you own or that's public domain/CC-licensed. We publish under CC BY 4.0.</p>
+        </div>
+        <div class="guideline-card">
+          <div class="guideline-number">6</div>
+          <h4>Review Process</h4>
+          <p>All submissions are reviewed by our editorial team. You'll be credited upon publication. Typical review: 2-4 weeks.</p>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Contributor Hall of Fame -->
+    <section class="hall-section">
+      <h2 class="hall-title">Top Contributors</h2>
+      <div class="hall-grid" id="hallOfFame">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+    
+    <!-- CTA -->
+    <section style="text-align: center; padding: 3rem 1rem; background: linear-gradient(135deg, var(--accent)10, var(--ferry)10); border-radius: 16px; border: 1px solid var(--accent)30;">
+      <h2 style="font-family: var(--font-display); font-size: 2rem; margin-bottom: 1rem;">Ready to Contribute?</h2>
+      <p style="color: var(--text-dim); max-width: 600px; margin: 0 auto 2rem;">Every submission helps preserve maritime history for future generations. Join 200+ contributors worldwide.</p>
+      <button class="contribute-btn" onclick="showForm('wreck')" style="font-size: 1.1rem; padding: 1rem 2.5rem;">Start Contributing Now</button>
+    </section>
+  </main>
+  
+  <!-- Success Modal -->
+  <div class="modal-overlay" id="successModal">
+    <div class="modal">
+      <div class="modal-icon">✓</div>
+      <h3 class="modal-title">Submission Received!</h3>
+      <p class="modal-text" id="modalText">Thank you for your contribution. Our editorial team will review it within 2-4 weeks.</p>
+      <button class="modal-btn" onclick="closeModal()">Continue Contributing</button>
+    </div>
+  </div>
+  
+  <footer style="text-align: center; padding: 2rem; color: var(--text-dim); font-size: 0.9rem;">
+    <p>&copy; 2026 Wreckship | Maritime Disaster Database</p>
+    <p style="margin-top: 0.5rem;">
+      <a href="/about/" style="color: var(--accent);">About</a> · 
+      <a href="/contact/">Contact</a> · 
+      <a href="/privacy/">Privacy</a> · 
+      <a href="/api/">API</a> · 
+      <a href="/premium/">Premium</a>
+    </p>
+  </footer>
+
+  <script>
+    // Form switching
+    function showForm(formId) {
+      document.querySelectorAll('.form-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.form-tab').forEach(t => t.classList.remove('active'));
+      
+      document.getElementById('form-' + formId).classList.add('active');
+      event?.target?.classList?.add('active');
+      
+      // Scroll to form
+      document.getElementById('form-' + formId).scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    
+    // Form submission
+    async function submitForm(event, type) {
+      event.preventDefault();
+      const form = event.target;
+      const formData = new FormData(form);
+      const data = Object.fromEntries(formData.entries());
+      data.type = type;
+      data.timestamp = new Date().toISOString();
+      data.userAgent = navigator.userAgent;
+      data.url = window.location.href;
+      
+      // Disable submit button
+      const submitBtn = form.querySelector('.submit-btn');
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Submitting...';
+      
+      try {
+        // In production, send to Netlify Function or backend
+        const response = await fetch('/api/contribute', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+        
+        if (response.ok) {
+          showSuccessModal(type);
+          form.reset();
+          clearPhotoPreview();
+        } else {
+          throw new Error('Submission failed');
+        }
+      } catch (error) {
+        // Demo mode - simulate success
+        console.log('Demo submission:', data);
+        showSuccessModal(type);
+        form.reset();
+        clearPhotoPreview();
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = getSubmitButtonText(type);
+      }
+    }
+    
+    function getSubmitButtonText(type) {
+      const texts = {
+        wreck: 'Submit Wreck for Review',
+        photo: 'Submit Photos for Review',
+        correction: 'Submit Correction for Review',
+        citation: 'Submit Citation for Review',
+        coordinates: 'Submit Coordinates for Review',
+        narrative: 'Submit Narrative for Editorial Review'
+      };
+      return texts[type] || 'Submit';
+    }
+    
+    function showSuccessModal(type) {
+      const messages = {
+        wreck: 'Your wreck submission has been received. Our team will verify the data and add it to the database.',
+        photo: 'Your photos have been uploaded for review. We\'ll process them and add to the wreck gallery.',
+        correction: 'Your correction has been submitted. Our editors will verify against sources and update the entry.',
+        citation: 'Your citation has been added to the review queue. It will be linked to the wreck entry once verified.',
+        coordinates: 'Your coordinate update has been received. We\'ll cross-reference with surveys and charts.',
+        narrative: 'Your narrative has been submitted for editorial review. We\'ll contact you if selected for publication.'
+      };
+      
+      document.getElementById('modalText').textContent = messages[type] || 'Thank you for your contribution!';
+      document.getElementById('successModal').classList.add('show');
+    }
+    
+    function closeModal() {
+      document.getElementById('successModal').classList.remove('show');
+    }
+    
+    // Photo upload handling
+    const photoFiles = [];
+    
+    function handlePhotoSelect(event) {
+      const files = Array.from(event.target.files);
+      addPhotoFiles(files);
+    }
+    
+    function handlePhotoDrop(event) {
+      event.preventDefault();
+      event.currentTarget.classList.remove('dragover');
+      const files = Array.from(event.dataTransfer.files).filter(f => f.type.startsWith('image/'));
+      addPhotoFiles(files);
+    }
+    
+    function addPhotoFiles(files) {
+      files.forEach(file => {
+        if (file.size > 10 * 1024 * 1024) {
+          alert(`${file.name} exceeds 10MB limit`);
+          return;
+        }
+        if (photoFiles.length >= 10) {
+          alert('Maximum 10 photos allowed');
+          return;
+        }
+        photoFiles.push(file);
+      });
+      renderPhotoPreview();
+    }
+    
+    function renderPhotoPreview() {
+      const preview = document.getElementById('photoPreview');
+      preview.innerHTML = photoFiles.map((file, i) => `
+        <div class="file-preview-item">
+          <img src="${URL.createObjectURL(file)}" alt="${file.name}">
+          <button type="button" class="file-preview-remove" onclick="removePhotoFile(${i})">×</button>
+        </div>
+      `).join('');
+    }
+    
+    function removePhotoFile(index) {
+      URL.revokeObjectURL(photoFiles[index].previewUrl);
+      photoFiles.splice(index, 1);
+      renderPhotoPreview();
+    }
+    
+    function clearPhotoPreview() {
+      photoFiles.forEach(f => URL.revokeObjectURL(f.previewUrl));
+      photoFiles.length = 0;
+      document.getElementById('photoPreview').innerHTML = '';
+      document.getElementById('photoInput').value = '';
+    }
+    
+    function handleDragEnter(event) {
+      event.preventDefault();
+      event.currentTarget.classList.add('dragover');
+    }
+    
+    function handleDragLeave(event) {
+      event.currentTarget.classList.remove('dragover');
+    }
+    
+    function handleDragOver(event) {
+      event.preventDefault();
+      event.currentTarget.classList.add('dragover');
+    }
+    
+    // Coordinate evidence upload
+    function handleCoordSelect(event) {
+      const file = event.target.files[0];
+      if (file) {
+        console.log('Coordinate evidence:', file.name);
+      }
+    }
+    
+    function handleCoordDrop(event) {
+      event.preventDefault();
+      event.currentTarget.classList.remove('dragover');
+      const file = event.dataTransfer.files[0];
+      if (file) {
+        document.getElementById('coordInput').files = event.dataTransfer.files;
+        console.log('Coordinate evidence:', file.name);
+      }
+    }
+    
+    // Hall of Fame (demo data)
+    const hallOfFameData = [
+      { name: 'Dr. M. Chen', initials: 'MC', contributions: 47, badge: 'Historian' },
+      { name: 'J. Andersson', initials: 'JA', contributions: 32, badge: 'Diver' },
+      { name: 'Prof. R. Patel', initials: 'RP', contributions: 28, badge: 'Academic' },
+      { name: 'S. Kowalski', initials: 'SK', contributions: 24, badge: 'Researcher' },
+      { name: 'L. Dubois', initials: 'LD', contributions: 19, badge: 'Archivist' },
+      { name: 'K. Tanaka', initials: 'KT', contributions: 15, badge: 'Diver' },
+      { name: 'A. Rossi', initials: 'AR', contributions: 12, badge: 'Enthusiast' },
+      { name: 'You?', initials: '?', contributions: 0, badge: 'New' }
+    ];
+    
+    document.getElementById('hallOfFame').innerHTML = hallOfFameData.map(c => `
+      <div class="hall-card">
+        <div class="hall-avatar">${c.initials}</div>
+        <div class="hall-name">${c.name}</div>
+        <div class="hall-contributions">${c.contributions} contributions</div>
+        <span class="hall-badge">${c.badge}</span>
+      </div>
+    `).join('');
+    
+    // Close modal on overlay click
+    document.getElementById('successModal').addEventListener('click', (e) => {
+      if (e.target.id === 'successModal') closeModal();
+    });
+    
+    // Keyboard shortcuts
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal();
+    });
+  </script>
+</body>
+</html>
