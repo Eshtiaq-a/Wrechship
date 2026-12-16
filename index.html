@@ -76,6 +76,11 @@
   </script>
 <script defer src="/cookie-consent.js"></script>
   <script defer src="/analytics.js"></script>
+  <!-- ✅ 100x Growth Strategy: Preload critical fonts for FCP optimization -->
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/bricolagegrotesque/v7/NaPecZTIAOhVxoMyOr9n_E7fdAvnqo5vH76xHOc3_qQ.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/sourcesans3/v20/fcGFLFKn6N7L2wXlb0qcZcaUyd4CU8G_k.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/jetbrainsmono/v23/tDbY2o-fK4e7oMf5L7EJ65T5hXc.woff2">
+  <link rel="preload" as="script" href="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" crossorigin="anonymous">
 <!-- Security Headers -->
   <meta http-equiv="Content-Security-Policy"
     content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://threejs.org https://upload.wikimedia.org https://*.wikimedia.org https://www.google-analytics.com https://www.googletagmanager.com; connect-src 'self' https://en.wikipedia.org https://cdnjs.cloudflare.com https://threejs.org https://www.google-analytics.com https://analytics.google.com https://www.googletagmanager.com; frame-src 'self' https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests">
@@ -1720,7 +1725,20 @@
   </div>
 
   <script defer src="data/incidents.js"></script>
-  <script defer src="emodnet_data.js"></script>
+  <script defer src="data/emodnet-1900s.json"></script>
+  <script>
+    // ✅ 100x Growth Strategy: Lazy-load emodnet data chunks
+    (function() {
+      const decades = ['1900s', '1910s', '1920s', '1930s', '1940s', '1950s', '1960s', '1970s', '1980s', '1990s', '2000s', '2010s', '2020s'];
+      decades.forEach(function(decade, i) {
+        setTimeout(function() {
+          const script = document.createElement('script');
+          script.src = 'data/emodnet-' + decade + '.json';
+          script.defer = true;
+          document.body.appendChild(script);
+        }, i * 100); // Stagger loading
+      });
+    })();
   <script>
     (function () {
       "use strict";
