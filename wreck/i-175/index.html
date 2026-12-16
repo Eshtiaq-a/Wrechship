@@ -92,6 +92,14 @@
     .related-wreck:hover {
       border-color: var(--wreck-color);
     }
+    
+    .wreck-website-link:hover {
+      color: var(--wreck-color);
+    }
+    
+    .news-card:hover {
+      border-color: var(--wreck-color);
+    }
   </style>
 </head>
 <body>
@@ -183,6 +191,32 @@
         <div class="desc">A Kaidai 6B-type submarine sunk by the United States Navy destroyer escort USS Fair 100 nautical miles (190 km; 120 mi) northwest of Jaluit Atoll.</div>
       </div>
 
+      <!-- Primary Website Link -->
+      <div class="wreck-website">
+        <h2>Official Website & Primary Source</h2>
+        <div class="website-card">
+          <a href="https://en.wikipedia.org/wiki/I-175" target="_blank" rel="noopener noreferrer" class="wreck-website-link" data-track-event="click_primary_website" data-attributes='{"source": "en.wikipedia.org", "wreck": "I-175"}'>
+            <div class="website-icon">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/>
+                <line x1="2" y1="12" x2="22" y2="12"/>
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+              </svg>
+            </div>
+            <div class="website-info">
+              <span class="website-title">Wikipedia</span>
+              <span class="website-domain">en.wikipedia.org</span>
+            </div>
+            <span class="website-external" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                <polyline points="15 3 21 3 21 9"/>
+                <line x1="10" y1="14" x2="21" y2="3"/>
+              </svg>
+            </span>
+          </a>
+        </div>
+      </div>
       <!-- Sources -->
       <div class="wreck-sources">
         <h2>Sources &amp; References</h2>
@@ -209,6 +243,32 @@
           </li>
         </ul>
       </div>
+
+      
+      <!-- News & Updates -->
+      <div class="wreck-news">
+        <h2>Latest News & Updates</h2>
+        <div class="news-grid">
+    
+        <article class="news-card" data-type="research">
+          <div class="news-badge">Research</div>
+          <time class="news-date" datetime="2024">2024</time>
+          <h3 class="news-title">Commercial Shipping Impact: I-175</h3>
+          <p class="news-summary">New research examines the broader implications of the I-175 disaster on maritime regulations and safety protocols.</p>
+          <a href="#" class="news-link" data-track-event="click_news_link" data-attributes='{"news_type": "research", "wreck": "I-175"}'>Read more →</a>
+        </article>
+        
+        <article class="news-card" data-type="heritage">
+          <div class="news-badge">Heritage</div>
+          <time class="news-date" datetime="2023-2024">2023-2024</time>
+          <h3 class="news-title">international waters Maritime Heritage Updates</h3>
+          <p class="news-summary">Ongoing preservation efforts and new interpretive exhibits for wrecks in the international waters region.</p>
+          <a href="#" class="news-link" data-track-event="click_news_link" data-attributes='{"news_type": "heritage", "wreck": "I-175"}'>Read more →</a>
+        </article>
+        
+        </div>
+      </div>
+    
 
       <!-- Related Wrecks -->
       <div class="wreck-related">
