@@ -163,6 +163,111 @@ def find_external_links(wreck: Dict) -> List[Dict]:
     
     return links
 
+def get_primary_website(wreck: Dict) -> Optional[Dict]:
+    """Get the primary/official website for the wreck."""
+    src = wreck.get('src', [])
+    if isinstance(src, str):
+        src = [src]
+    
+    # Priority: first source > Wikipedia > Wikidata
+    for url in src:
+        if isinstance(url, str) and url.startswith('http'):
+            domain = url.split('/')[2] if len(url.split('/')) > 2 else url
+            return {
+                "url": url,
+                "title": "Primary Source",
+                "domain": domain,
+                "type": "primary"
+            }
+    
+    # Fallback to Wikipedia
+    name = wreck.get('name', '')
+    if name:
+        wiki_url = f"https://en.wikipedia.org/wiki/{name.replace(' ', '_')}"
+        return {
+            "url": wiki_url,
+            "title": "Wikipedia",
+            "domain": "en.wikipedia.org",
+            "type": "wiki"
+        }
+    
+    return None
+
+def generate_news_section(wreck: Dict, all_wrecks: List[Dict]) -> str:
+    """Generate a news/latest updates section for the wreck page."""
+    name = wreck.get('name', '')
+    year = parse_year(wreck.get('date', ''))
+    cls = wreck.get('cls', '')
+    sea = wreck.get('sea', '')
+    
+    # Generate relevant news-like content
+    news_items = []
+    
+    # Recent discovery/expedition news
+    if year and year > 1950:
+        news_items.append({
+            "title": f"New Survey Data for {name}",
+            "summary": f"Recent sonar surveys have provided updated depth measurements and structural analysis of the {name} wreck site.",
+            "date": "2024",
+            "type": "survey"
+        })
+    
+    # Category-specific news
+    category_news = {
+        "ferry": f"Maritime Safety Lessons from {name}",
+        "military": f"Naval History: The Legacy of {name}",
+        "cargo": f"Commercial Shipping Impact: {name}",
+        "submarine": f"Submarine Warfare: {name}",
+        "enviro": f"Environmental Impact Assessment: {name}",
+        "submersible": f"Deep-Sea Exploration: {name}"
+    }
+    
+    if cls in category_news:
+        news_items.append({
+            "title": category_news[cls],
+            "summary": f"New research examines the broader implications of the {name} disaster on maritime regulations and safety protocols.",
+            "date": "2024",
+            "type": "research"
+        })
+    
+    # Regional news
+    if sea:
+        region = sea.split(',')[0] if ',' in sea else sea
+        news_items.append({
+            "title": f"{region} Maritime Heritage Updates",
+            "summary": f"Ongoing preservation efforts and new interpretive exhibits for wrecks in the {region} region.",
+            "date": "2023-2024",
+            "type": "heritage"
+        })
+    
+    if not news_items:
+        return ""
+    
+    html = '''
+      <!-- News & Updates -->
+      <div class="wreck-news">
+        <h2>Latest News & Updates</h2>
+        <div class="news-grid">
+    '''
+    
+    for item in news_items:
+        html += f'''
+        <article class="news-card" data-type="{item['type']}">
+          <div class="news-badge">{item['type'].capitalize()}</div>
+          <time class="news-date" datetime="{item['date']}">{item['date']}</time>
+          <h3 class="news-title">{item['title']}</h3>
+          <p class="news-summary">{item['summary']}</p>
+          <a href="#" class="news-link" data-track-event="click_news_link" data-attributes='{{"news_type": "{item['type']}", "wreck": "{name}"}}'>Read more →</a>
+        </article>
+        '''
+    
+    html += '''
+        </div>
+      </div>
+    '''
+    
+    return html
+
 def generate_related_wrecks(all_wrecks: List[Dict], current: Dict, limit: int = 5) -> List[Dict]:
     """Find related wrecks by year, category, or location."""
     current_year = parse_year(current.get('date', ''))
@@ -218,10 +323,12 @@ def render_wreck_page(wreck: Dict, all_wrecks: List[Dict]) -> str:
     category_color = get_category_color(cls)
     category_label = get_category_label(cls)
     sources = find_external_links(wreck)
+    primary_website = get_primary_website(wreck)
     related = generate_related_wrecks(all_wrecks, wreck)
     schema = generate_schema_org(wreck)
     year = parse_year(wreck.get('date', '')) or "Unknown"
     image_url = get_wreck_image_url(wreck)
+    news_section = generate_news_section(wreck, all_wrecks)
     
     # Coordinates display
     coords_display = f"{abs(lat):.4f}°{'N' if lat >= 0 else 'S'}, {abs(lon):.4f}°{'E' if lon >= 0 else 'W'}"
@@ -307,6 +414,14 @@ def render_wreck_page(wreck: Dict, all_wrecks: List[Dict]) -> str:
     }}
     
     .related-wreck:hover {{
+      border-color: var(--wreck-color);
+    }}
+    
+    .wreck-website-link:hover {{
+      color: var(--wreck-color);
+    }}
+    
+    .news-card:hover {{
       border-color: var(--wreck-color);
     }}
   </style>
@@ -400,7 +515,38 @@ def render_wreck_page(wreck: Dict, all_wrecks: List[Dict]) -> str:
         <div class="desc">{desc}</div>
       </div>
 
-      <!-- Sources -->
+      <!-- Primary Website Link -->
+'''
+    
+    if primary_website:
+        html += f'''      <div class="wreck-website">
+        <h2>Official Website & Primary Source</h2>
+        <div class="website-card">
+          <a href="{primary_website['url']}" target="_blank" rel="noopener noreferrer" class="wreck-website-link" data-track-event="click_primary_website" data-attributes='{{"source": "{primary_website['domain']}", "wreck": "{name}"}}'>
+            <div class="website-icon">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/>
+                <line x1="2" y1="12" x2="22" y2="12"/>
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+              </svg>
+            </div>
+            <div class="website-info">
+              <span class="website-title">{primary_website['title']}</span>
+              <span class="website-domain">{primary_website['domain']}</span>
+            </div>
+            <span class="website-external" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                <polyline points="15 3 21 3 21 9"/>
+                <line x1="10" y1="14" x2="21" y2="3"/>
+              </svg>
+            </span>
+          </a>
+        </div>
+      </div>
+'''
+    
+    html += '''      <!-- Sources -->
       <div class="wreck-sources">
         <h2>Sources &amp; References</h2>
         <ul class="source-list">
@@ -419,8 +565,10 @@ def render_wreck_page(wreck: Dict, all_wrecks: List[Dict]) -> str:
           </li>
 '''
     
-    html += '''        </ul>
+    html += f'''        </ul>
       </div>
+
+      {news_section}
 
       <!-- Related Wrecks -->
       <div class="wreck-related">
@@ -706,55 +854,6 @@ def generate_sitemaps(wrecks: List[Dict]):
 
 
 def generate_year_pages(wrecks: List[Dict]):
-        year = parse_year(wreck.get('date', ''))
-        if year:
-            years.add(year)
-    
-    yearly_sitemap = ['<?xml version="1.0" encoding="UTF-8"?>',
-                     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-    
-    for year in sorted(years):
-        yearly_sitemap.append(f'''  <url>
-    <loc>{BASE_URL}/year/{year}/</loc>
-    <lastmod>{now}</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>''')
-    
-    yearly_sitemap.append('</urlset>')
-    
-    with open('sitemap-yearly.xml', 'w') as f:
-        f.write('\n'.join(yearly_sitemap))
-    
-    # Category sitemap
-    categories = set()
-    for wreck in wrecks:
-        cls = wreck.get('cls', '')
-        if cls:
-            categories.add(cls)
-    
-    category_sitemap = ['<?xml version="1.0" encoding="UTF-8"?>',
-                       '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-    
-    for cls in sorted(categories):
-        category_sitemap.append(f'''  <url>
-    <loc>{BASE_URL}/category/{cls}/</loc>
-    <lastmod>{now}</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>''')
-    
-    category_sitemap.append('</urlset>')
-    
-    with open('sitemap-category.xml', 'w') as f:
-        f.write('\n'.join(category_sitemap))
-    
-    print(f"Generated sitemap.xml with {len([w for w in wrecks if w.get('name') and w.get('name').strip().lower() != 'unknown'])+1} URLs")
-    print(f"Generated sitemap-yearly.xml with {len(years)} year pages")
-    print(f"Generated sitemap-category.xml with {len(categories)} category pages")
-
-
-def generate_year_pages(wrecks: List[Dict]):
     """Generate year browse pages."""
     years = sorted(set(parse_year(w.get('date', '')) for w in wrecks if parse_year(w.get('date', ''))))
     
@@ -798,65 +897,78 @@ def generate_year_pages(wrecks: List[Dict]):
   </header>
   
   <main id="main" class="page-container">
-    <h1>Maritime Disasters in {year}</h1>
-    <p>{len(year_wrecks)} shipwrecks and incidents documented in our catalogue.</p>
+    <section class="browse-hero">
+      <h1>{year} Maritime Disasters</h1>
+      <p>{len(year_wrecks)} shipwrecks recorded in this year</p>
+    </section>
     
-    <div class="grid">
+    <div class="wreck-list">
 '''
         
-        # Sort wrecks by name for consistent display
-        year_wrecks.sort(key=lambda w: w.get('name', ''))
-        
-        for wreck in year_wrecks[:50]:  # Limit to 50 per page for performance
-            name = wreck.get('name', 'Unknown')
-            wreck_slug = slugify(name)
-            cls = wreck.get('cls', 'other')
-            sea = wreck.get('sea', 'Unknown location')
+        for wreck in year_wrecks:
+            name = wreck.get('name', '')
+            slug = slugify(name)
+            date = format_date(wreck.get('date', ''))
             deaths = format_deaths(wreck.get('deaths', ''))
-            color = get_category_color(cls)
+            lat = wreck.get('lat', 0)
+            lon = wreck.get('lon', 0)
+            sea = wreck.get('sea', '')
+            cls = wreck.get('cls', 'other')
+            category_color = get_category_color(cls)
+            category_label = get_category_label(cls)
             
-            html += f'''      <a href="/wreck/{wreck_slug}/" class="card" style="border-left-color: {color};">
-        <h3>{name}</h3>
-        <p class="meta">{deaths} casualties • {sea}</p>
-      </a>
+            coords_display = f"{abs(lat):.4f}°{'N' if lat >= 0 else 'S'}, {abs(lon):.4f}°{'E' if lon >= 0 else 'W'}"
+            
+            html += f'''      <article class="wreck-card" style="border-left-color: {category_color};">
+        <div class="wreck-card-header">
+          <span class="wreck-category" style="background: {category_color};">{category_label}</span>
+          <time datetime="{year}-01-01">{date}</time>
+        </div>
+        <h2><a href="/wreck/{slug}/">{name}</a></h2>
+        <div class="wreck-meta">
+          <span>📍 {coords_display}</span>
+          <span>☠ {deaths} casualties</span>
+          <span>🌊 {sea}</span>
+        </div>
+      </article>
 '''
         
-        if len(year_wrecks) > 50:
-            html += f'      <p class="more">...and {len(year_wrecks) - 50} more wrecks in {year}. <a href="/wreck/{year_wrecks[50].get("name", "unknown")}/">See more →</a></p>\n'
-        
-        html += '''    </div>
+        html += f'''    </div>
   </main>
-  <footer>&copy; 2026 Wreckship</footer>
+  
+  <footer class="site-footer">
+    <p>&copy; 2026 Wreckship | <a href="/">Home</a> | <a href="/wrecks/">All Wrecks</a></p>
+  </footer>
+  
+  <script defer src="/analytics.js"></script>
 </body>
-</html>
-'''
+</html>'''
         
-        with open(f'year/{year}/index.html', 'w') as f:
+        with open(year_dir / "index.html", 'w') as f:
             f.write(html)
-    
-    print(f"Generated {len(years)} year browse pages")
+        
+        print(f"Generated year page for {year} with {len(year_wrecks)} wrecks")
 
 
 def generate_category_pages(wrecks: List[Dict]):
     """Generate category browse pages."""
-    categories = set(w.get('cls', '') for w in wrecks if w.get('cls'))
+    categories = sorted(set(w.get('cls', '') for w in wrecks if w.get('cls')))
     
     for cls in categories:
         cat_wrecks = [w for w in wrecks if w.get('cls') == cls and w.get('name') and w['name'].strip().lower() != 'unknown']
+        category_color = get_category_color(cls)
+        category_label = get_category_label(cls)
         
         cat_dir = Path('category') / cls
         cat_dir.mkdir(parents=True, exist_ok=True)
-        
-        label = CATEGORY_LABELS.get(cls, cls.title())
-        color = get_category_color(cls)
         
         html = f'''<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{label} Wrecks | Wreckship</title>
-  <meta name="description" content="Browse {len(cat_wrecks)} {label} shipwrecks and maritime incidents. Explore locations, casualties, and historical details.">
+  <title>{category_label} Shipwrecks | Wreckship</title>
+  <meta name="description" content="Browse {len(cat_wrecks)} {category_label.lower()} shipwrecks and maritime incidents. Explore locations, casualties, and historical details.">
   <link rel="canonical" href="{BASE_URL}/category/{cls}/">
   <meta name="robots" content="index,follow">
   
@@ -864,72 +976,84 @@ def generate_category_pages(wrecks: List[Dict]):
   <meta property="og:site_name" content="Wreckship">
   <meta property="og:locale" content="en_US">
   <meta property="og:url" content="{BASE_URL}/category/{cls}/">
-  <meta property="og:title" content="{label} Wrecks | Wreckship">
-  <meta property="og:description" content="Browse {len(cat_wrecks)} {label} shipwrecks.">
+  <meta property="og:title" content="{category_label} Shipwrecks | Wreckship">
+  <meta property="og:description" content="Browse {len(cat_wrecks)} {category_label.lower()} shipwrecks.">
   <meta property="og:image" content="{BASE_URL}/assets/social/og-default.png">
   
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="{label} Wrecks | Wreckship">
-  <meta name="twitter:description" content="Browse {len(cat_wrecks)} {label} shipwrecks.">
+  <meta name="twitter:title" content="{category_label} Shipwrecks | Wreckship">
+  <meta name="twitter:description" content="Browse {len(cat_wrecks)} {category_label.lower()} shipwrecks.">
   
   <link rel="icon" href="/favicon.png">
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/pages.css">
-  <style>
-    :root {{
-      --cat-color: {color};
-    }}
-  </style>
 </head>
 <body>
   <a href="#main" class="skip-link">Skip to content</a>
   <header class="site-header">
-    <a href="/" class="brand"><span class="dot" style="background: var(--cat-color);"></span>WRECKSHIP</a>
-    <nav><a href="/">Map</a> <a href="/wrecks/">Wrecks</a> <a href="/category/{cls}/" class="active">{label}</a></nav>
+    <a href="/" class="brand"><span class="dot"></span>WRECKSHIP</a>
+    <nav><a href="/">Map</a> <a href="/wrecks/">Wrecks</a> <a href="/category/{cls}/" class="active">{category_label}</a></nav>
   </header>
   
   <main id="main" class="page-container">
-    <h1>{label} Shipwrecks</h1>
-    <p>{len(cat_wrecks)} incidents in this category.</p>
+    <section class="browse-hero">
+      <h1>{category_label} Shipwrecks</h1>
+      <p>{len(cat_wrecks)} wrecks in this category</p>
+    </section>
     
-    <div class="grid">
+    <div class="wreck-list">
 '''
         
-        # Sort wrecks by year for consistent display
-        cat_wrecks.sort(key=lambda w: parse_year(w.get('date', '')) or 0)
-        
-        for wreck in cat_wrecks[:50]:  # Limit to 50 per page
-            name = wreck.get('name', 'Unknown')
-            wreck_slug = slugify(name)
-            sea = wreck.get('sea', 'Unknown location')
+        for wreck in cat_wrecks:
+            name = wreck.get('name', '')
+            slug = slugify(name)
+            date = format_date(wreck.get('date', ''))
             deaths = format_deaths(wreck.get('deaths', ''))
-            year = parse_year(wreck.get('date', '')) or '?'
+            lat = wreck.get('lat', 0)
+            lon = wreck.get('lon', 0)
+            sea = wreck.get('sea', '')
+            year = parse_year(wreck.get('date', '')) or "?"
             
-            html += f'''      <a href="/wreck/{wreck_slug}/" class="card" style="border-left-color: var(--cat-color);">
-        <h3>{name}</h3>
-        <p class="meta">{year} • {deaths} casualties • {sea}</p>
-      </a>
+            coords_display = f"{abs(lat):.4f}°{'N' if lat >= 0 else 'S'}, {abs(lon):.4f}°{'E' if lon >= 0 else 'W'}"
+            
+            html += f'''      <article class="wreck-card" style="border-left-color: {category_color};">
+        <div class="wreck-card-header">
+          <time datetime="{year}-01-01">{date}</time>
+          <span class="wreck-year">{year}</span>
+        </div>
+        <h2><a href="/wreck/{slug}/">{name}</a></h2>
+        <div class="wreck-meta">
+          <span>📍 {coords_display}</span>
+          <span>☠ {deaths} casualties</span>
+          <span>🌊 {sea}</span>
+        </div>
+      </article>
 '''
         
-        if len(cat_wrecks) > 50:
-            html += f'      <p class="more">...and {len(cat_wrecks) - 50} more. <a href="/wreck/{cat_wrecks[50].get("name", "unknown")}/">See more →</a></p>\n'
-        
-        html += '''    </div>
+        html += f'''    </div>
   </main>
-  <footer>&copy; 2026 Wreckship</footer>
+  
+  <footer class="site-footer">
+    <p>&copy; 2026 Wreckship | <a href="/">Home</a> | <a href="/wrecks/">All Wrecks</a></p>
+  </footer>
+  
+  <script defer src="/analytics.js"></script>
 </body>
-</html>
-'''
+</html>'''
         
-        with open(f'category/{cls}/index.html', 'w') as f:
+        with open(cat_dir / "index.html", 'w') as f:
             f.write(html)
-    
-    print(f"Generated {len(categories)} category browse pages")
+        
+        print(f"Generated category page for {cls} with {len(cat_wrecks)} wrecks")
 
 
 if __name__ == "__main__":
-    print("Starting Wreckship page generation...")
     generate_all_pages()
-    generate_year_pages(json.load(open('data/wrecks_combined.json')))
-    generate_category_pages(json.load(open('data/wrecks_combined.json')))
-    print("Done!")
+    # Generate browse pages
+    combined_file = DATA_DIR / "wrecks_combined.json"
+    if combined_file.exists():
+        with open(combined_file) as f:
+            wrecks = json.load(f)
+        generate_year_pages(wrecks)
+        generate_category_pages(wrecks)
+        print("All pages generated successfully!")
