@@ -1725,9 +1725,9 @@
   </div>
 
   <script defer src="data/incidents.js"></script>
-  <script defer src="data/emodnet-1900s.json"></script>
+  <script defer src="emodnet_data.js"></script>
   <script>
-    // ✅ 100x Growth Strategy: Lazy-load emodnet data chunks
+    // ✅ 100x Growth Strategy: Lazy-load emodnet data chunks for programmatic pages
     (function() {
       const decades = ['1900s', '1910s', '1920s', '1930s', '1940s', '1950s', '1960s', '1970s', '1980s', '1990s', '2000s', '2010s', '2020s'];
       decades.forEach(function(decade, i) {
@@ -1739,6 +1739,9 @@
         }, i * 100); // Stagger loading
       });
     })();
+  </script>
+
+  <script defer src="assets/on-this-day.js"></script>
   <script>
     (function () {
       "use strict";
