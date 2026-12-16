@@ -32,25 +32,95 @@
       --compare-b: #a78bfa;
     }
     
+    /* Animations */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    
+    @keyframes slideInRight {
+      from { opacity: 0; transform: translateX(20px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    
+    @keyframes pulse-ring {
+      0% { transform: scale(1); opacity: 0.5; }
+      100% { transform: scale(2.5); opacity: 0; }
+    }
+    
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    
+    @keyframes gradientShift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+    
+    @keyframes countUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    @keyframes barGrow {
+      from { width: 0%; }
+      to { width: var(--target-width); }
+    }
+    
+    .page-container {
+      animation: fadeIn 0.4s ease;
+    }
+    
     .compare-hero {
+      position: relative;
       text-align: center;
-      padding: 2rem 1rem;
+      padding: 3rem 1rem 2rem;
+      overflow: hidden;
+    }
+    
+    .compare-hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, var(--compare-a)15 0%, var(--compare-b)10 50%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
     }
     
     .compare-title {
       font-family: var(--font-display);
-      font-size: 2.5rem;
-      margin-bottom: 0.5rem;
-      background: linear-gradient(90deg, var(--compare-a), var(--compare-b));
+      font-size: clamp(2rem, 5vw, 3rem);
+      margin-bottom: 0.75rem;
+      background: linear-gradient(135deg, var(--compare-a), var(--compare-b), #e3b23c);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
+      background-size: 200% 200%;
+      animation: gradientShift 5s ease infinite;
+      position: relative;
+      z-index: 1;
     }
     
     .compare-subtitle {
       font-size: 1.1rem;
       color: var(--text-dim);
       margin-bottom: 2rem;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.6;
+      position: relative;
+      z-index: 1;
     }
     
     .wreck-selectors {
@@ -68,15 +138,44 @@
     }
     
     .wreck-selector {
+      position: relative;
       background: var(--panel-solid);
       border: 2px solid var(--panel-border);
-      border-radius: 12px;
+      border-radius: 16px;
       padding: 1.5rem;
-      position: relative;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      overflow: hidden;
     }
     
-    .wreck-selector.a { border-color: var(--compare-a); }
-    .wreck-selector.b { border-color: var(--compare-b); }
+    .wreck-selector::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--selector-color);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    
+    .wreck-selector:hover {
+      border-color: var(--selector-color);
+      box-shadow: 0 8px 32px var(--selector-color)20;
+      transform: translateY(-2px);
+    }
+    
+    .wreck-selector:hover::before {
+      opacity: 1;
+    }
+    
+    .wreck-selector.a { --selector-color: var(--compare-a); }
+    .wreck-selector.b { --selector-color: var(--compare-b); }
+    
+    .wreck-selector.filled {
+      border-color: var(--selector-color);
+      background: var(--selector-color)05;
+    }
     
     .selector-label {
       font-family: var(--font-display);
@@ -88,10 +187,12 @@
     }
     
     .selector-badge {
-      padding: 0.25rem 0.75rem;
-      border-radius: 20px;
-      font-size: 0.75rem;
+      padding: 0.35rem 1rem;
+      border-radius: 50px;
+      font-size: 0.7rem;
       font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
     }
     
     .selector-badge.a { background: var(--compare-a); color: #000; }
@@ -100,17 +201,23 @@
     .search-input {
       width: 100%;
       padding: 0.875rem 1rem;
-      border: 1px solid var(--panel-border);
-      border-radius: 8px;
+      border: 2px solid var(--panel-border);
+      border-radius: 10px;
       background: var(--panel-bg);
       color: var(--text);
       font-size: 1rem;
       font-family: inherit;
+      transition: all 0.2s;
     }
     
     .search-input:focus {
       outline: none;
-      border-color: var(--accent);
+      border-color: var(--selector-color);
+      box-shadow: 0 0 0 3px var(--selector-color)20;
+    }
+    
+    .search-input.filled {
+      border-color: var(--selector-color);
     }
     
     .search-results {
@@ -121,6 +228,7 @@
       border-radius: 8px;
       border: 1px solid var(--panel-border);
       display: none;
+      animation: fadeInUp 0.3s ease;
     }
     
     .search-results.show {
@@ -128,10 +236,11 @@
     }
     
     .search-result-item {
-      padding: 0.75rem 1rem;
+      position: relative;
+      padding: 0.875rem 1rem;
       cursor: pointer;
       border-bottom: 1px solid var(--panel-border);
-      transition: background 0.15s;
+      transition: all 0.15s;
     }
     
     .search-result-item:last-child {
@@ -140,6 +249,23 @@
     
     .search-result-item:hover {
       background: var(--panel-solid);
+    }
+    
+    .search-result-item::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: var(--selector-color);
+      transform: scaleY(0);
+      transform-origin: top;
+      transition: transform 0.2s;
+    }
+    
+    .search-result-item:hover::before {
+      transform: scaleY(1);
     }
     
     .search-result-name {
@@ -154,6 +280,7 @@
     
     .selected-wreck {
       display: none;
+      animation: fadeInUp 0.4s ease;
     }
     
     .selected-wreck.show {
@@ -163,14 +290,15 @@
     .selected-wreck-info {
       padding: 1rem;
       background: var(--panel-bg);
-      border-radius: 8px;
-      border: 1px solid var(--panel-border);
+      border-radius: 10px;
+      border: 1px solid var(--selector-color)30;
     }
     
     .selected-wreck-name {
       font-family: var(--font-display);
       font-size: 1.1rem;
       margin-bottom: 0.5rem;
+      color: var(--selector-color);
     }
     
     .selected-wreck-meta {
@@ -187,40 +315,66 @@
       color: var(--text-dim);
       cursor: pointer;
       font-size: 0.85rem;
+      transition: all 0.2s;
     }
     
     .clear-btn:hover {
       border-color: #e8734a;
       color: #e8734a;
+      background: #e8734a10;
     }
     
     .compare-trigger {
       text-align: center;
-      margin: 2rem 0;
+      margin: 2.5rem 0;
     }
     
     .compare-btn {
+      position: relative;
       padding: 1rem 3rem;
-      background: linear-gradient(90deg, var(--compare-a), var(--compare-b));
+      background: linear-gradient(135deg, var(--compare-a), var(--compare-b));
       color: #000;
       border: none;
-      border-radius: 8px;
+      border-radius: 50px;
       font-family: var(--font-display);
       font-weight: 700;
       font-size: 1.1rem;
       cursor: pointer;
-      transition: transform 0.2s, box-shadow 0.2s;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      overflow: hidden;
+    }
+    
+    .compare-btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, var(--compare-b), var(--compare-a));
+      opacity: 0;
+      transition: opacity 0.3s;
     }
     
     .compare-btn:disabled {
-      opacity: 0.5;
+      opacity: 0.4;
       cursor: not-allowed;
       transform: none;
     }
     
     .compare-btn:hover:not(:disabled) {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(45, 212, 191, 0.4);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 40px rgba(45, 212, 191, 0.5);
+    }
+    
+    .compare-btn:hover:not(:disabled)::before {
+      opacity: 1;
+    }
+    
+    .compare-btn:active:not(:disabled) {
+      transform: translateY(-1px);
+    }
+    
+    .compare-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
     }
     
     .comparison-section {
@@ -229,12 +383,7 @@
     
     .comparison-section.show {
       display: block;
-      animation: fadeIn 0.3s ease;
-    }
-    
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
+      animation: fadeInUp 0.5s ease;
     }
     
     .comparison-grid {
@@ -252,40 +401,85 @@
     }
     
     .wreck-panel {
+      position: relative;
       background: var(--panel-solid);
-      border-radius: 12px;
+      border-radius: 16px;
       border: 2px solid var(--panel-border);
       overflow: hidden;
+      transition: all 0.3s;
     }
     
-    .wreck-panel.a { border-color: var(--compare-a); }
-    .wreck-panel.b { border-color: var(--compare-b); }
+    .wreck-panel::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--panel-color);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    
+    .wreck-panel:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 48px rgba(0,0,0,0.15);
+    }
+    
+    .wreck-panel:hover::before {
+      opacity: 1;
+    }
+    
+    .wreck-panel.a { --panel-color: var(--compare-a); border-color: var(--compare-a); }
+    .wreck-panel.b { --panel-color: var(--compare-b); border-color: var(--compare-b); }
     
     .panel-header {
+      position: relative;
       padding: 1.5rem;
       display: flex;
       align-items: center;
       gap: 1rem;
+      overflow: hidden;
     }
     
-    .panel-header.a { background: linear-gradient(135deg, var(--compare-a)20, transparent); }
-    .panel-header.b { background: linear-gradient(135deg, var(--compare-b)20, transparent); }
+    .panel-header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, var(--panel-color)15, transparent);
+    }
     
     .panel-badge {
+      position: relative;
+      z-index: 1;
       padding: 0.35rem 1rem;
-      border-radius: 20px;
-      font-size: 0.75rem;
+      border-radius: 50px;
+      font-size: 0.7rem;
       font-weight: 700;
       text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #000;
     }
     
-    .panel-badge.a { background: var(--compare-a); color: #000; }
-    .panel-badge.b { background: var(--compare-b); color: #000; }
+    .panel-badge.a { background: var(--compare-a); }
+    .panel-badge.b { background: var(--compare-b); }
     
     .panel-name {
+      position: relative;
+      z-index: 1;
       font-family: var(--font-display);
       font-size: 1.3rem;
       flex: 1;
+    }
+    
+    .panel-name a {
+      color: inherit;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    
+    .panel-name a:hover {
+      color: var(--panel-color);
     }
     
     .panel-body {
@@ -294,11 +488,19 @@
     
     .stat-row {
       display: grid;
-      grid-template-columns: 120px 1fr;
+      grid-template-columns: 130px 1fr;
       gap: 1rem;
-      padding: 0.75rem 0;
+      padding: 0.875rem 0;
       border-bottom: 1px solid var(--panel-border);
       align-items: center;
+      transition: all 0.2s;
+    }
+    
+    .stat-row:hover {
+      background: var(--panel-bg);
+      margin: 0 -1.5rem;
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
     }
     
     .stat-row:last-child {
@@ -322,7 +524,7 @@
     }
     
     .charts-section {
-      margin-top: 2rem;
+      margin-top: 2.5rem;
       max-width: 1200px;
       margin-left: auto;
       margin-right: auto;
@@ -331,27 +533,33 @@
     .chart-container {
       background: var(--panel-solid);
       border: 1px solid var(--panel-border);
-      border-radius: 12px;
-      padding: 1.5rem;
+      border-radius: 16px;
+      padding: 2rem;
       margin-bottom: 1.5rem;
+      animation: fadeInUp 0.5s ease;
     }
+    
+    .chart-container:nth-child(1) { animation-delay: 0.1s; }
+    .chart-container:nth-child(2) { animation-delay: 0.2s; }
+    .chart-container:nth-child(3) { animation-delay: 0.3s; }
     
     .chart-title {
       font-family: var(--font-display);
-      font-size: 1.2rem;
+      font-size: 1.25rem;
       margin-bottom: 1.5rem;
       text-align: center;
+      color: var(--text);
     }
     
     .bar-chart {
       display: flex;
       flex-direction: column;
-      gap: 1rem;
+      gap: 1.25rem;
     }
     
     .bar-row {
       display: grid;
-      grid-template-columns: 140px 1fr 1fr;
+      grid-template-columns: 150px 1fr 1fr;
       gap: 1rem;
       align-items: center;
     }
@@ -359,28 +567,34 @@
     .bar-label {
       font-size: 0.85rem;
       color: var(--text-dim);
+      font-weight: 500;
     }
     
     .bar-wrapper {
       position: relative;
-      height: 32px;
+      height: 40px;
       background: var(--panel-bg);
-      border-radius: 6px;
+      border-radius: 8px;
       overflow: hidden;
     }
     
     .bar {
       height: 100%;
-      border-radius: 6px;
+      border-radius: 8px;
       display: flex;
       align-items: center;
       padding-right: 1rem;
       justify-content: flex-end;
-      transition: width 0.8s ease-out;
+      width: 0%;
+      transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
     }
     
     .bar.a { background: linear-gradient(90deg, var(--compare-a), #14b8a6); }
     .bar.b { background: linear-gradient(90deg, var(--compare-b), #8b5cf6); }
+    
+    .bar.animate {
+      animation: barGrow 1s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
     
     .bar-value {
       font-family: var(--font-mono);
@@ -388,20 +602,31 @@
       font-weight: 600;
       color: #000;
       text-shadow: 0 0 4px rgba(255,255,255,0.8);
+      opacity: 0;
+      animation: fadeIn 0.3s ease 0.8s forwards;
     }
     
     .difference-badge {
-      display: inline-block;
-      padding: 0.25rem 0.75rem;
-      border-radius: 20px;
-      font-size: 0.75rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.35rem 0.875rem;
+      border-radius: 50px;
+      font-size: 0.7rem;
       font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
       margin-left: 1rem;
+      animation: fadeInUp 0.4s ease 1s forwards;
+      opacity: 0;
     }
     
     .diff-higher { background: #e8734a20; color: #e8734a; }
+    .diff-higher::before { content: '▲'; }
     .diff-lower { background: #2dd4bf20; color: #2dd4bf; }
+    .diff-lower::before { content: '▼'; }
     .diff-equal { background: var(--panel-border); color: var(--text-dim); }
+    .diff-equal::before { content: '='; }
     
     .category-comparison {
       display: grid;
@@ -410,12 +635,34 @@
       margin-top: 1rem;
     }
     
+    @media (max-width: 640px) {
+      .category-comparison {
+        grid-template-columns: 1fr;
+      }
+    }
+    
     .category-card {
+      position: relative;
       background: var(--panel-solid);
-      border: 1px solid var(--panel-border);
-      border-radius: 12px;
-      padding: 1.5rem;
+      border: 2px solid var(--panel-border);
+      border-radius: 16px;
+      padding: 2rem;
       text-align: center;
+      transition: all 0.3s;
+      overflow: hidden;
+    }
+    
+    .category-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--ferry);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s;
     }
     
     .category-card.winner {
@@ -423,107 +670,261 @@
       box-shadow: 0 0 0 2px var(--ferry)30;
     }
     
+    .category-card.winner::before {
+      transform: scaleX(1);
+    }
+    
+    .category-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.1);
+    }
+    
     .category-name {
       font-family: var(--font-display);
       font-size: 1.1rem;
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.75rem;
+      color: var(--text-dim);
     }
     
     .category-value {
       font-family: var(--font-mono);
-      font-size: 2.5rem;
+      font-size: clamp(2rem, 4vw, 3rem);
       font-weight: 700;
       color: var(--ferry);
+      line-height: 1;
+      animation: countUp 0.6s ease forwards;
+      opacity: 0;
     }
     
+    .category-card:nth-child(1) .category-value { animation-delay: 0.2s; }
+    .category-card:nth-child(2) .category-value { animation-delay: 0.3s; }
+    .category-card:nth-child(3) .category-value { animation-delay: 0.4s; }
+    .category-card:nth-child(4) .category-value { animation-delay: 0.5s; }
+    .category-card:nth-child(5) .category-value { animation-delay: 0.6s; }
+    .category-card:nth-child(6) .category-value { animation-delay: 0.7s; }
+    
     .category-winner-badge {
-      display: inline-block;
-      margin-top: 0.5rem;
-      padding: 0.25rem 0.75rem;
-      background: var(--ferry);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      margin-top: 0.75rem;
+      padding: 0.35rem 0.875rem;
+      background: linear-gradient(135deg, var(--ferry), #e3b23c);
       color: #000;
-      border-radius: 20px;
-      font-size: 0.7rem;
+      border-radius: 50px;
+      font-size: 0.65rem;
       font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      animation: fadeInUp 0.4s ease 0.8s forwards;
+      opacity: 0;
+    }
+    
+    .category-winner-badge::before {
+      content: '★';
+      font-size: 0.7rem;
     }
     
     .narrative-section {
-      margin-top: 2rem;
+      margin-top: 2.5rem;
       max-width: 900px;
       margin-left: auto;
       margin-right: auto;
     }
     
     .narrative-card {
+      position: relative;
       background: var(--panel-solid);
       border: 1px solid var(--panel-border);
-      border-radius: 12px;
-      padding: 2rem;
+      border-radius: 16px;
+      padding: 2.5rem;
+      animation: fadeInUp 0.5s ease;
+    }
+    
+    .narrative-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--compare-a), var(--compare-b), #e3b23c);
     }
     
     .narrative-title {
       font-family: var(--font-display);
-      font-size: 1.3rem;
-      margin-bottom: 1rem;
+      font-size: 1.4rem;
+      margin-bottom: 1.5rem;
       text-align: center;
+      background: linear-gradient(135deg, var(--compare-a), var(--compare-b));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
     }
     
     .narrative-text {
-      line-height: 1.7;
+      line-height: 1.8;
       color: var(--text);
+      font-size: 1.05rem;
     }
+    
+    .narrative-text p {
+      margin-bottom: 1rem;
+      animation: fadeInUp 0.5s ease both;
+    }
+    
+    .narrative-text p:nth-child(1) { animation-delay: 0.1s; }
+    .narrative-text p:nth-child(2) { animation-delay: 0.2s; }
+    .narrative-text p:nth-child(3) { animation-delay: 0.3s; }
+    .narrative-text p:nth-child(4) { animation-delay: 0.4s; }
+    .narrative-text p:nth-child(5) { animation-delay: 0.5s; }
     
     .share-actions {
       display: flex;
       justify-content: center;
       gap: 1rem;
-      margin-top: 2rem;
+      margin-top: 2.5rem;
       flex-wrap: wrap;
     }
     
     .share-btn {
-      display: flex;
+      display: inline-flex;
       align-items: center;
       gap: 0.5rem;
-      padding: 0.75rem 1.5rem;
-      border: 1px solid var(--panel-border);
-      border-radius: 8px;
+      padding: 0.875rem 1.5rem;
+      border: 2px solid var(--panel-border);
+      border-radius: 50px;
       background: var(--panel-solid);
       color: var(--text);
       font-family: var(--font-display);
       font-weight: 600;
+      font-size: 0.9rem;
       cursor: pointer;
-      transition: all 0.2s;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     }
     
     .share-btn:hover {
       border-color: var(--accent);
-      transform: translateY(-1px);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(45, 212, 191, 0.2);
+    }
+    
+    .share-btn:active {
+      transform: translateY(0);
     }
     
     .share-btn.twitter { border-color: #1da1f2; color: #1da1f2; }
-    .share-btn.twitter:hover { background: #1da1f2; color: #fff; }
+    .share-btn.twitter:hover { background: #1da1f2; color: #fff; border-color: #1da1f2; }
     
     .share-btn.linkedin { border-color: #0077b5; color: #0077b5; }
-    .share-btn.linkedin:hover { background: #0077b5; color: #fff; }
+    .share-btn.linkedin:hover { background: #0077b5; color: #fff; border-color: #0077b5; }
+    
+    .share-btn.native { border-color: var(--compare-b); color: var(--compare-b); }
+    .share-btn.native:hover { background: var(--compare-b); color: #fff; border-color: var(--compare-b); }
     
     .empty-state {
+      position: relative;
       text-align: center;
-      padding: 4rem 1rem;
+      padding: 5rem 1rem;
       color: var(--text-dim);
+      animation: fadeIn 0.6s ease;
+    }
+    
+    .empty-state::before {
+      content: '';
+      position: absolute;
+      top: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 200px;
+      height: 200px;
+      background: radial-gradient(circle, var(--compare-a)10 0%, var(--compare-b)05 50%, transparent 70%);
+      pointer-events: none;
     }
     
     .empty-state-icon {
-      font-size: 4rem;
-      margin-bottom: 1rem;
-      opacity: 0.3;
+      position: relative;
+      z-index: 1;
+      font-size: 5rem;
+      margin-bottom: 1.5rem;
+      opacity: 0.2;
+      animation: float 4s ease-in-out infinite;
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(-2deg); }
+      50% { transform: translateY(-15px) rotate(2deg); }
     }
     
     .empty-state-title {
+      position: relative;
+      z-index: 1;
       font-family: var(--font-display);
-      font-size: 1.5rem;
-      margin-bottom: 0.5rem;
+      font-size: 1.75rem;
+      margin-bottom: 0.75rem;
       color: var(--text);
+    }
+    
+    .empty-state p {
+      position: relative;
+      z-index: 1;
+      max-width: 400px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+    
+    footer {
+      margin-top: 3rem;
+    }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+      .compare-hero {
+        padding: 2rem 1rem 1.5rem;
+      }
+      
+      .bar-row {
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
+      }
+      
+      .bar-label {
+        text-align: center;
+      }
+      
+      .bar-wrapper {
+        height: 32px;
+      }
+      
+      .difference-badge {
+        margin-left: 0;
+        justify-content: center;
+      }
+    }
+    
+    @media (max-width: 640px) {
+      .wreck-selectors {
+        grid-template-columns: 1fr;
+      }
+      
+      .comparison-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .stat-row {
+        grid-template-columns: 100px 1fr;
+      }
+    }
+    
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
     }
   </style>
 </head>
@@ -548,13 +949,13 @@
           <span class="selector-badge a">Wreck A</span>
           Select first shipwreck
         </div>
-        <input type="text" class="search-input" id="searchA" placeholder="Search by name, year, or location..." autocomplete="off">
-        <div class="search-results" id="resultsA"></div>
+        <input type="text" class="search-input" id="searchA" placeholder="Search by name, year, or location..." autocomplete="off" aria-label="Search for first wreck">
+        <div class="search-results" id="resultsA" role="listbox" aria-label="Search results"></div>
         <div class="selected-wreck" id="selectedA">
           <div class="selected-wreck-info">
             <div class="selected-wreck-name" id="selectedNameA"></div>
             <div class="selected-wreck-meta" id="selectedMetaA"></div>
-            <button class="clear-btn" onclick="clearSelection('A')">Clear selection</button>
+            <button class="clear-btn" onclick="clearSelection('A')" aria-label="Clear first wreck selection">Clear selection</button>
           </div>
         </div>
       </div>
@@ -565,30 +966,30 @@
           <span class="selector-badge b">Wreck B</span>
           Select second shipwreck
         </div>
-        <input type="text" class="search-input" id="searchB" placeholder="Search by name, year, or location..." autocomplete="off">
-        <div class="search-results" id="resultsB"></div>
+        <input type="text" class="search-input" id="searchB" placeholder="Search by name, year, or location..." autocomplete="off" aria-label="Search for second wreck">
+        <div class="search-results" id="resultsB" role="listbox" aria-label="Search results"></div>
         <div class="selected-wreck" id="selectedB">
           <div class="selected-wreck-info">
             <div class="selected-wreck-name" id="selectedNameB"></div>
             <div class="selected-wreck-meta" id="selectedMetaB"></div>
-            <button class="clear-btn" onclick="clearSelection('B')">Clear selection</button>
+            <button class="clear-btn" onclick="clearSelection('B')" aria-label="Clear second wreck selection">Clear selection</button>
           </div>
         </div>
       </div>
     </div>
     
     <div class="compare-trigger">
-      <button class="compare-btn" id="compareBtn" onclick="runComparison()" disabled>
+      <button class="compare-btn" id="compareBtn" onclick="runComparison()" disabled aria-label="Compare selected wrecks">
         Compare Wrecks
       </button>
     </div>
     
     <!-- Comparison Results -->
-    <section class="comparison-section" id="comparisonSection">
+    <section class="comparison-section" id="comparisonSection" aria-live="polite">
       <!-- Side-by-side panels -->
       <div class="comparison-grid">
-        <div class="wreck-panel a" id="panelA"></div>
-        <div class="wreck-panel b" id="panelB"></div>
+        <div class="wreck-panel a" id="panelA" role="region" aria-label="Wreck A details"></div>
+        <div class="wreck-panel b" id="panelB" role="region" aria-label="Wreck B details"></div>
       </div>
       
       <!-- Charts -->
@@ -619,13 +1020,13 @@
       
       <!-- Share Actions -->
       <div class="share-actions">
-        <button class="share-btn twitter" onclick="shareTwitter()">
+        <button class="share-btn twitter" onclick="shareTwitter()" aria-label="Share on X">
           🐦 Share on X
         </button>
-        <button class="share-btn linkedin" onclick="shareLinkedIn()">
+        <button class="share-btn linkedin" onclick="shareLinkedIn()" aria-label="Share on LinkedIn">
           💼 Share on LinkedIn
         </button>
-        <button class="share-btn" onclick="shareNative()">
+        <button class="share-btn native" onclick="shareNative()" aria-label="Copy link or share natively">
           🔗 Copy Link
         </button>
       </div>
@@ -654,6 +1055,7 @@
     let wrecksData = null;
     let selectedA = null;
     let selectedB = null;
+    let chartsAnimated = false;
     
     // Category colors
     const CATEGORY_COLORS = {
@@ -750,11 +1152,42 @@
           resultsB.classList.remove('show');
         }
       });
+      
+      // Keyboard navigation for search results
+      [searchA, searchB].forEach((input, idx) => {
+        const selector = idx === 0 ? 'A' : 'B';
+        const resultsEl = idx === 0 ? resultsA : resultsB;
+        
+        input.addEventListener('keydown', (e) => {
+          if (!resultsEl.classList.contains('show')) return;
+          
+          const items = resultsEl.querySelectorAll('.search-result-item');
+          const activeIndex = Array.from(items).findIndex(item => item.classList.contains('active'));
+          
+          if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            const nextIndex = activeIndex < items.length - 1 ? activeIndex + 1 : 0;
+            items.forEach((item, i) => item.classList.toggle('active', i === nextIndex));
+            items[nextIndex]?.scrollIntoView({ block: 'nearest' });
+          } else if (e.key === 'ArrowUp') {
+            e.preventDefault();
+            const nextIndex = activeIndex > 0 ? activeIndex - 1 : items.length - 1;
+            items.forEach((item, i) => item.classList.toggle('active', i === nextIndex));
+            items[nextIndex]?.scrollIntoView({ block: 'nearest' });
+          } else if (e.key === 'Enter' && activeIndex >= 0) {
+            e.preventDefault();
+            items[activeIndex].click();
+          } else if (e.key === 'Escape') {
+            resultsEl.classList.remove('show');
+          }
+        });
+      });
     }
     
     function performSearch(query, selector) {
       const resultsEl = selector === 'A' ? resultsA : resultsB;
       const searchEl = selector === 'A' ? searchA : searchB;
+      const selectorColor = selector === 'A' ? 'var(--compare-a)' : 'var(--compare-b)';
       
       if (!query.trim() || !wrecksData) {
         resultsEl.classList.remove('show');
@@ -777,8 +1210,8 @@
         return;
       }
       
-      resultsEl.innerHTML = matches.map(w => `
-        <div class="search-result-item" onclick="selectWreck(${JSON.stringify(w).replace(/"/g, '&quot;')}, '${selector}')">
+      resultsEl.innerHTML = matches.map((w, i) => `
+        <div class="search-result-item" role="option" tabindex="0" onclick="selectWreck(${JSON.stringify(w).replace(/"/g, '&quot;')}, '${selector}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" style="--selector-color: ${selectorColor};">
           <div class="search-result-name">${escapeHtml(w.name)}</div>
           <div class="search-result-meta">
             ${String(w.date).substring(0, 4) || '?'} • ${escapeHtml(w.sea || 'Unknown')} • ${formatDeaths(w.deaths)} casualties
@@ -794,6 +1227,8 @@
         selectedNameA.textContent = wreck.name;
         selectedMetaA.textContent = `${String(wreck.date).substring(0, 4) || '?'} • ${wreck.sea || 'Unknown'} • ${formatDeaths(wreck.deaths)} casualties`;
         searchA.value = '';
+        searchA.classList.add('filled');
+        document.getElementById('selectorA').classList.add('filled');
         resultsA.classList.remove('show');
         selectedAEl.classList.add('show');
       } else {
@@ -801,6 +1236,8 @@
         selectedNameB.textContent = wreck.name;
         selectedMetaB.textContent = `${String(wreck.date).substring(0, 4) || '?'} • ${wreck.sea || 'Unknown'} • ${formatDeaths(wreck.deaths)} casualties`;
         searchB.value = '';
+        searchB.classList.add('filled');
+        document.getElementById('selectorB').classList.add('filled');
         resultsB.classList.remove('show');
         selectedBEl.classList.add('show');
       }
@@ -812,10 +1249,14 @@
         selectedA = null;
         selectedAEl.classList.remove('show');
         searchA.value = '';
+        searchA.classList.remove('filled');
+        document.getElementById('selectorA').classList.remove('filled');
       } else {
         selectedB = null;
         selectedBEl.classList.remove('show');
         searchB.value = '';
+        searchB.classList.remove('filled');
+        document.getElementById('selectorB').classList.remove('filled');
       }
       updateCompareButton();
     }
@@ -829,11 +1270,58 @@
       
       emptyState.style.display = 'none';
       comparisonSection.classList.add('show');
+      chartsAnimated = false;
+      
+      // Scroll to comparison section smoothly
+      comparisonSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
       
       renderPanels();
       renderCharts();
       renderNarrative();
       updateURL();
+      
+      // Trigger chart animations after a brief delay
+      setTimeout(() => animateCharts(), 300);
+    }
+    
+    function animateCharts() {
+      if (chartsAnimated) return;
+      chartsAnimated = true;
+      
+      // Animate bars
+      document.querySelectorAll('.bar').forEach((bar, i) => {
+        const targetWidth = bar.style.width;
+        bar.style.setProperty('--target-width', targetWidth);
+        bar.style.width = '0%';
+        setTimeout(() => {
+          bar.classList.add('animate');
+          bar.style.width = targetWidth;
+        }, i * 100);
+      });
+      
+      // Animate category values
+      document.querySelectorAll('.category-value').forEach((el, i) => {
+        setTimeout(() => {
+          el.style.opacity = '1';
+          el.style.animationPlayState = 'running';
+        }, i * 80);
+      });
+      
+      // Animate winner badges
+      document.querySelectorAll('.category-winner-badge').forEach((el, i) => {
+        setTimeout(() => {
+          el.style.opacity = '1';
+          el.style.animationPlayState = 'running';
+        }, 800 + i * 80);
+      });
+      
+      // Animate difference badges
+      document.querySelectorAll('.difference-badge').forEach((el, i) => {
+        setTimeout(() => {
+          el.style.opacity = '1';
+          el.style.animationPlayState = 'running';
+        }, 1000 + i * 80);
+      });
     }
     
     function renderPanels() {
@@ -907,62 +1395,99 @@
       const deathsA = parseDeaths(selectedA.deaths);
       const deathsB = parseDeaths(selectedB.deaths);
       const maxDeaths = Math.max(deathsA, deathsB, 1);
+      const pctA = (deathsA / maxDeaths) * 100;
+      const pctB = (deathsB / maxDeaths) * 100;
+      
+      let diffBadge = '';
+      if (deathsA > deathsB && deathsA > 0) {
+        const ratio = deathsB > 0 ? (deathsA / deathsB).toFixed(1) : '∞';
+        diffBadge = `<span class="difference-badge diff-higher" style="--selector-color: var(--compare-a);">A ${ratio}x higher</span>`;
+      } else if (deathsB > deathsA && deathsB > 0) {
+        const ratio = deathsA > 0 ? (deathsB / deathsA).toFixed(1) : '∞';
+        diffBadge = `<span class="difference-badge diff-higher" style="--selector-color: var(--compare-b);">B ${ratio}x higher</span>`;
+      } else if (deathsA > 0 || deathsB > 0) {
+        diffBadge = `<span class="difference-badge diff-equal">Similar</span>`;
+      } else {
+        diffBadge = `<span class="difference-badge diff-equal">Both unknown</span>`;
+      }
       
       casualtiesChart.innerHTML = `
         <div class="bar-row">
           <span class="bar-label">Wreck A</span>
           <div class="bar-wrapper">
-            <div class="bar a" style="width: ${(deathsA / maxDeaths) * 100}%"><span class="bar-value">${formatDeaths(selectedA.deaths)}</span></div>
+            <div class="bar a" style="width: ${pctA}%"><span class="bar-value">${formatDeaths(selectedA.deaths)}</span></div>
           </div>
           <div class="bar-wrapper">
-            <div class="bar b" style="width: ${(deathsB / maxDeaths) * 100}%"><span class="bar-value">${formatDeaths(selectedB.deaths)}</span></div>
+            <div class="bar b" style="width: ${pctB}%"><span class="bar-value">${formatDeaths(selectedB.deaths)}</span></div>
           </div>
-          ${deathsA > deathsB ? '<span class="difference-badge diff-higher">A higher</span>' : deathsB > deathsA ? '<span class="difference-badge diff-higher">B higher</span>' : '<span class="difference-badge diff-equal">Equal</span>'}
+          ${diffBadge}
         </div>
       `;
       
       // Year chart
       const yearA = parseInt(String(selectedA.date).substring(0, 4)) || 0;
       const yearB = parseInt(String(selectedB.date).substring(0, 4)) || 0;
-      const minYear = Math.min(yearA, yearB, 1900);
-      const maxYear = Math.max(yearA, yearB, 2025);
+      const minYear = Math.min(yearA || 1900, yearB || 1900, 1900);
+      const maxYear = Math.max(yearA || 2025, yearB || 2025, 2025);
       const yearRange = maxYear - minYear || 1;
+      const yearPctA = yearA ? ((yearA - minYear) / yearRange) * 100 : 0;
+      const yearPctB = yearB ? ((yearB - minYear) / yearRange) * 100 : 0;
+      
+      let yearDiffBadge = '';
+      if (yearA > yearB && yearA && yearB) {
+        yearDiffBadge = `<span class="difference-badge diff-higher" style="--selector-color: var(--compare-a);">A ${yearA - yearB} yrs later</span>`;
+      } else if (yearB > yearA && yearA && yearB) {
+        yearDiffBadge = `<span class="difference-badge diff-higher" style="--selector-color: var(--compare-b);">B ${yearB - yearA} yrs later</span>`;
+      } else if (yearA && yearB) {
+        yearDiffBadge = `<span class="difference-badge diff-equal">Same year</span>`;
+      } else {
+        yearDiffBadge = `<span class="difference-badge diff-equal">Year unknown</span>`;
+      }
       
       yearChart.innerHTML = `
         <div class="bar-row">
           <span class="bar-label">Wreck A</span>
           <div class="bar-wrapper">
-            <div class="bar a" style="width: ${((yearA - minYear) / yearRange) * 100}%"><span class="bar-value">${yearA || '?'}</span></div>
+            <div class="bar a" style="width: ${yearPctA}%"><span class="bar-value">${yearA || '?'}</span></div>
           </div>
           <div class="bar-wrapper">
-            <div class="bar b" style="width: ${((yearB - minYear) / yearRange) * 100}%"><span class="bar-value">${yearB || '?'}</span></div>
+            <div class="bar b" style="width: ${yearPctB}%"><span class="bar-value">${yearB || '?'}</span></div>
           </div>
-          ${yearA > yearB ? '<span class="difference-badge diff-higher">A later</span>' : yearB > yearA ? '<span class="difference-badge diff-higher">B later</span>' : '<span class="difference-badge diff-equal">Same year</span>'}
+          ${yearDiffBadge}
         </div>
       `;
       
-      // Category comparison
+      // Category comparison - more stats
       const stats = [
-        { label: 'Casualties', a: deathsA, b: deathsB, higherIsWorse: true },
-        { label: 'Year', a: yearA, b: yearB, higherIsWorse: false },
-        { label: 'Latitude', a: Math.abs(selectedA.lat || 0), b: Math.abs(selectedB.lat || 0), higherIsWorse: false },
+        { label: 'Casualties', a: deathsA, b: deathsB, higherIsWorse: true, format: 'deaths' },
+        { label: 'Year', a: yearA, b: yearB, higherIsWorse: false, format: 'year' },
+        { label: 'Latitude', a: Math.abs(selectedA.lat || 0), b: Math.abs(selectedB.lat || 0), higherIsWorse: false, format: 'lat' },
+        { label: 'Longitude', a: Math.abs(selectedA.lon || 0), b: Math.abs(selectedB.lon || 0), higherIsWorse: false, format: 'lon' },
       ];
       
-      categoryComparison.innerHTML = stats.map(stat => {
+      categoryComparison.innerHTML = stats.map((stat, i) => {
         const aWins = stat.higherIsWorse ? stat.a > stat.b : stat.a < stat.b;
         const bWins = stat.higherIsWorse ? stat.b > stat.a : stat.b < stat.a;
         const equal = stat.a === stat.b;
+        const bothZero = stat.a === 0 && stat.b === 0;
+        
+        const formatValue = (val) => {
+          if (stat.format === 'deaths') return formatDeaths(val);
+          if (stat.format === 'year') return val || '?';
+          if (stat.format === 'lat' || stat.format === 'lon') return val.toFixed(2) + '°';
+          return val;
+        };
         
         return `
-          <div class="category-card ${aWins && !equal ? 'winner' : ''}">
+          <div class="category-card ${aWins && !equal && !bothZero ? 'winner' : ''}" style="animation-delay: ${i * 0.1}s;">
             <div class="category-name">${stat.label} (A)</div>
-            <div class="category-value">${formatStatValue(stat.label, stat.a)}</div>
-            ${aWins && !equal ? '<span class="category-winner-badge">Lower</span>' : ''}
+            <div class="category-value">${formatValue(stat.a)}</div>
+            ${aWins && !equal && !bothZero ? '<span class="category-winner-badge">Lower</span>' : ''}
           </div>
-          <div class="category-card ${bWins && !equal ? 'winner' : ''}">
+          <div class="category-card ${bWins && !equal && !bothZero ? 'winner' : ''}" style="animation-delay: ${i * 0.1 + 0.05}s;">
             <div class="category-name">${stat.label} (B)</div>
-            <div class="category-value">${formatStatValue(stat.label, stat.b)}</div>
-            ${bWins && !equal ? '<span class="category-winner-badge">Lower</span>' : ''}
+            <div class="category-value">${formatValue(stat.b)}</div>
+            ${bWins && !equal && !bothZero ? '<span class="category-winner-badge">Lower</span>' : ''}
           </div>
         `;
       }).join('');
@@ -996,10 +1521,10 @@
         narrative += `<p>Casualty data for one or both wrecks is unknown or uncertain, preventing direct comparison of human toll.</p>`;
       }
       
-      if (yearA !== yearB) {
+      if (yearA !== yearB && yearA !== 'unknown year' && yearB !== 'unknown year') {
         const diff = Math.abs(parseInt(yearA) - parseInt(yearB));
         narrative += `<p>These disasters occurred ${diff} years apart — ${nameA} in ${yearA} and ${nameB} in ${yearB}.</p>`;
-      } else {
+      } else if (yearA === yearB && yearA !== 'unknown year') {
         narrative += `<p>Remarkably, both disasters occurred in the same year (${yearA}).</p>`;
       }
       
@@ -1017,7 +1542,29 @@
         narrative += `<p>Location precision differs: ${nameA} has ${precA} coordinates while ${nameB} has ${precB} coordinates.</p>`;
       }
       
+      // Add distance between wrecks if both have coordinates
+      if (selectedA.lat && selectedA.lon && selectedB.lat && selectedB.lon) {
+        const distance = haversineDistance(selectedA.lat, selectedA.lon, selectedB.lat, selectedB.lon);
+        const distanceKm = Math.round(distance / 1000);
+        narrative += `<p>The two wreck sites are approximately ${distanceKm.toLocaleString()} km apart on the ocean floor.</p>`;
+      }
+      
       narrativeText.innerHTML = narrative;
+    }
+    
+    function haversineDistance(lat1, lon1, lat2, lon2) {
+      const R = 6371000;
+      const dLat = toRad(lat2 - lat1);
+      const dLon = toRad(lon2 - lon1);
+      const a = Math.sin(dLat/2) * Math.sin(dLat/2) +
+                Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) *
+                Math.sin(dLon/2) * Math.sin(dLon/2);
+      const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+      return R * c;
+    }
+    
+    function toRad(deg) {
+      return deg * Math.PI / 180;
     }
     
     function parseDeaths(deaths) {
@@ -1116,9 +1663,45 @@
         }).catch(console.error);
       } else {
         navigator.clipboard.writeText(window.location.href).then(() => {
-          alert('Link copied to clipboard!');
+          showToast('Link copied to clipboard!');
         });
       }
+    }
+    
+    function showToast(message) {
+      const existing = document.querySelector('.share-toast');
+      if (existing) existing.remove();
+      
+      const toast = document.createElement('div');
+      toast.className = 'share-toast';
+      toast.textContent = message;
+      toast.style.cssText = `
+        position: fixed;
+        bottom: 2rem;
+        left: 50%;
+        transform: translateX(-50%) translateY(100px);
+        background: var(--panel-solid);
+        color: var(--text);
+        padding: 1rem 1.5rem;
+        border-radius: 8px;
+        border: 1px solid var(--panel-border);
+        box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        z-index: 10000;
+        transition: transform 0.3s ease;
+        font-family: var(--font-display);
+        font-weight: 600;
+      `;
+      
+      document.body.appendChild(toast);
+      
+      requestAnimationFrame(() => {
+        toast.style.transform = 'translateX(-50%) translateY(0)';
+      });
+      
+      setTimeout(() => {
+        toast.style.transform = 'translateX(-50%) translateY(100px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 3000);
     }
   </script>
 </body>

@@ -31,72 +31,157 @@
       --premium-gold: #e3b23c;
       --premium-gold-dark: #c9a030;
       --premium-teal: #2dd4bf;
+      --premium-teal-dark: #14b8a6;
     }
     
+    /* Animations */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    
+    @keyframes slideInRight {
+      from { opacity: 0; transform: translateX(30px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(-1deg); }
+      50% { transform: translateY(-20px) rotate(1deg); }
+    }
+    
+    @keyframes pulse-ring {
+      0% { transform: scale(1); opacity: 0.4; }
+      100% { transform: scale(3); opacity: 0; }
+    }
+    
+    @keyframes gradientShift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+    
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    
+    @keyframes countUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    @keyframes borderGlow {
+      0%, 100% { box-shadow: 0 0 0 0 var(--premium-gold)40; }
+      50% { box-shadow: 0 0 0 10px var(--premium-gold)0; }
+    }
+    
+    .page-container {
+      animation: fadeIn 0.5s ease;
+    }
+    
+    /* Hero Section */
     .premium-hero {
       position: relative;
       text-align: center;
-      padding: 4rem 1rem;
+      padding: 5rem 1rem 4rem;
       overflow: hidden;
     }
     
     .premium-hero::before {
       content: '';
       position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
+      inset: 0;
       background: 
-        radial-gradient(ellipse at 20% 20%, var(--premium-gold)15, transparent 50%),
-        radial-gradient(ellipse at 80% 80%, var(--premium-teal)15, transparent 50%);
+        radial-gradient(ellipse at 15% 20%, var(--premium-gold)15, transparent 50%),
+        radial-gradient(ellipse at 85% 80%, var(--premium-teal)15, transparent 50%),
+        radial-gradient(ellipse at 50% 50%, var(--premium-gold)05, transparent 70%);
       pointer-events: none;
+      z-index: 0;
+    }
+    
+    .premium-hero::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, var(--premium-gold)08 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+      animation: pulse-ring 4s ease-out infinite;
     }
     
     .premium-badge {
+      position: relative;
+      z-index: 1;
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
-      padding: 0.5rem 1.5rem;
+      padding: 0.625rem 1.5rem;
       background: linear-gradient(135deg, var(--premium-gold), var(--premium-gold-dark));
       color: #000;
       border-radius: 50px;
       font-family: var(--font-display);
       font-weight: 700;
-      font-size: 0.9rem;
+      font-size: 0.85rem;
       margin-bottom: 1.5rem;
-      box-shadow: 0 4px 20px var(--premium-gold)40;
+      box-shadow: 0 4px 24px var(--premium-gold)40;
+      animation: fadeInUp 0.6s ease, borderGlow 3s ease-in-out infinite;
     }
     
     .premium-title {
+      position: relative;
+      z-index: 1;
       font-family: var(--font-display);
-      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-size: clamp(2.25rem, 5vw, 4rem);
       margin-bottom: 1rem;
-      background: linear-gradient(135deg, #fff, var(--premium-gold), var(--premium-teal));
+      background: linear-gradient(135deg, #fff, var(--premium-gold), var(--premium-teal), #fff);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
+      background-size: 300% 300%;
+      animation: gradientShift 6s ease infinite, fadeInUp 0.8s ease 0.2s both;
     }
     
     .premium-subtitle {
+      position: relative;
+      z-index: 1;
       font-size: 1.25rem;
       color: var(--text-dim);
-      max-width: 600px;
-      margin: 0 auto 2rem;
-      line-height: 1.6;
+      max-width: 700px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.7;
+      animation: fadeInUp 0.8s ease 0.4s both;
     }
     
+    /* Pricing Toggle */
     .pricing-toggle {
-      display: flex;
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 1rem;
-      margin-bottom: 2rem;
+      padding: 0.5rem;
+      background: var(--panel-solid);
+      border: 1px solid var(--panel-border);
+      border-radius: 50px;
+      margin-bottom: 1rem;
+      animation: fadeInUp 0.8s ease 0.6s both;
     }
     
     .toggle-label {
       font-weight: 600;
       color: var(--text-dim);
+      transition: color 0.2s;
+      white-space: nowrap;
     }
     
     .toggle-label.active {
@@ -105,11 +190,13 @@
     
     .toggle-switch {
       position: relative;
-      width: 60px;
-      height: 30px;
+      width: 72px;
+      height: 36px;
+      flex-shrink: 0;
     }
     
     .toggle-switch input {
+      position: absolute;
       opacity: 0;
       width: 0;
       height: 0;
@@ -117,27 +204,24 @@
     
     .toggle-slider {
       position: absolute;
-      cursor: pointer;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
+      inset: 0;
       background: var(--panel-border);
-      border-radius: 30px;
-      transition: 0.3s;
+      border-radius: 50px;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: inset 0 2px 8px rgba(0,0,0,0.1);
     }
     
     .toggle-slider::before {
       content: '';
       position: absolute;
-      height: 22px;
-      width: 22px;
-      left: 4px;
-      bottom: 4px;
-      background: white;
+      top: 3px;
+      left: 3px;
+      width: 30px;
+      height: 30px;
+      background: linear-gradient(135deg, #fff, #f0f0f0);
       border-radius: 50%;
-      transition: 0.3s;
-      box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
     }
     
     .toggle-switch input:checked + .toggle-slider {
@@ -145,49 +229,94 @@
     }
     
     .toggle-switch input:checked + .toggle-slider::before {
-      transform: translateX(30px);
+      transform: translateX(36px);
+      background: linear-gradient(135deg, #fff, #ffe0b0);
+    }
+    
+    .toggle-switch input:focus-visible + .toggle-slider {
+      outline: 2px solid var(--premium-gold);
+      outline-offset: 2px;
     }
     
     .toggle-savings {
-      font-size: 0.8rem;
+      font-size: 0.75rem;
       color: var(--premium-gold);
       font-weight: 700;
       background: var(--premium-gold)15;
       padding: 0.25rem 0.75rem;
-      border-radius: 20px;
+      border-radius: 50px;
+      white-space: nowrap;
+      animation: fadeIn 0.3s ease;
     }
     
+    /* Pricing Grid */
     .pricing-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
       gap: 1.5rem;
       max-width: 1100px;
-      margin: 0 auto 3rem;
+      margin: 0 auto 4rem;
+      position: relative;
+      z-index: 1;
     }
     
     .pricing-card {
       position: relative;
       background: var(--panel-solid);
       border: 1px solid var(--panel-border);
-      border-radius: 16px;
-      padding: 2rem;
+      border-radius: 20px;
+      padding: 2.5rem 2rem;
       display: flex;
       flex-direction: column;
-      transition: all 0.3s;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(40px);
+      animation: fadeInUp 0.6s ease forwards;
+    }
+    
+    .pricing-card:nth-child(1) { animation-delay: 0.1s; }
+    .pricing-card:nth-child(2) { animation-delay: 0.2s; }
+    .pricing-card:nth-child(3) { animation-delay: 0.3s; }
+    
+    .pricing-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--card-accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
     }
     
     .pricing-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+      transform: translateY(-8px);
+      box-shadow: 0 32px 64px rgba(0,0,0,0.15);
+      border-color: transparent;
+    }
+    
+    .pricing-card:hover::before {
+      transform: scaleX(1);
     }
     
     .pricing-card.popular {
+      --card-accent: var(--premium-gold);
       border-color: var(--premium-gold);
-      box-shadow: 0 0 0 1px var(--premium-gold)30, 0 20px 40px var(--premium-gold)10;
+      box-shadow: 0 0 0 1px var(--premium-gold)30, 0 24px 48px var(--premium-gold)15;
     }
     
     .pricing-card.popular::before {
-      content: 'MOST POPULAR';
+      transform: scaleX(1);
+    }
+    
+    .pricing-card.free { --card-accent: var(--premium-teal); }
+    .pricing-card.pro { --card-accent: var(--premium-gold); }
+    .pricing-card.enterprise { --card-accent: var(--premium-teal); }
+    
+    .popular-badge {
       position: absolute;
       top: -12px;
       left: 50%;
@@ -195,57 +324,95 @@
       background: linear-gradient(135deg, var(--premium-gold), var(--premium-gold-dark));
       color: #000;
       padding: 0.35rem 1rem;
-      border-radius: 20px;
-      font-size: 0.7rem;
+      border-radius: 50px;
+      font-size: 0.65rem;
       font-weight: 700;
       font-family: var(--font-display);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      box-shadow: 0 4px 16px var(--premium-gold)40;
+      z-index: 1;
     }
     
     .tier-icon {
-      width: 56px;
-      height: 56px;
-      border-radius: 16px;
+      position: relative;
+      z-index: 1;
+      width: 64px;
+      height: 64px;
+      border-radius: 18px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.5rem;
-      margin-bottom: 1.5rem;
+      font-size: 1.75rem;
+      margin: 0 auto 1.5rem;
+      transition: all 0.4s;
     }
     
-    .tier-icon.free { background: var(--panel-bg); border: 1px solid var(--panel-border); }
-    .tier-icon.pro { background: linear-gradient(135deg, var(--premium-gold), var(--premium-gold-dark)); }
-    .tier-icon.enterprise { background: linear-gradient(135deg, var(--premium-teal), #14b8a6); }
+    .tier-icon.free { 
+      background: linear-gradient(135deg, var(--premium-teal)15, var(--premium-teal-dark)10);
+      border: 1px solid var(--premium-teal)30;
+    }
+    
+    .tier-icon.pro { 
+      background: linear-gradient(135deg, var(--premium-gold), var(--premium-gold-dark));
+      box-shadow: 0 8px 32px var(--premium-gold)40;
+    }
+    
+    .tier-icon.enterprise { 
+      background: linear-gradient(135deg, var(--premium-teal), var(--premium-teal-dark));
+      box-shadow: 0 8px 32px var(--premium-teal)40;
+    }
+    
+    .pricing-card:hover .tier-icon {
+      transform: scale(1.05) rotate(3deg);
+    }
     
     .tier-name {
       font-family: var(--font-display);
-      font-size: 1.3rem;
+      font-size: 1.4rem;
       margin-bottom: 0.5rem;
+      text-align: center;
     }
     
     .tier-price {
       display: flex;
       align-items: baseline;
+      justify-content: center;
       gap: 0.25rem;
       margin-bottom: 0.25rem;
     }
     
     .price-amount {
       font-family: var(--font-display);
-      font-size: 3rem;
+      font-size: clamp(2.5rem, 5vw, 3.5rem);
       font-weight: 700;
       line-height: 1;
+      background: linear-gradient(135deg, var(--text), var(--text-dim));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .pricing-card.pro .price-amount,
+    .pricing-card.enterprise .price-amount {
+      background: linear-gradient(135deg, #fff, #e0e0e0);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
     }
     
     .price-period {
       color: var(--text-dim);
       font-size: 1rem;
+      font-weight: 500;
     }
     
     .tier-description {
+      text-align: center;
       color: var(--text-dim);
-      margin-bottom: 1.5rem;
+      margin-bottom: 2rem;
       font-size: 0.95rem;
-      line-height: 1.5;
+      line-height: 1.6;
     }
     
     .feature-list {
@@ -256,56 +423,93 @@
     }
     
     .feature-list li {
+      position: relative;
       display: flex;
       align-items: flex-start;
-      gap: 0.75rem;
-      padding: 0.6rem 0;
+      gap: 0.875rem;
+      padding: 0.75rem 0;
       border-bottom: 1px solid var(--panel-border);
       font-size: 0.9rem;
-      line-height: 1.4;
+      line-height: 1.5;
+      transition: all 0.2s;
     }
     
     .feature-list li:last-child {
       border-bottom: none;
     }
     
+    .feature-list li:hover {
+      padding-left: 4px;
+    }
+    
     .feature-check {
+      position: relative;
       flex-shrink: 0;
-      width: 20px;
-      height: 20px;
+      width: 24px;
+      height: 24px;
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.7rem;
+      font-size: 0.75rem;
       margin-top: 0.1rem;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     }
     
     .feature-check.included {
-      background: var(--premium-teal)20;
+      background: var(--premium-teal)15;
       color: var(--premium-teal);
+      border: 1px solid var(--premium-teal)30;
+    }
+    
+    .feature-check.included::after {
+      content: '✓';
+      font-weight: 700;
     }
     
     .feature-check.excluded {
       background: var(--panel-border);
       color: var(--text-dim);
+      opacity: 0.5;
+    }
+    
+    .feature-check.excluded::after {
+      content: '✗';
+      font-weight: 700;
     }
     
     .feature-check.limited {
-      background: var(--premium-gold)20;
+      background: var(--premium-gold)15;
       color: var(--premium-gold);
+      border: 1px solid var(--premium-gold)30;
+    }
+    
+    .feature-check.limited::after {
+      content: '⏱';
+      font-size: 0.7rem;
     }
     
     .tier-cta {
+      position: relative;
+      z-index: 1;
       width: 100%;
-      padding: 1rem;
-      border-radius: 10px;
+      padding: 1rem 1.5rem;
+      border-radius: 12px;
       font-family: var(--font-display);
       font-weight: 700;
       font-size: 1rem;
       cursor: pointer;
-      transition: all 0.2s;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
       border: none;
+      overflow: hidden;
+    }
+    
+    .tier-cta::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.3s;
     }
     
     .tier-cta.primary {
@@ -313,9 +517,21 @@
       color: #000;
     }
     
+    .tier-cta.primary::before {
+      background: linear-gradient(135deg, var(--premium-gold-dark), var(--premium-gold));
+    }
+    
     .tier-cta.primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 24px var(--premium-gold)40;
+      transform: translateY(-3px);
+      box-shadow: 0 12px 40px var(--premium-gold)50;
+    }
+    
+    .tier-cta.primary:hover::before {
+      opacity: 1;
+    }
+    
+    .tier-cta.primary:active {
+      transform: translateY(-1px);
     }
     
     .tier-cta.secondary {
@@ -326,6 +542,7 @@
     
     .tier-cta.secondary:hover {
       border-color: var(--accent);
+      background: var(--panel-solid);
     }
     
     .tier-cta.outline {
@@ -334,9 +551,23 @@
       border: 2px solid var(--premium-teal);
     }
     
+    .tier-cta.outline::before {
+      background: linear-gradient(135deg, var(--premium-teal), var(--premium-teal-dark));
+    }
+    
     .tier-cta.outline:hover {
       background: var(--premium-teal);
       color: #000;
+      border-color: var(--premium-teal);
+    }
+    
+    .tier-cta.outline:hover::before {
+      opacity: 1;
+    }
+    
+    .tier-cta:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
     }
     
     /* Feature Comparison Table */
@@ -347,15 +578,20 @@
     
     .comparison-title {
       font-family: var(--font-display);
-      font-size: 2rem;
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
       text-align: center;
-      margin-bottom: 1.5rem;
+      margin-bottom: 2rem;
+      background: linear-gradient(135deg, var(--premium-gold), var(--premium-teal));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
     }
     
     .comparison-table {
       overflow-x: auto;
-      border-radius: 12px;
+      border-radius: 16px;
       border: 1px solid var(--panel-border);
+      animation: fadeInUp 0.6s ease;
     }
     
     .comparison-table table {
@@ -366,22 +602,25 @@
     
     .comparison-table th,
     .comparison-table td {
-      padding: 1rem;
+      padding: 1.25rem 1.5rem;
       text-align: left;
       border-bottom: 1px solid var(--panel-border);
+      transition: all 0.2s;
     }
     
     .comparison-table th {
       background: var(--panel-bg);
       font-family: var(--font-display);
       font-weight: 600;
+      white-space: nowrap;
     }
     
     .comparison-table th:first-child {
       position: sticky;
       left: 0;
-      z-index: 1;
+      z-index: 2;
       background: var(--panel-bg);
+      border-right: 2px solid var(--panel-border);
     }
     
     .comparison-table td:first-child {
@@ -390,6 +629,15 @@
       z-index: 1;
       background: var(--panel-solid);
       font-weight: 500;
+      border-right: 1px solid var(--panel-border);
+    }
+    
+    .comparison-table tr:hover td {
+      background: var(--panel-bg);
+    }
+    
+    .comparison-table tr:hover td:first-child {
+      background: var(--panel-solid);
     }
     
     .comparison-table tr:last-child td {
@@ -410,46 +658,101 @@
       margin: 0 auto 4rem;
     }
     
+    .benefits-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      text-align: center;
+      margin-bottom: 2rem;
+      background: linear-gradient(135deg, var(--premium-gold), var(--premium-teal));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
     .benefits-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
       gap: 1.5rem;
     }
     
     .benefit-card {
+      position: relative;
       background: var(--panel-solid);
       border: 1px solid var(--panel-border);
-      border-radius: 12px;
-      padding: 2rem;
-      transition: all 0.3s;
+      border-radius: 16px;
+      padding: 2.5rem 2rem;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeInUp 0.6s ease forwards;
+    }
+    
+    .benefit-card:nth-child(1) { animation-delay: 0.1s; }
+    .benefit-card:nth-child(2) { animation-delay: 0.15s; }
+    .benefit-card:nth-child(3) { animation-delay: 0.2s; }
+    .benefit-card:nth-child(4) { animation-delay: 0.25s; }
+    .benefit-card:nth-child(5) { animation-delay: 0.3s; }
+    .benefit-card:nth-child(6) { animation-delay: 0.35s; }
+    
+    .benefit-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--premium-gold), var(--premium-teal));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
     }
     
     .benefit-card:hover {
-      border-color: var(--accent);
-      transform: translateY(-2px);
+      border-color: transparent;
+      transform: translateY(-8px);
+      box-shadow: 0 24px 48px rgba(0,0,0,0.12);
+    }
+    
+    .benefit-card:hover::before {
+      transform: scaleX(1);
     }
     
     .benefit-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--premium-gold)20, var(--premium-teal)20);
+      position: relative;
+      z-index: 1;
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--premium-gold)15, var(--premium-teal)15);
+      border: 1px solid var(--premium-gold)20;
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 1.5rem;
-      margin-bottom: 1rem;
+      margin-bottom: 1.25rem;
+      transition: all 0.3s;
+    }
+    
+    .benefit-card:hover .benefit-icon {
+      background: linear-gradient(135deg, var(--premium-gold), var(--premium-teal));
+      border-color: transparent;
+      transform: scale(1.1) rotate(5deg);
     }
     
     .benefit-title {
+      position: relative;
+      z-index: 1;
       font-family: var(--font-display);
-      font-size: 1.1rem;
-      margin-bottom: 0.5rem;
+      font-size: 1.2rem;
+      margin-bottom: 0.75rem;
     }
     
     .benefit-desc {
+      position: relative;
+      z-index: 1;
       color: var(--text-dim);
-      line-height: 1.6;
+      line-height: 1.7;
       font-size: 0.95rem;
     }
     
@@ -461,51 +764,83 @@
     
     .faq-title {
       font-family: var(--font-display);
-      font-size: 2rem;
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
       text-align: center;
       margin-bottom: 1.5rem;
+      background: linear-gradient(135deg, var(--premium-gold), var(--premium-teal));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
     }
     
     .faq-item {
+      position: relative;
       border: 1px solid var(--panel-border);
-      border-radius: 10px;
+      border-radius: 12px;
       margin-bottom: 0.75rem;
       overflow: hidden;
+      background: var(--panel-solid);
+      transition: all 0.3s;
+    }
+    
+    .faq-item:hover {
+      border-color: var(--premium-gold)50;
     }
     
     .faq-question {
       width: 100%;
       padding: 1.25rem 1.5rem;
-      background: var(--panel-solid);
+      background: transparent;
       border: none;
       text-align: left;
       font-family: var(--font-display);
-      font-size: 1rem;
+      font-size: 1.05rem;
       font-weight: 600;
       color: var(--text);
       cursor: pointer;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      transition: all 0.2s;
     }
     
     .faq-question:hover {
-      background: var(--panel-bg);
-    }
-    
-    .faq-icon {
-      transition: transform 0.2s;
       color: var(--premium-gold);
     }
     
+    .faq-question:focus-visible {
+      outline: 2px solid var(--premium-gold);
+      outline-offset: -2px;
+      border-radius: 12px;
+    }
+    
+    .faq-icon {
+      position: relative;
+      width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--premium-gold);
+      font-size: 0.75rem;
+      font-weight: 700;
+      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      flex-shrink: 0;
+      margin-left: 1rem;
+    }
+    
+    .faq-icon::before {
+      content: '+';
+    }
+    
     .faq-item.open .faq-icon {
-      transform: rotate(180deg);
+      transform: rotate(45deg);
     }
     
     .faq-answer {
       max-height: 0;
       overflow: hidden;
-      transition: max-height 0.3s ease;
+      transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
       background: var(--panel-bg);
     }
     
@@ -518,6 +853,7 @@
       color: var(--text-dim);
       line-height: 1.7;
       margin: 0;
+      animation: fadeIn 0.3s ease 0.2s both;
     }
     
     /* Testimonials */
@@ -526,40 +862,86 @@
       margin: 0 auto 4rem;
     }
     
+    .testimonials-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      text-align: center;
+      margin-bottom: 2rem;
+      background: linear-gradient(135deg, var(--premium-gold), var(--premium-teal));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
     .testimonials-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
       gap: 1.5rem;
     }
     
     .testimonial-card {
+      position: relative;
       background: var(--panel-solid);
       border: 1px solid var(--panel-border);
-      border-radius: 12px;
-      padding: 2rem;
+      border-radius: 16px;
+      padding: 2.5rem 2rem;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeInUp 0.6s ease forwards;
+    }
+    
+    .testimonial-card:nth-child(1) { animation-delay: 0.1s; }
+    .testimonial-card:nth-child(2) { animation-delay: 0.2s; }
+    .testimonial-card:nth-child(3) { animation-delay: 0.3s; }
+    
+    .testimonial-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--premium-gold), var(--premium-teal));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s;
+    }
+    
+    .testimonial-card:hover {
+      border-color: transparent;
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    }
+    
+    .testimonial-card:hover::before {
+      transform: scaleX(1);
     }
     
     .testimonial-stars {
       color: var(--premium-gold);
       margin-bottom: 1rem;
+      font-size: 1.1rem;
+      letter-spacing: 2px;
     }
     
     .testimonial-text {
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.7;
       margin-bottom: 1.5rem;
       font-style: italic;
+      font-size: 1rem;
     }
     
     .testimonial-author {
       display: flex;
       align-items: center;
-      gap: 0.75rem;
+      gap: 0.875rem;
     }
     
     .testimonial-avatar {
-      width: 40px;
-      height: 40px;
+      width: 48px;
+      height: 48px;
       border-radius: 50%;
       background: linear-gradient(135deg, var(--premium-gold), var(--premium-teal));
       display: flex;
@@ -567,10 +949,12 @@
       justify-content: center;
       color: #000;
       font-weight: 700;
+      font-size: 1.1rem;
     }
     
     .testimonial-name {
       font-weight: 600;
+      font-size: 1rem;
     }
     
     .testimonial-role {
@@ -580,42 +964,171 @@
     
     /* CTA Section */
     .cta-section {
+      position: relative;
       text-align: center;
-      padding: 4rem 1rem;
-      background: linear-gradient(135deg, var(--premium-gold)10, var(--premium-teal)10);
-      border-radius: 16px;
-      border: 1px solid var(--premium-gold)30;
+      padding: 5rem 1.5rem;
+      background: 
+        linear-gradient(135deg, var(--premium-gold)10, var(--premium-teal)10),
+        radial-gradient(ellipse at center, var(--premium-gold)05 0%, transparent 70%);
+      border-radius: 24px;
+      border: 1px solid var(--premium-gold)20;
       margin-bottom: 3rem;
+      overflow: hidden;
+    }
+    
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: conic-gradient(from 0deg, transparent, var(--premium-gold)10, transparent 30%);
+      animation: rotate 20s linear infinite;
+      pointer-events: none;
+    }
+    
+    @keyframes rotate {
+      to { transform: rotate(360deg); }
     }
     
     .cta-title {
+      position: relative;
+      z-index: 1;
       font-family: var(--font-display);
-      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      font-size: clamp(2rem, 4vw, 3rem);
       margin-bottom: 1rem;
+      background: linear-gradient(135deg, #fff, var(--premium-gold), var(--premium-teal));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
     }
     
     .cta-text {
+      position: relative;
+      z-index: 1;
       color: var(--text-dim);
       max-width: 600px;
-      margin: 0 auto 2rem;
-      font-size: 1.1rem;
+      margin: 0 auto 2.5rem;
+      font-size: 1.15rem;
+      line-height: 1.7;
     }
     
     .cta-buttons {
+      position: relative;
+      z-index: 1;
       display: flex;
       gap: 1rem;
       justify-content: center;
       flex-wrap: wrap;
     }
     
+    .cta-btn {
+      position: relative;
+      padding: 1.125rem 2.5rem;
+      border-radius: 50px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      border: none;
+      overflow: hidden;
+    }
+    
+    .cta-btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    
+    .cta-btn.primary {
+      background: linear-gradient(135deg, var(--premium-gold), var(--premium-gold-dark));
+      color: #000;
+    }
+    
+    .cta-btn.primary::before {
+      background: linear-gradient(135deg, var(--premium-gold-dark), var(--premium-gold));
+    }
+    
+    .cta-btn.primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 48px var(--premium-gold)50;
+    }
+    
+    .cta-btn.primary:hover::before {
+      opacity: 1;
+    }
+    
+    .cta-btn.outline {
+      background: transparent;
+      color: var(--premium-teal);
+      border: 2px solid var(--premium-teal);
+    }
+    
+    .cta-btn.outline::before {
+      background: linear-gradient(135deg, var(--premium-teal), var(--premium-teal-dark));
+    }
+    
+    .cta-btn.outline:hover {
+      background: var(--premium-teal);
+      color: #fff;
+      border-color: var(--premium-teal);
+      transform: translateY(-3px);
+      box-shadow: 0 16px 48px var(--premium-teal)40;
+    }
+    
+    .cta-btn.outline:hover::before {
+      opacity: 1;
+    }
+    
+    .cta-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+    
+    /* Responsive */
     @media (max-width: 768px) {
+      .premium-hero {
+        padding: 3rem 1rem 2.5rem;
+      }
+      
       .pricing-grid {
         grid-template-columns: 1fr;
       }
+      
       .comparison-table th,
       .comparison-table td {
-        padding: 0.75rem 0.5rem;
+        padding: 1rem;
         font-size: 0.8rem;
+      }
+      
+      .benefits-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .testimonials-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .cta-btn {
+        width: 100%;
+        padding: 1rem 1.5rem;
+      }
+    }
+    
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
       }
     }
   </style>
@@ -641,7 +1154,7 @@
       <div class="pricing-toggle">
         <span class="toggle-label" id="monthlyLabel">Monthly</span>
         <label class="toggle-switch">
-          <input type="checkbox" id="billingToggle" onchange="toggleBilling()">
+          <input type="checkbox" id="billingToggle" onchange="toggleBilling()" aria-label="Toggle yearly billing">
           <span class="toggle-slider"></span>
         </label>
         <span class="toggle-label active" id="yearlyLabel">Yearly</span>
@@ -653,7 +1166,7 @@
     <section class="pricing-section">
       <div class="pricing-grid">
         <!-- Free Tier -->
-        <div class="pricing-card" data-tier="free">
+        <div class="pricing-card free" data-tier="free">
           <div class="tier-icon free">🆓</div>
           <h3 class="tier-name">Free</h3>
           <div class="tier-price">
@@ -662,22 +1175,23 @@
           </div>
           <p class="tier-description">Perfect for casual explorers and students</p>
           <ul class="feature-list">
-            <li><span class="feature-check included">✓</span> 5,600+ wreck database access</li>
-            <li><span class="feature-check included">✓</span> Interactive 3D globe</li>
-            <li><span class="feature-check included">✓</span> 100 API requests/day</li>
-            <li><span class="feature-check included">✓</span> Basic search & filters</li>
-            <li><span class="feature-check included">✓</span> "On This Day" widget</li>
-            <li><span class="feature-check included">✓</span> Embeddable wreck cards</li>
-            <li><span class="feature-check limited">⏱</span> Rate limited: 5 req/min</li>
-            <li><span class="feature-check excluded">✗</span> No data exports</li>
-            <li><span class="feature-check excluded">✗</span> Ads displayed</li>
-            <li><span class="feature-check excluded">✗</span> No priority support</li>
+            <li><span class="feature-check included"></span> 5,600+ wreck database access</li>
+            <li><span class="feature-check included"></span> Interactive 3D globe</li>
+            <li><span class="feature-check included"></span> 100 API requests/day</li>
+            <li><span class="feature-check included"></span> Basic search &amp; filters</li>
+            <li><span class="feature-check included"></span> "On This Day" widget</li>
+            <li><span class="feature-check included"></span> Embeddable wreck cards</li>
+            <li><span class="feature-check limited"></span> Rate limited: 5 req/min</li>
+            <li><span class="feature-check excluded"></span> No data exports</li>
+            <li><span class="feature-check excluded"></span> Ads displayed</li>
+            <li><span class="feature-check excluded"></span> No priority support</li>
           </ul>
           <button class="tier-cta secondary" onclick="selectTier('free')">Current Plan</button>
         </div>
         
         <!-- Pro Tier -->
-        <div class="pricing-card popular" data-tier="pro">
+        <div class="pricing-card popular pro" data-tier="pro">
+          <div class="popular-badge">Most Popular</div>
           <div class="tier-icon pro">⚡</div>
           <h3 class="tier-name">Pro</h3>
           <div class="tier-price">
@@ -686,23 +1200,23 @@
           </div>
           <p class="tier-description">For researchers, writers, and maritime enthusiasts</p>
           <ul class="feature-list">
-            <li><span class="feature-check included">✓</span> Everything in Free</li>
-            <li><span class="feature-check included">✓</span> 10,000 API requests/day</li>
-            <li><span class="feature-check included">✓</span> 60 req/min rate limit</li>
-            <li><span class="feature-check included">✓</span> KML/GPX/CSV exports</li>
-            <li><span class="feature-check included">✓</span> Advanced analytics dashboard</li>
-            <li><span class="feature-check included">✓</span> Historical deep-dive reports</li>
-            <li><span class="feature-check included">✓</span> Ad-free experience</li>
-            <li><span class="feature-check included">✓</span> Priority email support</li>
-            <li><span class="feature-check included">✓</span> Custom embed styling</li>
-            <li><span class="feature-check included">✓</span> Wreck comparison tool</li>
-            <li><span class="feature-check included">✓</span> "Near Me" geolocation</li>
+            <li><span class="feature-check included"></span> Everything in Free</li>
+            <li><span class="feature-check included"></span> 10,000 API requests/day</li>
+            <li><span class="feature-check included"></span> 60 req/min rate limit</li>
+            <li><span class="feature-check included"></span> KML/GPX/CSV exports</li>
+            <li><span class="feature-check included"></span> Advanced analytics dashboard</li>
+            <li><span class="feature-check included"></span> Historical deep-dive reports</li>
+            <li><span class="feature-check included"></span> Ad-free experience</li>
+            <li><span class="feature-check included"></span> Priority email support</li>
+            <li><span class="feature-check included"></span> Custom embed styling</li>
+            <li><span class="feature-check included"></span> Wreck comparison tool</li>
+            <li><span class="feature-check included"></span> "Near Me" geolocation</li>
           </ul>
           <button class="tier-cta primary" onclick="selectTier('pro')">Upgrade to Pro</button>
         </div>
         
         <!-- Enterprise Tier -->
-        <div class="pricing-card" data-tier="enterprise">
+        <div class="pricing-card enterprise" data-tier="enterprise">
           <div class="tier-icon enterprise">🏢</div>
           <h3 class="tier-name">Enterprise</h3>
           <div class="tier-price">
@@ -711,17 +1225,17 @@
           </div>
           <p class="tier-description">For teams, institutions, and commercial applications</p>
           <ul class="feature-list">
-            <li><span class="feature-check included">✓</span> Everything in Pro</li>
-            <li><span class="feature-check included">✓</span> Unlimited API requests</li>
-            <li><span class="feature-check included">✓</span> No rate limits</li>
-            <li><span class="feature-check included">✓</span> White-label embed options</li>
-            <li><span class="feature-check included">✓</span> Dedicated API endpoints</li>
-            <li><span class="feature-check included">✓</span> SLA & uptime guarantee</li>
-            <li><span class="feature-check included">✓</span> Custom data integrations</li>
-            <li><span class="feature-check included">✓</span> Team accounts (5 seats)</li>
-            <li><span class="feature-check included">✓</span> SSO/SAML authentication</li>
-            <li><span class="feature-check included">✓</span> Invoice billing</li>
-            <li><span class="feature-check included">✓</span> Direct data access</li>
+            <li><span class="feature-check included"></span> Everything in Pro</li>
+            <li><span class="feature-check included"></span> Unlimited API requests</li>
+            <li><span class="feature-check included"></span> No rate limits</li>
+            <li><span class="feature-check included"></span> White-label embed options</li>
+            <li><span class="feature-check included"></span> Dedicated API endpoints</li>
+            <li><span class="feature-check included"></span> SLA &amp; uptime guarantee</li>
+            <li><span class="feature-check included"></span> Custom data integrations</li>
+            <li><span class="feature-check included"></span> Team accounts (5 seats)</li>
+            <li><span class="feature-check included"></span> SSO/SAML authentication</li>
+            <li><span class="feature-check included"></span> Invoice billing</li>
+            <li><span class="feature-check included"></span> Direct data access</li>
           </ul>
           <button class="tier-cta outline" onclick="selectTier('enterprise')">Contact Sales</button>
         </div>
@@ -803,7 +1317,7 @@
               <td><span class="check-icon">✓</span></td>
             </tr>
             <tr>
-              <td>SLA & Uptime Guarantee</td>
+              <td>SLA &amp; Uptime Guarantee</td>
               <td><span class="cross-icon">✗</span></td>
               <td><span class="cross-icon">✗</span></td>
               <td><span class="check-icon">✓</span></td>
@@ -839,7 +1353,7 @@
     
     <!-- Benefits Deep Dive -->
     <section class="benefits-section">
-      <h2 class="comparison-title">Why Upgrade?</h2>
+      <h2 class="benefits-title">Why Upgrade?</h2>
       <div class="benefits-grid">
         <div class="benefit-card">
           <div class="benefit-icon">📊</div>
@@ -899,7 +1413,7 @@
       <div class="faq-item" onclick="toggleFAQ(this)">
         <button class="faq-question">
           Can I cancel anytime?
-          <span class="faq-icon">▼</span>
+          <span class="faq-icon"></span>
         </button>
         <div class="faq-answer">
           <p>Yes, you can cancel your subscription at any time. You'll retain access until the end of your billing period. No questions asked.</p>
@@ -909,7 +1423,7 @@
       <div class="faq-item" onclick="toggleFAQ(this)">
         <button class="faq-question">
           Is there a free trial?
-          <span class="faq-icon">▼</span>
+          <span class="faq-icon"></span>
         </button>
         <div class="faq-answer">
           <p>We offer a 14-day money-back guarantee on Pro and Enterprise plans. If you're not satisfied, contact us for a full refund.</p>
@@ -919,7 +1433,7 @@
       <div class="faq-item" onclick="toggleFAQ(this)">
         <button class="faq-question">
           Can I upgrade/downgrade later?
-          <span class="faq-icon">▼</span>
+          <span class="faq-icon"></span>
         </button>
         <div class="faq-answer">
           <p>Absolutely. Changes take effect immediately. Upgrades are prorated; downgrades apply at the next billing cycle.</p>
@@ -929,7 +1443,7 @@
       <div class="faq-item" onclick="toggleFAQ(this)">
         <button class="faq-question">
           What payment methods do you accept?
-          <span class="faq-icon">▼</span>
+          <span class="faq-icon"></span>
         </button>
         <div class="faq-answer">
           <p>Credit/debit cards (Stripe), PayPal, and for Enterprise: wire transfer, ACH, and invoice billing (Net 30).</p>
@@ -939,7 +1453,7 @@
       <div class="faq-item" onclick="toggleFAQ(this)">
         <button class="faq-question">
           Is the data licensed for commercial use?
-          <span class="faq-icon">▼</span>
+          <span class="faq-icon"></span>
         </button>
         <div class="faq-answer">
           <p>Yes. The wreck data is public domain. Premium tiers provide enhanced access, exports, and API reliability — not different data rights.</p>
@@ -949,7 +1463,7 @@
       <div class="faq-item" onclick="toggleFAQ(this)">
         <button class="faq-question">
           Do you offer educational/non-profit discounts?
-          <span class="faq-icon">▼</span>
+          <span class="faq-icon"></span>
         </button>
         <div class="faq-answer">
           <p>Yes! Verified students, educators, and non-profits get 50% off Pro. Contact us with your .edu or org email for a discount code.</p>
@@ -959,7 +1473,7 @@
     
     <!-- Testimonials -->
     <section class="testimonials-section">
-      <h2 class="comparison-title">Trusted by Researchers Worldwide</h2>
+      <h2 class="testimonials-title">Trusted by Researchers Worldwide</h2>
       <div class="testimonials-grid">
         <div class="testimonial-card">
           <div class="testimonial-stars">★★★★★</div>
@@ -1002,8 +1516,8 @@
       <h2 class="cta-title">Ready to Explore Deeper?</h2>
       <p class="cta-text">Join 2,400+ maritime researchers, authors, and enthusiasts who trust Wreckship Premium for their work.</p>
       <div class="cta-buttons">
-        <button class="tier-cta primary" onclick="selectTier('pro')" style="padding: 1rem 2.5rem; font-size: 1.1rem;">Start Pro Free Trial</button>
-        <button class="tier-cta outline" onclick="selectTier('enterprise')" style="padding: 1rem 2.5rem; font-size: 1.1rem;">Contact Sales</button>
+        <button class="cta-btn primary" onclick="selectTier('pro')">Start Pro Free Trial</button>
+        <button class="cta-btn outline" onclick="selectTier('enterprise')">Contact Sales</button>
       </div>
     </section>
   </main>
@@ -1044,7 +1558,7 @@
     // Tier selection
     function selectTier(tier) {
       if (tier === 'free') {
-        alert('You\'re already on the Free plan!');
+        showToast('You\'re already on the Free plan!');
         return;
       }
       
@@ -1066,6 +1580,43 @@
       item.classList.toggle('open');
     }
     
+    // Toast notification
+    function showToast(message) {
+      const existing = document.querySelector('.share-toast');
+      if (existing) existing.remove();
+      
+      const toast = document.createElement('div');
+      toast.className = 'share-toast';
+      toast.textContent = message;
+      toast.style.cssText = `
+        position: fixed;
+        bottom: 2rem;
+        left: 50%;
+        transform: translateX(-50%) translateY(100px);
+        background: var(--panel-solid);
+        color: var(--text);
+        padding: 1rem 1.5rem;
+        border-radius: 8px;
+        border: 1px solid var(--panel-border);
+        box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        z-index: 10000;
+        transition: transform 0.3s ease;
+        font-family: var(--font-display);
+        font-weight: 600;
+      `;
+      
+      document.body.appendChild(toast);
+      
+      requestAnimationFrame(() => {
+        toast.style.transform = 'translateX(-50%) translateY(0)';
+      });
+      
+      setTimeout(() => {
+        toast.style.transform = 'translateX(-50%) translateY(100px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 3000);
+    }
+    
     // Initialize
     document.addEventListener('DOMContentLoaded', () => {
       updatePrices();
@@ -1077,6 +1628,21 @@
             item.classList.remove('open');
           });
         }
+      });
+      
+      // Intersection observer for scroll animations
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.style.animationPlayState = 'running';
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1, rootMargin: '50px' });
+      
+      document.querySelectorAll('.benefit-card, .testimonial-card, .pricing-card').forEach(card => {
+        card.style.animationPlayState = 'paused';
+        observer.observe(card);
       });
     });
   </script>
