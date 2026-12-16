@@ -1724,8 +1724,8 @@
     </div>
   </div>
 
-  <script defer src="data/incidents.js"></script>
-  <script defer src="emodnet_data.js"></script>
+  <script src="data/incidents.js"></script>
+  <script src="emodnet_data.js"></script>
   <script>
     // ✅ 100x Growth Strategy: Lazy-load emodnet data chunks for programmatic pages
     (function() {
@@ -1741,7 +1741,7 @@
     })();
   </script>
 
-  <script defer src="assets/on-this-day.js"></script>
+  <script src="assets/on-this-day.js"></script>
   <script>
     (function () {
       "use strict";
@@ -3436,6 +3436,11 @@
       /* ============================= BOOT ============================= */
       function boot() {
         // App Shell is already visible. Now we start the worker.
+        const incidentData = INCIDENTS || [];
+        const emodnetData = (typeof EMODNET_INCIDENTS !== 'undefined' && EMODNET_INCIDENTS) ? EMODNET_INCIDENTS : [];
+        
+        console.log("boot(): INCIDENTS:", incidentData.length, "EMODNET_INCIDENTS:", emodnetData.length);
+        
         const worker = new Worker('worker.js');
         worker.onmessage = function (e) {
           ALL_INCIDENTS = e.data.ALL_INCIDENTS;
@@ -3443,10 +3448,13 @@
           finishBoot();
         };
         worker.postMessage({
-          INCIDENTS: INCIDENTS,
-          EMODNET_INCIDENTS: typeof EMODNET_INCIDENTS !== 'undefined' ? EMODNET_INCIDENTS : []
+          INCIDENTS: incidentData,
+          EMODNET_INCIDENTS: emodnetData
         });
       }
+
+      // Start boot immediately after defining the function
+      boot();
 
       function normalizeWreckKey(value) {
         return String(value || '')
@@ -3510,12 +3518,6 @@
           openWreckFromUrl();
         };
         document.body.appendChild(script);
-      }
-
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', () => { setTimeout(boot, 100); });
-      } else {
-        setTimeout(boot, 100);
       }
 
     })();
