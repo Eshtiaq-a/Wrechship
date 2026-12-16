@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Compare Shipwrecks - Wreckship</title>
+  <meta name="description" content="Compare two shipwrecks side by side. Analyze casualties, dates, locations, and categories with visual charts and detailed statistics.">
+  <link rel="canonical" href="https://www.wreckship.me/compare/">
+  <meta name="robots" content="index,follow">
+  
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Wreckship">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://www.wreckship.me/compare/">
+  <meta property="og:title" content="Compare Shipwrecks Side by Side">
+  <meta property="og:description" content="Compare any two shipwrecks with detailed statistics and visual charts.">
+  <meta property="og:image" content="https://www.wreckship.me/favicon.png">
+  
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Compare Shipwrecks - Wreckship">
+  <meta name="twitter:description" content="Compare any two shipwrecks side by side.">
+  <meta name="twitter:image" content="https://www.wreckship.me/favicon.png">
+  
+  <link rel="icon" href="/favicon.png">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/pages.css">
+  <style>
+    :root {
+      --compare-a: #2dd4bf;
+      --compare-b: #a78bfa;
+    }
+    
+    .compare-hero {
+      text-align: center;
+      padding: 2rem 1rem;
+    }
+    
+    .compare-title {
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+      background: linear-gradient(90deg, var(--compare-a), var(--compare-b));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .compare-subtitle {
+      font-size: 1.1rem;
+      color: var(--text-dim);
+      margin-bottom: 2rem;
+    }
+    
+    .wreck-selectors {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      max-width: 900px;
+      margin: 0 auto 2rem;
+    }
+    
+    @media (max-width: 768px) {
+      .wreck-selectors {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    .wreck-selector {
+      background: var(--panel-solid);
+      border: 2px solid var(--panel-border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      position: relative;
+    }
+    
+    .wreck-selector.a { border-color: var(--compare-a); }
+    .wreck-selector.b { border-color: var(--compare-b); }
+    
+    .selector-label {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    
+    .selector-badge {
+      padding: 0.25rem 0.75rem;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+    
+    .selector-badge.a { background: var(--compare-a); color: #000; }
+    .selector-badge.b { background: var(--compare-b); color: #000; }
+    
+    .search-input {
+      width: 100%;
+      padding: 0.875rem 1rem;
+      border: 1px solid var(--panel-border);
+      border-radius: 8px;
+      background: var(--panel-bg);
+      color: var(--text);
+      font-size: 1rem;
+      font-family: inherit;
+    }
+    
+    .search-input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+    
+    .search-results {
+      max-height: 200px;
+      overflow-y: auto;
+      margin-top: 0.5rem;
+      background: var(--panel-bg);
+      border-radius: 8px;
+      border: 1px solid var(--panel-border);
+      display: none;
+    }
+    
+    .search-results.show {
+      display: block;
+    }
+    
+    .search-result-item {
+      padding: 0.75rem 1rem;
+      cursor: pointer;
+      border-bottom: 1px solid var(--panel-border);
+      transition: background 0.15s;
+    }
+    
+    .search-result-item:last-child {
+      border-bottom: none;
+    }
+    
+    .search-result-item:hover {
+      background: var(--panel-solid);
+    }
+    
+    .search-result-name {
+      font-weight: 600;
+    }
+    
+    .search-result-meta {
+      font-size: 0.8rem;
+      color: var(--text-dim);
+      margin-top: 0.25rem;
+    }
+    
+    .selected-wreck {
+      display: none;
+    }
+    
+    .selected-wreck.show {
+      display: block;
+    }
+    
+    .selected-wreck-info {
+      padding: 1rem;
+      background: var(--panel-bg);
+      border-radius: 8px;
+      border: 1px solid var(--panel-border);
+    }
+    
+    .selected-wreck-name {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+    }
+    
+    .selected-wreck-meta {
+      font-size: 0.85rem;
+      color: var(--text-dim);
+    }
+    
+    .clear-btn {
+      margin-top: 0.75rem;
+      padding: 0.5rem 1rem;
+      background: transparent;
+      border: 1px solid var(--panel-border);
+      border-radius: 6px;
+      color: var(--text-dim);
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+    
+    .clear-btn:hover {
+      border-color: #e8734a;
+      color: #e8734a;
+    }
+    
+    .compare-trigger {
+      text-align: center;
+      margin: 2rem 0;
+    }
+    
+    .compare-btn {
+      padding: 1rem 3rem;
+      background: linear-gradient(90deg, var(--compare-a), var(--compare-b));
+      color: #000;
+      border: none;
+      border-radius: 8px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    
+    .compare-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+    
+    .compare-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(45, 212, 191, 0.4);
+    }
+    
+    .comparison-section {
+      display: none;
+    }
+    
+    .comparison-section.show {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .comparison-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    @media (max-width: 900px) {
+      .comparison-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    .wreck-panel {
+      background: var(--panel-solid);
+      border-radius: 12px;
+      border: 2px solid var(--panel-border);
+      overflow: hidden;
+    }
+    
+    .wreck-panel.a { border-color: var(--compare-a); }
+    .wreck-panel.b { border-color: var(--compare-b); }
+    
+    .panel-header {
+      padding: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    
+    .panel-header.a { background: linear-gradient(135deg, var(--compare-a)20, transparent); }
+    .panel-header.b { background: linear-gradient(135deg, var(--compare-b)20, transparent); }
+    
+    .panel-badge {
+      padding: 0.35rem 1rem;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    
+    .panel-badge.a { background: var(--compare-a); color: #000; }
+    .panel-badge.b { background: var(--compare-b); color: #000; }
+    
+    .panel-name {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      flex: 1;
+    }
+    
+    .panel-body {
+      padding: 1.5rem;
+    }
+    
+    .stat-row {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 1rem;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--panel-border);
+      align-items: center;
+    }
+    
+    .stat-row:last-child {
+      border-bottom: none;
+    }
+    
+    .stat-label {
+      font-size: 0.85rem;
+      color: var(--text-dim);
+      font-weight: 500;
+    }
+    
+    .stat-value {
+      font-family: var(--font-mono);
+      font-size: 1rem;
+      font-weight: 600;
+    }
+    
+    .stat-value.highlight {
+      color: var(--ferry);
+    }
+    
+    .charts-section {
+      margin-top: 2rem;
+      max-width: 1200px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    
+    .chart-container {
+      background: var(--panel-solid);
+      border: 1px solid var(--panel-border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    
+    .chart-title {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+    
+    .bar-chart {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    
+    .bar-row {
+      display: grid;
+      grid-template-columns: 140px 1fr 1fr;
+      gap: 1rem;
+      align-items: center;
+    }
+    
+    .bar-label {
+      font-size: 0.85rem;
+      color: var(--text-dim);
+    }
+    
+    .bar-wrapper {
+      position: relative;
+      height: 32px;
+      background: var(--panel-bg);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    
+    .bar {
+      height: 100%;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      padding-right: 1rem;
+      justify-content: flex-end;
+      transition: width 0.8s ease-out;
+    }
+    
+    .bar.a { background: linear-gradient(90deg, var(--compare-a), #14b8a6); }
+    .bar.b { background: linear-gradient(90deg, var(--compare-b), #8b5cf6); }
+    
+    .bar-value {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #000;
+      text-shadow: 0 0 4px rgba(255,255,255,0.8);
+    }
+    
+    .difference-badge {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      margin-left: 1rem;
+    }
+    
+    .diff-higher { background: #e8734a20; color: #e8734a; }
+    .diff-lower { background: #2dd4bf20; color: #2dd4bf; }
+    .diff-equal { background: var(--panel-border); color: var(--text-dim); }
+    
+    .category-comparison {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    
+    .category-card {
+      background: var(--panel-solid);
+      border: 1px solid var(--panel-border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      text-align: center;
+    }
+    
+    .category-card.winner {
+      border-color: var(--ferry);
+      box-shadow: 0 0 0 2px var(--ferry)30;
+    }
+    
+    .category-name {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+    }
+    
+    .category-value {
+      font-family: var(--font-mono);
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--ferry);
+    }
+    
+    .category-winner-badge {
+      display: inline-block;
+      margin-top: 0.5rem;
+      padding: 0.25rem 0.75rem;
+      background: var(--ferry);
+      color: #000;
+      border-radius: 20px;
+      font-size: 0.7rem;
+      font-weight: 700;
+    }
+    
+    .narrative-section {
+      margin-top: 2rem;
+      max-width: 900px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    
+    .narrative-card {
+      background: var(--panel-solid);
+      border: 1px solid var(--panel-border);
+      border-radius: 12px;
+      padding: 2rem;
+    }
+    
+    .narrative-title {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+    
+    .narrative-text {
+      line-height: 1.7;
+      color: var(--text);
+    }
+    
+    .share-actions {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-top: 2rem;
+      flex-wrap: wrap;
+    }
+    
+    .share-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.5rem;
+      border: 1px solid var(--panel-border);
+      border-radius: 8px;
+      background: var(--panel-solid);
+      color: var(--text);
+      font-family: var(--font-display);
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    
+    .share-btn:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+    
+    .share-btn.twitter { border-color: #1da1f2; color: #1da1f2; }
+    .share-btn.twitter:hover { background: #1da1f2; color: #fff; }
+    
+    .share-btn.linkedin { border-color: #0077b5; color: #0077b5; }
+    .share-btn.linkedin:hover { background: #0077b5; color: #fff; }
+    
+    .empty-state {
+      text-align: center;
+      padding: 4rem 1rem;
+      color: var(--text-dim);
+    }
+    
+    .empty-state-icon {
+      font-size: 4rem;
+      margin-bottom: 1rem;
+      opacity: 0.3;
+    }
+    
+    .empty-state-title {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+      color: var(--text);
+    }
+  </style>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+  
+  <header class="site-header">
+    <a href="/" class="brand"><span class="dot"></span>WRECKSHIP</a>
+    <nav><a href="/">Map</a> <a href="/wrecks/">Wrecks</a></nav>
+  </header>
+  
+  <main id="main" class="page-container">
+    <section class="compare-hero">
+      <h1 class="compare-title">Compare Shipwrecks</h1>
+      <p class="compare-subtitle">Select two shipwrecks to compare side by side with detailed statistics and visual charts</p>
+    </section>
+    
+    <div class="wreck-selectors">
+      <!-- Selector A -->
+      <div class="wreck-selector a" id="selectorA">
+        <div class="selector-label">
+          <span class="selector-badge a">Wreck A</span>
+          Select first shipwreck
+        </div>
+        <input type="text" class="search-input" id="searchA" placeholder="Search by name, year, or location..." autocomplete="off">
+        <div class="search-results" id="resultsA"></div>
+        <div class="selected-wreck" id="selectedA">
+          <div class="selected-wreck-info">
+            <div class="selected-wreck-name" id="selectedNameA"></div>
+            <div class="selected-wreck-meta" id="selectedMetaA"></div>
+            <button class="clear-btn" onclick="clearSelection('A')">Clear selection</button>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Selector B -->
+      <div class="wreck-selector b" id="selectorB">
+        <div class="selector-label">
+          <span class="selector-badge b">Wreck B</span>
+          Select second shipwreck
+        </div>
+        <input type="text" class="search-input" id="searchB" placeholder="Search by name, year, or location..." autocomplete="off">
+        <div class="search-results" id="resultsB"></div>
+        <div class="selected-wreck" id="selectedB">
+          <div class="selected-wreck-info">
+            <div class="selected-wreck-name" id="selectedNameB"></div>
+            <div class="selected-wreck-meta" id="selectedMetaB"></div>
+            <button class="clear-btn" onclick="clearSelection('B')">Clear selection</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="compare-trigger">
+      <button class="compare-btn" id="compareBtn" onclick="runComparison()" disabled>
+        Compare Wrecks
+      </button>
+    </div>
+    
+    <!-- Comparison Results -->
+    <section class="comparison-section" id="comparisonSection">
+      <!-- Side-by-side panels -->
+      <div class="comparison-grid">
+        <div class="wreck-panel a" id="panelA"></div>
+        <div class="wreck-panel b" id="panelB"></div>
+      </div>
+      
+      <!-- Charts -->
+      <div class="charts-section">
+        <div class="chart-container">
+          <h3 class="chart-title">Casualties Comparison</h3>
+          <div class="bar-chart" id="casualtiesChart"></div>
+        </div>
+        
+        <div class="chart-container">
+          <h3 class="chart-title">Year Comparison</h3>
+          <div class="bar-chart" id="yearChart"></div>
+        </div>
+        
+        <div class="chart-container">
+          <h3 class="chart-title">Key Statistics</h3>
+          <div class="category-comparison" id="categoryComparison"></div>
+        </div>
+      </div>
+      
+      <!-- Narrative -->
+      <div class="narrative-section">
+        <div class="narrative-card">
+          <h3 class="narrative-title">Comparative Analysis</h3>
+          <div class="narrative-text" id="narrativeText"></div>
+        </div>
+      </div>
+      
+      <!-- Share Actions -->
+      <div class="share-actions">
+        <button class="share-btn twitter" onclick="shareTwitter()">
+          🐦 Share on X
+        </button>
+        <button class="share-btn linkedin" onclick="shareLinkedIn()">
+          💼 Share on LinkedIn
+        </button>
+        <button class="share-btn" onclick="shareNative()">
+          🔗 Copy Link
+        </button>
+      </div>
+    </section>
+    
+    <!-- Empty State -->
+    <div class="empty-state" id="emptyState">
+      <div class="empty-state-icon">⚓</div>
+      <h2 class="empty-state-title">Select two shipwrecks to compare</h2>
+      <p>Search for wrecks by name, year, or location in the selectors above</p>
+    </div>
+  </main>
+  
+  <footer style="text-align: center; padding: 2rem; color: var(--text-dim); font-size: 0.9rem;">
+    <p>&copy; 2026 Wreckship | Maritime Disaster Database</p>
+    <p style="margin-top: 0.5rem;">
+      <a href="/about/" style="color: var(--accent);">About</a> · 
+      <a href="/contact/">Contact</a> · 
+      <a href="/privacy/">Privacy</a> · 
+      <a href="/api/">API</a>
+    </p>
+  </footer>
+
+  <script>
+    // State
+    let wrecksData = null;
+    let selectedA = null;
+    let selectedB = null;
+    
+    // Category colors
+    const CATEGORY_COLORS = {
+      military: '#e8734a',
+      ferry: '#2dd4bf',
+      submarine: '#a78bfa',
+      cargo: '#e3b23c',
+      enviro: '#c98b4a',
+      submersible: '#7c5cbf',
+      other: '#6b9080'
+    };
+    
+    const CATEGORY_LABELS = {
+      military: 'MILITARY',
+      ferry: 'FERRY/PASSENGER',
+      submarine: 'SUBMARINE',
+      cargo: 'CARGO',
+      enviro: 'ENVIRONMENTAL',
+      submersible: 'SUBMERSIBLE',
+      other: 'OTHER'
+    };
+    
+    // DOM Elements
+    const searchA = document.getElementById('searchA');
+    const searchB = document.getElementById('searchB');
+    const resultsA = document.getElementById('resultsA');
+    const resultsB = document.getElementById('resultsB');
+    const selectedAEl = document.getElementById('selectedA');
+    const selectedBEl = document.getElementById('selectedB');
+    const selectedNameA = document.getElementById('selectedNameA');
+    const selectedNameB = document.getElementById('selectedNameB');
+    const selectedMetaA = document.getElementById('selectedMetaA');
+    const selectedMetaB = document.getElementById('selectedMetaB');
+    const compareBtn = document.getElementById('compareBtn');
+    const comparisonSection = document.getElementById('comparisonSection');
+    const emptyState = document.getElementById('emptyState');
+    const panelA = document.getElementById('panelA');
+    const panelB = document.getElementById('panelB');
+    const casualtiesChart = document.getElementById('casualtiesChart');
+    const yearChart = document.getElementById('yearChart');
+    const categoryComparison = document.getElementById('categoryComparison');
+    const narrativeText = document.getElementById('narrativeText');
+    
+    // Debounce timers
+    let debounceA = null;
+    let debounceB = null;
+    
+    // Initialize
+    document.addEventListener('DOMContentLoaded', async () => {
+      await loadWrecksData();
+      setupEventListeners();
+      checkUrlParams();
+    });
+    
+    async function loadWrecksData() {
+      try {
+        const response = await fetch('/data/wrecks_combined.json');
+        if (response.ok) {
+          wrecksData = await response.json();
+          console.log(`Loaded ${wrecksData.length} wrecks for comparison`);
+        }
+      } catch (e) {
+        console.warn('Could not load wrecks data:', e);
+      }
+    }
+    
+    function setupEventListeners() {
+      // Search A
+      searchA.addEventListener('input', (e) => {
+        clearTimeout(debounceA);
+        debounceA = setTimeout(() => performSearch(e.target.value, 'A'), 150);
+      });
+      
+      searchA.addEventListener('focus', () => {
+        if (searchA.value.trim()) performSearch(searchA.value, 'A');
+      });
+      
+      // Search B
+      searchB.addEventListener('input', (e) => {
+        clearTimeout(debounceB);
+        debounceB = setTimeout(() => performSearch(e.target.value, 'B'), 150);
+      });
+      
+      searchB.addEventListener('focus', () => {
+        if (searchB.value.trim()) performSearch(searchB.value, 'B');
+      });
+      
+      // Click outside to close results
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('#selectorA')) {
+          resultsA.classList.remove('show');
+        }
+        if (!e.target.closest('#selectorB')) {
+          resultsB.classList.remove('show');
+        }
+      });
+    }
+    
+    function performSearch(query, selector) {
+      const resultsEl = selector === 'A' ? resultsA : resultsB;
+      const searchEl = selector === 'A' ? searchA : searchB;
+      
+      if (!query.trim() || !wrecksData) {
+        resultsEl.classList.remove('show');
+        return;
+      }
+      
+      const q = query.toLowerCase().trim();
+      const matches = wrecksData
+        .filter(w => {
+          const name = (w.name || '').toLowerCase();
+          const sea = (w.sea || '').toLowerCase();
+          const year = String(w.date).substring(0, 4);
+          return name.includes(q) || sea.includes(q) || year === q;
+        })
+        .slice(0, 10);
+      
+      if (matches.length === 0) {
+        resultsEl.innerHTML = '<div style="padding: 1rem; color: var(--text-dim);">No wrecks found</div>';
+        resultsEl.classList.add('show');
+        return;
+      }
+      
+      resultsEl.innerHTML = matches.map(w => `
+        <div class="search-result-item" onclick="selectWreck(${JSON.stringify(w).replace(/"/g, '&quot;')}, '${selector}')">
+          <div class="search-result-name">${escapeHtml(w.name)}</div>
+          <div class="search-result-meta">
+            ${String(w.date).substring(0, 4) || '?'} • ${escapeHtml(w.sea || 'Unknown')} • ${formatDeaths(w.deaths)} casualties
+          </div>
+        </div>
+      `).join('');
+      resultsEl.classList.add('show');
+    }
+    
+    function selectWreck(wreck, selector) {
+      if (selector === 'A') {
+        selectedA = wreck;
+        selectedNameA.textContent = wreck.name;
+        selectedMetaA.textContent = `${String(wreck.date).substring(0, 4) || '?'} • ${wreck.sea || 'Unknown'} • ${formatDeaths(wreck.deaths)} casualties`;
+        searchA.value = '';
+        resultsA.classList.remove('show');
+        selectedAEl.classList.add('show');
+      } else {
+        selectedB = wreck;
+        selectedNameB.textContent = wreck.name;
+        selectedMetaB.textContent = `${String(wreck.date).substring(0, 4) || '?'} • ${wreck.sea || 'Unknown'} • ${formatDeaths(wreck.deaths)} casualties`;
+        searchB.value = '';
+        resultsB.classList.remove('show');
+        selectedBEl.classList.add('show');
+      }
+      updateCompareButton();
+    }
+    
+    function clearSelection(selector) {
+      if (selector === 'A') {
+        selectedA = null;
+        selectedAEl.classList.remove('show');
+        searchA.value = '';
+      } else {
+        selectedB = null;
+        selectedBEl.classList.remove('show');
+        searchB.value = '';
+      }
+      updateCompareButton();
+    }
+    
+    function updateCompareButton() {
+      compareBtn.disabled = !(selectedA && selectedB);
+    }
+    
+    function runComparison() {
+      if (!selectedA || !selectedB) return;
+      
+      emptyState.style.display = 'none';
+      comparisonSection.classList.add('show');
+      
+      renderPanels();
+      renderCharts();
+      renderNarrative();
+      updateURL();
+    }
+    
+    function renderPanels() {
+      panelA.innerHTML = createPanelHTML(selectedA, 'A');
+      panelB.innerHTML = createPanelHTML(selectedB, 'B');
+    }
+    
+    function createPanelHTML(wreck, selector) {
+      const cls = wreck.cls || 'other';
+      const color = CATEGORY_COLORS[cls] || CATEGORY_COLORS.other;
+      const label = CATEGORY_LABELS[cls] || 'OTHER';
+      const year = String(wreck.date).substring(0, 4) || '?';
+      const deaths = wreck.deaths || 'Unknown';
+      const sea = wreck.sea || 'Unknown location';
+      const desc = wreck.desc || 'No description available.';
+      const precision = wreck.precision || 'unknown';
+      const slug = slugify(wreck.name);
+      
+      return `
+        <div class="panel-header ${selector}">
+          <span class="panel-badge ${selector}">${label}</span>
+          <h2 class="panel-name"><a href="/wreck/${slug}/" style="color: inherit; text-decoration: none;">${escapeHtml(wreck.name)}</a></h2>
+        </div>
+        <div class="panel-body">
+          <div class="stat-row">
+            <span class="stat-label">Date</span>
+            <span class="stat-value">${formatDate(wreck.date)}</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">Year</span>
+            <span class="stat-value">${year}</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">Casualties</span>
+            <span class="stat-value highlight">${formatDeaths(deaths)}</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">Location</span>
+            <span class="stat-value">${escapeHtml(sea)}</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">Coordinates</span>
+            <span class="stat-value">${wreck.lat?.toFixed(4) || '?'}, ${wreck.lon?.toFixed(4) || '?'}</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">Precision</span>
+            <span class="stat-value">${precision}</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">Category</span>
+            <span class="stat-value" style="color: ${color};">${label}</span>
+          </div>
+          <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--panel-border);">
+            <strong>Description</strong>
+            <p style="margin-top: 0.5rem; line-height: 1.6; color: var(--text-dim);">${escapeHtml(desc)}</p>
+          </div>
+          ${wreck.src && wreck.src.length ? `
+            <div style="margin-top: 1rem;">
+              <strong>Sources</strong>
+              <ul style="margin-top: 0.5rem; padding-left: 1.5rem; font-size: 0.85rem; color: var(--text-dim);">
+                ${wreck.src.map(s => `<li><a href="${escapeHtml(s)}" target="_blank" rel="noopener" style="color: var(--accent);">${escapeHtml(s)}</a></li>`).join('')}
+              </ul>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+    
+    function renderCharts() {
+      // Casualties chart
+      const deathsA = parseDeaths(selectedA.deaths);
+      const deathsB = parseDeaths(selectedB.deaths);
+      const maxDeaths = Math.max(deathsA, deathsB, 1);
+      
+      casualtiesChart.innerHTML = `
+        <div class="bar-row">
+          <span class="bar-label">Wreck A</span>
+          <div class="bar-wrapper">
+            <div class="bar a" style="width: ${(deathsA / maxDeaths) * 100}%"><span class="bar-value">${formatDeaths(selectedA.deaths)}</span></div>
+          </div>
+          <div class="bar-wrapper">
+            <div class="bar b" style="width: ${(deathsB / maxDeaths) * 100}%"><span class="bar-value">${formatDeaths(selectedB.deaths)}</span></div>
+          </div>
+          ${deathsA > deathsB ? '<span class="difference-badge diff-higher">A higher</span>' : deathsB > deathsA ? '<span class="difference-badge diff-higher">B higher</span>' : '<span class="difference-badge diff-equal">Equal</span>'}
+        </div>
+      `;
+      
+      // Year chart
+      const yearA = parseInt(String(selectedA.date).substring(0, 4)) || 0;
+      const yearB = parseInt(String(selectedB.date).substring(0, 4)) || 0;
+      const minYear = Math.min(yearA, yearB, 1900);
+      const maxYear = Math.max(yearA, yearB, 2025);
+      const yearRange = maxYear - minYear || 1;
+      
+      yearChart.innerHTML = `
+        <div class="bar-row">
+          <span class="bar-label">Wreck A</span>
+          <div class="bar-wrapper">
+            <div class="bar a" style="width: ${((yearA - minYear) / yearRange) * 100}%"><span class="bar-value">${yearA || '?'}</span></div>
+          </div>
+          <div class="bar-wrapper">
+            <div class="bar b" style="width: ${((yearB - minYear) / yearRange) * 100}%"><span class="bar-value">${yearB || '?'}</span></div>
+          </div>
+          ${yearA > yearB ? '<span class="difference-badge diff-higher">A later</span>' : yearB > yearA ? '<span class="difference-badge diff-higher">B later</span>' : '<span class="difference-badge diff-equal">Same year</span>'}
+        </div>
+      `;
+      
+      // Category comparison
+      const stats = [
+        { label: 'Casualties', a: deathsA, b: deathsB, higherIsWorse: true },
+        { label: 'Year', a: yearA, b: yearB, higherIsWorse: false },
+        { label: 'Latitude', a: Math.abs(selectedA.lat || 0), b: Math.abs(selectedB.lat || 0), higherIsWorse: false },
+      ];
+      
+      categoryComparison.innerHTML = stats.map(stat => {
+        const aWins = stat.higherIsWorse ? stat.a > stat.b : stat.a < stat.b;
+        const bWins = stat.higherIsWorse ? stat.b > stat.a : stat.b < stat.a;
+        const equal = stat.a === stat.b;
+        
+        return `
+          <div class="category-card ${aWins && !equal ? 'winner' : ''}">
+            <div class="category-name">${stat.label} (A)</div>
+            <div class="category-value">${formatStatValue(stat.label, stat.a)}</div>
+            ${aWins && !equal ? '<span class="category-winner-badge">Lower</span>' : ''}
+          </div>
+          <div class="category-card ${bWins && !equal ? 'winner' : ''}">
+            <div class="category-name">${stat.label} (B)</div>
+            <div class="category-value">${formatStatValue(stat.label, stat.b)}</div>
+            ${bWins && !equal ? '<span class="category-winner-badge">Lower</span>' : ''}
+          </div>
+        `;
+      }).join('');
+    }
+    
+    function renderNarrative() {
+      const nameA = selectedA.name;
+      const nameB = selectedB.name;
+      const yearA = String(selectedA.date).substring(0, 4) || 'unknown year';
+      const yearB = String(selectedB.date).substring(0, 4) || 'unknown year';
+      const deathsA = formatDeaths(selectedA.deaths);
+      const deathsB = formatDeaths(selectedB.deaths);
+      const seaA = selectedA.sea || 'unknown waters';
+      const seaB = selectedB.sea || 'unknown waters';
+      const clsA = CATEGORY_LABELS[selectedA.cls] || 'other';
+      const clsB = CATEGORY_LABELS[selectedB.cls] || 'other';
+      const deathsNumA = parseDeaths(selectedA.deaths);
+      const deathsNumB = parseDeaths(selectedB.deaths);
+      
+      let narrative = '';
+      
+      if (deathsNumA > deathsNumB && deathsNumA > 0) {
+        const ratio = deathsNumB > 0 ? (deathsNumA / deathsNumB).toFixed(1) : 'many times';
+        narrative += `<p><strong>${nameA}</strong> (${yearA}) was significantly deadlier than <strong>${nameB}</strong> (${yearB}), with ${deathsA} casualties compared to ${deathsB} — approximately ${ratio}x more lives lost.</p>`;
+      } else if (deathsNumB > deathsNumA && deathsNumB > 0) {
+        const ratio = deathsNumA > 0 ? (deathsNumB / deathsNumA).toFixed(1) : 'many times';
+        narrative += `<p><strong>${nameB}</strong> (${yearB}) was significantly deadlier than <strong>${nameA}</strong> (${yearA}), with ${deathsB} casualties compared to ${deathsA} — approximately ${ratio}x more lives lost.</p>`;
+      } else if (deathsNumA === deathsNumB && deathsNumA > 0) {
+        narrative += `<p>Both <strong>${nameA}</strong> and <strong>${nameB}</strong> resulted in similar casualty counts (${deathsA}), making them comparable in terms of human toll.</p>`;
+      } else {
+        narrative += `<p>Casualty data for one or both wrecks is unknown or uncertain, preventing direct comparison of human toll.</p>`;
+      }
+      
+      if (yearA !== yearB) {
+        const diff = Math.abs(parseInt(yearA) - parseInt(yearB));
+        narrative += `<p>These disasters occurred ${diff} years apart — ${nameA} in ${yearA} and ${nameB} in ${yearB}.</p>`;
+      } else {
+        narrative += `<p>Remarkably, both disasters occurred in the same year (${yearA}).</p>`;
+      }
+      
+      narrative += `<p>${nameA} was a ${clsA.toLowerCase()} vessel lost in ${seaA}, while ${nameB} was a ${clsB.toLowerCase()} vessel lost in ${seaB}.</p>`;
+      
+      if (selectedA.cls !== selectedB.cls) {
+        narrative += `<p>They represent different vessel categories: ${clsA} versus ${clsB}.</p>`;
+      } else {
+        narrative += `<p>Both were ${clsA.toLowerCase()} vessels.</p>`;
+      }
+      
+      const precA = selectedA.precision || 'unknown';
+      const precB = selectedB.precision || 'unknown';
+      if (precA !== precB) {
+        narrative += `<p>Location precision differs: ${nameA} has ${precA} coordinates while ${nameB} has ${precB} coordinates.</p>`;
+      }
+      
+      narrativeText.innerHTML = narrative;
+    }
+    
+    function parseDeaths(deaths) {
+      if (!deaths || deaths === 'Unknown') return 0;
+      const n = parseInt(deaths);
+      return isNaN(n) ? 0 : n;
+    }
+    
+    function formatStatValue(label, value) {
+      if (label === 'Casualties') return formatDeaths(value);
+      if (label === 'Year') return value || '?';
+      if (label === 'Latitude') return value.toFixed(2) + '°';
+      return value;
+    }
+    
+    function slugify(text) {
+      return String(text || '')
+        .toLowerCase()
+        .replace(/[^\w\s-]/g, '')
+        .replace(/[\s_-]+/g, '-')
+        .replace(/^-+|-+$/g, '');
+    }
+    
+    function escapeHtml(text) {
+      if (!text) return '';
+      return String(text)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+    
+    function formatDate(dateStr) {
+      if (!dateStr) return 'Unknown';
+      const match = String(dateStr).match(/(\d{4})[-\/](\d{1,2})[-\/](\d{1,2})/);
+      if (match) {
+        const date = new Date(match[1], match[2] - 1, match[3]);
+        return date.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+      }
+      return dateStr;
+    }
+    
+    function formatDeaths(deaths) {
+      if (!deaths || deaths === 'Unknown') return 'Unknown';
+      const n = parseInt(deaths);
+      if (isNaN(n)) return deaths;
+      return n > 999 ? (n/1000).toFixed(1) + 'k' : n.toLocaleString();
+    }
+    
+    function updateURL() {
+      const slugA = slugify(selectedA.name);
+      const slugB = slugify(selectedB.name);
+      const url = new URL(window.location);
+      url.searchParams.set('a', slugA);
+      url.searchParams.set('b', slugB);
+      window.history.pushState({}, '', url);
+    }
+    
+    function checkUrlParams() {
+      const params = new URLSearchParams(window.location.search);
+      const slugA = params.get('a');
+      const slugB = params.get('b');
+      
+      if (slugA && slugB && wrecksData) {
+        const findWreck = (slug) => wrecksData.find(w => slugify(w.name) === slug);
+        const wreckA = findWreck(slugA);
+        const wreckB = findWreck(slugB);
+        
+        if (wreckA && wreckB) {
+          selectWreck(wreckA, 'A');
+          selectWreck(wreckB, 'B');
+          runComparison();
+        }
+      }
+    }
+    
+    // Share functions
+    function shareTwitter() {
+      const text = `Comparing ${selectedA.name} vs ${selectedB.name} on Wreckship`;
+      const url = window.location.href;
+      window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`, '_blank');
+    }
+    
+    function shareLinkedIn() {
+      const url = window.location.href;
+      window.open(`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`, '_blank');
+    }
+    
+    function shareNative() {
+      if (navigator.share) {
+        navigator.share({
+          title: `Comparing ${selectedA.name} vs ${selectedB.name}`,
+          text: `Compare these two shipwrecks on Wreckship`,
+          url: window.location.href,
+        }).catch(console.error);
+      } else {
+        navigator.clipboard.writeText(window.location.href).then(() => {
+          alert('Link copied to clipboard!');
+        });
+      }
+    }
+  </script>
+</body>
+</html>
