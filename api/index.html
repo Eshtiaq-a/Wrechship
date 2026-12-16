@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wreckship API Documentation</title>
+  <meta name="description" content="Access the Wreckship maritime disaster database via our free API. Get wreck locations, casualties, dates, and source citations for research, apps, and visualizations.">
+  <link rel="canonical" href="https://www.wreckship.me/api/">
+  <meta name="robots" content="index,follow">
+  
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Wreckship">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://www.wreckship.me/api/">
+  <meta property="og:title" content="Wreckship API Documentation">
+  <meta property="og:description" content="Access maritime disaster data via our API.">
+  
+  <link rel="icon" href="/favicon.png">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/pages.css">
+  <style>
+    .api-container { max-width: 900px; margin: 0 auto; padding: 2rem; }
+    .api-section { margin-bottom: 2rem; }
+    .api-section h2 { font-family: var(--font-display); margin-bottom: 1rem; }
+    .endpoint { background: var(--panel-solid); border-radius: 8px; padding: 1.5rem; margin-bottom: 1rem; }
+    .endpoint-name { font-family: var(--font-display); color: var(--ferry); margin-bottom: 0.5rem; }
+    .endpoint-url { font-family: var(--font-mono); background: var(--panel-bg); padding: 0.5rem; border-radius: 4px; }
+    .code-block { background: var(--panel-solid); border-radius: 8px; padding: 1rem; overflow-x: auto; font-family: var(--font-mono); font-size: 0.9rem; }
+    .response-sample { margin-top: 1rem; }
+    .response-key { color: var(--ferry); }
+    .response-string { color: #2dd4bf; }
+    .response-number { color: var(--accent); }
+    .response-null { color: #6b9080; }
+    .tier-card { background: var(--panel-solid); border-radius: 8px; padding: 1.5rem; margin-bottom: 1rem; }
+    .tier-header { display: flex; justify-content: space-between; align-items: center; }
+    .tier-name { font-family: var(--font-display); font-size: 1.3rem; }
+    .tier-limit { font-family: var(--font-mono); background: var(--panel-bg); padding: 0.25rem 0.75rem; border-radius: 4px; font-size: 0.9rem; }
+    .tier-details { margin-top: 1rem; }
+    .tier-details ul { list-style: none; padding-left: 0; }
+    .tier-details li { padding: 0.25rem 0; }
+    .tier-details li::before { content: '✓ '; color: var(--ferry); }
+  </style>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+  
+  <header class="site-header">
+    <a href="/" class="brand"><span class="dot"></span>WRECKSHIP</a>
+    <nav><a href="/">Map</a> <a href="/wrecks/">Wrecks</a></nav>
+  </header>
+  
+  <main id="main" class="api-container">
+    <h1>Wreckship API</h1>
+    <p>Free access to the world's largest maritime disaster database. 5,600+ shipwrecks with coordinates, dates, casualties, and source citations.</p>
+    
+    <section class="api-section">
+      <h2>Free Tier (100 requests/day)</h2>
+      <div class="tier-card">
+        <div class="tier-header">
+          <span class="tier-name">Free</span>
+          <span class="tier-limit">100 req/day</span>
+        </div>
+        <div class="tier-details">
+          <ul>
+            <li>Limited to 100 requests per 24 hours</li>
+            <li>Standard response fields (name, date, location, casualties)</li>
+            <li>Access to all public wreck data</li>
+            <li>Rate limited to 5 requests/minute</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    
+    <section class="api-section">
+      <h2>Endpoints</h2>
+      
+      <div class="endpoint">
+        <div class="endpoint-name">GET /api/wrecks</div>
+        <div class="endpoint-url">https://www.wreckship.me/api/wrecks</div>
+        <p>Returns all wrecks with basic information. <strong>Rate limit: 5/min</strong></p>
+        <div class="code-block">
+curl "https://www.wreckship.me/api/wrecks?offset=0&limit=50"
+        </div>
+        <div class="response-sample">
+          <p><strong>Response:</strong></p>
+          <div class="code-block">
+{
+  "wrecks": [
+    {
+      "<span class=\"response-key\">name</span>": "<span class=\"response-string\">RMS Titanic</span>",
+      "<span class=\"response-key\">date</span>": "<span class=\"response-string\">1912-04-15</span>",
+      "<span class=\"response-key\">lat</span>": <span class="response-number">41.7255</span>,
+      "<span class=\"response-key\">lon</span>": <span class="response-number">-49.9469</span>,
+      "<span class=\"response-key\">deaths</span>": <span class="response-number">1500</span>,
+      "<span class=\"response-key\">sea</span>": "<span class=\"response-string\">North Atlantic</span>",
+      "<span class=\"response-key\">precision</span>": "<span class=\"response-string\">exact</span>"
+    }
+  ],
+  "<span class=\"response-key\">total</span>": <span class=\"response-number">5603</span>,
+  "<span class=\"response-key\">offset</span>": <span class=\"response-number\">0</span>
+}
+          </div>
+        </div>
+      </div>
+      
+      <div class="endpoint">
+        <div class="endpoint-name">GET /api/wrecks/{id}</div>
+        <div class="endpoint-url">https://www.wreckship.me/api/wrecks/rms-titanic</div>
+        <p>Get a specific wreck by slug or ID.</p>
+        <div class="code-block">
+curl "https://www.wreckship.me/api/wrecks/rms-titanic"
+        </div>
+      </div>
+      
+      <div class="endpoint">
+        <div class="endpoint-name">GET /api/search</div>
+        <div class="endpoint-url">https://www.wreckship.me/api/search?q=titanic</div>
+        <p>Search wrecks by name, year, or location. <strong>Rate limit: 10/min</strong></p>
+      </div>
+      
+      <div class="endpoint">
+        <div class="endpoint-name">GET /api/stats</div>
+        <div class="endpoint-url">https://www.wreckship.me/api/stats</div>
+        <p>Get database statistics and counts by category/year.</p>
+        <div class="code-block">
+curl "https://www.wreckship.me/api/stats"
+        </div>
+      </div>
+    </section>
+    
+    <section class="api-section">
+      <h2>Response Fields</h2>
+      <table style="width: 100%; border-collapse: collapse;">
+        <thead>
+          <tr style="border-bottom: 1px solid var(--panel-border);">
+            <th style="text-align: left; padding: 0.5rem;">Field</th>
+            <th style="text-align: left; padding: 0.5rem;">Type</th>
+            <th style="text-align: left; padding: 0.5rem;">Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-bottom: 1px solid var(--panel-border);">
+            <td style="padding: 0.5rem;"><code>name</code></td>
+            <td style="padding: 0.5rem;">string</td>
+            <td style="padding: 0.5rem;">Ship name or identifier</td>
+          </tr>
+          <tr style="border-bottom: 1px solid var(--panel-border);">
+            <td style="padding: 0.5rem;"><code>date</code></td>
+            <td style="padding: 0.5rem;">string</td>
+            <td style="padding: 0.5rem;">Date of incident (ISO or descriptive)</td>
+          </tr>
+          <tr style="border-bottom: 1px solid var(--panel-border);">
+            <td style="padding: 0.5rem;"><code>lat, lon</code></td>
+            <td style="padding: 0.5rem;">number</td>
+            <td style="padding: 0.5rem;">Coordinates (decimal degrees)</td>
+          </tr>
+          <tr style="border-bottom: 1px solid var(--panel-border);">
+            <td style="padding: 0.5rem;"><code>cls</code></td>
+            <td style="padding: 0.5rem;">string</td>
+            <td style="padding: 0.5rem;">Category: military, ferry, cargo, etc.</td>
+          </tr>
+          <tr style="border-bottom: 1px solid var(--panel-border);">
+            <td style="padding: 0.5rem;"><code>deaths</code></td>
+            <td style="padding: 0.5rem;">number/string</td>
+            <td style="padding: 0.5rem;">Casualties (may be 'Unknown')</td>
+          </tr>
+          <tr style="border-bottom: 1px solid var(--panel-border);">
+            <td style="padding: 0.5rem;"><code>desc</code></td>
+            <td style="padding: 0.5rem;">string</td>
+            <td style="padding: 0.5rem;">Incident description</td>
+          </tr>
+          <tr style="border-bottom: 1px solid var(--panel-border);">
+            <td style="padding: 0.5rem;"><code>src</code></td>
+            <td style="padding: 0.5rem;">array</td>
+            <td style="padding: 0.5rem;">Source URLs (Wikipedia, etc.)</td>
+          </tr>
+          <tr>
+            <td style="padding: 0.5rem;"><code>precision</code></td>
+            <td style="padding: 0.5rem;">string</td>
+            <td style="padding: 0.5rem;">'exact', 'approx', or 'estimated'</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+    
+    <section class="api-section">
+      <h2>Commercial Use</h2>
+      <p>The data is public domain and can be used for commercial and non-commercial purposes, provided you attribute Wreckship as the source.</p>
+      <p>Consider a paid tier for high-volume commercial applications.</p>
+    </section>
+  </main>
+  
+  <footer style="text-align: center; padding: 2rem; color: var(--text-dim); font-size: 0.9rem;">
+    <p>&copy; 2026 Wreckship | Maritime Disaster Database</p>
+  </footer>
+</body>
+</html>
