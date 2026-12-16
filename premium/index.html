@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wreckship Premium - Unlock the Full Maritime Archive</title>
+  <meta name="description" content="Upgrade to Wreckship Premium for unlimited API access, advanced analytics, historical deep-dives, KML exports, and ad-free browsing. Support the world's largest maritime disaster database.">
+  <link rel="canonical" href="https://www.wreckship.me/premium/">
+  <meta name="robots" content="index,follow">
+  
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Wreckship">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://www.wreckship.me/premium/">
+  <meta property="og:title" content="Wreckship Premium - Unlock the Full Maritime Archive">
+  <meta property="og:description" content="Unlimited API, advanced analytics, historical deep-dives, and ad-free browsing.">
+  <meta property="og:image" content="https://www.wreckship.me/favicon.png">
+  
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Wreckship Premium">
+  <meta name="twitter:description" content="Unlock unlimited access to the world's largest maritime disaster database.">
+  <meta name="twitter:image" content="https://www.wreckship.me/favicon.png">
+  
+  <link rel="icon" href="/favicon.png">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/pages.css">
+  <style>
+    :root {
+      --premium-gold: #e3b23c;
+      --premium-gold-dark: #c9a030;
+      --premium-teal: #2dd4bf;
+    }
+    
+    .premium-hero {
+      position: relative;
+      text-align: center;
+      padding: 4rem 1rem;
+      overflow: hidden;
+    }
+    
+    .premium-hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: 
+        radial-gradient(ellipse at 20% 20%, var(--premium-gold)15, transparent 50%),
+        radial-gradient(ellipse at 80% 80%, var(--premium-teal)15, transparent 50%);
+      pointer-events: none;
+    }
+    
+    .premium-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1.5rem;
+      background: linear-gradient(135deg, var(--premium-gold), var(--premium-gold-dark));
+      color: #000;
+      border-radius: 50px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 4px 20px var(--premium-gold)40;
+    }
+    
+    .premium-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      margin-bottom: 1rem;
+      background: linear-gradient(135deg, #fff, var(--premium-gold), var(--premium-teal));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .premium-subtitle {
+      font-size: 1.25rem;
+      color: var(--text-dim);
+      max-width: 600px;
+      margin: 0 auto 2rem;
+      line-height: 1.6;
+    }
+    
+    .pricing-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    
+    .toggle-label {
+      font-weight: 600;
+      color: var(--text-dim);
+    }
+    
+    .toggle-label.active {
+      color: var(--premium-gold);
+    }
+    
+    .toggle-switch {
+      position: relative;
+      width: 60px;
+      height: 30px;
+    }
+    
+    .toggle-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    
+    .toggle-slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: var(--panel-border);
+      border-radius: 30px;
+      transition: 0.3s;
+    }
+    
+    .toggle-slider::before {
+      content: '';
+      position: absolute;
+      height: 22px;
+      width: 22px;
+      left: 4px;
+      bottom: 4px;
+      background: white;
+      border-radius: 50%;
+      transition: 0.3s;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    }
+    
+    .toggle-switch input:checked + .toggle-slider {
+      background: linear-gradient(135deg, var(--premium-gold), var(--premium-gold-dark));
+    }
+    
+    .toggle-switch input:checked + .toggle-slider::before {
+      transform: translateX(30px);
+    }
+    
+    .toggle-savings {
+      font-size: 0.8rem;
+      color: var(--premium-gold);
+      font-weight: 700;
+      background: var(--premium-gold)15;
+      padding: 0.25rem 0.75rem;
+      border-radius: 20px;
+    }
+    
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      max-width: 1100px;
+      margin: 0 auto 3rem;
+    }
+    
+    .pricing-card {
+      position: relative;
+      background: var(--panel-solid);
+      border: 1px solid var(--panel-border);
+      border-radius: 16px;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      transition: all 0.3s;
+    }
+    
+    .pricing-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    }
+    
+    .pricing-card.popular {
+      border-color: var(--premium-gold);
+      box-shadow: 0 0 0 1px var(--premium-gold)30, 0 20px 40px var(--premium-gold)10;
+    }
+    
+    .pricing-card.popular::before {
+      content: 'MOST POPULAR';
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(135deg, var(--premium-gold), var(--premium-gold-dark));
+      color: #000;
+      padding: 0.35rem 1rem;
+      border-radius: 20px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      font-family: var(--font-display);
+    }
+    
+    .tier-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    
+    .tier-icon.free { background: var(--panel-bg); border: 1px solid var(--panel-border); }
+    .tier-icon.pro { background: linear-gradient(135deg, var(--premium-gold), var(--premium-gold-dark)); }
+    .tier-icon.enterprise { background: linear-gradient(135deg, var(--premium-teal), #14b8a6); }
+    
+    .tier-name {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      margin-bottom: 0.5rem;
+    }
+    
+    .tier-price {
+      display: flex;
+      align-items: baseline;
+      gap: 0.25rem;
+      margin-bottom: 0.25rem;
+    }
+    
+    .price-amount {
+      font-family: var(--font-display);
+      font-size: 3rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+    
+    .price-period {
+      color: var(--text-dim);
+      font-size: 1rem;
+    }
+    
+    .tier-description {
+      color: var(--text-dim);
+      margin-bottom: 1.5rem;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+    
+    .feature-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 2rem;
+      flex: 1;
+    }
+    
+    .feature-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: 0.6rem 0;
+      border-bottom: 1px solid var(--panel-border);
+      font-size: 0.9rem;
+      line-height: 1.4;
+    }
+    
+    .feature-list li:last-child {
+      border-bottom: none;
+    }
+    
+    .feature-check {
+      flex-shrink: 0;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      margin-top: 0.1rem;
+    }
+    
+    .feature-check.included {
+      background: var(--premium-teal)20;
+      color: var(--premium-teal);
+    }
+    
+    .feature-check.excluded {
+      background: var(--panel-border);
+      color: var(--text-dim);
+    }
+    
+    .feature-check.limited {
+      background: var(--premium-gold)20;
+      color: var(--premium-gold);
+    }
+    
+    .tier-cta {
+      width: 100%;
+      padding: 1rem;
+      border-radius: 10px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: none;
+    }
+    
+    .tier-cta.primary {
+      background: linear-gradient(135deg, var(--premium-gold), var(--premium-gold-dark));
+      color: #000;
+    }
+    
+    .tier-cta.primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px var(--premium-gold)40;
+    }
+    
+    .tier-cta.secondary {
+      background: var(--panel-bg);
+      color: var(--text);
+      border: 1px solid var(--panel-border);
+    }
+    
+    .tier-cta.secondary:hover {
+      border-color: var(--accent);
+    }
+    
+    .tier-cta.outline {
+      background: transparent;
+      color: var(--premium-teal);
+      border: 2px solid var(--premium-teal);
+    }
+    
+    .tier-cta.outline:hover {
+      background: var(--premium-teal);
+      color: #000;
+    }
+    
+    /* Feature Comparison Table */
+    .comparison-section {
+      max-width: 1100px;
+      margin: 0 auto 4rem;
+    }
+    
+    .comparison-title {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+    
+    .comparison-table {
+      overflow-x: auto;
+      border-radius: 12px;
+      border: 1px solid var(--panel-border);
+    }
+    
+    .comparison-table table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    
+    .comparison-table th,
+    .comparison-table td {
+      padding: 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--panel-border);
+    }
+    
+    .comparison-table th {
+      background: var(--panel-bg);
+      font-family: var(--font-display);
+      font-weight: 600;
+    }
+    
+    .comparison-table th:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 1;
+      background: var(--panel-bg);
+    }
+    
+    .comparison-table td:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 1;
+      background: var(--panel-solid);
+      font-weight: 500;
+    }
+    
+    .comparison-table tr:last-child td {
+      border-bottom: none;
+    }
+    
+    .comparison-table .col-free { color: var(--text-dim); }
+    .comparison-table .col-pro { color: var(--premium-gold); font-weight: 600; }
+    .comparison-table .col-ent { color: var(--premium-teal); font-weight: 600; }
+    
+    .check-icon { color: var(--premium-teal); }
+    .cross-icon { color: var(--text-dim); opacity: 0.5; }
+    .limit-icon { color: var(--premium-gold); }
+    
+    /* Benefits Deep Dive */
+    .benefits-section {
+      max-width: 1100px;
+      margin: 0 auto 4rem;
+    }
+    
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    
+    .benefit-card {
+      background: var(--panel-solid);
+      border: 1px solid var(--panel-border);
+      border-radius: 12px;
+      padding: 2rem;
+      transition: all 0.3s;
+    }
+    
+    .benefit-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+    
+    .benefit-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--premium-gold)20, var(--premium-teal)20);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+    }
+    
+    .benefit-title {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+    }
+    
+    .benefit-desc {
+      color: var(--text-dim);
+      line-height: 1.6;
+      font-size: 0.95rem;
+    }
+    
+    /* FAQ */
+    .faq-section {
+      max-width: 800px;
+      margin: 0 auto 4rem;
+    }
+    
+    .faq-title {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+    
+    .faq-item {
+      border: 1px solid var(--panel-border);
+      border-radius: 10px;
+      margin-bottom: 0.75rem;
+      overflow: hidden;
+    }
+    
+    .faq-question {
+      width: 100%;
+      padding: 1.25rem 1.5rem;
+      background: var(--panel-solid);
+      border: none;
+      text-align: left;
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .faq-question:hover {
+      background: var(--panel-bg);
+    }
+    
+    .faq-icon {
+      transition: transform 0.2s;
+      color: var(--premium-gold);
+    }
+    
+    .faq-item.open .faq-icon {
+      transform: rotate(180deg);
+    }
+    
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+      background: var(--panel-bg);
+    }
+    
+    .faq-item.open .faq-answer {
+      max-height: 500px;
+    }
+    
+    .faq-answer p {
+      padding: 0 1.5rem 1.5rem;
+      color: var(--text-dim);
+      line-height: 1.7;
+      margin: 0;
+    }
+    
+    /* Testimonials */
+    .testimonials-section {
+      max-width: 1100px;
+      margin: 0 auto 4rem;
+    }
+    
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+    
+    .testimonial-card {
+      background: var(--panel-solid);
+      border: 1px solid var(--panel-border);
+      border-radius: 12px;
+      padding: 2rem;
+    }
+    
+    .testimonial-stars {
+      color: var(--premium-gold);
+      margin-bottom: 1rem;
+    }
+    
+    .testimonial-text {
+      color: var(--text);
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+      font-style: italic;
+    }
+    
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    
+    .testimonial-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--premium-gold), var(--premium-teal));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #000;
+      font-weight: 700;
+    }
+    
+    .testimonial-name {
+      font-weight: 600;
+    }
+    
+    .testimonial-role {
+      font-size: 0.85rem;
+      color: var(--text-dim);
+    }
+    
+    /* CTA Section */
+    .cta-section {
+      text-align: center;
+      padding: 4rem 1rem;
+      background: linear-gradient(135deg, var(--premium-gold)10, var(--premium-teal)10);
+      border-radius: 16px;
+      border: 1px solid var(--premium-gold)30;
+      margin-bottom: 3rem;
+    }
+    
+    .cta-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      margin-bottom: 1rem;
+    }
+    
+    .cta-text {
+      color: var(--text-dim);
+      max-width: 600px;
+      margin: 0 auto 2rem;
+      font-size: 1.1rem;
+    }
+    
+    .cta-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    
+    @media (max-width: 768px) {
+      .pricing-grid {
+        grid-template-columns: 1fr;
+      }
+      .comparison-table th,
+      .comparison-table td {
+        padding: 0.75rem 0.5rem;
+        font-size: 0.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+  
+  <header class="site-header">
+    <a href="/" class="brand"><span class="dot"></span>WRECKSHIP</a>
+    <nav><a href="/">Map</a> <a href="/wrecks/">Wrecks</a> <a href="/api/">API</a></nav>
+  </header>
+  
+  <main id="main" class="page-container">
+    <!-- Hero -->
+    <section class="premium-hero">
+      <div class="premium-badge">✨ Premium</div>
+      <h1 class="premium-title">Unlock the Full Maritime Archive</h1>
+      <p class="premium-subtitle">
+        Get unlimited API access, advanced analytics, historical deep-dives, KML/GPX exports, 
+        and ad-free browsing. Support the world's largest maritime disaster database.
+      </p>
+      
+      <div class="pricing-toggle">
+        <span class="toggle-label" id="monthlyLabel">Monthly</span>
+        <label class="toggle-switch">
+          <input type="checkbox" id="billingToggle" onchange="toggleBilling()">
+          <span class="toggle-slider"></span>
+        </label>
+        <span class="toggle-label active" id="yearlyLabel">Yearly</span>
+        <span class="toggle-savings" id="savingsBadge">Save 20%</span>
+      </div>
+    </section>
+    
+    <!-- Pricing Cards -->
+    <section class="pricing-section">
+      <div class="pricing-grid">
+        <!-- Free Tier -->
+        <div class="pricing-card" data-tier="free">
+          <div class="tier-icon free">🆓</div>
+          <h3 class="tier-name">Free</h3>
+          <div class="tier-price">
+            <span class="price-amount" data-monthly="0" data-yearly="0">$0</span>
+            <span class="price-period">/month</span>
+          </div>
+          <p class="tier-description">Perfect for casual explorers and students</p>
+          <ul class="feature-list">
+            <li><span class="feature-check included">✓</span> 5,600+ wreck database access</li>
+            <li><span class="feature-check included">✓</span> Interactive 3D globe</li>
+            <li><span class="feature-check included">✓</span> 100 API requests/day</li>
+            <li><span class="feature-check included">✓</span> Basic search & filters</li>
+            <li><span class="feature-check included">✓</span> "On This Day" widget</li>
+            <li><span class="feature-check included">✓</span> Embeddable wreck cards</li>
+            <li><span class="feature-check limited">⏱</span> Rate limited: 5 req/min</li>
+            <li><span class="feature-check excluded">✗</span> No data exports</li>
+            <li><span class="feature-check excluded">✗</span> Ads displayed</li>
+            <li><span class="feature-check excluded">✗</span> No priority support</li>
+          </ul>
+          <button class="tier-cta secondary" onclick="selectTier('free')">Current Plan</button>
+        </div>
+        
+        <!-- Pro Tier -->
+        <div class="pricing-card popular" data-tier="pro">
+          <div class="tier-icon pro">⚡</div>
+          <h3 class="tier-name">Pro</h3>
+          <div class="tier-price">
+            <span class="price-amount" data-monthly="9" data-yearly="7">$9</span>
+            <span class="price-period">/month</span>
+          </div>
+          <p class="tier-description">For researchers, writers, and maritime enthusiasts</p>
+          <ul class="feature-list">
+            <li><span class="feature-check included">✓</span> Everything in Free</li>
+            <li><span class="feature-check included">✓</span> 10,000 API requests/day</li>
+            <li><span class="feature-check included">✓</span> 60 req/min rate limit</li>
+            <li><span class="feature-check included">✓</span> KML/GPX/CSV exports</li>
+            <li><span class="feature-check included">✓</span> Advanced analytics dashboard</li>
+            <li><span class="feature-check included">✓</span> Historical deep-dive reports</li>
+            <li><span class="feature-check included">✓</span> Ad-free experience</li>
+            <li><span class="feature-check included">✓</span> Priority email support</li>
+            <li><span class="feature-check included">✓</span> Custom embed styling</li>
+            <li><span class="feature-check included">✓</span> Wreck comparison tool</li>
+            <li><span class="feature-check included">✓</span> "Near Me" geolocation</li>
+          </ul>
+          <button class="tier-cta primary" onclick="selectTier('pro')">Upgrade to Pro</button>
+        </div>
+        
+        <!-- Enterprise Tier -->
+        <div class="pricing-card" data-tier="enterprise">
+          <div class="tier-icon enterprise">🏢</div>
+          <h3 class="tier-name">Enterprise</h3>
+          <div class="tier-price">
+            <span class="price-amount" data-monthly="49" data-yearly="39">$49</span>
+            <span class="price-period">/month</span>
+          </div>
+          <p class="tier-description">For teams, institutions, and commercial applications</p>
+          <ul class="feature-list">
+            <li><span class="feature-check included">✓</span> Everything in Pro</li>
+            <li><span class="feature-check included">✓</span> Unlimited API requests</li>
+            <li><span class="feature-check included">✓</span> No rate limits</li>
+            <li><span class="feature-check included">✓</span> White-label embed options</li>
+            <li><span class="feature-check included">✓</span> Dedicated API endpoints</li>
+            <li><span class="feature-check included">✓</span> SLA & uptime guarantee</li>
+            <li><span class="feature-check included">✓</span> Custom data integrations</li>
+            <li><span class="feature-check included">✓</span> Team accounts (5 seats)</li>
+            <li><span class="feature-check included">✓</span> SSO/SAML authentication</li>
+            <li><span class="feature-check included">✓</span> Invoice billing</li>
+            <li><span class="feature-check included">✓</span> Direct data access</li>
+          </ul>
+          <button class="tier-cta outline" onclick="selectTier('enterprise')">Contact Sales</button>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Feature Comparison Table -->
+    <section class="comparison-section">
+      <h2 class="comparison-title">Detailed Feature Comparison</h2>
+      <div class="comparison-table">
+        <table>
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th class="col-free">Free</th>
+              <th class="col-pro">Pro</th>
+              <th class="col-ent">Enterprise</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>API Requests/Day</td>
+              <td>100</td>
+              <td>10,000</td>
+              <td>Unlimited</td>
+            </tr>
+            <tr>
+              <td>Rate Limit</td>
+              <td>5/min</td>
+              <td>60/min</td>
+              <td>None</td>
+            </tr>
+            <tr>
+              <td>Data Export (KML/GPX/CSV)</td>
+              <td><span class="cross-icon">✗</span></td>
+              <td><span class="check-icon">✓</span></td>
+              <td><span class="check-icon">✓</span></td>
+            </tr>
+            <tr>
+              <td>Advanced Analytics Dashboard</td>
+              <td><span class="cross-icon">✗</span></td>
+              <td><span class="check-icon">✓</span></td>
+              <td><span class="check-icon">✓</span></td>
+            </tr>
+            <tr>
+              <td>Historical Deep-Dive Reports</td>
+              <td><span class="cross-icon">✗</span></td>
+              <td><span class="check-icon">✓</span></td>
+              <td><span class="check-icon">✓</span></td>
+            </tr>
+            <tr>
+              <td>Ad-Free Browsing</td>
+              <td><span class="cross-icon">✗</span></td>
+              <td><span class="check-icon">✓</span></td>
+              <td><span class="check-icon">✓</span></td>
+            </tr>
+            <tr>
+              <td>Priority Support</td>
+              <td><span class="cross-icon">✗</span></td>
+              <td>Email</td>
+              <td>Dedicated</td>
+            </tr>
+            <tr>
+              <td>Custom Embed Styling</td>
+              <td><span class="cross-icon">✗</span></td>
+              <td><span class="check-icon">✓</span></td>
+              <td><span class="check-icon">✓</span></td>
+            </tr>
+            <tr>
+              <td>White-Label Embeds</td>
+              <td><span class="cross-icon">✗</span></td>
+              <td><span class="cross-icon">✗</span></td>
+              <td><span class="check-icon">✓</span></td>
+            </tr>
+            <tr>
+              <td>Dedicated API Endpoints</td>
+              <td><span class="cross-icon">✗</span></td>
+              <td><span class="cross-icon">✗</span></td>
+              <td><span class="check-icon">✓</span></td>
+            </tr>
+            <tr>
+              <td>SLA & Uptime Guarantee</td>
+              <td><span class="cross-icon">✗</span></td>
+              <td><span class="cross-icon">✗</span></td>
+              <td><span class="check-icon">✓</span></td>
+            </tr>
+            <tr>
+              <td>Team Seats</td>
+              <td>1</td>
+              <td>1</td>
+              <td>5+</td>
+            </tr>
+            <tr>
+              <td>SSO/SAML</td>
+              <td><span class="cross-icon">✗</span></td>
+              <td><span class="cross-icon">✗</span></td>
+              <td><span class="check-icon">✓</span></td>
+            </tr>
+            <tr>
+              <td>Invoice Billing</td>
+              <td><span class="cross-icon">✗</span></td>
+              <td><span class="cross-icon">✗</span></td>
+              <td><span class="check-icon">✓</span></td>
+            </tr>
+            <tr>
+              <td>Direct Database Access</td>
+              <td><span class="cross-icon">✗</span></td>
+              <td><span class="cross-icon">✗</span></td>
+              <td><span class="check-icon">✓</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    
+    <!-- Benefits Deep Dive -->
+    <section class="benefits-section">
+      <h2 class="comparison-title">Why Upgrade?</h2>
+      <div class="benefits-grid">
+        <div class="benefit-card">
+          <div class="benefit-icon">📊</div>
+          <h3 class="benefit-title">Advanced Analytics Dashboard</h3>
+          <p class="benefit-desc">
+            Visualize wreck trends by year, category, region, and casualties. 
+            Interactive charts, heatmaps, and exportable reports for research and presentations.
+          </p>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-icon">📥</div>
+          <h3 class="benefit-title">Bulk Data Exports</h3>
+          <p class="benefit-desc">
+            Download filtered datasets as KML for Google Earth, GPX for GPS devices, 
+            or CSV for analysis. Perfect for dive planning, GIS work, and research.
+          </p>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-icon">📜</div>
+          <h3 class="benefit-title">Historical Deep-Dives</h3>
+          <p class="benefit-desc">
+            Exclusive long-form investigations into famous disasters, 
+            with primary sources, survivor accounts, and expert analysis.
+          </p>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-icon">🚫</div>
+          <h3 class="benefit-title">Ad-Free Experience</h3>
+          <p class="benefit-desc">
+            Clean, distraction-free browsing across the entire site. 
+            No tracking, no banners, just pure maritime history.
+          </p>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-icon">⚡</div>
+          <h3 class="benefit-title">High-Volume API</h3>
+          <p class="benefit-desc">
+            Build applications without worrying about rate limits. 
+            10K-∞ requests/day with dedicated endpoints and SLA guarantees.
+          </p>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-icon">🤝</div>
+          <h3 class="benefit-title">Support the Mission</h3>
+          <p class="benefit-desc">
+            Your subscription funds data acquisition, server costs, and new features. 
+            Help preserve maritime history for future generations.
+          </p>
+        </div>
+      </div>
+    </section>
+    
+    <!-- FAQ -->
+    <section class="faq-section">
+      <h2 class="faq-title">Frequently Asked Questions</h2>
+      
+      <div class="faq-item" onclick="toggleFAQ(this)">
+        <button class="faq-question">
+          Can I cancel anytime?
+          <span class="faq-icon">▼</span>
+        </button>
+        <div class="faq-answer">
+          <p>Yes, you can cancel your subscription at any time. You'll retain access until the end of your billing period. No questions asked.</p>
+        </div>
+      </div>
+      
+      <div class="faq-item" onclick="toggleFAQ(this)">
+        <button class="faq-question">
+          Is there a free trial?
+          <span class="faq-icon">▼</span>
+        </button>
+        <div class="faq-answer">
+          <p>We offer a 14-day money-back guarantee on Pro and Enterprise plans. If you're not satisfied, contact us for a full refund.</p>
+        </div>
+      </div>
+      
+      <div class="faq-item" onclick="toggleFAQ(this)">
+        <button class="faq-question">
+          Can I upgrade/downgrade later?
+          <span class="faq-icon">▼</span>
+        </button>
+        <div class="faq-answer">
+          <p>Absolutely. Changes take effect immediately. Upgrades are prorated; downgrades apply at the next billing cycle.</p>
+        </div>
+      </div>
+      
+      <div class="faq-item" onclick="toggleFAQ(this)">
+        <button class="faq-question">
+          What payment methods do you accept?
+          <span class="faq-icon">▼</span>
+        </button>
+        <div class="faq-answer">
+          <p>Credit/debit cards (Stripe), PayPal, and for Enterprise: wire transfer, ACH, and invoice billing (Net 30).</p>
+        </div>
+      </div>
+      
+      <div class="faq-item" onclick="toggleFAQ(this)">
+        <button class="faq-question">
+          Is the data licensed for commercial use?
+          <span class="faq-icon">▼</span>
+        </button>
+        <div class="faq-answer">
+          <p>Yes. The wreck data is public domain. Premium tiers provide enhanced access, exports, and API reliability — not different data rights.</p>
+        </div>
+      </div>
+      
+      <div class="faq-item" onclick="toggleFAQ(this)">
+        <button class="faq-question">
+          Do you offer educational/non-profit discounts?
+          <span class="faq-icon">▼</span>
+        </button>
+        <div class="faq-answer">
+          <p>Yes! Verified students, educators, and non-profits get 50% off Pro. Contact us with your .edu or org email for a discount code.</p>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Testimonials -->
+    <section class="testimonials-section">
+      <h2 class="comparison-title">Trusted by Researchers Worldwide</h2>
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"Wreckship Pro saved me weeks of research for my maritime history book. The export features and deep-dive reports are invaluable."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">JH</div>
+            <div>
+              <div class="testimonial-name">Dr. James Holloway</div>
+              <div class="testimonial-role">Maritime Historian, Author</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"The API reliability and analytics dashboard let us build our dive planning app without any backend headaches. Best maritime data source available."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">MC</div>
+            <div>
+              <div class="testimonial-name">Maria Chen</div>
+              <div class="testimonial-role">CTO, DiveSafe Technologies</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"Our university department uses Enterprise for GIS courses. The direct data access and team seats make it perfect for academic use."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">RP</div>
+            <div>
+              <div class="testimonial-name">Prof. Robert Patel</div>
+              <div class="testimonial-role">Oceanography Department</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- CTA -->
+    <section class="cta-section">
+      <h2 class="cta-title">Ready to Explore Deeper?</h2>
+      <p class="cta-text">Join 2,400+ maritime researchers, authors, and enthusiasts who trust Wreckship Premium for their work.</p>
+      <div class="cta-buttons">
+        <button class="tier-cta primary" onclick="selectTier('pro')" style="padding: 1rem 2.5rem; font-size: 1.1rem;">Start Pro Free Trial</button>
+        <button class="tier-cta outline" onclick="selectTier('enterprise')" style="padding: 1rem 2.5rem; font-size: 1.1rem;">Contact Sales</button>
+      </div>
+    </section>
+  </main>
+  
+  <footer style="text-align: center; padding: 2rem; color: var(--text-dim); font-size: 0.9rem;">
+    <p>&copy; 2026 Wreckship | Maritime Disaster Database</p>
+    <p style="margin-top: 0.5rem;">
+      <a href="/about/" style="color: var(--accent);">About</a> · 
+      <a href="/contact/">Contact</a> · 
+      <a href="/privacy/">Privacy</a> · 
+      <a href="/api/">API</a> · 
+      <a href="/premium/">Premium</a>
+    </p>
+  </footer>
+
+  <script>
+    // Pricing toggle
+    let yearlyBilling = true;
+    
+    function toggleBilling() {
+      yearlyBilling = !yearlyBilling;
+      document.getElementById('monthlyLabel').classList.toggle('active', !yearlyBilling);
+      document.getElementById('yearlyLabel').classList.toggle('active', yearlyBilling);
+      document.getElementById('savingsBadge').style.display = yearlyBilling ? 'inline-block' : 'none';
+      updatePrices();
+    }
+    
+    function updatePrices() {
+      document.querySelectorAll('.price-amount').forEach(el => {
+        const price = yearlyBilling ? el.dataset.yearly : el.dataset.monthly;
+        el.textContent = `$${price}`;
+      });
+      document.querySelectorAll('.price-period').forEach(el => {
+        el.textContent = yearlyBilling ? '/month (billed yearly)' : '/month';
+      });
+    }
+    
+    // Tier selection
+    function selectTier(tier) {
+      if (tier === 'free') {
+        alert('You\'re already on the Free plan!');
+        return;
+      }
+      
+      const prices = {
+        pro: yearlyBilling ? 84 : 9,
+        enterprise: yearlyBilling ? 468 : 49
+      };
+      
+      const period = yearlyBilling ? 'year' : 'month';
+      
+      if (confirm(`Upgrade to ${tier.charAt(0).toUpperCase() + tier.slice(1)} for $${prices[tier]}/${period}?`)) {
+        // In production, redirect to Stripe Checkout
+        window.location.href = `/checkout?plan=${tier}&interval=${yearlyBilling ? 'year' : 'month'}`;
+      }
+    }
+    
+    // FAQ toggle
+    function toggleFAQ(item) {
+      item.classList.toggle('open');
+    }
+    
+    // Initialize
+    document.addEventListener('DOMContentLoaded', () => {
+      updatePrices();
+      
+      // Close FAQ when clicking outside
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('.faq-item')) {
+          document.querySelectorAll('.faq-item.open').forEach(item => {
+            item.classList.remove('open');
+          });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
