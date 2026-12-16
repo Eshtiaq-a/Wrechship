@@ -136,17 +136,21 @@ class OnThisDay {
                         </div>
                     </div>
                 ` : ''}
+                <div class="otd-actions">
+                    <button class="otd-btn otd-share" data-action="share" aria-label="Share this wreck">🔗 Share</button>
+                    <button class="otd-btn otd-today" data-action="today" aria-label="Get today's wrecks">📧 This Day</button>
+                </div>
                 <a href="/wreck/${slug}/" class="otd-read-more">Read full story →</a>
             </div>
         `;
 
         // Attach event listeners
         container.querySelectorAll('.otd-btn').forEach(btn => {
-            btn.addEventListener('click', (e) => this.handleControl(e.target.dataset.action, wrecks));
+            btn.addEventListener('click', (e) => this.handleControl(e.target.dataset.action, wrecks, wreck));
         });
     }
 
-    handleControl(action, wrecks) {
+    handleControl(action, wrecks, wreck) {
         switch (action) {
             case 'prev':
                 this.currentIndex = (this.currentIndex - 1 + wrecks.length) % wrecks.length;
@@ -159,6 +163,37 @@ class OnThisDay {
             case 'play-pause':
                 this.toggleAutoPlay();
                 break;
+            case 'share':
+                this.shareWreck(wreck);
+                break;
+            case 'today':
+                this.subscribeToTodayUpdates(wreck);
+                break;
+        }
+    }
+
+    shareWreck(wreck) {
+        const url = `${window.location.origin}/wreck/${this.slugify(wreck.name)}/`;
+        const text = `On this day in ${String(wreck.date).substring(0, 4)}: ${wreck.name} - a ${wreck.cls} that ${wreck.sea}. Explore the full story at Wreckship.`;
+        
+        if (navigator.share) {
+            navigator.share({ title: wreck.name, text, url }).catch(console.error);
+        } else {
+            navigator.clipboard.writeText(`${url} ${text}`).then(() => {
+                alert('Link copied to clipboard!');
+            });
+        }
+    }
+
+    subscribeToTodayUpdates(wreck) {
+        // Show subscription modal or redirect to newsletter signup
+        const today = new Date();
+        const monthNames = ['January', 'February', 'March', 'April', 'May', 'June', 
+                           'July', 'August', 'September', 'October', 'November', 'December'];
+        const dayName = monthNames[today.getMonth()] + ' ' + today.getDate();
+        
+        if (confirm(`Get daily "On This Day" shipwreck updates! Today is ${dayName}. ${wreck.name} happened on this day. OK to subscribe?`)) {
+            window.location.href = '/#newsletter-signup';
         }
     }
 
