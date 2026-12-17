@@ -18,7 +18,7 @@ export async function onRequestGet({ env, request }) {
     }
     if (indexRes.ok) {
       const index = await indexRes.json();
-      wrecks = Object.keys(index).length;
+      wrecks = Object.keys(index.slugs || index).length;
     }
   } catch (e) {
     // ignore, use default
