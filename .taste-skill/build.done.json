@@ -1,0 +1,11 @@
+{
+ "page": "index-new.html",
+ "url": null,
+ "root": null,
+ "kind": "software",
+ "category": "maritime disaster data",
+ "primary": "Explore globe",
+ "rounds": 3,
+ "start": "2026-12-17T00:20:29.439Z",
+ "by": "gate.mjs --start"
+}

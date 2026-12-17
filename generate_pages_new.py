@@ -2,6 +2,7 @@
 """
 Wreckship Premium Page Generator — design-taste-frontend rebuild
 Generates 5,566+ wreck pages using the new premium template matching homepage design.
+Includes "This wreck on Wreckship" link in sources section.
 """
 
 import json
@@ -420,6 +421,47 @@ def render_wreck_page(wreck: Dict, all_wrecks: List[Dict]) -> str:
   </section>
 '''
     
+    # Own page link section (NEW)
+    own_page_html = f'''  <!-- THIS WRECK'S OWN PAGE LINK -->
+  <section class="section" aria-labelledby="own-page-h" style="--h: 1.5;">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="own-page-h">This wreck on Wreckship</h2>
+      </div>
+      <div class="grid fill">
+        <div class="span-12">
+          <a href="{BASE_URL}/wreck/{slug}/" class="wreck-own-link" data-track-event="click_own_page" data-attributes='{{"wreck": "{name}"}}'>
+            <div class="card card--row card--open" style="--p-h: 100px; display: flex; align-items: center; gap: 24px; border-left: 4px solid var(--wreck-color);">
+              <div class="website-icon" style="width: 48px; height: 48px; border-radius: var(--r-md); background: var(--wreck-color); display: flex; align-items: center; justify-content: center;">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="var(--p-accent-ink)" stroke-width="2">
+                  <path d="M21 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                  <polyline points="15 3 21 3 21 9"/>
+                  <line x1="10" y1="14" x2="21" y2="3"/>
+                </svg>
+              </div>
+              <div class="website-info">
+                <span class="website-title">Wreckship — {name} Detail Page</span>
+                <span class="website-domain">wreckship.me/wreck/{slug}/</span>
+              </div>
+              <span class="website-external" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                  <polyline points="15 3 21 3 21 9"/>
+                  <line x1="10" y1="14" x2="21" y2="3"/>
+                </svg>
+              </span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+'''
+    
+    # Format coordinates for template
+    lat_fmt = f"{abs(lat):.4f}"
+    lon_fmt = f"{abs(lon):.4f}"
+    
     html = f'''<!doctype html>
 <!-- Wreckship Wreck Detail — design-taste-frontend rebuild
 type: software (data view with export actions)
@@ -511,6 +553,7 @@ page-kind: wreck-detail
 .news-card:hover {{ border-color: var(--wreck-color); }}
 .related-wreck:hover {{ border-color: var(--wreck-color); }}
 .wreck-website-link:hover {{ color: var(--wreck-color); }}
+.wreck-own-link:hover {{ color: var(--wreck-color); }}
 .export-btn:hover {{ border-color: var(--wreck-color); }}
 </style>
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
@@ -534,7 +577,7 @@ page-kind: wreck-detail
           <div class="wrap grid">
             <div class="menu-col span-3">
               <p class="t-label">Explore</p>
-              <a href="../#product">Globe<span>Interactive 3D map of all wrecks</span></a>
+              <a href="../globe/">Globe<span>Interactive 3D map of all wrecks</span></a>
               <a href="../#product">Search<span>Filter by name, year, category</span></a>
               <a href="../#product">Categories<span>40 vessel types</span></a>
             </div>
@@ -544,7 +587,7 @@ page-kind: wreck-detail
               <a href="../#product">Exports<span>JSON, CSV, KML, GPX</span></a>
               <a href="../#product">Docs<span>OpenAPI spec &amp; examples</span></a>
             </div>
-            <a class="menu-card span-3 start-10" href="../#about">
+            <a class="menu-card span-3 start-10" href="../about/">
               <div class="panel"><img class="frame__img" src="../assets/photos/maritime-researcher.jpg" alt="Researcher analyzing wreck data on screen" loading="lazy"></div>
               <span class="t-card">About Wreckship</span>
               <span class="t-small muted">Our mission &amp; team</span>
@@ -553,10 +596,10 @@ page-kind: wreck-detail
         </div>
       </div>
       <div class="nav__item"><a class="nav__link" href="../#proof">Data</a></div>
-      <div class="nav__item"><a class="nav__link" href="../#about">About</a></div>
+      <div class="nav__item"><a class="nav__link" href="../about/">About</a></div>
     </nav>
     <div class="nav__actions">
-      <a class="btn btn--primary" href="../#top">Explore globe</a>
+      <a class="btn btn--primary" href="../globe/">Explore globe</a>
     </div>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
   </div>
@@ -573,7 +616,7 @@ page-kind: wreck-detail
           <span class="pill pill--initial" style="--pill-bg: var(--wreck-color); --pill-ink: var(--p-accent-ink);">{category_label}</span>
         </div>
         <div class="wreck-hero__coords">
-          <div><span class="coord-label">Coordinates:</span> <span class="coord-value">{coords_display}</span></div>
+          <div><span class="coord-label">Coordinates:</span> <span class="coord-value">{lat_fmt}°N, {lon_fmt}°E</span></div>
           <div><span class="coord-label">Date:</span> <span class="coord-value">{date}</span></div>
           <div><span class="coord-label">Casualties:</span> <span class="coord-value">{deaths}</span></div>
         </div>
@@ -586,7 +629,7 @@ page-kind: wreck-detail
           <h1 id="wreck-h" aria-label="{name} — Shipwreck Details"><span class="ly-mark" aria-hidden="true" style="--mark-color: var(--wreck-color);"></span> {name}</h1>
           <p class="wreck-hero__lead" style="color: var(--p-ink);">{desc} {sea}.</p>
           <div class="btn-row" style="margin-top: 24px;">
-            <a class="btn btn--primary" href="../#top">Explore on globe</a>
+            <a class="btn btn--primary" href="../globe/">Explore on globe</a>
             <a class="btn btn--secondary" href="#exports">Export data</a>
           </div>
         </div>
@@ -634,6 +677,7 @@ page-kind: wreck-detail
   </section>
 
 {primary_html}
+{own_page_html}
   <!-- SOURCES with peek-list moment -->
   <section class="section bg-deep" id="sources" aria-labelledby="sources-h" data-moment="peek-list" data-moment-opts='{{"stagger": 80}}'>
     <div class="wrap">
@@ -746,12 +790,12 @@ page-kind: wreck-detail
   <div class="wrap">
     <div class="closing__cta close--word">
       <div class="section-head"><h2 id="close-h">Explore 5,566 wrecks on the globe</h2></div>
-      <a class="btn btn--primary btn--xl btn--wide" href="../#top">Explore globe<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      <a class="btn btn--primary btn--xl btn--wide" href="../globe/">Explore globe<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
     </div>
     <div class="closing__links">
       <div class="grid">
         <div class="span-6 stack-5"><a class="footer__mark" href="../#top"><span class="mark" data-mark="initial" aria-hidden="true"></span>Wreckship</a></div>
-        <div class="span-3 start-7 footer__col"><h4>Product</h4><ul><li><a href="../#top">Globe</a></li><li><a href="../#top">Search</a></li><li><a href="../#product">API</a></li><li><a href="../#product">Exports</a></li></ul></div>
+        <div class="span-3 start-7 footer__col"><h4>Product</h4><ul><li><a href="../globe/">Globe</a></li><li><a href="../#top">Search</a></li><li><a href="../#product">API</a></li><li><a href="../#product">Exports</a></li></ul></div>
         <div class="span-3 footer__col"><h4>Data</h4><ul><li><a href="/wrecks/">All wrecks</a></li><li><a href="/year/">By year</a></li><li><a href="/category/">By category</a></li><li><a href="/sources/">Sources</a></li><li><a href="/contribute/">Contribute</a></li></ul></div>
         <div class="span-3 footer__col"><h4>Company</h4><ul><li><a href="/about/">About</a></li><li><a href="/blog/">Blog</a></li><li><a href="/careers/">Careers</a></li><li><a href="/contact/">Contact</a></li><li><a href="https://github.com/wreckship">GitHub</a></li></ul></div>
       </div>
@@ -843,6 +887,14 @@ def generate_sitemaps(wrecks: List[Dict]):
     <priority>1.0</priority>
   </url>''')
     
+    # Add globe page
+    main_sitemap.append(f'''  <url>
+    <loc>{BASE_URL}/globe/</loc>
+    <lastmod>{now}</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>''')
+    
     # Add wreck pages
     for wreck in wrecks:
         name = wreck.get('name', '')
@@ -856,8 +908,6 @@ def generate_sitemaps(wrecks: List[Dict]):
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>''')
-    
-    main_sitemap.append('</urlset>')
     
     # Collect years and categories for sitemap
     years = set()
@@ -927,7 +977,7 @@ def generate_sitemaps(wrecks: List[Dict]):
     with open('sitemap-category.xml', 'w') as f:
         f.write('\n'.join(category_sitemap))
     
-    print(f"Generated sitemap.xml with {len([w for w in wrecks if w.get('name') and w.get('name').strip().lower() != 'unknown'])+1} URLs")
+    print(f"Generated sitemap.xml with {len([w for w in wrecks if w.get('name') and w.get('name').strip().lower() != 'unknown'])+2} URLs")
     print(f"Generated sitemap-yearly.xml with {len(years)} year pages")
     print(f"Generated sitemap-category.xml with {len(categories)} category pages")
 

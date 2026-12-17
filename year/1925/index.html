@@ -1,458 +1,451 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<!-- Wreckship Browse — design-taste-frontend rebuild
+type: software (data list)
+deal: hero centred, nav nav-mega, footer footer-columns, rhythm dark-band, buttons solid, mark initial
+palette: blue-black-cornflower (dark ocean bg #0a0d14, teal accent #5ab9fc)
+type: funnel (Funnel Display / Funnel Sans + DM Mono)
+moments: cursor-spotlight (hero), counter-rolls (stats)
+page-kind: browse
+-->
+<html lang="en" data-type="software" data-radius="sharp" data-ground="sky" data-buttons="solid" data-motion>
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>1925 Maritime Disasters | Wreckship</title>
-  <meta name="description" content="Browse 34 shipwrecks and maritime incidents that occurred in 1925. Explore locations, casualties, and historical details.">
-  <link rel="canonical" href="https://www.wreckship.me/year/1925/">
-  <meta name="robots" content="index,follow">
-  
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Wreckship">
-  <meta property="og:locale" content="en_US">
-  <meta property="og:url" content="https://www.wreckship.me/year/1925/">
-  <meta property="og:title" content="1925 Maritime Disasters | Wreckship">
-  <meta property="og:description" content="Browse 34 shipwrecks that occurred in 1925.">
-  <meta property="og:image" content="https://www.wreckship.me/assets/social/og-default.png">
-  
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="1925 Maritime Disasters | Wreckship">
-  <meta name="twitter:description" content="Browse 34 shipwrecks that occurred in 1925.">
-  
-  <link rel="icon" href="/favicon.png">
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/pages.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>1925 Maritime Disasters | Wreckship</title>
+<meta name="description" content="Browse 34 shipwrecks and maritime incidents that occurred in 1925. Explore locations, casualties, and historical details.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Wreckship">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://www.wreckship.me/year/1925/">
+<meta property="og:title" content="1925 Maritime Disasters | Wreckship">
+<meta property="og:description" content="Browse 34 shipwrecks and maritime incidents that occurred in 1925. Explore locations, casualties, and historical details.">
+<meta property="og:image" content="https://www.wreckship.me/assets/social/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="1925 Maritime Disasters | Wreckship">
+<meta name="twitter:description" content="Browse 34 shipwrecks and maritime incidents that occurred in 1925. Explore locations, casualties, and historical details.">
+<meta name="twitter:image" content="https://www.wreckship.me/assets/social/og-default.png">
+<link rel="canonical" href="https://www.wreckship.me/year/1925/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="icon" href="/assets/icons/mark-initial.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0a0d14">
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..700&family=Funnel+Sans:wght@400..600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/assets/system.css">
+<link rel="stylesheet" href="/assets/assets/ui/cards.css">
+<link rel="stylesheet" href="/assets/assets/motion/motion.css">
+<link rel="stylesheet" href="/assets/assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="/assets/assets/layout/layout.css">
+<link rel="stylesheet" href="/assets/assets/icons/icon.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="/assets/assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="/assets/assets/moments/moments.js">
+<link rel="modulepreload" href="/assets/assets/moments/lib.js">
+<link rel="modulepreload" href="/assets/assets/moments/cursor-spotlight/moment.js">
+<link rel="modulepreload" href="/assets/assets/moments/counter-rolls/moment.js">
 </head>
 <body>
-  <a href="#main" class="skip-link">Skip to content</a>
-  <header class="site-header">
-    <a href="/" class="brand"><span class="dot"></span>WRECKSHIP</a>
-    <nav><a href="/">Map</a> <a href="/wrecks/">Wrecks</a> <a href="/year/1925/" class="active">1925</a></nav>
-  </header>
-  
-  <main id="main" class="page-container">
-    <section class="browse-hero">
-      <h1>1925 Maritime Disasters</h1>
-      <p>34 shipwrecks recorded in this year</p>
-    </section>
-    
-    <div class="wreck-list">
-      <article class="wreck-card" style="border-left-color: #e3b23c;">
-        <div class="wreck-card-header">
-          <span class="wreck-category" style="background: #e3b23c;">Cargo/Merchant</span>
-          <time datetime="1925-01-01">1925</time>
-        </div>
-        <h2><a href="/wreck/manuel-caragol/">Manuel Caragol</a></h2>
-        <div class="wreck-meta">
-          <span>📍 48.0830°N, 67.6670°W</span>
-          <span>☠ Unknown casualties</span>
-          <span>🌊 international waters</span>
-        </div>
-      </article>
-      <article class="wreck-card" style="border-left-color: #e3b23c;">
-        <div class="wreck-card-header">
-          <span class="wreck-category" style="background: #e3b23c;">Cargo/Merchant</span>
-          <time datetime="1925-01-01">1925</time>
-        </div>
-        <h2><a href="/wreck/waldtrout-horn/">Waldtrout Horn</a></h2>
-        <div class="wreck-meta">
-          <span>📍 48.5500°N, 24.4170°W</span>
-          <span>☠ Unknown casualties</span>
-          <span>🌊 international waters</span>
-        </div>
-      </article>
-      <article class="wreck-card" style="border-left-color: #e3b23c;">
-        <div class="wreck-card-header">
-          <span class="wreck-category" style="background: #e3b23c;">Cargo/Merchant</span>
-          <time datetime="1925-01-01">1925</time>
-        </div>
-        <h2><a href="/wreck/asator/">Asator</a></h2>
-        <div class="wreck-meta">
-          <span>📍 49.0000°N, 3.3330°W</span>
-          <span>☠ Unknown casualties</span>
-          <span>🌊 international waters</span>
-        </div>
-      </article>
-      <article class="wreck-card" style="border-left-color: #e3b23c;">
-        <div class="wreck-card-header">
-          <span class="wreck-category" style="background: #e3b23c;">Cargo/Merchant</span>
-          <time datetime="1925-01-01">1925</time>
-        </div>
-        <h2><a href="/wreck/josefita/">Josefita</a></h2>
-        <div class="wreck-meta">
-          <span>📍 36.7170°N, 8.3330°W</span>
-          <span>☠ Unknown casualties</span>
-          <span>🌊 international waters</span>
-        </div>
-      </article>
-      <article class="wreck-card" style="border-left-color: #e3b23c;">
-        <div class="wreck-card-header">
-          <span class="wreck-category" style="background: #e3b23c;">Cargo/Merchant</span>
-          <time datetime="1925-01-01">1925</time>
-        </div>
-        <h2><a href="/wreck/notre-dame-de-lourdes/">Notre Dame de Lourdes</a></h2>
-        <div class="wreck-meta">
-          <span>📍 48.5830°N, 5.4170°W</span>
-          <span>☠ Unknown casualties</span>
-          <span>🌊 international waters</span>
-        </div>
-      </article>
-      <article class="wreck-card" style="border-left-color: #e3b23c;">
-        <div class="wreck-card-header">
-          <span class="wreck-category" style="background: #e3b23c;">Cargo/Merchant</span>
-          <time datetime="1925-01-01">1925</time>
-        </div>
-        <h2><a href="/wreck/ferncliff/">Ferncliff</a></h2>
-        <div class="wreck-meta">
-          <span>📍 12.0000°N, 43.5670°E</span>
-          <span>☠ Unknown casualties</span>
-          <span>🌊 international waters</span>
-        </div>
-      </article>
-      <article class="wreck-card" style="border-left-color: #e3b23c;">
-        <div class="wreck-card-header">
-          <span class="wreck-category" style="background: #e3b23c;">Cargo/Merchant</span>
-          <time datetime="1925-01-01">1925</time>
-        </div>
-        <h2><a href="/wreck/spain-maru/">Spain Maru</a></h2>
-        <div class="wreck-meta">
-          <span>📍 38.3170°N, 141.5500°E</span>
-          <span>☠ Unknown casualties</span>
-          <span>🌊 international waters</span>
-        </div>
-      </article>
-      <article class="wreck-card" style="border-left-color: #e3b23c;">
-        <div class="wreck-card-header">
-          <span class="wreck-category" style="background: #e3b23c;">Cargo/Merchant</span>
-          <time datetime="1925-01-01">1925</time>
-        </div>
-        <h2><a href="/wreck/ekaterina-inglessi/">Ekaterina Inglessi</a></h2>
-        <div class="wreck-meta">
-          <span>📍 34.5670°N, 27.8670°E</span>
-          <span>☠ Unknown casualties</span>
-          <span>🌊 international waters</span>
-        </div>
-      </article>
-      <article class="wreck-card" style="border-left-color: #e3b23c;">
-        <div class="wreck-card-header">
-          <span class="wreck-category" style="background: #e3b23c;">Cargo/Merchant</span>
-          <time datetime="1925-01-01">1925</time>
-        </div>
-        <h2><a href="/wreck/barbara/">Barbara</a></h2>
-        <div class="wreck-meta">
-          <span>📍 54.8981°N, 132.4917°W</span>
-          <span>☠ Unknown casualties</span>
-          <span>🌊 international waters</span>
-        </div>
-      </article>
-      <article class="wreck-card" style="border-left-color: #e3b23c;">
-        <div class="wreck-card-header">
-          <span class="wreck-category" style="background: #e3b23c;">Cargo/Merchant</span>
-          <time datetime="1925-01-01">1925</time>
-        </div>
-        <h2><a href="/wreck/duxbury/">Duxbury</a></h2>
-        <div class="wreck-meta">
-          <span>📍 70.8028°N, 152.1847°W</span>
-          <span>☠ Unknown casualties</span>
-          <span>🌊 international waters</span>
-        </div>
-      </article>
-      <article class="wreck-card" style="border-left-color: #e3b23c;">
-        <div class="wreck-card-header">
-          <span class="wreck-category" style="background: #e3b23c;">Cargo/Merchant</span>
-          <time datetime="1925-01-01">1925</time>
-        </div>
-        <h2><a href="/wreck/africanic/">Africanic</a></h2>
-        <div class="wreck-meta">
-          <span>📍 43.0670°N, 90.4170°W</span>
-          <span>☠ Unknown casualties</span>
-          <span>🌊 international waters</span>
-        </div>
-      </article>
-      <article class="wreck-card" style="border-left-color: #e3b23c;">
-        <div class="wreck-card-header">
-          <span class="wreck-category" style="background: #e3b23c;">Cargo/Merchant</span>
-          <time datetime="1925-01-01">1925</time>
-        </div>
-        <h2><a href="/wreck/lilyada/">Lilyada</a></h2>
-        <div class="wreck-meta">
-          <span>📍 38.9170°N, 9.5830°W</span>
-          <span>☠ Unknown casualties</span>
-          <span>🌊 international waters</span>
-        </div>
-      </article>
-      <article class="wreck-card" style="border-left-color: #e3b23c;">
-        <div class="wreck-card-header">
-          <span class="wreck-category" style="background: #e3b23c;">Cargo/Merchant</span>
-          <time datetime="1925-01-01">1925</time>
-        </div>
-        <h2><a href="/wreck/virginius/">Virginius</a></h2>
-        <div class="wreck-meta">
-          <span>📍 54.9170°N, 165.8330°W</span>
-          <span>☠ Unknown casualties</span>
-          <span>🌊 international waters</span>
-        </div>
-      </article>
-      <article class="wreck-card" style="border-left-color: #e3b23c;">
-        <div class="wreck-card-header">
-          <span class="wreck-category" style="background: #e3b23c;">Cargo/Merchant</span>
-          <time datetime="1925-01-01">1925</time>
-        </div>
-        <h2><a href="/wreck/bayeskimo/">Bayeskimo</a></h2>
-        <div class="wreck-meta">
-          <span>📍 59.2500°N, 67.2500°W</span>
-          <span>☠ Unknown casualties</span>
-          <span>🌊 international waters</span>
-        </div>
-      </article>
-      <article class="wreck-card" style="border-left-color: #e3b23c;">
-        <div class="wreck-card-header">
-          <span class="wreck-category" style="background: #e3b23c;">Cargo/Merchant</span>
-          <time datetime="1925-01-01">1925</time>
-        </div>
-        <h2><a href="/wreck/dreamer/">Dreamer</a></h2>
-        <div class="wreck-meta">
-          <span>📍 55.3833°N, 131.7333°W</span>
-          <span>☠ Unknown casualties</span>
-          <span>🌊 international waters</span>
-        </div>
-      </article>
-      <article class="wreck-card" style="border-left-color: #e3b23c;">
-        <div class="wreck-card-header">
-          <span class="wreck-category" style="background: #e3b23c;">Cargo/Merchant</span>
-          <time datetime="1925-01-01">1925</time>
-        </div>
-        <h2><a href="/wreck/aksala/">Aksala</a></h2>
-        <div class="wreck-meta">
-          <span>📍 55.4170°N, 132.2670°W</span>
-          <span>☠ Unknown casualties</span>
-          <span>🌊 international waters</span>
-        </div>
-      </article>
-      <article class="wreck-card" style="border-left-color: #e3b23c;">
-        <div class="wreck-card-header">
-          <span class="wreck-category" style="background: #e3b23c;">Cargo/Merchant</span>
-          <time datetime="1925-01-01">1925</time>
-        </div>
-        <h2><a href="/wreck/peggy/">Peggy</a></h2>
-        <div class="wreck-meta">
-          <span>📍 55.9472°N, 133.6139°W</span>
-          <span>☠ Unknown casualties</span>
-          <span>🌊 international waters</span>
-        </div>
-      </article>
-      <article class="wreck-card" style="border-left-color: #e3b23c;">
-        <div class="wreck-card-header">
-          <span class="wreck-category" style="background: #e3b23c;">Cargo/Merchant</span>
-          <time datetime="1925-01-01">1925</time>
-        </div>
-        <h2><a href="/wreck/therimal/">Therimal</a></h2>
-        <div class="wreck-meta">
-          <span>📍 55.0000°N, 4.0000°E</span>
-          <span>☠ Unknown casualties</span>
-          <span>🌊 international waters</span>
-        </div>
-      </article>
-      <article class="wreck-card" style="border-left-color: #e3b23c;">
-        <div class="wreck-card-header">
-          <span class="wreck-category" style="background: #e3b23c;">Cargo/Merchant</span>
-          <time datetime="1925-01-01">1925</time>
-        </div>
-        <h2><a href="/wreck/ariel/">Ariel</a></h2>
-        <div class="wreck-meta">
-          <span>📍 65.2830°N, 165.8330°W</span>
-          <span>☠ Unknown casualties</span>
-          <span>🌊 international waters</span>
-        </div>
-      </article>
-      <article class="wreck-card" style="border-left-color: #e3b23c;">
-        <div class="wreck-card-header">
-          <span class="wreck-category" style="background: #e3b23c;">Cargo/Merchant</span>
-          <time datetime="1925-01-01">1925</time>
-        </div>
-        <h2><a href="/wreck/uss-s-51/">USS S-51</a></h2>
-        <div class="wreck-meta">
-          <span>📍 41.2417°N, 71.2711°W</span>
-          <span>☠ Unknown casualties</span>
-          <span>🌊 international waters</span>
-        </div>
-      </article>
-      <article class="wreck-card" style="border-left-color: #e3b23c;">
-        <div class="wreck-card-header">
-          <span class="wreck-category" style="background: #e3b23c;">Cargo/Merchant</span>
-          <time datetime="1925-01-01">1925</time>
-        </div>
-        <h2><a href="/wreck/ysselstroom/">Ysselstroom</a></h2>
-        <div class="wreck-meta">
-          <span>📍 4.7500°N, 8.7330°W</span>
-          <span>☠ Unknown casualties</span>
-          <span>🌊 international waters</span>
-        </div>
-      </article>
-      <article class="wreck-card" style="border-left-color: #e3b23c;">
-        <div class="wreck-card-header">
-          <span class="wreck-category" style="background: #e3b23c;">Cargo/Merchant</span>
-          <time datetime="1925-01-01">1925</time>
-        </div>
-        <h2><a href="/wreck/ignazio-florio/">Ignazio Florio</a></h2>
-        <div class="wreck-meta">
-          <span>📍 49.8330°N, 37.7670°W</span>
-          <span>☠ Unknown casualties</span>
-          <span>🌊 international waters</span>
-        </div>
-      </article>
-      <article class="wreck-card" style="border-left-color: #e3b23c;">
-        <div class="wreck-card-header">
-          <span class="wreck-category" style="background: #e3b23c;">Cargo/Merchant</span>
-          <time datetime="1925-01-01">1925</time>
-        </div>
-        <h2><a href="/wreck/nancy-lee/">Nancy Lee</a></h2>
-        <div class="wreck-meta">
-          <span>📍 48.2000°N, 32.8500°W</span>
-          <span>☠ Unknown casualties</span>
-          <span>🌊 international waters</span>
-        </div>
-      </article>
-      <article class="wreck-card" style="border-left-color: #e3b23c;">
-        <div class="wreck-card-header">
-          <span class="wreck-category" style="background: #e3b23c;">Cargo/Merchant</span>
-          <time datetime="1925-01-01">1925</time>
-        </div>
-        <h2><a href="/wreck/elven/">Elven</a></h2>
-        <div class="wreck-meta">
-          <span>📍 49.3330°N, 41.0000°W</span>
-          <span>☠ Unknown casualties</span>
-          <span>🌊 international waters</span>
-        </div>
-      </article>
-      <article class="wreck-card" style="border-left-color: #e3b23c;">
-        <div class="wreck-card-header">
-          <span class="wreck-category" style="background: #e3b23c;">Cargo/Merchant</span>
-          <time datetime="1925-01-01">1925</time>
-        </div>
-        <h2><a href="/wreck/algiers/">Algiers</a></h2>
-        <div class="wreck-meta">
-          <span>📍 37.5830°N, 69.3830°W</span>
-          <span>☠ Unknown casualties</span>
-          <span>🌊 international waters</span>
-        </div>
-      </article>
-      <article class="wreck-card" style="border-left-color: #e3b23c;">
-        <div class="wreck-card-header">
-          <span class="wreck-category" style="background: #e3b23c;">Cargo/Merchant</span>
-          <time datetime="1925-01-01">1925</time>
-        </div>
-        <h2><a href="/wreck/hms-m1/">HMS M1</a></h2>
-        <div class="wreck-meta">
-          <span>📍 49.9830°N, 3.9330°W</span>
-          <span>☠ Unknown casualties</span>
-          <span>🌊 international waters</span>
-        </div>
-      </article>
-      <article class="wreck-card" style="border-left-color: #e3b23c;">
-        <div class="wreck-card-header">
-          <span class="wreck-category" style="background: #e3b23c;">Cargo/Merchant</span>
-          <time datetime="1925-01-01">1925</time>
-        </div>
-        <h2><a href="/wreck/horace-m-bickford/">Horace M. Bickford</a></h2>
-        <div class="wreck-meta">
-          <span>📍 25.3830°N, 85.3330°W</span>
-          <span>☠ Unknown casualties</span>
-          <span>🌊 international waters</span>
-        </div>
-      </article>
-      <article class="wreck-card" style="border-left-color: #e3b23c;">
-        <div class="wreck-card-header">
-          <span class="wreck-category" style="background: #e3b23c;">Cargo/Merchant</span>
-          <time datetime="1925-01-01">1925</time>
-        </div>
-        <h2><a href="/wreck/marion-n-cobb/">Marion N. Cobb</a></h2>
-        <div class="wreck-meta">
-          <span>📍 29.0000°N, 87.0000°W</span>
-          <span>☠ Unknown casualties</span>
-          <span>🌊 international waters</span>
-        </div>
-      </article>
-      <article class="wreck-card" style="border-left-color: #e3b23c;">
-        <div class="wreck-card-header">
-          <span class="wreck-category" style="background: #e3b23c;">Cargo/Merchant</span>
-          <time datetime="1925-01-01">1925</time>
-        </div>
-        <h2><a href="/wreck/emilia/">Emilia</a></h2>
-        <div class="wreck-meta">
-          <span>📍 44.0670°N, 9.4170°E</span>
-          <span>☠ Unknown casualties</span>
-          <span>🌊 international waters</span>
-        </div>
-      </article>
-      <article class="wreck-card" style="border-left-color: #e3b23c;">
-        <div class="wreck-card-header">
-          <span class="wreck-category" style="background: #e3b23c;">Cargo/Merchant</span>
-          <time datetime="1925-01-01">1925</time>
-        </div>
-        <h2><a href="/wreck/marina/">Marina</a></h2>
-        <div class="wreck-meta">
-          <span>📍 39.5830°N, 36.3330°W</span>
-          <span>☠ Unknown casualties</span>
-          <span>🌊 international waters</span>
-        </div>
-      </article>
-      <article class="wreck-card" style="border-left-color: #e3b23c;">
-        <div class="wreck-card-header">
-          <span class="wreck-category" style="background: #e3b23c;">Cargo/Merchant</span>
-          <time datetime="1925-01-01">1925</time>
-        </div>
-        <h2><a href="/wreck/fortune/">Fortune</a></h2>
-        <div class="wreck-meta">
-          <span>📍 17.0000°S, 152.0000°W</span>
-          <span>☠ Unknown casualties</span>
-          <span>🌊 international waters</span>
-        </div>
-      </article>
-      <article class="wreck-card" style="border-left-color: #e3b23c;">
-        <div class="wreck-card-header">
-          <span class="wreck-category" style="background: #e3b23c;">Cargo/Merchant</span>
-          <time datetime="1925-01-01">1925</time>
-        </div>
-        <h2><a href="/wreck/edward-j-lawrence/">Edward J. Lawrence</a></h2>
-        <div class="wreck-meta">
-          <span>📍 43.6689°N, 70.2189°W</span>
-          <span>☠ Unknown casualties</span>
-          <span>🌊 international waters</span>
-        </div>
-      </article>
-      <article class="wreck-card" style="border-left-color: #e3b23c;">
-        <div class="wreck-card-header">
-          <span class="wreck-category" style="background: #e3b23c;">Cargo/Merchant</span>
-          <time datetime="1925-01-01">1925</time>
-        </div>
-        <h2><a href="/wreck/christina-rueda/">CHRISTINA RUEDA</a></h2>
-        <div class="wreck-meta">
-          <span>📍 46.1691°N, 1.4138°W</span>
-          <span>☠ Unknown casualties</span>
-          <span>🌊 France</span>
-        </div>
-      </article>
-      <article class="wreck-card" style="border-left-color: #e3b23c;">
-        <div class="wreck-card-header">
-          <span class="wreck-category" style="background: #e3b23c;">Cargo/Merchant</span>
-          <time datetime="1925-01-01">1925</time>
-        </div>
-        <h2><a href="/wreck/gapeau/">GAPEAU</a></h2>
-        <div class="wreck-meta">
-          <span>📍 43.0549°N, 5.7909°E</span>
-          <span>☠ Unknown casualties</span>
-          <span>🌊 France</span>
-        </div>
-      </article>
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="nav__logo" href="/"><span class="mark" data-mark="initial" aria-hidden="true"></span>Wreckship</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item">
+        <a class="nav__link" href="#product">Product <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-3">
+              <p class="t-label">Explore</p>
+              <a href="/globe/">Globe<span>Interactive 3D map of all wrecks</span></a>
+              <a href="#product">Search<span>Filter by name, year, category</span></a>
+              <a href="#product">Categories<span>40 vessel types</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label">Developers</p>
+              <a href="#product">API<span>REST, sub-100ms, GeoJSON</span></a>
+              <a href="#product">Exports<span>JSON, CSV, KML, GPX</span></a>
+              <a href="#product">Docs<span>OpenAPI spec &amp; examples</span></a>
+            </div>
+            <a class="menu-card span-3 start-10" href="/about/">
+              <div class="panel"><img class="frame__img" src="/assets/photos/maritime-researcher.jpg" alt="Researcher analyzing wreck data on screen" loading="lazy"></div>
+              <span class="t-card">About Wreckship</span>
+              <span class="t-small muted">Our mission &amp; team</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="#proof">Data</a></div>
+      <div class="nav__item"><a class="nav__link" href="/about/">About</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="/globe/">Explore globe</a>
     </div>
-  </main>
-  
-  <footer class="site-footer">
-    <p>&copy; 2026 Wreckship | <a href="/">Home</a> | <a href="/wrecks/">All Wrecks</a></p>
-  </footer>
-  
-  <script defer src="/analytics.js"></script>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
+
+<main id="main-content">
+
+  <!-- HERO -->
+  <section class="hero hero--centred" data-enter aria-labelledby="hero-h" data-moment="cursor-spotlight" data-moment-opts='{"radius": 0.4}'>
+    <div class="wrap"><div class="hero-text">
+      <div class="hero__c">
+        <a class="pill" href="#proof"><span>34 wrecks in 1925</span><span class="muted">1742–2024</span></a>
+        <h1 id="hero-h"><span class="ly-mark" aria-hidden="true"></span> Maritime Disasters in 1925</h1>
+        <p class="hero__lead" style="color: var(--p-ink);">34 shipwrecks and incidents documented in our catalogue for this year.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="/globe/">Explore on globe</a></div>
+      </div>
+      <div class="hero__window" role="img" aria-label="Year 1925 wreck distribution">
+        <div class="ly-piece" aria-hidden="true" style="background: radial-gradient(ellipse at center, #1a2a3a 0%, #0a0d14 70%); border-radius: var(--r-lg); min-height: 300px; display: flex; align-items: center; justify-content: center;">
+          <svg viewBox="0 0 120 120" width="120" height="120" fill="none" stroke="var(--p-accent)" stroke-width="1.5" opacity="0.3" aria-hidden="true">
+            <circle cx="60" cy="60" r="50"/>
+            <path d="M60 10v12M60 98v12M10 60h12M98 60h12"/>
+          </svg>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- WRECK LIST -->
+  <section class="section g2 bg-topglow" id="wrecks" aria-labelledby="wrecks-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="section-head">
+          <h2 id="wrecks-h">Incidents. <span class="muted">34 wrecks documented.</span></h2>
+        </div>
+        <div class="grid">
+          <a href="/wreck/africanic/" class="card card--row card--open span-6" style="border-left: 4px solid #7c93a6;">
+            <div class="card__ico" style="width: 12px; height: 12px; border-radius: 3px; background: #7c93a6;"></div>
+            <div style="flex: 1; min-width: 0;">
+              <h3 style="margin: 0 0 4px; font-size: 16px;">Africanic</h3>
+              <p class="t-small muted" style="margin: 0;">Unknown casualties • international waters</p>
+            </div>
+            <svg class="card__arrow" viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 3l6 6-6 6"/></svg>
+          </a>
+          <a href="/wreck/aksala/" class="card card--row card--open span-6" style="border-left: 4px solid #7c93a6;">
+            <div class="card__ico" style="width: 12px; height: 12px; border-radius: 3px; background: #7c93a6;"></div>
+            <div style="flex: 1; min-width: 0;">
+              <h3 style="margin: 0 0 4px; font-size: 16px;">Aksala</h3>
+              <p class="t-small muted" style="margin: 0;">Unknown casualties • international waters</p>
+            </div>
+            <svg class="card__arrow" viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 3l6 6-6 6"/></svg>
+          </a>
+          <a href="/wreck/algiers/" class="card card--row card--open span-6" style="border-left: 4px solid #7c93a6;">
+            <div class="card__ico" style="width: 12px; height: 12px; border-radius: 3px; background: #7c93a6;"></div>
+            <div style="flex: 1; min-width: 0;">
+              <h3 style="margin: 0 0 4px; font-size: 16px;">Algiers</h3>
+              <p class="t-small muted" style="margin: 0;">Unknown casualties • international waters</p>
+            </div>
+            <svg class="card__arrow" viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 3l6 6-6 6"/></svg>
+          </a>
+          <a href="/wreck/ariel/" class="card card--row card--open span-6" style="border-left: 4px solid #7c93a6;">
+            <div class="card__ico" style="width: 12px; height: 12px; border-radius: 3px; background: #7c93a6;"></div>
+            <div style="flex: 1; min-width: 0;">
+              <h3 style="margin: 0 0 4px; font-size: 16px;">Ariel</h3>
+              <p class="t-small muted" style="margin: 0;">Unknown casualties • international waters</p>
+            </div>
+            <svg class="card__arrow" viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 3l6 6-6 6"/></svg>
+          </a>
+          <a href="/wreck/asator/" class="card card--row card--open span-6" style="border-left: 4px solid #7c93a6;">
+            <div class="card__ico" style="width: 12px; height: 12px; border-radius: 3px; background: #7c93a6;"></div>
+            <div style="flex: 1; min-width: 0;">
+              <h3 style="margin: 0 0 4px; font-size: 16px;">Asator</h3>
+              <p class="t-small muted" style="margin: 0;">Unknown casualties • international waters</p>
+            </div>
+            <svg class="card__arrow" viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 3l6 6-6 6"/></svg>
+          </a>
+          <a href="/wreck/barbara/" class="card card--row card--open span-6" style="border-left: 4px solid #7c93a6;">
+            <div class="card__ico" style="width: 12px; height: 12px; border-radius: 3px; background: #7c93a6;"></div>
+            <div style="flex: 1; min-width: 0;">
+              <h3 style="margin: 0 0 4px; font-size: 16px;">Barbara</h3>
+              <p class="t-small muted" style="margin: 0;">Unknown casualties • international waters</p>
+            </div>
+            <svg class="card__arrow" viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 3l6 6-6 6"/></svg>
+          </a>
+          <a href="/wreck/bayeskimo/" class="card card--row card--open span-6" style="border-left: 4px solid #7c93a6;">
+            <div class="card__ico" style="width: 12px; height: 12px; border-radius: 3px; background: #7c93a6;"></div>
+            <div style="flex: 1; min-width: 0;">
+              <h3 style="margin: 0 0 4px; font-size: 16px;">Bayeskimo</h3>
+              <p class="t-small muted" style="margin: 0;">Unknown casualties • international waters</p>
+            </div>
+            <svg class="card__arrow" viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 3l6 6-6 6"/></svg>
+          </a>
+          <a href="/wreck/christina-rueda/" class="card card--row card--open span-6" style="border-left: 4px solid #7c93a6;">
+            <div class="card__ico" style="width: 12px; height: 12px; border-radius: 3px; background: #7c93a6;"></div>
+            <div style="flex: 1; min-width: 0;">
+              <h3 style="margin: 0 0 4px; font-size: 16px;">CHRISTINA RUEDA</h3>
+              <p class="t-small muted" style="margin: 0;">Unknown casualties • France</p>
+            </div>
+            <svg class="card__arrow" viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 3l6 6-6 6"/></svg>
+          </a>
+          <a href="/wreck/dreamer/" class="card card--row card--open span-6" style="border-left: 4px solid #7c93a6;">
+            <div class="card__ico" style="width: 12px; height: 12px; border-radius: 3px; background: #7c93a6;"></div>
+            <div style="flex: 1; min-width: 0;">
+              <h3 style="margin: 0 0 4px; font-size: 16px;">Dreamer</h3>
+              <p class="t-small muted" style="margin: 0;">Unknown casualties • international waters</p>
+            </div>
+            <svg class="card__arrow" viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 3l6 6-6 6"/></svg>
+          </a>
+          <a href="/wreck/duxbury/" class="card card--row card--open span-6" style="border-left: 4px solid #7c93a6;">
+            <div class="card__ico" style="width: 12px; height: 12px; border-radius: 3px; background: #7c93a6;"></div>
+            <div style="flex: 1; min-width: 0;">
+              <h3 style="margin: 0 0 4px; font-size: 16px;">Duxbury</h3>
+              <p class="t-small muted" style="margin: 0;">Unknown casualties • international waters</p>
+            </div>
+            <svg class="card__arrow" viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 3l6 6-6 6"/></svg>
+          </a>
+          <a href="/wreck/edward-j-lawrence/" class="card card--row card--open span-6" style="border-left: 4px solid #7c93a6;">
+            <div class="card__ico" style="width: 12px; height: 12px; border-radius: 3px; background: #7c93a6;"></div>
+            <div style="flex: 1; min-width: 0;">
+              <h3 style="margin: 0 0 4px; font-size: 16px;">Edward J. Lawrence</h3>
+              <p class="t-small muted" style="margin: 0;">Unknown casualties • international waters</p>
+            </div>
+            <svg class="card__arrow" viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 3l6 6-6 6"/></svg>
+          </a>
+          <a href="/wreck/ekaterina-inglessi/" class="card card--row card--open span-6" style="border-left: 4px solid #7c93a6;">
+            <div class="card__ico" style="width: 12px; height: 12px; border-radius: 3px; background: #7c93a6;"></div>
+            <div style="flex: 1; min-width: 0;">
+              <h3 style="margin: 0 0 4px; font-size: 16px;">Ekaterina Inglessi</h3>
+              <p class="t-small muted" style="margin: 0;">Unknown casualties • international waters</p>
+            </div>
+            <svg class="card__arrow" viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 3l6 6-6 6"/></svg>
+          </a>
+          <a href="/wreck/elven/" class="card card--row card--open span-6" style="border-left: 4px solid #7c93a6;">
+            <div class="card__ico" style="width: 12px; height: 12px; border-radius: 3px; background: #7c93a6;"></div>
+            <div style="flex: 1; min-width: 0;">
+              <h3 style="margin: 0 0 4px; font-size: 16px;">Elven</h3>
+              <p class="t-small muted" style="margin: 0;">Unknown casualties • international waters</p>
+            </div>
+            <svg class="card__arrow" viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 3l6 6-6 6"/></svg>
+          </a>
+          <a href="/wreck/emilia/" class="card card--row card--open span-6" style="border-left: 4px solid #7c93a6;">
+            <div class="card__ico" style="width: 12px; height: 12px; border-radius: 3px; background: #7c93a6;"></div>
+            <div style="flex: 1; min-width: 0;">
+              <h3 style="margin: 0 0 4px; font-size: 16px;">Emilia</h3>
+              <p class="t-small muted" style="margin: 0;">Unknown casualties • international waters</p>
+            </div>
+            <svg class="card__arrow" viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 3l6 6-6 6"/></svg>
+          </a>
+          <a href="/wreck/ferncliff/" class="card card--row card--open span-6" style="border-left: 4px solid #7c93a6;">
+            <div class="card__ico" style="width: 12px; height: 12px; border-radius: 3px; background: #7c93a6;"></div>
+            <div style="flex: 1; min-width: 0;">
+              <h3 style="margin: 0 0 4px; font-size: 16px;">Ferncliff</h3>
+              <p class="t-small muted" style="margin: 0;">Unknown casualties • international waters</p>
+            </div>
+            <svg class="card__arrow" viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 3l6 6-6 6"/></svg>
+          </a>
+          <a href="/wreck/fortune/" class="card card--row card--open span-6" style="border-left: 4px solid #7c93a6;">
+            <div class="card__ico" style="width: 12px; height: 12px; border-radius: 3px; background: #7c93a6;"></div>
+            <div style="flex: 1; min-width: 0;">
+              <h3 style="margin: 0 0 4px; font-size: 16px;">Fortune</h3>
+              <p class="t-small muted" style="margin: 0;">Unknown casualties • international waters</p>
+            </div>
+            <svg class="card__arrow" viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 3l6 6-6 6"/></svg>
+          </a>
+          <a href="/wreck/gapeau/" class="card card--row card--open span-6" style="border-left: 4px solid #7c93a6;">
+            <div class="card__ico" style="width: 12px; height: 12px; border-radius: 3px; background: #7c93a6;"></div>
+            <div style="flex: 1; min-width: 0;">
+              <h3 style="margin: 0 0 4px; font-size: 16px;">GAPEAU</h3>
+              <p class="t-small muted" style="margin: 0;">Unknown casualties • France</p>
+            </div>
+            <svg class="card__arrow" viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 3l6 6-6 6"/></svg>
+          </a>
+          <a href="/wreck/hms-m1/" class="card card--row card--open span-6" style="border-left: 4px solid #7c93a6;">
+            <div class="card__ico" style="width: 12px; height: 12px; border-radius: 3px; background: #7c93a6;"></div>
+            <div style="flex: 1; min-width: 0;">
+              <h3 style="margin: 0 0 4px; font-size: 16px;">HMS M1</h3>
+              <p class="t-small muted" style="margin: 0;">Unknown casualties • international waters</p>
+            </div>
+            <svg class="card__arrow" viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 3l6 6-6 6"/></svg>
+          </a>
+          <a href="/wreck/horace-m-bickford/" class="card card--row card--open span-6" style="border-left: 4px solid #7c93a6;">
+            <div class="card__ico" style="width: 12px; height: 12px; border-radius: 3px; background: #7c93a6;"></div>
+            <div style="flex: 1; min-width: 0;">
+              <h3 style="margin: 0 0 4px; font-size: 16px;">Horace M. Bickford</h3>
+              <p class="t-small muted" style="margin: 0;">Unknown casualties • international waters</p>
+            </div>
+            <svg class="card__arrow" viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 3l6 6-6 6"/></svg>
+          </a>
+          <a href="/wreck/ignazio-florio/" class="card card--row card--open span-6" style="border-left: 4px solid #7c93a6;">
+            <div class="card__ico" style="width: 12px; height: 12px; border-radius: 3px; background: #7c93a6;"></div>
+            <div style="flex: 1; min-width: 0;">
+              <h3 style="margin: 0 0 4px; font-size: 16px;">Ignazio Florio</h3>
+              <p class="t-small muted" style="margin: 0;">Unknown casualties • international waters</p>
+            </div>
+            <svg class="card__arrow" viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 3l6 6-6 6"/></svg>
+          </a>
+          <a href="/wreck/josefita/" class="card card--row card--open span-6" style="border-left: 4px solid #7c93a6;">
+            <div class="card__ico" style="width: 12px; height: 12px; border-radius: 3px; background: #7c93a6;"></div>
+            <div style="flex: 1; min-width: 0;">
+              <h3 style="margin: 0 0 4px; font-size: 16px;">Josefita</h3>
+              <p class="t-small muted" style="margin: 0;">Unknown casualties • international waters</p>
+            </div>
+            <svg class="card__arrow" viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 3l6 6-6 6"/></svg>
+          </a>
+          <a href="/wreck/lilyada/" class="card card--row card--open span-6" style="border-left: 4px solid #7c93a6;">
+            <div class="card__ico" style="width: 12px; height: 12px; border-radius: 3px; background: #7c93a6;"></div>
+            <div style="flex: 1; min-width: 0;">
+              <h3 style="margin: 0 0 4px; font-size: 16px;">Lilyada</h3>
+              <p class="t-small muted" style="margin: 0;">Unknown casualties • international waters</p>
+            </div>
+            <svg class="card__arrow" viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 3l6 6-6 6"/></svg>
+          </a>
+          <a href="/wreck/manuel-caragol/" class="card card--row card--open span-6" style="border-left: 4px solid #7c93a6;">
+            <div class="card__ico" style="width: 12px; height: 12px; border-radius: 3px; background: #7c93a6;"></div>
+            <div style="flex: 1; min-width: 0;">
+              <h3 style="margin: 0 0 4px; font-size: 16px;">Manuel Caragol</h3>
+              <p class="t-small muted" style="margin: 0;">Unknown casualties • international waters</p>
+            </div>
+            <svg class="card__arrow" viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 3l6 6-6 6"/></svg>
+          </a>
+          <a href="/wreck/marina/" class="card card--row card--open span-6" style="border-left: 4px solid #7c93a6;">
+            <div class="card__ico" style="width: 12px; height: 12px; border-radius: 3px; background: #7c93a6;"></div>
+            <div style="flex: 1; min-width: 0;">
+              <h3 style="margin: 0 0 4px; font-size: 16px;">Marina</h3>
+              <p class="t-small muted" style="margin: 0;">Unknown casualties • international waters</p>
+            </div>
+            <svg class="card__arrow" viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 3l6 6-6 6"/></svg>
+          </a>
+          <a href="/wreck/marion-n-cobb/" class="card card--row card--open span-6" style="border-left: 4px solid #7c93a6;">
+            <div class="card__ico" style="width: 12px; height: 12px; border-radius: 3px; background: #7c93a6;"></div>
+            <div style="flex: 1; min-width: 0;">
+              <h3 style="margin: 0 0 4px; font-size: 16px;">Marion N. Cobb</h3>
+              <p class="t-small muted" style="margin: 0;">Unknown casualties • international waters</p>
+            </div>
+            <svg class="card__arrow" viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 3l6 6-6 6"/></svg>
+          </a>
+          <a href="/wreck/nancy-lee/" class="card card--row card--open span-6" style="border-left: 4px solid #7c93a6;">
+            <div class="card__ico" style="width: 12px; height: 12px; border-radius: 3px; background: #7c93a6;"></div>
+            <div style="flex: 1; min-width: 0;">
+              <h3 style="margin: 0 0 4px; font-size: 16px;">Nancy Lee</h3>
+              <p class="t-small muted" style="margin: 0;">Unknown casualties • international waters</p>
+            </div>
+            <svg class="card__arrow" viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 3l6 6-6 6"/></svg>
+          </a>
+          <a href="/wreck/notre-dame-de-lourdes/" class="card card--row card--open span-6" style="border-left: 4px solid #7c93a6;">
+            <div class="card__ico" style="width: 12px; height: 12px; border-radius: 3px; background: #7c93a6;"></div>
+            <div style="flex: 1; min-width: 0;">
+              <h3 style="margin: 0 0 4px; font-size: 16px;">Notre Dame de Lourdes</h3>
+              <p class="t-small muted" style="margin: 0;">Unknown casualties • international waters</p>
+            </div>
+            <svg class="card__arrow" viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 3l6 6-6 6"/></svg>
+          </a>
+          <a href="/wreck/peggy/" class="card card--row card--open span-6" style="border-left: 4px solid #7c93a6;">
+            <div class="card__ico" style="width: 12px; height: 12px; border-radius: 3px; background: #7c93a6;"></div>
+            <div style="flex: 1; min-width: 0;">
+              <h3 style="margin: 0 0 4px; font-size: 16px;">Peggy</h3>
+              <p class="t-small muted" style="margin: 0;">Unknown casualties • international waters</p>
+            </div>
+            <svg class="card__arrow" viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 3l6 6-6 6"/></svg>
+          </a>
+          <a href="/wreck/spain-maru/" class="card card--row card--open span-6" style="border-left: 4px solid #7c93a6;">
+            <div class="card__ico" style="width: 12px; height: 12px; border-radius: 3px; background: #7c93a6;"></div>
+            <div style="flex: 1; min-width: 0;">
+              <h3 style="margin: 0 0 4px; font-size: 16px;">Spain Maru</h3>
+              <p class="t-small muted" style="margin: 0;">Unknown casualties • international waters</p>
+            </div>
+            <svg class="card__arrow" viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 3l6 6-6 6"/></svg>
+          </a>
+          <a href="/wreck/therimal/" class="card card--row card--open span-6" style="border-left: 4px solid #7c93a6;">
+            <div class="card__ico" style="width: 12px; height: 12px; border-radius: 3px; background: #7c93a6;"></div>
+            <div style="flex: 1; min-width: 0;">
+              <h3 style="margin: 0 0 4px; font-size: 16px;">Therimal</h3>
+              <p class="t-small muted" style="margin: 0;">Unknown casualties • international waters</p>
+            </div>
+            <svg class="card__arrow" viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 3l6 6-6 6"/></svg>
+          </a>
+          <a href="/wreck/uss-s-51/" class="card card--row card--open span-6" style="border-left: 4px solid #7c93a6;">
+            <div class="card__ico" style="width: 12px; height: 12px; border-radius: 3px; background: #7c93a6;"></div>
+            <div style="flex: 1; min-width: 0;">
+              <h3 style="margin: 0 0 4px; font-size: 16px;">USS S-51</h3>
+              <p class="t-small muted" style="margin: 0;">Unknown casualties • international waters</p>
+            </div>
+            <svg class="card__arrow" viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 3l6 6-6 6"/></svg>
+          </a>
+          <a href="/wreck/virginius/" class="card card--row card--open span-6" style="border-left: 4px solid #7c93a6;">
+            <div class="card__ico" style="width: 12px; height: 12px; border-radius: 3px; background: #7c93a6;"></div>
+            <div style="flex: 1; min-width: 0;">
+              <h3 style="margin: 0 0 4px; font-size: 16px;">Virginius</h3>
+              <p class="t-small muted" style="margin: 0;">Unknown casualties • international waters</p>
+            </div>
+            <svg class="card__arrow" viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 3l6 6-6 6"/></svg>
+          </a>
+          <a href="/wreck/waldtrout-horn/" class="card card--row card--open span-6" style="border-left: 4px solid #7c93a6;">
+            <div class="card__ico" style="width: 12px; height: 12px; border-radius: 3px; background: #7c93a6;"></div>
+            <div style="flex: 1; min-width: 0;">
+              <h3 style="margin: 0 0 4px; font-size: 16px;">Waldtrout Horn</h3>
+              <p class="t-small muted" style="margin: 0;">Unknown casualties • international waters</p>
+            </div>
+            <svg class="card__arrow" viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 3l6 6-6 6"/></svg>
+          </a>
+          <a href="/wreck/ysselstroom/" class="card card--row card--open span-6" style="border-left: 4px solid #7c93a6;">
+            <div class="card__ico" style="width: 12px; height: 12px; border-radius: 3px; background: #7c93a6;"></div>
+            <div style="flex: 1; min-width: 0;">
+              <h3 style="margin: 0 0 4px; font-size: 16px;">Ysselstroom</h3>
+              <p class="t-small muted" style="margin: 0;">Unknown casualties • international waters</p>
+            </div>
+            <svg class="card__arrow" viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 3l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="section bg-deep" id="proof" aria-labelledby="proof-h">
+    <div class="wrap">
+      <div class="section-head section-head--center">
+        <h2 id="proof-h">Year Summary. <span class="muted">The numbers at a glance.</span></h2>
+      </div>
+      <div class="grid" data-moment="counter-rolls">
+        <article class="card card--row card--open span-3">
+          <strong class="t-stat" data-m-count>34</strong>
+          <p>Wrecks documented</p>
+        </article>
+        <article class="card card--row card--open span-3">
+          <strong class="t-stat" data-m-count>0</strong>
+          <p>Total casualties (reported)</p>
+        </article>
+        <article class="card card--row card--open span-3">
+          <strong class="t-stat" data-m-count>1</strong>
+          <p>Vessel categories</p>
+        </article>
+        <article class="card card--row card--open span-3">
+          <strong class="t-stat" data-m-count>2</strong>
+          <p>Bodies of water</p>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer footer--dark footer-columns ground-inverse" aria-labelledby="close-h" style="--h: 2;">
+  <div class="wrap">
+    <div class="closing__cta close--word">
+      <div class="section-head"><h2 id="close-h">Explore 5,566 wrecks on the globe</h2></div>
+      <a class="btn btn--primary btn--xl btn--wide" href="/globe/">Explore globe<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-6 stack-5"><a class="footer__mark" href="/"><span class="mark" data-mark="initial" aria-hidden="true"></span>Wreckship</a></div>
+        <div class="span-3 start-7 footer__col"><h4>Product</h4><ul><li><a href="/globe/">Globe</a></li><li><a href="#product">Search</a></li><li><a href="#product">API</a></li><li><a href="#product">Exports</a></li></ul></div>
+        <div class="span-3 footer__col"><h4>Data</h4><ul><li><a href="/wrecks/">All wrecks</a></li><li><a href="/year/">By year</a></li><li><a href="/category/">By category</a></li><li><a href="/sources/">Sources</a></li><li><a href="/contribute/">Contribute</a></li></ul></div>
+        <div class="span-3 footer__col"><h4>Company</h4><ul><li><a href="/about/">About</a></li><li><a href="/blog/">Blog</a></li><li><a href="/careers/">Careers</a></li><li><a href="/contact/">Contact</a></li><li><a href="https://github.com/wreckship">GitHub</a></ul></div>
+      </div>
+      <div class="footer__legal"><span>&copy; 2026 Wreckship. San Francisco, SOMA.</span><span><a href="/privacy/">Privacy</a> &nbsp; <a href="/terms/">Terms</a> &nbsp; <a href="/cookies/">Cookies</a></span></div>
+      <div class="footer__credits">Globe: Three.js. Wreck photos: Wikipedia, Wikidata, public archives. Stand-in photos: Unsplash, Wikimedia.</div>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="/assets/assets/system.js"></script>
+<script type="module" src="/assets/assets/layout/layout.js"></script>
+<script defer src="/analytics.js"></script>
 </body>
 </html>

@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="en" data-type="software" data-radius="sharp" data-ground="sky" data-buttons="solid" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Wreckship Globe — Interactive 3D Shipwreck Map</title>
+<meta name="description" content="Explore 5,566+ shipwrecks and maritime incidents on an interactive 3D globe. Search, filter by category/year, view details, sources, and export data.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Wreckship Globe — Interactive 3D Shipwreck Map">
+<meta property="og:description" content="Explore 5,566+ shipwrecks on an interactive 3D globe. Search, filter, export.">
+<meta property="og:image" content="https://www.wreckship.me/assets/social/og-globe.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/icons/mark-initial.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0a0d14">
+<link rel="canonical" href="https://www.wreckship.me/globe/">
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..700&family=Funnel+Sans:wght@400..600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/assets/system.css">
+<link rel="stylesheet" href="/assets/assets/ui/cards.css">
+<link rel="stylesheet" href="/assets/assets/motion/motion.css">
+<link rel="stylesheet" href="/assets/assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="/assets/assets/layout/layout.css">
+<link rel="stylesheet" href="/assets/assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #0a0d14; --p-surface: #131824; --p-ink: #e9edf3; --p-muted: #8891a1;
+  --p-accent: #5ab9fc; --p-accent-ink: #0a0d14; --p-action: #5ab9fc; --p-action-ink: #0a0d14;
+  --p-inv-bg: #e9edf3; --p-inv-surface: #d7dbe1; --p-inv-ink: #0a0d14; --p-inv-muted: #54575f;
+  --p-inv-accent: #0a0d14; --p-inv-accent-ink: #e9edf3; --p-inv-action: #0a0d14; --p-inv-action-ink: #e9edf3;
+  --font-display: "Funnel Display", system-ui, sans-serif;
+  --font-text: "Funnel Sans", system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 400;
+  --display-tracking: -0.03em;
+  --display-tracking-xl: -0.04em;
+  --ly-scale: 0.98;
+}
+
+/* Full-screen globe container */
+#globe-app-frame {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 1;
+  background: #0a0d14;
+}
+#globeCanvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Header overlay on globe */
+.globe-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  pointer-events: none;
+}
+.globe-header .nav__bar {
+  pointer-events: auto;
+  background: linear-gradient(180deg, rgba(10,13,20,0.95) 0%, rgba(10,13,20,0.7) 60%, transparent 100%);
+  padding: 12px 24px;
+}
+.globe-header .nav__logo { pointer-events: auto; }
+.globe-header .nav__links { pointer-events: auto; }
+.globe-header .nav__actions { pointer-events: auto; }
+
+/* Footer overlay on globe */
+.globe-footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  pointer-events: none;
+  background: linear-gradient(0deg, rgba(10,13,20,0.95) 0%, rgba(10,13,20,0.7) 60%, transparent 100%);
+  padding: 24px;
+}
+.globe-footer .footer__legal { pointer-events: auto; text-align: center; }
+.globe-footer .footer__credits { pointer-events: auto; text-align: center; margin-top: 8px; font-size: 12px; color: var(--p-muted); }
+
+/* Sidebar for full globe - positioned over globe */
+.globe-sidebar {
+  position: fixed;
+  top: 80px;
+  left: 24px;
+  bottom: 100px;
+  width: 380px;
+  max-height: calc(100vh - 180px);
+  z-index: 50;
+  background: var(--p-surface);
+  border: 1px solid var(--p-line);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+}
+.globe-sidebar.collapsed {
+  width: 60px;
+}
+.globe-sidebar .sb-inner {
+  flex: 1;
+  overflow: auto;
+  padding: 16px;
+}
+.globe-sidebar.collapsed .sb-inner > *:not(.sidebar-toggle) { display: none; }
+
+/* Detail panel on right */
+.globe-detail {
+  position: fixed;
+  top: 80px;
+  right: 24px;
+  bottom: 100px;
+  width: 420px;
+  max-height: calc(100vh - 180px);
+  z-index: 50;
+  background: var(--p-surface);
+  border: 1px solid var(--p-line);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  transform: translateX(100%);
+  transition: transform 0.3s ease;
+}
+.globe-detail.open { transform: translateX(0); }
+.globe-detail .dhead { padding: 16px; border-bottom: 1px solid var(--p-line); display: flex; justify-content: space-between; align-items: flex-start; }
+.globe-detail .dclose { background: none; border: none; color: var(--p-muted); cursor: pointer; padding: 4px; }
+.globe-detail .dclose:hover { color: var(--p-ink); }
+.globe-detail .dbody { flex: 1; overflow: auto; padding: 16px; }
+
+/* Legend */
+.globe-legend {
+  position: fixed;
+  bottom: 120px;
+  left: 24px;
+  z-index: 50;
+  background: var(--p-surface);
+  border: 1px solid var(--p-line);
+  border-radius: var(--r-lg);
+  padding: 12px 16px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+  max-width: 280px;
+}
+.globe-legend h4 { font-size: 12px; font-weight: 600; color: var(--p-muted); margin: 0 0 8px; text-transform: uppercase; letter-spacing: 0.05em; }
+.globe-legend .li { display: flex; align-items: center; gap: 8px; padding: 4px 0; font-size: 13px; color: var(--p-ink); }
+.globe-legend .sw { width: 14px; height: 14px; border-radius: 3px; flex-shrink: 0; }
+
+/* Controls */
+.globe-controls {
+  position: fixed;
+  bottom: 120px;
+  right: 24px;
+  z-index: 50;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.globe-controls .btn { padding: 10px 16px; font-size: 13px; }
+
+/* Timeline scrubber */
+.globe-timeline {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 50;
+  width: 60%;
+  max-width: 800px;
+  background: var(--p-surface);
+  border: 1px solid var(--p-line);
+  border-radius: var(--r-lg);
+  padding: 16px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+}
+.globe-timeline .tl-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.globe-timeline .tl-head h4 { font-size: 12px; font-weight: 600; color: var(--p-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+.globe-timeline .tl-year { font-family: var(--font-mono); font-size: 18px; font-weight: 600; color: var(--p-accent); }
+.globe-timeline input[type="range"] { width: 100%; accent-color: var(--p-accent); }
+
+/* Cluster picker */
+.globe-cluster {
+  position: fixed;
+  z-index: 100;
+  background: var(--p-surface);
+  border: 1px solid var(--p-line);
+  border-radius: var(--r-lg);
+  padding: 12px;
+  min-width: 220px;
+  max-width: 320px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+  display: none;
+}
+.globe-cluster.open { display: block; }
+.globe-cluster .cp-head { font-weight: 600; margin-bottom: 8px; color: var(--p-ink); }
+.globe-cluster .cp-item { display: block; width: 100%; text-align: left; padding: 8px 12px; background: none; border: none; color: var(--p-ink); border-radius: var(--r-sm); cursor: pointer; font-family: var(--font-text); font-size: 14px; }
+.globe-cluster .cp-item:hover { background: var(--p-bg); }
+
+/* Mobile adjustments */
+@media (max-width: 1024px) {
+  .globe-sidebar { left: 12px; right: 12px; width: auto; bottom: 120px; top: auto; max-height: 40vh; }
+  .globe-detail { left: 12px; right: 12px; width: auto; top: auto; bottom: 120px; max-height: 50vh; transform: translateY(100%); }
+  .globe-detail.open { transform: translateY(0); }
+  .globe-legend { left: 12px; right: 12px; max-width: none; bottom: 120px; }
+  .globe-controls { left: 12px; right: 12px; justify-content: center; bottom: 120px; }
+  .globe-timeline { left: 12px; right: 12px; width: auto; max-width: none; bottom: 120px; transform: none; }
+}
+
+@media (max-width: 639px) {
+  .globe-header .nav__links { display: none; }
+  .globe-sidebar { bottom: 100px; max-height: 35vh; }
+  .globe-detail { max-height: 45vh; }
+}
+</style>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="/assets/assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+</head>
+<body>
+<!-- Header overlay -->
+<header class="globe-header nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="/"><span class="mark" data-mark="initial" aria-hidden="true"></span>Wreckship</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item">
+        <a class="nav__link" href="#product">Product <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-3">
+              <p class="t-label">Explore</p>
+              <a href="/globe/" class="active" aria-current="page">Globe<span>Interactive 3D map of all wrecks</span></a>
+              <a href="#product">Search<span>Filter by name, year, category</span></a>
+              <a href="#product">Categories<span>40 vessel types</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label">Developers</p>
+              <a href="#product">API<span>REST, sub-100ms, GeoJSON</span></a>
+              <a href="#product">Exports<span>JSON, CSV, KML, GPX</span></a>
+              <a href="#product">Docs<span>OpenAPI spec &amp; examples</span></a>
+            </div>
+            <a class="menu-card span-3 start-10" href="/about/">
+              <div class="panel"><img class="frame__img" src="/assets/photos/maritime-researcher.jpg" alt="Researcher analyzing wreck data on screen" loading="lazy"></div>
+              <span class="t-card">About Wreckship</span>
+              <span class="t-small muted">Our mission &amp; team</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="#proof">Data</a></div>
+      <div class="nav__item"><a class="nav__link" href="/about/">About</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="/">Back to home</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
+
+<!-- Full-screen globe canvas -->
+<div id="globe-app-frame" role="application" aria-label="Wreckship interactive 3D globe">
+  <canvas id="globeCanvas"></canvas>
+</div>
+
+<!-- Sidebar (left) -->
+<aside class="globe-sidebar" id="sidebar" aria-label="Wreck search and filters">
+  <div class="sb-inner">
+    <button class="sidebar-toggle btn btn--ghost" id="sidebarToggle" aria-label="Collapse sidebar" style="margin-bottom: 16px; align-self: flex-end;">⟨</button>
+    
+    <div class="searchRow" style="margin-bottom: 16px; position: relative;">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 20px; height: 20px; color: var(--p-muted);"><circle cx="11" cy="11" r="7" /><path d="M21 21l-4.3-4.3" /></svg>
+      <input id="searchInput" type="text" placeholder="Search vessel or incident…" aria-label="Search vessel or incident" autocomplete="off" style="width: 100%; padding: 12px 12px 12px 44px; background: var(--p-bg); border: 1px solid var(--p-line); border-radius: var(--r-md); color: var(--p-ink); font-family: var(--font-text); font-size: 14px;">
+      <div id="searchDropdown" class="search-dropdown" style="position: absolute; top: 100%; left: 0; right: 0; background: var(--p-surface); border: 1px solid var(--p-line); border-radius: var(--r-md); margin-top: 4px; max-height: 300px; overflow: auto; z-index: 10; display: none;"></div>
+    </div>
+
+    <div id="onThisDay" style="padding: 12px; background: rgba(255,255,255,0.05); border-radius: var(--r-md); font-size: 13px; line-height: 1.5; color: var(--p-muted); margin-bottom: 16px;">
+      On this day: Loading...
+    </div>
+
+    <div class="filters" id="filterChips" style="margin-bottom: 16px;"></div>
+
+    <div class="yearRow" style="margin-bottom: 16px;">
+      <div class="yl" style="display: flex; justify-content: space-between; font-size: 12px; color: var(--p-muted); margin-bottom: 8px;">
+        <span id="yearFromLbl">1742</span>
+        <span id="yearToLbl">2024</span>
+      </div>
+      <div class="sliders" style="display: flex; gap: 12px; align-items: center;">
+        <input id="yearFrom" type="range" min="1742" max="2024" value="1742" style="flex: 1; accent-color: var(--p-accent);" aria-label="Start year">
+        <input id="yearTo" type="range" min="1742" max="2024" value="2024" style="flex: 1; accent-color: var(--p-accent);" aria-label="End year">
+      </div>
+    </div>
+
+    <div id="incidentList" style="max-height: 40vh; overflow: auto;"></div>
+  </div>
+</aside>
+
+<!-- Detail panel (right) -->
+<aside class="globe-detail" id="detail" aria-label="Wreck details">
+  <div class="dhead">
+    <div>
+      <h2 id="detailTitle" style="font-size: 18px; font-weight: 600; color: var(--p-ink); margin: 0;"></h2>
+      <div class="sub" id="detailSub" style="font-size: 13px; color: var(--p-muted); margin-top: 4px;"></div>
+    </div>
+    <button class="dclose" id="detailClose" aria-label="Close detail panel"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+  </div>
+  <div class="dbody" id="detailBody">
+    <!-- Populated by JS -->
+  </div>
+</aside>
+
+<!-- Legend -->
+<div class="globe-legend" id="legend" aria-label="Category legend">
+  <h4>Vessel Categories</h4>
+  <div id="legendItems"></div>
+</div>
+
+<!-- Controls -->
+<div class="globe-controls" id="controls" aria-label="Globe controls">
+  <button class="btn btn--primary" id="autoRotateBtn" aria-pressed="true">Auto-rotate</button>
+  <button class="btn btn--secondary" id="zoomFitBtn">Zoom to fit</button>
+  <button class="btn btn--secondary" id="resetViewBtn">Reset view</button>
+</div>
+
+<!-- Timeline scrubber -->
+<div class="globe-timeline" id="timelineBottom" aria-label="Timeline scrubber">
+  <div class="tl-head">
+    <h4>Timeline</h4>
+    <span class="tl-year" id="timelineYear">1742</span>
+  </div>
+  <input type="range" id="timelineSlider" min="1742" max="2024" value="1742" aria-label="Year">
+</div>
+
+<!-- Cluster picker -->
+<div class="globe-cluster" id="clusterPicker" role="dialog" aria-label="Overlapping wrecks">
+  <div class="cp-head">Multiple wrecks here</div>
+  <div id="clusterItems"></div>
+</div>
+
+<!-- Footer overlay -->
+<footer class="globe-footer footer footer--dark">
+  <div class="wrap">
+    <div class="footer__legal"><span>&copy; 2026 Wreckship. San Francisco, SOMA.</span><span><a href="/privacy/">Privacy</a> &nbsp; <a href="/terms/">Terms</a> &nbsp; <a href="/cookies/">Cookies</a></span></div>
+    <div class="footer__credits">Globe: Three.js. Wreck photos: Wikipedia, Wikidata, public archives. Stand-in photos: Unsplash, Wikimedia.</div>
+  </div>
+</footer>
+
+<script type="module" src="/assets/assets/system.js"></script>
+<script type="module" src="/assets/assets/layout/layout.js"></script>
+
+<!-- Full Globe Application - Adapted from original -->
+<script type="module">
+import * as THREE from 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.module.js';
+
+// ============================================
+// GLOBE APPLICATION STATE
+// ============================================
+const state = {
+  wrecks: [],
+  filtered: [],
+  shown: [],
+  selected: null,
+  hovered: null,
+  yearFrom: 1742,
+  yearTo: 2024,
+  categories: new Set(),
+  searchQuery: '',
+  autoRotate: true,
+  rotationSpeed: 0.0003,
+  clusterData: null,
+  onThisDayData: []
+};
+
+// Category colors (matching original)
+const CATEGORY_COLORS = {
+  'Military': '#e74c3c',
+  'Passenger/Ferry': '#3498db',
+  'Cargo/Merchant': '#f39c12',
+  'Fishing': '#27ae60',
+  'Submarine': '#9b59b6',
+  'Submersible': '#8e44ad',
+  'Environmental': '#e67e22',
+  'Tanker': '#e74c3c',
+  'Cargo': '#f39c12',
+  'Passenger': '#3498db',
+  'Ferry': '#3498db',
+  'Tug': '#95a5a6',
+  'Research': '#1abc9c',
+  'Yacht': '#e91e63',
+  'Unknown': '#7f8c8d'
+};
+
+// Category icons (SVG paths)
+const CATEGORY_ICONS = {
+  'Military': 'M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5',
+  'Passenger/Ferry': 'M4 2h16a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm0 2v16h16V4H4z',
+  'Cargo/Merchant': 'M21 13v10c0 1.1-.9 2-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5.5M18 12a2 2 0 0 0 0-4 2 2 0 0 0 0 4z',
+  'Fishing': 'M2 16s9-15 20-4C23 16 8 24 8 24',
+  'Submarine': 'M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8z',
+  'Submersible': 'M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8z',
+  'Environmental': 'M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z',
+  'default': 'M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2z'
+};
+
+// ============================================
+// THREE.JS SETUP
+// ============================================
+const canvas = document.getElementById('globeCanvas');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true });
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.shadowMap.enabled = false;
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 1000);
+camera.position.z = 2.5;
+
+const raycaster = new THREE.Raycaster();
+const mouse = new THREE.Vector2();
+
+// ============================================
+// EARTH & ATMOSPHERE
+// ============================================
+// Earth sphere
+const earthGeo = new THREE.SphereGeometry(1, 128, 128);
+const earthMat = new THREE.MeshStandardMaterial({
+  color: 0x0a1628,
+  roughness: 0.9,
+  metalness: 0.1,
+  transparent: true,
+  opacity: 1.0
+});
+const earth = new THREE.Mesh(earthGeo, earthMat);
+scene.add(earth);
+
+// Wireframe overlay
+const wireGeo = new THREE.SphereGeometry(1.003, 64, 64);
+const wireMat = new THREE.MeshBasicMaterial({
+  color: 0x5ab9fc,
+  wireframe: true,
+  transparent: true,
+  opacity: 0.08
+});
+const wire = new THREE.Mesh(wireGeo, wireMat);
+scene.add(wire);
+
+// Atmosphere glow
+const atmoGeo = new THREE.SphereGeometry(1.15, 64, 64);
+const atmoMat = new THREE.MeshBasicMaterial({
+  color: 0x5ab9fc,
+  transparent: true,
+  opacity: 0.03,
+  side: THREE.BackSide
+});
+const atmosphere = new THREE.Mesh(atmoGeo, atmoMat);
+scene.add(atmosphere);
+
+// ============================================
+// LIGHTS
+// ============================================
+const ambient = new THREE.AmbientLight(0x5ab9fc, 0.4);
+scene.add(ambient);
+
+const sunLight = new THREE.DirectionalLight(0xffffff, 1.2);
+sunLight.position.set(5, 3, 5);
+scene.add(sunLight);
+
+const fillLight = new THREE.DirectionalLight(0x5ab9fc, 0.3);
+fillLight.position.set(-5, -2, -5);
+scene.add(fillLight);
+
+const rimLight = new THREE.DirectionalLight(0x1a3a5a, 0.5);
+rimLight.position.set(0, 0, -10);
+scene.add(rimLight);
+
+// ============================================
+// STARFIELD
+// ============================================
+const starsGeo = new THREE.BufferGeometry();
+const starsCount = 3000;
+const starsPos = new Float32Array(starsCount * 3);
+const starsCol = new Float32Array(starsCount * 3);
+const starsSize = new Float32Array(starsCount);
+for (let i = 0; i < starsCount; i++) {
+  const radius = 100;
+  const theta = Math.random() * Math.PI * 2;
+  const phi = Math.acos(2 * Math.random() - 1);
+  starsPos[i * 3] = radius * Math.sin(phi) * Math.cos(theta);
+  starsPos[i * 3 + 1] = radius * Math.sin(phi) * Math.sin(theta);
+  starsPos[i * 3 + 2] = radius * Math.cos(phi);
+  const brightness = 0.3 + Math.random() * 0.7;
+  starsCol[i * 3] = brightness;
+  starsCol[i * 3 + 1] = brightness * 0.95;
+  starsCol[i * 3 + 2] = brightness * 0.9;
+  starsSize[i] = Math.random() * 2 + 0.5;
+}
+starsGeo.setAttribute('position', new THREE.BufferAttribute(starsPos, 3));
+starsGeo.setAttribute('color', new THREE.BufferAttribute(starsCol, 3));
+starsGeo.setAttribute('size', new THREE.BufferAttribute(starsSize, 1));
+const starsMat = new THREE.PointsMaterial({
+  size: 1,
+  vertexColors: true,
+  transparent: true,
+  opacity: 0.8,
+  sizeAttenuation: true
+});
+const stars = new THREE.Points(starsGeo, starsMat);
+scene.add(stars);
+
+// ============================================
+// WRECK MARKERS (Points)
+// ============================================
+const markerGeo = new THREE.BufferGeometry();
+const maxMarkers = 6000;
+const markerPos = new Float32Array(maxMarkers * 3);
+const markerCol = new Float32Array(maxMarkers * 3);
+const markerSize = new Float32Array(maxMarkers);
+const markerIdx = new Float32Array(maxMarkers);
+const markerCat = new Float32Array(maxMarkers);
+markerGeo.setAttribute('position', new THREE.BufferAttribute(markerPos, 3));
+markerGeo.setAttribute('color', new THREE.BufferAttribute(markerCol, 3));
+markerGeo.setAttribute('size', new THREE.BufferAttribute(markerSize, 1));
+markerGeo.setAttribute('index', new THREE.BufferAttribute(markerIdx, 1));
+markerGeo.setAttribute('category', new THREE.BufferAttribute(markerCat, 1));
+
+const markerMat = new THREE.PointsMaterial({
+  size: 4,
+  vertexColors: true,
+  transparent: true,
+  opacity: 0.95,
+  sizeAttenuation: true,
+  depthTest: true,
+  depthWrite: false
+});
+const markers = new THREE.Points(markerGeo, markerMat);
+markers.renderOrder = 1;
+scene.add(markers);
+
+// Hover highlight
+const hoverGeo = new THREE.SphereGeometry(1.02, 32, 32);
+const hoverMat = new THREE.MeshBasicMaterial({
+  color: 0x5ab9fc,
+  transparent: true,
+  opacity: 0,
+  side: THREE.BackSide
+});
+const hoverMesh = new THREE.Mesh(hoverGeo, hoverMat);
+scene.add(hoverMesh);
+
+// Selected highlight
+const selectGeo = new THREE.SphereGeometry(1.025, 32, 32);
+const selectMat = new THREE.MeshBasicMaterial({
+  color: 0xf39c12,
+  transparent: true,
+  opacity: 0,
+  side: THREE.BackSide
+});
+const selectMesh = new THREE.Mesh(selectGeo, selectMat);
+scene.add(selectMesh);
+
+// ============================================
+// DATA LOADING
+// ============================================
+async function loadWreckData() {
+  try {
+    const response = await fetch('/data/wrecks.json');
+    if (!response.ok) throw new Error('Failed to load wreck data');
+    const data = await response.json();
+    state.wrecks = data.features || data;
+    console.log(`Loaded ${state.wrecks.length} wrecks`);
+    processWrecks();
+    updateUI();
+  } catch (e) {
+    console.error('Error loading wreck data:', e);
+    // Try alternative path
+    try {
+      const response = await fetch('/emodnet_raw_extracted.js');
+      // This is a JS file, not JSON - skip for now
+    } catch {}
+  }
+}
+
+function processWrecks() {
+  state.filtered = state.wrecks.filter(w => {
+    const props = w.properties || w;
+    const year = parseInt(props.year) || 0;
+    const cat = props.category || 'Unknown';
+    return year >= state.yearFrom && year <= state.yearTo &&
+           (state.categories.size === 0 || state.categories.has(cat)) &&
+           (state.searchQuery === '' || 
+            (props.name && props.name.toLowerCase().includes(state.searchQuery.toLowerCase())) ||
+            (props.id && props.id.toLowerCase().includes(state.searchQuery.toLowerCase())));
+  });
+  
+  // Update markers
+  updateMarkers();
+  updateIncidentList();
+  updateLegend();
+  updateFilters();
+}
+
+function updateMarkers() {
+  let idx = 0;
+  const catList = Array.from(new Set(state.wrecks.map(w => (w.properties || w).category || 'Unknown')));
+  
+  state.filtered.forEach((w, i) => {
+    const props = w.properties || w;
+    const lat = parseFloat(props.lat) || parseFloat(props.latitude);
+    const lon = parseFloat(props.lon) || parseFloat(props.longitude);
+    
+    if (isNaN(lat) || isNaN(lon)) return;
+    
+    // Convert lat/lon to 3D position
+    const phi = (90 - lat) * Math.PI / 180;
+    const theta = (lon + 180) * Math.PI / 180;
+    const r = 1.01;
+    
+    markerPos[idx * 3] = r * Math.sin(phi) * Math.cos(theta);
+    markerPos[idx * 3 + 1] = r * Math.cos(phi);
+    markerPos[idx * 3 + 2] = r * Math.sin(phi) * Math.sin(theta);
+    
+    const cat = props.category || 'Unknown';
+    const color = CATEGORY_COLORS[cat] || CATEGORY_COLORS.default || '#5ab9fc';
+    const c = new THREE.Color(color);
+    markerCol[idx * 3] = c.r;
+    markerCol[idx * 3 + 1] = c.g;
+    markerCol[idx * 3 + 2] = c.b;
+    
+    markerSize[idx] = 4 + Math.min((props.casualties || 0) / 100, 8);
+    markerIdx[idx] = state.wrecks.indexOf(w);
+    markerCat[idx] = catList.indexOf(cat);
+    
+    idx++;
+  });
+  
+  markerGeo.setDrawRange(0, idx);
+  markerGeo.attributes.position.needsUpdate = true;
+  markerGeo.attributes.color.needsUpdate = true;
+  markerGeo.attributes.size.needsUpdate = true;
+  markerGeo.attributes.index.needsUpdate = true;
+  markerGeo.attributes.category.needsUpdate = true;
+}
+
+function updateIncidentList() {
+  const list = document.getElementById('incidentList');
+  if (!list) return;
+  
+  list.innerHTML = state.filtered.slice(0, 200).map((w, i) => {
+    const props = w.properties || w;
+    const cat = props.category || 'Unknown';
+    const color = CATEGORY_COLORS[cat] || '#5ab9fc';
+    const year = props.year || '?';
+    const name = props.name || props.id || 'Unknown';
+    const casualties = props.casualties ? ` (${props.casualties.toLocaleString()})` : '';
+    const isSelected = state.selected === w;
+    
+    return `<button class="incident-item ${isSelected ? 'selected' : ''}" data-index="${state.wrecks.indexOf(w)}" style="
+      display: flex; align-items: flex-start; gap: 10px; padding: 10px;
+      background: ${isSelected ? 'var(--p-accent)' : 'transparent'};
+      border: 1px solid ${isSelected ? 'var(--p-accent)' : 'var(--p-line)'};
+      border-radius: var(--r-md); color: ${isSelected ? 'var(--p-accent-ink)' : 'var(--p-ink)'};
+      width: 100%; text-align: left; cursor: pointer;
+      font-family: var(--font-text); font-size: 13px; line-height: 1.4;
+      transition: all 0.15s;">
+      <span style="width: 10px; height: 10px; border-radius: 2px; background: ${color}; flex-shrink: 0; margin-top: 3px;"></span>
+      <div style="flex: 1; min-width: 0;">
+        <div style="font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${name}</div>
+        <div style="font-size: 11px; color: var(--p-muted);">${year}${casualties} • ${cat}</div>
+      </div>
+    </button>`;
+  }).join('');
+  
+  list.querySelectorAll('.incident-item').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const idx = parseInt(btn.dataset.index);
+      selectWreck(state.wrecks[idx]);
+    });
+    btn.addEventListener('mouseenter', () => {
+      const idx = parseInt(btn.dataset.index);
+      highlightWreck(idx);
+    });
+    btn.addEventListener('mouseleave', () => {
+      clearHover();
+    });
+  });
+}
+
+function updateLegend() {
+  const container = document.getElementById('legendItems');
+  if (!container) return;
+  
+  const cats = Array.from(new Set(state.filtered.map(w => (w.properties || w).category || 'Unknown'))).sort();
+  
+  container.innerHTML = cats.map(cat => {
+    const color = CATEGORY_COLORS[cat] || '#5ab9fc';
+    const count = state.filtered.filter(w => (w.properties || w).category === cat).length;
+    return `<div class="li"><span class="sw" style="background: ${color};"></span><span>${cat}</span><span style="margin-left: auto; color: var(--p-muted); font-size: 11px;">${count}</span></div>`;
+  }).join('');
+}
+
+function updateFilters() {
+  const container = document.getElementById('filterChips');
+  if (!container) return;
+  
+  const cats = Array.from(new Set(state.wrecks.map(w => (w.properties || w).category || 'Unknown'))).sort();
+  
+  container.innerHTML = cats.map(cat => {
+    const isActive = state.categories.has(cat);
+    return `<button class="filter-chip ${isActive ? 'active' : ''}" data-category="${cat}" style="
+      padding: 6px 12px; border-radius: 999px; border: 1px solid var(--p-line);
+      background: ${isActive ? 'var(--p-accent)' : 'var(--p-bg)'};
+      color: ${isActive ? 'var(--p-accent-ink)' : 'var(--p-ink)'};
+      font-size: 11px; font-family: var(--font-text); cursor: pointer;
+      transition: all 0.15s;">${cat}</button>`;
+  }).join('');
+  
+  container.querySelectorAll('.filter-chip').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const cat = btn.dataset.category;
+      if (state.categories.has(cat)) {
+        state.categories.delete(cat);
+      } else {
+        state.categories.add(cat);
+      }
+      processWrecks();
+    });
+  });
+}
+
+// ============================================
+// WRECK SELECTION & DETAIL PANEL
+// ============================================
+function selectWreck(w) {
+  state.selected = w;
+  const props = w.properties || w;
+  
+  // Update detail panel
+  const detail = document.getElementById('detail');
+  const title = document.getElementById('detailTitle');
+  const sub = document.getElementById('detailSub');
+  const body = document.getElementById('detailBody');
+  
+  if (title) title.textContent = props.name || props.id || 'Unknown Wreck';
+  if (sub) sub.textContent = `${props.year || '?'} • ${props.category || 'Unknown'} • ${props.casualties ? props.casualties.toLocaleString() + ' casualties' : 'Casualties unknown'}`;
+  
+  if (body) {
+    const lat = parseFloat(props.lat) || parseFloat(props.latitude);
+    const lon = parseFloat(props.lon) || parseFloat(props.longitude);
+    const coordStr = !isNaN(lat) && !isNaN(lon) ? `${lat.toFixed(4)}°, ${lon.toFixed(4)}°` : 'Unknown location';
+    
+    const sources = props.sources || [];
+    const primarySource = props.primary_source || (sources.length > 0 ? sources[0] : null);
+    const websiteUrl = props.website_url || props.url || (primarySource ? primarySource.url : null);
+    
+    body.innerHTML = `
+      <div class="grid2" style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px;">
+        <div class="cell"><div class="k" style="font-size: 11px; color: var(--p-muted); text-transform: uppercase; letter-spacing: 0.05em;">Coordinates</div><div class="v" style="font-family: var(--font-mono); font-size: 13px;">${coordStr}</div></div>
+        <div class="cell"><div class="k" style="font-size: 11px; color: var(--p-muted); text-transform: uppercase; letter-spacing: 0.05em;">Category</div><div class="v">${props.category || 'Unknown'}</div></div>
+        <div class="cell"><div class="k" style="font-size: 11px; color: var(--p-muted); text-transform: uppercase; letter-spacing: 0.05em;">Year</div><div class="v">${props.year || '?'}</div></div>
+        <div class="cell"><div class="k" style="font-size: 11px; color: var(--p-muted); text-transform: uppercase; letter-spacing: 0.05em;">Casualties</div><div class="v">${props.casualties ? props.casualties.toLocaleString() : 'Unknown'}</div></div>
+      </div>
+      ${props.description ? `<div class="desc" style="margin-bottom: 16px; line-height: 1.6; font-size: 14px; color: var(--p-ink);">${props.description}</div>` : ''}
+      ${websiteUrl ? `<div class="wreck-link" style="margin-bottom: 16px; padding: 12px; background: var(--p-bg); border-radius: var(--r-md); border: 1px solid var(--p-line);"><a href="${websiteUrl}" target="_blank" rel="noopener noreferrer" style="color: var(--p-accent); text-decoration: none; display: flex; align-items: center; gap: 8px;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> View wreck page</a></div>` : ''}
+      <div class="srcSection">
+        <h4 style="font-size: 12px; font-weight: 600; color: var(--p-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px;">Sources &amp; References</h4>
+        <div style="display: flex; flex-direction: column; gap: 6px;">
+          ${sources.map(s => `<a href="${s.url}" target="_blank" rel="noopener noreferrer" class="srcLink" style="font-size: 13px; color: var(--p-accent); text-decoration: none; padding: 6px 10px; background: var(--p-bg); border-radius: var(--r-sm); border: 1px solid var(--p-line); transition: all 0.15s;">${s.name || s.url}</a>`).join('')}
+        </div>
+      </div>
+      <div style="margin-top: 16px; display: flex; gap: 8px; flex-wrap: wrap;">
+        <a href="/wreck/${props.id || props.slug}/" class="btn btn--secondary" style="font-size: 12px;">Full Details</a>
+        <a href="/api/wrecks/${props.id}/" class="btn btn--ghost" style="font-size: 12px;">API</a>
+      </div>
+    `;
+  }
+  
+  detail.classList.add('open');
+  updateIncidentList();
+  
+  // Update selection highlight
+  const idx = state.wrecks.indexOf(w);
+  if (idx >= 0) {
+    selectMesh.material.opacity = 0.4;
+    // Position will be updated in render loop
+  }
+}
+
+function highlightWreck(index) {
+  state.hovered = index;
+  hoverMesh.material.opacity = 0.3;
+}
+
+function clearHover() {
+  state.hovered = null;
+  hoverMesh.material.opacity = 0;
+}
+
+function closeDetail() {
+  document.getElementById('detail').classList.remove('open');
+  state.selected = null;
+  selectMesh.material.opacity = 0;
+  updateIncidentList();
+}
+
+document.getElementById('detailClose')?.addEventListener('click', closeDetail);
+
+// ============================================
+// SEARCH
+// ============================================
+const searchInput = document.getElementById('searchInput');
+const searchDropdown = document.getElementById('searchDropdown');
+
+if (searchInput) {
+  searchInput.addEventListener('input', (e) => {
+    state.searchQuery = e.target.value;
+    processWrecks();
+    
+    // Update dropdown
+    if (state.searchQuery.length > 1) {
+      const matches = state.wrecks
+        .filter(w => {
+          const props = w.properties || w;
+          const name = (props.name || props.id || '').toLowerCase();
+          return name.includes(state.searchQuery.toLowerCase());
+        })
+        .slice(0, 8);
+      
+      if (matches.length > 0) {
+        searchDropdown.innerHTML = matches.map(w => {
+          const props = w.properties || w;
+          const cat = props.category || 'Unknown';
+          const color = CATEGORY_COLORS[cat] || '#5ab9fc';
+          return `<div class="search-result" data-index="${state.wrecks.indexOf(w)}" style="padding: 10px 12px; cursor: pointer; border-bottom: 1px solid var(--p-line); display: flex; align-items: center; gap: 10px;"><span style="width: 8px; height: 8px; border-radius: 2px; background: ${color};"></span><div><div style="font-weight: 500; font-size: 13px;">${props.name || props.id}</div><div style="font-size: 11px; color: var(--p-muted);">${props.year} • ${cat}</div></div></div>`;
+        }).join('');
+        searchDropdown.style.display = 'block';
+        
+        searchDropdown.querySelectorAll('.search-result').forEach(el => {
+          el.addEventListener('click', () => {
+            const idx = parseInt(el.dataset.index);
+            selectWreck(state.wrecks[idx]);
+            searchInput.value = '';
+            state.searchQuery = '';
+            searchDropdown.style.display = 'none';
+            processWrecks();
+          });
+        });
+      } else {
+        searchDropdown.style.display = 'none';
+      }
+    } else {
+      searchDropdown.style.display = 'none';
+    }
+  });
+  
+  searchInput.addEventListener('blur', () => setTimeout(() => searchDropdown.style.display = 'none', 200));
+  searchInput.addEventListener('focus', () => {
+    if (state.searchQuery.length > 1) searchDropdown.style.display = 'block';
+  });
+}
+
+// ============================================
+// YEAR SLIDERS
+// ============================================
+const yearFrom = document.getElementById('yearFrom');
+const yearTo = document.getElementById('yearTo');
+const yearFromLbl = document.getElementById('yearFromLbl');
+const yearToLbl = document.getElementById('yearToLbl');
+
+if (yearFrom && yearTo) {
+  yearFrom.addEventListener('input', () => {
+    state.yearFrom = parseInt(yearFrom.value);
+    yearFromLbl.textContent = state.yearFrom;
+    if (state.yearFrom > state.yearTo) {
+      state.yearTo = state.yearFrom;
+      yearTo.value = state.yearTo;
+      yearToLbl.textContent = state.yearTo;
+    }
+    processWrecks();
+  });
+  
+  yearTo.addEventListener('input', () => {
+    state.yearTo = parseInt(yearTo.value);
+    yearToLbl.textContent = state.yearTo;
+    if (state.yearTo < state.yearFrom) {
+      state.yearFrom = state.yearTo;
+      yearFrom.value = state.yearFrom;
+      yearFromLbl.textContent = state.yearFrom;
+    }
+    processWrecks();
+  });
+}
+
+// ============================================
+// TIMELINE SCRUBBER
+// ============================================
+const timelineSlider = document.getElementById('timelineSlider');
+const timelineYear = document.getElementById('timelineYear');
+
+if (timelineSlider) {
+  timelineSlider.addEventListener('input', () => {
+    const year = parseInt(timelineSlider.value);
+    timelineYear.textContent = year;
+    // Show only wrecks from this year
+    state.yearFrom = year;
+    state.yearTo = year;
+    yearFrom.value = year;
+    yearTo.value = year;
+    yearFromLbl.textContent = year;
+    yearToLbl.textContent = year;
+    processWrecks();
+  });
+}
+
+// ============================================
+// CONTROLS
+// ============================================
+document.getElementById('autoRotateBtn')?.addEventListener('click', function() {
+  state.autoRotate = !state.autoRotate;
+  this.textContent = state.autoRotate ? 'Auto-rotate' : 'Auto-rotate (off)';
+  this.classList.toggle('btn--secondary', !state.autoRotate);
+  this.classList.toggle('btn--primary', state.autoRotate);
+  this.setAttribute('aria-pressed', state.autoRotate);
+});
+
+document.getElementById('zoomFitBtn')?.addEventListener('click', () => {
+  camera.position.z = 2.5;
+  camera.position.x = 0;
+  camera.position.y = 0;
+});
+
+document.getElementById('resetViewBtn')?.addEventListener('click', () => {
+  camera.position.set(0, 0, 2.5);
+  earth.rotation.set(0, 0, 0);
+  wire.rotation.set(0, 0, 0);
+  atmosphere.rotation.set(0, 0, 0);
+  state.autoRotate = true;
+  document.getElementById('autoRotateBtn').textContent = 'Auto-rotate';
+  document.getElementById('autoRotateBtn').classList.remove('btn--secondary');
+  document.getElementById('autoRotateBtn').classList.add('btn--primary');
+  document.getElementById('autoRotateBtn').setAttribute('aria-pressed', 'true');
+});
+
+// ============================================
+// SIDEBAR TOGGLE
+// ============================================
+document.getElementById('sidebarToggle')?.addEventListener('click', function() {
+  document.getElementById('sidebar').classList.toggle('collapsed');
+  this.textContent = document.getElementById('sidebar').classList.contains('collapsed') ? '⟩' : '⟨';
+});
+
+// ============================================
+// MOUSE INTERACTION
+// ============================================
+canvas.addEventListener('mousemove', (e) => {
+  mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
+  mouse.y = -(e.clientY / window.innerHeight) * 2 + 1;
+  
+  raycaster.setFromCamera(mouse, camera);
+  const intersects = raycaster.intersectObject(markers);
+  
+  if (intersects.length > 0) {
+    const idx = intersects[0].object.geometry.attributes.index.array[intersects[0].index];
+    highlightWreck(idx);
+    
+    // Check for cluster
+    const nearby = state.filtered.filter((w, i) => {
+      const props = w.properties || w;
+      const lat = parseFloat(props.lat) || parseFloat(props.latitude);
+      const lon = parseFloat(props.lon) || parseFloat(props.longitude);
+      if (isNaN(lat) || isNaN(lon)) return false;
+      const selProps = state.filtered[idx].properties || state.filtered[idx];
+      const selLat = parseFloat(selProps.lat) || parseFloat(selProps.latitude);
+      const selLon = parseFloat(selProps.lon) || parseFloat(selProps.longitude);
+      const dist = Math.sqrt(Math.pow(lat - selLat, 2) + Math.pow(lon - selLon, 2));
+      return dist < 0.5; // ~50km
+    });
+    
+    if (nearby.length > 1) {
+      showClusterPicker(nearby, e.clientX, e.clientY);
+    } else {
+      hideClusterPicker();
+    }
+  } else {
+    clearHover();
+    hideClusterPicker();
+  }
+});
+
+canvas.addEventListener('click', (e) => {
+  mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
+  mouse.y = -(e.clientY / window.innerHeight) * 2 + 1;
+  
+  raycaster.setFromCamera(mouse, camera);
+  const intersects = raycaster.intersectObject(markers);
+  
+  if (intersects.length > 0) {
+    const idx = intersects[0].object.geometry.attributes.index.array[intersects[0].index];
+    selectWreck(state.filtered[idx]);
+  } else {
+    closeDetail();
+  }
+});
+
+// Touch support
+canvas.addEventListener('touchstart', (e) => {
+  if (e.touches.length === 1) {
+    const touch = e.touches[0];
+    mouse.x = (touch.clientX / window.innerWidth) * 2 - 1;
+    mouse.y = -(touch.clientY / window.innerHeight) * 2 + 1;
+    
+    raycaster.setFromCamera(mouse, camera);
+    const intersects = raycaster.intersectObject(markers);
+    
+    if (intersects.length > 0) {
+      const idx = intersects[0].object.geometry.attributes.index.array[intersects[0].index];
+      selectWreck(state.filtered[idx]);
+    }
+  }
+}, { passive: true });
+
+function showClusterPicker(wrecks, x, y) {
+  const picker = document.getElementById('clusterPicker');
+  const items = document.getElementById('clusterItems');
+  
+  items.innerHTML = wrecks.map(w => {
+    const props = w.properties || w;
+    const cat = props.category || 'Unknown';
+    const color = CATEGORY_COLORS[cat] || '#5ab9fc';
+    return `<button class="cp-item" data-index="${state.wrecks.indexOf(w)}" style="display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px; border-radius: var(--r-sm); background: none; border: none; color: var(--p-ink); font-family: var(--font-text); font-size: 13px; cursor: pointer;"><span style="width: 10px; height: 10px; border-radius: 2px; background: ${color};"></span><div><div style="font-weight: 500;">${props.name || props.id}</div><div style="font-size: 11px; color: var(--p-muted);">${props.year} • ${cat}</div></div></button>`;
+  }).join('');
+  
+  items.querySelectorAll('.cp-item').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const idx = parseInt(btn.dataset.index);
+      selectWreck(state.wrecks[idx]);
+      hideClusterPicker();
+    });
+  });
+  
+  picker.style.left = `${Math.min(x + 10, window.innerWidth - 340)}px`;
+  picker.style.top = `${Math.min(y + 10, window.innerHeight - 300)}px`;
+  picker.classList.add('open');
+}
+
+function hideClusterPicker() {
+  document.getElementById('clusterPicker').classList.remove('open');
+}
+
+// ============================================
+// ON THIS DAY
+// ============================================
+async function loadOnThisDay() {
+  const today = new Date();
+  const month = today.getMonth() + 1;
+  const day = today.getDate();
+  
+  try {
+    const response = await fetch(`/data/on-this-day/${month}/${day}.json`);
+    if (response.ok) {
+      const data = await response.json();
+      state.onThisDayData = data;
+      renderOnThisDay();
+    }
+  } catch {}
+}
+
+function renderOnThisDay() {
+  const container = document.getElementById('onThisDay');
+  if (!container || !state.onThisDayData.length) return;
+  
+  const items = state.onThisDayData.slice(0, 3).map(w => {
+    const props = w.properties || w;
+    return `<div style="margin-bottom: 8px; padding-bottom: 8px; border-bottom: 1px solid var(--p-line);"><div style="font-weight: 500; font-size: 13px;">${props.name || props.id}</div><div style="font-size: 11px; color: var(--p-muted);">${props.year} • ${props.category || 'Unknown'}</div></div>`;
+  }).join('');
+  
+  container.innerHTML = `<strong style="color: var(--p-accent);">On this day:</strong><br>${items}`;
+}
+
+// ============================================
+// ANIMATION LOOP
+// ============================================
+function animate() {
+  requestAnimationFrame(animate);
+  
+  // Auto-rotate
+  if (state.autoRotate && !state.selected) {
+    earth.rotation.y += state.rotationSpeed;
+    wire.rotation.y += state.rotationSpeed;
+    atmosphere.rotation.y += state.rotationSpeed;
+  }
+  
+  // Update hover highlight position
+  if (state.hovered !== null && state.hovered < state.filtered.length) {
+    const w = state.filtered[state.hovered];
+    const props = w.properties || w;
+    const lat = parseFloat(props.lat) || parseFloat(props.latitude);
+    const lon = parseFloat(props.lon) || parseFloat(props.longitude);
+    if (!isNaN(lat) && !isNaN(lon)) {
+      const phi = (90 - lat) * Math.PI / 180;
+      const theta = (lon + 180) * Math.PI / 180;
+      hoverMesh.position.set(
+        1.02 * Math.sin(phi) * Math.cos(theta),
+        1.02 * Math.cos(phi),
+        1.02 * Math.sin(phi) * Math.sin(theta)
+      );
+    }
+  }
+  
+  // Update selection highlight position
+  if (state.selected) {
+    const props = state.selected.properties || state.selected;
+    const lat = parseFloat(props.lat) || parseFloat(props.latitude);
+    const lon = parseFloat(props.lon) || parseFloat(props.longitude);
+    if (!isNaN(lat) && !isNaN(lon)) {
+      const phi = (90 - lat) * Math.PI / 180;
+      const theta = (lon + 180) * Math.PI / 180;
+      selectMesh.position.set(
+        1.025 * Math.sin(phi) * Math.cos(theta),
+        1.025 * Math.cos(phi),
+        1.025 * Math.sin(phi) * Math.sin(theta)
+      );
+    }
+  }
+  
+  // Slowly rotate stars
+  stars.rotation.y += 0.00002;
+  
+  renderer.render(scene, camera);
+}
+
+// ============================================
+// RESIZE
+// ============================================
+window.addEventListener('resize', () => {
+  const w = window.innerWidth;
+  const h = window.innerHeight;
+  renderer.setSize(w, h);
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+});
+
+// ============================================
+// INIT
+// ============================================
+async function init() {
+  await loadWreckData();
+  loadOnThisDay();
+  animate();
+}
+
+init();
+</script>
+</body>
+</html>
