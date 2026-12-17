@@ -64,21 +64,30 @@ moments: cursor-spotlight (hero), counter-rolls (proof)
   #about .panel { --p-h: 220px; }
   .hero__lead { color: var(--p-ink) !important; }
   .hero__c > .pill { display: none; }
-  .hero__window { min-height: 300px; }
 }
-.hero--centred .hero__window {
-  -webkit-mask-image: none !important;
-  mask-image: none !important;
+.hero--centred {
+  min-height: clamp(480px, 70svh, 740px);
+  display: flex;
+  align-items: center;
+}
+.hero--centred > .wrap { width: 100%; }
+[data-explore-globe] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.explore-globe-icon {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  transition: transform 0.35s cubic-bezier(0.19, 1, 0.22, 1);
+}
+[data-explore-globe]:hover .explore-globe-icon {
+  transform: rotate(22deg) scale(1.08);
 }
 .ui-code__pre { overflow-x: auto; white-space: pre; font-size: 11px; line-height: 1.5; }
 .ui-win__main { overflow-x: auto; }
-#globe-app-frame { position: relative; width: 100%; height: 100%; min-height: 400px; background: radial-gradient(ellipse at center, #1a2a3a 0%, #0a0d14 70%); border-radius: var(--r-lg); }
-#globe-app-frame::before { content: ''; position: absolute; inset: 0; border-radius: var(--r-lg); background: radial-gradient(ellipse at center, #1a2a3a 0%, #0a0d14 70%); z-index: -1; }
-#globeCanvas { display: block; width: 100%; height: 100%; border-radius: var(--r-lg); }
-@media (prefers-reduced-motion: reduce) {
-  #globeCanvas { display: none; }
-  #globe-app-frame::before { z-index: 1; }
-}
 </style>
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script src="/assets/assets/backgrounds/backgrounds.js"></script>
@@ -87,6 +96,7 @@ moments: cursor-spotlight (hero), counter-rolls (proof)
 <link rel="modulepreload" href="/assets/assets/moments/lib.js">
 <link rel="modulepreload" href="/assets/assets/moments/cursor-spotlight/moment.js">
 <link rel="modulepreload" href="/assets/assets/moments/counter-rolls/moment.js">
+<link rel="modulepreload" href="/assets/assets/effects/fx.js">
 </head>
 <body>
 <header class="nav">
@@ -122,7 +132,7 @@ moments: cursor-spotlight (hero), counter-rolls (proof)
       <div class="nav__item"><a class="nav__link" href="/about/">About</a></div>
     </nav>
     <div class="nav__actions">
-      <a class="btn btn--primary" href="/globe/" data-explore-globe>Explore globe</a>
+      <a class="btn btn--primary" href="/globe/" data-explore-globe><svg class="explore-globe-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.8 9.2h18.4M2.8 14.8h18.4"/></svg><span>Explore globe</span></a>
     </div>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
   </div>
@@ -136,12 +146,7 @@ moments: cursor-spotlight (hero), counter-rolls (proof)
         <a class="pill" href="#proof"><span>5,566 wrecks documented</span><span class="muted">1742–2024</span></a>
         <h1 id="hero-h" aria-label="Wreckship: Maritime disaster data for researchers &amp; developers"><span class="ly-mark" aria-hidden="true"></span> Wreckship: Maritime disaster data for researchers &amp; developers</h1>
         <p class="hero__lead" style="color: var(--p-ink);">An interactive 3D globe mapping every major shipwreck and maritime incident. Search by vessel, year, or category. Export JSON, CSV, KML, GPX. Build on our API.</p>
-        <div class="btn-row"><a class="btn btn--primary" href="/globe/" data-explore-globe>Explore globe</a></div>
-      </div>
-      <div class="hero__window" role="img" aria-label="Wreckship interactive 3D globe showing global shipwreck distribution">
-        <div class="ly-piece" aria-hidden="true" id="globe-app-frame">
-          <canvas id="globeCanvas"></canvas>
-        </div>
+        <div class="btn-row"><a class="btn btn--primary" href="/globe/" data-explore-globe><svg class="explore-globe-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.8 9.2h18.4M2.8 14.8h18.4"/></svg><span>Explore globe</span></a></div>
       </div>
     </div></div>
   </section>
@@ -282,7 +287,7 @@ moments: cursor-spotlight (hero), counter-rolls (proof)
         <div class="span-6">
           <p style="font-size: 18px; line-height: 1.6; color: var(--p-ink);">Built by researchers and developers who needed better access to maritime incident data. No paywalls on the globe. No login to explore. API free for non-commercial use.</p>
           <div class="btn-row" style="margin-top: 24px;">
-            <a class="btn btn--primary" href="/globe/" data-explore-globe>Explore globe</a>
+            <a class="btn btn--primary" href="/globe/" data-explore-globe><svg class="explore-globe-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.8 9.2h18.4M2.8 14.8h18.4"/></svg><span>Explore globe</span></a>
           </div>
         </div>
         <div class="span-6">
@@ -320,7 +325,7 @@ moments: cursor-spotlight (hero), counter-rolls (proof)
   <div class="wrap">
     <div class="closing__cta close--word">
       <div class="section-head"><h2 id="close-h">Start exploring 5,566 wrecks</h2></div>
-      <a class="btn btn--primary btn--xl btn--wide" href="/globe/" data-explore-globe>Explore globe<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      <a class="btn btn--primary btn--xl btn--wide" href="/globe/" data-explore-globe><svg class="explore-globe-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.8 9.2h18.4M2.8 14.8h18.4"/></svg><span>Explore globe</span><svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
     </div>
     <div class="closing__links">
       <div class="grid">
@@ -335,259 +340,103 @@ moments: cursor-spotlight (hero), counter-rolls (proof)
   </div>
 </footer>
 
-<script src="/data/incidents.js" defer></script>
 <script type="module" src="/assets/assets/system.js"></script>
 <script type="module" src="/assets/assets/layout/layout.js"></script>
 <script type="module">
-import * as THREE from 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.module.js';
+// Zoom-in transition using design-taste-frontend motion tokens (--m-ease-enter) + dotted-globe effect
+import fx from '/assets/assets/effects/fx.js';
 
-// Live textured 3D globe preview with real shipwreck positions for the hero app-frame
-const canvas = document.getElementById('globeCanvas');
-if (canvas) {
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-  const initW = canvas.clientWidth || 960;
-  const initH = canvas.clientHeight || 480;
-  renderer.setSize(initW, initH, false);
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-
-  const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(42, initW / initH, 0.1, 1000);
-  camera.position.z = 2.45;
-
-  const globeGroup = new THREE.Group();
-  globeGroup.rotation.x = 0.28;
-  scene.add(globeGroup);
-
-  // Textured Earth sphere
-  const geometry = new THREE.SphereGeometry(1, 64, 64);
-  const earthMat = new THREE.MeshPhongMaterial({
-    color: 0x10253a,
-    emissive: 0x050d17,
-    shininess: 10
-  });
-  const earth = new THREE.Mesh(geometry, earthMat);
-  globeGroup.add(earth);
-
-  const texLoader = new THREE.TextureLoader();
-  texLoader.crossOrigin = 'anonymous';
-  texLoader.load(
-    'https://threejs.org/examples/textures/planets/earth_atmos_2048.jpg',
-    (tex) => {
-      earth.material = new THREE.MeshPhongMaterial({ map: tex, shininess: 10 });
-    }
-  );
-
-  // Subtle lat/lon wireframe & atmosphere rim
-  const wireGeo = new THREE.SphereGeometry(1.003, 36, 24);
-  const wireMat = new THREE.MeshBasicMaterial({
-    color: 0x5ab9fc,
-    wireframe: true,
-    transparent: true,
-    opacity: 0.08
-  });
-  globeGroup.add(new THREE.Mesh(wireGeo, wireMat));
-
-  const atmoGeo = new THREE.SphereGeometry(1.055, 48, 48);
-  const atmoMat = new THREE.MeshBasicMaterial({
-    color: 0x5ab9fc,
-    transparent: true,
-    opacity: 0.075,
-    side: THREE.BackSide
-  });
-  globeGroup.add(new THREE.Mesh(atmoGeo, atmoMat));
-
-  // Plot real shipwreck coordinates from INCIDENTS when loaded
-  const CLS_COLORS = {
-    military: 0xe8734a,
-    ferry: 0x2dd4bf,
-    passenger_ferry: 0x2dd4bf,
-    submarine: 0xa78bfa,
-    submersible: 0x7c5cbf,
-    cargo: 0xe3b23c,
-    cargo_merchant: 0xe3b23c,
-    enviro: 0xc98b4a,
-    environmental: 0xc98b4a
-  };
-
-  function plotPreviewPoints() {
-    const list = (typeof window.INCIDENTS !== 'undefined' ? window.INCIDENTS : (typeof INCIDENTS !== 'undefined' ? INCIDENTS : null));
-    if (!list || !list.length) return false;
-    const pos = [];
-    const col = [];
-    const tmpColor = new THREE.Color();
-    for (let i = 0; i < list.length; i++) {
-      const inc = list[i];
-      const lat = Number(inc.lat), lon = Number(inc.lon);
-      if (!Number.isFinite(lat) || !Number.isFinite(lon) || (lat === 0 && lon === 0)) continue;
-      const phi = (90 - lat) * Math.PI / 180;
-      const theta = (lon + 180) * Math.PI / 180;
-      const r = 1.012;
-      pos.push(-r * Math.sin(phi) * Math.cos(theta), r * Math.cos(phi), r * Math.sin(phi) * Math.sin(theta));
-      tmpColor.setHex(CLS_COLORS[inc.cls] || 0xe3b23c);
-      col.push(tmpColor.r, tmpColor.g, tmpColor.b);
-    }
-    const ptGeo = new THREE.BufferGeometry();
-    ptGeo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
-    ptGeo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
-    const ptMat = new THREE.PointsMaterial({
-      size: 0.022,
-      vertexColors: true,
-      transparent: true,
-      opacity: 0.92,
-      sizeAttenuation: true
-    });
-    globeGroup.add(new THREE.Points(ptGeo, ptMat));
-    return true;
-  }
-
-  if (!plotPreviewPoints()) {
-    window.addEventListener('load', plotPreviewPoints, { once: true });
-  }
-
-  scene.add(new THREE.AmbientLight(0x9ec4de, 0.95));
-  const sun = new THREE.DirectionalLight(0xffffff, 0.75);
-  sun.position.set(5, 3, 6);
-  scene.add(sun);
-
-  let targetRotationX = 0.28, targetRotationY = -0.6;
-  let currentRotationX = 0.28, currentRotationY = -0.6;
-  let isDragging = false, moved = false, lastX = 0, lastY = 0;
-
-  canvas.addEventListener('mousedown', e => {
-    isDragging = true; moved = false;
-    lastX = e.clientX; lastY = e.clientY;
-    canvas.style.cursor = 'grabbing';
-  });
-  window.addEventListener('mousemove', e => {
-    if (!isDragging) return;
-    const dx = e.clientX - lastX, dy = e.clientY - lastY;
-    if (Math.abs(dx) > 3 || Math.abs(dy) > 3) moved = true;
-    targetRotationY += dx * 0.005;
-    targetRotationX = Math.max(-1.1, Math.min(1.1, targetRotationX + dy * 0.005));
-    lastX = e.clientX; lastY = e.clientY;
-  });
-  window.addEventListener('mouseup', () => { isDragging = false; canvas.style.cursor = 'grab'; });
-  canvas.addEventListener('click', () => {
-    if (!moved) window.location.href = '/globe/';
-  });
-
-  canvas.addEventListener('touchstart', e => {
-    isDragging = true; lastX = e.touches[0].clientX; lastY = e.touches[0].clientY;
-  }, { passive: true });
-  canvas.addEventListener('touchmove', e => {
-    if (!isDragging) return;
-    targetRotationY += (e.touches[0].clientX - lastX) * 0.005;
-    targetRotationX = Math.max(-1.1, Math.min(1.1, targetRotationX + (e.touches[0].clientY - lastY) * 0.005));
-    lastX = e.touches[0].clientX; lastY = e.touches[0].clientY;
-  }, { passive: true });
-  canvas.addEventListener('touchend', () => { isDragging = false; });
-
-  const resize = () => {
-    const w = canvas.clientWidth, h = canvas.clientHeight;
-    if (!w || !h) return;
-    renderer.setSize(w, h, false);
-    camera.aspect = w / h;
-    camera.updateProjectionMatrix();
-  };
-  new ResizeObserver(resize).observe(canvas);
-
-  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const animate = () => {
-    requestAnimationFrame(animate);
-    if (!isDragging && !reduceMotion) targetRotationY += 0.0018;
-    currentRotationX += (targetRotationX - currentRotationX) * 0.06;
-    currentRotationY += (targetRotationY - currentRotationY) * 0.06;
-    globeGroup.rotation.x = currentRotationX;
-    globeGroup.rotation.y = currentRotationY;
-    renderer.render(scene, camera);
-  };
-  animate();
-
-  canvas.style.cursor = 'grab';
-  canvas.title = 'Drag to spin preview or click to open full interactive 3D globe';
-}
-
-// Zoom transition effect for Explore Globe buttons
 (function() {
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  
+  const EASE_ENTER = 'cubic-bezier(.22, 1, .36, 1)';
+  let navigating = false;
+
   function triggerZoomTransition(event) {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
     event.preventDefault();
-    
+    if (navigating) return;
+    navigating = true;
+
     const targetUrl = this.href || '/globe/';
-    
-    // Find the hero globe canvas
-    const heroCanvas = document.getElementById('globeCanvas');
-    if (!heroCanvas) {
-      window.location.href = targetUrl;
+    const icon = this.querySelector('.explore-globe-icon') || this;
+    const rect = icon.getBoundingClientRect();
+    const startX = rect.left + rect.width / 2;
+    const startY = rect.top + rect.height / 2;
+
+    if (prefersReducedMotion) {
+      const fade = document.createElement('div');
+      fade.style.cssText = 'position:fixed;inset:0;background:#0a0d14;opacity:0;z-index:99999;pointer-events:none;transition:opacity 150ms cubic-bezier(.2,.8,.2,1);';
+      document.body.appendChild(fade);
+      fade.offsetHeight;
+      fade.style.opacity = '1';
+      setTimeout(() => { window.location.href = targetUrl; }, 160);
       return;
     }
-    
-    // Get the canvas position and size relative to viewport
-    const rect = heroCanvas.getBoundingClientRect();
-    
-    // Create the zoom overlay
-    const overlay = document.createElement('div');
-    overlay.style.cssText = `
+
+    // 1. Deep-ocean backdrop (#0a0d14)
+    const backdrop = document.createElement('div');
+    backdrop.style.cssText = `
       position: fixed;
-      top: ${rect.top}px;
-      left: ${rect.left}px;
-      width: ${rect.width}px;
-      height: ${rect.height}px;
-      background: #0a0d14;
-      border-radius: ${getComputedStyle(heroCanvas).borderRadius};
+      inset: 0;
+      background: radial-gradient(circle at ${startX}px ${startY}px, #131824 0%, #0a0d14 70%);
+      opacity: 0;
+      z-index: 99998;
+      pointer-events: none;
+      transition: opacity 450ms ${EASE_ENTER};
+    `;
+
+    // 2. Dotted-globe stage (from design-taste-frontend effects) zooming out from the button's globe icon
+    const stageSize = Math.min(window.innerWidth, window.innerHeight) * 0.92;
+    const initScale = Math.max(rect.width, 20) / stageSize;
+    const dx = startX - window.innerWidth / 2;
+    const dy = startY - window.innerHeight / 2;
+
+    const globeStage = document.createElement('div');
+    globeStage.style.cssText = `
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      width: ${stageSize}px;
+      height: ${stageSize}px;
+      margin-left: ${-stageSize / 2}px;
+      margin-top: ${-stageSize / 2}px;
       z-index: 99999;
       pointer-events: none;
-      transform-origin: center center;
+      border-radius: 50%;
+      overflow: hidden;
+      opacity: 0.95;
+      transform: translate(${dx}px, ${dy}px) scale(${initScale});
       will-change: transform, opacity;
-      transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94),
-                  opacity 0.3s ease-out 0.5s;
-      box-shadow: 0 0 0 1px rgba(90, 185, 252, 0.3),
-                  0 25px 50px -12px rgba(0, 0, 0, 0.8);
+      transition: transform 680ms ${EASE_ENTER}, opacity 280ms ${EASE_ENTER} 420ms;
     `;
-    
-    // Capture the current canvas content
+
+    // Mount design-taste-frontend dotted-globe effect inside the zooming stage
+    let mounted = null;
     try {
-      const dataUrl = heroCanvas.toDataURL('image/png');
-      overlay.style.backgroundImage = `url(${dataUrl})`;
-      overlay.style.backgroundSize = 'cover';
-      overlay.style.backgroundPosition = 'center';
-    } catch (e) {
-      // Cross-origin or other error, use solid color
+      mounted = fx.mount(globeStage, 'dotted-globe', {
+        palette: { bg: '#0a0d14', surface: '#131824', ink: '#e9edf3', accent: '#5ab9fc' },
+        params: { speed: 2.2, size: 1.0, spacing: 7, glow: 0.55, tilt: 14, calm: 0.25 }
+      });
+    } catch (_) {
+      globeStage.innerHTML = `<svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="#5ab9fc" stroke-width="0.6" style="display:block;"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2.5 9h19M2.5 15h19M12 2v20"/></svg>`;
     }
-    
-    document.body.appendChild(overlay);
-    
-    // Force reflow
-    overlay.offsetHeight;
-    
-    // Calculate scale to fill viewport
-    const scaleX = window.innerWidth / rect.width;
-    const scaleY = window.innerHeight / rect.height;
-    const scale = Math.max(scaleX, scaleY) * 1.1;
-    
-    // Calculate translation to center
-    const centerX = window.innerWidth / 2 - (rect.left + rect.width / 2);
-    const centerY = window.innerHeight / 2 - (rect.top + rect.height / 2);
-    
-    if (prefersReducedMotion) {
-      overlay.style.transform = `translate(${centerX}px, ${centerY}px) scale(${scale})`;
-      overlay.style.borderRadius = '0';
-      
-      setTimeout(() => {
-        window.location.href = targetUrl;
-      }, 200);
-    } else {
-      overlay.style.transform = `translate(${centerX}px, ${centerY}px) scale(${scale})`;
-      overlay.style.borderRadius = '0';
-      
-      setTimeout(() => {
-        window.location.href = targetUrl;
-      }, 800);
-    }
+
+    document.body.appendChild(backdrop);
+    document.body.appendChild(globeStage);
+
+    // Force layout before animating
+    backdrop.offsetHeight;
+
+    backdrop.style.opacity = '1';
+    globeStage.style.transform = 'translate(0px, 0px) scale(2.4)';
+    globeStage.style.opacity = '0';
+
+    setTimeout(() => {
+      if (mounted && typeof mounted.destroy === 'function') mounted.destroy();
+      window.location.href = targetUrl;
+    }, 660);
   }
-  
-  // Attach to all Explore Globe buttons
+
   document.querySelectorAll('[data-explore-globe]').forEach(btn => {
     btn.addEventListener('click', triggerZoomTransition);
   });

@@ -2579,6 +2579,9 @@ type: funnel (Funnel Display / Funnel Sans + DM Mono)
 
         globeGroup = new THREE.Group();
         scene.add(globeGroup);
+        window.globeGroup = globeGroup;
+        window.camera = camera;
+        window.updateMarkerSizes = updateMarkerSizes;
 
         // Opaque base Earth sphere
         const geo = new THREE.SphereGeometry(RADIUS, 64, 64);
@@ -3333,6 +3336,35 @@ type: funnel (Funnel Display / Funnel Sans + DM Mono)
       }
 
       function finishBoot() {
+        window.ALL_INCIDENTS = ALL_INCIDENTS;
+        window.INCIDENTS_CLEAN = INCIDENTS_CLEAN;
+        window.CLASS_META = CLASS_META;
+        window.activeFilters = activeFilters;
+        window.passesFilter = passesFilter;
+        window.selectIncident = selectIncident;
+        window.refreshUI = refreshUI;
+        window.syncChips = syncChips;
+        window.updateYearUI = updateYearUI;
+        window.findIncidentFromQuery = findIncidentFromQuery;
+        window.yearFromInput = yearFromInput;
+        window.yearToInput = yearToInput;
+        window.searchInput = searchInput;
+        window.getGlobeState = () => ({
+          yearFrom,
+          yearTo,
+          searchTerm,
+          selectedIncident
+        });
+        window.setGlobeYearRange = (from, to) => {
+          if (typeof from === 'number' && !isNaN(from)) { yearFrom = from; yearFromInput.value = from; }
+          if (typeof to === 'number' && !isNaN(to)) { yearTo = to; yearToInput.value = to; }
+          updateYearUI();
+        };
+        window.setGlobeSearch = (q) => {
+          searchTerm = String(q || '');
+          if (searchInput) searchInput.value = searchTerm;
+        };
+
         stackStats = annotateStacks(INCIDENTS_CLEAN);
         if (ALL_INCIDENTS !== INCIDENTS_CLEAN) {
           annotateStacks(ALL_INCIDENTS);
@@ -3359,5 +3391,13 @@ type: funnel (Funnel Display / Funnel Sans + DM Mono)
       boot();
     })();
   </script>
+
+  <!-- Feature modules -->
+  <script type="module" src="/globe/features/near-me.js"></script>
+  <script type="module" src="/globe/features/collections.js"></script>
+  <script type="module" src="/globe/features/historical-overlays.js"></script>
+  <script type="module" src="/globe/features/ais-traffic.js"></script>
+  <script type="module" src="/globe/features/performance.js"></script>
+  <script type="module" src="/globe/features/animations.js"></script>
 </body>
 </html>
