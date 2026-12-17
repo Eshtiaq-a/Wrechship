@@ -1,0 +1,77 @@
+[
+  {
+    "name": "Titanic",
+    "date": "1912-04-15",
+    "lat": 41.7255,
+    "lon": -49.9469,
+    "cls": "ferry",
+    "deaths": 1500,
+    "sea": "North Atlantic, off Newfoundland",
+    "precision": "exact",
+    "desc": "The famous 'unsinkable' luxury liner struck an iceberg on her maiden voyage and sank in the early hours.",
+    "src": [
+      "https://en.wikipedia.org/wiki/Titanic"
+    ],
+    "_source": "incidents.js"
+  },
+  {
+    "name": "MV Erika",
+    "date": "1999-12-12",
+    "lat": 47.15,
+    "lon": -4.25,
+    "cls": "enviro",
+    "deaths": 0,
+    "sea": "Bay of Biscay, off Brittany, France",
+    "precision": "exact",
+    "desc": "The aging tanker broke in two in a storm, spilling 20,000 tonnes of heavy fuel oil.",
+    "src": [
+      "https://en.wikipedia.org/wiki/MV_Erika"
+    ],
+    "_source": "incidents.js"
+  },
+  {
+    "name": "USS Arizona",
+    "date": "1941-12-07",
+    "lat": 21.3649,
+    "lon": -157.9499,
+    "cls": "military",
+    "deaths": 1177,
+    "sea": "Pearl Harbor, Oahu, Hawaii",
+    "precision": "exact",
+    "desc": "Struck by a bomb that detonated her forward magazine, Arizona sank in minutes during the Japanese attack on Pearl Harbor.",
+    "src": [
+      "https://en.wikipedia.org/wiki/USS_Arizona_(BB-39)"
+    ],
+    "_source": "incidents.js"
+  },
+  {
+    "name": "SS Edmund Fitzgerald",
+    "date": "1975-11-10",
+    "lat": 46.9983,
+    "lon": -85.11,
+    "cls": "cargo",
+    "deaths": 29,
+    "sea": "Lake Superior, off Michigan, USA",
+    "precision": "exact",
+    "desc": "The largest ship on North America's Great Lakes was lost with all hands during a severe winter storm.",
+    "src": [
+      "https://en.wikipedia.org/wiki/SS_Edmund_Fitzgerald"
+    ],
+    "_source": "incidents.js"
+  },
+  {
+    "name": "K-141 Kursk",
+    "date": "2000-08-12",
+    "lat": 69.6666,
+    "lon": 37.5833,
+    "cls": "submarine",
+    "deaths": 118,
+    "sea": "Barents Sea, Arctic Russia",
+    "precision": "exact",
+    "desc": "A faulty torpedo exploded during exercises, triggering a catastrophic secondary explosion.",
+    "src": [
+      "https://en.wikipedia.org/wiki/Kursk_submarine_disaster"
+    ],
+    "_source": "incidents.js"
+  }
+]

@@ -1,0 +1,155 @@
+[
+  {
+    "name": "MV Erika",
+    "date": "1999-12-12",
+    "lat": 47.15,
+    "lon": -4.25,
+    "cls": "environmental",
+    "deaths": "Unknown",
+    "sea": "international waters",
+    "precision": "exact",
+    "desc": "tanker built in 1975",
+    "src": [
+      "https://en.wikipedia.org/wiki/MV_Erika",
+      "https://www.wikidata.org/wiki/Q23456"
+    ],
+    "_wikidata_id": "Q23456",
+    "_original_vessel_type": "shipwreck"
+  },
+  {
+    "name": "USS Arizona",
+    "date": "1941-12-07",
+    "lat": 21.3649,
+    "lon": -157.9499,
+    "cls": "military",
+    "deaths": 1177,
+    "sea": "Pearl Harbor",
+    "precision": "exact",
+    "desc": "Struck by a bomb that detonated her forward magazine",
+    "src": [
+      "https://en.wikipedia.org/wiki/USS_Arizona_(BB-39)",
+      "https://www.wikidata.org/wiki/Q34567"
+    ],
+    "_wikidata_id": "Q34567",
+    "_original_vessel_type": "warship"
+  },
+  {
+    "name": "SS Edmund Fitzgerald",
+    "date": "1975-11-10",
+    "lat": 46.9983,
+    "lon": -85.11,
+    "cls": "cargo_merchant",
+    "deaths": 29,
+    "sea": "Lake Superior",
+    "precision": "exact",
+    "desc": "The largest ship on North America's Great Lakes",
+    "src": [
+      "https://en.wikipedia.org/wiki/SS_Edmund_Fitzgerald",
+      "https://www.wikidata.org/wiki/Q45678"
+    ],
+    "_wikidata_id": "Q45678",
+    "_original_vessel_type": "cargo ship"
+  },
+  {
+    "name": "K-141 Kursk",
+    "date": "2000-08-12",
+    "lat": 69.6666,
+    "lon": 37.5833,
+    "cls": "submarine",
+    "deaths": 118,
+    "sea": "Barents Sea",
+    "precision": "exact",
+    "desc": "The Russian nuclear-powered cruise missile submarine",
+    "src": [
+      "https://en.wikipedia.org/wiki/Kursk_submarine_disaster",
+      "https://www.wikidata.org/wiki/Q56789"
+    ],
+    "_wikidata_id": "Q56789",
+    "_original_vessel_type": "submarine"
+  },
+  {
+    "name": "Torrey Canyon",
+    "date": "1967-03-18",
+    "lat": 49.91,
+    "lon": -6.38,
+    "cls": "environmental",
+    "deaths": 0,
+    "sea": "Atlantic Ocean",
+    "precision": "exact",
+    "desc": "The supertanker ran aground on Pollard's Rock",
+    "src": [
+      "https://en.wikipedia.org/wiki/Torrey_Canyon_oil_spill",
+      "https://www.wikidata.org/wiki/Q67890"
+    ],
+    "_wikidata_id": "Q67890",
+    "_original_vessel_type": "oil tanker"
+  },
+  {
+    "name": "MV Wilhelm Gustloff",
+    "date": "1945-01-30",
+    "lat": 55.1247,
+    "lon": 17.4166,
+    "cls": "passenger_ferry",
+    "deaths": 9343,
+    "sea": "Baltic Sea",
+    "precision": "exact",
+    "desc": "Packed with thousands of German civilian refugees",
+    "src": [
+      "https://en.wikipedia.org/wiki/MV_Wilhelm_Gustloff",
+      "https://www.wikidata.org/wiki/Q78901"
+    ],
+    "_wikidata_id": "Q78901",
+    "_original_vessel_type": "passenger ship"
+  },
+  {
+    "name": "Bismarck",
+    "date": "1941-05-27",
+    "lat": 48.17,
+    "lon": -16.2,
+    "cls": "military",
+    "deaths": 2091,
+    "sea": "North Atlantic",
+    "precision": "exact",
+    "desc": "Cornered by a large British fleet after sinking HMS Hood",
+    "src": [
+      "https://en.wikipedia.org/wiki/German_battleship_Bismarck",
+      "https://www.wikidata.org/wiki/Q89012"
+    ],
+    "_wikidata_id": "Q89012",
+    "_original_vessel_type": "warship"
+  },
+  {
+    "name": "MV Do\u00f1a Paz",
+    "date": "1987-12-20",
+    "lat": 12.25,
+    "lon": 121.78,
+    "cls": "passenger_ferry",
+    "deaths": 4386,
+    "sea": "Tablas Strait",
+    "precision": "exact",
+    "desc": "The ferry collided with the tanker MT Vector and burned",
+    "src": [
+      "https://en.wikipedia.org/wiki/MV_Do%C3%B1a_Paz",
+      "https://www.wikidata.org/wiki/Q90123"
+    ],
+    "_wikidata_id": "Q90123",
+    "_original_vessel_type": "passenger ship"
+  },
+  {
+    "name": "SS Kiangya",
+    "date": "1948-12-04",
+    "lat": 31.3,
+    "lon": 121.9,
+    "cls": "passenger_ferry",
+    "deaths": 2750,
+    "sea": "Huangpu River",
+    "precision": "exact",
+    "desc": "The overcrowded Chinese passenger steamer struck a wartime mine",
+    "src": [
+      "https://en.wikipedia.org/wiki/SS_Kiangya",
+      "https://www.wikidata.org/wiki/Q01234"
+    ],
+    "_wikidata_id": "Q01234",
+    "_original_vessel_type": "passenger ship"
+  }
+]

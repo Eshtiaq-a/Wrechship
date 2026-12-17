@@ -1,0 +1,54 @@
+[
+  {
+    "name": "RMS Titanic",
+    "date": "1912-04-15",
+    "lat": 41.7255,
+    "lon": -49.9469,
+    "cls": "passenger_ferry",
+    "deaths": 1500,
+    "sea": "North Atlantic Ocean",
+    "precision": "exact",
+    "desc": "Famous British passenger liner that sank in 1912",
+    "src": [
+      "https://en.wikipedia.org/wiki/Titanic",
+      "https://example.com/source",
+      "https://www.wikidata.org/wiki/Q12345"
+    ],
+    "_wikidata_id": "Q12345",
+    "_original_vessel_type": "passenger ship"
+  },
+  {
+    "name": "MV Erika",
+    "date": "1999-12-12",
+    "lat": 47.15,
+    "lon": -4.25,
+    "cls": "environmental",
+    "deaths": "Unknown",
+    "sea": "international waters",
+    "precision": "exact",
+    "desc": "tanker built in 1975",
+    "src": [
+      "https://en.wikipedia.org/wiki/MV_Erika",
+      "https://www.wikidata.org/wiki/Q23456"
+    ],
+    "_wikidata_id": "Q23456",
+    "_original_vessel_type": "shipwreck"
+  },
+  {
+    "name": "USS Arizona",
+    "date": "1941-12-07",
+    "lat": 21.3649,
+    "lon": -157.9499,
+    "cls": "military",
+    "deaths": 1177,
+    "sea": "Pearl Harbor",
+    "precision": "exact",
+    "desc": "Struck by a bomb that detonated her forward magazine",
+    "src": [
+      "https://en.wikipedia.org/wiki/USS_Arizona_(BB-39)",
+      "https://www.wikidata.org/wiki/Q34567"
+    ],
+    "_wikidata_id": "Q34567",
+    "_original_vessel_type": "warship"
+  }
+]

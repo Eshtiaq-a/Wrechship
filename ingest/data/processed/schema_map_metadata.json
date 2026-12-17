@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-17T23:53:16.221720",
+  "timestamp": "2026-12-18T01:07:06.050305",
   "input_file": "/Users/eshtiaqahmad/ship wrech /ingest/data/raw/wikidata_shipwrecks.csv",
   "output_json": "/Users/eshtiaqahmad/ship wrech /ingest/data/processed/wikidata_mapped.json",
   "output_csv": "/Users/eshtiaqahmad/ship wrech /ingest/data/processed/wikidata_mapped.csv",

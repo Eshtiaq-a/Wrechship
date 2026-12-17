@@ -1,0 +1,14 @@
+wikidata_id,name,description,date,lat,lon,casualties,sea,vessel_type,wikipedia_url,source_url,ingested_at,source
+Q12345,RMS Titanic,"Famous British passenger liner that sank in 1912",1912-04-15,41.7255,-49.9469,1500,North Atlantic Ocean,passenger ship,https://en.wikipedia.org/wiki/Titanic,https://example.com/source,2026-12-17T17:44:26.618014+00:00,wikidata
+Q23456,MV Erika,"tanker built in 1975",1999-12-12,47.15,-4.25,,,shipwreck,https://en.wikipedia.org/wiki/MV_Erika,,2026-12-17T17:44:26.618159+00:00,wikidata
+Q34567,USS Arizona,"Struck by a bomb that detonated her forward magazine",1941-12-07,21.3649,-157.9499,1177,Pearl Harbor,warship,https://en.wikipedia.org/wiki/USS_Arizona_(BB-39),,2026-12-17T17:44:26.618160+00:00,wikidata
+Q45678,SS Edmund Fitzgerald,"The largest ship on North America's Great Lakes",1975-11-10,46.9983,-85.11,29,Lake Superior,cargo ship,https://en.wikipedia.org/wiki/SS_Edmund_Fitzgerald,,2026-12-17T17:44:26.618161+00:00,wikidata
+Q56789,K-141 Kursk,"The Russian nuclear-powered cruise missile submarine",2000-08-12,69.6666,37.5833,118,Barents Sea,submarine,https://en.wikipedia.org/wiki/Kursk_submarine_disaster,,2026-12-17T17:44:26.618162+00:00,wikidata
+Q67890,Torrey Canyon,"The supertanker ran aground on Pollard's Rock",1967-03-18,49.91,-6.38,0,Atlantic Ocean,oil tanker,https://en.wikipedia.org/wiki/Torrey_Canyon_oil_spill,,2026-12-17T17:44:26.618163+00:00,wikidata
+Q78901,MV Wilhelm Gustloff,"Packed with thousands of German civilian refugees",1945-01-30,55.1247,17.4166,9343,Baltic Sea,passenger ship,https://en.wikipedia.org/wiki/MV_Wilhelm_Gustloff,,2026-12-17T17:44:26.618164+00:00,wikidata
+Q89012,Bismarck,"Cornered by a large British fleet after sinking HMS Hood",1941-05-27,48.17,-16.2,2091,North Atlantic,warship,https://en.wikipedia.org/wiki/German_battleship_Bismarck,,2026-12-17T17:44:26.618165+00:00,wikidata
+Q90123,MV Doña Paz,"The ferry collided with the tanker MT Vector and burned",1987-12-20,12.25,121.78,4386,Tablas Strait,passenger ship,https://en.wikipedia.org/wiki/MV_Do%C3%B1a_Paz,,2026-12-17T17:44:26.618166+00:00,wikidata
+Q01234,SS Kiangya,"The overcrowded Chinese passenger steamer struck a wartime mine",1948-12-04,31.3,121.9,2750,Huangpu River,passenger ship,https://en.wikipedia.org/wiki/SS_Kiangya,,2026-12-17T17:44:26.618167+00:00,wikidata
+Q11111,No Coords Ship,"Ship without coordinates",1912-04-15,,,,,shipwreck,,,2026-12-17T17:44:26.618168+00:00,wikidata
+Q22222,Bad Lat Ship,"Ship with bad latitude",1912-04-15,95,-50,,,shipwreck,,,2026-12-17T17:44:26.618169+00:00,wikidata
+Q33333,Bad Lon Ship,"Ship with bad longitude",1912-04-15,41,-200,,,shipwreck,,,2026-12-17T17:44:26.618170+00:00,wikidata
