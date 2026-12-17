@@ -1,0 +1,110 @@
+{
+  "version": 1,
+  "notes": "Allowlisted discovery collections only. Each entry must have enough verified catalogue coverage to avoid thin doorway pages.",
+  "collections": [
+    {
+      "slug": "passenger-ferry",
+      "title": "Passenger and ferry disasters",
+      "h1": "Passenger and ferry shipwrecks",
+      "description": "Catalogue of major passenger liner and ferry disasters with dates, waters, casualties, and links to the Wreckship 3D map.",
+      "intro": "These records cover passenger liners and ferries in the Wreckship catalogue — from peacetime collisions to wartime losses — with source-backed summaries where available.",
+      "type": "category",
+      "match_cls": ["ferry", "passenger_ferry"],
+      "min_records": 25
+    },
+    {
+      "slug": "military",
+      "title": "Military maritime losses",
+      "h1": "Military shipwrecks and losses",
+      "description": "Explore documented military vessel losses — warships, transports, and related incidents — in the Wreckship historical catalogue.",
+      "intro": "Military losses in this collection are drawn from the Wreckship dataset for research and education. Coordinates and casualty figures may be incomplete or disputed.",
+      "type": "category",
+      "match_cls": ["military"],
+      "min_records": 25
+    },
+    {
+      "slug": "submarine",
+      "title": "Submarine incidents",
+      "h1": "Submarine wrecks and incidents",
+      "description": "Documented submarine sinkings and incidents from the Wreckship catalogue, with sources and map links.",
+      "intro": "This collection groups submarine losses and related incidents present in Wreckship. It is historical context only — not an operational or salvage guide.",
+      "type": "category",
+      "match_cls": ["submarine", "submersible"],
+      "min_records": 10
+    },
+    {
+      "slug": "cargo-merchant",
+      "title": "Cargo and merchant losses",
+      "h1": "Cargo and merchant shipwrecks",
+      "description": "Cargo and merchant vessel disasters from the Wreckship catalogue, including collisions, storms, and wartime sinkings.",
+      "intro": "Merchant and cargo losses form a large share of modern maritime disasters. Pages here link back to individual records and the interactive globe.",
+      "type": "category",
+      "match_cls": ["cargo", "cargo_merchant"],
+      "min_records": 25
+    },
+    {
+      "slug": "environmental",
+      "title": "Environmental maritime incidents",
+      "h1": "Environmental maritime incidents",
+      "description": "Oil spills and environmentally significant maritime incidents recorded in the Wreckship catalogue.",
+      "intro": "These entries emphasize environmental impact events in the dataset. Casualty fields may be unknown even when ecological damage was severe.",
+      "type": "category",
+      "match_cls": ["enviro", "environmental"],
+      "min_records": 8
+    },
+    {
+      "slug": "titanic-era-liners",
+      "title": "Titanic-era ocean liners",
+      "h1": "Titanic-era ocean liner disasters",
+      "description": "Ocean liner disasters from the early twentieth century, including the Titanic era, drawn from verified Wreckship records.",
+      "intro": "Focusing on 1900–1918 passenger liner losses, this theme connects the Titanic generation of Atlantic and global liner travel to neighbouring disasters in the catalogue.",
+      "type": "theme",
+      "match_cls": ["ferry", "passenger_ferry"],
+      "year_from": 1900,
+      "year_to": 1918,
+      "min_records": 4
+    },
+    {
+      "slug": "world-war-i",
+      "title": "World War I maritime losses",
+      "h1": "World War I shipwrecks",
+      "description": "Shipwrecks and maritime incidents from 1914–1918 in the Wreckship historical catalogue.",
+      "intro": "Wartime sinkings dominate this period. Records may combine military and civilian vessels; always check the individual page for category and sources.",
+      "type": "theme",
+      "year_from": 1914,
+      "year_to": 1918,
+      "min_records": 20
+    },
+    {
+      "slug": "world-war-ii",
+      "title": "World War II maritime losses",
+      "h1": "World War II shipwrecks",
+      "description": "Major World War II maritime disasters and losses documented in Wreckship, with links to sources and the 3D map.",
+      "intro": "This theme covers 1939–1945 losses in the catalogue — among the densest wartime clusters in maritime history. Figures are often estimates.",
+      "type": "theme",
+      "year_from": 1939,
+      "year_to": 1945,
+      "min_records": 40
+    },
+    {
+      "slug": "modern-disasters",
+      "title": "Modern maritime disasters",
+      "h1": "Modern maritime disasters (1990–present)",
+      "description": "Post-1990 shipwrecks and major maritime incidents from the Wreckship catalogue for education and research.",
+      "intro": "Modern disasters in Wreckship include ferries, cargo losses, naval accidents, and environmental incidents. Use each record’s sources before drawing conclusions.",
+      "type": "theme",
+      "year_from": 1990,
+      "year_to": 2026,
+      "min_records": 25
+    },
+    {
+      "slug": "on-this-day",
+      "title": "On this day in maritime history",
+      "h1": "On this day in maritime history",
+      "description": "Shipwrecks and maritime incidents that share today’s calendar date in the Wreckship catalogue.",
+      "intro": "Generated from verified catalogue dates with month and day. Years vary; open each record for context, casualties, and sources.",
+      "type": "on_this_day",
+      "min_records": 1
+    }
+  ]
+}

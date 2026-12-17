@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shipwrecks Near Me - Wreckship</title>
+  <meta name="description" content="Find shipwrecks near your current location. Explore maritime disasters within 50km, 100km, or 500km radius using GPS geolocation.">
+  <link rel="canonical" href="https://www.wreckship.me/near-me/">
+  <meta name="robots" content="index,follow">
+  
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Wreckship">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://www.wreckship.me/near-me/">
+  <meta property="og:title" content="Shipwrecks Near Me">
+  <meta property="og:description" content="Find shipwrecks near your current location using GPS.">
+  <meta property="og:image" content="https://www.wreckship.me/favicon.png">
+  
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Shipwrecks Near Me - Wreckship">
+  <meta name="twitter:description" content="Find shipwrecks near your current location.">
+  <meta name="twitter:image" content="https://www.wreckship.me/favicon.png">
+  
+  <link rel="icon" href="/favicon.png">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/pages.css">
+  <style>
+    :root {
+      --nearme-accent: #2dd4bf;
+      --nearme-radius: 50;
+    }
+    
+    /* Page animations */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    
+    @keyframes slideInRight {
+      from { opacity: 0; transform: translateX(20px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    
+    @keyframes pulse-ring {
+      0% { transform: scale(1); opacity: 0.5; }
+      100% { transform: scale(2.5); opacity: 0; }
+    }
+    
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-10px); }
+      75% { transform: translateX(10px); }
+    }
+    
+    @keyframes gradientShift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+    
+    .page-container {
+      animation: fadeIn 0.4s ease;
+    }
+    
+    .near-me-hero {
+      position: relative;
+      text-align: center;
+      padding: 3rem 1rem 2rem;
+      overflow: hidden;
+    }
+    
+    .near-me-hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, var(--accent)15 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    
+    .near-me-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 5vw, 3rem);
+      margin-bottom: 0.75rem;
+      background: linear-gradient(135deg, var(--ferry), var(--accent), #a78bfa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      background-size: 200% 200%;
+      animation: gradientShift 4s ease infinite;
+      position: relative;
+      z-index: 1;
+    }
+    
+    .near-me-subtitle {
+      font-size: 1.1rem;
+      color: var(--text-dim);
+      margin-bottom: 2rem;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.6;
+      position: relative;
+      z-index: 1;
+    }
+    
+    /* Location Status Card */
+    .location-status {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+      padding: 1rem 1.5rem;
+      background: var(--panel-solid);
+      border-radius: 50px;
+      border: 2px solid var(--panel-border);
+      max-width: 600px;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      position: relative;
+      z-index: 1;
+    }
+    
+    .location-status::before {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      border-radius: 52px;
+      opacity: 0;
+      transition: opacity 0.3s;
+      pointer-events: none;
+    }
+    
+    .location-status.loading {
+      border-color: var(--accent);
+    }
+    
+    .location-status.loading::before {
+      background: linear-gradient(135deg, var(--accent), var(--ferry));
+      opacity: 1;
+      animation: pulse-ring 2s ease-out infinite;
+    }
+    
+    .location-status.success {
+      border-color: var(--ferry);
+    }
+    
+    .location-status.success::before {
+      background: linear-gradient(135deg, var(--ferry), #14b8a6);
+      opacity: 1;
+    }
+    
+    .location-status.error {
+      border-color: #e8734a;
+    }
+    
+    .location-status.error::before {
+      background: #e8734a;
+      opacity: 1;
+    }
+    
+    .status-indicator {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      transition: all 0.3s;
+      flex-shrink: 0;
+    }
+    
+    .status-indicator.loading {
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+    }
+    
+    .status-indicator.success {
+      background: var(--ferry);
+      box-shadow: 0 0 12px var(--ferry);
+    }
+    
+    .status-indicator.error {
+      background: #e8734a;
+      box-shadow: 0 0 12px #e8734a;
+    }
+    
+    .status-text {
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    
+    .status-accuracy {
+      font-size: 0.75rem;
+      color: var(--text-dim);
+      margin-left: 0.5rem;
+      padding-left: 0.75rem;
+      border-left: 1px solid var(--panel-border);
+    }
+    
+    /* Radius Selector - Modern pill design */
+    .radius-selector {
+      display: flex;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
+    }
+    
+    .radius-btn {
+      position: relative;
+      padding: 0.75rem 1.5rem;
+      border: 2px solid var(--panel-border);
+      background: var(--panel-solid);
+      border-radius: 50px;
+      font-family: var(--font-display);
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      color: var(--text);
+      overflow: hidden;
+    }
+    
+    .radius-btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, var(--ferry), var(--accent));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: -1;
+    }
+    
+    .radius-btn:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(45, 212, 191, 0.2);
+    }
+    
+    .radius-btn.active {
+      color: #000;
+      border-color: transparent;
+    }
+    
+    .radius-btn.active::before {
+      transform: scaleX(1);
+    }
+    
+    .radius-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+    
+    .radius-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    
+    /* Manual Location Input */
+    .manual-location {
+      display: flex;
+      gap: 0.5rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 1.5rem;
+      position: relative;
+      z-index: 1;
+    }
+    
+    .manual-input {
+      padding: 0.75rem 1rem;
+      border: 2px solid var(--panel-border);
+      border-radius: 10px;
+      background: var(--panel-solid);
+      color: var(--text);
+      font-size: 0.95rem;
+      min-width: 140px;
+      transition: all 0.2s;
+      font-family: var(--font-mono);
+    }
+    
+    .manual-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent)20;
+    }
+    
+    .manual-input::placeholder {
+      color: var(--text-dim);
+    }
+    
+    .manual-btn {
+      padding: 0.75rem 1.5rem;
+      background: linear-gradient(135deg, var(--ferry), var(--accent));
+      color: #000;
+      border: none;
+      border-radius: 10px;
+      font-family: var(--font-display);
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    
+    .manual-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(45, 212, 191, 0.4);
+    }
+    
+    .manual-btn:active {
+      transform: translateY(0);
+    }
+    
+    /* Results Summary */
+    .results-summary {
+      text-align: center;
+      margin-bottom: 1.5rem;
+      padding: 1.25rem 2rem;
+      background: var(--panel-solid);
+      border-radius: 16px;
+      border: 1px solid var(--panel-border);
+      animation: fadeInUp 0.5s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .results-summary::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--ferry), var(--accent), #a78bfa);
+    }
+    
+    .results-count {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      color: var(--ferry);
+      font-weight: 700;
+    }
+    
+    .results-distance {
+      color: var(--text-dim);
+      margin-top: 0.5rem;
+      font-size: 0.95rem;
+    }
+    
+    .results-radius-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+      padding: 0.5rem 1rem;
+      background: var(--panel-bg);
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-family: var(--font-mono);
+      color: var(--text-dim);
+    }
+    
+    .radius-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      animation: pulse 2s infinite;
+    }
+    
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+    
+    /* Wreck List Grid */
+    .wreck-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 1.25rem;
+      margin-top: 1rem;
+    }
+    
+    /* Wreck Card - Enhanced */
+    .wreck-card-near {
+      position: relative;
+      background: var(--panel-solid);
+      border: 1px solid var(--panel-border);
+      border-radius: 16px;
+      padding: 1.5rem;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeInUp 0.5s ease forwards;
+    }
+    
+    .wreck-card-near:nth-child(1) { animation-delay: 0.05s; }
+    .wreck-card-near:nth-child(2) { animation-delay: 0.1s; }
+    .wreck-card-near:nth-child(3) { animation-delay: 0.15s; }
+    .wreck-card-near:nth-child(4) { animation-delay: 0.2s; }
+    .wreck-card-near:nth-child(5) { animation-delay: 0.25s; }
+    .wreck-card-near:nth-child(6) { animation-delay: 0.3s; }
+    .wreck-card-near:nth-child(7) { animation-delay: 0.35s; }
+    .wreck-card-near:nth-child(8) { animation-delay: 0.4s; }
+    
+    .wreck-card-near::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--card-color), var(--card-color)80);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    
+    .wreck-card-near:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+      border-color: transparent;
+    }
+    
+    .wreck-card-near:hover::before {
+      opacity: 1;
+    }
+    
+    .wreck-card-near:focus-within {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    
+    .wreck-card-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.35rem 0.875rem;
+      border-radius: 50px;
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 1rem;
+      border: 1px solid var(--card-color);
+      background: var(--card-color)15;
+      color: var(--card-color);
+    }
+    
+    .wreck-card-badge::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--card-color);
+    }
+    
+    .wreck-card-name {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      margin-bottom: 0.5rem;
+      line-height: 1.3;
+    }
+    
+    .wreck-card-name a {
+      color: inherit;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    
+    .wreck-card-name a:hover {
+      color: var(--accent);
+    }
+    
+    .wreck-card-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.85rem;
+      color: var(--text-dim);
+      margin-bottom: 0.35rem;
+      flex-wrap: wrap;
+    }
+    
+    .wreck-card-meta .separator {
+      opacity: 0.4;
+    }
+    
+    .wreck-card-distance {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: var(--font-mono);
+      font-weight: 600;
+      color: var(--ferry);
+      font-size: 0.9rem;
+      margin-top: 0.75rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--panel-border);
+    }
+    
+    .wreck-card-distance::before {
+      content: '📍';
+      font-size: 0.85rem;
+    }
+    
+    .wreck-card-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 1.25rem;
+      padding: 0.625rem 1.25rem;
+      background: linear-gradient(135deg, var(--ferry), var(--accent));
+      color: #000;
+      border-radius: 10px;
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 0.85rem;
+      transition: all 0.2s;
+      width: 100%;
+      justify-content: center;
+    }
+    
+    .wreck-card-link:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(45, 212, 191, 0.4);
+    }
+    
+    .wreck-card-link:active {
+      transform: translateY(0);
+    }
+    
+    .wreck-card-link svg {
+      transition: transform 0.2s;
+    }
+    
+    .wreck-card-link:hover svg {
+      transform: translateX(4px);
+    }
+    
+    /* Skeleton Loading */
+    .wreck-skeleton {
+      background: var(--panel-solid);
+      border: 1px solid var(--panel-border);
+      border-radius: 16px;
+      padding: 1.5rem;
+      overflow: hidden;
+    }
+    
+    .skeleton-line {
+      height: 1rem;
+      background: linear-gradient(90deg, var(--panel-border) 25%, var(--panel-bg) 50%, var(--panel-border) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.5s infinite;
+      border-radius: 4px;
+      margin-bottom: 0.75rem;
+    }
+    
+    .skeleton-line.short {
+      width: 60%;
+    }
+    
+    .skeleton-line.medium {
+      width: 80%;
+    }
+    
+    .skeleton-badge {
+      width: 100px;
+      height: 28px;
+      border-radius: 50px;
+      background: linear-gradient(90deg, var(--panel-border) 25%, var(--panel-bg) 50%, var(--panel-border) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.5s infinite;
+      margin-bottom: 1rem;
+    }
+    
+    .skeleton-distance {
+      width: 120px;
+      height: 1.25rem;
+      background: linear-gradient(90deg, var(--panel-border) 25%, var(--panel-bg) 50%, var(--panel-border) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.5s infinite;
+      border-radius: 4px;
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--panel-border);
+    }
+    
+    .skeleton-btn {
+      width: 100%;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(90deg, var(--panel-border) 25%, var(--panel-bg) 50%, var(--panel-border) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.5s infinite;
+      margin-top: 1.25rem;
+    }
+    
+    /* No Location State */
+    .no-location {
+      text-align: center;
+      padding: 4rem 1rem;
+      animation: fadeInUp 0.5s ease;
+    }
+    
+    .no-location-icon {
+      font-size: 4rem;
+      margin-bottom: 1.5rem;
+      opacity: 0.4;
+      animation: float 3s ease-in-out infinite;
+    }
+    
+    .no-location h2 {
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      margin-bottom: 0.75rem;
+    }
+    
+    .no-location p {
+      color: var(--text-dim);
+      max-width: 400px;
+      margin: 0 auto 2rem;
+      line-height: 1.6;
+    }
+    
+    .permission-help {
+      margin-top: 2rem;
+      padding: 1.5rem;
+      background: var(--panel-solid);
+      border-radius: 12px;
+      border: 1px solid var(--panel-border);
+      font-size: 0.85rem;
+      text-align: left;
+    }
+    
+    .permission-help h4 {
+      margin-bottom: 1rem;
+      color: var(--ferry);
+      font-family: var(--font-display);
+    }
+    
+    .permission-help ul {
+      margin: 0;
+      padding-left: 1.25rem;
+    }
+    
+    .permission-help li {
+      margin: 0.5rem 0;
+      line-height: 1.5;
+    }
+    
+    .permission-help code {
+      background: var(--panel-bg);
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+    }
+    
+    /* Empty Results */
+    .empty-results {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 4rem 2rem;
+      color: var(--text-dim);
+    }
+    
+    .empty-results-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      opacity: 0.3;
+    }
+    
+    .empty-results h3 {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+      color: var(--text);
+    }
+    
+    .empty-results p {
+      margin-bottom: 1.5rem;
+    }
+    
+    .empty-results .radius-btn {
+      margin: 0.25rem;
+    }
+    
+    /* Error State */
+    .error-message {
+      text-align: center;
+      padding: 2rem;
+      color: #e8734a;
+      animation: shake 0.5s ease;
+    }
+    
+    /* Footer */
+    footer {
+      margin-top: 3rem;
+    }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+      .near-me-hero {
+        padding: 2rem 1rem 1.5rem;
+      }
+      
+      .location-status {
+        padding: 0.875rem 1.25rem;
+        border-radius: 12px;
+      }
+      
+      .location-status::before {
+        border-radius: 14px;
+      }
+      
+      .radius-btn {
+        padding: 0.625rem 1.25rem;
+        font-size: 0.85rem;
+      }
+      
+      .wreck-list {
+        grid-template-columns: 1fr;
+      }
+      
+      .manual-input {
+        min-width: 120px;
+        flex: 1;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .manual-location {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      
+      .manual-btn {
+        width: 100%;
+      }
+    }
+    
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+  
+  <header class="site-header">
+    <a href="/" class="brand"><span class="dot"></span>WRECKSHIP</a>
+    <nav><a href="/">Map</a> <a href="/wrecks/">Wrecks</a></nav>
+  </header>
+  
+  <main id="main" class="page-container">
+    <section class="near-me-hero">
+      <h1 class="near-me-title">Shipwrecks Near Me</h1>
+      <p class="near-me-subtitle">Discover maritime disasters near your location using GPS geolocation</p>
+      
+      <div class="location-status loading" id="locationStatus">
+        <div class="status-indicator loading" id="statusIndicator"></div>
+        <span class="status-text" id="statusText">Requesting location permission…</span>
+        <span class="status-accuracy" id="statusAccuracy"></span>
+      </div>
+      
+      <div class="radius-selector" id="radiusSelector" style="display: none;">
+        <button class="radius-btn active" data-radius="50" onclick="setRadius(50)" aria-label="Search within 50 kilometers">50 km</button>
+        <button class="radius-btn" data-radius="100" onclick="setRadius(100)" aria-label="Search within 100 kilometers">100 km</button>
+        <button class="radius-btn" data-radius="250" onclick="setRadius(250)" aria-label="Search within 250 kilometers">250 km</button>
+        <button class="radius-btn" data-radius="500" onclick="setRadius(500)" aria-label="Search within 500 kilometers">500 km</button>
+      </div>
+      
+      <div class="manual-location" id="manualLocation" style="display: none;">
+        <input type="number" class="manual-input" id="manualLat" placeholder="Latitude" step="any" min="-90" max="90" aria-label="Latitude">
+        <input type="number" class="manual-input" id="manualLon" placeholder="Longitude" step="any" min="-180" max="180" aria-label="Longitude">
+        <button class="manual-btn" onclick="searchManualLocation()">Search</button>
+      </div>
+    </section>
+    
+    <div class="results-summary" id="resultsSummary" style="display: none;">
+      <div class="results-count" id="resultsCount">0 wrecks found</div>
+      <div class="results-distance" id="resultsDistance">within 50 km of your location</div>
+      <div class="results-radius-indicator">
+        <span class="radius-dot"></span>
+        <span id="radiusDisplay">50 km radius</span>
+      </div>
+    </div>
+    
+    <div class="wreck-list" id="wreckList" role="list" aria-label="Nearby shipwrecks"></div>
+    
+    <div class="no-location" id="noLocation" style="display: none;">
+      <div class="no-location-icon">📍</div>
+      <h2>Location Access Needed</h2>
+      <p>Enable location access to find shipwrecks near you, or enter coordinates manually below.</p>
+      <div class="permission-help">
+        <h4>How to enable location:</h4>
+        <ul>
+          <li><strong>Chrome/Edge:</strong> Click the lock icon 🔒 in address bar → Location → Allow</li>
+          <li><strong>Firefox:</strong> Click the lock icon 🔒 → Connection secure → More Information → Permissions → Location → Allow</li>
+          <li><strong>Safari:</strong> Safari menu → Settings for this Website → Location → Allow</li>
+          <li><strong>Mobile:</strong> Browser settings → Site permissions → Location → Allow</li>
+        </ul>
+      </div>
+      <div class="manual-location">
+        <input type="number" class="manual-input" id="manualLat2" placeholder="Latitude" step="any" min="-90" max="90" aria-label="Latitude">
+        <input type="number" class="manual-input" id="manualLon2" placeholder="Longitude" step="any" min="-180" max="180" aria-label="Longitude">
+        <button class="manual-btn" onclick="searchManualLocation2()">Search</button>
+      </div>
+    </div>
+    
+    <div class="error-message" id="errorMessage" style="display: none;"></div>
+  </main>
+  
+  <footer style="text-align: center; padding: 2rem; color: var(--text-dim); font-size: 0.9rem;">
+    <p>&copy; 2026 Wreckship | Maritime Disaster Database</p>
+    <p style="margin-top: 0.5rem;">
+      <a href="/about/" style="color: var(--accent);">About</a> · 
+      <a href="/contact/">Contact</a> · 
+      <a href="/privacy/">Privacy</a> · 
+      <a href="/api/">API</a>
+    </p>
+  </footer>
+
+  <script>
+    // Configuration
+    const CONFIG = {
+      apiBase: '/api',
+      defaultRadius: 50,
+      maxResults: 200,
+    };
+    
+    // State
+    let currentPosition = null;
+    let currentRadius = CONFIG.defaultRadius;
+    let wrecksData = null;
+    let isSearching = false;
+    
+    // Category colors & labels
+    const CATEGORY_COLORS = {
+      military: '#e8734a',
+      ferry: '#2dd4bf',
+      submarine: '#a78bfa',
+      cargo: '#e3b23c',
+      enviro: '#c98b4a',
+      submersible: '#7c5cbf',
+      other: '#6b9080'
+    };
+    
+    const CATEGORY_LABELS = {
+      military: 'MILITARY',
+      ferry: 'FERRY/PASSENGER',
+      submarine: 'SUBMARINE',
+      cargo: 'CARGO',
+      enviro: 'ENVIRONMENTAL',
+      submersible: 'SUBMERSIBLE',
+      other: 'OTHER'
+    };
+    
+    // DOM Elements
+    const statusEl = document.getElementById('locationStatus');
+    const indicatorEl = document.getElementById('statusIndicator');
+    const statusTextEl = document.getElementById('statusText');
+    const statusAccuracyEl = document.getElementById('statusAccuracy');
+    const radiusSelectorEl = document.getElementById('radiusSelector');
+    const manualLocationEl = document.getElementById('manualLocation');
+    const resultsSummaryEl = document.getElementById('resultsSummary');
+    const resultsCountEl = document.getElementById('resultsCount');
+    const resultsDistanceEl = document.getElementById('resultsDistance');
+    const radiusDisplayEl = document.getElementById('radiusDisplay');
+    const wreckListEl = document.getElementById('wreckList');
+    const noLocationEl = document.getElementById('noLocation');
+    const errorMessageEl = document.getElementById('errorMessage');
+    
+    // Initialize on load
+    document.addEventListener('DOMContentLoaded', async () => {
+      await loadWrecksData();
+      requestLocation();
+    });
+    
+    // Load wrecks data from JSON
+    async function loadWrecksData() {
+      try {
+        const response = await fetch('/data/wrecks_combined.json');
+        if (response.ok) {
+          wrecksData = await response.json();
+          console.log(`Loaded ${wrecksData.length} wrecks for near-me search`);
+        }
+      } catch (e) {
+        console.warn('Could not load wrecks data:', e);
+      }
+    }
+    
+    // Request geolocation
+    function requestLocation() {
+      if (!navigator.geolocation) {
+        showLocationError('Geolocation is not supported by your browser');
+        return;
+      }
+      
+      updateStatus('loading', 'Requesting location permission…');
+      
+      navigator.geolocation.getCurrentPosition(
+        onLocationSuccess,
+        onLocationError,
+        {
+          enableHighAccuracy: true,
+          timeout: 15000,
+          maximumAge: 300000,
+        }
+      );
+    }
+    
+    function onLocationSuccess(position) {
+      currentPosition = {
+        lat: position.coords.latitude,
+        lon: position.coords.longitude,
+        accuracy: position.coords.accuracy,
+      };
+      
+      updateStatus('success', 'Location found', `±${Math.round(currentPosition.accuracy)}m accuracy`);
+      
+      // Show radius selector and manual input with animation
+      radiusSelectorEl.style.display = 'flex';
+      manualLocationEl.style.display = 'flex';
+      radiusSelectorEl.style.animation = 'fadeInUp 0.4s ease forwards';
+      manualLocationEl.style.animation = 'fadeInUp 0.4s ease 0.1s forwards';
+      
+      // Auto-search with default radius
+      setTimeout(() => searchNearby(currentRadius), 300);
+    }
+    
+    function onLocationError(error) {
+      let message;
+      switch (error.code) {
+        case error.PERMISSION_DENIED:
+          message = 'Location permission denied. Please enable location access or enter coordinates manually.';
+          break;
+        case error.POSITION_UNAVAILABLE:
+          message = 'Location information unavailable. Try entering coordinates manually.';
+          break;
+        case error.TIMEOUT:
+          message = 'Location request timed out. Try again or enter coordinates manually.';
+          break;
+        default:
+          message = 'An unknown error occurred getting your location.';
+      }
+      
+      showLocationError(message);
+    }
+    
+    function showLocationError(message) {
+      updateStatus('error', message);
+      statusEl.style.display = 'none';
+      radiusSelectorEl.style.display = 'none';
+      manualLocationEl.style.display = 'none';
+      noLocationEl.style.display = 'block';
+      noLocationEl.style.animation = 'fadeInUp 0.5s ease';
+    }
+    
+    function updateStatus(type, text, accuracy = '') {
+      statusEl.className = 'location-status ' + type;
+      indicatorEl.className = 'status-indicator ' + type;
+      statusTextEl.textContent = text;
+      statusAccuracyEl.textContent = accuracy;
+    }
+    
+    function setRadius(radius) {
+      if (isSearching) return;
+      currentRadius = radius;
+      document.querySelectorAll('.radius-btn').forEach(btn => {
+        btn.classList.toggle('active', parseInt(btn.dataset.radius) === radius);
+      });
+      if (radiusDisplayEl) radiusDisplayEl.textContent = `${radius} km radius`;
+      searchNearby(radius);
+    }
+    
+    function searchNearby(radius) {
+      if (!currentPosition || !wrecksData) {
+        console.warn('Missing position or data');
+        return;
+      }
+      
+      isSearching = true;
+      updateStatus('loading', `Searching within ${radius} km…`);
+      resultsSummaryEl.style.display = 'none';
+      
+      // Show skeletons immediately
+      showSkeletons(Math.min(6, CONFIG.maxResults));
+      
+      // Small delay for UX, then show real results
+      setTimeout(() => {
+        const results = findNearbyWrecks(currentPosition.lat, currentPosition.lon, radius);
+        displayResults(results, radius);
+        isSearching = false;
+      }, 400);
+    }
+    
+    function showSkeletons(count) {
+      wreckListEl.innerHTML = Array.from({ length: count }, () => `
+        <article class="wreck-skeleton" role="listitem" aria-label="Loading wreck">
+          <div class="skeleton-badge"></div>
+          <div class="skeleton-line medium"></div>
+          <div class="skeleton-line short"></div>
+          <div class="skeleton-line short"></div>
+          <div class="skeleton-distance"></div>
+          <div class="skeleton-btn"></div>
+        </article>
+      `).join('');
+    }
+    
+    function findNearbyWrecks(lat, lon, radiusKm) {
+      if (!wrecksData) return [];
+      
+      const radiusM = radiusKm * 1000;
+      const results = [];
+      
+      for (const wreck of wrecksData) {
+        if (!wreck.lat || !wreck.lon) continue;
+        
+        const distance = haversineDistance(lat, lon, wreck.lat, wreck.lon);
+        
+        if (distance <= radiusM) {
+          results.push({
+            ...wreck,
+            distanceKm: Math.round(distance / 1000 * 10) / 10,
+            distanceM: distance,
+          });
+        }
+      }
+      
+      // Sort by distance
+      results.sort((a, b) => a.distanceM - b.distanceM);
+      
+      // Limit results
+      return results.slice(0, CONFIG.maxResults);
+    }
+    
+    function haversineDistance(lat1, lon1, lat2, lon2) {
+      const R = 6371000;
+      const dLat = toRad(lat2 - lat1);
+      const dLon = toRad(lon2 - lon1);
+      const a = Math.sin(dLat/2) * Math.sin(dLat/2) +
+                Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) *
+                Math.sin(dLon/2) * Math.sin(dLon/2);
+      const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+      return R * c;
+    }
+    
+    function toRad(deg) {
+      return deg * Math.PI / 180;
+    }
+    
+    function displayResults(results, radius) {
+      if (radiusDisplayEl) radiusDisplayEl.textContent = `${radius} km radius`;
+      
+      resultsCountEl.textContent = `${results.length} wreck${results.length !== 1 ? 's' : ''} found`;
+      resultsDistanceEl.textContent = `within ${radius} km of your location`;
+      resultsSummaryEl.style.display = 'block';
+      resultsSummaryEl.style.animation = 'fadeInUp 0.4s ease';
+      
+      if (results.length === 0) {
+        wreckListEl.innerHTML = `
+          <div class="empty-results" role="status">
+            <div class="empty-results-icon">🌊</div>
+            <h3>No shipwrecks found</h3>
+            <p>No recorded wrecks within ${radius} km of your location.</p>
+            <p>Try expanding your search radius:</p>
+            <div class="radius-selector" style="margin-top: 1rem;">
+              ${[50, 100, 250, 500].filter(r => r > radius).map(r => `
+                <button class="radius-btn" data-radius="${r}" onclick="setRadius(${r})">${r} km</button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+        return;
+      }
+      
+      // Render with staggered animation
+      wreckListEl.innerHTML = results.map((wreck, i) => createWreckCard(wreck, i)).join('');
+      
+      // Add intersection observer for scroll animations
+      observeCards();
+    }
+    
+    function observeCards() {
+      const cards = wreckListEl.querySelectorAll('.wreck-card-near');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.style.animationPlayState = 'running';
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1, rootMargin: '50px' });
+      
+      cards.forEach(card => {
+        card.style.animationPlayState = 'paused';
+        observer.observe(card);
+      });
+    }
+    
+    function createWreckCard(wreck, index) {
+      const cls = wreck.cls || 'other';
+      const color = CATEGORY_COLORS[cls] || CATEGORY_COLORS.other;
+      const label = CATEGORY_LABELS[cls] || 'OTHER';
+      const slug = slugify(wreck.name);
+      const year = String(wreck.date).substring(0, 4) || '?';
+      const deaths = wreck.deaths || 'Unknown';
+      const sea = wreck.sea || 'Unknown location';
+      
+      // Clamp distance display
+      const displayDistance = wreck.distanceKm < 0.1 ? '< 0.1' : wreck.distanceKm.toFixed(1);
+      
+      return `
+        <article class="wreck-card-near" role="listitem" style="--card-color: ${color}; animation-delay: ${index * 0.05}s;">
+          <span class="wreck-card-badge">${label}</span>
+          <h3 class="wreck-card-name"><a href="/wreck/${slug}/">${escapeHtml(wreck.name)}</a></h3>
+          <div class="wreck-card-meta">
+            <span>${year}</span>
+            <span class="separator">•</span>
+            <span>${escapeHtml(sea)}</span>
+          </div>
+          <div class="wreck-card-meta">
+            <span>${formatDeaths(deaths)} casualties</span>
+          </div>
+          <div class="wreck-card-distance">${displayDistance} km away</div>
+          <a href="/wreck/${slug}/" class="wreck-card-link">
+            View Details
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </a>
+        </article>
+      `;
+    }
+    
+    function slugify(text) {
+      return String(text || '')
+        .toLowerCase()
+        .replace(/[^\w\s-]/g, '')
+        .replace(/[\s_-]+/g, '-')
+        .replace(/^-+|-+$/g, '');
+    }
+    
+    function escapeHtml(text) {
+      if (!text) return '';
+      return String(text)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+    
+    function formatDeaths(deaths) {
+      if (!deaths || deaths === 'Unknown') return 'Unknown';
+      const n = parseInt(deaths);
+      if (isNaN(n)) return deaths;
+      return n > 999 ? (n/1000).toFixed(1) + 'k' : n.toLocaleString();
+    }
+    
+    function searchManualLocation() {
+      const lat = parseFloat(document.getElementById('manualLat').value);
+      const lon = parseFloat(document.getElementById('manualLon').value);
+      
+      if (isNaN(lat) || isNaN(lon) || lat < -90 || lat > 90 || lon < -180 || lon > 180) {
+        alert('Please enter valid coordinates (lat: -90 to 90, lon: -180 to 180)');
+        return;
+      }
+      
+      currentPosition = { lat, lon, accuracy: 0 };
+      updateStatus('success', 'Using manual coordinates', `${lat.toFixed(4)}, ${lon.toFixed(4)}`);
+      noLocationEl.style.display = 'none';
+      statusEl.style.display = 'inline-flex';
+      radiusSelectorEl.style.display = 'flex';
+      manualLocationEl.style.display = 'flex';
+      searchNearby(currentRadius);
+    }
+    
+    function searchManualLocation2() {
+      const lat = parseFloat(document.getElementById('manualLat2').value);
+      const lon = parseFloat(document.getElementById('manualLon2').value);
+      
+      if (isNaN(lat) || isNaN(lon) || lat < -90 || lat > 90 || lon < -180 || lon > 180) {
+        alert('Please enter valid coordinates (lat: -90 to 90, lon: -180 to 180)');
+        return;
+      }
+      
+      currentPosition = { lat, lon, accuracy: 0 };
+      noLocationEl.style.display = 'none';
+      statusEl.style.display = 'inline-flex';
+      radiusSelectorEl.style.display = 'flex';
+      manualLocationEl.style.display = 'flex';
+      updateStatus('success', 'Using manual coordinates', `${lat.toFixed(4)}, ${lon.toFixed(4)}`);
+      searchNearby(currentRadius);
+    }
+    
+    // Keyboard support for radius buttons
+    document.addEventListener('keydown', (e) => {
+      if (e.target.classList.contains('radius-btn')) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          e.target.click();
+        }
+      }
+    });
+  </script>
+</body>
+</html>

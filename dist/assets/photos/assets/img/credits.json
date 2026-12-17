@@ -1,0 +1,60 @@
+{
+ "note": "Credits for the photographs in this folder: photos.mjs credits prints the footer block for the ones the pages use.",
+ "photos": [
+  {
+   "file": "photo-f12079178-960.jpg",
+   "files": [
+    "photo-f12079178-500.jpg",
+    "photo-f12079178-960.jpg"
+   ],
+   "id": "f12079178",
+   "alt": "Ocean beach at low tide against the sun",
+   "by": "Brocken Inaglory",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Ocean_beach_at_low_tide_against_the_sun.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f15020113-960.jpg",
+   "files": [
+    "photo-f15020113-500.jpg",
+    "photo-f15020113-960.jpg"
+   ],
+   "id": "f15020113",
+   "alt": "Sea foam at Ocean Beach in San Francisco -1 on 3-25-11",
+   "by": "Brocken Inaglory",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Sea_foam_at_Ocean_Beach_in_San_Francisco_-1_on_3-25-11.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f7291742-500.jpg",
+   "files": [
+    "photo-f7291742-500.jpg"
+   ],
+   "id": "f7291742",
+   "alt": "Underwater diver. Boutan. 1898",
+   "by": "Louis Boutan",
+   "licence": "Public domain",
+   "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Underwater_diver._Boutan._1898.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f100288510-960.jpg",
+   "files": [
+    "photo-f100288510-500.jpg",
+    "photo-f100288510-960.jpg"
+   ],
+   "id": "f100288510",
+   "alt": "Diver mural 3124",
+   "by": "Manuel C.",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Diver_mural_3124.jpg",
+   "source": "Wikimedia Commons"
+  }
+ ]
+}

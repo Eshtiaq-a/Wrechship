@@ -1,0 +1,460 @@
+<!doctype html>
+<!-- Wreckship — design-taste-frontend rebuild
+type: software
+deal: hero centred (app-frame with live globe), nav nav-mega, close close-word, footer footer-columns, rhythm dark-band, buttons solid, mark initial, grounds topglow on hero wrapper, deep on proof section, effect: none (live globe is the visual), moments: cursor-spotlight on hero, counter-rolls on proof
+palette: blue-black-cornflower (dark ocean bg #0a0d14, teal accent #5ab9fc — fits maritime data: the abyss where wrecks rest, the wavelength of ocean data)
+type: funnel (Funnel Display / Funnel Sans + DM Mono) — precise geometric forms for data platform
+moments: cursor-spotlight (hero), counter-rolls (proof)
+-->
+<html lang="en" data-type="software" data-radius="sharp" data-ground="sky" data-buttons="solid" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wreckship: Maritime disaster data for researchers &amp; developers</title>
+<meta name="description" content="Interactive 3D globe mapping 22,950+ shipwrecks and maritime incidents (1742–2024). Search, API, and data exports for researchers, developers, and institutions.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Wreckship: Maritime disaster data for researchers &amp; developers">
+<meta property="og:description" content="Interactive 3D globe mapping 22,950+ shipwrecks and maritime incidents. Search, API, exports.">
+<meta property="og:image" content="https://www.wreckship.me/assets/social/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/icons/mark-initial.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0a0d14">
+<link rel="canonical" href="https://www.wreckship.me/">
+<script>
+  (function () {
+    var p = new URLSearchParams(window.location.search);
+    if (p.has('wreck') || p.has('q')) {
+      window.location.replace('/globe/' + window.location.search + window.location.hash);
+    }
+  })();
+</script>
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..700&family=Funnel+Sans:wght@400..600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/assets/system.css">
+<link rel="stylesheet" href="/assets/assets/ui/cards.css">
+<link rel="stylesheet" href="/assets/assets/motion/motion.css">
+<link rel="stylesheet" href="/assets/assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="/assets/assets/layout/layout.css">
+<link rel="stylesheet" href="/assets/assets/icons/icon.css">
+<link rel="stylesheet" href="/assets/assets/ui/search/fragment.css">
+<link rel="stylesheet" href="/assets/assets/ui/window/fragment.css">
+<link rel="stylesheet" href="/assets/assets/ui/code/fragment.css">
+<style>:root {
+  --p-bg: #0a0d14; --p-surface: #131824; --p-ink: #e9edf3; --p-muted: #8891a1;
+  --p-accent: #5ab9fc; --p-accent-ink: #0a0d14; --p-action: #5ab9fc; --p-action-ink: #0a0d14;
+  --p-inv-bg: #e9edf3; --p-inv-surface: #d7dbe1; --p-inv-ink: #0a0d14; --p-inv-muted: #54575f;
+  --p-inv-accent: #0a0d14; --p-inv-accent-ink: #e9edf3; --p-inv-action: #0a0d14; --p-inv-action-ink: #e9edf3;
+  --font-display: "Funnel Display", system-ui, sans-serif;
+  --font-text: "Funnel Sans", system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 400;
+  --display-tracking: -0.03em;
+  --display-tracking-xl: -0.04em;
+  --ly-scale: 0.98;
+}
+#product .panel { --p-h: 320px; }
+#proof .panel { --p-h: 220px; }
+#about .panel { --p-h: 300px; }
+@media (max-width: 639px) {
+  #product .panel { --p-h: 200px; }
+  #proof .panel { --p-h: 140px; }
+  #about .panel { --p-h: 220px; }
+  .hero__lead { color: var(--p-ink) !important; }
+  .hero__c > .pill { display: none; }
+}
+.hero--centred {
+  min-height: clamp(480px, 70svh, 740px);
+  display: flex;
+  align-items: center;
+}
+.hero--centred > .wrap { width: 100%; }
+[data-explore-globe] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+[data-explore-globe]::-moz-focus-inner,
+[data-explore-globe]:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+.explore-globe-icon {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  transition: transform 0.35s cubic-bezier(0.19, 1, 0.22, 1);
+}
+[data-explore-globe]:hover .explore-globe-icon {
+  transform: rotate(22deg) scale(1.08);
+}
+.ui-code__pre { overflow-x: auto; white-space: pre; font-size: 11px; line-height: 1.5; }
+.ui-win__main { overflow-x: auto; }
+</style>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="/assets/assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+
+
+
+
+
+<link rel="modulepreload" href="/assets/js/system.js">
+<link rel="modulepreload" href="/assets/js/preview-globe.js">
+<link rel="modulepreload" href="/assets/js/moments.js">
+<link rel="modulepreload" href="/assets/js/layout.js">
+<link rel="modulepreload" href="/assets/js/globe-app.js">
+<link rel="modulepreload" href="/assets/js/cookie-consent.js">
+<link rel="modulepreload" href="/assets/js/backgrounds.js">
+<link rel="modulepreload" href="/assets/js/analytics.js">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="/"><span class="mark" data-mark="initial" aria-hidden="true"></span>Wreckship</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item">
+        <a class="nav__link" href="#product">Product <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-3">
+              <p class="t-label">Explore</p>
+              <a href="/globe/">Globe<span>Interactive 3D map of all wrecks</span></a>
+              <a href="/wrecks/">Notable Wrecks<span>Curated directory of major disasters</span></a>
+              <a href="/explore/">Collections<span>Wartime themes &amp; vessel categories</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label">Developers</p>
+              <a href="#product">API<span>REST, sub-100ms, GeoJSON</span></a>
+              <a href="#product">Exports<span>JSON, CSV, KML, GPX</span></a>
+              <a href="/api/">Docs<span>OpenAPI spec &amp; examples</span></a>
+            </div>
+            <a class="menu-card span-3 start-10" href="/about/">
+              <div class="panel"><img class="frame__img" src="/assets/photos/maritime-researcher.jpg" alt="Researcher analyzing wreck data on screen" loading="lazy"></div>
+              <span class="t-card">About Wreckship</span>
+              <span class="t-small muted">Our mission &amp; team</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="#proof">Data</a></div>
+      <div class="nav__item"><a class="nav__link" href="/about/">About</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="/globe/" data-explore-globe><svg class="explore-globe-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.8 9.2h18.4M2.8 14.8h18.4"/></svg><span>Explore globe</span></a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO: centred with live globe in app-frame window -->
+  <section class="hero hero--centred" data-enter aria-labelledby="hero-h" data-moment="cursor-spotlight" data-moment-opts='{"radius": 0.4}'>
+    <div class="wrap"><div class="hero-text">
+      <div class="hero__c">
+        <a class="pill" href="#proof"><span>22,950 wrecks documented</span><span class="muted">1742–2024</span></a>
+        <h1 id="hero-h" aria-label="Wreckship: Maritime disaster data for researchers &amp; developers"><span class="ly-mark" aria-hidden="true"></span> Wreckship: Maritime disaster data for researchers &amp; developers</h1>
+        <p class="hero__lead" style="color: var(--p-ink);">An interactive 3D globe mapping every major shipwreck and maritime incident. Search by vessel, year, or category. Export JSON, CSV, KML, GPX. Build on our API.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="/globe/" data-explore-globe><svg class="explore-globe-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.8 9.2h18.4M2.8 14.8h18.4"/></svg><span>Explore globe</span></a></div>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- PRODUCT SECTION -->
+  <section class="section g2 bg-topglow" id="product" aria-labelledby="product-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="section-head">
+          <h2 id="product-h">Product. <span class="muted">One platform for maritime disaster data.</span></h2>
+        </div>
+        <div class="grid">
+          <!-- Card 1: Search & Explore -->
+          <article class="card card--row card--open span-6">
+            <h3>Search wrecks by name, year, or category</h3>
+            <p>Filter 22,950 incidents by vessel type, casualty count, or coordinates. The globe updates instantly. Every wreck page includes sources, news, and related incidents.</p>
+            <div class="panel">
+              <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:400px;--ax:max(24px, 50% - 200px);--ay:48px;--ay-sm:16px" data-ui-loop>
+                <div class="ui ui-panel ui-search" data-ui="search">
+                  <div class="ui-search__field">
+                    <svg class="ui-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg>
+                    <span class="ui-search__q"><span data-search-q>ferry 1993</span><i class="ui-search__caret"></i></span>
+                    <kbd class="ui-search__kbd">Ctrl K</kbd>
+                  </div>
+                  <div class="ui-search__group">Wrecks</div>
+                  <ul class="ui-search__list" data-search-list>
+                    <li class="ui-search__row is-sel"><span class="ui-search__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3"/></svg></span><span class="ui-search__t"><b>MV Cebu City</b> (ABG 5), <b>1993</b></span><span class="ui-search__m">Passenger/Ferry</span></li>
+                    <li class="ui-search__row"><span class="ui-search__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3"/></svg></span><span class="ui-search__t"><b>Ferry Neptune</b>, <b>1993</b></span><span class="ui-search__m">Passenger/Ferry</span></li>
+                    <li class="ui-search__row"><span class="ui-search__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M2.5 4.5h11v8h-11z"/><path d="m2.5 5 5.5 4 5.5-4"/></svg></span><span class="ui-search__t">All <b>ferry</b> wrecks in <b>1993</b></span><span class="ui-search__m">12 results</span></li>
+                  </ul>
+                  <div class="ui-search__foot"><span><kbd>&uarr;</kbd><kbd>&darr;</kbd> to move</span><span><kbd>Enter</kbd> to open</span></div>
+                </div>
+              </div></div>
+            </div>
+          </article>
+          <!-- Card 2: Developer API -->
+          <article class="card card--row card--open span-6">
+            <h3>Query wreck data via REST API</h3>
+            <p>Sub-100ms latency. Filter by bounds, category, date range, or text. Responses include GeoJSON geometry, sources, and structured metadata. 99.7% uptime.</p>
+            <div class="panel">
+              <div class="stage"><div class="at-rise fit" style="--fit-max:520px;--ax:max(24px, 50% - 260px);--ay:48px;--ay-sm:16px" data-ui-loop>
+                <div class="ui ui-panel ui-code" data-ui="code">
+                  <div class="ui-code__tabs">
+                    <span class="ui-code__tab is-on"><i class="ui-code__lang">JS</i>fetch-wrecks.js</span>
+                    <span class="ui-code__tab"><i class="ui-code__lang">PY</i>fetch-wrecks.py</span>
+                    <span class="ui-spacer"></span>
+                    <span class="ui-chip ui-chip--plain ui-code__chip" data-code-chip>GET /api/wrecks</span>
+                  </div>
+                  <pre class="ui-code__pre"><code><span class="ui-code__ln" data-n="1"><span class="c">// Fetch ferry wrecks in 1993</span></span>
+<span class="ui-code__ln" data-n="2"><span class="k">const</span> res = <span class="k">await</span> <span class="f">fetch</span>(<span class="s">'/api/wrecks?category=ferry&amp;year=1993'</span>);</span>
+<span class="ui-code__ln" data-n="3"><span class="k">const</span> data = <span class="k">await</span> res.json();</span>
+<span class="ui-code__ln" data-n="4"></span>
+<span class="ui-code__ln" data-n="5"><span class="c">// GeoJSON with 12 wrecks</span></span>
+<span class="ui-code__ln" data-n="6"><span class="k">console</span>.log(data.features.length);</span>
+<span class="ui-code__ln" data-n="7"><span class="k">console</span>.log(data.features[0].properties.name);</span></code></pre>
+                  <div class="ui-code__hint" data-code-hint><span class="ui-dot"></span><span data-code-text>Returns GeoJSON. Filter by category, year, bounds.</span></div>
+                </div>
+              </div></div>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div class="grid">
+        <!-- Card 3: Data Exports -->
+        <article class="card card--row card--open span-6">
+          <h3>Export data for analysis or mapping</h3>
+          <p>Download wreck sets as JSON, CSV, KML, or GPX. Batch export by year, category, or custom bounds. Ready for QGIS, ArcGIS, or custom pipelines.</p>
+          <div class="panel">
+            <div class="stage"><div class="at-rise fit" style="--fit-max:400px;--ax:max(24px, 50% - 200px);--ay:48px;--ay-sm:16px" data-ui-loop>
+              <div class="ui ui-panel ui-win" data-ui="window" data-open="Export" data-work="Preparing" data-done="Ready">
+                <div class="ui-win__bar">
+                  <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="ui-win__crumb"><svg class="ui-brand" aria-hidden="true" fill="currentColor" viewBox="0 0 256 195"><g><path d="M118.249172,51.2326115 L118.249172,194.005605 L0,194.005605 L118.249172,51.2326115 Z M118.249172,2.84217094e-14 C118.249172,32.6440764 91.7686624,59.124586 59.124586,59.124586 C26.4805096,59.124586 0,32.6440764 0,2.84217094e-14 L118.249172,2.84217094e-14 Z M137.750828,194.005605 C137.750828,161.328917 164.198726,134.881019 196.875414,134.881019 C229.552102,134.881019 256,161.361529 256,194.005605 L137.750828,194.005605 Z M137.750828,142.740382 L137.750828,0 L256,0 L137.750828,142.740382 Z" fill="currentColor"></path></g></svg>Export <i>/</i> <b>Ferry 1993</b></span>
+                  <span class="ui-spacer"></span>
+                  <span class="ui-win__search" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg><span class="ui-win__ph">Search formats</span><span class="ui-kbd">/</span></span>
+                </div>
+                <div class="ui-win__body">
+                  <div class="ui-win__main">
+                    <div class="ui-win__cols" aria-hidden="true"><span>Format</span><span>Records</span><span>Size</span><span>Action</span></div>
+                    <ul class="ui-win__rows">
+                      <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">J</span><span class="ui-win__who">JSON</span><span class="ui-win__sub">GeoJSON FeatureCollection</span><span class="ui-win__st">12</span><span class="ui-win__age">2.4 MB</span></li>
+                      <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">C</span><span class="ui-win__who">CSV</span><span class="ui-win__sub">Flat table, all fields</span><span class="ui-win__st">12</span><span class="ui-win__age">890 KB</span></li>
+                      <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">K</span><span class="ui-win__who">KML</span><span class="ui-win__sub">For Google Earth</span><span class="ui-win__st">12</span><span class="ui-win__age">1.1 MB</span></li>
+                      <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">G</span><span class="ui-win__who">GPX</span><span class="ui-win__sub">For GPS devices</span><span class="ui-win__st">12</span><span class="ui-win__age">650 KB</span></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div></div>
+          </div>
+        </article>
+        <!-- Card 4: Globe Features -->
+        <article class="card card--row card--open span-6">
+          <h3>Explore the interactive globe</h3>
+          <p>Rotate, zoom, and filter in real time. Color-coded by vessel type. Click any wreck for details, sources, and related incidents. Works on desktop and mobile.</p>
+          <div class="panel"><img class="frame__img" src="/assets/photos/globe-closeup.jpg" alt="Close-up of interactive globe showing wreck clusters in Southeast Asia" loading="lazy"></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROOF SECTION with counter-rolls moment -->
+  <section class="section bg-deep" id="proof" aria-labelledby="proof-h">
+    <div class="wrap">
+      <div class="section-head section-head--center">
+        <h2 id="proof-h">Proof. <span class="muted">The numbers researchers cite.</span></h2>
+      </div>
+      <div class="grid" data-moment="counter-rolls">
+        <article class="card card--row card--open span-3">
+          <strong class="t-stat" data-m-count>5566</strong>
+          <p>Wrecks documented</p>
+        </article>
+        <article class="card card--row card--open span-3">
+          <strong class="t-stat" data-m-count>282</strong>
+          <p>Years covered (1742–2024)</p>
+        </article>
+        <article class="card card--row card--open span-3">
+          <strong class="t-stat" data-m-count>40</strong>
+          <p>Vessel categories</p>
+        </article>
+        <article class="card card--row card--open span-3">
+          <strong class="t-stat" data-m-count>12</strong>
+          <p>Export formats</p>
+        </article>
+      </div>
+      <p style="margin-top: 32px; text-align: center; color: var(--p-muted); font-size: 14px;">Data sourced from EMODnet, Wikipedia, Wikidata, and contributor submissions. Every wreck page cites primary sources. Open corrections via <a href="https://github.com/wreckship" style="color: var(--p-accent);">GitHub</a>.</p>
+    </div>
+  </section>
+
+
+  <!-- ABOUT / FOOTER CTA MERGED -->
+  <section class="section bg-mist" id="about" aria-labelledby="about-h" style="--h: 2;">
+    <div class="wrap">
+      <div class="section-head section-head--center">
+        <h2 id="about-h">About Wreckship. <span class="muted">Maritime disaster data, made accessible.</span></h2>
+      </div>
+      <div class="grid fill">
+        <div class="span-6">
+          <p style="font-size: 18px; line-height: 1.6; color: var(--p-ink);">Built by researchers and developers who needed better access to maritime incident data. No paywalls on the globe. No login to explore. API free for non-commercial use.</p>
+          <div class="btn-row" style="margin-top: 24px;">
+            <a class="btn btn--primary" href="/globe/" data-explore-globe><svg class="explore-globe-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.8 9.2h18.4M2.8 14.8h18.4"/></svg><span>Explore globe</span></a>
+          </div>
+        </div>
+        <div class="span-6">
+          <div class="panel" style="--p-h: 300px; background: var(--p-surface); border: 1px solid var(--p-line); border-radius: var(--r-lg);">
+            <div class="stage"><div class="at-rise fit" data-ui-loop>
+              <div class="ui ui-panel ui-win" data-ui="window" style="height: 100%;">
+                <div class="ui-win__bar">
+                  <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="ui-win__crumb"><svg class="ui-brand" aria-hidden="true" fill="currentColor" viewBox="0 0 256 195"><g><path d="M118.249172,51.2326115 L118.249172,194.005605 L0,194.005605 L118.249172,51.2326115 Z M118.249172,2.84217094e-14 C118.249172,32.6440764 91.7686624,59.124586 59.124586,59.124586 C26.4805096,59.124586 0,32.6440764 0,2.84217094e-14 L118.249172,2.84217094e-14 Z M137.750828,194.005605 C137.750828,161.328917 164.198726,134.881019 196.875414,134.881019 C229.552102,134.881019 256,161.361529 256,194.005605 L137.750828,194.005605 Z M137.750828,142.740382 L137.750828,0 L256,0 L137.750828,142.740382 Z" fill="currentColor"></path></g></svg>Wreckship <i>/</i> <b>Dashboard</b></span>
+                  <span class="ui-spacer"></span>
+                </div>
+                <div class="ui-win__body">
+                  <div class="ui-win__main">
+                    <div class="ui-win__cols" aria-hidden="true"><span>Metric</span><span>Value</span></div>
+                    <ul class="ui-win__rows">
+                      <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">W</span><span class="ui-win__who">Wrecks</span><span class="ui-win__sub">22,950 documented</span><span class="ui-win__st">+</span><span class="ui-win__age"></span></li>
+                      <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">Y</span><span class="ui-win__who">Years</span><span class="ui-win__sub">1742–2024</span><span class="ui-win__st">282</span><span class="ui-win__age"></span></li>
+                      <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">C</span><span class="ui-win__who">Categories</span><span class="ui-win__sub">40 vessel types</span><span class="ui-win__st">+</span><span class="ui-win__age"></span></li>
+                      <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">E</span><span class="ui-win__who">Exports</span><span class="ui-win__sub">12 formats</span><span class="ui-win__st">+</span><span class="ui-win__age"></span></li>
+                      <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="5">A</span><span class="ui-win__who">API</span><span class="ui-win__sub">Sub-100ms latency</span><span class="ui-win__st is-done">99.7%</span><span class="ui-win__age"></span></li>
+                      <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">G</span><span class="ui-win__who">Globe</span><span class="ui-win__sub">Three.js, WebGL</span><span class="ui-win__st is-on">Live</span><span class="ui-win__age"></span></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer footer--dark footer-columns ground-inverse" aria-labelledby="close-h" style="--h: 2;">
+  <div class="wrap">
+    <div class="closing__cta close--word">
+      <div class="section-head"><h2 id="close-h">Start exploring 22,950 wrecks</h2></div>
+      <a class="btn btn--primary btn--xl btn--wide" href="/globe/" data-explore-globe><svg class="explore-globe-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.8 9.2h18.4M2.8 14.8h18.4"/></svg><span>Explore globe</span><svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-6 stack-5"><a class="footer__mark" href="/"><span class="mark" data-mark="initial" aria-hidden="true"></span>Wreckship</a></div>
+        <div class="span-3 start-7 footer__col"><h4>Product</h4><ul><li><a href="/globe/">Globe</a></li><li><a href="#product">Search</a></li><li><a href="#product">API</a></li><li><a href="#product">Exports</a></li></ul></div>
+        <div class="span-3 footer__col"><h4>Data</h4><ul><li><a href="/wrecks/">All wrecks</a></li><li><a href="/year/1912/">By year</a></li><li><a href="/category/military/">By category</a></li><li><a href="/attribution/">Sources</a></li><li><a href="/contribute/">Contribute</a></li></ul></div>
+        <div class="span-3 footer__col"><h4>Company</h4><ul><li><a href="/about/">About</a></li><li><a href="/newsletter/">Newsletter</a></li><li><a href="/compare/">Compare</a></li><li><a href="/contact/">Contact</a></li><li><a href="https://github.com/Eshtiaq-a/Wrechship">GitHub</a></li></ul></div>
+      </div>
+      <div class="footer__legal"><span>&copy; 2026 Wreckship. San Francisco, SOMA.</span><span><a href="/privacy/">Privacy</a> &nbsp; <a href="/attribution/">Attribution</a> &nbsp; <a href="/cookies/">Cookies</a></span></div>
+      <div class="footer__credits">Globe: Three.js. Wreck photos: Wikipedia, Wikidata, public archives. Stand-in photos: Unsplash, Wikimedia.</div>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="/assets/assets/system.js"></script>
+<script type="module" src="/assets/assets/layout/layout.js"></script>
+<script type="module">
+// Zoom-in transition using design-taste-frontend motion tokens (--m-ease-enter) + dotted-globe effect
+import fx from '/assets/assets/effects/fx.js';
+
+(function() {
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const EASE_ENTER = 'cubic-bezier(.22, 1, .36, 1)';
+  let navigating = false;
+
+  function triggerZoomTransition(event) {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+    event.preventDefault();
+    if (navigating) return;
+    navigating = true;
+
+    const targetUrl = this.href || '/globe/';
+    const icon = this.querySelector('.explore-globe-icon') || this;
+    const rect = icon.getBoundingClientRect();
+    const startX = rect.left + rect.width / 2;
+    const startY = rect.top + rect.height / 2;
+
+    if (prefersReducedMotion) {
+      const fade = document.createElement('div');
+      fade.style.cssText = 'position:fixed;inset:0;background:#0a0d14;opacity:0;z-index:99999;pointer-events:none;transition:opacity 150ms cubic-bezier(.2,.8,.2,1);';
+      document.body.appendChild(fade);
+      fade.offsetHeight;
+      fade.style.opacity = '1';
+      setTimeout(() => { window.location.href = targetUrl; }, 160);
+      return;
+    }
+
+    // 1. Deep-ocean backdrop (#0a0d14)
+    const backdrop = document.createElement('div');
+    backdrop.style.cssText = `
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at ${startX}px ${startY}px, #131824 0%, #0a0d14 70%);
+      opacity: 0;
+      z-index: 99998;
+      pointer-events: none;
+      transition: opacity 450ms ${EASE_ENTER};
+    `;
+
+    // 2. Dotted-globe stage (from design-taste-frontend effects) zooming out from the button's globe icon
+    const stageSize = Math.min(window.innerWidth, window.innerHeight) * 0.92;
+    const initScale = Math.max(rect.width, 20) / stageSize;
+    const dx = startX - window.innerWidth / 2;
+    const dy = startY - window.innerHeight / 2;
+
+    const globeStage = document.createElement('div');
+    globeStage.style.cssText = `
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      width: ${stageSize}px;
+      height: ${stageSize}px;
+      margin-left: ${-stageSize / 2}px;
+      margin-top: ${-stageSize / 2}px;
+      z-index: 99999;
+      pointer-events: none;
+      border-radius: 50%;
+      overflow: hidden;
+      opacity: 0.95;
+      transform: translate(${dx}px, ${dy}px) scale(${initScale});
+      will-change: transform, opacity;
+      transition: transform 680ms ${EASE_ENTER}, opacity 280ms ${EASE_ENTER} 420ms;
+    `;
+
+    // Mount design-taste-frontend dotted-globe effect inside the zooming stage
+    let mounted = null;
+    try {
+      mounted = fx.mount(globeStage, 'dotted-globe', {
+        palette: { bg: '#0a0d14', surface: '#131824', ink: '#e9edf3', accent: '#5ab9fc' },
+        params: { speed: 2.2, size: 1.0, spacing: 7, glow: 0.55, tilt: 14, calm: 0.25 }
+      });
+    } catch (_) {
+      globeStage.innerHTML = `<svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="#5ab9fc" stroke-width="0.6" style="display:block;"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2.5 9h19M2.5 15h19M12 2v20"/></svg>`;
+    }
+
+    document.body.appendChild(backdrop);
+    document.body.appendChild(globeStage);
+
+    // Force layout before animating
+    backdrop.offsetHeight;
+
+    backdrop.style.opacity = '1';
+    globeStage.style.transform = 'translate(0px, 0px) scale(2.4)';
+    globeStage.style.opacity = '0';
+
+    setTimeout(() => {
+      if (mounted && typeof mounted.destroy === 'function') mounted.destroy();
+      window.location.href = targetUrl;
+    }, 660);
+  }
+
+  document.querySelectorAll('[data-explore-globe]').forEach(btn => {
+    btn.addEventListener('click', triggerZoomTransition);
+  });
+})();
+</script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js');}</script>
+</body>
+</html>

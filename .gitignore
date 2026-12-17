@@ -17,7 +17,6 @@ __pycache__/
 
 # Node / Build / OS / IDE
 node_modules/
-dist/
 .DS_Store
 .idea/
 .vscode/

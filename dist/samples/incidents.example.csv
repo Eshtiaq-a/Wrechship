@@ -1,0 +1,2 @@
+name,date,lat,lon,cls,deaths,sea,precision,desc,src
+Example Ferry Disaster,2026-03-01,23.7104,90.4074,ferry,12,Buriganga River,exact,Overloaded passenger ferry capsized after collision with a cargo vessel.,https://example.com/report
