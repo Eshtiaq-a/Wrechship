@@ -1,39 +1,41 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<!-- Wreckship Wreck Detail — design-taste-frontend rebuild
+type: software (data view with export actions)
+deal: hero photo-led (wreck image/map + key facts), nav nav-mega, close close-word, footer footer-columns, rhythm dark-band, buttons solid, mark initial, grounds: photo on hero wrapper, deep on sources section, effect: none, moments: peek-list on sources/news
+palette: blue-black-cornflower (dark ocean bg #0a0d14, teal accent #5ab9fc — fits maritime data)
+type: funnel (Funnel Display / Funnel Sans + DM Mono)
+moments: peek-list (sources, news), cursor-spotlight (hero photo)
+page-kind: wreck-detail
+-->
+<html lang="en" data-type="software" data-radius="sharp" data-ground="sky" data-buttons="solid" data-motion data-page-kind="wreck-detail">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Margaret F. Dick — Shipwreck Details | Wreckship</title>
-  <meta name="description" content="Explore the Margaret F. Dick shipwreck (1920). Details: Unknown casualties, location: 41.6670°N, 53.7000°W, international waters. Interactive map, sources, and historical data.">
-  <link rel="canonical" href="https://www.wreckship.me/wreck/margaret-f-dick/">
-  <meta name="robots" content="index,follow,max-image-preview:large">
-  
-  <!-- Open Graph -->
-  <meta property="og:type" content="article">
-  <meta property="og:site_name" content="Wreckship">
-  <meta property="og:locale" content="en_US">
-  <meta property="og:url" content="https://www.wreckship.me/wreck/margaret-f-dick/">
-  <meta property="og:title" content="Margaret F. Dick — Shipwreck Details | Wreckship">
-  <meta property="og:description" content="The schooner sprang a leak in the Atlantic Ocean (41°40′N 53°42′W / 41.667°N 53.700°W / 41.667; -53.700. She was set afire and abandoned. Her crew were rescued ...">
-  <meta property="og:image" content="https://www.wreckship.me/assets/social/og-default.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Margaret F. Dick shipwreck location and details">
-  <meta property="article:published_time" content="1920-01-01T00:00:00Z">
-  <meta property="article:modified_time" content="2026-12-17T00:00:00Z">
-  <meta property="article:section" content="Maritime Disasters">
-  <meta property="article:tag" content="Cargo/Merchant">
-  <meta property="article:tag" content="1920">
-  
-  <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Margaret F. Dick — Shipwreck Details">
-  <meta name="twitter:description" content="The schooner sprang a leak in the Atlantic Ocean (41°40′N 53°42′W / 41.667°N 53.700°W / 41.667; -53.700. She was set afire and abandoned. Her crew were rescued ...">
-  <meta name="twitter:image" content="https://www.wreckship.me/assets/social/og-default.png">
-  <meta name="twitter:image:alt" content="Margaret F. Dick shipwreck">
-  
-  <!-- Schema.org JSON-LD -->
-  <script type="application/ld+json">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Margaret F. Dick — Shipwreck Details | Wreckship</title>
+<meta name="description" content="Explore the Margaret F. Dick shipwreck (1920). Details: Unknown casualties, location: 41.6670°N, 53.7000°W, international waters. Interactive map, sources, news, and data exports.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Wreckship">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://www.wreckship.me/wreck/margaret-f-dick/">
+<meta property="og:title" content="Margaret F. Dick — Shipwreck Details | Wreckship">
+<meta property="og:description" content="The schooner sprang a leak in the Atlantic Ocean (41°40′N 53°42′W / 41.667°N 53.700°W / 41.667; -53.700. She was set afire and abandoned. Her crew were rescued ...">
+<meta property="og:image" content="https://www.wreckship.me/assets/social/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Margaret F. Dick shipwreck location and details">
+<meta property="article:published_time" content="1920-01-01T00:00:00Z">
+<meta property="article:modified_time" content="2026-12-17T00:00:00Z">
+<meta property="article:section" content="Maritime Disasters">
+<meta property="article:tag" content="Cargo/Merchant">
+<meta property="article:tag" content="1920">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Margaret F. Dick — Shipwreck Details">
+<meta name="twitter:description" content="The schooner sprang a leak in the Atlantic Ocean (41°40′N 53°42′W / 41.667°N 53.700°W / 41.667; -53.700. She was set afire and abandoned. Her crew were rescued ...">
+<meta name="twitter:image" content="https://www.wreckship.me/assets/social/og-default.png">
+<meta name="twitter:image:alt" content="Margaret F. Dick shipwreck">
+
+<!-- Schema.org JSON-LD -->
+<script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Event",
@@ -53,371 +55,446 @@
   "image": "https://www.wreckship.me/assets/social/og-default.png",
   "additionalType": "MaritimeDisaster"
 }
-  </script>
-  
-  <!-- Preconnect -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
-  <link rel="preconnect" href="https://threejs.org">
-  
-  <!-- Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;600;700;800&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  
-  <!-- Styles -->
-  <link rel="stylesheet" href="/pages.css">
-  <style>
-    :root {
-      --wreck-color: #e3b23c;
-      --wreck-color-rgb: 227, 178, 60;
-    }
-    
-    .wreck-header {
-      border-left: 4px solid var(--wreck-color);
-    }
-    
-    .category-badge {
-      background: var(--wreck-color);
-      color: #000;
-    }
-    
-    .detail-grid .cell .k {
-      color: var(--wreck-color);
-    }
-    
-    .source-link:hover {
-      color: var(--wreck-color);
-    }
-    
-    .related-wreck:hover {
-      border-color: var(--wreck-color);
-    }
-    
-    .wreck-website-link:hover {
-      color: var(--wreck-color);
-    }
-    
-    .news-card:hover {
-      border-color: var(--wreck-color);
-    }
-  </style>
+</script>
+
+<link rel="canonical" href="https://www.wreckship.me/wreck/margaret-f-dick/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..700&family=Funnel+Sans:wght@400..600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/assets/system.css">
+<link rel="stylesheet" href="../assets/assets/ui/cards.css">
+<link rel="stylesheet" href="../assets/assets/motion/motion.css">
+<link rel="stylesheet" href="../assets/assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="../assets/assets/layout/layout.css">
+<link rel="stylesheet" href="../assets/assets/icons/icon.css">
+<link rel="stylesheet" href="../assets/assets/ui/window/fragment.css">
+<link rel="stylesheet" href="../assets/assets/ui/code/fragment.css">
+<link rel="stylesheet" href="../assets/assets/ui/search/fragment.css">
+<style>:root {
+  --p-bg: #0a0d14; --p-surface: #131824; --p-ink: #e9edf3; --p-muted: #8891a1;
+  --p-accent: #5ab9fc; --p-accent-ink: #0a0d14; --p-action: #5ab9fc; --p-action-ink: #0a0d14;
+  --p-inv-bg: #e9edf3; --p-inv-surface: #d7dbe1; --p-inv-ink: #0a0d14; --p-inv-muted: #54575f;
+  --p-inv-accent: #0a0d14; --p-inv-accent-ink: #e9edf3; --p-inv-action: #0a0d14; --p-inv-action-ink: #e9edf3;
+  --font-display: "Funnel Display", system-ui, sans-serif;
+  --font-text: "Funnel Sans", system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 400;
+  --display-tracking: -0.03em;
+  --display-tracking-xl: -0.04em;
+  --ly-scale: 0.98;
+  --wreck-color: #e3b23c;
+  --wreck-color-rgb: 227, 178, 60;
+}
+#sources .panel { --p-h: 220px; }
+#news .panel { --p-h: 220px; }
+#related .panel { --p-h: 220px; }
+@media (max-width: 639px) {
+  #sources .panel { --p-h: 140px; }
+  #news .panel { --p-h: 140px; }
+  #related .panel { --p-h: 140px; }
+  .wreck-hero__lead { color: var(--p-ink) !important; }
+}
+.wreck-hero { position: relative; }
+.wreck-hero__media { position: relative; border-radius: var(--r-lg); overflow: hidden; }
+.wreck-hero__media img { width: 100%; height: 100%; object-fit: cover; }
+.wreck-hero__overlay { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 40%, var(--p-bg) 100%); pointer-events: none; }
+.wreck-hero__badge { position: absolute; top: 24px; left: 24px; z-index: 1; }
+.wreck-hero__coords { position: absolute; bottom: 24px; left: 24px; z-index: 1; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; font-size: 14px; color: var(--p-muted); }
+.wreck-hero__coords .coord-label { font-weight: 500; color: var(--p-ink); }
+.wreck-hero__coords .coord-value { font-family: var(--font-mono); }
+.source-link:hover { color: var(--wreck-color); }
+.news-card:hover { border-color: var(--wreck-color); }
+.related-wreck:hover { border-color: var(--wreck-color); }
+.wreck-website-link:hover { color: var(--wreck-color); }
+.export-btn:hover { border-color: var(--wreck-color); }
+</style>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="../assets/assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="../assets/assets/moments/moments.js">
+<link rel="modulepreload" href="../assets/assets/moments/lib.js">
+<link rel="modulepreload" href="../assets/assets/moments/peek-list/moment.js">
+<link rel="modulepreload" href="../assets/assets/moments/cursor-spotlight/moment.js">
 </head>
 <body>
-  <a href="#main-content" class="skip-link">Skip to main content</a>
-  
-  <header class="site-header">
-    <div class="brand-group">
-      <a href="/" class="brand" aria-label="Wreckship Home">
-        <span class="dot" style="background: var(--wreck-color);"></span>
-        <span class="brand-title">WRECKSHIP</span>
-      </a>
-      <span class="brand-tagline">| Margaret F. Dick</span>
-    </div>
-    <nav aria-label="Main Navigation">
-      <ul class="site-nav">
-        <li><a href="/">Map</a></li>
-        <li><a href="/wrecks/">All Wrecks</a></li>
-        <li><a href="/about/">About</a></li>
-        <li><a href="/contact/">Contact</a></li>
-      </ul>
-    </nav>
-  </header>
+<a href="#main-content" class="skip-link">Skip to main content</a>
 
-  <main id="main-content" class="page-container">
-    <article class="content-card wreck-header">
-      <!-- Header Section -->
-      <header class="wreck-header-section">
-        <div class="wreck-meta-top">
-          <span class="category-badge">Cargo/Merchant</span>
-          <span class="precision-badge">🎯 Exact coordinates</span>
-        </div>
-        <h1>Margaret F. Dick</h1>
-        <div class="wreck-subtitle">
-          <time datetime="1920-01-01">1920</time>
-          <span class="separator">•</span>
-          <span class="casualties">Unknown casualties</span>
-          <span class="separator">•</span>
-          <span class="location">international waters</span>
-        </div>
-      </header>
-
-      <!-- Image/Map Section -->
-      <div class="wreck-media">
-        <img src="https://www.wreckship.me/assets/social/og-default.png" alt="Margaret F. Dick shipwreck" loading="lazy" class="wreck-image" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-        <div class="wreck-map-placeholder" style="display:none;">
-          <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.5">
-            <circle cx="12" cy="12" r="10"/>
-            <path d="M12 2v20M2 12h20"/>
-          </svg>
-          <p>Interactive map available on <a href="/" data-track-event="click_map_link">main globe</a></p>
-        </div>
-        <div class="wreck-coords">
-          <span class="coord-label">Coordinates:</span>
-          <span class="coord-value">41.6670°N, 53.7000°W</span>
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="nav__logo" href="../#top"><span class="mark" data-mark="initial" aria-hidden="true"></span>Wreckship</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item">
+        <a class="nav__link" href="../#product">Product <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-3">
+              <p class="t-label">Explore</p>
+              <a href="../#product">Globe<span>Interactive 3D map of all wrecks</span></a>
+              <a href="../#product">Search<span>Filter by name, year, category</span></a>
+              <a href="../#product">Categories<span>40 vessel types</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label">Developers</p>
+              <a href="../#product">API<span>REST, sub-100ms, GeoJSON</span></a>
+              <a href="../#product">Exports<span>JSON, CSV, KML, GPX</span></a>
+              <a href="../#product">Docs<span>OpenAPI spec &amp; examples</span></a>
+            </div>
+            <a class="menu-card span-3 start-10" href="../#about">
+              <div class="panel"><img class="frame__img" src="../assets/photos/maritime-researcher.jpg" alt="Researcher analyzing wreck data on screen" loading="lazy"></div>
+              <span class="t-card">About Wreckship</span>
+              <span class="t-small muted">Our mission &amp; team</span>
+            </a>
+          </div>
         </div>
       </div>
+      <div class="nav__item"><a class="nav__link" href="../#proof">Data</a></div>
+      <div class="nav__item"><a class="nav__link" href="../#about">About</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="../#top">Explore globe</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
 
-      <!-- Key Details Grid -->
-      <div class="detail-grid">
-        <div class="cell">
+<main id="main-content">
+  <!-- WRECK HERO: photo-led with key facts -->
+  <section class="hero hero--photo wreck-hero" data-enter aria-labelledby="wreck-h" data-moment="cursor-spotlight" data-moment-opts='{"radius": 0.35}'>
+    <div class="wrap">
+      <div class="wreck-hero__media">
+        <img src="https://www.wreckship.me/assets/social/og-default.png" alt="Margaret F. Dick shipwreck location map" loading="eager" fetchpriority="high">
+        <div class="wreck-hero__overlay"></div>
+        <div class="wreck-hero__badge">
+          <span class="pill pill--initial" style="--pill-bg: var(--wreck-color); --pill-ink: var(--p-accent-ink);">Cargo/Merchant</span>
+        </div>
+        <div class="wreck-hero__coords">
+          <div><span class="coord-label">Coordinates:</span> <span class="coord-value">41.6670°N, 53.7000°W</span></div>
+          <div><span class="coord-label">Date:</span> <span class="coord-value">1920</span></div>
+          <div><span class="coord-label">Casualties:</span> <span class="coord-value">Unknown</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="wreck-hero__content">
+        <div class="wreck-hero__c">
+          <a class="pill" href="../#proof"><span>5,566 wrecks documented</span><span class="muted">1742–2024</span></a>
+          <h1 id="wreck-h" aria-label="Margaret F. Dick — Shipwreck Details"><span class="ly-mark" aria-hidden="true" style="--mark-color: var(--wreck-color);"></span> Margaret F. Dick</h1>
+          <p class="wreck-hero__lead" style="color: var(--p-ink);">The schooner sprang a leak in the Atlantic Ocean (41°40′N 53°42′W / 41.667°N 53.700°W / 41.667; -53.700. She was set afire and abandoned. Her crew were rescued by Leersum ( Netherlands). international waters.</p>
+          <div class="btn-row" style="margin-top: 24px;">
+            <a class="btn btn--primary" href="../#top">Explore on globe</a>
+            <a class="btn btn--secondary" href="#exports">Export data</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KEY DETAILS -->
+  <section class="section bg-mist" aria-labelledby="details-h" style="--h: 1.5;">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="details-h">Incident details</h2>
+      </div>
+      <div class="grid" style="gap: 16px;">
+        <article class="card card--row card--open span-3">
           <div class="k">Date</div>
           <div class="v">1920</div>
-        </div>
-        <div class="cell">
-          <div class="k">Lives Lost</div>
+        </article>
+        <article class="card card--row card--open span-3">
+          <div class="k">Lives lost</div>
           <div class="v">Unknown</div>
-        </div>
-        <div class="cell">
+        </article>
+        <article class="card card--row card--open span-3">
           <div class="k">Coordinates</div>
           <div class="v">41.6670°N, 53.7000°W</div>
-        </div>
-        <div class="cell">
-          <div class="k">Body of Water</div>
+        </article>
+        <article class="card card--row card--open span-3">
+          <div class="k">Body of water</div>
           <div class="v">international waters</div>
-        </div>
-        <div class="cell">
-          <div class="k">Vessel Type</div>
+        </article>
+        <article class="card card--row card--open span-3">
+          <div class="k">Vessel type</div>
           <div class="v">Cargo/Merchant</div>
-        </div>
-        <div class="cell">
-          <div class="k">Position Accuracy</div>
+        </article>
+        <article class="card card--row card--open span-3">
+          <div class="k">Position accuracy</div>
           <div class="v">🎯 Exact coordinates</div>
-        </div>
+        </article>
       </div>
-
-      <!-- Description -->
-      <div class="wreck-description">
-        <h2>Incident Details</h2>
-        <div class="desc">The schooner sprang a leak in the Atlantic Ocean (41°40′N 53°42′W / 41.667°N 53.700°W / 41.667; -53.700. She was set afire and abandoned. Her crew were rescued by Leersum ( Netherlands).</div>
+      <div class="wreck-description" style="margin-top: 32px;">
+        <h3>What happened</h3>
+        <p>The schooner sprang a leak in the Atlantic Ocean (41°40′N 53°42′W / 41.667°N 53.700°W / 41.667; -53.700. She was set afire and abandoned. Her crew were rescued by Leersum ( Netherlands).</p>
       </div>
+    </div>
+  </section>
 
-      <!-- Primary Website Link -->
-      <div class="wreck-website">
-        <h2>Official Website & Primary Source</h2>
-        <div class="website-card">
+  <!-- PRIMARY SOURCE / WEBSITE LINK -->
+  <section class="section" aria-labelledby="primary-h" style="--h: 1.5;">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="primary-h">Primary source</h2>
+      </div>
+      <div class="grid fill">
+        <div class="span-12">
           <a href="https://en.wikipedia.org/wiki/Margaret_F._Dick" target="_blank" rel="noopener noreferrer" class="wreck-website-link" data-track-event="click_primary_website" data-attributes='{"source": "en.wikipedia.org", "wreck": "Margaret F. Dick"}'>
-            <div class="website-icon">
-              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
-                <circle cx="12" cy="12" r="10"/>
-                <line x1="2" y1="12" x2="22" y2="12"/>
-                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
-              </svg>
+            <div class="card card--row card--open" style="--p-h: 100px; display: flex; align-items: center; gap: 24px;">
+              <div class="website-icon" style="width: 48px; height: 48px; border-radius: var(--r-md); background: var(--wreck-color); display: flex; align-items: center; justify-content: center;">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="var(--p-accent-ink)" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"/>
+                  <line x1="2" y1="12" x2="22" y2="12"/>
+                  <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                </svg>
+              </div>
+              <div class="website-info">
+                <span class="website-title">Wikipedia — Margaret F. Dick</span>
+                <span class="website-domain">en.wikipedia.org</span>
+              </div>
+              <span class="website-external" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                  <polyline points="15 3 21 3 21 9"/>
+                  <line x1="10" y1="14" x2="21" y2="3"/>
+                </svg>
+              </span>
             </div>
-            <div class="website-info">
-              <span class="website-title">Wikipedia</span>
-              <span class="website-domain">en.wikipedia.org</span>
-            </div>
-            <span class="website-external" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
-                <polyline points="15 3 21 3 21 9"/>
-                <line x1="10" y1="14" x2="21" y2="3"/>
-              </svg>
-            </span>
           </a>
         </div>
       </div>
-      <!-- Sources -->
-      <div class="wreck-sources">
-        <h2>Sources &amp; References</h2>
-        <ul class="source-list">
-          <li>
-            <a href="https://en.wikipedia.org/wiki/Margaret_F._Dick" target="_blank" rel="noopener noreferrer" class="source-link" data-track-event="click_source_link" data-attributes='{"source": "en.wikipedia.org", "wreck": "Margaret F. Dick"}'>
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
-                <polyline points="15 3 21 3 21 9"/>
-                <line x1="10" y1="14" x2="21" y2="3"/>
-              </svg>
-              <span>Wikipedia (en.wikipedia.org)</span>
-            </a>
-          </li>
-          <li>
-            <a href="https://www.wikidata.org/wiki/Special:EntityData/373ab368" target="_blank" rel="noopener noreferrer" class="source-link" data-track-event="click_source_link" data-attributes='{"source": "www.wikidata.org", "wreck": "Margaret F. Dick"}'>
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
-                <polyline points="15 3 21 3 21 9"/>
-                <line x1="10" y1="14" x2="21" y2="3"/>
-              </svg>
-              <span>Wikidata (www.wikidata.org)</span>
-            </a>
-          </li>
-        </ul>
-      </div>
+    </div>
+  </section>
 
-      
-      <!-- News & Updates -->
-      <div class="wreck-news">
-        <h2>Latest News & Updates</h2>
-        <div class="news-grid">
-    
-        <article class="news-card" data-type="research">
-          <div class="news-badge">Research</div>
+  <!-- SOURCES with peek-list moment -->
+  <section class="section bg-deep" id="sources" aria-labelledby="sources-h" data-moment="peek-list" data-moment-opts='{"stagger": 80}'>
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="sources-h">Sources &amp; references</h2>
+      </div>
+      <div class="grid">
+        <article class="card card--row card--open span-6">
+          <h3>Wikipedia</h3>
+          <p>Primary historical account with complete incident details, vessel specifications, and historical context.</p>
+          <div class="panel">
+            <a href="https://en.wikipedia.org/wiki/Margaret_F._Dick" target="_blank" rel="noopener noreferrer" class="source-link" data-track-event="click_source_link" data-attributes='{"source": "en.wikipedia.org", "wreck": "Margaret F. Dick"}'>
+              <div class="ui ui-panel ui-win" data-ui="window" style="height: 100%;">
+                <div class="ui-win__bar">
+                  <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="ui-win__crumb"><svg class="ui-brand" aria-hidden="true" fill="currentColor" viewBox="0 0 256 195"><g><path d="M118.249172,51.2326115 L118.249172,194.005605 L0,194.005605 L118.249172,51.2326115 Z M118.249172,2.84217094e-14 C118.249172,32.6440764 91.7686624,59.124586 59.124586,59.124586 C26.4805096,59.124586 0,32.6440764 0,2.84217094e-14 L118.249172,2.84217094e-14 Z M137.750828,194.005605 C137.750828,161.328917 164.198726,134.881019 196.875414,134.881019 C229.552102,134.881019 256,161.361529 256,194.005605 L137.750828,194.005605 Z M137.750828,142.740382 L137.750828,0 L256,0 L137.750828,142.740382 Z" fill="currentColor"></path></g></svg>en.wikipedia.org <i>/</i> <b>Wikipedia</b></span>
+                </div>
+                <div class="ui-win__body">
+                  <div class="ui-win__main">
+                    <p style="color: var(--p-muted); font-size: 14px;">Click to open full source with complete incident details, vessel specifications, and historical context.</p>
+                  </div>
+                </div>
+              </div>
+            </a>
+          </div>
+        </article>
+        <article class="card card--row card--open span-6">
+          <h3>Wikidata</h3>
+          <p>Primary historical account with complete incident details, vessel specifications, and historical context.</p>
+          <div class="panel">
+            <a href="https://www.wikidata.org/wiki/Special:EntityData/373ab368" target="_blank" rel="noopener noreferrer" class="source-link" data-track-event="click_source_link" data-attributes='{"source": "www.wikidata.org", "wreck": "Margaret F. Dick"}'>
+              <div class="ui ui-panel ui-win" data-ui="window" style="height: 100%;">
+                <div class="ui-win__bar">
+                  <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="ui-win__crumb"><svg class="ui-brand" aria-hidden="true" fill="currentColor" viewBox="0 0 256 195"><g><path d="M118.249172,51.2326115 L118.249172,194.005605 L0,194.005605 L118.249172,51.2326115 Z M118.249172,2.84217094e-14 C118.249172,32.6440764 91.7686624,59.124586 59.124586,59.124586 C26.4805096,59.124586 0,32.6440764 0,2.84217094e-14 L118.249172,2.84217094e-14 Z M137.750828,194.005605 C137.750828,161.328917 164.198726,134.881019 196.875414,134.881019 C229.552102,134.881019 256,161.361529 256,194.005605 L137.750828,194.005605 Z M137.750828,142.740382 L137.750828,0 L256,0 L137.750828,142.740382 Z" fill="currentColor"></path></g></svg>www.wikidata.org <i>/</i> <b>Wikidata</b></span>
+                </div>
+                <div class="ui-win__body">
+                  <div class="ui-win__main">
+                    <p style="color: var(--p-muted); font-size: 14px;">Click to open full source with complete incident details, vessel specifications, and historical context.</p>
+                  </div>
+                </div>
+              </div>
+            </a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWS & UPDATES with peek-list moment -->
+  <section class="section" id="news" aria-labelledby="news-h" data-moment="peek-list" data-moment-opts='{"stagger": 80}'>
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="news-h">Latest news &amp; updates</h2>
+      </div>
+      <div class="grid">
+        <article class="card card--row card--open span-4 news-card" data-type="research">
+          <div class="news-badge" style="background: #a78bfa; color: var(--p-accent-ink);">Research</div>
           <time class="news-date" datetime="2024">2024</time>
           <h3 class="news-title">Commercial Shipping Impact: Margaret F. Dick</h3>
           <p class="news-summary">New research examines the broader implications of the Margaret F. Dick disaster on maritime regulations and safety protocols.</p>
-          <a href="#" class="news-link" data-track-event="click_news_link" data-attributes='{"news_type": "research", "wreck": "Margaret F. Dick"}'>Read more →</a>
+          <a href="#" class="news-link" data-track-event="click_news_link" data-attributes='{"news_type": "research", "wreck": "Margaret F. Dick"}'>Read more <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12l6-6 6 6"/></svg></a>
         </article>
-        
-        <article class="news-card" data-type="heritage">
-          <div class="news-badge">Heritage</div>
+        <article class="card card--row card--open span-4 news-card" data-type="heritage">
+          <div class="news-badge" style="background: #e3b23c; color: #000;">Heritage</div>
           <time class="news-date" datetime="2023-2024">2023-2024</time>
           <h3 class="news-title">international waters Maritime Heritage Updates</h3>
           <p class="news-summary">Ongoing preservation efforts and new interpretive exhibits for wrecks in the international waters region.</p>
-          <a href="#" class="news-link" data-track-event="click_news_link" data-attributes='{"news_type": "heritage", "wreck": "Margaret F. Dick"}'>Read more →</a>
+          <a href="#" class="news-link" data-track-event="click_news_link" data-attributes='{"news_type": "heritage", "wreck": "Margaret F. Dick"}'>Read more <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12l6-6 6 6"/></svg></a>
         </article>
-        
+
+      </div>
+    </div>
+  </section>
+
+  <!-- RELATED WRECKS -->
+  <section class="section bg-mist" id="related" aria-labelledby="related-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="related-h">Related incidents</h2>
+      </div>
+      <div class="grid">
+        <a href="/wreck/berwyn/" class="card card--row card--open span-6 related-wreck" style="border-left: 4px solid #e3b23c;" data-track-event="click_related_wreck" data-attributes='{"related_wreck": "Berwyn"}'>
+          <div class="related-color" style="background: #e3b23c;"></div>
+          <div class="related-info">
+            <span class="related-name">Berwyn</span>
+            <span class="related-meta">1920 • Unknown casualties</span>
+          </div>
+        </a>
+        <a href="/wreck/varyag/" class="card card--row card--open span-6 related-wreck" style="border-left: 4px solid #e3b23c;" data-track-event="click_related_wreck" data-attributes='{"related_wreck": "Varyag"}'>
+          <div class="related-color" style="background: #e3b23c;"></div>
+          <div class="related-info">
+            <span class="related-name">Varyag</span>
+            <span class="related-meta">1920 • Unknown casualties</span>
+          </div>
+        </a>
+        <a href="/wreck/charles-h-trickey/" class="card card--row card--open span-6 related-wreck" style="border-left: 4px solid #e3b23c;" data-track-event="click_related_wreck" data-attributes='{"related_wreck": "Charles H. Trickey"}'>
+          <div class="related-color" style="background: #e3b23c;"></div>
+          <div class="related-info">
+            <span class="related-name">Charles H. Trickey</span>
+            <span class="related-meta">1920 • Unknown casualties</span>
+          </div>
+        </a>
+        <a href="/wreck/mary-e-olys/" class="card card--row card--open span-6 related-wreck" style="border-left: 4px solid #e3b23c;" data-track-event="click_related_wreck" data-attributes='{"related_wreck": "Mary E. Olys"}'>
+          <div class="related-color" style="background: #e3b23c;"></div>
+          <div class="related-info">
+            <span class="related-name">Mary E. Olys</span>
+            <span class="related-meta">1920 • Unknown casualties</span>
+          </div>
+        </a>
+        <a href="/wreck/nipponier/" class="card card--row card--open span-6 related-wreck" style="border-left: 4px solid #e3b23c;" data-track-event="click_related_wreck" data-attributes='{"related_wreck": "Nipponier"}'>
+          <div class="related-color" style="background: #e3b23c;"></div>
+          <div class="related-info">
+            <span class="related-name">Nipponier</span>
+            <span class="related-meta">1920 • Unknown casualties</span>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- DATA EXPORTS -->
+  <section class="section" id="exports" aria-labelledby="exports-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="exports-h">Export data</h2>
+      </div>
+      <div class="grid">
+        <a href="/api/wreck/margaret-f-dick.json" class="card card--row card--open span-3 export-btn" data-track-event="click_export" data-attributes='{"format": "json"}'>
+          <div class="ui-avatar" data-tone="1" style="width: 40px; height: 40px;">J</div>
+          <div>
+            <span class="t-card">JSON</span>
+            <span class="t-small muted">GeoJSON FeatureCollection</span>
+          </div>
+        </a>
+        <a href="/api/wreck/margaret-f-dick.csv" class="card card--row card--open span-3 export-btn" data-track-event="click_export" data-attributes='{"format": "csv"}'>
+          <div class="ui-avatar" data-tone="2" style="width: 40px; height: 40px;">C</div>
+          <div>
+            <span class="t-card">CSV</span>
+            <span class="t-small muted">Flat table, all fields</span>
+          </div>
+        </a>
+        <a href="/api/wreck/margaret-f-dick.kml" class="card card--row card--open span-3 export-btn" data-track-event="click_export" data-attributes='{"format": "kml"}'>
+          <div class="ui-avatar" data-tone="3" style="width: 40px; height: 40px;">K</div>
+          <div>
+            <span class="t-card">KML</span>
+            <span class="t-small muted">For Google Earth</span>
+          </div>
+        </a>
+        <a href="/api/wreck/margaret-f-dick.gpx" class="card card--row card--open span-3 export-btn" data-track-event="click_export" data-attributes='{"format": "gpx"}'>
+          <div class="ui-avatar" data-tone="4" style="width: 40px; height: 40px;">G</div>
+          <div>
+            <span class="t-card">GPX</span>
+            <span class="t-small muted">For GPS devices</span>
+          </div>
+        </a>
+      </div>
+      <p style="margin-top: 16px; color: var(--p-muted); font-size: 14px;">Also available via API: <code style="font-family: var(--font-mono);">GET /api/wreck/margaret-f-dick.json</code> — sub-100ms latency, GeoJSON response.</p>
+    </div>
+  </section>
+
+  <!-- SHARE -->
+  <section class="section bg-deep" aria-labelledby="share-h" style="--h: 1.5;">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="share-h">Share this wreck</h2>
+      </div>
+      <div class="grid fill">
+        <div class="span-12">
+          <div class="share-buttons" style="display: flex; gap: 12px; flex-wrap: wrap;">
+            <a href="https://twitter.com/intent/tweet?text=Margaret F. Dick (1920) — Unknown casualties at 41.6670°N, 53.7000°W. Explore on Wreckship:&url=https://www.wreckship.me/wreck/margaret-f-dick/" target="_blank" rel="noopener" class="btn btn--secondary share-btn" data-track-event="share_twitter">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg>
+              <span>Twitter</span>
+            </a>
+            <a href="https://www.facebook.com/sharer/sharer.php?u=https://www.wreckship.me/wreck/margaret-f-dick/" target="_blank" rel="noopener" class="btn btn--secondary share-btn" data-track-event="share_facebook">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+              <span>Facebook</span>
+            </a>
+            <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://www.wreckship.me/wreck/margaret-f-dick/" target="_blank" rel="noopener" class="btn btn--secondary share-btn" data-track-event="share_linkedin">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+              <span>LinkedIn</span>
+            </a>
+            <button class="btn btn--secondary share-btn" onclick="navigator.clipboard.writeText('https://www.wreckship.me/wreck/margaret-f-dick/')" data-track-event="share_copy">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span>Copy link</span>
+            </button>
+          </div>
         </div>
       </div>
-    
+    </div>
+  </section>
+</main>
 
-      <!-- Related Wrecks -->
-      <div class="wreck-related">
-        <h2>Related Incidents</h2>
-        <div class="related-grid">
-          <a href="/wreck/berwyn/" class="related-wreck" style="border-left-color: #e3b23c;" data-track-event="click_related_wreck" data-attributes='{"related_wreck": "Berwyn"}'>
-            <span class="related-color" style="background: #e3b23c;"></span>
-            <div class="related-info">
-              <span class="related-name">Berwyn</span>
-              <span class="related-meta">1920 • Unknown casualties</span>
-            </div>
-          </a>
-          <a href="/wreck/varyag/" class="related-wreck" style="border-left-color: #e3b23c;" data-track-event="click_related_wreck" data-attributes='{"related_wreck": "Varyag"}'>
-            <span class="related-color" style="background: #e3b23c;"></span>
-            <div class="related-info">
-              <span class="related-name">Varyag</span>
-              <span class="related-meta">1920 • Unknown casualties</span>
-            </div>
-          </a>
-          <a href="/wreck/charles-h-trickey/" class="related-wreck" style="border-left-color: #e3b23c;" data-track-event="click_related_wreck" data-attributes='{"related_wreck": "Charles H. Trickey"}'>
-            <span class="related-color" style="background: #e3b23c;"></span>
-            <div class="related-info">
-              <span class="related-name">Charles H. Trickey</span>
-              <span class="related-meta">1920 • Unknown casualties</span>
-            </div>
-          </a>
-          <a href="/wreck/mary-e-olys/" class="related-wreck" style="border-left-color: #e3b23c;" data-track-event="click_related_wreck" data-attributes='{"related_wreck": "Mary E. Olys"}'>
-            <span class="related-color" style="background: #e3b23c;"></span>
-            <div class="related-info">
-              <span class="related-name">Mary E. Olys</span>
-              <span class="related-meta">1920 • Unknown casualties</span>
-            </div>
-          </a>
-          <a href="/wreck/nipponier/" class="related-wreck" style="border-left-color: #e3b23c;" data-track-event="click_related_wreck" data-attributes='{"related_wreck": "Nipponier"}'>
-            <span class="related-color" style="background: #e3b23c;"></span>
-            <div class="related-info">
-              <span class="related-name">Nipponier</span>
-              <span class="related-meta">1920 • Unknown casualties</span>
-            </div>
-          </a>
-        </div>
+<footer class="footer footer--dark footer-columns ground-inverse" aria-labelledby="close-h" style="--h: 2;">
+  <div class="wrap">
+    <div class="closing__cta close--word">
+      <div class="section-head"><h2 id="close-h">Explore 5,566 wrecks on the globe</h2></div>
+      <a class="btn btn--primary btn--xl btn--wide" href="../#top">Explore globe<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-6 stack-5"><a class="footer__mark" href="../#top"><span class="mark" data-mark="initial" aria-hidden="true"></span>Wreckship</a></div>
+        <div class="span-3 start-7 footer__col"><h4>Product</h4><ul><li><a href="../#top">Globe</a></li><li><a href="../#top">Search</a></li><li><a href="../#product">API</a></li><li><a href="../#product">Exports</a></li></ul></div>
+        <div class="span-3 footer__col"><h4>Data</h4><ul><li><a href="/wrecks/">All wrecks</a></li><li><a href="/year/">By year</a></li><li><a href="/category/">By category</a></li><li><a href="/sources/">Sources</a></li><li><a href="/contribute/">Contribute</a></li></ul></div>
+        <div class="span-3 footer__col"><h4>Company</h4><ul><li><a href="/about/">About</a></li><li><a href="/blog/">Blog</a></li><li><a href="/careers/">Careers</a></li><li><a href="/contact/">Contact</a></li><li><a href="https://github.com/wreckship">GitHub</a></li></ul></div>
       </div>
+      <div class="footer__legal"><span>&copy; 2026 Wreckship. San Francisco, SOMA.</span><span><a href="/privacy/">Privacy</a> &nbsp; <a href="/terms/">Terms</a> &nbsp; <a href="/cookies/">Cookies</a></span></div>
+      <div class="footer__credits">Globe: Three.js. Wreck photos: Wikipedia, Wikidata, public archives. Stand-in photos: Unsplash, Wikimedia.</div>
+    </div>
+  </div>
+</footer>
 
-      <!-- Data Export -->
-      <div class="wreck-exports">
-        <h2>Export Data</h2>
-        <div class="export-buttons">
-          <a href="/api/wreck/margaret-f-dick.json" class="export-btn" data-track-event="click_export" data-attributes='{"format": "json"}'>
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-              <polyline points="7 10 12 15 17 10"/>
-              <line x1="12" y1="15" x2="12" y2="3"/>
-            </svg>
-            <span>JSON</span>
-          </a>
-          <a href="/api/wreck/margaret-f-dick.csv" class="export-btn" data-track-event="click_export" data-attributes='{"format": "csv"}'>
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-              <polyline points="7 10 12 15 17 10"/>
-              <line x1="12" y1="15" x2="12" y2="3"/>
-            </svg>
-            <span>CSV</span>
-          </a>
-          <a href="/api/wreck/margaret-f-dick.kml" class="export-btn" data-track-event="click_export" data-attributes='{"format": "kml"}'>
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="12" cy="12" r="10"/>
-              <path d="M12 2v20M2 12h20"/>
-            </svg>
-            <span>KML</span>
-          </a>
-          <a href="/api/wreck/margaret-f-dick.gpx" class="export-btn" data-track-event="click_export" data-attributes='{"format": "gpx"}'>
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
-              <polyline points="15 3 21 3 21 9"/>
-              <line x1="10" y1="14" x2="21" y2="3"/>
-            </svg>
-            <span>GPX</span>
-          </a>
-        </div>
-      </div>
+<script type="module" src="../assets/assets/system.js"></script>
+<script type="module" src="../assets/assets/layout/layout.js"></script>
 
-      <!-- Share -->
-      <div class="wreck-share">
-        <h2>Share This Wreck</h2>
-        <div class="share-buttons">
-          <a href="https://twitter.com/intent/tweet?text=Margaret F. Dick (1920) — Unknown casualties at 41.6670°N, 53.7000°W. Explore on Wreckship:&url=https://www.wreckship.me/wreck/margaret-f-dick/" target="_blank" rel="noopener" class="share-btn twitter" data-track-event="share_twitter">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg>
-            <span>Twitter</span>
-          </a>
-          <a href="https://www.facebook.com/sharer/sharer.php?u=https://www.wreckship.me/wreck/margaret-f-dick/" target="_blank" rel="noopener" class="share-btn facebook" data-track-event="share_facebook">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
-            <span>Facebook</span>
-          </a>
-          <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://www.wreckship.me/wreck/margaret-f-dick/" target="_blank" rel="noopener" class="share-btn linkedin" data-track-event="share_linkedin">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-            <span>LinkedIn</span>
-          </a>
-          <button class="share-btn copy" onclick="navigator.clipboard.writeText('https://www.wreckship.me/wreck/margaret-f-dick/')" data-track-event="share_copy">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-            <span>Copy Link</span>
-          </button>
-        </div>
-      </div>
-
-    </article>
-
-    <!-- Sidebar: Quick Actions -->
-    <aside class="sidebar-card" aria-label="Quick actions">
-      <h3>Quick Actions</h3>
-      <ul class="action-list">
-        <li><a href="/wrecks/?search=margaret-f-dick" class="action-link" data-track-event="click_search_similar"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg> Find Similar Wrecks</a></li>
-        <li><a href="/year/1920/" class="action-link" data-track-event="click_year_page"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Browse 1920 Disasters</a></li>
-        <li><a href="/category/cargo/" class="action-link" data-track-event="click_category_page"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg> View All Cargo/Merchant Wrecks</a></li>
-        <li><a href="/" class="action-link" data-track-event="click_globe"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> Explore on 3D Globe</a></li>
-      </ul>
-    </aside>
-
-  </main>
-
-  <footer class="site-footer">
-    <nav aria-label="Footer Navigation">
-      <ul class="footer-nav">
-        <li><a href="/">Home</a></li>
-        <li><a href="/wrecks/">All Wrecks</a></li>
-        <li><a href="/about/">About</a></li>
-        <li><a href="/contact/">Contact</a></li>
-        <li><a href="/privacy/">Privacy Policy</a></li>
-        <li><a href="/cookies/">Cookie Policy</a></li>
-      </ul>
-    </nav>
-    <div class="footer-copy">&copy; 2026 Wreckship. All rights reserved. Data for educational purposes only.</div>
-  </footer>
-
-  <!-- Analytics -->
-  <script defer src="/analytics.js"></script>
-  
-  <!-- Page-specific tracking -->
-  <script>
-    document.addEventListener('DOMContentLoaded', function() {
-      if (window.gtag) {
-        gtag('event', 'view_wreck_page', {
-          'wreck_name': 'Margaret F. Dick',
-          'wreck_year': '1920',
-          'wreck_category': 'cargo',
-          'casualty_count': 'Unknown',
-          'coordinates': '41.6670°N, 53.7000°W'
-        });
-      }
-    });
-  </script>
+<!-- Analytics -->
+<script defer src="/analytics.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    if (window.gtag) {
+      gtag('event', 'view_wreck_page', {
+        'wreck_name': 'Margaret F. Dick',
+        'wreck_year': '1920',
+        'wreck_category': 'cargo',
+        'casualty_count': 'Unknown',
+        'coordinates': '41.6670°N, 53.7000°W'
+      });
+    }
+  });
+</script>
 </body>
 </html>
