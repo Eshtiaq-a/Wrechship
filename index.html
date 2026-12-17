@@ -20,6 +20,14 @@ moments: cursor-spotlight (hero), counter-rolls (proof)
 <link rel="icon" href="/assets/icons/mark-initial.svg" type="image/svg+xml">
 <meta name="theme-color" content="#0a0d14">
 <link rel="canonical" href="https://www.wreckship.me/">
+<script>
+  (function () {
+    var p = new URLSearchParams(window.location.search);
+    if (p.has('wreck') || p.has('q')) {
+      window.location.replace('/globe/' + window.location.search + window.location.hash);
+    }
+  })();
+</script>
 <meta name="site-kind" content="software">
 <meta name="page-type" content="software">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -89,14 +97,14 @@ moments: cursor-spotlight (hero), counter-rolls (proof)
             <div class="menu-col span-3">
               <p class="t-label">Explore</p>
               <a href="/globe/">Globe<span>Interactive 3D map of all wrecks</span></a>
-              <a href="#product">Search<span>Filter by name, year, category</span></a>
-              <a href="#product">Categories<span>40 vessel types</span></a>
+              <a href="/wrecks/">Notable Wrecks<span>Curated directory of major disasters</span></a>
+              <a href="/explore/">Collections<span>Wartime themes &amp; vessel categories</span></a>
             </div>
             <div class="menu-col span-3">
               <p class="t-label">Developers</p>
               <a href="#product">API<span>REST, sub-100ms, GeoJSON</span></a>
               <a href="#product">Exports<span>JSON, CSV, KML, GPX</span></a>
-              <a href="#product">Docs<span>OpenAPI spec &amp; examples</span></a>
+              <a href="/api/">Docs<span>OpenAPI spec &amp; examples</span></a>
             </div>
             <a class="menu-card span-3 start-10" href="/about/">
               <div class="panel"><img class="frame__img" src="/assets/photos/maritime-researcher.jpg" alt="Researcher analyzing wreck data on screen" loading="lazy"></div>
@@ -289,9 +297,9 @@ moments: cursor-spotlight (hero), counter-rolls (proof)
                       <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">W</span><span class="ui-win__who">Wrecks</span><span class="ui-win__sub">5,566 documented</span><span class="ui-win__st">+</span><span class="ui-win__age"></span></li>
                       <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">Y</span><span class="ui-win__who">Years</span><span class="ui-win__sub">1742–2024</span><span class="ui-win__st">282</span><span class="ui-win__age"></span></li>
                       <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">C</span><span class="ui-win__who">Categories</span><span class="ui-win__sub">40 vessel types</span><span class="ui-win__st">+</span><span class="ui-win__age"></span></li>
-                      <li class="ui-win__row" data-row"><span class="ui-avatar" data-tone="4">E</span><span class="ui-win__who">Exports</span><span class="ui-win__sub">12 formats</span><span class="ui-win__st">+</span><span class="ui-win__age"></span></li>
-                      <li class="ui-win__row" data-row"><span class="ui-avatar" data-tone="5">A</span><span class="ui-win__who">API</span><span class="ui-win__sub">Sub-100ms latency</span><span class="ui-win__st is-done">99.7%</span><span class="ui-win__age"></span></li>
-                      <li class="ui-win__row" data-row"><span class="ui-avatar" data-tone="1">G</span><span class="ui-win__who">Globe</span><span class="ui-win__sub">Three.js, WebGL</span><span class="ui-win__st is-on">Live</span><span class="ui-win__age"></span></li>
+                      <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">E</span><span class="ui-win__who">Exports</span><span class="ui-win__sub">12 formats</span><span class="ui-win__st">+</span><span class="ui-win__age"></span></li>
+                      <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="5">A</span><span class="ui-win__who">API</span><span class="ui-win__sub">Sub-100ms latency</span><span class="ui-win__st is-done">99.7%</span><span class="ui-win__age"></span></li>
+                      <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">G</span><span class="ui-win__who">Globe</span><span class="ui-win__sub">Three.js, WebGL</span><span class="ui-win__st is-on">Live</span><span class="ui-win__age"></span></li>
                     </ul>
                   </div>
                 </div>
@@ -314,107 +322,185 @@ moments: cursor-spotlight (hero), counter-rolls (proof)
       <div class="grid">
         <div class="span-6 stack-5"><a class="footer__mark" href="/"><span class="mark" data-mark="initial" aria-hidden="true"></span>Wreckship</a></div>
         <div class="span-3 start-7 footer__col"><h4>Product</h4><ul><li><a href="/globe/">Globe</a></li><li><a href="#product">Search</a></li><li><a href="#product">API</a></li><li><a href="#product">Exports</a></li></ul></div>
-        <div class="span-3 footer__col"><h4>Data</h4><ul><li><a href="/wrecks/">All wrecks</a></li><li><a href="/year/">By year</a></li><li><a href="/category/">By category</a></li><li><a href="/sources/">Sources</a></li><li><a href="/contribute/">Contribute</a></li></ul></div>
-        <div class="span-3 footer__col"><h4>Company</h4><ul><li><a href="/about/">About</a></li><li><a href="/blog/">Blog</a></li><li><a href="/careers/">Careers</a></li><li><a href="/contact/">Contact</a></li><li><a href="https://github.com/wreckship">GitHub</a></ul></div>
+        <div class="span-3 footer__col"><h4>Data</h4><ul><li><a href="/wrecks/">All wrecks</a></li><li><a href="/year/1912/">By year</a></li><li><a href="/category/military/">By category</a></li><li><a href="/attribution/">Sources</a></li><li><a href="/contribute/">Contribute</a></li></ul></div>
+        <div class="span-3 footer__col"><h4>Company</h4><ul><li><a href="/about/">About</a></li><li><a href="/newsletter/">Newsletter</a></li><li><a href="/compare/">Compare</a></li><li><a href="/contact/">Contact</a></li><li><a href="https://github.com/Eshtiaq-a/Wrechship">GitHub</a></li></ul></div>
       </div>
-      <div class="footer__legal"><span>&copy; 2026 Wreckship. San Francisco, SOMA.</span><span><a href="/privacy/">Privacy</a> &nbsp; <a href="/terms/">Terms</a> &nbsp; <a href="/cookies/">Cookies</a></span></div>
+      <div class="footer__legal"><span>&copy; 2026 Wreckship. San Francisco, SOMA.</span><span><a href="/privacy/">Privacy</a> &nbsp; <a href="/attribution/">Attribution</a> &nbsp; <a href="/cookies/">Cookies</a></span></div>
       <div class="footer__credits">Globe: Three.js. Wreck photos: Wikipedia, Wikidata, public archives. Stand-in photos: Unsplash, Wikimedia.</div>
     </div>
   </div>
 </footer>
 
+<script src="/data/incidents.js" defer></script>
 <script type="module" src="/assets/assets/system.js"></script>
 <script type="module" src="/assets/assets/layout/layout.js"></script>
 <script type="module">
 import * as THREE from 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.module.js';
 
-// Minimal globe initialization for the hero app-frame
+// Live textured 3D globe preview with real shipwreck positions for the hero app-frame
 const canvas = document.getElementById('globeCanvas');
 if (canvas) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-  renderer.setSize(canvas.clientWidth, canvas.clientHeight);
+  const initW = canvas.clientWidth || 960;
+  const initH = canvas.clientHeight || 480;
+  renderer.setSize(initW, initH, false);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(45, canvas.clientWidth / canvas.clientHeight, 0.1, 1000);
-  camera.position.z = 2.5;
+  const camera = new THREE.PerspectiveCamera(42, initW / initH, 0.1, 1000);
+  camera.position.z = 2.45;
 
-  // Earth sphere
+  const globeGroup = new THREE.Group();
+  globeGroup.rotation.x = 0.28;
+  scene.add(globeGroup);
+
+  // Textured Earth sphere
   const geometry = new THREE.SphereGeometry(1, 64, 64);
-  const material = new THREE.MeshBasicMaterial({
-    color: 0x0a1628,
-    transparent: true,
-    opacity: 0.9,
-    wireframe: false
+  const earthMat = new THREE.MeshPhongMaterial({
+    color: 0x10253a,
+    emissive: 0x050d17,
+    shininess: 10
   });
-  const earth = new THREE.Mesh(geometry, material);
-  scene.add(earth);
+  const earth = new THREE.Mesh(geometry, earthMat);
+  globeGroup.add(earth);
 
-  // Wireframe overlay for "data" feel
-  const wireGeo = new THREE.SphereGeometry(1.005, 48, 48);
+  const texLoader = new THREE.TextureLoader();
+  texLoader.crossOrigin = 'anonymous';
+  texLoader.load(
+    'https://threejs.org/examples/textures/planets/earth_atmos_2048.jpg',
+    (tex) => {
+      earth.material = new THREE.MeshPhongMaterial({ map: tex, shininess: 10 });
+    }
+  );
+
+  // Subtle lat/lon wireframe & atmosphere rim
+  const wireGeo = new THREE.SphereGeometry(1.003, 36, 24);
   const wireMat = new THREE.MeshBasicMaterial({
     color: 0x5ab9fc,
     wireframe: true,
     transparent: true,
-    opacity: 0.15
+    opacity: 0.08
   });
-  const wire = new THREE.Mesh(wireGeo, wireMat);
-  scene.add(wire);
+  globeGroup.add(new THREE.Mesh(wireGeo, wireMat));
 
-  // Ambient light
-  const ambient = new THREE.AmbientLight(0x5ab9fc, 0.3);
-  scene.add(ambient);
+  const atmoGeo = new THREE.SphereGeometry(1.055, 48, 48);
+  const atmoMat = new THREE.MeshBasicMaterial({
+    color: 0x5ab9fc,
+    transparent: true,
+    opacity: 0.075,
+    side: THREE.BackSide
+  });
+  globeGroup.add(new THREE.Mesh(atmoGeo, atmoMat));
 
-  // Subtle rotation
-  let targetRotationX = 0, targetRotationY = 0;
-  let currentRotationX = 0, currentRotationY = 0;
-  let isDragging = false, lastX = 0, lastY = 0;
+  // Plot real shipwreck coordinates from INCIDENTS when loaded
+  const CLS_COLORS = {
+    military: 0xe8734a,
+    ferry: 0x2dd4bf,
+    passenger_ferry: 0x2dd4bf,
+    submarine: 0xa78bfa,
+    submersible: 0x7c5cbf,
+    cargo: 0xe3b23c,
+    cargo_merchant: 0xe3b23c,
+    enviro: 0xc98b4a,
+    environmental: 0xc98b4a
+  };
 
-  canvas.addEventListener('mousedown', e => { isDragging = true; lastX = e.clientX; lastY = e.clientY; canvas.style.cursor = 'grabbing'; });
+  function plotPreviewPoints() {
+    const list = (typeof window.INCIDENTS !== 'undefined' ? window.INCIDENTS : (typeof INCIDENTS !== 'undefined' ? INCIDENTS : null));
+    if (!list || !list.length) return false;
+    const pos = [];
+    const col = [];
+    const tmpColor = new THREE.Color();
+    for (let i = 0; i < list.length; i++) {
+      const inc = list[i];
+      const lat = Number(inc.lat), lon = Number(inc.lon);
+      if (!Number.isFinite(lat) || !Number.isFinite(lon) || (lat === 0 && lon === 0)) continue;
+      const phi = (90 - lat) * Math.PI / 180;
+      const theta = (lon + 180) * Math.PI / 180;
+      const r = 1.012;
+      pos.push(-r * Math.sin(phi) * Math.cos(theta), r * Math.cos(phi), r * Math.sin(phi) * Math.sin(theta));
+      tmpColor.setHex(CLS_COLORS[inc.cls] || 0xe3b23c);
+      col.push(tmpColor.r, tmpColor.g, tmpColor.b);
+    }
+    const ptGeo = new THREE.BufferGeometry();
+    ptGeo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    ptGeo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+    const ptMat = new THREE.PointsMaterial({
+      size: 0.022,
+      vertexColors: true,
+      transparent: true,
+      opacity: 0.92,
+      sizeAttenuation: true
+    });
+    globeGroup.add(new THREE.Points(ptGeo, ptMat));
+    return true;
+  }
+
+  if (!plotPreviewPoints()) {
+    window.addEventListener('load', plotPreviewPoints, { once: true });
+  }
+
+  scene.add(new THREE.AmbientLight(0x9ec4de, 0.95));
+  const sun = new THREE.DirectionalLight(0xffffff, 0.75);
+  sun.position.set(5, 3, 6);
+  scene.add(sun);
+
+  let targetRotationX = 0.28, targetRotationY = -0.6;
+  let currentRotationX = 0.28, currentRotationY = -0.6;
+  let isDragging = false, moved = false, lastX = 0, lastY = 0;
+
+  canvas.addEventListener('mousedown', e => {
+    isDragging = true; moved = false;
+    lastX = e.clientX; lastY = e.clientY;
+    canvas.style.cursor = 'grabbing';
+  });
   window.addEventListener('mousemove', e => {
     if (!isDragging) return;
-    targetRotationY += (e.clientX - lastX) * 0.005;
-    targetRotationX += (e.clientY - lastY) * 0.005;
-    targetRotationX = Math.max(-Math.PI/2, Math.min(Math.PI/2, targetRotationX));
+    const dx = e.clientX - lastX, dy = e.clientY - lastY;
+    if (Math.abs(dx) > 3 || Math.abs(dy) > 3) moved = true;
+    targetRotationY += dx * 0.005;
+    targetRotationX = Math.max(-1.1, Math.min(1.1, targetRotationX + dy * 0.005));
     lastX = e.clientX; lastY = e.clientY;
   });
   window.addEventListener('mouseup', () => { isDragging = false; canvas.style.cursor = 'grab'; });
-  canvas.addEventListener('mouseleave', () => { isDragging = false; canvas.style.cursor = 'grab'; });
+  canvas.addEventListener('click', () => {
+    if (!moved) window.location.href = '/globe/';
+  });
 
-  // Touch support
-  canvas.addEventListener('touchstart', e => { isDragging = true; lastX = e.touches[0].clientX; lastY = e.touches[0].clientY; }, { passive: true });
+  canvas.addEventListener('touchstart', e => {
+    isDragging = true; lastX = e.touches[0].clientX; lastY = e.touches[0].clientY;
+  }, { passive: true });
   canvas.addEventListener('touchmove', e => {
-    if (!isDragging) return.
+    if (!isDragging) return;
     targetRotationY += (e.touches[0].clientX - lastX) * 0.005;
-    targetRotationX += (e.touches[0].clientY - lastY) * 0.005;
-    targetRotationX = Math.max(-Math.PI/2, Math.min(Math.PI/2, targetRotationX));
+    targetRotationX = Math.max(-1.1, Math.min(1.1, targetRotationX + (e.touches[0].clientY - lastY) * 0.005));
     lastX = e.touches[0].clientX; lastY = e.touches[0].clientY;
   }, { passive: true });
   canvas.addEventListener('touchend', () => { isDragging = false; });
 
-  // Resize
   const resize = () => {
     const w = canvas.clientWidth, h = canvas.clientHeight;
-    renderer.setSize(w, h);
+    if (!w || !h) return;
+    renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
   };
   new ResizeObserver(resize).observe(canvas);
 
-  // Animation loop
+  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const animate = () => {
     requestAnimationFrame(animate);
-    currentRotationX += (targetRotationX - currentRotationX) * 0.05;
-    currentRotationY += (targetRotationY - currentRotationY) * 0.05;
-    earth.rotation.x = currentRotationX;
-    earth.rotation.y = currentRotationY;
-    wire.rotation.x = currentRotationX;
-    wire.rotation.y = currentRotationY;
+    if (!isDragging && !reduceMotion) targetRotationY += 0.0018;
+    currentRotationX += (targetRotationX - currentRotationX) * 0.06;
+    currentRotationY += (targetRotationY - currentRotationY) * 0.06;
+    globeGroup.rotation.x = currentRotationX;
+    globeGroup.rotation.y = currentRotationY;
     renderer.render(scene, camera);
   };
   animate();
 
   canvas.style.cursor = 'grab';
+  canvas.title = 'Drag to spin preview or click to open full interactive 3D globe';
 }
 </script>
 </body>

@@ -1,1406 +1,3363 @@
-<!DOCTYPE html>
+<!doctype html>
+<!-- Wreckship Globe — Original Full-Featured 3D Interactive Map + design-taste-frontend Theme
+type: software
+palette: blue-black-cornflower (dark ocean bg #0a0d14, surface #131824, accent #5ab9fc)
+type: funnel (Funnel Display / Funnel Sans + DM Mono)
+-->
 <html lang="en" data-type="software" data-radius="sharp" data-ground="sky" data-buttons="solid" data-motion>
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Wreckship Globe — Interactive 3D Shipwreck Map</title>
-<meta name="description" content="Explore 5,566+ shipwrecks and maritime incidents on an interactive 3D globe. Search, filter by category/year, view details, sources, and export data.">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Wreckship Globe — Interactive 3D Shipwreck Map">
-<meta property="og:description" content="Explore 5,566+ shipwrecks on an interactive 3D globe. Search, filter, export.">
-<meta property="og:image" content="https://www.wreckship.me/assets/social/og-globe.png">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/assets/icons/mark-initial.svg" type="image/svg+xml">
-<meta name="theme-color" content="#0a0d14">
-<link rel="canonical" href="https://www.wreckship.me/globe/">
-<meta name="site-kind" content="software">
-<meta name="page-type" content="software">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..700&family=Funnel+Sans:wght@400..600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/assets/system.css">
-<link rel="stylesheet" href="/assets/assets/ui/cards.css">
-<link rel="stylesheet" href="/assets/assets/motion/motion.css">
-<link rel="stylesheet" href="/assets/assets/backgrounds/backgrounds.css">
-<link rel="stylesheet" href="/assets/assets/layout/layout.css">
-<link rel="stylesheet" href="/assets/assets/icons/icon.css">
-<style>
-:root {
-  --p-bg: #0a0d14; --p-surface: #131824; --p-ink: #e9edf3; --p-muted: #8891a1;
-  --p-accent: #5ab9fc; --p-accent-ink: #0a0d14; --p-action: #5ab9fc; --p-action-ink: #0a0d14;
-  --p-inv-bg: #e9edf3; --p-inv-surface: #d7dbe1; --p-inv-ink: #0a0d14; --p-inv-muted: #54575f;
-  --p-inv-accent: #0a0d14; --p-inv-accent-ink: #e9edf3; --p-inv-action: #0a0d14; --p-inv-action-ink: #e9edf3;
-  --font-display: "Funnel Display", system-ui, sans-serif;
-  --font-text: "Funnel Sans", system-ui, sans-serif;
-  --font-mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-  --display-weight: 400;
-  --display-tracking: -0.03em;
-  --display-tracking-xl: -0.04em;
-  --ly-scale: 0.98;
-}
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Wreckship Globe: Interactive 3D map of 5,566+ shipwrecks &amp; maritime incidents</title>
+  <meta name="description" content="Interactive 3D globe mapping 5,566+ shipwrecks and maritime disasters (1742–2026) for researchers &amp; developers. Filter military, passenger, submarine, cargo, and environmental incidents worldwide.">
+  <meta name="keywords" content="Wreckship, maritime disaster data, interactive 3D shipwreck globe, shipwrecks map, naval history, EMODnet shipwrecks, maritime incidents API, GeoJSON shipwrecks">
+  <link rel="canonical" href="https://www.wreckship.me/globe/">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Wreckship">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://www.wreckship.me/globe/">
+  <meta property="og:title" content="Wreckship Globe: Maritime disaster data for researchers &amp; developers">
+  <meta property="og:description" content="Interactive 3D globe mapping 5,566+ shipwrecks and major maritime incidents worldwide. Search by vessel, year, or category.">
+  <meta property="og:image" content="https://www.wreckship.me/assets/social/og-default.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Wreckship — interactive 3D shipwreck globe and historical catalogue">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Wreckship Globe: Maritime disaster data for researchers &amp; developers">
+  <meta name="twitter:description" content="Interactive 3D globe mapping 5,566+ shipwrecks and major maritime incidents worldwide.">
+  <meta name="twitter:image" content="https://www.wreckship.me/assets/social/og-default.png">
+  <link rel="icon" href="/assets/icons/mark-initial.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#0a0d14">
+  <meta name="site-kind" content="software">
+  <meta name="page-type" content="software">
 
-/* Original globe CSS variables for category colors */
-:root {
-  --military: #e8734a;
-  --ferry: #2dd4bf;
-  --submarine: #a78bfa;
-  --cargo: #e3b23c;
-  --enviro: #c98b4a;
-  --submersible: #7c5cbf;
-  --other: #6b9080;
-  --bg: #0a0d14;
-  --panel-bg: rgba(19, 24, 36, 0.85);
-  --panel-border: rgba(233, 237, 243, 0.1);
-  --text: #e9edf3;
-  --accent: #5ab9fc;
-  --bg-deep: #05080f;
-  --panel: #0b1520e6;
-  --panel-solid: #0d1826;
-  --line: rgba(125, 167, 201, 0.14);
-  --line-bright: rgba(45, 212, 191, 0.35);
-  --text-dim: #8891a1;
-  --text-faint: #54575f;
-}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "Wreckship",
+        "url": "https://www.wreckship.me/",
+        "description": "Maritime disaster data and interactive 3D globe mapping major shipwrecks worldwide."
+      },
+      {
+        "@type": "WebApplication",
+        "name": "Wreckship Interactive 3D Globe",
+        "url": "https://www.wreckship.me/globe/",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Any",
+        "description": "Explore 5,566+ documented shipwrecks and major maritime incidents on an interactive 3D WebGL globe."
+      }
+    ]
+  }
+  </script>
 
-/* Full-screen globe container */
-#globe-app-frame {
-  position: fixed;
-  inset: 0;
-  width: 100vw;
-  height: 100vh;
-  z-index: 1;
-  background: #0a0d14;
-}
-#globeCanvas {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
+  <!-- Google Consent Mode v2 Default Initialization -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    (function () {
+      var defaultConsent = {
+        'analytics_storage': 'denied',
+        'ad_storage': 'denied',
+        'ad_user_data': 'denied',
+        'ad_personalization': 'denied',
+        'wait_for_update': 500
+      };
+      try {
+        var stored = localStorage.getItem('wreckship_cookie_consent');
+        if (stored) {
+          var parsed = JSON.parse(stored);
+          if (parsed && typeof parsed === 'object') {
+            defaultConsent = parsed;
+          }
+        }
+      } catch (e) { }
+      gtag('consent', 'default', defaultConsent);
+    })();
+  </script>
+  <script defer src="/cookie-consent.js"></script>
+  <script defer src="/analytics.js"></script>
 
-/* Header overlay on globe */
-.globe-header {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 100;
-  pointer-events: none;
-}
-.globe-header .nav__bar {
-  pointer-events: auto;
-  background: linear-gradient(180deg, rgba(10,13,20,0.95) 0%, rgba(10,13,20,0.7) 60%, transparent 100%);
-  padding: 12px 24px;
-}
-.globe-header .nav__logo { pointer-events: auto; }
-.globe-header .nav__links { pointer-events: auto; }
-.globe-header .nav__actions { pointer-events: auto; }
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..700&family=Funnel+Sans:wght@400..600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preload" as="script" href="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" crossorigin="anonymous" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu">
 
-/* Footer overlay on globe */
-.globe-footer {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  z-index: 100;
-  pointer-events: none;
-  background: linear-gradient(0deg, rgba(10,13,20,0.95) 0%, rgba(10,13,20,0.7) 60%, transparent 100%);
-  padding: 24px;
-}
-.globe-footer .footer__legal { pointer-events: auto; text-align: center; }
-.globe-footer .footer__credits { pointer-events: auto; text-align: center; margin-top: 8px; font-size: 12px; color: var(--p-muted); }
+  <!-- Homepage design-taste-frontend stylesheet system -->
+  <link rel="stylesheet" href="/assets/assets/system.css">
+  <link rel="stylesheet" href="/assets/assets/ui/cards.css">
+  <link rel="stylesheet" href="/assets/assets/motion/motion.css">
+  <link rel="stylesheet" href="/assets/assets/backgrounds/backgrounds.css">
+  <link rel="stylesheet" href="/assets/assets/layout/layout.css">
+  <link rel="stylesheet" href="/assets/assets/icons/icon.css">
 
-/* Sidebar for full globe - positioned over globe */
-.globe-sidebar {
-  position: fixed;
-  top: 80px;
-  left: 24px;
-  bottom: 100px;
-  width: 380px;
-  max-height: calc(100vh - 180px);
-  z-index: 50;
-  background: var(--p-surface);
-  border: 1px solid var(--p-line);
-  border-radius: var(--r-lg);
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  box-shadow: 0 20px 60px rgba(0,0,0,0.4);
-}
-.globe-sidebar.collapsed {
-  width: 60px;
-}
-.globe-sidebar .sb-inner {
-  flex: 1;
-  overflow: auto;
-  padding: 16px;
-}
-.globe-sidebar.collapsed .sb-inner > *:not(.sidebar-toggle) { display: none; }
+  <style>
+    :root {
+      --p-bg: #0a0d14; --p-surface: #131824; --p-ink: #e9edf3; --p-muted: #8891a1;
+      --p-accent: #5ab9fc; --p-accent-ink: #0a0d14; --p-action: #5ab9fc; --p-action-ink: #0a0d14;
+      --p-inv-bg: #e9edf3; --p-inv-surface: #d7dbe1; --p-inv-ink: #0a0d14; --p-inv-muted: #54575f;
+      --p-inv-accent: #0a0d14; --p-inv-accent-ink: #e9edf3; --p-inv-action: #0a0d14; --p-inv-action-ink: #e9edf3;
+      --font-display: "Funnel Display", system-ui, sans-serif;
+      --font-text: "Funnel Sans", system-ui, sans-serif;
+      --font-body: "Funnel Sans", system-ui, sans-serif;
+      --font-mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+      --display-weight: 400;
+      --display-tracking: -0.03em;
+      --display-tracking-xl: -0.04em;
+      --ly-scale: 0.98;
 
-/* Detail panel on right */
-.globe-detail {
-  position: fixed;
-  top: 80px;
-  right: 24px;
-  bottom: 100px;
-  width: 420px;
-  max-height: calc(100vh - 180px);
-  z-index: 50;
-  background: var(--p-surface);
-  border: 1px solid var(--p-line);
-  border-radius: var(--r-lg);
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  box-shadow: 0 20px 60px rgba(0,0,0,0.4);
-  transform: translateX(100%);
-  transition: transform 0.3s ease;
-}
-.globe-detail.open { transform: translateX(0); }
-.globe-detail .dhead { padding: 16px; border-bottom: 1px solid var(--p-line); display: flex; justify-content: space-between; align-items: flex-start; }
-.globe-detail .dclose { background: none; border: none; color: var(--p-muted); cursor: pointer; padding: 4px; }
-.globe-detail .dclose:hover { color: var(--p-ink); }
-.globe-detail .dbody { flex: 1; overflow: auto; padding: 16px; }
+      /* Vessel category marker colors from the original globe */
+      --military: #e8734a;
+      --ferry: #2dd4bf;
+      --submarine: #a78bfa;
+      --cargo: #e3b23c;
+      --enviro: #c98b4a;
+      --submersible: #7c5cbf;
+      --other: #6b9080;
+    }
 
-/* Legend */
-.globe-legend {
-  position: fixed;
-  bottom: 120px;
-  left: 24px;
-  z-index: 50;
-  background: var(--p-surface);
-  border: 1px solid var(--p-line);
-  border-radius: var(--r-lg);
-  padding: 12px 16px;
-  box-shadow: 0 10px 40px rgba(0,0,0,0.3);
-  max-width: 280px;
-}
-.globe-legend h4 { font-size: 12px; font-weight: 600; color: var(--p-muted); margin: 0 0 8px; text-transform: uppercase; letter-spacing: 0.05em; }
-.globe-legend .li { display: flex; align-items: center; gap: 8px; padding: 4px 0; font-size: 13px; color: var(--p-ink); }
-.globe-legend .sw { width: 14px; height: 14px; border-radius: 3px; flex-shrink: 0; }
+    /* Keep header above globe HUD */
+    header.nav {
+      z-index: 60;
+    }
 
-/* Controls */
-.globe-controls {
-  position: fixed;
-  bottom: 120px;
-  right: 24px;
-  z-index: 50;
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-}
-.globe-controls .btn { padding: 10px 16px; font-size: 13px; }
+    /* Live Logged/Shown counters inside homepage header */
+    .globe-nav-stats {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-family: var(--font-mono);
+      margin-right: 4px;
+    }
 
-/* Timeline scrubber */
-.globe-timeline {
-  position: fixed;
-  bottom: 24px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 50;
-  width: 60%;
-  max-width: 800px;
-  background: var(--p-surface);
-  border: 1px solid var(--p-line);
-  border-radius: var(--r-lg);
-  padding: 16px;
-  box-shadow: 0 10px 40px rgba(0,0,0,0.3);
-}
-.globe-timeline .tl-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-.globe-timeline .tl-head h4 { font-size: 12px; font-weight: 600; color: var(--p-muted); text-transform: uppercase; letter-spacing: 0.05em; }
-.globe-timeline .tl-year { font-family: var(--font-mono); font-size: 18px; font-weight: 600; color: var(--p-accent); }
-.globe-timeline input[type="range"] { width: 100%; accent-color: var(--p-accent); }
+    .globe-nav-stats .stat {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      line-height: 1.1;
+    }
 
-/* Cluster picker */
-.globe-cluster {
-  position: fixed;
-  z-index: 100;
-  background: var(--p-surface);
-  border: 1px solid var(--p-line);
-  border-radius: var(--r-lg);
-  padding: 12px;
-  min-width: 220px;
-  max-width: 320px;
-  box-shadow: 0 10px 40px rgba(0,0,0,0.4);
-  display: none;
-}
-.globe-cluster.open { display: block; }
-.globe-cluster .cp-head { font-weight: 600; margin-bottom: 8px; color: var(--p-ink); }
-.globe-cluster .cp-item { display: block; width: 100%; text-align: left; padding: 8px 12px; background: none; border: none; color: var(--p-ink); border-radius: var(--r-sm); cursor: pointer; font-family: var(--font-text); font-size: 14px; }
-.globe-cluster .cp-item:hover { background: var(--p-bg); }
+    .globe-nav-stats .stat .n {
+      font-size: 17px;
+      font-weight: 500;
+      color: var(--p-accent);
+      font-variant-numeric: tabular-nums;
+    }
 
-/* On This Day */
-#onThisDay {
-  cursor: pointer;
-  transition: background-color 0.2s ease, transform 0.2s ease;
-}
-#onThisDay:hover {
-  background-color: rgba(255, 255, 255, 0.1) !important;
-  transform: translateY(-1px);
-}
+    .globe-nav-stats .stat .l {
+      font-size: 9.5px;
+      color: var(--p-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-top: 2px;
+    }
 
-/* Mobile adjustments */
-@media (max-width: 1024px) {
-  .globe-sidebar { left: 12px; right: 12px; width: auto; bottom: 120px; top: auto; max-height: 40vh; }
-  .globe-detail { left: 12px; right: 12px; width: auto; top: auto; bottom: 120px; max-height: 50vh; transform: translateY(100%); }
-  .globe-detail.open { transform: translateY(0); }
-  .globe-legend { left: 12px; right: 12px; max-width: none; bottom: 120px; }
-  .globe-controls { left: 12px; right: 12px; justify-content: center; bottom: 120px; }
-  .globe-timeline { left: 12px; right: 12px; width: auto; max-width: none; bottom: 120px; transform: none; }
-}
+    #headerNavContainer {
+      display: flex;
+      align-items: center;
+      min-width: 0;
+    }
 
-@media (max-width: 639px) {
-  .globe-header .nav__links { display: none; }
-  .globe-sidebar { bottom: 100px; max-height: 35vh; }
-  .globe-detail { max-height: 45vh; }
-}
+    /* Scrollbar styling inside globe panels */
+    #app ::-webkit-scrollbar,
+    #clusterPicker::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
 
-/* Search dropdown */
-.search-dropdown {
-  position: absolute;
-  top: 100%;
-  left: 0;
-  right: 0;
-  background: var(--p-surface);
-  border: 1px solid var(--p-line);
-  border-radius: var(--r-md);
-  margin-top: 4px;
-  max-height: 300px;
-  overflow: auto;
-  z-index: 10;
-  display: none;
-}
-.search-dropdown.open { display: block; }
-.search-dropdown .search-result {
-  padding: 10px 12px;
-  cursor: pointer;
-  border-bottom: 1px solid var(--p-line);
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-.search-dropdown .search-result:hover { background: var(--p-bg); }
-.search-dropdown .search-result:last-child { border-bottom: none; }
+    #app ::-webkit-scrollbar-track,
+    #clusterPicker::-webkit-scrollbar-track {
+      background: transparent;
+    }
 
-/* Incident row styles */
-.incident-item {
-  display: flex; align-items: flex-start; gap: 10px; padding: 10px;
-  background: transparent;
-  border: 1px solid var(--p-line);
-  border-radius: var(--r-md); color: var(--p-ink);
-  width: 100%; text-align: left; cursor: pointer;
-  font-family: var(--font-text); font-size: 13px; line-height: 1.4;
-  transition: all 0.15s;
-}
-.incident-item:hover { background: var(--p-bg); }
-.incident-item.selected {
-  background: var(--p-accent);
-  border-color: var(--p-accent);
-  color: var(--p-accent-ink);
-}
-.incident-item .color-swatch {
-  width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; margin-top: 3px;
-}
-</style>
-<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
-<script src="/assets/assets/backgrounds/backgrounds.js"></script>
-<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+    #app ::-webkit-scrollbar-thumb,
+    #clusterPicker::-webkit-scrollbar-thumb {
+      background: rgba(136, 145, 161, 0.24);
+      border-radius: 4px;
+    }
+
+    #app ::-webkit-scrollbar-thumb:hover,
+    #clusterPicker::-webkit-scrollbar-thumb:hover {
+      background: rgba(90, 185, 252, 0.45);
+    }
+
+    /* ---------- 100vh Globe Stage ---------- */
+    #app {
+      --globe-bg: #0a0d14;
+      --globe-deep: #05080f;
+      --panel: rgba(19, 24, 36, 0.88);
+      --panel-solid: #131824;
+      --panel-border: rgba(233, 237, 243, 0.11);
+      --globe-line: rgba(233, 237, 243, 0.11);
+      --line-bright: rgba(90, 185, 252, 0.45);
+      --globe-text: #e9edf3;
+      --text-dim: #8891a1;
+      --text-faint: #5e6778;
+
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      min-height: 640px;
+      overflow: hidden;
+      background: radial-gradient(ellipse at 58% 52%, #0f1a2b 0%, #0a0d14 68%, #05080f 100%);
+      color: var(--globe-text);
+      font-family: var(--font-text);
+      border-bottom: 1px solid var(--globe-line);
+    }
+
+    #globeCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      max-width: none;
+      display: block;
+      cursor: grab;
+    }
+
+    #globeCanvas.dragging {
+      cursor: grabbing;
+    }
+
+    .seo-intro {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    noscript .seo-intro {
+      position: static;
+      width: auto;
+      height: auto;
+      margin: 92px 24px 16px;
+      clip: auto;
+      white-space: normal;
+      overflow: visible;
+      background: #131824;
+      color: #e9edf3;
+      padding: 16px;
+      border: 1px solid rgba(233, 237, 243, 0.12);
+      border-radius: var(--r-md);
+      max-width: 40rem;
+      z-index: 5;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .sonar::before {
+        animation: none;
+      }
+    }
+
+    /* ---------- loading ---------- */
+    #loader {
+      position: absolute;
+      inset: 0;
+      background: var(--globe-deep);
+      z-index: 45;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      transition: opacity .5s ease;
+    }
+
+    #loader.hide {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .sonar {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      border: 2px solid var(--line-bright);
+      position: relative;
+    }
+
+    .sonar::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 2px solid var(--p-accent);
+      animation: ping 1.6s ease-out infinite;
+    }
+
+    .sonar::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 6px;
+      height: 6px;
+      margin: -3px;
+      background: var(--p-accent);
+      border-radius: 50%;
+      box-shadow: 0 0 12px var(--p-accent);
+    }
+
+    @keyframes ping {
+      0% {
+        transform: scale(.3);
+        opacity: 1;
+      }
+      100% {
+        transform: scale(2.2);
+        opacity: 0;
+      }
+    }
+
+    #loaderText {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: .15em;
+      color: var(--text-dim);
+      text-transform: uppercase;
+    }
+
+    /* Mobile floating sidebar launcher */
+    #menuBtn {
+      display: none;
+      position: absolute;
+      top: calc(var(--nav) + 12px);
+      left: 14px;
+      z-index: 38;
+      pointer-events: auto;
+      background: var(--panel);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--globe-line);
+      color: var(--globe-text);
+      height: 38px;
+      padding: 0 12px;
+      gap: 8px;
+      border-radius: var(--r-btn);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    /* ---------- sidebar ---------- */
+    #sidebar {
+      position: absolute;
+      top: var(--nav);
+      left: 0;
+      bottom: 0;
+      width: 344px;
+      z-index: 30;
+      background: var(--panel);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-right: 1px solid var(--globe-line);
+      display: flex;
+      flex-direction: column;
+      padding-top: 16px;
+      transition: transform .35s cubic-bezier(.19, 1, .22, 1), width .35s cubic-bezier(.19, 1, .22, 1);
+    }
+
+    #sidebar.collapsed {
+      width: 0;
+      overflow: hidden;
+      border-right: none;
+    }
+
+    #sidebar .sb-inner {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      padding: 0 18px 14px;
+      min-width: 308px;
+    }
+
+    #sidebarToggle {
+      position: absolute;
+      top: calc(var(--nav) + 18px);
+      left: 344px;
+      z-index: 31;
+      width: 24px;
+      height: 48px;
+      background: var(--panel-solid);
+      border: 1px solid var(--globe-line);
+      border-left: none;
+      color: var(--text-dim);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 0 var(--r-sm) var(--r-sm) 0;
+      font-size: 14px;
+      transition: left .35s cubic-bezier(.19, 1, .22, 1), background .2s, color .2s;
+    }
+
+    #sidebarToggle:hover {
+      background: var(--panel);
+      color: var(--p-accent);
+      border-color: var(--line-bright);
+    }
+
+    #sidebarToggle.collapsed {
+      left: 0;
+    }
+
+    .searchRow {
+      position: relative !important;
+      margin-bottom: 14px;
+    }
+
+    .searchRow input {
+      width: 100%;
+      background: var(--globe-bg);
+      border: 1px solid var(--globe-line);
+      color: var(--globe-text);
+      font-family: var(--font-text);
+      font-size: 13.5px;
+      padding: 10px 12px 10px 34px;
+      border-radius: var(--r-md);
+      outline: none;
+      transition: border-color .15s ease;
+    }
+
+    .searchRow input:focus {
+      border-color: var(--p-accent);
+    }
+
+    .searchRow input::placeholder {
+      color: var(--text-dim);
+    }
+
+    .searchRow svg {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 14px;
+      height: 14px;
+      stroke: var(--text-dim);
+      pointer-events: none;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .chip {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      padding: 6px 10px;
+      border-radius: var(--r-sm);
+      border: 1px solid var(--globe-line);
+      color: var(--text-dim);
+      cursor: pointer;
+      background: transparent;
+      transition: all .15s ease;
+      user-select: none;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .chip .sw {
+      width: 7px;
+      height: 7px;
+      transform: rotate(45deg);
+      flex-shrink: 0;
+    }
+
+    .chip:hover {
+      border-color: var(--line-bright);
+      color: var(--globe-text);
+    }
+
+    .chip.active {
+      background: var(--globe-bg);
+      border-color: currentColor;
+      color: var(--globe-text);
+    }
+
+    .yearRow {
+      margin-bottom: 14px;
+      padding: 12px;
+      background: var(--globe-bg);
+      border: 1px solid var(--globe-line);
+      border-radius: var(--r-md);
+    }
+
+    .yearRow .yl {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--p-accent);
+      margin-bottom: 8px;
+      letter-spacing: .05em;
+    }
+
+    .yearRow .yl span:last-child {
+      color: var(--text-dim);
+    }
+
+    .sliders {
+      position: relative;
+      height: 26px;
+    }
+
+    .sliders input[type=range] {
+      position: absolute;
+      top: 8px;
+      left: 0;
+      width: 100%;
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      pointer-events: none;
+      margin: 0;
+    }
+
+    .sliders input[type=range]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      pointer-events: auto;
+      width: 14px;
+      height: 14px;
+      background: var(--p-accent);
+      border: 2px solid #0a0d14;
+      cursor: pointer;
+      box-shadow: 0 0 8px rgba(90, 185, 252, .6);
+      margin-top: -5px;
+      transform: rotate(45deg);
+    }
+
+    .sliders input[type=range]::-moz-range-thumb {
+      pointer-events: auto;
+      width: 14px;
+      height: 14px;
+      background: var(--p-accent);
+      border: 2px solid #0a0d14;
+      cursor: pointer;
+      transform: rotate(45deg);
+    }
+
+    .sliders input[type=range]::-webkit-slider-runnable-track {
+      height: 4px;
+      background: transparent;
+    }
+
+    .sliders .track {
+      position: absolute;
+      top: 11px;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: #1a2232;
+      border-radius: 2px;
+    }
+
+    .sliders .trackFill {
+      position: absolute;
+      top: 11px;
+      height: 4px;
+      background: var(--p-accent);
+      border-radius: 2px;
+      opacity: .65;
+    }
+
+    .listHead {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .listHead h3 {
+      font-family: var(--font-display);
+      font-size: 13px;
+      line-height: 1.2;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      font-weight: 500;
+    }
+
+    .listHead span {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-faint);
+    }
+
+    #incidentList {
+      flex: 1;
+      overflow-y: auto;
+      position: relative;
+      padding-right: 2px;
+    }
+
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 8px;
+      border-radius: var(--r-sm);
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background .12s ease, border-color .12s ease;
+    }
+
+    .row:hover {
+      background: var(--globe-bg);
+    }
+
+    .row.selected {
+      background: var(--globe-bg);
+      border-color: var(--p-accent);
+    }
+
+    .row .sw {
+      width: 8px;
+      height: 8px;
+      transform: rotate(45deg);
+      flex-shrink: 0;
+    }
+
+    .row .rt {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .row .rt .nm {
+      font-size: 13px;
+      color: var(--globe-text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .row .rt .yr {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--text-dim);
+    }
+
+    .empty {
+      padding: 24px 6px;
+      color: var(--text-dim);
+      font-size: 12.5px;
+      text-align: center;
+      font-family: var(--font-mono);
+    }
+
+    /* ---------- legend ---------- */
+    #legend {
+      position: absolute;
+      bottom: 18px;
+      left: 362px;
+      z-index: 25;
+      display: flex;
+      gap: 14px;
+      background: var(--panel);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--globe-line);
+      padding: 9px 14px;
+      border-radius: var(--r-md);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-dim);
+      transition: left .35s cubic-bezier(.19, 1, .22, 1);
+    }
+
+    #legend.sb-collapsed {
+      left: 18px;
+    }
+
+    #legend .li {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    #legend .sw {
+      width: 13px;
+      height: 13px;
+      flex-shrink: 0;
+    }
+
+    /* ---------- controls (rotate / zoom) ---------- */
+    #controls {
+      position: absolute;
+      bottom: 18px;
+      right: 18px;
+      z-index: 25;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: flex-end;
+    }
+
+    #controls button {
+      width: 38px;
+      height: 38px;
+      background: var(--panel);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--globe-line);
+      color: var(--globe-text);
+      border-radius: var(--r-md);
+      font-size: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all .15s ease;
+    }
+
+    #controls button.wide {
+      width: auto;
+      padding: 0 14px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 500;
+    }
+
+    #controls button:hover {
+      border-color: var(--line-bright);
+      color: var(--p-accent);
+    }
+
+    #controls button.on {
+      color: var(--p-accent);
+      border-color: var(--line-bright);
+    }
+
+    /* ---------- detail panel ---------- */
+    #detail {
+      position: absolute;
+      top: var(--nav);
+      right: 0;
+      bottom: 0;
+      width: 410px;
+      z-index: 35;
+      background: var(--panel);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-left: 1px solid var(--globe-line);
+      transform: translateX(100%);
+      transition: transform .4s cubic-bezier(.19, 1, .22, 1);
+      overflow-y: auto;
+    }
+
+    #detail.open {
+      transform: translateX(0);
+    }
+
+    #detail .dclose {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 30px;
+      height: 30px;
+      background: var(--globe-bg);
+      border: 1px solid var(--globe-line);
+      color: var(--text-dim);
+      cursor: pointer;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+      transform: rotate(45deg);
+      border-radius: 3px;
+      transition: color .15s ease, border-color .15s ease;
+    }
+
+    #detail .dclose span {
+      transform: rotate(-45deg);
+    }
+
+    #detail .dclose:hover {
+      color: var(--globe-text);
+      border-color: var(--line-bright);
+    }
+
+    #detail .dhead {
+      padding: 26px 26px 20px;
+      border-bottom: 1px solid var(--globe-line);
+      padding-right: 56px;
+    }
+
+    #detail .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      padding: 4px 10px;
+      border-radius: var(--r-sm);
+      border: 1px solid currentColor;
+      margin-bottom: 12px;
+    }
+
+    #detail .badge .sw {
+      width: 6px;
+      height: 6px;
+      background: currentColor;
+      transform: rotate(45deg);
+    }
+
+    #detail h2 {
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 500;
+      line-height: 1.15;
+      margin-bottom: 6px;
+      color: var(--globe-text);
+    }
+
+    #detail .sub {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-dim);
+    }
+
+    #detail .dbody {
+      padding: 22px 26px 40px;
+    }
+
+    #detail .grid2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    #detail .cell {
+      background: var(--globe-bg);
+      border: 1px solid var(--globe-line);
+      border-radius: var(--r-md);
+      padding: 11px 13px;
+    }
+
+    #detail .cell .k {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: .09em;
+      color: var(--text-dim);
+      margin-bottom: 5px;
+    }
+
+    #detail .cell .v {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--globe-text);
+    }
+
+    #detail .desc {
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: var(--globe-text);
+      margin-bottom: 20px;
+    }
+
+    #detail .srcSection {
+      border-top: 1px solid var(--globe-line);
+      padding-top: 16px;
+    }
+
+    #detail .srcSection h4 {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      color: var(--text-dim);
+      margin-bottom: 10px;
+    }
+
+    #detail .srcLink {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--p-accent);
+      text-decoration: none;
+      margin-bottom: 8px;
+      line-height: 1.45;
+      word-break: break-word;
+      padding: 8px 10px;
+      background: var(--globe-bg);
+      border: 1px solid var(--globe-line);
+      border-radius: var(--r-sm);
+      transition: border-color .15s ease, background .15s ease;
+    }
+
+    #detail .srcLink:hover {
+      border-color: var(--p-accent);
+      background: rgba(90, 185, 252, 0.08);
+    }
+
+    #detail .srcLink--wreckship {
+      border-left: 3px solid var(--p-accent);
+      color: var(--globe-text);
+      font-weight: 500;
+    }
+
+    #detail .srcLink--wreckship .srcDomain {
+      display: block;
+      font-size: 10.5px;
+      color: var(--p-accent);
+      margin-top: 2px;
+      font-weight: 400;
+    }
+
+    #detail .precision {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-dim);
+      margin-top: 14px;
+      line-height: 1.6;
+    }
+
+    #overlay {
+      position: absolute;
+      top: var(--nav);
+      left: 344px;
+      right: 0;
+      bottom: 0;
+      background: rgba(5, 8, 15, .38);
+      z-index: 20;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .3s ease, left .35s cubic-bezier(.19, 1, .22, 1);
+    }
+
+    #sidebar.collapsed ~ #overlay {
+      left: 0;
+    }
+
+    #overlay.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    #hint {
+      position: absolute;
+      bottom: 80px;
+      left: calc(172px + 50%);
+      transform: translateX(-50%);
+      z-index: 15;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-dim);
+      opacity: 0.72;
+      letter-spacing: .03em;
+      pointer-events: none;
+      text-align: center;
+      white-space: nowrap;
+      transition: left .35s cubic-bezier(.19, 1, .22, 1);
+    }
+
+    #sidebar.collapsed ~ #hint {
+      left: 50%;
+    }
+
+    /* Sidebar quick footer bar */
+    .footer-links-bar {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--globe-line);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 5px 8px;
+      font-size: 11.5px;
+      font-family: var(--font-text);
+      color: var(--text-dim);
+      text-align: center;
+    }
+
+    .footer-links-bar a {
+      color: var(--text-dim);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    .footer-links-bar a:hover,
+    .footer-links-bar a:focus-visible {
+      color: var(--p-accent);
+      text-decoration: underline;
+    }
+
+    .footer-links-bar .sep {
+      color: var(--text-faint);
+      user-select: none;
+    }
+
+    /* tooltip */
+    #tooltip {
+      position: fixed;
+      z-index: 75;
+      pointer-events: none;
+      background: #131824;
+      border: 1px solid rgba(90, 185, 252, 0.5);
+      padding: 6px 10px;
+      border-radius: var(--r-sm);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #e9edf3;
+      white-space: nowrap;
+      opacity: 0;
+      transition: opacity .15s ease;
+      transform: translate(-50%, -100%) translateY(-10px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    #tooltip.show {
+      opacity: 1;
+    }
+
+    #tooltip .tt-name {
+      font-weight: 500;
+      margin-bottom: 2px;
+    }
+
+    #tooltip .tt-year {
+      color: #8891a1;
+      font-size: 10px;
+    }
+
+    /* multi-wreck picker for overlapping / stacked markers */
+    #clusterPicker {
+      position: fixed;
+      z-index: 80;
+      min-width: 220px;
+      max-width: min(320px, 86vw);
+      max-height: min(420px, 70vh);
+      overflow: auto;
+      background: #131824;
+      border: 1px solid rgba(90, 185, 252, 0.5);
+      border-radius: var(--r-md);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+      padding: 8px 0;
+      display: none;
+    }
+
+    #clusterPicker.open {
+      display: block;
+    }
+
+    #clusterPicker .cp-head {
+      padding: 4px 12px 8px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #8891a1;
+      border-bottom: 1px solid rgba(233, 237, 243, 0.11);
+      margin-bottom: 4px;
+    }
+
+    #clusterPicker button.cp-item {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 0;
+      color: #e9edf3;
+      font-family: var(--font-text);
+      font-size: 13px;
+      padding: 8px 12px;
+      cursor: pointer;
+    }
+
+    #clusterPicker button.cp-item:hover,
+    #clusterPicker button.cp-item:focus-visible {
+      background: rgba(90, 185, 252, 0.14);
+      outline: none;
+    }
+
+    #clusterPicker .cp-name {
+      font-weight: 600;
+      display: block;
+    }
+
+    #clusterPicker .cp-meta {
+      display: block;
+      margin-top: 2px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: #8891a1;
+    }
+
+    /* timeline scrubber */
+    #timelineBottom {
+      position: absolute;
+      bottom: 18px;
+      right: 84px;
+      width: 38%;
+      max-width: 440px;
+      min-width: 280px;
+      background: var(--panel);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--globe-line);
+      padding: 10px 18px;
+      border-radius: 999px;
+      z-index: 24;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    #tlValue {
+      font-family: var(--font-mono);
+      color: var(--p-accent);
+      font-size: 15px;
+      font-weight: 500;
+      min-width: 82px;
+      text-align: center;
+    }
+
+    #tlScrubber {
+      flex: 1;
+      cursor: pointer;
+      accent-color: var(--p-accent);
+    }
+
+    #tlReset {
+      background: transparent;
+      border: 1px solid var(--line-bright);
+      color: var(--globe-text);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-family: var(--font-mono);
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+      white-space: nowrap;
+    }
+
+    #tlReset:hover {
+      background: rgba(90, 185, 252, 0.14);
+      border-color: var(--p-accent);
+    }
+
+    /* Instant Search Dropdown Box */
+    .search-dropdown {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      right: 0;
+      background: var(--panel-solid);
+      border: 1px solid var(--line-bright);
+      border-radius: var(--r-md);
+      max-height: 260px;
+      overflow-y: auto;
+      z-index: 200;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.7);
+      display: none;
+      backdrop-filter: blur(12px);
+    }
+
+    .search-dropdown.open {
+      display: block;
+    }
+
+    .search-drop-item {
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      cursor: pointer;
+      border-bottom: 1px solid var(--globe-line);
+      transition: background 0.15s ease;
+    }
+
+    .search-drop-item:last-child {
+      border-bottom: none;
+    }
+
+    .search-drop-item:hover,
+    .search-drop-item.selected {
+      background: rgba(90, 185, 252, 0.16);
+    }
+
+    .search-drop-name {
+      font-weight: 500;
+      font-size: 13.5px;
+      color: var(--globe-text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .search-drop-meta {
+      font-size: 11.5px;
+      font-family: var(--font-mono);
+      color: var(--text-dim);
+    }
+
+    .search-drop-badge {
+      font-size: 10px;
+      font-family: var(--font-mono);
+      padding: 2px 6px;
+      border-radius: var(--r-sm);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    /* On This Day & Tour HUD */
+    #onThisDay {
+      cursor: pointer;
+      border: 1px solid var(--globe-line);
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    #onThisDay:hover {
+      background-color: rgba(90, 185, 252, 0.08) !important;
+      border-color: var(--line-bright);
+      transform: translateY(-1px);
+    }
+
+    #tourControls {
+      position: fixed;
+      top: calc(var(--nav) + 16px);
+      left: 50%;
+      transform: translate(-50%, -20px);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(19, 24, 36, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(90, 185, 252, 0.4);
+      border-radius: 999px;
+      padding: 8px 16px;
+      z-index: 85;
+      color: #e9edf3;
+      font-family: var(--font-text);
+      font-size: 13.5px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.19, 1, 0.22, 1);
+    }
+
+    #tourControls.show {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translate(-50%, 0);
+    }
+
+    .tour-btn {
+      background: none;
+      border: none;
+      color: #8891a1;
+      cursor: pointer;
+      font-size: 14px;
+      padding: 4px 8px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: color 0.2s, background-color 0.2s;
+    }
+
+    .tour-btn:hover {
+      color: #e9edf3;
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .tour-btn.exit-btn {
+      color: var(--p-accent);
+    }
+
+    .tour-btn.exit-btn:hover {
+      color: #ff6b6b;
+      background-color: rgba(255, 107, 107, 0.15);
+    }
+
+    #tourText {
+      font-weight: 500;
+      border-right: 1px solid rgba(233, 237, 243, 0.14);
+      padding-right: 12px;
+      margin-right: 4px;
+    }
+
+    @media (max-width: 1180px) {
+      #legend {
+        display: none;
+      }
+    }
+
+    @media (max-width: 880px) {
+      #sidebar {
+        transform: translateX(-100%);
+        width: 88vw;
+        max-width: 344px;
+        z-index: 50;
+      }
+
+      #sidebar.open {
+        transform: translateX(0);
+      }
+
+      #sidebarToggle {
+        display: none;
+      }
+
+      #menuBtn {
+        display: inline-flex;
+      }
+
+      #controls {
+        top: calc(var(--nav) + 12px);
+        bottom: auto;
+        right: 14px;
+      }
+
+      #timelineBottom {
+        bottom: 18px;
+        left: 50%;
+        right: auto;
+        transform: translateX(-50%);
+        width: 92%;
+        min-width: 0;
+        padding: 8px 14px;
+      }
+
+      #hint {
+        display: none;
+      }
+
+      #detail {
+        width: 100%;
+      }
+
+      #overlay {
+        left: 0;
+      }
+
+      #tourControls {
+        top: auto;
+        bottom: 78px;
+        font-size: 12.5px;
+        padding: 6px 12px;
+        gap: 8px;
+        max-width: 94vw;
+      }
+    }
+  </style>
+  <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+  <script src="/assets/assets/backgrounds/backgrounds.js"></script>
+  <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
 </head>
+
 <body>
-<!-- Header overlay -->
-<header class="globe-header nav">
-  <div class="wrap nav__bar">
-    <a class="skip-link" href="#top">Skip to content</a>
-    <a class="nav__logo" href="/"><span class="mark" data-mark="initial" aria-hidden="true"></span>Wreckship</a>
-    <nav class="nav__links" aria-label="Main">
-      <div class="nav__item">
-        <a class="nav__link" href="#product">Product <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        <div class="nav__menu">
-          <div class="wrap grid">
-            <div class="menu-col span-3">
-              <p class="t-label">Explore</p>
-              <a href="/globe/" class="active" aria-current="page">Globe<span>Interactive 3D map of all wrecks</span></a>
-              <a href="#product">Search<span>Filter by name, year, category</span></a>
-              <a href="#product">Categories<span>40 vessel types</span></a>
+  <!-- Exact Homepage Header (design-taste-frontend) + Live Logged/Shown Stats -->
+  <header class="nav">
+    <div class="wrap nav__bar">
+      <a class="skip-link" href="#sidebar">Skip to incident list</a>
+      <a class="nav__logo" href="/"><span class="mark" data-mark="initial" aria-hidden="true"></span>Wreckship</a>
+      <nav class="nav__links" aria-label="Main">
+        <div class="nav__item">
+          <a class="nav__link" href="/#product">Product <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <div class="nav__menu">
+            <div class="wrap grid">
+              <div class="menu-col span-3">
+                <p class="t-label">Explore</p>
+                <a href="/globe/" aria-current="page">Globe<span>Interactive 3D map of all wrecks</span></a>
+                <a href="/wrecks/">Notable Wrecks<span>Curated directory of major disasters</span></a>
+                <a href="/explore/">Collections<span>Wartime themes &amp; vessel categories</span></a>
+              </div>
+              <div class="menu-col span-3">
+                <p class="t-label">Developers</p>
+                <a href="/#product">API<span>REST, sub-100ms, GeoJSON</span></a>
+                <a href="/#product">Exports<span>JSON, CSV, KML, GPX</span></a>
+                <a href="/api/">Docs<span>OpenAPI spec &amp; examples</span></a>
+              </div>
+              <a class="menu-card span-3 start-10" href="/about/">
+                <div class="panel"><img class="frame__img" src="/assets/photos/maritime-researcher.jpg" alt="Researcher analyzing wreck data on screen" loading="lazy"></div>
+                <span class="t-card">About Wreckship</span>
+                <span class="t-small muted">Our mission &amp; team</span>
+              </a>
             </div>
-            <div class="menu-col span-3">
-              <p class="t-label">Developers</p>
-              <a href="#product">API<span>REST, sub-100ms, GeoJSON</span></a>
-              <a href="#product">Exports<span>JSON, CSV, KML, GPX</span></a>
-              <a href="#product">Docs<span>OpenAPI spec &amp; examples</span></a>
-            </div>
-            <a class="menu-card span-3 start-10" href="/about/">
-              <div class="panel"><img class="frame__img" src="/assets/photos/maritime-researcher.jpg" alt="Researcher analyzing wreck data on screen" loading="lazy"></div>
-              <span class="t-card">About Wreckship</span>
-              <span class="t-small muted">Our mission &amp; team</span>
-            </a>
           </div>
         </div>
-      </div>
-      <div class="nav__item"><a class="nav__link" href="#proof">Data</a></div>
-      <div class="nav__item"><a class="nav__link" href="/about/">About</a></div>
-    </nav>
-    <div class="nav__actions">
-      <a class="btn btn--primary" href="/">Back to home</a>
-    </div>
-    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
-  </div>
-</header>
-
-<!-- Full-screen globe canvas -->
-<div id="globe-app-frame" role="application" aria-label="Wreckship interactive 3D globe">
-  <canvas id="globeCanvas"></canvas>
-</div>
-
-<!-- Sidebar (left) -->
-<aside class="globe-sidebar" id="sidebar" aria-label="Wreck search and filters">
-  <div class="sb-inner">
-    <button class="sidebar-toggle btn btn--ghost" id="sidebarToggle" aria-label="Collapse sidebar" style="margin-bottom: 16px; align-self: flex-end;">⟨</button>
-    
-    <div class="searchRow" style="margin-bottom: 16px; position: relative;">
-      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 20px; height: 20px; color: var(--p-muted);"><circle cx="11" cy="11" r="7" /><path d="M21 21l-4.3-4.3" /></svg>
-      <input id="searchInput" type="text" placeholder="Search vessel or incident…" aria-label="Search vessel or incident" autocomplete="off" style="width: 100%; padding: 12px 12px 12px 44px; background: var(--p-bg); border: 1px solid var(--p-line); border-radius: var(--r-md); color: var(--p-ink); font-family: var(--font-text); font-size: 14px;">
-      <div id="searchDropdown" class="search-dropdown"></div>
-    </div>
-
-    <div id="onThisDay" style="padding: 12px; background: rgba(255,255,255,0.05); border-radius: var(--r-md); font-size: 13px; line-height: 1.5; color: var(--p-muted); margin-bottom: 16px;">
-      On this day: Loading...
-    </div>
-
-    <div class="filters" id="filterChips" style="margin-bottom: 16px;"></div>
-
-    <div class="yearRow" style="margin-bottom: 16px;">
-      <div class="yl" style="display: flex; justify-content: space-between; font-size: 12px; color: var(--p-muted); margin-bottom: 8px;">
-        <span id="yearFromLbl">1742</span>
-        <span id="yearToLbl">2024</span>
-      </div>
-      <div class="sliders" style="display: flex; gap: 12px; align-items: center;">
-        <input id="yearFrom" type="range" min="1742" max="2024" value="1742" style="flex: 1; accent-color: var(--p-accent);" aria-label="Start year">
-        <input id="yearTo" type="range" min="1742" max="2024" value="2024" style="flex: 1; accent-color: var(--p-accent);" aria-label="End year">
-      </div>
-    </div>
-
-    <div id="incidentList" style="max-height: 40vh; overflow: auto;"></div>
-  </div>
-</aside>
-
-<!-- Detail panel (right) -->
-<aside class="globe-detail" id="detail" aria-label="Wreck details">
-  <div class="dhead">
-    <div>
-      <h2 id="detailTitle" style="font-size: 18px; font-weight: 600; color: var(--p-ink); margin: 0;"></h2>
-      <div class="sub" id="detailSub" style="font-size: 13px; color: var(--p-muted); margin-top: 4px;"></div>
-    </div>
-    <button class="dclose" id="detailClose" aria-label="Close detail panel"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
-  </div>
-  <div class="dbody" id="detailBody">
-    <!-- Populated by JS -->
-  </div>
-</aside>
-
-<!-- Legend -->
-<div class="globe-legend" id="legend" aria-label="Category legend">
-  <h4>Vessel Categories</h4>
-  <div id="legendItems"></div>
-</div>
-
-<!-- Controls -->
-<div class="globe-controls" id="controls" aria-label="Globe controls">
-  <button class="btn btn--primary" id="autoRotateBtn" aria-pressed="true">Auto-rotate</button>
-  <button class="btn btn--secondary" id="zoomFitBtn">Zoom to fit</button>
-  <button class="btn btn--secondary" id="resetViewBtn">Reset view</button>
-</div>
-
-<!-- Timeline scrubber -->
-<div class="globe-timeline" id="timelineBottom" aria-label="Timeline scrubber">
-  <div class="tl-head">
-    <h4>Timeline</h4>
-    <span class="tl-year" id="timelineYear">1742</span>
-  </div>
-  <input type="range" id="timelineSlider" min="1742" max="2024" value="1742" aria-label="Year">
-</div>
-
-<!-- Cluster picker -->
-<div class="globe-cluster" id="clusterPicker" role="dialog" aria-label="Overlapping wrecks">
-  <div class="cp-head">Multiple wrecks here</div>
-  <div id="clusterItems"></div>
-</div>
-
-<!-- Footer overlay -->
-<footer class="globe-footer footer footer--dark">
-  <div class="wrap">
-    <div class="footer__legal"><span>&copy; 2026 Wreckship. San Francisco, SOMA.</span><span><a href="/privacy/">Privacy</a> &nbsp; <a href="/terms/">Terms</a> &nbsp; <a href="/cookies/">Cookies</a></span></div>
-    <div class="footer__credits">Globe: Three.js. Wreck photos: Wikipedia, Wikidata, public archives. Stand-in photos: Unsplash, Wikimedia.</div>
-  </div>
-</footer>
-
-<script type="module" src="/assets/assets/system.js"></script>
-<script type="module" src="/assets/assets/layout/layout.js"></script>
-
-<!-- Full Globe Application - Original full-featured version -->
-<script type="module">
-import * as THREE from 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.module.js';
-
-// ============================================
-// GLOBE APPLICATION STATE
-// ============================================
-const state = {
-  wrecks: [],
-  filtered: [],
-  shown: [],
-  selected: null,
-  hovered: null,
-  yearFrom: 1742,
-  yearTo: 2024,
-  categories: new Set(),
-  searchQuery: '',
-  autoRotate: true,
-  rotationSpeed: 0.0003,
-  clusterData: null,
-  onThisDayData: []
-};
-
-// Category mapping from original cls to display names
-const CLS_TO_LABEL = {
-  'military': 'Military',
-  'passenger_ferry': 'Passenger/Ferry',
-  'ferry': 'Passenger/Ferry',
-  'submarine': 'Submarine',
-  'submersible': 'Submersible',
-  'cargo_merchant': 'Cargo/Merchant',
-  'cargo': 'Cargo/Merchant',
-  'environmental': 'Environmental',
-  'enviro': 'Environmental',
-  'other_maritime_incident': 'Other Incident',
-  'unknown': 'Unknown'
-};
-
-// Category colors (matching original)
-const CATEGORY_COLORS = {
-  'Military': '#e8734a',
-  'Passenger/Ferry': '#2dd4bf',
-  'Cargo/Merchant': '#e3b23c',
-  'Submarine': '#a78bfa',
-  'Submersible': '#7c5cbf',
-  'Environmental': '#c98b4a',
-  'Other Incident': '#6b9080',
-  'Unknown': '#7f8c8d'
-};
-
-// Category colors for THREE.js (hex)
-const CATEGORY_HEX = {
-  'Military': 0xe8734a,
-  'Passenger/Ferry': 0x2dd4bf,
-  'Cargo/Merchant': 0xe3b23c,
-  'Submarine': 0xa78bfa,
-  'Submersible': 0x7c5cbf,
-  'Environmental': 0xc98b4a,
-  'Other Incident': 0x6b9080,
-  'Unknown': 0x7f8c8d
-};
-
-// ============================================
-// THREE.JS SETUP
-// ============================================
-const canvas = document.getElementById('globeCanvas');
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true });
-renderer.setSize(window.innerWidth, window.innerHeight);
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-renderer.shadowMap.enabled = false;
-
-const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 1000);
-camera.position.z = 2.5;
-
-const raycaster = new THREE.Raycaster();
-const mouse = new THREE.Vector2();
-
-// ============================================
-// EARTH & ATMOSPHERE
-// ============================================
-// Earth sphere
-const earthGeo = new THREE.SphereGeometry(1, 128, 128);
-const earthMat = new THREE.MeshStandardMaterial({
-  color: 0x0a1628,
-  roughness: 0.9,
-  metalness: 0.1,
-  transparent: true,
-  opacity: 1.0
-});
-const earth = new THREE.Mesh(earthGeo, earthMat);
-scene.add(earth);
-
-// Wireframe overlay
-const wireGeo = new THREE.SphereGeometry(1.003, 64, 64);
-const wireMat = new THREE.MeshBasicMaterial({
-  color: 0x5ab9fc,
-  wireframe: true,
-  transparent: true,
-  opacity: 0.08
-});
-const wire = new THREE.Mesh(wireGeo, wireMat);
-scene.add(wire);
-
-// Atmosphere glow
-const atmoGeo = new THREE.SphereGeometry(1.15, 64, 64);
-const atmoMat = new THREE.MeshBasicMaterial({
-  color: 0x5ab9fc,
-  transparent: true,
-  opacity: 0.03,
-  side: THREE.BackSide
-});
-const atmosphere = new THREE.Mesh(atmoGeo, atmoMat);
-scene.add(atmosphere);
-
-// ============================================
-// LIGHTS
-// ============================================
-const ambient = new THREE.AmbientLight(0x5ab9fc, 0.4);
-scene.add(ambient);
-
-const sunLight = new THREE.DirectionalLight(0xffffff, 1.2);
-sunLight.position.set(5, 3, 5);
-scene.add(sunLight);
-
-const fillLight = new THREE.DirectionalLight(0x5ab9fc, 0.3);
-fillLight.position.set(-5, -2, -5);
-scene.add(fillLight);
-
-const rimLight = new THREE.DirectionalLight(0x1a3a5a, 0.5);
-rimLight.position.set(0, 0, -10);
-scene.add(rimLight);
-
-// ============================================
-// STARFIELD
-// ============================================
-const starsGeo = new THREE.BufferGeometry();
-const starsCount = 3000;
-const starsPos = new Float32Array(starsCount * 3);
-const starsCol = new Float32Array(starsCount * 3);
-const starsSize = new Float32Array(starsCount);
-for (let i = 0; i < starsCount; i++) {
-  const radius = 100;
-  const theta = Math.random() * Math.PI * 2;
-  const phi = Math.acos(2 * Math.random() - 1);
-  starsPos[i * 3] = radius * Math.sin(phi) * Math.cos(theta);
-  starsPos[i * 3 + 1] = radius * Math.sin(phi) * Math.sin(theta);
-  starsPos[i * 3 + 2] = radius * Math.cos(phi);
-  const brightness = 0.3 + Math.random() * 0.7;
-  starsCol[i * 3] = brightness;
-  starsCol[i * 3 + 1] = brightness * 0.95;
-  starsCol[i * 3 + 2] = brightness * 0.9;
-  starsSize[i] = Math.random() * 2 + 0.5;
-}
-starsGeo.setAttribute('position', new THREE.BufferAttribute(starsPos, 3));
-starsGeo.setAttribute('color', new THREE.BufferAttribute(starsCol, 3));
-starsGeo.setAttribute('size', new THREE.BufferAttribute(starsSize, 1));
-const starsMat = new THREE.PointsMaterial({
-  size: 1,
-  vertexColors: true,
-  transparent: true,
-  opacity: 0.8,
-  sizeAttenuation: true
-});
-const stars = new THREE.Points(starsGeo, starsMat);
-scene.add(stars);
-
-// ============================================
-// WRECK MARKERS (Points) - category-specific batching
-// ============================================
-const markerObjects = [];
-const maxMarkersPerCategory = 2000;
-
-// ============================================
-// DATA LOADING - Use original data files + worker.js
-// ============================================
-async function loadWreckData() {
-  try {
-    // Load curated incidents (incidents_curated.json)
-    const curatedResponse = await fetch('/data/incidents_curated.json');
-    let curatedData = [];
-    if (curatedResponse.ok) {
-      curatedData = await curatedResponse.json();
-      console.log(`Loaded ${curatedData.length} curated incidents`);
-    }
-
-    // Load EMODNET data (emodnet_all.json)
-    const emodnetResponse = await fetch('/data/emodnet_all.json');
-    let emodnetData = [];
-    if (emodnetResponse.ok) {
-      emodnetData = await emodnetResponse.json();
-      console.log(`Loaded ${emodnetData.length} EMODNET incidents`);
-    }
-
-    // Process both datasets like the original worker.js
-    state.wrecks = processIncidents(curatedData, emodnetData);
-    console.log(`Total processed wrecks: ${state.wrecks.length}`);
-    
-    processWrecks();
-    updateUI();
-  } catch (e) {
-    console.error('Error loading wreck data:', e);
-  }
-}
-
-function processIncidents(curated, emodnet) {
-  const all = [];
-  
-  // Process curated incidents
-  curated.forEach(inc => {
-    const processed = normalizeIncident(inc);
-    if (processed) all.push(processed);
-  });
-  
-  // Process EMODNET incidents
-  emodnet.forEach(inc => {
-    const processed = normalizeIncident(inc);
-    if (processed) all.push(processed);
-  });
-  
-  return all;
-}
-
-function normalizeIncident(inc) {
-  // Handle both formats
-  const name = inc.name || inc.properties?.name || 'Unknown';
-  const lat = parseFloat(inc.lat) || parseFloat(inc.properties?.lat) || parseFloat(inc.latitude) || parseFloat(inc.properties?.latitude);
-  const lon = parseFloat(inc.lon) || parseFloat(inc.properties?.lon) || parseFloat(inc.longitude) || parseFloat(inc.properties?.longitude);
-  
-  if (isNaN(lat) || isNaN(lon)) return null;
-  
-  // Get category from cls or category
-  const cls = inc.cls || inc.category || inc.properties?.category || 'unknown';
-  const category = CLS_TO_LABEL[cls] || cls;
-  
-  // Get year from date or year
-  let year = inc.year || inc.properties?.year;
-  if (!year && inc.date) {
-    const d = new Date(inc.date);
-    if (!isNaN(d.getTime())) year = d.getFullYear();
-  }
-  if (!year && inc.properties?.date) {
-    const d = new Date(inc.properties.date);
-    if (!isNaN(d.getTime())) year = d.getFullYear();
-  }
-  year = parseInt(year) || 0;
-  
-  // Get casualties/deaths
-  let casualties = inc.deaths || inc.casualties || inc.properties?.deaths || inc.properties?.casualties;
-  if (typeof casualties === 'string' && casualties.toLowerCase() === 'unknown') casualties = 0;
-  casualties = parseInt(casualties) || 0;
-  
-  // Get sea/location
-  const sea = inc.sea || inc.properties?.sea || inc.location || inc.properties?.location || 'Unknown';
-  
-  // Get description
-  const desc = inc.desc || inc.description || inc.properties?.desc || inc.properties?.description || '';
-  
-  // Get sources
-  let sources = inc.src || inc.sources || inc.properties?.src || inc.properties?.sources || [];
-  if (!Array.isArray(sources)) sources = [];
-  sources = sources.filter(s => s && typeof s === 'string' && s.startsWith('http')).map(url => ({ url, name: url }));
-  
-  // Get slug/id
-  const slug = inc.slug || inc.id || inc.properties?.slug || inc.properties?.id || name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-  
-  return {
-    name,
-    lat,
-    lon,
-    category,
-    cls,
-    year,
-    casualties,
-    sea,
-    desc,
-    sources,
-    slug,
-    id: slug,
-    // For display
-    properties: {
-      name,
-      lat,
-      lon,
-      category,
-      year,
-      casualties,
-      sea,
-      desc,
-      sources,
-      slug,
-      id: slug
-    }
-  };
-}
-
-// ============================================
-// MARKER CREATION
-// ============================================
-function createMarkers() {
-  // Group by category
-  const byClass = {};
-  state.filtered.forEach((w, i) => {
-    const cat = w.category || 'Unknown';
-    if (!byClass[cat]) byClass[cat] = [];
-    byClass[cat].push({ ...w, _index: i });
-  });
-  
-  // Remove old markers
-  markerObjects.forEach(obj => scene.remove(obj));
-  markerObjects.length = 0;
-  
-  // Create markers per category
-  Object.keys(byClass).forEach(cat => {
-    const list = byClass[cat];
-    const color = CATEGORY_HEX[cat] || CATEGORY_HEX['Unknown'];
-    
-    // Create canvas texture for ship icon
-    const tex = createShipIconTexture(cat, color);
-    
-    const mat = new THREE.PointsMaterial({
-      map: tex, size: 0.36, transparent: true, depthTest: true, depthWrite: false, sizeAttenuation: true, alphaTest: 0.1
-    });
-    
-    const posArray = new Float32Array(list.length * 3);
-    for (let i = 0; i < list.length; i++) {
-      const disp = displayLatLon(list[i]);
-      const pos = latLonToVector3(disp.lat, disp.lon, 1.008);
-      posArray[i * 3] = pos.x; posArray[i * 3 + 1] = pos.y; posArray[i * 3 + 2] = pos.z;
-    }
-    
-    const geo = new THREE.BufferGeometry();
-    geo.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
-    
-    const points = new THREE.Points(geo, mat);
-    points.userData = { isMarkers: true, list: list, baseSize: 0.36, category: cat };
-    scene.add(points);
-    markerObjects.push(points);
-  });
-  
-  updateMarkerSizes();
-}
-
-function createShipIconTexture(cls, colorHex) {
-  const sz = 128;
-  const c = document.createElement('canvas'); c.width = sz; c.height = sz;
-  const ctx = c.getContext('2d');
-  const col = '#' + colorHex.toString(16).padStart(6, '0');
-  
-  const tex = new THREE.CanvasTexture(c);
-  
-  // Simple ship shape as fallback
-  ctx.fillStyle = col;
-  ctx.beginPath();
-  ctx.moveTo(64, 10);
-  ctx.lineTo(74, 50);
-  ctx.lineTo(74, 90);
-  ctx.lineTo(54, 90);
-  ctx.lineTo(54, 50);
-  ctx.closePath();
-  ctx.fill();
-  
-  tex.needsUpdate = true;
-  return tex;
-}
-
-// ============================================
-// HELPER FUNCTIONS (from original)
-// ============================================
-const RADIUS = 1;
-
-function latLonToVector3(lat, lon, radius) {
-  const phi = (90 - lat) * Math.PI / 180;
-  const theta = (lon + 180) * Math.PI / 180;
-  return new THREE.Vector3(
-    -radius * Math.sin(phi) * Math.cos(theta),
-    radius * Math.cos(phi),
-    radius * Math.sin(phi) * Math.sin(theta)
-  );
-}
-
-// Stack detection & fanning (from original)
-const STACK_COORD_DECIMALS = 3;
-function stackCoordKey(lat, lon) {
-  return Number(lat).toFixed(STACK_COORD_DECIMALS) + '|' + Number(lon).toFixed(STACK_COORD_DECIMALS);
-}
-
-function annotateStacks(list) {
-  const groups = new Map();
-  for (let i = 0; i < list.length; i++) {
-    const inc = list[i];
-    const key = stackCoordKey(inc.lat, inc.lon);
-    let bucket = groups.get(key);
-    if (!bucket) { bucket = []; groups.set(key, bucket); }
-    bucket.push(inc);
-  }
-  
-  let stackCount = 0, stackedWrecks = 0;
-  groups.forEach((members, key) => {
-    const size = members.length;
-    if (size > 1) { stackCount += 1; stackedWrecks += size; }
-    members.sort((a, b) => {
-      const ya = a.year || 0;
-      const yb = b.year || 0;
-      if (ya !== yb) return ya - yb;
-      return String(a.name || '').localeCompare(String(b.name || ''));
-    });
-    for (let i = 0; i < members.length; i++) {
-      members[i]._stackKey = key;
-      members[i]._stackSize = size;
-      members[i]._stackIndex = i;
-    }
-  });
-  return { stackCount, stackedWrecks, uniqueLocations: groups.size };
-}
-
-const STACK_BASE_RADIUS_DEG = 0.07;
-const STACK_RING_STEP_DEG = 0.045;
-const STACK_GOLDEN_ANGLE = 2.399963229728653;
-
-function displayLatLon(inc) {
-  const size = inc._stackSize || 1;
-  if (size < 2) return { lat: inc.lat, lon: inc.lon };
-  const idx = inc._stackIndex || 0;
-  const ring = Math.floor(idx / 5);
-  const stackBoost = 1 + Math.min(1.4, (size - 2) * 0.08);
-  const radiusDeg = (STACK_BASE_RADIUS_DEG + ring * STACK_RING_STEP_DEG) * stackBoost;
-  const angle = idx * STACK_GOLDEN_ANGLE;
-  const cosLat = Math.cos(inc.lat * Math.PI / 180);
-  const lonScale = Math.max(0.25, Math.abs(cosLat));
-  return {
-    lat: inc.lat + Math.cos(angle) * radiusDeg,
-    lon: inc.lon + (Math.sin(angle) * radiusDeg) / lonScale
-  };
-}
-
-function fmtCoords(lat, lon) {
-  const la = Math.abs(lat).toFixed(4) + "°" + (lat >= 0 ? "N" : "S");
-  const lo = Math.abs(lon).toFixed(4) + "°" + (lon >= 0 ? "E" : "W");
-  return la + ", " + lo;
-}
-
-function fmtDeaths(n) {
-  if (!n || n === 'Unknown' || n === 'unknown') return 'Unknown';
-  if (typeof n === 'number') {
-    if (!Number.isFinite(n)) return 'Unknown';
-    if (n <= 0) return 'None reported';
-    return n.toLocaleString() + ' (est.)';
-  }
-  const s = String(n).trim();
-  if (!s) return 'Unknown';
-  if (/^\d[\d,.\s+\-–—to]*\d/.test(s) || /^\d+\+?$/.test(s) || /\d/.test(s)) return s;
-  return s;
-}
-
-// Parse date like original
-const MONTH_MAP = {
-  'january': 1, 'february': 2, 'march': 3, 'april': 4, 'may': 5, 'june': 6,
-  'july': 7, 'august': 8, 'september': 9, 'october': 10, 'november': 11, 'december': 12
-};
-const MONTH_NAMES = ['', 'January', 'February', 'March', 'April', 'May', 'June',
-  'July', 'August', 'September', 'October', 'November', 'December'];
-
-function parseDate(raw) {
-  const result = { year: null, month: null, day: null, iso: null, raw: raw || '' };
-  if (!raw) return result;
-  const s = raw.trim();
-  
-  const isoMatch = s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
-  if (isoMatch) {
-    result.year = parseInt(isoMatch[1], 10);
-    result.month = parseInt(isoMatch[2], 10);
-    result.day = parseInt(isoMatch[3], 10);
-    result.iso = s;
-    return result;
-  }
-  
-  const dmyMatch = s.match(/^(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})$/);
-  if (dmyMatch) {
-    const m = MONTH_MAP[dmyMatch[2].toLowerCase()];
-    if (m) {
-      result.day = parseInt(dmyMatch[1], 10);
-      result.month = m;
-      result.year = parseInt(dmyMatch[3], 10);
-      result.iso = result.year + '-' + String(result.month).padStart(2, '0') + '-' + String(result.day).padStart(2, '0');
-      return result;
-    }
-  }
-  
-  const yearMatch = s.match(/^(\d{4})$/);
-  if (yearMatch) {
-    result.year = parseInt(yearMatch[1], 10);
-    return result;
-  }
-  
-  const anyYear = s.match(/\b(\d{4})\b/);
-  if (anyYear) result.year = parseInt(anyYear[1], 10);
-  return result;
-}
-
-function fmtDate(dateInfo) {
-  if (!dateInfo || dateInfo.year === null) return 'Date unknown';
-  if (dateInfo.iso && dateInfo.month !== null && dateInfo.day !== null) {
-    return MONTH_NAMES[dateInfo.month] + ' ' + dateInfo.day + ', ' + dateInfo.year;
-  }
-  if (dateInfo.month !== null) {
-    return MONTH_NAMES[dateInfo.month] + ' ' + dateInfo.year + ' (exact day unknown)';
-  }
-  return dateInfo.year + ' (exact date unknown)';
-}
-
-function incidentYear(inc) {
-  const d = parseDate(inc.date || inc.properties?.date);
-  return d.year;
-}
-
-// ============================================
-// UI UPDATE FUNCTIONS
-// ============================================
-function processWrecks() {
-  state.filtered = state.wrecks.filter(w => {
-    const year = w.year || 0;
-    const cat = w.category || 'Unknown';
-    return year >= state.yearFrom && year <= state.yearTo &&
-           (state.categories.size === 0 || state.categories.has(cat)) &&
-           (state.searchQuery === '' || 
-            (w.name && w.name.toLowerCase().includes(state.searchQuery.toLowerCase())));
-  });
-  
-  // Annotate stacks for filtered wrecks
-  annotateStacks(state.filtered);
-  
-  // Update markers
-  createMarkers();
-  updateIncidentList();
-  updateLegend();
-  updateFilters();
-  updateStats();
-}
-
-function updateIncidentList() {
-  const list = document.getElementById('incidentList');
-  if (!list) return;
-  
-  list.innerHTML = state.filtered.slice(0, 200).map((w, i) => {
-    const cat = w.category || 'Unknown';
-    const color = CATEGORY_COLORS[cat] || '#5ab9fc';
-    const year = w.year || '?';
-    const name = w.name || 'Unknown';
-    const casualties = w.casualties ? ` (${w.casualties.toLocaleString()})` : '';
-    const isSelected = state.selected === w;
-    
-    return `<button class="incident-item ${isSelected ? 'selected' : ''}" data-index="${state.wrecks.indexOf(w)}">
-      <span class="color-swatch" style="background: ${color};"></span>
-      <div style="flex: 1; min-width: 0;">
-        <div style="font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${name}</div>
-        <div style="font-size: 11px; color: var(--p-muted);">${year}${casualties} • ${cat}</div>
-      </div>
-    </button>`;
-  }).join('');
-  
-  list.querySelectorAll('.incident-item').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const idx = parseInt(btn.dataset.index);
-      selectWreck(state.wrecks[idx]);
-    });
-    btn.addEventListener('mouseenter', () => {
-      const idx = parseInt(btn.dataset.index);
-      highlightWreck(idx);
-    });
-    btn.addEventListener('mouseleave', () => {
-      clearHover();
-    });
-  });
-}
-
-function updateLegend() {
-  const container = document.getElementById('legendItems');
-  if (!container) return;
-  
-  const cats = Array.from(new Set(state.filtered.map(w => w.category || 'Unknown'))).sort();
-  
-  container.innerHTML = cats.map(cat => {
-    const color = CATEGORY_COLORS[cat] || '#5ab9fc';
-    const count = state.filtered.filter(w => w.category === cat).length;
-    return `<div class="li"><span class="sw" style="background: ${color};"></span><span>${cat}</span><span style="margin-left: auto; color: var(--p-muted); font-size: 11px;">${count}</span></div>`;
-  }).join('');
-}
-
-function updateFilters() {
-  const container = document.getElementById('filterChips');
-  if (!container) return;
-  
-  const cats = Array.from(new Set(state.wrecks.map(w => w.category || 'Unknown'))).sort();
-  
-  container.innerHTML = cats.map(cat => {
-    const isActive = state.categories.has(cat);
-    return `<button class="filter-chip ${isActive ? 'active' : ''}" data-category="${cat}" style="
-      padding: 6px 12px; border-radius: 999px; border: 1px solid var(--p-line);
-      background: ${isActive ? 'var(--p-accent)' : 'var(--p-bg)'};
-      color: ${isActive ? 'var(--p-accent-ink)' : 'var(--p-ink)'};
-      font-size: 11px; font-family: var(--font-text); cursor: pointer;
-      transition: all 0.15s;">${cat}</button>`;
-  }).join('');
-  
-  container.querySelectorAll('.filter-chip').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const cat = btn.dataset.category;
-      if (state.categories.has(cat)) {
-        state.categories.delete(cat);
-      } else {
-        state.categories.add(cat);
-      }
-      processWrecks();
-    });
-  });
-}
-
-function updateStats() {
-  const totalEl = document.getElementById('statTotal');
-  const shownEl = document.getElementById('statShown');
-  if (totalEl) totalEl.textContent = state.wrecks.length.toLocaleString();
-  if (shownEl) shownEl.textContent = state.filtered.length.toLocaleString();
-}
-
-// ============================================
-// WRECK SELECTION & DETAIL PANEL
-// ============================================
-function selectWreck(w) {
-  state.selected = w;
-  
-  const detail = document.getElementById('detail');
-  const title = document.getElementById('detailTitle');
-  const sub = document.getElementById('detailSub');
-  const body = document.getElementById('detailBody');
-  
-  if (title) title.textContent = w.name || 'Unknown Wreck';
-  if (sub) sub.textContent = `${w.year || '?'} • ${w.category || 'Unknown'} • ${fmtDeaths(w.casualties)}`;
-  
-  if (body) {
-    const coordStr = fmtCoords(w.lat, w.lon);
-    const wreckPageUrl = `/wreck/${w.slug}/`;
-    const sources = w.sources || [];
-    
-    body.innerHTML = `
-      <div class="grid2" style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px;">
-        <div class="cell"><div class="k" style="font-size: 11px; color: var(--p-muted); text-transform: uppercase; letter-spacing: 0.05em;">Coordinates</div><div class="v" style="font-family: var(--font-mono); font-size: 13px;">${coordStr}</div></div>
-        <div class="cell"><div class="k" style="font-size: 11px; color: var(--p-muted); text-transform: uppercase; letter-spacing: 0.05em;">Category</div><div class="v">${w.category || 'Unknown'}</div></div>
-        <div class="cell"><div class="k" style="font-size: 11px; color: var(--p-muted); text-transform: uppercase; letter-spacing: 0.05em;">Year</div><div class="v">${w.year || '?'}</div></div>
-        <div class="cell"><div class="k" style="font-size: 11px; color: var(--p-muted); text-transform: uppercase; letter-spacing: 0.05em;">Casualties</div><div class="v">${fmtDeaths(w.casualties)}</div></div>
-      </div>
-      ${w.desc ? `<div class="desc" style="margin-bottom: 16px; line-height: 1.6; font-size: 14px; color: var(--p-ink);">${w.desc}</div>` : ''}
-      <div class="wreck-link" style="margin-bottom: 16px; padding: 12px; background: var(--p-bg); border-radius: var(--r-md); border: 1px solid var(--p-line);"><a href="${wreckPageUrl}" target="_blank" rel="noopener noreferrer" style="color: var(--p-accent); text-decoration: none; display: flex; align-items: center; gap: 8px;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> This wreck on Wreckship</a></div>
-      <div class="srcSection">
-        <h4 style="font-size: 12px; font-weight: 600; color: var(--p-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px;">Sources &amp; References</h4>
-        <div style="display: flex; flex-direction: column; gap: 6px;">
-          ${sources.map(s => `<a href="${s.url}" target="_blank" rel="noopener noreferrer" class="srcLink" style="font-size: 13px; color: var(--p-accent); text-decoration: none; padding: 6px 10px; background: var(--p-bg); border-radius: var(--r-sm); border: 1px solid var(--p-line); transition: all 0.15s;">${s.name || s.url}</a>`).join('')}
+        <div class="nav__item"><a class="nav__link" href="/#proof">Data</a></div>
+        <div class="nav__item"><a class="nav__link" href="/about/">About</a></div>
+      </nav>
+      <div id="headerNavContainer"></div>
+      <div class="nav__actions">
+        <div class="globe-nav-stats" aria-label="Catalogue counts">
+          <div class="stat">
+            <span class="n" id="statTotal">0</span>
+            <span class="l">Logged</span>
+          </div>
+          <div class="stat">
+            <span class="n" id="statShown">0</span>
+            <span class="l">Shown</span>
+          </div>
         </div>
+        <a class="btn btn--primary" href="/">Back to home</a>
       </div>
-      <div style="margin-top: 16px; display: flex; gap: 8px; flex-wrap: wrap;">
-        <a href="${wreckPageUrl}" class="btn btn--secondary" style="font-size: 12px;">Full Details</a>
-        <a href="/api/wrecks/${w.id}/" class="btn btn--ghost" style="font-size: 12px;">API</a>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+    </div>
+  </header>
+
+  <!-- On This Day Tour HUD Controls -->
+  <div id="tourControls">
+    <span id="tourText">On This Day Tour</span>
+    <button class="tour-btn" id="tourPrevBtn" title="Previous Incident">◀</button>
+    <button class="tour-btn" id="tourPlayPauseBtn" title="Pause Tour">⏸</button>
+    <button class="tour-btn" id="tourNextBtn" title="Next Incident">▶</button>
+    <button class="tour-btn exit-btn" id="tourExitBtn" title="Exit Tour">✕</button>
+  </div>
+
+  <!-- Full-featured Original 3D Globe Application -->
+  <main id="app">
+    <canvas id="globeCanvas" aria-label="Interactive 3D globe of shipwreck locations"></canvas>
+
+    <section id="seo-intro" class="seo-intro">
+      <h1>Wreckship Interactive 3D Shipwreck Globe</h1>
+      <p>
+        Wreckship maps 5,566+ documented shipwrecks and maritime disasters for researchers and developers — military,
+        passenger, submarine, cargo, and environmental incidents — with source-backed records, search, filters, and data exports.
+        Browse the <a href="/wrecks/">notable wrecks directory</a> or <a href="/explore/">Explore collections</a>.
+      </p>
+    </section>
+    <noscript>
+      <div class="seo-intro">
+        <p>JavaScript is required for the interactive 3D globe. You can still browse the
+          <a href="/wrecks/">notable shipwreck directory</a> and
+          <a href="/explore/">Explore collections</a>.</p>
       </div>
-    `;
-  }
-  
-  detail.classList.add('open');
-  updateIncidentList();
-}
+    </noscript>
 
-function highlightWreck(index) {
-  state.hovered = index;
-  // Could add hover effect here
-}
+    <div id="loader">
+      <div class="sonar"></div>
+      <div id="loaderText">Charting 5,566+ wrecks…</div>
+    </div>
 
-function clearHover() {
-  state.hovered = null;
-}
+    <button id="menuBtn" type="button" aria-label="Open incident list">☰ Incidents</button>
 
-function closeDetail() {
-  document.getElementById('detail').classList.remove('open');
-  state.selected = null;
-  updateIncidentList();
-}
+    <aside id="sidebar" aria-label="Search, filters, and incident log">
+      <div class="sb-inner">
+        <div id="sidebarNavContainer" style="margin-bottom: 12px;">
+          <div class="center-nav" id="centerNav" style="display: flex; flex-direction: column; gap: 12px; pointer-events: auto;">
+            <div class="searchRow" style="margin-bottom: 0;">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round">
+                <circle cx="11" cy="11" r="7" />
+                <path d="M21 21l-4.3-4.3" />
+              </svg>
+              <input id="searchInput" type="text" placeholder="Search vessel or incident…" aria-label="Search vessel or incident" autocomplete="off">
+              <div id="searchDropdown" class="search-dropdown"></div>
+            </div>
+            <div id="onThisDay" style="padding: 11px 14px; background: rgba(10, 13, 20, 0.72); border-radius: var(--r-md); font-size: 13px; line-height: 1.45; color: var(--text-dim);">
+              On this day: Loading...
+            </div>
+          </div>
+        </div>
 
-document.getElementById('detailClose')?.addEventListener('click', closeDetail);
+        <div class="filters" id="filterChips"></div>
 
-// ============================================
-// SEARCH
-// ============================================
-const searchInput = document.getElementById('searchInput');
-const searchDropdown = document.getElementById('searchDropdown');
+        <div class="yearRow">
+          <div class="yl"><span id="yearFromLbl">0</span><span id="yearToLbl">2026</span></div>
+          <div class="sliders">
+            <div class="track"></div>
+            <div class="trackFill" id="trackFill"></div>
+            <input type="range" id="yearFrom" min="0" max="2026" value="0" step="1" aria-label="Start year slider">
+            <input type="range" id="yearTo" min="0" max="2026" value="2026" step="1" aria-label="End year slider">
+          </div>
+        </div>
 
-if (searchInput) {
-  searchInput.addEventListener('input', (e) => {
-    state.searchQuery = e.target.value;
-    processWrecks();
-    
-    // Update dropdown
-    if (state.searchQuery.length > 1) {
-      const matches = state.wrecks
-        .filter(w => w.name && w.name.toLowerCase().includes(state.searchQuery.toLowerCase()))
-        .slice(0, 8);
-      
-      if (matches.length > 0) {
-        searchDropdown.innerHTML = matches.map(w => {
-          const cat = w.category || 'Unknown';
-          const color = CATEGORY_COLORS[cat] || '#5ab9fc';
-          return `<div class="search-result" data-index="${state.wrecks.indexOf(w)}" style="padding: 10px 12px; cursor: pointer; border-bottom: 1px solid var(--p-line); display: flex; align-items: center; gap: 10px;"><span style="width: 8px; height: 8px; border-radius: 2px; background: ${color};"></span><div><div style="font-weight: 500; font-size: 13px;">${w.name}</div><div style="font-size: 11px; color: var(--p-muted);">${w.year} • ${cat}</div></div>`;
-        }).join('');
-        searchDropdown.style.display = 'block';
-        
-        searchDropdown.querySelectorAll('.search-result').forEach(el => {
-          el.addEventListener('click', () => {
-            const idx = parseInt(el.dataset.index);
-            selectWreck(state.wrecks[idx]);
-            searchInput.value = '';
-            state.searchQuery = '';
-            searchDropdown.style.display = 'none';
-            processWrecks();
-          });
-        });
-      } else {
-        searchDropdown.style.display = 'none';
+        <div class="listHead">
+          <div>
+            <h3 style="display:inline-block; margin-right:8px; margin-bottom:0;">Incident log</h3>
+            <span id="listCount">0 entries</span>
+          </div>
+          <select id="sortSelect" aria-label="Sort by options"
+            style="background: var(--globe-bg); color: var(--text-dim); border: 1px solid var(--globe-line); padding: 4px 8px; border-radius: var(--r-sm); font-size: 12px; outline: none; cursor: pointer; font-family: var(--font-text);">
+            <option value="dateDesc">Newest First</option>
+            <option value="dateAsc">Oldest First</option>
+            <option value="nameAsc">Name (A-Z)</option>
+            <option value="nameDesc">Name (Z-A)</option>
+          </select>
+        </div>
+        <div id="incidentList"></div>
+
+        <nav class="footer-links-bar" aria-label="Quick directory links">
+          <a href="/wrecks/">Wrecks</a>
+          <span class="sep">·</span>
+          <a href="/explore/">Explore</a>
+          <span class="sep">·</span>
+          <a href="/about/">About</a>
+          <span class="sep">·</span>
+          <a href="/attribution/">Attribution</a>
+          <span class="sep">·</span>
+          <a href="/privacy/">Privacy</a>
+          <span class="sep">·</span>
+          <a href="#cookie-settings" class="open-cookie-settings">Cookies</a>
+        </nav>
+      </div>
+    </aside>
+    <button id="sidebarToggle" type="button" title="Toggle sidebar" aria-label="Toggle sidebar">◂</button>
+
+    <div id="legend">
+      <div class="li"><svg class="sw" viewBox="0 0 24 24">
+          <path d="M12 2L4 8v6l8 8 8-8V8z" fill="var(--military)" opacity=".9" />
+          <path d="M8 10h8M10 7h4v3h-4z" fill="#fff" opacity=".4" />
+        </svg>Military</div>
+      <div class="li"><svg class="sw" viewBox="0 0 24 24">
+          <path d="M4 16c0-2 2-4 8-4s8 2 8 4v2H4z" fill="var(--ferry)" opacity=".9" />
+          <path d="M10 12V6l4-2v8" fill="var(--ferry)" opacity=".5" />
+        </svg>Passenger/Ferry</div>
+      <div class="li"><svg class="sw" viewBox="0 0 24 24">
+          <ellipse cx="12" cy="14" rx="9" ry="4" fill="var(--submarine)" opacity=".9" />
+          <path d="M12 10V6M10 6h4" stroke="var(--submarine)" fill="none" stroke-width="1.5" />
+        </svg>Submarine</div>
+      <div class="li"><svg class="sw" viewBox="0 0 24 24">
+          <path d="M3 17l2-5h14l2 5z" fill="var(--cargo)" opacity=".9" />
+          <rect x="7" y="9" width="10" height="3" rx="1" fill="var(--cargo)" opacity=".6" />
+          <rect x="9" y="6" width="6" height="3" rx="1" fill="var(--cargo)" opacity=".4" />
+        </svg>Cargo/Merchant</div>
+      <div class="li"><svg class="sw" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="7" fill="none" stroke="var(--enviro)" stroke-width="2" opacity=".9" />
+          <path d="M12 7v5l3 3" stroke="var(--enviro)" stroke-width="1.5" fill="none" opacity=".7" />
+          <path d="M9 5l6 2M9 19l6-2" stroke="var(--enviro)" stroke-width="1" opacity=".5" />
+        </svg>Environmental</div>
+    </div>
+
+    <div id="controls">
+      <button id="autoRotateBtn" type="button" title="Toggle auto-rotate">↻</button>
+      <button id="zoomInBtn" type="button" title="Zoom in">+</button>
+      <button id="zoomOutBtn" type="button" title="Zoom out">−</button>
+      <button id="resetBtn" type="button" title="Reset view to default" class="wide">Default</button>
+    </div>
+
+    <div id="hint">Drag to rotate · scroll to zoom · click a marker to open its record · stacked pins open a list</div>
+
+    <div id="timelineBottom">
+      <div id="tlValue">All Years</div>
+      <input type="range" id="tlScrubber" min="0" max="2026" value="0" aria-label="Timeline slider">
+      <button id="tlReset" type="button">Show All</button>
+    </div>
+
+    <div id="overlay"></div>
+    <aside id="detail" aria-label="Incident record details">
+      <button class="dclose" id="detailClose" type="button" aria-label="Close detail panel"><span>✕</span></button>
+      <div class="dhead">
+        <div class="badge" id="dBadge"><span class="sw"></span><span id="dBadgeText"></span></div>
+        <h2 id="dName">—</h2>
+        <div class="sub" id="dSub">—</div>
+      </div>
+      <div class="dbody">
+        <img id="dImg" alt=""
+          style="width:100%; max-height:190px; object-fit:cover; border-radius:var(--r-md); margin-bottom:16px; display:none; border:1px solid var(--panel-border);">
+        <div class="grid2">
+          <div class="cell">
+            <div class="k">Date</div>
+            <div class="v" id="dDate">—</div>
+          </div>
+          <div class="cell">
+            <div class="k">Lives lost</div>
+            <div class="v" id="dDeaths">—</div>
+          </div>
+          <div class="cell">
+            <div class="k">Coordinates</div>
+            <div class="v" id="dCoords">—</div>
+          </div>
+          <div class="cell">
+            <div class="k">Waters</div>
+            <div class="v" id="dSea">—</div>
+          </div>
+        </div>
+        <div class="desc" id="dDesc">—</div>
+        <div class="srcSection">
+          <h4>Sources &amp; Wreckship Record</h4>
+          <div id="dSources"></div>
+        </div>
+        <div class="precision" id="dPrecision">—</div>
+      </div>
+    </aside>
+  </main>
+
+  <div id="tooltip">
+    <div class="tt-name" id="ttName"></div>
+    <div class="tt-year" id="ttYear"></div>
+  </div>
+
+  <div id="clusterPicker" role="listbox" aria-label="Overlapping shipwrecks" hidden></div>
+
+  <!-- Exact Homepage Footer (placed below 100vh globe stage so it never overlaps controls or timeline) -->
+  <footer class="footer footer--dark footer-columns ground-inverse" aria-labelledby="close-h" style="--h: 2;">
+    <div class="wrap">
+      <div class="closing__cta close--word">
+        <div class="section-head"><h2 id="close-h">Maritime disaster data, made accessible</h2></div>
+        <a class="btn btn--primary btn--xl btn--wide" href="/">Back to overview<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
+      <div class="closing__links">
+        <div class="grid">
+          <div class="span-6 stack-5"><a class="footer__mark" href="/"><span class="mark" data-mark="initial" aria-hidden="true"></span>Wreckship</a></div>
+          <div class="span-3 start-7 footer__col"><h4>Product</h4><ul><li><a href="/globe/">Globe</a></li><li><a href="/#product">Search</a></li><li><a href="/#product">API</a></li><li><a href="/#product">Exports</a></li></ul></div>
+          <div class="span-3 footer__col"><h4>Data</h4><ul><li><a href="/wrecks/">All wrecks</a></li><li><a href="/year/1912/">By year</a></li><li><a href="/category/military/">By category</a></li><li><a href="/attribution/">Sources</a></li><li><a href="/contribute/">Contribute</a></li></ul></div>
+          <div class="span-3 footer__col"><h4>Company</h4><ul><li><a href="/about/">About</a></li><li><a href="/newsletter/">Newsletter</a></li><li><a href="/compare/">Compare</a></li><li><a href="/contact/">Contact</a></li><li><a href="https://github.com/Eshtiaq-a/Wrechship">GitHub</a></li></ul></div>
+        </div>
+        <div class="footer__legal"><span>&copy; 2026 Wreckship. San Francisco, SOMA.</span><span><a href="/privacy/">Privacy</a> &nbsp; <a href="/attribution/">Attribution</a> &nbsp; <a href="/cookies/">Cookies</a></span></div>
+        <div class="footer__credits">Globe: Three.js. Wreck photos: Wikipedia, Wikidata, public archives. Stand-in photos: Unsplash, Wikimedia.</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Homepage UI scripts -->
+  <script type="module" src="/assets/assets/system.js"></script>
+  <script type="module" src="/assets/assets/layout/layout.js"></script>
+
+  <!-- Original Curated + EMODnet Data Catalogues -->
+  <script src="/data/incidents.js"></script>
+  <script src="/emodnet_data.js"></script>
+
+  <!-- Original Full-Featured 3D Globe Engine -->
+  <script>
+    (function () {
+      "use strict";
+
+      const appEl = document.getElementById('app');
+
+      function getStageSize() {
+        const w = (appEl && appEl.clientWidth) || window.innerWidth;
+        const h = (appEl && appEl.clientHeight) || window.innerHeight;
+        return { w, h };
       }
-    } else {
-      searchDropdown.style.display = 'none';
-    }
-  });
-  
-  searchInput.addEventListener('blur', () => setTimeout(() => searchDropdown.style.display = 'none', 200));
-  searchInput.addEventListener('focus', () => {
-    if (state.searchQuery.length > 1) searchDropdown.style.display = 'block';
-  });
-}
 
-// ============================================
-// YEAR SLIDERS
-// ============================================
-const yearFrom = document.getElementById('yearFrom');
-const yearTo = document.getElementById('yearTo');
-const yearFromLbl = document.getElementById('yearFromLbl');
-const yearToLbl = document.getElementById('yearToLbl');
-
-if (yearFrom && yearTo) {
-  yearFrom.addEventListener('input', () => {
-    state.yearFrom = parseInt(yearFrom.value);
-    yearFromLbl.textContent = state.yearFrom;
-    if (state.yearFrom > state.yearTo) {
-      state.yearTo = state.yearFrom;
-      yearTo.value = state.yearTo;
-      yearToLbl.textContent = state.yearTo;
-    }
-    processWrecks();
-  });
-  
-  yearTo.addEventListener('input', () => {
-    state.yearTo = parseInt(yearTo.value);
-    yearToLbl.textContent = state.yearTo;
-    if (state.yearTo < state.yearFrom) {
-      state.yearFrom = state.yearTo;
-      yearFrom.value = state.yearFrom;
-      yearFromLbl.textContent = state.yearFrom;
-    }
-    processWrecks();
-  });
-}
-
-// ============================================
-// TIMELINE SCRUBBER
-// ============================================
-const timelineSlider = document.getElementById('timelineSlider');
-const timelineYear = document.getElementById('timelineYear');
-
-if (timelineSlider) {
-  timelineSlider.addEventListener('input', () => {
-    const year = parseInt(timelineSlider.value);
-    timelineYear.textContent = year;
-    state.yearFrom = year;
-    state.yearTo = year;
-    yearFrom.value = year;
-    yearTo.value = year;
-    yearFromLbl.textContent = year;
-    yearToLbl.textContent = year;
-    processWrecks();
-  });
-}
-
-// ============================================
-// CONTROLS
-// ============================================
-document.getElementById('autoRotateBtn')?.addEventListener('click', function() {
-  state.autoRotate = !state.autoRotate;
-  this.textContent = state.autoRotate ? 'Auto-rotate' : 'Auto-rotate (off)';
-  this.classList.toggle('btn--secondary', !state.autoRotate);
-  this.classList.toggle('btn--primary', state.autoRotate);
-  this.setAttribute('aria-pressed', state.autoRotate);
-});
-
-document.getElementById('zoomFitBtn')?.addEventListener('click', () => {
-  camera.position.z = 2.5;
-  camera.position.x = 0;
-  camera.position.y = 0;
-});
-
-document.getElementById('resetViewBtn')?.addEventListener('click', () => {
-  camera.position.set(0, 0, 2.5);
-  earth.rotation.set(0, 0, 0);
-  wire.rotation.set(0, 0, 0);
-  atmosphere.rotation.set(0, 0, 0);
-  state.autoRotate = true;
-  document.getElementById('autoRotateBtn').textContent = 'Auto-rotate';
-  document.getElementById('autoRotateBtn').classList.remove('btn--secondary');
-  document.getElementById('autoRotateBtn').classList.add('btn--primary');
-  document.getElementById('autoRotateBtn').setAttribute('aria-pressed', 'true');
-});
-
-// ============================================
-// SIDEBAR TOGGLE
-// ============================================
-document.getElementById('sidebarToggle')?.addEventListener('click', function() {
-  document.getElementById('sidebar').classList.toggle('collapsed');
-  this.textContent = document.getElementById('sidebar').classList.contains('collapsed') ? '⟩' : '⟨';
-});
-
-// ============================================
-// MOUSE INTERACTION
-// ============================================
-canvas.addEventListener('mousemove', (e) => {
-  mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
-  mouse.y = -(e.clientY / window.innerHeight) * 2 + 1;
-  
-  raycaster.setFromCamera(mouse, camera);
-  
-  // Check intersection with marker objects
-  for (const points of markerObjects) {
-    const intersects = raycaster.intersectObject(points);
-    if (intersects.length > 0) {
-      const hit = intersects[0];
-      const idx = hit.index;
-      const wreck = points.userData.list[idx];
-      if (wreck) {
-        highlightWreck(state.wrecks.indexOf(wreck));
-        break;
+      function escapeHtml(value) {
+        return String(value == null ? '' : value)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
       }
-    }
-  }
-});
 
-canvas.addEventListener('click', (e) => {
-  mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
-  mouse.y = -(e.clientY / window.innerHeight) * 2 + 1;
-  
-  raycaster.setFromCamera(mouse, camera);
-  
-  for (const points of markerObjects) {
-    const intersects = raycaster.intersectObject(points);
-    if (intersects.length > 0) {
-      const hit = intersects[0];
-      const idx = hit.index;
-      const wreck = points.userData.list[idx];
-      if (wreck) {
-        selectWreck(wreck);
-        return;
-      }
-    }
-  }
-  closeDetail();
-});
-
-// Touch support
-canvas.addEventListener('touchstart', (e) => {
-  if (e.touches.length === 1) {
-    const touch = e.touches[0];
-    mouse.x = (touch.clientX / window.innerWidth) * 2 - 1;
-    mouse.y = -(touch.clientY / window.innerHeight) * 2 + 1;
-    
-    raycaster.setFromCamera(mouse, camera);
-    
-    for (const points of markerObjects) {
-      const intersects = raycaster.intersectObject(points);
-      if (intersects.length > 0) {
-        const hit = intersects[0];
-        const idx = hit.index;
-        const wreck = points.userData.list[idx];
-        if (wreck) {
-          selectWreck(wreck);
-          return;
+      function safeHttpUrl(raw) {
+        const str = String(raw == null ? '' : raw).trim();
+        if (!str) return null;
+        if (/^emodnet$/i.test(str)) {
+          return 'https://emodnet.ec.europa.eu/en/human-activities';
+        }
+        if (!/^https?:\/\//i.test(str)) return null;
+        try {
+          const u = new URL(str);
+          if (u.protocol !== 'http:' && u.protocol !== 'https:') return null;
+          return u.href;
+        } catch (err) {
+          return null;
         }
       }
-    }
-  }
-}, { passive: true });
 
-// ============================================
-// ON THIS DAY
-// ============================================
-async function loadOnThisDay() {
-  const today = new Date();
-  const month = today.getMonth() + 1;
-  const day = today.getDate();
-  
-  try {
-    const response = await fetch(`/data/on-this-day/${month}/${day}.json`);
-    if (response.ok) {
-      const data = await response.json();
-      state.onThisDayData = data;
-      renderOnThisDay();
-    }
-  } catch {}
-}
+      function wreckRecordSlug(name) {
+        const raw = String(name == null ? '' : name).trim();
+        if (!raw || raw.toLowerCase() === 'unknown') return null;
+        const slug = raw
+          .toLowerCase()
+          .replace(/[^\p{L}\p{N}_\s-]/gu, '')
+          .replace(/[\s_-]+/g, '-')
+          .replace(/^-+|-+$/g, '');
+        return slug || null;
+      }
 
-function renderOnThisDay() {
-  const container = document.getElementById('onThisDay');
-  if (!container || !state.onThisDayData.length) return;
-  
-  const items = state.onThisDayData.slice(0, 3).map(w => {
-    const props = w.properties || w;
-    return `<div style="margin-bottom: 8px; padding-bottom: 8px; border-bottom: 1px solid var(--p-line);"><div style="font-weight: 500; font-size: 13px;">${props.name || props.id}</div><div style="font-size: 11px; color: var(--p-muted);">${props.year} • ${props.category || 'Unknown'}</div></div>`;
-  }).join('');
-  
-  container.innerHTML = `<strong style="color: var(--p-accent);">On this day:</strong><br>${items}`;
-}
+      /* ============================= DATE NORMALIZATION ENGINE ============================= */
+      const MONTH_MAP = {
+        'january': 1, 'february': 2, 'march': 3, 'april': 4, 'may': 5, 'june': 6,
+        'july': 7, 'august': 8, 'september': 9, 'october': 10, 'november': 11, 'december': 12
+      };
+      const MONTH_NAMES = ['', 'January', 'February', 'March', 'April', 'May', 'June',
+        'July', 'August', 'September', 'October', 'November', 'December'];
 
-// ============================================
-// ANIMATION LOOP
-// ============================================
-function animate() {
-  requestAnimationFrame(animate);
-  
-  // Auto-rotate
-  if (state.autoRotate && !state.selected) {
-    earth.rotation.y += state.rotationSpeed;
-    wire.rotation.y += state.rotationSpeed;
-    atmosphere.rotation.y += state.rotationSpeed;
-  }
-  
-  // Slowly rotate stars
-  stars.rotation.y += 0.00002;
-  
-  renderer.render(scene, camera);
-}
+      function parseDate(raw) {
+        const result = { year: null, month: null, day: null, iso: null, raw: raw || '' };
+        if (!raw || raw === '' || raw === '-' || raw === 'Unknown') return result;
 
-// ============================================
-// RESIZE
-// ============================================
-window.addEventListener('resize', () => {
-  const w = window.innerWidth;
-  const h = window.innerHeight;
-  renderer.setSize(w, h);
-  camera.aspect = w / h;
-  camera.updateProjectionMatrix();
-});
+        const s = raw.trim();
 
-// ============================================
-// INIT
-// ============================================
-async function init() {
-  await loadWreckData();
-  loadOnThisDay();
-  animate();
-}
+        const isoMatch = s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+        if (isoMatch) {
+          result.year = parseInt(isoMatch[1], 10);
+          result.month = parseInt(isoMatch[2], 10);
+          result.day = parseInt(isoMatch[3], 10);
+          result.iso = s;
+          return result;
+        }
 
-init();
-</script>
+        const dmyMatch = s.match(/^(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})$/);
+        if (dmyMatch) {
+          const m = MONTH_MAP[dmyMatch[2].toLowerCase()];
+          if (m) {
+            result.day = parseInt(dmyMatch[1], 10);
+            result.month = m;
+            result.year = parseInt(dmyMatch[3], 10);
+            result.iso = result.year + '-' + String(result.month).padStart(2, '0') + '-' + String(result.day).padStart(2, '0');
+            return result;
+          }
+        }
+
+        const orMatch = s.match(/^(\d{1,2})\s+or\s+\d{1,2}\s+([A-Za-z]+)\s+(\d{4})$/);
+        if (orMatch) {
+          const m = MONTH_MAP[orMatch[2].toLowerCase()];
+          if (m) {
+            result.day = parseInt(orMatch[1], 10);
+            result.month = m;
+            result.year = parseInt(orMatch[3], 10);
+            result.iso = result.year + '-' + String(result.month).padStart(2, '0') + '-' + String(result.day).padStart(2, '0');
+            return result;
+          }
+        }
+
+        const usMatch = s.match(/^([A-Za-z]+)\s+(\d{1,2}),?\s+(\d{4})$/);
+        if (usMatch) {
+          const m = MONTH_MAP[usMatch[1].toLowerCase()];
+          if (m) {
+            result.day = parseInt(usMatch[2], 10);
+            result.month = m;
+            result.year = parseInt(usMatch[3], 10);
+            result.iso = result.year + '-' + String(result.month).padStart(2, '0') + '-' + String(result.day).padStart(2, '0');
+            return result;
+          }
+        }
+
+        const monthYearMatch = s.match(/^([A-Za-z]+)\s+(\d{4})$/);
+        if (monthYearMatch) {
+          const m = MONTH_MAP[monthYearMatch[1].toLowerCase()];
+          if (m) {
+            result.month = m;
+            result.year = parseInt(monthYearMatch[2], 10);
+            return result;
+          }
+        }
+
+        const yearMatch = s.match(/^(\d{4})$/);
+        if (yearMatch) {
+          result.year = parseInt(yearMatch[1], 10);
+          return result;
+        }
+
+        const anyYear = s.match(/\b(\d{4})\b/);
+        if (anyYear) {
+          result.year = parseInt(anyYear[1], 10);
+        }
+
+        return result;
+      }
+
+      function fmtDate(inc) {
+        const d = inc.dateInfo;
+        if (!d || d.year === null) return 'Date unknown';
+        if (d.iso && d.month !== null && d.day !== null) {
+          return MONTH_NAMES[d.month] + ' ' + d.day + ', ' + d.year;
+        }
+        if (d.month !== null) {
+          return MONTH_NAMES[d.month] + ' ' + d.year + ' (exact day unknown)';
+        }
+        return d.year + ' (exact date unknown)';
+      }
+
+      function incidentYear(i) {
+        return i._year !== -Infinity ? i._year : null;
+      }
+
+      /* ============================= DATA PROCESSING PIPELINE ============================= */
+      let ALL_INCIDENTS = [];
+      let INCIDENTS_CLEAN = [];
+
+      const CLASS_META = {
+        military: { label: "Military", color: 0xe8734a, css: "var(--military)" },
+        passenger_ferry: { label: "Passenger / Ferry", color: 0x2dd4bf, css: "var(--ferry)" },
+        submarine: { label: "Submarine", color: 0xa78bfa, css: "var(--submarine)" },
+        submersible: { label: "Submersible", color: 0x7c5cbf, css: "var(--submersible)" },
+        cargo_merchant: { label: "Cargo / Merchant", color: 0xe3b23c, css: "var(--cargo)" },
+        environmental: { label: "Environmental", color: 0xc98b4a, css: "var(--enviro)" },
+        other_maritime_incident: { label: "Other Incident", color: 0x6b9080, css: "var(--other)" },
+        unknown: { label: "Unknown", color: 0x8891a1, css: "var(--p-muted)" }
+      };
+      const RADIUS = 5;
+      let activeFilters = new Set(Object.keys(CLASS_META));
+      let searchTerm = "";
+      let yearFrom = 0, yearTo = 2026;
+      let selectedIncident = null;
+
+      let tourActive = false;
+      let tourMatches = [];
+      let tourCurrentIdx = 0;
+      let tourInterval = null;
+      let tourPaused = false;
+
+      function passesFilter(i) {
+        if (!activeFilters.has(i.cls)) return false;
+        const y = incidentYear(i);
+        if (y !== null && (y < yearFrom || y > yearTo)) return false;
+        if (y === null && yearFrom > 0) return false;
+        if (searchTerm && !i.name.toLowerCase().includes(searchTerm)) return false;
+        return true;
+      }
+
+      /* ============================================================================
+         STACK DETECTION — group wrecks that share nearly the same coordinates
+         so they fan out into a golden-angle spiral and open the cluster picker.
+         ============================================================================ */
+      const STACK_COORD_DECIMALS = 3;
+      let stackStats = { stackCount: 0, stackedWrecks: 0, uniqueLocations: 0 };
+
+      function stackCoordKey(lat, lon) {
+        return Number(lat).toFixed(STACK_COORD_DECIMALS) + '|' + Number(lon).toFixed(STACK_COORD_DECIMALS);
+      }
+
+      function annotateStacks(list) {
+        const groups = new Map();
+        for (let i = 0; i < list.length; i++) {
+          const inc = list[i];
+          const key = stackCoordKey(inc.lat, inc.lon);
+          let bucket = groups.get(key);
+          if (!bucket) {
+            bucket = [];
+            groups.set(key, bucket);
+          }
+          bucket.push(inc);
+        }
+
+        let stackCount = 0;
+        let stackedWrecks = 0;
+        groups.forEach((members, key) => {
+          const size = members.length;
+          if (size > 1) {
+            stackCount += 1;
+            stackedWrecks += size;
+          }
+          members.sort((a, b) => {
+            const ya = a._year !== -Infinity && a._year != null ? a._year : 0;
+            const yb = b._year !== -Infinity && b._year != null ? b._year : 0;
+            if (ya !== yb) return ya - yb;
+            return String(a.name || '').localeCompare(String(b.name || ''));
+          });
+          for (let i = 0; i < members.length; i++) {
+            members[i]._stackKey = key;
+            members[i]._stackSize = size;
+            members[i]._stackIndex = i;
+          }
+        });
+
+        return { stackCount, stackedWrecks, uniqueLocations: groups.size };
+      }
+
+      const STACK_BASE_RADIUS_DEG = 0.07;
+      const STACK_RING_STEP_DEG = 0.045;
+      const STACK_GOLDEN_ANGLE = 2.399963229728653;
+
+      function displayLatLon(inc) {
+        const size = inc._stackSize || 1;
+        if (size < 2) {
+          return { lat: inc.lat, lon: inc.lon };
+        }
+        const idx = inc._stackIndex || 0;
+        const ring = Math.floor(idx / 5);
+        const stackBoost = 1 + Math.min(1.4, (size - 2) * 0.08);
+        const radiusDeg = (STACK_BASE_RADIUS_DEG + ring * STACK_RING_STEP_DEG) * stackBoost;
+        const angle = idx * STACK_GOLDEN_ANGLE;
+        const cosLat = Math.cos(inc.lat * Math.PI / 180);
+        const lonScale = Math.max(0.25, Math.abs(cosLat));
+        return {
+          lat: inc.lat + Math.cos(angle) * radiusDeg,
+          lon: inc.lon + (Math.sin(angle) * radiusDeg) / lonScale
+        };
+      }
+
+      function fmtCoords(lat, lon) {
+        const la = Math.abs(lat).toFixed(4) + "°" + (lat >= 0 ? "N" : "S");
+        const lo = Math.abs(lon).toFixed(4) + "°" + (lon >= 0 ? "E" : "W");
+        return la + ", " + lo;
+      }
+
+      function fmtDeaths(n) {
+        if (n === null || n === undefined || n === '' || n === '-' || n === 'Unknown' || n === 'unknown') {
+          return 'Unknown';
+        }
+        if (typeof n === 'number') {
+          if (!Number.isFinite(n)) return 'Unknown';
+          if (n <= 0) return 'None reported';
+          return n.toLocaleString() + ' (est.)';
+        }
+        const s = String(n).trim();
+        if (!s) return 'Unknown';
+        return s;
+      }
+
+      function resetToNormalState() {
+        activeFilters = new Set(Object.keys(CLASS_META));
+        searchTerm = "";
+        const sInput = document.getElementById('searchInput');
+        if (sInput) sInput.value = "";
+        const sDrop = document.getElementById('searchDropdown');
+        if (sDrop) {
+          sDrop.classList.remove('open');
+          sDrop.innerHTML = "";
+        }
+        selectedIncident = null;
+        if (typeof targetSprite !== 'undefined' && targetSprite) targetSprite.visible = false;
+        if (typeof hoverSprite !== 'undefined' && hoverSprite) hoverSprite.visible = false;
+        if (typeof closeDetail === 'function') closeDetail();
+
+        yearFrom = 0;
+        yearTo = 2026;
+        const yfInput = document.getElementById('yearFrom');
+        const ytInput = document.getElementById('yearTo');
+        const scrubber = document.getElementById('tlScrubber');
+        const scrubberVal = document.getElementById('tlValue');
+        if (yfInput) yfInput.value = 0;
+        if (ytInput) ytInput.value = 2026;
+        if (scrubber) scrubber.value = 2026;
+        if (scrubberVal) scrubberVal.textContent = "All Years";
+        if (typeof updateYearUI === 'function') updateYearUI();
+
+        refreshUI();
+        if (typeof animateRotation === 'function' && typeof globeGroup !== 'undefined' && globeGroup) {
+          animateRotation(0.3, 0, 13);
+        }
+      }
+
+      const chipWrap = document.getElementById('filterChips');
+      function buildChips() {
+        chipWrap.innerHTML = "";
+        const allChip = document.createElement('div');
+        allChip.className = 'chip active';
+        allChip.id = 'chipAll';
+        allChip.innerHTML = '<span class="sw" style="background:#5ab9fc"></span>All';
+        allChip.onclick = () => { resetToNormalState(); };
+        chipWrap.appendChild(allChip);
+        Object.keys(CLASS_META).forEach(k => {
+          const m = CLASS_META[k];
+          const el = document.createElement('div');
+          el.className = 'chip active';
+          el.dataset.cls = k;
+          el.style.color = m.css;
+          el.innerHTML = '<span class="sw" style="background:' + escapeHtml(m.css) + '"></span>' + escapeHtml(m.label);
+          el.onclick = () => {
+            if (activeFilters.size === 1 && activeFilters.has(k)) {
+              activeFilters = new Set(Object.keys(CLASS_META));
+            } else {
+              activeFilters = new Set([k]);
+            }
+            refreshUI();
+          };
+          chipWrap.appendChild(el);
+        });
+      }
+
+      function syncChips() {
+        const all = activeFilters.size === Object.keys(CLASS_META).length;
+        const chipAll = document.getElementById('chipAll');
+        if (chipAll) chipAll.classList.toggle('active', all);
+        chipWrap.querySelectorAll('.chip[data-cls]').forEach(el => {
+          el.classList.toggle('active', activeFilters.has(el.dataset.cls));
+        });
+      }
+
+      const listEl = document.getElementById('incidentList');
+      const sortSelect = document.getElementById('sortSelect');
+      if (sortSelect) sortSelect.addEventListener('change', buildList);
+
+      const ROW_HEIGHT = 44;
+      let virtualFiltered = [];
+      let lastStartIndex = -1;
+
+      function buildList() {
+        const sortVal = sortSelect ? sortSelect.value : 'dateDesc';
+        virtualFiltered = INCIDENTS_CLEAN.filter(passesFilter).sort((a, b) => {
+          if (sortVal === 'nameAsc') return a.name.localeCompare(b.name);
+          if (sortVal === 'nameDesc') return b.name.localeCompare(a.name);
+          const aYear = incidentYear(a);
+          const bYear = incidentYear(b);
+          const aY = aYear !== null ? aYear : -Infinity;
+          const bY = bYear !== null ? bYear : -Infinity;
+          if (sortVal === 'dateAsc') return (aY - bY) || (a.dateInfo.iso || '').localeCompare(b.dateInfo.iso || '');
+          return (bY - aY) || (b.dateInfo.iso || '').localeCompare(a.dateInfo.iso || '');
+        });
+
+        listEl.innerHTML = "";
+        document.getElementById('listCount').textContent = virtualFiltered.length + " entr" + (virtualFiltered.length === 1 ? "y" : "ies");
+
+        if (virtualFiltered.length === 0) {
+          const e = document.createElement('div');
+          e.className = 'empty';
+          e.textContent = "No incidents match these filters.";
+          listEl.appendChild(e);
+          return;
+        }
+
+        const spacer = document.createElement('div');
+        spacer.id = 'listSpacer';
+        spacer.style.height = (virtualFiltered.length * ROW_HEIGHT) + 'px';
+        spacer.style.width = '1px';
+        listEl.appendChild(spacer);
+
+        lastStartIndex = -1;
+        renderVirtual();
+      }
+
+      function renderVirtual() {
+        if (virtualFiltered.length === 0) return;
+        const scrollTop = listEl.scrollTop;
+        const startIndex = Math.max(0, Math.floor(scrollTop / ROW_HEIGHT) - 5);
+        if (startIndex === lastStartIndex) return;
+        lastStartIndex = startIndex;
+
+        const endIndex = Math.min(virtualFiltered.length, startIndex + 30);
+
+        Array.from(listEl.children).forEach(c => {
+          if (c.className.includes('row')) listEl.removeChild(c);
+        });
+
+        const frag = document.createDocumentFragment();
+        for (let i = startIndex; i < endIndex; i++) {
+          const inc = virtualFiltered[i];
+          const row = document.createElement('div');
+          row.className = 'row' + (selectedIncident === inc ? ' selected' : '');
+          row.style.position = 'absolute';
+          row.style.top = (i * ROW_HEIGHT) + 'px';
+          row.style.left = '0';
+          row.style.right = '6px';
+          row.style.height = (ROW_HEIGHT - 2) + 'px';
+          row.tabIndex = 0;
+
+          const m = CLASS_META[inc.cls] || CLASS_META.unknown;
+          const yearDisplay = incidentYear(inc) !== null ? incidentYear(inc) : 'Unknown';
+          row.innerHTML = '<span class="sw" style="background:' + escapeHtml(m.css) + '"></span><div class="rt"><div class="nm">' + escapeHtml(inc.name) + '</div><div class="yr">' + escapeHtml(yearDisplay) + ' · ' + escapeHtml(m.label) + '</div></div>';
+          row.onclick = () => selectIncident(inc, true);
+          row.onkeydown = (e) => { if (e.key === 'Enter') selectIncident(inc, true); };
+          frag.appendChild(row);
+        }
+        listEl.appendChild(frag);
+      }
+      listEl.addEventListener('scroll', renderVirtual);
+
+      function updateStats() {
+        const totalEl = document.getElementById('statTotal');
+        const shownEl = document.getElementById('statShown');
+        if (totalEl) totalEl.textContent = INCIDENTS_CLEAN.length;
+        if (shownEl) shownEl.textContent = INCIDENTS_CLEAN.filter(passesFilter).length;
+      }
+
+      const yearFromInput = document.getElementById('yearFrom');
+      const yearToInput = document.getElementById('yearTo');
+      yearFromInput.min = 0; yearFromInput.max = 2026; yearFromInput.value = 0;
+      yearToInput.min = 0; yearToInput.max = 2026; yearToInput.value = 2026;
+      yearFrom = 0;
+      yearTo = 2026;
+
+      function updateYearUI() {
+        document.getElementById('yearFromLbl').textContent = yearFrom;
+        document.getElementById('yearToLbl').textContent = yearTo;
+        const min = 0, max = 2026;
+        const pctFrom = (yearFrom - min) / (max - min) * 100;
+        const pctTo = (yearTo - min) / (max - min) * 100;
+        const fill = document.getElementById('trackFill');
+        if (fill) {
+          fill.style.left = pctFrom + "%";
+          fill.style.width = (pctTo - pctFrom) + "%";
+        }
+      }
+      yearFromInput.addEventListener('input', () => {
+        yearFrom = Math.min(parseInt(yearFromInput.value, 10), yearTo);
+        yearFromInput.value = yearFrom;
+        updateYearUI(); refreshUI(false);
+      });
+      yearToInput.addEventListener('input', () => {
+        yearTo = Math.max(parseInt(yearToInput.value, 10), yearFrom);
+        yearToInput.value = yearTo;
+        updateYearUI(); refreshUI(false);
+      });
+
+      /* ============================= UI: TIMELINE SCRUBBER ============================= */
+      const tlScrubber = document.getElementById('tlScrubber');
+      const tlValue = document.getElementById('tlValue');
+      const tlReset = document.getElementById('tlReset');
+
+      tlScrubber.addEventListener('input', (e) => {
+        const y = parseInt(e.target.value, 10);
+        tlValue.textContent = y;
+        yearFrom = y;
+        yearTo = y;
+        yearFromInput.value = y;
+        yearToInput.value = y;
+        updateYearUI();
+        refreshUI(false);
+      });
+
+      tlReset.addEventListener('click', () => {
+        yearFrom = 0;
+        yearTo = 2026;
+        yearFromInput.value = 0;
+        yearToInput.value = 2026;
+        tlScrubber.value = 2026;
+        tlValue.textContent = "All Years";
+        updateYearUI();
+        refreshUI(false);
+      });
+
+      /* ============================= UI: INSTANT SEARCH DROPDOWN ============================= */
+      const searchInput = document.getElementById('searchInput');
+      const searchDropdown = document.getElementById('searchDropdown');
+      let searchDropIndex = -1;
+
+      function renderSearchDropdown(query) {
+        if (!searchDropdown) return;
+        const q = query.trim().toLowerCase();
+        if (!q) {
+          searchDropdown.classList.remove('open');
+          searchDropdown.innerHTML = '';
+          searchDropIndex = -1;
+          return;
+        }
+
+        const matches = INCIDENTS_CLEAN.filter(passesFilter).slice(0, 10);
+
+        if (matches.length === 0) {
+          searchDropdown.innerHTML = '<div class="search-drop-item" style="cursor:default; color:var(--text-dim);">No matching shipwrecks found</div>';
+          searchDropdown.classList.add('open');
+          searchDropIndex = -1;
+          return;
+        }
+
+        searchDropdown.innerHTML = '';
+        searchDropIndex = -1;
+
+        matches.forEach((inc, idx) => {
+          const item = document.createElement('div');
+          item.className = 'search-drop-item';
+          item.dataset.index = idx;
+          const meta = CLASS_META[inc.cls] || CLASS_META.unknown;
+          const yearStr = incidentYear(inc) !== null ? incidentYear(inc) : 'Unknown';
+
+          item.innerHTML = `
+            <div class="search-drop-name">
+              <span>${escapeHtml(inc.name)}</span>
+              <span class="search-drop-badge" style="background:rgba(90,185,252,0.1); color:${escapeHtml(meta.css)}; border: 1px solid currentColor;">${escapeHtml(meta.label)}</span>
+            </div>
+            <div class="search-drop-meta">${escapeHtml(yearStr)} · ${escapeHtml(inc.sea)}</div>
+          `;
+
+          item.addEventListener('mousedown', (e) => {
+            e.preventDefault();
+            selectIncident(inc, true);
+            searchDropdown.classList.remove('open');
+            searchInput.blur();
+          });
+
+          searchDropdown.appendChild(item);
+        });
+
+        searchDropdown.classList.add('open');
+      }
+
+      function highlightDropItem(items) {
+        items.forEach((it, idx) => {
+          it.classList.toggle('selected', idx === searchDropIndex);
+          if (idx === searchDropIndex) {
+            it.scrollIntoView({ block: 'nearest' });
+          }
+        });
+      }
+
+      function stopAutoRotate() {
+        autoRotate = false;
+        const btn = document.getElementById('autoRotateBtn');
+        if (btn) btn.classList.remove('on');
+      }
+
+      searchInput.addEventListener('input', (e) => {
+        if (e.target.value.trim()) {
+          stopAutoRotate();
+        }
+        searchTerm = e.target.value.trim().toLowerCase();
+        refreshUI(false);
+        renderSearchDropdown(e.target.value);
+      });
+
+      searchInput.addEventListener('focus', (e) => {
+        if (e.target.value.trim()) {
+          stopAutoRotate();
+          renderSearchDropdown(e.target.value);
+        }
+      });
+
+      searchInput.addEventListener('keydown', (e) => {
+        if (!searchDropdown) return;
+        const items = searchDropdown.querySelectorAll('.search-drop-item:not([style*="cursor:default"])');
+        if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          if (items.length > 0) {
+            searchDropIndex = (searchDropIndex + 1) % items.length;
+            highlightDropItem(items);
+          }
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          if (items.length > 0) {
+            searchDropIndex = (searchDropIndex - 1 + items.length) % items.length;
+            highlightDropItem(items);
+          }
+        } else if (e.key === 'Enter') {
+          e.preventDefault();
+          if (searchDropIndex >= 0 && items[searchDropIndex]) {
+            items[searchDropIndex].dispatchEvent(new MouseEvent('mousedown'));
+          } else {
+            const matches = INCIDENTS_CLEAN.filter(passesFilter);
+            if (matches.length > 0) {
+              selectIncident(matches[0], true);
+              searchDropdown.classList.remove('open');
+              searchInput.blur();
+            }
+          }
+        } else if (e.key === 'Escape') {
+          searchDropdown.classList.remove('open');
+        }
+      });
+
+      document.addEventListener('click', (e) => {
+        if (searchDropdown && !e.target.closest('.searchRow')) {
+          searchDropdown.classList.remove('open');
+        }
+      });
+
+      /* ============================= UI: DETAIL PANEL ============================= */
+      const detailEl = document.getElementById('detail');
+      const overlayEl = document.getElementById('overlay');
+
+      function openDetail(inc) {
+        const m = CLASS_META[inc.cls] || CLASS_META.unknown;
+        document.getElementById('dBadge').style.color = m.css;
+        document.getElementById('dBadgeText').textContent = m.label;
+        document.getElementById('dName').textContent = inc.name;
+        const yearDisplay = incidentYear(inc) !== null ? incidentYear(inc) : 'Unknown';
+        document.getElementById('dSub').textContent = yearDisplay + " · " + inc.sea;
+        document.getElementById('dDate').textContent = fmtDate(inc);
+        document.getElementById('dDeaths').textContent = fmtDeaths(inc.deaths);
+        document.getElementById('dCoords').textContent = fmtCoords(inc.lat, inc.lon);
+        document.getElementById('dSea').textContent = inc.sea;
+        document.getElementById('dDesc').textContent = inc.desc;
+
+        const imgEl = document.getElementById('dImg');
+        imgEl.style.display = 'none';
+        imgEl.src = '';
+        imgEl.alt = inc.name ? (inc.name + ' historical image') : '';
+
+        let wikiTitle = null;
+
+        const srcEl = document.getElementById('dSources');
+        srcEl.innerHTML = '';
+
+        // 1. Dedicated Wreckship detail page link for this wreck
+        const wreckSlug = wreckRecordSlug(inc.name);
+        if (wreckSlug) {
+          const ownLink = document.createElement('a');
+          ownLink.className = 'srcLink srcLink--wreckship';
+          ownLink.href = '/wreck/' + encodeURIComponent(wreckSlug) + '/';
+          ownLink.innerHTML = escapeHtml('Wreckship Record — ' + inc.name + ' →') +
+            '<span class="srcDomain">' + escapeHtml('wreckship.me/wreck/' + wreckSlug + '/') + '</span>';
+          srcEl.appendChild(ownLink);
+        }
+
+        // 2. External primary/archival sources
+        if (inc.src && inc.src.length > 0) {
+          inc.src.forEach(url => {
+            const safeUrl = safeHttpUrl(url);
+            if (!safeUrl) return;
+            const a = document.createElement('a');
+            a.className = 'srcLink';
+            a.href = safeUrl;
+            a.target = '_blank';
+            a.rel = 'noopener noreferrer';
+            let label = safeUrl;
+            if (/^emodnet$/i.test(String(url).trim())) {
+              label = 'EMODnet Human Activities — Heritage Shipwrecks';
+            } else if (safeUrl.includes('wikipedia.org')) {
+              const cleanTitle = decodeURIComponent(safeUrl.split('/').pop().replace(/_/g, ' ').replace(/\(.*\)/, '').trim());
+              if (safeUrl.includes('/wiki/')) wikiTitle = safeUrl.split('/wiki/')[1].split(/[?#]/)[0];
+              label = 'Wikipedia: ' + cleanTitle;
+            }
+            a.textContent = label + ' →';
+            srcEl.appendChild(a);
+          });
+        }
+
+        if (wikiTitle) {
+          const api = `https://en.wikipedia.org/w/api.php?action=query&prop=pageimages&format=json&piprop=original|thumbnail&pithumbsize=600&titles=${encodeURIComponent(wikiTitle)}&origin=*`;
+          fetch(api).then(r => r.json()).then(data => {
+            const pages = data.query?.pages;
+            if (pages) {
+              const first = Object.keys(pages)[0];
+              if (first !== '-1') {
+                const thumb = pages[first].thumbnail && pages[first].thumbnail.source;
+                const original = pages[first].original && pages[first].original.source;
+                const imgUrl = safeHttpUrl(thumb || original);
+                if (imgUrl) {
+                  try {
+                    const host = new URL(imgUrl).hostname;
+                    if (host === 'upload.wikimedia.org' || host.endsWith('.wikimedia.org')) {
+                      imgEl.src = imgUrl;
+                      imgEl.style.display = 'block';
+                    }
+                  } catch (err) { /* ignore bad image URL */ }
+                }
+              }
+            }
+          }).catch(() => { });
+        }
+
+        document.getElementById('dPrecision').textContent = inc.precision === 'exact'
+          ? '📍 Coordinates officially confirmed by maritime authorities.'
+          : '📍 Coordinates are approximate — placed at the reported regional position.';
+        detailEl.classList.add('open');
+        overlayEl.classList.add('show');
+      }
+
+      function closeDetail(resetToDefault = false) {
+        closeClusterPicker();
+        detailEl.classList.remove('open');
+        overlayEl.classList.remove('show');
+        selectedIncident = null;
+        if (targetSprite) targetSprite.visible = false;
+        buildList();
+        if (typeof animateRotation === 'function' && globeGroup) {
+          if (resetToDefault) {
+            animateRotation(0.3, 0, 13);
+          } else {
+            animateRotation(globeGroup.rotation.x, globeGroup.rotation.y, preFlyZoom);
+          }
+        }
+        const shouldRestoreAutoRotate = (resetToDefault || preFlyAutoRotate) && !userManuallyStoppedRotation;
+        if (shouldRestoreAutoRotate) {
+          setTimeout(() => {
+            if (!selectedIncident) {
+              autoRotate = true;
+              const btn = document.getElementById('autoRotateBtn');
+              if (btn) btn.classList.add('on');
+            }
+          }, 950);
+        }
+      }
+
+      function handleManualClose() {
+        if (tourActive) {
+          exitTour();
+        } else {
+          closeDetail(false);
+        }
+      }
+      document.getElementById('detailClose').onclick = handleManualClose;
+      overlayEl.onclick = handleManualClose;
+
+      /* ============================= MOBILE SIDEBAR ============================= */
+      const sidebarEl = document.getElementById('sidebar');
+      document.getElementById('menuBtn').onclick = () => sidebarEl.classList.toggle('open');
+
+      /* ============================= SIDEBAR COLLAPSE ============================= */
+      const sidebarToggle = document.getElementById('sidebarToggle');
+      let sidebarCollapsed = false;
+      sidebarToggle.onclick = () => {
+        sidebarCollapsed = !sidebarCollapsed;
+        sidebarEl.classList.toggle('collapsed', sidebarCollapsed);
+        sidebarToggle.classList.toggle('collapsed', sidebarCollapsed);
+        sidebarToggle.textContent = sidebarCollapsed ? '▸' : '◂';
+        document.getElementById('legend').classList.toggle('sb-collapsed', sidebarCollapsed);
+      };
+
+      /* ============================= REFRESH ============================= */
+      function refreshUI(rebuildChips) {
+        if (selectedIncident && !passesFilter(selectedIncident)) {
+          detailEl.classList.remove('open');
+          overlayEl.classList.remove('show');
+          selectedIncident = null;
+          if (targetSprite) targetSprite.visible = false;
+        }
+        if (rebuildChips !== false) syncChips();
+        buildList();
+        updateStats();
+        updateMarkerVisibility();
+      }
+
+      /* ============================================================================
+         THREE.JS GLOBE — Exact Original Scene, Earth, Moon, Ship SVG Icons & Controls
+         ============================================================================ */
+      let scene, camera, renderer, globeGroup, markerObjects = [];
+      let dragging = false, lastX = 0, lastY = 0, velX = 0, velY = 0;
+      let draggingMoon = false, lastMoonX = 0, lastMoonY = 0;
+      let preFlyRotationX = 0.3;
+      let preFlyRotationY = 0;
+      let preFlyZoom = 13;
+      let preFlyAutoRotate = true;
+      let autoRotate = !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+      let userManuallyStoppedRotation = false;
+      let raycaster, mouse;
+      const canvas = document.getElementById('globeCanvas');
+
+      function latLonToVector3(lat, lon, radius) {
+        const phi = (90 - lat) * Math.PI / 180;
+        const theta = (lon + 180) * Math.PI / 180;
+        return new THREE.Vector3(
+          -radius * Math.sin(phi) * Math.cos(theta),
+          radius * Math.cos(phi),
+          radius * Math.sin(phi) * Math.sin(theta)
+        );
+      }
+
+      // High-quality SVG silhouettes for each vessel category (restored verbatim from original globe)
+      const ICON_SVG = {
+        military: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 40" fill="{COLOR}"><path d="M 5,29 L 5,32 L 6,34 L 86,34 L 97,26 L 72,27.5 L 72,29 Z" /><path d="M 72,27.5 L 71,27.5 L 67,20 L 62,20 L 62,22 L 50,22 L 50,29 Z" /><path d="M 50,29 L 50,24 L 30,24 L 30,29 Z" /><path d="M 48,22 L 46,15 L 41,16 L 43,22 Z" /><path d="M 80,27.2 L 80,24.5 L 83,24.5 L 85,27.2 Z" /><path d="M 83,25 L 90,25 L 90,25.8 L 83,25.8 Z" /><path d="M 13,29 L 13,26 L 16,26 L 18,29 Z" /><path d="M 14,26.7 L 7,26.7 L 7,27.3 L 14,27.3 Z" /><path d="M 74,27.4 A 1.2 1.2 0 0 1 76.4 27.4 Z" /><rect x="57.5" y="5" width="1" height="15" /><circle cx="58" cy="8" r="2.2" /><path d="M 55,20 L 57.5,12 L 58.5,12 L 61,20 Z" /><rect x="53" y="13" width="10" height="0.8" /><rect x="55" y="10.5" width="6" height="0.6" /><rect x="53.8" y="11" width="0.4" height="4" /><rect x="54.8" y="11" width="0.4" height="4" /><rect x="55.8" y="11" width="0.4" height="4" /><rect x="37.6" y="10" width="0.8" height="14" /><rect x="4.8" y="27.5" width="0.4" height="1.5" /><rect x="7.8" y="27.5" width="0.4" height="1.5" /><rect x="10.8" y="27.5" width="0.4" height="1.5" /><rect x="4.8" y="27.5" width="6.4" height="0.4" /></svg>',
+        passenger_ferry: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="{COLOR}"><path d="M20 21c-1.39 0-2.78-.47-4-1.32-2.44 1.71-5.56 1.71-8 0C6.78 20.53 5.39 21 4 21H2v2h2c1.38 0 2.74-.35 4-.99 2.52 1.29 5.48 1.29 8 0 1.26.65 2.62.99 4 .99h2v-2h-2zM3.95 19H4c1.6 0 3.02-.88 4-2 .98 1.12 2.4 2 4 2s3.02-.88 4-2c.98 1.12 2.4 2 4 2h.05l1.89-6.68c.08-.26.06-.54-.06-.78s-.34-.42-.6-.5L20 11v-1.5c0-.83-.67-1.5-1.5-1.5.05-.22.1-.47.1-.73 0-1.42-1.36-2.61-3.07-2.74l-2.03-3.05c-.15-.22-.4-.36-.68-.4-.27-.04-.55.04-.76.22L9 4.3V3H6v1.94L3.84 6.78c-.26.22-.38.56-.3.89l.86 3.44C4.16 11.23 4 11.36 4 11.53c0 .17.06.33.17.44l.8 1.07.03.04L3.95 19z"/></svg>',
+        ferry: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="{COLOR}"><path d="M20 21c-1.39 0-2.78-.47-4-1.32-2.44 1.71-5.56 1.71-8 0C6.78 20.53 5.39 21 4 21H2v2h2c1.38 0 2.74-.35 4-.99 2.52 1.29 5.48 1.29 8 0 1.26.65 2.62.99 4 .99h2v-2h-2zM3.95 19H4c1.6 0 3.02-.88 4-2 .98 1.12 2.4 2 4 2s3.02-.88 4-2c.98 1.12 2.4 2 4 2h.05l1.89-6.68c.08-.26.06-.54-.06-.78s-.34-.42-.6-.5L20 11v-1.5c0-.83-.67-1.5-1.5-1.5.05-.22.1-.47.1-.73 0-1.42-1.36-2.61-3.07-2.74l-2.03-3.05c-.15-.22-.4-.36-.68-.4-.27-.04-.55.04-.76.22L9 4.3V3H6v1.94L3.84 6.78c-.26.22-.38.56-.3.89l.86 3.44C4.16 11.23 4 11.36 4 11.53c0 .17.06.33.17.44l.8 1.07.03.04L3.95 19z"/></svg>',
+        submarine: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="{COLOR}"><path d="M20 13a4 4 0 00-4-4h-3V6h2V4h-6v5H5a4 4 0 000 8h15v-4zM7.5 15A1.5 1.5 0 119 13.5 1.5 1.5 0 017.5 15z"/></svg>',
+        submersible: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="{COLOR}"><path d="M20 13a4 4 0 00-4-4h-3V6h2V4h-6v5H5a4 4 0 000 8h15v-4zM7.5 15A1.5 1.5 0 119 13.5 1.5 1.5 0 017.5 15z"/></svg>',
+        cargo_merchant: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="{COLOR}"><path fill-rule="evenodd" d="M 15,65 Q 32.5,62 49,63 L 49,94 L 25,90 Z M 39.5,70 C 39.5,68.5 38.5,67 37,67 C 35.5,67 34.5,68.5 34.5,70 C 34.5,71.5 35.5,73 37,73 C 38.5,73 39.5,71.5 39.5,70 Z" /><path fill-rule="evenodd" d="M 85,65 Q 67.5,62 51,63 L 51,94 L 75,90 Z M 65.5,70 C 65.5,68.5 64.5,67 63,67 C 61.5,67 60.5,68.5 60.5,70 C 60.5,71.5 61.5,73 63,73 C 64.5,73 65.5,71.5 65.5,70 Z" /><rect x="21" y="51" width="10" height="10" /><rect x="33" y="51" width="10" height="10" /><rect x="45" y="51" width="10" height="10" /><rect x="57" y="51" width="10" height="10" /><rect x="69" y="51" width="10" height="10" /><rect x="21" y="39" width="10" height="10" /><rect x="33" y="39" width="10" height="10" /><rect x="45" y="39" width="10" height="10" /><rect x="57" y="39" width="10" height="10" /><rect x="69" y="39" width="10" height="10" /><path d="M 22,37 L 24,30 L 76,30 L 78,37 Z" /><rect x="28" y="26" width="44" height="2" /><rect x="28" y="19" width="44" height="3" /><rect x="28" y="22" width="3" height="4" /><rect x="69" y="22" width="3" height="4" /><rect x="37" y="22" width="2" height="4" /><rect x="45" y="22" width="2" height="4" /><rect x="53" y="22" width="2" height="4" /><rect x="61" y="22" width="2" height="4" /><rect x="26" y="16" width="48" height="3" /><path d="M 40,16 L 43,9 L 57,9 L 60,16 Z" /></svg>',
+        cargo: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="{COLOR}"><path fill-rule="evenodd" d="M 15,65 Q 32.5,62 49,63 L 49,94 L 25,90 Z M 39.5,70 C 39.5,68.5 38.5,67 37,67 C 35.5,67 34.5,68.5 34.5,70 C 34.5,71.5 35.5,73 37,73 C 38.5,73 39.5,71.5 39.5,70 Z" /><path fill-rule="evenodd" d="M 85,65 Q 67.5,62 51,63 L 51,94 L 75,90 Z M 65.5,70 C 65.5,68.5 64.5,67 63,67 C 61.5,67 60.5,68.5 60.5,70 C 60.5,71.5 61.5,73 63,73 C 64.5,73 65.5,71.5 65.5,70 Z" /><rect x="21" y="51" width="10" height="10" /><rect x="33" y="51" width="10" height="10" /><rect x="45" y="51" width="10" height="10" /><rect x="57" y="51" width="10" height="10" /><rect x="69" y="51" width="10" height="10" /><rect x="21" y="39" width="10" height="10" /><rect x="33" y="39" width="10" height="10" /><rect x="45" y="39" width="10" height="10" /><rect x="57" y="39" width="10" height="10" /><rect x="69" y="39" width="10" height="10" /><path d="M 22,37 L 24,30 L 76,30 L 78,37 Z" /><rect x="28" y="26" width="44" height="2" /><rect x="28" y="19" width="44" height="3" /><rect x="28" y="22" width="3" height="4" /><rect x="69" y="22" width="3" height="4" /><rect x="37" y="22" width="2" height="4" /><rect x="45" y="22" width="2" height="4" /><rect x="53" y="22" width="2" height="4" /><rect x="61" y="22" width="2" height="4" /><rect x="26" y="16" width="48" height="3" /><path d="M 40,16 L 43,9 L 57,9 L 60,16 Z" /></svg>',
+        environmental: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="{COLOR}"><path d="M11 15h2v2h-2zm0-8h2v6h-2zm.99-5C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"/></svg>',
+        enviro: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="{COLOR}"><path d="M11 15h2v2h-2zm0-8h2v6h-2zm.99-5C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"/></svg>',
+        other_maritime_incident: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="{COLOR}"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H8c0-2.21 1.79-4 4-4s4 1.79 4 4c0 .88-.36 1.68-.93 2.25z"/></svg>',
+        unknown: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="{COLOR}"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H8c0-2.21 1.79-4 4-4s4 1.79 4 4c0 .88-.36 1.68-.93 2.25z"/></svg>'
+      };
+
+      const iconTextureCache = {};
+
+      function makeShipIcon(cls, colorHex) {
+        const key = cls + '_' + colorHex;
+        if (iconTextureCache[key]) return iconTextureCache[key];
+
+        const sz = 128;
+        const c = document.createElement('canvas'); c.width = sz; c.height = sz;
+        const ctx = c.getContext('2d');
+        const col = '#' + colorHex.toString(16).padStart(6, '0');
+
+        const tex = new THREE.CanvasTexture(c);
+        iconTextureCache[key] = tex;
+
+        const img = new Image();
+        const svg = ICON_SVG[cls] ? ICON_SVG[cls].replace('{COLOR}', encodeURIComponent(col)) : ICON_SVG['cargo'].replace('{COLOR}', encodeURIComponent(col));
+        img.src = 'data:image/svg+xml;charset=utf-8,' + svg;
+        img.onload = () => {
+          ctx.drawImage(img, 10, 10, 108, 108);
+          tex.needsUpdate = true;
+        };
+
+        return tex;
+      }
+
+      function makeTargetTexture() {
+        const c = document.createElement('canvas'); c.width = 256; c.height = 256;
+        const ctx = c.getContext('2d');
+        ctx.strokeStyle = '#ffffff';
+
+        ctx.lineWidth = 4;
+        ctx.setLineDash([15, 10]);
+        ctx.beginPath(); ctx.arc(128, 128, 100, 0, Math.PI * 2); ctx.stroke();
+
+        ctx.setLineDash([]);
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(128, 128, 80, 0, Math.PI * 2); ctx.stroke();
+
+        ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.moveTo(128, 0); ctx.lineTo(128, 50); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(128, 206); ctx.lineTo(128, 256); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(0, 128); ctx.lineTo(50, 128); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(206, 128); ctx.lineTo(256, 128); ctx.stroke();
+
+        return new THREE.CanvasTexture(c);
+      }
+
+      let targetSprite;
+
+      function initGlobe() {
+        const stage = getStageSize();
+        scene = new THREE.Scene();
+        camera = new THREE.PerspectiveCamera(45, stage.w / stage.h, 0.1, 1000);
+        camera.position.z = 13;
+
+        renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        renderer.setSize(stage.w, stage.h);
+
+        let starMaterials = [];
+        let celestialGlows = {};
+        window.moonGroup = null;
+        window.moonMesh = null;
+
+        function makeStarTexture() {
+          const c = document.createElement('canvas'); c.width = 32; c.height = 32;
+          const ctx = c.getContext('2d');
+          const g = ctx.createRadialGradient(16, 16, 0, 16, 16, 16);
+          g.addColorStop(0, 'rgba(255,255,255,1)');
+          g.addColorStop(0.4, 'rgba(220,230,255,0.55)');
+          g.addColorStop(1, 'rgba(255,255,255,0)');
+          ctx.fillStyle = g; ctx.fillRect(0, 0, 32, 32);
+          return new THREE.CanvasTexture(c);
+        }
+        const starTex = makeStarTexture();
+
+        (function buildStarfield() {
+          const count = 2800;
+          const pos = new Float32Array(count * 3);
+          for (let i = 0; i < count; i++) {
+            const r = 55 + Math.random() * 140;
+            const th = Math.random() * Math.PI * 2;
+            const ph = Math.acos(2 * Math.random() - 1);
+            pos[i * 3] = r * Math.sin(ph) * Math.cos(th);
+            pos[i * 3 + 1] = r * Math.sin(ph) * Math.sin(th);
+            pos[i * 3 + 2] = r * Math.cos(ph);
+          }
+          const geo = new THREE.BufferGeometry();
+          geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+          const mat = new THREE.PointsMaterial({
+            map: starTex, size: 0.85, transparent: true, opacity: 0.55,
+            blending: THREE.AdditiveBlending, depthWrite: false
+          });
+          starMaterials.push(mat);
+          scene.add(new THREE.Points(geo, mat));
+        })();
+
+        const spaceGroup = new THREE.Group();
+        scene.add(spaceGroup);
+
+        // 3D Textured Moon (interactive — draggable in 3D)
+        window.moonGroup = new THREE.Group();
+        window.moonGroup.position.set(7.5, 4.6, 0);
+        spaceGroup.add(window.moonGroup);
+        const moonMat = new THREE.MeshPhongMaterial({ color: 0xc8cad2, shininess: 4, emissive: 0x0a0f18 });
+        window.moonMesh = new THREE.Mesh(new THREE.SphereGeometry(0.85, 32, 32), moonMat);
+        window.moonGroup.add(window.moonMesh);
+        const moonLoader = new THREE.TextureLoader();
+        moonLoader.crossOrigin = 'anonymous';
+        moonLoader.load(
+          'https://threejs.org/examples/textures/planets/moon_1024.jpg',
+          (tex) => { window.moonMesh.material.map = tex; window.moonMesh.material.needsUpdate = true; },
+          undefined,
+          () => { }
+        );
+        const moonGlow = new THREE.Sprite(new THREE.SpriteMaterial({
+          map: starTex, color: 0xb0c4de, transparent: true, opacity: 0.45, blending: THREE.AdditiveBlending
+        }));
+        moonGlow.scale.set(3.6, 3.6, 1);
+        window.moonGroup.add(moonGlow);
+        celestialGlows.moon = moonGlow;
+
+        window.updateCelestialTimeSystem = function () {
+          const now = new Date();
+          const hour = now.getHours() + now.getMinutes() / 60;
+          let nightFactor = 0;
+          if (hour >= 20 || hour <= 5) nightFactor = 1.0;
+          else if (hour > 5 && hour < 8) nightFactor = 1.0 - (hour - 5) / 3.0;
+          else if (hour >= 8 && hour <= 17) nightFactor = 0.0;
+          else if (hour > 17 && hour < 20) nightFactor = (hour - 17) / 3.0;
+          const starBase = 0.18 + 0.72 * nightFactor;
+          if (starMaterials[0]) starMaterials[0].opacity = starBase;
+          if (celestialGlows.moon) celestialGlows.moon.material.opacity = 0.15 + 0.55 * nightFactor;
+        };
+
+        globeGroup = new THREE.Group();
+        scene.add(globeGroup);
+
+        // Opaque base Earth sphere
+        const geo = new THREE.SphereGeometry(RADIUS, 64, 64);
+        const fallbackMat = new THREE.MeshPhongMaterial({ color: 0x0a1e2e, emissive: 0x050e18, shininess: 8, transparent: false });
+        const globeMesh = new THREE.Mesh(geo, fallbackMat);
+        globeGroup.add(globeMesh);
+
+        // Lat/long grid overlay
+        const gridGroup = new THREE.Group();
+        const gridMat = new THREE.LineBasicMaterial({ color: 0x1e3a4d, transparent: true, opacity: 0.42 });
+        for (let lat = -60; lat <= 60; lat += 30) {
+          const pts = [];
+          for (let lon = -180; lon <= 180; lon += 4) { pts.push(latLonToVector3(lat, lon, RADIUS * 1.001)); }
+          gridGroup.add(new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(pts), gridMat));
+        }
+        for (let lon = -180; lon < 180; lon += 30) {
+          const pts = [];
+          for (let lat = -90; lat <= 90; lat += 4) { pts.push(latLonToVector3(lat, lon, RADIUS * 1.001)); }
+          gridGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), gridMat));
+        }
+        globeGroup.add(gridGroup);
+
+        // Atmosphere glow matching homepage cornflower/ocean palette
+        const glowGeo = new THREE.SphereGeometry(RADIUS * 1.04, 48, 48);
+        const glowMat = new THREE.MeshBasicMaterial({ color: 0x5ab9fc, transparent: true, opacity: 0.065, side: THREE.BackSide });
+        globeGroup.add(new THREE.Mesh(glowGeo, glowMat));
+
+        // Lights
+        scene.add(new THREE.AmbientLight(0x8fb3c9, 0.92));
+        const dl = new THREE.DirectionalLight(0xffffff, 0.62);
+        dl.position.set(5, 3, 8);
+        scene.add(dl);
+
+        // High-res Earth texture
+        const loader = new THREE.TextureLoader();
+        loader.crossOrigin = 'anonymous';
+        loader.load(
+          'https://threejs.org/examples/textures/planets/earth_atmos_2048.jpg',
+          (tex) => { globeMesh.material = new THREE.MeshPhongMaterial({ map: tex, shininess: 8, transparent: false }); },
+          undefined,
+          () => { }
+        );
+
+        // Category-batched THREE.Points with custom ship icon textures
+        const byClass = {};
+        INCIDENTS_CLEAN.forEach((inc) => {
+          if (!byClass[inc.cls]) byClass[inc.cls] = [];
+          byClass[inc.cls].push(inc);
+        });
+
+        Object.keys(byClass).forEach(cls => {
+          const list = byClass[cls];
+          const m = CLASS_META[cls] || CLASS_META.unknown;
+          const tex = makeShipIcon(cls, m.color);
+
+          const mat = new THREE.PointsMaterial({
+            map: tex, size: 0.36, transparent: true, depthTest: true, depthWrite: false, sizeAttenuation: true, alphaTest: 0.1
+          });
+
+          const posArray = new Float32Array(list.length * 3);
+          for (let i = 0; i < list.length; i++) {
+            const disp = displayLatLon(list[i]);
+            const pos = latLonToVector3(disp.lat, disp.lon, RADIUS * 1.008);
+            posArray[i * 3] = pos.x; posArray[i * 3 + 1] = pos.y; posArray[i * 3 + 2] = pos.z;
+          }
+
+          const ptGeo = new THREE.BufferGeometry();
+          ptGeo.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+
+          const points = new THREE.Points(ptGeo, mat);
+          points.userData = { isMarkers: true, list: list, baseSize: 0.36, originalPositions: posArray.slice() };
+          globeGroup.add(points);
+          markerObjects.push(points);
+        });
+
+        updateMarkerSizes();
+
+        // Target crosshair & hover sprites
+        const tmMat = new THREE.SpriteMaterial({ map: makeTargetTexture(), transparent: true, depthTest: false, depthWrite: false, blending: THREE.AdditiveBlending });
+        targetSprite = new THREE.Sprite(tmMat);
+        targetSprite.visible = false;
+        globeGroup.add(targetSprite);
+
+        hoverSprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: makeTargetTexture(), transparent: true, depthTest: false, depthWrite: false, blending: THREE.AdditiveBlending, color: 0xffffff }));
+        hoverSprite.visible = false;
+        hoverSprite.scale.set(0.24, 0.24, 1);
+        globeGroup.add(hoverSprite);
+
+        raycaster = new THREE.Raycaster();
+        raycaster.params.Points = { threshold: 0.1 };
+        mouse = new THREE.Vector2();
+
+        canvas.addEventListener('pointerdown', onDown);
+        canvas.addEventListener('pointermove', onMove);
+        canvas.addEventListener('pointerup', onUp);
+        canvas.addEventListener('wheel', onWheel, { passive: false });
+        canvas.addEventListener('dblclick', () => { camera.position.z = 13; globeGroup.rotation.x = 0.3; globeGroup.rotation.y = 0; updateMarkerSizes(); });
+        window.addEventListener('resize', onResize);
+
+        document.getElementById('zoomInBtn').onclick = () => { camera.position.z = Math.max(camera.position.z - 1, 6.5); updateMarkerSizes(); };
+        document.getElementById('zoomOutBtn').onclick = () => { camera.position.z = Math.min(camera.position.z + 1, 25); updateMarkerSizes(); };
+        document.getElementById('resetBtn').onclick = () => { camera.position.z = 13; globeGroup.rotation.x = 0.3; globeGroup.rotation.y = 0; updateMarkerSizes(); };
+        const autoRotateBtn = document.getElementById('autoRotateBtn');
+        if (autoRotateBtn) {
+          autoRotateBtn.classList.toggle('on', autoRotate);
+          autoRotateBtn.onclick = function () {
+            autoRotate = !autoRotate;
+            userManuallyStoppedRotation = !autoRotate;
+            this.classList.toggle('on', autoRotate);
+          };
+        }
+
+        globeGroup.rotation.x = 0.3;
+        animate();
+      }
+
+      let hoveredSprite = null;
+      let hoverSprite = null;
+      const tooltip = document.getElementById('tooltip');
+      const clusterPickerEl = document.getElementById('clusterPicker');
+
+      function wreckIdentity(inc) {
+        return String(inc.name || '') + '|' + String(inc.date || '') + '|' + inc.lat + '|' + inc.lon;
+      }
+
+      function collectWrecksAtHits(intersects) {
+        const found = [];
+        const seen = new Set();
+        for (let i = 0; i < intersects.length; i++) {
+          const hit = intersects[i];
+          const list = hit.object && hit.object.userData && hit.object.userData.list;
+          if (!list || hit.index == null) continue;
+          const inc = list[hit.index];
+          if (!inc || !passesFilter(inc)) continue;
+          const id = wreckIdentity(inc);
+          if (seen.has(id)) continue;
+          seen.add(id);
+          found.push(inc);
+        }
+        if (!found.length) return found;
+
+        const primary = found[0];
+        if (primary._stackKey && (primary._stackSize || 1) > 1) {
+          for (let i = 0; i < INCIDENTS_CLEAN.length; i++) {
+            const inc = INCIDENTS_CLEAN[i];
+            if (inc._stackKey !== primary._stackKey || !passesFilter(inc)) continue;
+            const id = wreckIdentity(inc);
+            if (seen.has(id)) continue;
+            seen.add(id);
+            found.push(inc);
+          }
+        }
+        found.sort((a, b) => {
+          const ya = a._year !== -Infinity && a._year != null ? a._year : 0;
+          const yb = b._year !== -Infinity && b._year != null ? b._year : 0;
+          if (ya !== yb) return ya - yb;
+          return String(a.name || '').localeCompare(String(b.name || ''));
+        });
+        return found;
+      }
+
+      function closeClusterPicker() {
+        if (!clusterPickerEl) return;
+        clusterPickerEl.classList.remove('open');
+        clusterPickerEl.hidden = true;
+        clusterPickerEl.innerHTML = '';
+      }
+
+      function openClusterPicker(wrecks, clientX, clientY) {
+        if (!clusterPickerEl || !wrecks.length) return;
+        clusterPickerEl.innerHTML = '';
+        const head = document.createElement('div');
+        head.className = 'cp-head';
+        head.textContent = wrecks.length + ' shipwrecks here — pick one';
+        clusterPickerEl.appendChild(head);
+
+        wrecks.forEach(inc => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'cp-item';
+          btn.setAttribute('role', 'option');
+          const meta = CLASS_META[inc.cls] || CLASS_META.unknown;
+          const year = incidentYear(inc);
+          const nameEl = document.createElement('span');
+          nameEl.className = 'cp-name';
+          nameEl.textContent = inc.name || 'Unknown vessel';
+          const metaEl = document.createElement('span');
+          metaEl.className = 'cp-meta';
+          metaEl.textContent = (year !== null ? year : 'Unknown year') + ' · ' + meta.label;
+          btn.appendChild(nameEl);
+          btn.appendChild(metaEl);
+          btn.addEventListener('click', (ev) => {
+            ev.stopPropagation();
+            closeClusterPicker();
+            selectIncident(inc, true);
+          });
+          clusterPickerEl.appendChild(btn);
+        });
+
+        clusterPickerEl.hidden = false;
+        clusterPickerEl.classList.add('open');
+
+        const pad = 12;
+        const rect = clusterPickerEl.getBoundingClientRect();
+        let left = clientX + pad;
+        let top = clientY - Math.min(rect.height * 0.35, 80);
+        if (left + rect.width > window.innerWidth - 8) left = Math.max(8, clientX - rect.width - pad);
+        if (left < 8) left = 8;
+        if (top + rect.height > window.innerHeight - 8) top = Math.max(8, window.innerHeight - rect.height - 8);
+        if (top < 8) top = 8;
+        clusterPickerEl.style.left = left + 'px';
+        clusterPickerEl.style.top = top + 'px';
+      }
+
+      function onDown(e) {
+        const rect = canvas.getBoundingClientRect();
+        mouse.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+        mouse.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+        raycaster.setFromCamera(mouse, camera);
+
+        if (clusterPickerEl && clusterPickerEl.classList.contains('open')) {
+          const path = typeof e.composedPath === 'function' ? e.composedPath() : [];
+          if (!path.includes(clusterPickerEl)) closeClusterPicker();
+        }
+
+        if (typeof window.moonMesh !== 'undefined' && window.moonMesh) {
+          const intersectsMoon = raycaster.intersectObject(window.moonMesh, true);
+          if (intersectsMoon.length > 0) {
+            draggingMoon = true;
+            lastMoonX = e.clientX;
+            lastMoonY = e.clientY;
+            canvas.classList.add('dragging');
+            return;
+          }
+        }
+
+        dragging = true;
+        lastX = e.clientX;
+        lastY = e.clientY;
+        velX = 0; velY = 0;
+        canvas.classList.add('dragging');
+      }
+
+      function onMove(e) {
+        if (draggingMoon) {
+          const dx = e.clientX - lastMoonX, dy = e.clientY - lastMoonY;
+          if (window.moonGroup) {
+            window.moonGroup.rotation.y += dx * 0.008;
+            window.moonGroup.rotation.x += dy * 0.008;
+          }
+          lastMoonX = e.clientX; lastMoonY = e.clientY;
+          return;
+        }
+
+        if (dragging) {
+          const dx = e.clientX - lastX, dy = e.clientY - lastY;
+          globeGroup.rotation.y += dx * 0.005;
+          globeGroup.rotation.x += dy * 0.005;
+          globeGroup.rotation.x = Math.max(-1.2, Math.min(1.2, globeGroup.rotation.x));
+          velX = dx * 0.005; velY = dy * 0.005;
+          lastX = e.clientX; lastY = e.clientY;
+          return;
+        }
+
+        const rect = canvas.getBoundingClientRect();
+        mouse.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+        mouse.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+        raycaster.setFromCamera(mouse, camera);
+
+        if (typeof window.moonMesh !== 'undefined' && window.moonMesh) {
+          const intersectsMoon = raycaster.intersectObject(window.moonMesh, true);
+          if (intersectsMoon.length > 0) {
+            canvas.style.cursor = 'grab';
+            return;
+          }
+        }
+
+        const visibleMarkers = markerObjects.filter(s => s.visible);
+        const intersects = raycaster.intersectObjects(visibleMarkers);
+
+        if (intersects.length > 0) {
+          const hit = intersects[0];
+          const inc = hit.object.userData.list[hit.index];
+
+          if (hoveredSprite !== inc) {
+            hoveredSprite = inc;
+            hoverSprite.position.copy(hit.point);
+            hoverSprite.visible = true;
+            canvas.style.cursor = 'pointer';
+
+            document.getElementById('ttName').textContent = inc.name;
+            const meta = CLASS_META[inc.cls] || CLASS_META.unknown;
+            const stackExtra = (inc._stackSize || 1) > 1 ? ' · ' + inc._stackSize + ' stacked' : '';
+            const yr = incidentYear(inc);
+            document.getElementById('ttYear').textContent = (yr !== null ? yr : 'Unknown') + ' · ' + meta.label + stackExtra;
+            tooltip.classList.add('show');
+          }
+          tooltip.style.left = e.clientX + 'px';
+          tooltip.style.top = e.clientY + 'px';
+        } else {
+          if (hoveredSprite) {
+            hoveredSprite = null;
+            if (hoverSprite) hoverSprite.visible = false;
+            canvas.style.cursor = 'grab';
+            tooltip.classList.remove('show');
+          }
+        }
+      }
+
+      function onUp(e) {
+        canvas.classList.remove('dragging');
+        if (draggingMoon) {
+          draggingMoon = false;
+          return;
+        }
+        if (dragging && Math.abs(e.clientX - lastX) < 3 && Math.abs(e.clientY - lastY) < 3) {
+          const rect = canvas.getBoundingClientRect();
+          mouse.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+          mouse.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+          raycaster.setFromCamera(mouse, camera);
+          const visibleMarkers = markerObjects.filter(s => s.visible);
+          const intersects = raycaster.intersectObjects(visibleMarkers);
+          if (intersects.length > 0) {
+            const wrecks = collectWrecksAtHits(intersects);
+            if (wrecks.length > 1) {
+              tooltip.classList.remove('show');
+              openClusterPicker(wrecks, e.clientX, e.clientY);
+            } else if (wrecks.length === 1) {
+              closeClusterPicker();
+              selectIncident(wrecks[0], true);
+            }
+          } else {
+            closeClusterPicker();
+          }
+        }
+        dragging = false;
+      }
+
+      function onWheel(e) {
+        e.preventDefault();
+        camera.position.z += e.deltaY * 0.01;
+        camera.position.z = Math.max(6.5, Math.min(25, camera.position.z));
+        updateMarkerSizes();
+      }
+
+      function updateMarkerSizes() {
+        if (!markerObjects.length || !camera) return;
+        const z = camera.position.z;
+        const near = 6.5;
+        const far = 25;
+        const zoomT = Math.max(0, Math.min(1, (far - z) / (far - near)));
+        const zoomSize = 0.18 + 0.42 * zoomT;
+
+        markerObjects.forEach(points => {
+          const list = points.userData.list || [];
+          let maxStack = 1;
+          let visible = 0;
+          for (let i = 0; i < list.length; i++) {
+            const sz = list[i]._stackSize || 1;
+            if (sz > maxStack) maxStack = sz;
+            const px = points.geometry.attributes.position.array[i * 3];
+            const py = points.geometry.attributes.position.array[i * 3 + 1];
+            const pz = points.geometry.attributes.position.array[i * 3 + 2];
+            if (px !== 0 || py !== 0 || pz !== 0) visible += 1;
+          }
+          let dens = 1;
+          if (maxStack >= 8) dens = 0.72;
+          else if (maxStack >= 4) dens = 0.82;
+          else if (visible > 800) dens = 0.88;
+
+          const size = zoomSize * dens;
+          points.material.size = size;
+          points.userData.baseSize = size;
+        });
+      }
+
+      function onResize() {
+        if (!camera || !renderer) return;
+        const stage = getStageSize();
+        camera.aspect = stage.w / stage.h;
+        camera.updateProjectionMatrix();
+        renderer.setSize(stage.w, stage.h);
+      }
+
+      function selectIncident(inc, flyTo) {
+        if (tourActive && inc) {
+          const expected = tourMatches[tourCurrentIdx];
+          if (!expected || expected.name !== inc.name) {
+            exitTour();
+          }
+        }
+
+        selectedIncident = inc;
+        tooltip.classList.remove('show');
+
+        if (inc && targetSprite) {
+          targetSprite.position.copy(latLonToVector3(inc.lat, inc.lon, RADIUS * 1.012));
+          const meta = CLASS_META[inc.cls] || CLASS_META.unknown;
+          targetSprite.material.color.setHex(meta.color);
+          targetSprite.visible = true;
+        }
+
+        openDetail(inc);
+        buildList();
+        if (flyTo && inc && globeGroup && camera) {
+          if (detailEl && !detailEl.classList.contains('open')) {
+            preFlyRotationX = globeGroup.rotation.x;
+            preFlyRotationY = globeGroup.rotation.y;
+            preFlyZoom = camera.position.z;
+            preFlyAutoRotate = autoRotate;
+          }
+          stopAutoRotate();
+
+          let targetY = -(inc.lon + 90) * (Math.PI / 180);
+          const targetX = inc.lat * (Math.PI / 180);
+
+          let dy = (targetY - globeGroup.rotation.y) % (Math.PI * 2);
+          if (dy > Math.PI) dy -= Math.PI * 2;
+          if (dy < -Math.PI) dy += Math.PI * 2;
+          targetY = globeGroup.rotation.y + dy;
+
+          animateRotation(targetX, targetY, 9.0);
+        }
+      }
+
+      function animateRotation(tx, ty, targetZoom = 9.0) {
+        if (!globeGroup || !camera) return;
+        const startX = globeGroup.rotation.x;
+        const startY = globeGroup.rotation.y;
+        const startZoom = camera.position.z;
+        const duration = 950;
+        const startTime = Date.now();
+        function step() {
+          const elapsed = Date.now() - startTime;
+          const t = Math.min(elapsed / duration, 1);
+          const ease = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+          globeGroup.rotation.x = startX + (tx - startX) * ease;
+          globeGroup.rotation.y = startY + (ty - startY) * ease;
+          if (targetZoom !== null && targetZoom !== undefined) {
+            camera.position.z = startZoom + (targetZoom - startZoom) * ease;
+            updateMarkerSizes();
+          }
+          if (t < 1) requestAnimationFrame(step);
+        }
+        step();
+      }
+
+      function updateMarkerVisibility() {
+        if (typeof annotateStacks === 'function' && INCIDENTS_CLEAN && INCIDENTS_CLEAN.length) {
+          const visibleIncidents = INCIDENTS_CLEAN.filter(passesFilter);
+          stackStats = annotateStacks(visibleIncidents);
+        }
+
+        markerObjects.forEach(points => {
+          const list = points.userData.list;
+          const posAttr = points.geometry.attributes.position;
+          const origPos = points.userData.originalPositions;
+
+          let visibleCount = 0;
+          for (let i = 0; i < list.length; i++) {
+            const inc = list[i];
+            if (passesFilter(inc)) {
+              const disp = displayLatLon(inc);
+              const pos = latLonToVector3(disp.lat, disp.lon, RADIUS * 1.008);
+              posAttr.array[i * 3] = pos.x;
+              posAttr.array[i * 3 + 1] = pos.y;
+              posAttr.array[i * 3 + 2] = pos.z;
+              if (origPos) {
+                origPos[i * 3] = pos.x;
+                origPos[i * 3 + 1] = pos.y;
+                origPos[i * 3 + 2] = pos.z;
+              }
+              visibleCount++;
+            } else {
+              posAttr.array[i * 3] = 0;
+              posAttr.array[i * 3 + 1] = 0;
+              posAttr.array[i * 3 + 2] = 0;
+            }
+          }
+          posAttr.needsUpdate = true;
+          points.visible = visibleCount > 0;
+        });
+
+        updateMarkerSizes();
+        closeClusterPicker();
+      }
+
+      let pulseTime = 0;
+      function animate() {
+        requestAnimationFrame(animate);
+        if (autoRotate && !dragging) globeGroup.rotation.y += 0.0015;
+        if (!dragging) {
+          velX *= 0.95;
+          velY *= 0.95;
+          globeGroup.rotation.y += velX;
+          globeGroup.rotation.x += velY;
+        }
+
+        if (typeof window.updateCelestialTimeSystem === 'function') {
+          window.updateCelestialTimeSystem();
+        }
+
+        pulseTime += 0.03;
+
+        if (targetSprite && targetSprite.visible) {
+          targetSprite.material.rotation -= 0.02;
+          const ts = 0.45 + 0.05 * Math.sin(pulseTime * 3);
+          targetSprite.scale.set(ts, ts, 1);
+        }
+
+        if (selectedIncident && hoverSprite) {
+          if (!hoverSprite.visible || hoverSprite.userData.incident !== selectedIncident) {
+            hoverSprite.visible = true;
+            hoverSprite.userData.incident = selectedIncident;
+            hoverSprite.position.copy(latLonToVector3(selectedIncident.lat, selectedIncident.lon, RADIUS * 1.009));
+          }
+          const s = 0.55 * (1 + 0.2 * Math.sin(pulseTime * 2));
+          hoverSprite.scale.set(s, s, 1);
+        } else if (hoverSprite && !hoveredSprite) {
+          hoverSprite.visible = false;
+        }
+        renderer.render(scene, camera);
+      }
+
+      /* ============================= ON THIS DAY & GUIDED MAP TOUR ============================= */
+      function updateOnThisDay() {
+        const today = new Date();
+        const currentMonth = today.getMonth() + 1;
+        const currentDate = today.getDate();
+
+        const matches = INCIDENTS_CLEAN.filter(inc => {
+          if (!inc.dateInfo || inc.dateInfo.month === null || inc.dateInfo.day === null) return false;
+          return inc.dateInfo.day === currentDate && inc.dateInfo.month === currentMonth;
+        });
+
+        const container = document.getElementById('onThisDay');
+        if (matches.length > 0) {
+          let currentIndex = 0;
+          let activeCardIndex = 0;
+          function renderMatch() {
+            if (tourActive) return;
+            activeCardIndex = currentIndex;
+            const inc = matches[currentIndex];
+            const year = incidentYear(inc);
+            const yearStr = year !== null ? year : 'an unknown year';
+
+            container.title = "Click anywhere on this card to start an interactive tour of today's incidents!";
+            container.innerHTML = `<strong style="color:var(--globe-text);">On this day in ${escapeHtml(yearStr)} (${currentIndex + 1}/${matches.length}):</strong> ${escapeHtml(inc.name)} — ${escapeHtml(inc.sea)}. <a href="#" id="onThisDayLink" style="color:var(--p-accent); text-decoration:none; margin-left:5px; white-space: nowrap;">View details ➤</a> <span style="display:block; font-size:11.5px; color:var(--text-dim); opacity: 0.78; margin-top:4px;">🎬 Click card to start map tour</span>`;
+
+            const linkEl = document.getElementById('onThisDayLink');
+            if (linkEl) {
+              linkEl.onclick = (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                startTour(matches, activeCardIndex);
+              };
+            }
+
+            currentIndex = (currentIndex + 1) % matches.length;
+          }
+
+          renderMatch();
+          if (matches.length > 1) {
+            if (window.onThisDayInterval) clearInterval(window.onThisDayInterval);
+            window.onThisDayInterval = setInterval(renderMatch, 4000);
+          }
+
+          container.onclick = () => {
+            startTour(matches, activeCardIndex);
+          };
+        } else {
+          container.innerHTML = `<strong style="color:var(--globe-text);">On this day:</strong> No recorded maritime incidents in our database.`;
+          container.onclick = null;
+          container.title = "";
+        }
+      }
+
+      function startTour(matches, startIndex = 0) {
+        if (!matches || matches.length === 0) return;
+
+        if (window.onThisDayInterval) {
+          clearInterval(window.onThisDayInterval);
+        }
+
+        tourActive = true;
+        tourMatches = matches;
+        tourCurrentIdx = startIndex;
+        tourPaused = false;
+
+        document.getElementById('tourControls').classList.add('show');
+
+        document.getElementById('tourPrevBtn').onclick = (e) => {
+          e.stopPropagation();
+          prevTourStep();
+        };
+        document.getElementById('tourNextBtn').onclick = (e) => {
+          e.stopPropagation();
+          nextTourStep();
+        };
+        document.getElementById('tourPlayPauseBtn').onclick = (e) => {
+          e.stopPropagation();
+          if (tourPaused) resumeTour();
+          else pauseTour();
+        };
+        document.getElementById('tourExitBtn').onclick = (e) => {
+          e.stopPropagation();
+          exitTour();
+        };
+
+        playTourStep();
+      }
+
+      function playTourStep() {
+        if (!tourActive || tourMatches.length === 0) return;
+        const inc = tourMatches[tourCurrentIdx];
+
+        if (sidebarToggle && sidebarToggle.classList.contains('collapsed')) {
+          sidebarToggle.click();
+        }
+
+        selectIncident(inc, true);
+        updateTourUI();
+        scheduleNextTourStep();
+      }
+
+      function scheduleNextTourStep() {
+        if (tourInterval) clearTimeout(tourInterval);
+        if (tourPaused) return;
+
+        tourInterval = setTimeout(() => {
+          if (tourCurrentIdx === tourMatches.length - 1) {
+            exitTour();
+          } else {
+            tourCurrentIdx++;
+            playTourStep();
+          }
+        }, 3600);
+      }
+
+      function pauseTour() {
+        tourPaused = true;
+        if (tourInterval) clearTimeout(tourInterval);
+        updateTourUI();
+      }
+
+      function resumeTour() {
+        tourPaused = false;
+        scheduleNextTourStep();
+        updateTourUI();
+      }
+
+      function nextTourStep() {
+        if (tourCurrentIdx === tourMatches.length - 1) {
+          exitTour();
+        } else {
+          tourCurrentIdx++;
+          playTourStep();
+        }
+      }
+
+      function prevTourStep() {
+        if (tourCurrentIdx > 0) {
+          tourCurrentIdx--;
+          playTourStep();
+        }
+      }
+
+      function exitTour() {
+        tourActive = false;
+        tourMatches = [];
+        if (tourInterval) clearTimeout(tourInterval);
+        document.getElementById('tourControls').classList.remove('show');
+        closeDetail(true);
+        updateOnThisDay();
+      }
+
+      function updateTourUI() {
+        const inc = tourMatches[tourCurrentIdx];
+        const year = incidentYear(inc);
+        const yearStr = year !== null ? year : 'unknown';
+
+        document.getElementById('tourText').textContent = `On This Day (${tourCurrentIdx + 1}/${tourMatches.length}): ${inc.name} (${yearStr})`;
+
+        const playPauseBtn = document.getElementById('tourPlayPauseBtn');
+        if (tourPaused) {
+          playPauseBtn.textContent = '▶';
+          playPauseBtn.title = 'Resume Tour';
+        } else {
+          playPauseBtn.textContent = '⏸';
+          playPauseBtn.title = 'Pause Tour';
+        }
+      }
+
+      /* ============================= BOOT VIA ORIGINAL WEB WORKER ============================= */
+      function boot() {
+        const incidentData = (typeof INCIDENTS !== 'undefined' && INCIDENTS) ? INCIDENTS : [];
+        const emodnetData = (typeof EMODNET_INCIDENTS !== 'undefined' && EMODNET_INCIDENTS) ? EMODNET_INCIDENTS : [];
+
+        const worker = new Worker('/worker.js');
+        worker.onmessage = function (e) {
+          ALL_INCIDENTS = e.data.ALL_INCIDENTS;
+          INCIDENTS_CLEAN = e.data.INCIDENTS_CLEAN;
+          finishBoot();
+        };
+        worker.postMessage({
+          INCIDENTS: incidentData,
+          EMODNET_INCIDENTS: emodnetData
+        });
+      }
+
+      function normalizeWreckKey(value) {
+        return String(value || '')
+          .toLowerCase()
+          .replace(/^(rms|ss|mv|ms|mts|mtv|uss|hms|hmcs|ins|pns|ijn|sms|sv|rv)\s+/i, '')
+          .replace(/[^\p{L}\p{N}_\s-]/gu, '')
+          .replace(/[\s_]+/g, '-')
+          .replace(/-+/g, '-')
+          .replace(/^-|-$/g, '');
+      }
+
+      function findIncidentFromQuery(raw) {
+        if (!raw) return null;
+        const q = String(raw).trim().toLowerCase();
+        const qFullSlug = wreckRecordSlug(raw);
+        const qSlug = normalizeWreckKey(raw);
+        const pool = (INCIDENTS_CLEAN && INCIDENTS_CLEAN.length) ? INCIDENTS_CLEAN : ALL_INCIDENTS;
+        let match = pool.find(inc => String(inc.name || '').toLowerCase() === q);
+        if (match) return match;
+        if (qFullSlug) {
+          match = pool.find(inc => wreckRecordSlug(inc.name) === qFullSlug);
+          if (match) return match;
+        }
+        match = pool.find(inc => normalizeWreckKey(inc.name) === qSlug);
+        if (match) return match;
+        match = pool.find(inc => String(inc.name || '').toLowerCase().includes(q));
+        return match || null;
+      }
+
+      function openWreckFromUrl() {
+        try {
+          const params = new URLSearchParams(window.location.search);
+          const raw = params.get('wreck') || params.get('q');
+          if (!raw) return;
+          const inc = findIncidentFromQuery(raw);
+          if (inc) {
+            if (searchInput) searchInput.value = inc.name;
+            selectIncident(inc, true);
+          }
+        } catch (err) {
+          console.warn('Unable to open wreck from URL', err);
+        }
+      }
+
+      function finishBoot() {
+        stackStats = annotateStacks(INCIDENTS_CLEAN);
+        if (ALL_INCIDENTS !== INCIDENTS_CLEAN) {
+          annotateStacks(ALL_INCIDENTS);
+        }
+        buildChips();
+        updateYearUI();
+        refreshUI();
+        updateOnThisDay();
+
+        const loader = document.getElementById('loader');
+        if (loader) loader.classList.add('hide');
+
+        const script = document.createElement('script');
+        script.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
+        script.integrity = 'sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu';
+        script.crossOrigin = 'anonymous';
+        script.onload = () => {
+          initGlobe();
+          openWreckFromUrl();
+        };
+        document.body.appendChild(script);
+      }
+
+      boot();
+    })();
+  </script>
 </body>
 </html>
