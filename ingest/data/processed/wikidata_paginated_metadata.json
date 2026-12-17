@@ -1,0 +1,99 @@
+{
+  "timestamp": "2026-12-17T17:53:22.032695+00:00",
+  "source": "wikidata-sparql-paginated",
+  "slices": [
+    {
+      "lo": 1,
+      "hi": 250001,
+      "rows": 169,
+      "unique": 44,
+      "seconds": 3.0
+    },
+    {
+      "lo": 250001,
+      "hi": 500001,
+      "rows": 169,
+      "unique": 99,
+      "seconds": 2.4
+    },
+    {
+      "lo": 500001,
+      "hi": 750001,
+      "rows": 270,
+      "unique": 186,
+      "seconds": 3.6
+    },
+    {
+      "lo": 750001,
+      "hi": 1000001,
+      "rows": 121,
+      "unique": 238,
+      "seconds": 2.2
+    },
+    {
+      "lo": 1000001,
+      "hi": 1250001,
+      "rows": 119,
+      "unique": 282,
+      "seconds": 3.5
+    },
+    {
+      "lo": 1250001,
+      "hi": 1500001,
+      "rows": 163,
+      "unique": 343,
+      "seconds": 2.4
+    },
+    {
+      "lo": 1500001,
+      "hi": 1750001,
+      "rows": 313,
+      "unique": 454,
+      "seconds": 3.6
+    },
+    {
+      "lo": 1750001,
+      "hi": 2000001,
+      "rows": 47,
+      "unique": 478,
+      "seconds": 3.5
+    },
+    {
+      "lo": 2000001,
+      "hi": 2250001,
+      "rows": 63,
+      "unique": 503,
+      "seconds": 1.7
+    },
+    {
+      "lo": 2250001,
+      "hi": 2500001,
+      "rows": 44,
+      "unique": 524,
+      "seconds": 2.3
+    },
+    {
+      "lo": 2500001,
+      "hi": 2750001,
+      "rows": 60,
+      "unique": 543,
+      "seconds": 2.5
+    },
+    {
+      "lo": 2750001,
+      "hi": 3000001,
+      "rows": 35,
+      "unique": 557,
+      "seconds": 1.7
+    }
+  ],
+  "slice_width": 250000,
+  "unique_records": 557,
+  "with_coordinates": 557,
+  "with_dates": 481,
+  "with_description": 543,
+  "with_wikipedia": 532,
+  "output_csv": "/Users/eshtiaqahmad/ship wrech /ingest/data/raw/wikidata_shipwrecks_full.csv",
+  "total_seconds": 68.5,
+  "cost_usd": 0.0
+}

@@ -1,0 +1,558 @@
+wikidata_id,name,description,date,lat,lon,casualties,sea,vessel_type,wikipedia_url,source_url,ingested_at,source
+Q204589,SMS Pommern,1905 Deutschland-class battleship,1905-12-02,55.737,6.6156,,,shipwreck,https://en.wikipedia.org/wiki/SMS_Pommern,,2026-12-17T17:52:16.576480+00:00,wikidata
+Q156962,German aircraft carrier Graf Zeppelin,1938 Graf Zeppelin-class aircraft carrier,1938-12-08,55.5175,18.285833333,,,shipwreck,https://en.wikipedia.org/wiki/German_aircraft_carrier_Graf_Zeppelin,,2026-12-17T17:52:16.576520+00:00,wikidata
+Q182833,U-130,1941 Type IXC submarine,1943-03-12,10.0,-35.9675,,,shipwreck,https://en.wikipedia.org/wiki/German_submarine_U-130_(1941),,2026-12-17T17:52:16.576531+00:00,wikidata
+Q161346,Blücher,1937 Admiral Hipper-class cruiser,1940-04-09,59.7,10.59166667,,,shipwreck,https://en.wikipedia.org/wiki/German_cruiser_Bl%C3%BCcher,,2026-12-17T17:52:16.576555+00:00,wikidata
+Q155222,Scharnhorst,1936 Scharnhorst-class battleship,1939-01-07,72.266667,28.683333,,,shipwreck,https://en.wikipedia.org/wiki/German_battleship_Scharnhorst,,2026-12-17T17:52:16.576561+00:00,wikidata
+Q212975,Deepwater Horizon,former offshore oil drilling rig,1998-12-01,28.741666666,-88.384166666,,Gulf of Mexico,shipwreck,https://en.wikipedia.org/wiki/Deepwater_Horizon,,2026-12-17T17:52:16.576567+00:00,wikidata
+Q176507,SMS Friedrich der Grosse,1911 Kaiser-class battleship,1911-06-10,58.897382974,-3.182946266,,,shipwreck,https://en.wikipedia.org/wiki/SMS_Friedrich_der_Grosse_(1911),,2026-12-17T17:52:16.576575+00:00,wikidata
+Q150857,Bismarck,1939 Bismarck-class battleship,1941-05-27,48.166666666,-16.2,,,shipwreck,https://en.wikipedia.org/wiki/German_battleship_Bismarck,,2026-12-17T17:52:16.576582+00:00,wikidata
+Q121960,HMS Pomone,1805 Leda-class fifth-rate frigate,1805-02-01,50.66254,-1.59023,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Pomone_(1805),,2026-12-17T17:52:16.576587+00:00,wikidata
+Q155430,German cruiser Prinz Eugen,1938 Admiral Hipper-class cruiser,1940-08-01,8.752736111,167.6831,,,shipwreck,https://en.wikipedia.org/wiki/German_cruiser_Prinz_Eugen,,2026-12-17T17:52:16.576605+00:00,wikidata
+Q118203,ORP Grom,1936 Grom-class destroyer,1940-05-04,68.462183,17.443067,,,shipwreck,https://en.wikipedia.org/wiki/ORP_Grom_(1936),,2026-12-17T17:52:16.576611+00:00,wikidata
+Q179834,HMS Kipling,1939 K and N-class destroyer,1939-12-12,32.39,26.19,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Kipling,,2026-12-17T17:52:16.576635+00:00,wikidata
+Q190542,Costa Concordia,cruise ship that ran aground in a maritime accident in 2012.,2005-09-02,44.415,8.78,,,shipwreck,https://en.wikipedia.org/wiki/Costa_Concordia,,2026-12-17T17:52:16.576646+00:00,wikidata
+Q155660,MV Dunedin Star,UK refrigerated cargo liner serving in the Second World War,,-18.13,11.55,,,shipwreck,https://en.wikipedia.org/wiki/MV_Dunedin_Star,,2026-12-17T17:52:16.576661+00:00,wikidata
+Q170363,SMS Schleswig-Holstein,1906 Deutschland-class battleship,1917-05-02,59.332851103,23.533416644,,,shipwreck,https://en.wikipedia.org/wiki/SMS_Schleswig-Holstein,,2026-12-17T17:52:16.576684+00:00,wikidata
+Q176179,SMS Bremse,1916 Brummer-class cruiser,1916-03-11,58.91752022,-3.121324279,,,shipwreck,https://en.wikipedia.org/wiki/SMS_Bremse,,2026-12-17T17:52:16.576690+00:00,wikidata
+Q154115,Admiral Graf Spee,1934 Deutschland-class heavy cruiser,1967-10-01,-34.971666666,-56.298333333,,,shipwreck,https://en.wikipedia.org/wiki/German_cruiser_Admiral_Graf_Spee,,2026-12-17T17:52:16.576696+00:00,wikidata
+Q215010,Yamato,Yamato-class battleship,1937-11-04,30.366666666,128.066666666,,,shipwreck,https://en.wikipedia.org/wiki/Japanese_battleship_Yamato,,2026-12-17T17:52:16.576728+00:00,wikidata
+Q155159,SMS Cöln,1916 Cöln-class cruiser,1918-01-17,58.89222222,-3.05,,,shipwreck,https://en.wikipedia.org/wiki/SMS_C%C3%B6ln_(1916),,2026-12-17T17:52:16.576734+00:00,wikidata
+Q165286,HMS Serapis,Roebuck-class fifth-rate frigate,1779-03-04,-17.0025,49.841944444,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Serapis_(1779),,2026-12-17T17:52:16.576758+00:00,wikidata
+Q212049,USS Hackleback,1943 Balao-class submarine,1943-05-30,32.6333,132.367,,,shipwreck,https://en.wikipedia.org/wiki/USS_Hackleback,,2026-12-17T17:52:16.576763+00:00,wikidata
+Q136150,German destroyer ZH1,1939 Gerard Callenburgh-class destroyer,1938-10-12,48.866666666,-4.466666666,,,shipwreck,https://en.wikipedia.org/wiki/German_destroyer_ZH1,,2026-12-17T17:52:16.576769+00:00,wikidata
+Q204769,SMS Lützow,1913 Derfflinger-class battlecruiser,1913-11-29,56.25,5.88333333,,,shipwreck,https://en.wikipedia.org/wiki/SMS_L%C3%BCtzow,,2026-12-17T17:52:16.576811+00:00,wikidata
+Q187781,HMS Dragon,1917 Danae-class light cruiser,1943-01-15,49.36666667,-0.35,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Dragon_(D46),,2026-12-17T17:52:16.576913+00:00,wikidata
+Q81894,Japanese cruiser Nisshin,1903 Kasuga-class cruiser,1903-02-09,34.08333333,132.88333333,,,shipwreck,https://en.wikipedia.org/wiki/Japanese_cruiser_Nisshin,,2026-12-17T17:52:16.576953+00:00,wikidata
+Q215692,HMHS Britannic,British Olympic-class ocean liner and hospital ship (1915–1916),1916-11-21,37.701388888,24.283888888,,,shipwreck,https://en.wikipedia.org/wiki/HMHS_Britannic,,2026-12-17T17:52:16.577028+00:00,wikidata
+Q220239,HMS Hood,1918 Admiral-class battlecruiser,1941-05-24,63.333333333,-31.833333333,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Hood,,2026-12-17T17:52:16.577343+00:00,wikidata
+Q31357,Mars,Swedish warship that was built between 1563 and 1564,1564-01-01,57.140277777,17.348888888,,,shipwreck,https://en.wikipedia.org/wiki/Swedish_warship_Mars,,2026-12-17T17:52:16.577358+00:00,wikidata
+Q245795,HMS Viper,1899 Viper-class destroyer,1898-01-01,49.73333333,-2.26666667,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Viper_(1899),,2026-12-17T17:52:16.577364+00:00,wikidata
+Q25173,Titanic,"British transatlantic passenger liner, launched and foundered in 1912",1912-04-01,41.7325,-49.946944444,,,shipwreck,https://en.wikipedia.org/wiki/Titanic,,2026-12-17T17:52:16.577378+00:00,wikidata
+Q35926,Q35926,1820 Cherokee-class brig-sloop,1820-05-11,51.595833333,0.813611111,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Beagle,,2026-12-17T17:52:16.577384+00:00,wikidata
+Q217463,Kursk,1994 Oscar-II-class submarine,1990-01-01,69.66666668,37.58333334,,,shipwreck,https://en.wikipedia.org/wiki/Russian_submarine_Kursk,,2026-12-17T17:52:16.577399+00:00,wikidata
+Q32796,U-701,1941 Type VII submarine,1942-07-07,35.238833333,-75.1115,,,shipwreck,https://en.wikipedia.org/wiki/German_submarine_U-701,,2026-12-17T17:52:16.577405+00:00,wikidata
+Q228691,Japanese aircraft carrier Zuikaku,1939 Shōkaku-class aircraft carrier,1938-05-25,19.333333333,125.85,,,shipwreck,https://en.wikipedia.org/wiki/Japanese_aircraft_carrier_Zuikaku,,2026-12-17T17:52:16.577428+00:00,wikidata
+Q221743,HMS Hood,1891 Royal Sovereign-class pre-dreadnought battleship,1889-08-12,50.569166666,-2.421111111,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Hood_(1891),,2026-12-17T17:52:16.577435+00:00,wikidata
+Q32804,U-352,1941 Type VIIC submarine,1941-08-28,34.22783333,-76.56483333,,,shipwreck,https://en.wikipedia.org/wiki/German_submarine_U-352,,2026-12-17T17:52:16.577449+00:00,wikidata
+Q32770,HNLMS O 19,1938 O 19-class submarine,1945-07-08,8.66666667,111.66666667,,,shipwreck,https://en.wikipedia.org/wiki/HNLMS_O_19,,2026-12-17T17:52:16.577455+00:00,wikidata
+Q9568,HMS Eagle,1918 Almirante Latorre-class super-dreadnought battleship,1942-08-11,38.05,3.02,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Eagle_(1918),,2026-12-17T17:52:16.577497+00:00,wikidata
+Q48882,HMS Terror,1916 Erebus-class monitor,1916-07-22,32.98333333,22.53333333,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Terror_(I03),,2026-12-17T17:52:16.577503+00:00,wikidata
+Q32276,SS Thistlegorm,British armed Merchant Navy ship built in 1940,1941-10-06,27.814166666,33.92,,,cargo ship,https://en.wikipedia.org/wiki/SS_Thistlegorm,,2026-12-17T17:52:16.577508+00:00,wikidata
+Q241381,HMS Prince Royal,1610 55-gun royal ship of the line,1608-10-20,51.73297222,1.94330556,,,shipwreck,https://en.wikipedia.org/wiki/English_ship_Prince_Royal,,2026-12-17T17:52:16.577524+00:00,wikidata
+Q26165,Zeewijk,ship wrecked off the coast of Western Australia,,-28.8838,113.8134,,Indian Ocean,shipwreck,https://en.wikipedia.org/wiki/Zeewijk,,2026-12-17T17:52:16.577547+00:00,wikidata
+Q247567,Queen Anne's Revenge,pirate Blackbeard's ship,1710-01-01,34.6931,-76.6694,,,shipwreck,https://en.wikipedia.org/wiki/Queen_Anne%27s_Revenge,,2026-12-17T17:52:16.577733+00:00,wikidata
+Q228680,Japanese aircraft carrier Zuihō,1936 Zuihō-class aircraft carrier,1935-06-20,19.3333,125.25,,,shipwreck,https://en.wikipedia.org/wiki/Japanese_aircraft_carrier_Zuih%C5%8D,,2026-12-17T17:52:16.577796+00:00,wikidata
+Q499205,HMS Diana,1932 Canadian River-class destroyer,1932-12-21,52.01,-22.37,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Diana_(H49),,2026-12-17T17:52:21.986115+00:00,wikidata
+Q499216,HMS Delight,1932 D-class destroyer,1933-01-31,50.57361111,-2.43361111,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Delight_(H38),,2026-12-17T17:52:21.986142+00:00,wikidata
+Q473482,HMS Drake,1901 Drake-class armoured cruiser,1901-03-05,55.285126261,-6.214721138,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Drake_(1901),,2026-12-17T17:52:21.986149+00:00,wikidata
+Q481485,SMS Markgraf,1913 König-class battleship,1913-06-04,58.891242051,-3.166870818,,,shipwreck,https://en.wikipedia.org/wiki/SMS_Markgraf,,2026-12-17T17:52:21.986153+00:00,wikidata
+Q474800,SM U-11,submarine,1910-09-21,51.1,1.48333333,,,shipwreck,https://en.wikipedia.org/wiki/SM_U-11_(Germany),,2026-12-17T17:52:21.986158+00:00,wikidata
+Q495401,HMS Esk,1934 E-class destroyer,1934-09-28,53.44333333,3.8,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Esk_(H15),,2026-12-17T17:52:21.986173+00:00,wikidata
+Q473794,Amoco Cadiz,very large crude carrier,1978-03-16,48.6,-4.76666667,,,shipwreck,https://en.wikipedia.org/wiki/Amoco_Cadiz,,2026-12-17T17:52:21.986179+00:00,wikidata
+Q475884,U-159,1941 Type IXC submarine,1939-09-25,15.95,-68.5,,,shipwreck,https://en.wikipedia.org/wiki/German_submarine_U-159_(1941),,2026-12-17T17:52:21.986191+00:00,wikidata
+Q496014,HMS Foresight,1934 F-class destroyer,1933-07-31,37.66666667,-10.0,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Foresight_(H68),,2026-12-17T17:52:21.986195+00:00,wikidata
+Q499365,HMS Defender,1932 D-class destroyer,1932-10-31,31.75,25.51666667,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Defender_(H07),,2026-12-17T17:52:21.986199+00:00,wikidata
+Q495405,HMS Maori,1937 Tribal-class destroyer,1942-02-12,35.904722222,14.518888888,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Maori_(F24),,2026-12-17T17:52:21.986203+00:00,wikidata
+Q495408,HMS Escort,1934 E-class destroyer,1933-03-30,36.10972222,-3.37,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Escort_(H66),,2026-12-17T17:52:21.986207+00:00,wikidata
+Q470400,SMS Kronprinz,König-class battleship,1914-02-21,58.893734248,-3.16539248,,,shipwreck,https://en.wikipedia.org/wiki/SMS_Kronprinz_(1914),,2026-12-17T17:52:21.986211+00:00,wikidata
+Q481312,U-161,1941 Type IXC submarine,1940-03-23,-12.5,-35.583333333,,,shipwreck,https://en.wikipedia.org/wiki/German_submarine_U-161_(1941),,2026-12-17T17:52:21.986216+00:00,wikidata
+Q464078,HMS Ardent,1975 Type 21 frigate,1975-05-09,-51.660555555,-59.136666666,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Ardent_(F184),,2026-12-17T17:52:21.986220+00:00,wikidata
+Q475323,HMS Zulu,1937 Tribal-class destroyer,1936-08-27,32.0,28.93333333,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Zulu_(F18),,2026-12-17T17:52:21.986225+00:00,wikidata
+Q496044,HMS Fearless,1934 F-class destroyer,1933-07-17,37.66666667,8.33333333,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Fearless_(H67),,2026-12-17T17:52:21.986230+00:00,wikidata
+Q463091,SS America,American ocean liner built in 1939,,28.34583333,-14.1805,,,shipwreck,https://en.wikipedia.org/wiki/SS_America_(1939),,2026-12-17T17:52:21.986312+00:00,wikidata
+Q499961,San Diego,warship of the Spanish Navy,,14.06,120.494,,,shipwreck,https://en.wikipedia.org/wiki/San_Diego_(ship),,2026-12-17T17:52:21.986484+00:00,wikidata
+Q475557,SS Rio de Janeiro,cargo steamship,1914-04-03,58.66666667,9.11666667,,,cargo ship,https://en.wikipedia.org/wiki/SS_Rio_de_Janeiro,,2026-12-17T17:52:21.986488+00:00,wikidata
+Q475704,HMS Birkenhead,1845 steam troopship,1852-02-26,-34.645,19.285833333,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Birkenhead_(1845),,2026-12-17T17:52:21.986505+00:00,wikidata
+Q339032,HMS Graph,1941 Type VIIC submarine,1943-06-21,55.803664006,-6.481977039,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Graph,,2026-12-17T17:52:21.986557+00:00,wikidata
+Q441144,HMS Antelope,1972 Type 21 frigate,1975-07-19,-51.550833333,-59.058333333,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Antelope_(F170),,2026-12-17T17:52:21.986562+00:00,wikidata
+Q310501,SMS Viribus Unitis,1911 Tegetthoff-class battleship,1910-07-24,44.86916667,13.81916667,,,shipwreck,https://en.wikipedia.org/wiki/SMS_Viribus_Unitis,,2026-12-17T17:52:21.986566+00:00,wikidata
+Q324814,SS Königin Luise,German steam ferry,1913-05-08,51.86666667,2.5,,,shipwreck,https://en.wikipedia.org/wiki/SS_K%C3%B6nigin_Luise_(1913),,2026-12-17T17:52:21.986570+00:00,wikidata
+Q428315,HMS Exeter,1929 York-class heavy cruiser,1931-07-27,-5.0,111.0,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Exeter_(68),,2026-12-17T17:52:21.986581+00:00,wikidata
+Q325095,SS Westfalen,steamship,1905-11-14,57.77972222,11.45611111,,,shipwreck,https://en.wikipedia.org/wiki/SS_Westfalen_(1905),,2026-12-17T17:52:21.986586+00:00,wikidata
+Q250122,Prinsesse Ragnhild,steamboat,1940-10-23,67.43916667,14.46694444,,,shipwreck,,,2026-12-17T17:52:21.986591+00:00,wikidata
+Q288299,HMS Audacious,1912 King George V-class dreadnought battleship,1913-08-01,55.537777777,-7.409166666,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Audacious_(1912),,2026-12-17T17:52:21.986595+00:00,wikidata
+Q321350,U-442,1942 Type VIIC submarine,1940-01-05,37.53333333,-11.93333333,,,shipwreck,https://en.wikipedia.org/wiki/German_submarine_U-442,,2026-12-17T17:52:21.986599+00:00,wikidata
+Q369640,HMS Glamorgan,1964 County-class guided missile destroyer,1998-01-01,-35.966666666,-77.366666666,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Glamorgan,,2026-12-17T17:52:21.986604+00:00,wikidata
+Q278087,HMS Guardian,1784 Roebuck-class fifth-rate frigate,1780-12-01,-44.0,41.0,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Guardian_(1784),,2026-12-17T17:52:21.986614+00:00,wikidata
+Q430662,HMS Calcutta,1918 C-class light cruiser,1917-10-18,32.0,28.0,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Calcutta_(D82),,2026-12-17T17:52:21.986626+00:00,wikidata
+Q311245,USS Yorktown,1936 Yorktown-class aircraft carrier,1942-10-02,30.599722222,-176.567777777,,,shipwreck,https://en.wikipedia.org/wiki/USS_Yorktown_(CV-5),,2026-12-17T17:52:21.986630+00:00,wikidata
+Q320967,Akagi,1925 aircraft carrier initially laid down as a battlecruiser,1920-12-06,30.5,-178.666666666,,,shipwreck,https://en.wikipedia.org/wiki/Japanese_aircraft_carrier_Akagi,,2026-12-17T17:52:21.986635+00:00,wikidata
+Q317998,SMS Wiesbaden,1915 Wiesbaden-class cruiser,1915-08-23,57.01666667,5.88333333,,,shipwreck,https://en.wikipedia.org/wiki/SMS_Wiesbaden,,2026-12-17T17:52:21.986672+00:00,wikidata
+Q335216,Sha‘ab Abū Nuhās,Egyptian coral reef and dive site in the Straits of Gubal in the south of the Gulf of Suez,,27.575,33.93,,,shipwreck,https://en.wikipedia.org/wiki/Sha%CA%BDb_Abu_Nu%C4%A7as,,2026-12-17T17:52:21.986684+00:00,wikidata
+Q258537,HMS Cossack,1937 Tribal-class destroyer,1938-06-10,35.933333333,-10.066666666,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Cossack_(F03),,2026-12-17T17:52:21.986688+00:00,wikidata
+Q375629,HMS Porcupine,1941 O and P-class destroyer,1941-01-01,35.95,-3.966666666,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Porcupine_(G93),,2026-12-17T17:52:21.986693+00:00,wikidata
+Q447807,HMS Pathfinder,1904 Pathfinder-class scout cruiser,1905-07-18,56.118233928,-2.167476708,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Pathfinder_(1904),,2026-12-17T17:52:21.986703+00:00,wikidata
+Q419399,Japanese aircraft carrier Akitsu Maru,1941 Akitsu Maru-class carrier,1941-09-24,33.28333,128.18333,,,shipwreck,https://en.wikipedia.org/wiki/Japanese_landing_craft_carrier_Akitsu_Maru,,2026-12-17T17:52:21.986708+00:00,wikidata
+Q321154,U-1105,1944 Type VII C/41 submarine,1944-06-03,38.136111111,-76.552777777,,Potomac River,shipwreck,https://en.wikipedia.org/wiki/German_submarine_U-1105,,2026-12-17T17:52:21.986732+00:00,wikidata
+Q312224,HMS Endeavour,1764 collier and survey vessel,1778-01-01,41.6,-71.35,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Endeavour,,2026-12-17T17:52:21.986739+00:00,wikidata
+Q450942,Tek Sing,ship,,-2.415075,107.069492,,,shipwreck,https://en.wikipedia.org/wiki/Tek_Sing,,2026-12-17T17:52:21.986757+00:00,wikidata
+Q340193,HMS Defence,1907 Minotaur-class armoured cruiser,1907-04-24,56.9672,5.83056,,North Sea,shipwreck,https://en.wikipedia.org/wiki/HMS_Defence_(1907),,2026-12-17T17:52:21.986840+00:00,wikidata
+Q326616,SMS Cormoran,Russian-German armed merchantman,1909-01-01,13.459167,144.654167,,Apra Harbor,cargo ship,https://en.wikipedia.org/wiki/SMS_Cormoran_(1914),,2026-12-17T17:52:21.986864+00:00,wikidata
+Q460731,sinking of the Rainbow Warrior,"1985 covert attack by French foreign intelligence service on a Greenpeace ship in Auckland, New Zealand",1985-07-10,-36.842222222,174.771666666,1,,shipwreck,https://en.wikipedia.org/wiki/Sinking_of_the_Rainbow_Warrior,,2026-12-17T17:52:21.986882+00:00,wikidata
+Q319330,SMS Grosser Kurfürst,1875 Preussen-class ironclad,1878-05-06,51.0138,1.149,,,shipwreck,https://en.wikipedia.org/wiki/SMS_Grosser_Kurf%C3%BCrst_(1875),,2026-12-17T17:52:21.986919+00:00,wikidata
+Q359115,SS Admiral Nakhimov,1925 ocean liner converted to hospital ship,1986-08-31,44.60416667,37.87638889,,,shipwreck,https://en.wikipedia.org/wiki/SS_Admiral_Nakhimov,,2026-12-17T17:52:21.986930+00:00,wikidata
+Q458692,HMHS Llandovery Castle,Canadian hospital ship (sunk 1918),1916-07-26,51.3,-9.9,,,shipwreck,https://en.wikipedia.org/wiki/HMHS_Llandovery_Castle,,2026-12-17T17:52:21.987104+00:00,wikidata
+Q494058,ROKS Cheonan sinking,combat incident between North and South Korea,2010-03-26,37.92916667,124.60055556,46,,shipwreck,https://en.wikipedia.org/wiki/Sinking_of_ROKS_Cheonan,,2026-12-17T17:52:21.987133+00:00,wikidata
+Q297068,2011 Bohai Bay oil spill,oil spill that began in June 2011 in Bohai Bay,,39.08405556,118.81830556,,Bohai Sea,shipwreck,https://en.wikipedia.org/wiki/2011_Bohai_Bay_oil_spill,,2026-12-17T17:52:21.987138+00:00,wikidata
+Q382170,1969 Santa Barbara oil spill,oil spill in the Santa Barbara Channel,1969-01-01,34.3317,-119.613,,,shipwreck,https://en.wikipedia.org/wiki/1969_Santa_Barbara_oil_spill,,2026-12-17T17:52:21.987142+00:00,wikidata
+Q297243,Greenpoint oil spill,large oil spill near New York,,40.7284,-73.9385,,,shipwreck,https://en.wikipedia.org/wiki/Greenpoint_oil_spill,,2026-12-17T17:52:21.987146+00:00,wikidata
+Q380572,Aegean Sea oil spill,"1992 environmental disaster off the coast of Galicia, Spain",1992-12-03,43.389,-8.41,,,shipwreck,https://en.wikipedia.org/wiki/Aegean_Sea_tanker_oil_spill,,2026-12-17T17:52:21.987150+00:00,wikidata
+Q545534,HMS Seal,1938 Grampus-class submarine,1940-11-30,54.36666667,10.18333333,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Seal_(N37),,2026-12-17T17:52:28.585482+00:00,wikidata
+Q572711,U-293,1943 Type VII C/41 submarine,1942-11-17,55.5,-10.05,,,shipwreck,https://en.wikipedia.org/wiki/German_submarine_U-293,,2026-12-17T17:52:28.585508+00:00,wikidata
+Q574063,SMS Kaiserin,1911 Kaiser-class battleship,1913-05-14,58.888341252,-3.197304078,,,shipwreck,https://en.wikipedia.org/wiki/SMS_Kaiserin,,2026-12-17T17:52:28.585516+00:00,wikidata
+Q547824,HMS Sheffield,1971 Type 42 guided missile destroyer,1970-01-15,-53.066666666,-56.933333333,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Sheffield_(D80),,2026-12-17T17:52:28.585522+00:00,wikidata
+Q571310,U-85,1941 Type VIIB submarine,1941-04-10,35.91666667,-75.21666667,,,shipwreck,https://en.wikipedia.org/wiki/German_submarine_U-85_(1941),,2026-12-17T17:52:28.585527+00:00,wikidata
+Q569418,U-12,1935 Type IIB submarine,1935-09-26,51.166666666,1.5,,,shipwreck,https://en.wikipedia.org/wiki/German_submarine_U-12_(1935),,2026-12-17T17:52:28.585532+00:00,wikidata
+Q544894,Mary Rose,1511 carrack warship,1510-01-01,50.799722222,-1.106666666,,,shipwreck,https://en.wikipedia.org/wiki/Mary_Rose,,2026-12-17T17:52:28.585538+00:00,wikidata
+Q569391,U-2511,1944 Type XXI submarine,1944-07-07,55.55,-7.633333333,,,shipwreck,https://en.wikipedia.org/wiki/German_submarine_U-2511,,2026-12-17T17:52:28.585544+00:00,wikidata
+Q540243,German submarine U-64,1939 Type IXB submarine,1939-09-20,68.54833333,17.55,,,shipwreck,https://en.wikipedia.org/wiki/German_submarine_U-64_(1939),,2026-12-17T17:52:28.585549+00:00,wikidata
+Q502757,HMS Brazen,1930 B-class destroyer,1930-07-25,51.01805556,1.2875,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Brazen_(H80),,2026-12-17T17:52:28.585555+00:00,wikidata
+Q500474,HMS Crescent,1931 C and D-class destroyer,1937-02-17,45.75,-1.5,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Crescent_(1931),,2026-12-17T17:52:28.585561+00:00,wikidata
+Q551918,SMS Prinzregent Luitpold,1912 Kaiser-class battleship,1913-08-19,58.883750797,-3.192546286,,,shipwreck,https://en.wikipedia.org/wiki/SMS_Prinzregent_Luitpold,,2026-12-17T17:52:28.585598+00:00,wikidata
+Q574099,SMS König Albert,1912 Kaiser-class battleship,1912-04-27,58.897382974,-3.182946266,,,shipwreck,https://en.wikipedia.org/wiki/SMS_K%C3%B6nig_Albert,,2026-12-17T17:52:28.585604+00:00,wikidata
+Q543593,SMS Dresden,1917 Cöln-class cruiser,1917-04-25,58.882676016,-3.141471149,,,shipwreck,https://en.wikipedia.org/wiki/SMS_Dresden_(1917),,2026-12-17T17:52:28.585617+00:00,wikidata
+Q502761,HMS Brilliant,1930 B-class destroyer,1945-11-01,0.75,-6.45,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Brilliant_(H84),,2026-12-17T17:52:28.585623+00:00,wikidata
+Q569325,SMS Grosser Kurfürst,1913 König-class battleship,1913-05-05,58.896937544,-3.184510925,,,shipwreck,https://en.wikipedia.org/wiki/SMS_Grosser_Kurf%C3%BCrst_(1913),,2026-12-17T17:52:28.585629+00:00,wikidata
+Q543786,U-848,1942 Type IXD-2 submarine,1942-10-06,-10.15,-18.0,,,shipwreck,https://en.wikipedia.org/wiki/German_submarine_U-848,,2026-12-17T17:52:28.585634+00:00,wikidata
+Q572950,SS Chelyuskin,ship built in 1934,1934-02-05,68.3014,-172.8278,,Chukchi Sea,shipwreck,https://en.wikipedia.org/wiki/SS_Chelyuskin,,2026-12-17T17:52:28.585656+00:00,wikidata
+Q504096,RMS Carpathia,British ocean liner known for rescuing survivors of the RMS Titanic,1918-07-17,49.4667,-19.7667,,,shipwreck,https://en.wikipedia.org/wiki/RMS_Carpathia,,2026-12-17T17:52:28.585662+00:00,wikidata
+Q543348,Japanese aircraft carrier Hiyō,1941 Hiyō-class aircraft carrier,1941-06-24,16.33333333,132.53333333,,,shipwreck,https://en.wikipedia.org/wiki/Japanese_aircraft_carrier_Hiy%C5%8D,,2026-12-17T17:52:28.585684+00:00,wikidata
+Q559159,U-5,1935 Type II submarine,1935-02-11,54.66666667,19.75,,,shipwreck,https://en.wikipedia.org/wiki/German_submarine_U-5_(1935),,2026-12-17T17:52:28.585691+00:00,wikidata
+Q549368,U-40,1938 Type IXA submarine,1936-07-29,50.7,0.25,,,shipwreck,https://en.wikipedia.org/wiki/German_submarine_U-40_(1938),,2026-12-17T17:52:28.585748+00:00,wikidata
+Q500039,HMS Diamond,1932 D-class destroyer,1931-09-29,36.5,23.56666667,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Diamond_(H22),,2026-12-17T17:52:28.585763+00:00,wikidata
+Q573852,Uluburun shipwreck,late Bronze Age shipwreck,-1304-01-0,36.128611111,29.685833333,,,shipwreck,https://en.wikipedia.org/wiki/Uluburun_shipwreck,,2026-12-17T17:52:28.585777+00:00,wikidata
+Q552817,SMS Baden,1915 Bayern-class battleship,1915-10-30,49.828333333,-2.389166666,,,shipwreck,https://en.wikipedia.org/wiki/SMS_Baden,,2026-12-17T17:52:28.585825+00:00,wikidata
+Q503398,HMS Greyhound,1935 G and H-class destroyer,1936-02-01,36.0,23.16666667,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Greyhound_(H05),,2026-12-17T17:52:28.585831+00:00,wikidata
+Q543302,SMS Dresden,1907 Dresden-class cruiser,1907-10-05,-33.601666666,-78.825,,,shipwreck,https://en.wikipedia.org/wiki/SMS_Dresden_(1907),,2026-12-17T17:52:28.585878+00:00,wikidata
+Q539614,H. L. Hunley,submarine of the Confederate States of America (1863/1864),1863-07-01,32.856666666,-79.958888888,,Charleston Harbor,shipwreck,https://en.wikipedia.org/wiki/H._L._Hunley,,2026-12-17T17:52:28.585918+00:00,wikidata
+Q519597,SM U-48,German submersible,1915-10-03,51.18333333,1.51666667,,,shipwreck,https://en.wikipedia.org/wiki/SM_U-48,,2026-12-17T17:52:28.585940+00:00,wikidata
+Q556313,U-1,1935 Type IIA submarine,1935-02-11,54.23333333,5.11666667,,,shipwreck,https://en.wikipedia.org/wiki/German_submarine_U-1_(1935),,2026-12-17T17:52:28.585962+00:00,wikidata
+Q502558,HMS Keith,1930 B-class destroyer,1931-03-20,51.07944444,2.44638889,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Keith,,2026-12-17T17:52:28.586019+00:00,wikidata
+Q555400,SMS Möwe,German auxiliary cruiser,1914-01-01,61.2,5.83333333,,,shipwreck,https://en.wikipedia.org/wiki/SMS_M%C3%B6we_(1914),,2026-12-17T17:52:28.586181+00:00,wikidata
+Q698414,SMS Kaiser,1911 Kaiser-class battleship,1919-06-21,58.882085275,-3.188098358,,,shipwreck,https://en.wikipedia.org/wiki/SMS_Kaiser_(1911),,2026-12-17T17:52:28.586267+00:00,wikidata
+Q688965,HMS M2,1918 M-class submarine,1916-01-01,50.5761,-2.54861,,,shipwreck,https://en.wikipedia.org/wiki/HMS_M2_(1918),,2026-12-17T17:52:28.586273+00:00,wikidata
+Q700927,U-864,1943 Type IXD-1 submarine,1942-10-15,60.769444444,4.620833333,,North Sea,shipwreck,https://en.wikipedia.org/wiki/German_submarine_U-864,,2026-12-17T17:52:28.586278+00:00,wikidata
+Q679770,HMS M1,1917 M-class submarine,1917-07-09,49.98333333,-3.93333333,,,shipwreck,https://en.wikipedia.org/wiki/HMS_M1_(1917),,2026-12-17T17:52:28.586292+00:00,wikidata
+Q690070,U-331,1940 Type VIIC submarine,1941-03-31,37.08333333,2.45,,,shipwreck,https://en.wikipedia.org/wiki/German_submarine_U-331,,2026-12-17T17:52:28.586298+00:00,wikidata
+Q698398,SMS Hindenburg,1915 Derfflinger-class battlecruiser,1917-05-10,58.876196044,-3.186837919,,,shipwreck,https://en.wikipedia.org/wiki/SMS_Hindenburg,,2026-12-17T17:52:28.586303+00:00,wikidata
+Q689766,HMS Bulwark,1899 London-class pre-dreadnought battleship,1902-03-01,50.41666667,0.65,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Bulwark_(1899),,2026-12-17T17:52:28.586308+00:00,wikidata
+Q746389,HMS Kelly,1938 K-class destroyer,1938-10-25,34.666666666,24.166666666,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Kelly,,2026-12-17T17:52:28.586314+00:00,wikidata
+Q700168,MV Goya,"Norwegian Freighter, sunk in 1945 while in German service as a troop transport",1945-04-16,55.2,18.3,,,shipwreck,https://en.wikipedia.org/wiki/MV_Goya,,2026-12-17T17:52:28.586329+00:00,wikidata
+Q694474,SMS Bayern,1915 Bayern-class battleship,1915-02-18,58.898685165,-3.177052908,,,shipwreck,https://en.wikipedia.org/wiki/SMS_Bayern,,2026-12-17T17:52:28.586334+00:00,wikidata
+Q671602,USS Maine,second-class battleship of the United States Navy,1890-11-18,23.2025,-82.355,,,shipwreck,https://en.wikipedia.org/wiki/USS_Maine_(1890),,2026-12-17T17:52:28.586340+00:00,wikidata
+Q702335,HMS Edinburgh,1938 Edinburgh-class light cruiser,1939-07-06,72.0,35.0,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Edinburgh_(16),,2026-12-17T17:52:28.586345+00:00,wikidata
+Q710732,HMS Glowworm,1935 G and H-class destroyer,1934-03-05,64.45,6.466666666,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Glowworm_(H92),,2026-12-17T17:52:28.586351+00:00,wikidata
+Q693676,SS Laurentic,1908 ocean liner,1914-11-25,55.303611111,-7.590833333,,,shipwreck,https://en.wikipedia.org/wiki/SS_Laurentic_(1908),,2026-12-17T17:52:28.586364+00:00,wikidata
+Q666900,SMS Seydlitz,German battlecruiser,1911-02-04,58.869732075,-3.182626484,,,shipwreck,https://en.wikipedia.org/wiki/SMS_Seydlitz,,2026-12-17T17:52:28.586388+00:00,wikidata
+Q704128,SMS Derfflinger,1913 Derfflinger-class battlecruiser,1914-09-01,58.863751176,-3.20587265,,,shipwreck,https://en.wikipedia.org/wiki/SMS_Derfflinger,,2026-12-17T17:52:28.586411+00:00,wikidata
+Q724919,HMS Prince of Wales,1939 King George V-class battleship,1939-05-03,3.56,104.478333333,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Prince_of_Wales_(53),,2026-12-17T17:52:28.586425+00:00,wikidata
+Q726146,Kaga,Japanese aircraft carrier,1920-07-19,30.38416667,-179.28388889,,,shipwreck,https://en.wikipedia.org/wiki/Japanese_aircraft_carrier_Kaga,,2026-12-17T17:52:28.586449+00:00,wikidata
+Q708046,Kormoran,ship scuttled off the coast of Western Australia after battle with HMAS Sydney during the second World War,1938-09-15,-26.09705555,111.224305555,,Indian Ocean,cargo ship,https://en.wikipedia.org/wiki/German_auxiliary_cruiser_Kormoran,,2026-12-17T17:52:28.586481+00:00,wikidata
+Q744558,HMS Sirius,"1780 ship, flagship of the First Fleet",1780-01-01,-29.04358333,167.955,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Sirius_(1786),,2026-12-17T17:52:28.586565+00:00,wikidata
+Q686392,AHS Centaur,"shipwreck in Queensland, Australia",1943-05-14,-27.283,153.987,,,shipwreck,https://en.wikipedia.org/wiki/AHS_Centaur,,2026-12-17T17:52:28.586646+00:00,wikidata
+Q576253,U-7,1935 Type IIB submarine,1935-06-29,54.86666667,19.48555556,,,shipwreck,https://en.wikipedia.org/wiki/German_submarine_U-7_(1935),,2026-12-17T17:52:28.586766+00:00,wikidata
+Q642957,HMS St George,1785 Duke-class second-rate ship of the line,1774-08-01,56.35833333,8.1,,,shipwreck,https://en.wikipedia.org/wiki/HMS_St_George_(1785),,2026-12-17T17:52:28.586779+00:00,wikidata
+Q623649,HNLMS Van Ghent,1926 Admiralen-class destroyer,1925-08-28,-3.08333,107.35,,,shipwreck,https://en.wikipedia.org/wiki/HNLMS_Van_Ghent,,2026-12-17T17:52:28.586784+00:00,wikidata
+Q621713,U-26,1936 Type I submarine,1936-03-14,48.05,-11.5,,,shipwreck,https://en.wikipedia.org/wiki/German_submarine_U-26_(1936),,2026-12-17T17:52:28.586790+00:00,wikidata
+Q661264,HMAS Perth,1934 Perth-class light cruiser,1936-06-15,-5.861666666,106.131111111,,,shipwreck,https://en.wikipedia.org/wiki/HMAS_Perth_(D29),,2026-12-17T17:52:28.586795+00:00,wikidata
+Q648984,USS Peary,1920 Clemson-class destroyer,1920-10-22,-12.475,130.829,,,shipwreck,https://en.wikipedia.org/wiki/USS_Peary,,2026-12-17T17:52:28.586801+00:00,wikidata
+Q624018,HMS Imperial,1936 I-class destroyer,1937-06-30,32.38333333,25.66666667,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Imperial,,2026-12-17T17:52:28.586806+00:00,wikidata
+Q625194,U-16,1936 Type IIB submarine,1939-10-25,51.15,1.46666667,,,shipwreck,https://en.wikipedia.org/wiki/German_submarine_U-16_(1936),,2026-12-17T17:52:28.586813+00:00,wikidata
+Q615525,HMS Express,1934 E-class destroyer,1946-01-10,49.65396111,-124.94826111,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Express_(H61),,2026-12-17T17:52:28.586819+00:00,wikidata
+Q575960,U-8,1935 Type IIB submarine,1945-05-05,53.51666667,8.16666667,,,shipwreck,https://en.wikipedia.org/wiki/German_submarine_U-8_(1935),,2026-12-17T17:52:28.586824+00:00,wikidata
+Q663558,German cruiser Karlsruhe,1927 Königsberg-class cruiser,2020-06-30,58.06666667,8.06666667,,,shipwreck,https://en.wikipedia.org/wiki/German_cruiser_Karlsruhe,,2026-12-17T17:52:28.586847+00:00,wikidata
+Q633215,U-39,1938 Type IXA submarine,1938-12-10,58.53333333,-11.81666667,,,shipwreck,https://en.wikipedia.org/wiki/German_submarine_U-39_(1938),,2026-12-17T17:52:28.586853+00:00,wikidata
+Q659864,SMS Emden,1916 Königsberg-class light cruiser,1916-02-01,58.924556555,-3.107305553,,,shipwreck,https://en.wikipedia.org/wiki/SMS_Emden_(1916),,2026-12-17T17:52:28.586858+00:00,wikidata
+Q641685,SMS Von der Tann,German battlecruiser,1908-03-21,58.87714507,-3.187165416,,,shipwreck,https://en.wikipedia.org/wiki/SMS_Von_der_Tann,,2026-12-17T17:52:28.586863+00:00,wikidata
+Q635107,Grace Dieu,"1418 English warship, destroyed by fire in 1439",1418-01-01,50.891665,-1.28848,,,warship,https://en.wikipedia.org/wiki/Grace_Dieu_(ship),,2026-12-17T17:52:28.586870+00:00,wikidata
+Q502073,Halifax explosion,"1917 maritime disaster in Halifax, Nova Scotia, Canada",1917-12-06,44.669166666,-63.596388888,2000,,shipwreck,https://en.wikipedia.org/wiki/Halifax_Explosion,,2026-12-17T17:52:28.586876+00:00,wikidata
+Q589307,HMS Queen Mary,1912 Lion-class battlecruiser,1913-08-01,56.7,5.9,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Queen_Mary,,2026-12-17T17:52:28.586898+00:00,wikidata
+Q659894,HMS Southampton,1936 Southampton-class light cruiser,1937-03-06,34.9,18.4,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Southampton_(83),,2026-12-17T17:52:28.586903+00:00,wikidata
+Q605764,USS Gambier Bay,Casablanca-class escort carrier,1943-11-22,11.767,126.15,,,shipwreck,https://en.wikipedia.org/wiki/USS_Gambier_Bay,,2026-12-17T17:52:28.586909+00:00,wikidata
+Q614056,HMS Shakespeare,1941 S-class submarine,1942-07-10,41.28333333,10.43333333,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Shakespeare_(P221),,2026-12-17T17:52:28.586923+00:00,wikidata
+Q620472,HMS Royal Oak,1914 Revenge-class super-dreadnought battleship,1914-01-15,58.930793567,-2.98341892,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Royal_Oak_(08),,2026-12-17T17:52:28.586939+00:00,wikidata
+Q608339,HMS Hussar,1763 Mermaid-class sixth-rate frigate,1763-08-01,41.17,-71.762,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Hussar_(1763),,2026-12-17T17:52:28.586944+00:00,wikidata
+Q621718,U-25,1936 Type I submarine,1935-06-28,54.233333333,5.116666666,,,shipwreck,https://en.wikipedia.org/wiki/German_submarine_U-25_(1936),,2026-12-17T17:52:28.586967+00:00,wikidata
+Q598079,HMS Barham,1914 Queen Elizabeth-class battleship,1941-11-25,32.566666666,26.4,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Barham_(04),,2026-12-17T17:52:28.586973+00:00,wikidata
+Q596282,HMS Hermes,1919 aircraft carrier,1924-02-18,7.583,82.083,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Hermes_(95),,2026-12-17T17:52:28.586986+00:00,wikidata
+Q659585,HMS Durban,1919 Danae-class light cruiser,1919-05-29,49.34555556,-0.26888889,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Durban,,2026-12-17T17:52:28.587033+00:00,wikidata
+Q601368,SS Laurentic,1927 ocean liner,1927-06-16,54.15,-13.73333333,,,shipwreck,https://en.wikipedia.org/wiki/SS_Laurentic_(1927),,2026-12-17T17:52:28.587096+00:00,wikidata
+Q576959,MS Antilla,ship,,12.60194444,-70.05777778,,,shipwreck,https://en.wikipedia.org/wiki/SS_Antilla_(1939),,2026-12-17T17:52:28.587143+00:00,wikidata
+Q663536,Q663536,"sail-driven oil tanker launched in 1878, scuttled in 2025",2025-10-15,21.15181,-158.0041,,,shipwreck,https://en.wikipedia.org/wiki/Falls_of_Clyde_(ship),,2026-12-17T17:52:28.587175+00:00,wikidata
+Q613128,SMS Moltke,1910 Moltke-class battlecruiser,1908-12-07,58.872644391,-3.187271405,,,shipwreck,https://en.wikipedia.org/wiki/SMS_Moltke,,2026-12-17T17:52:28.587216+00:00,wikidata
+Q699527,Scuttling of the German Fleet in Scapa Flow,attempted scuttling of the captured German fleet in 1919,1919-06-21,58.89,-3.18,,,shipwreck,https://en.wikipedia.org/wiki/Scuttling_of_the_German_fleet_at_Scapa_Flow,,2026-12-17T17:52:28.587527+00:00,wikidata
+Q684484,Q684484,steamboat,,43.20722222,5.33722222,,,shipwreck,,,2026-12-17T17:52:28.587550+00:00,wikidata
+Q704361,Laconia incident,Sinking of British troopship and attempted rescue of survivors by German submarines during World War II,1942-09-12,-5.0,-9.0,,,shipwreck,https://en.wikipedia.org/wiki/Laconia_incident,,2026-12-17T17:52:28.587556+00:00,wikidata
+Q732992,Quebec Expedition,1711 military campaign,1711-08-22,49.6375,-67.175,890,,shipwreck,https://en.wikipedia.org/wiki/Quebec_expedition_(1711),,2026-12-17T17:52:28.587563+00:00,wikidata
+Q838148,USS Lexington,1925 Lexington-class aircraft carrier,1942-05-08,-15.333333333,155.5,,,shipwreck,https://en.wikipedia.org/wiki/USS_Lexington_(CV-2),,2026-12-17T17:52:33.834991+00:00,wikidata
+Q788061,RMS Carmania,1905 liner converted to armed merchant cruiser,1904-05-17,-21.1667,-29.85,,,shipwreck,https://en.wikipedia.org/wiki/RMS_Carmania_(1905),,2026-12-17T17:52:33.835021+00:00,wikidata
+Q824574,SM UB-4,1915 Type UB I submarine,1915-08-15,52.716666666,2.3,,,shipwreck,https://en.wikipedia.org/wiki/SM_UB-4,,2026-12-17T17:52:33.835032+00:00,wikidata
+Q913201,HDMS Niels Juel,steamboat,1918-07-03,54.46722222,9.96666667,,,shipwreck,https://en.wikipedia.org/wiki/HDMS_Niels_Juel_(1918),,2026-12-17T17:52:33.835041+00:00,wikidata
+Q788204,HMS Simoom,1942 S-class submarine,1942-12-30,44.06666667,9.38333333,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Simoom_(P225),,2026-12-17T17:52:33.835048+00:00,wikidata
+Q895164,Bounty,1960 reconstruction of the original 1787 Royal Navy sailing ship,1960-01-01,33.903,-73.839,,,shipwreck,https://en.wikipedia.org/wiki/Bounty_(1960_ship),,2026-12-17T17:52:33.835058+00:00,wikidata
+Q891716,Bom Jesus,Portuguese ship,,-28.47472,16.253,,,shipwreck,https://en.wikipedia.org/wiki/Bom_Jesus_(ship),,2026-12-17T17:52:33.835066+00:00,wikidata
+Q831585,Betonschiff von Redentin,"wreck of a motor ship near Wismar, Germany",,53.930967,11.473233,,,shipwreck,,,2026-12-17T17:52:33.835075+00:00,wikidata
+Q828458,MS Estonia,cruise ferry which sunk on 28 September 1994,1980-04-26,59.382,21.682,,,shipwreck,https://en.wikipedia.org/wiki/MS_Estonia,,2026-12-17T17:52:33.835102+00:00,wikidata
+Q838844,HMS Nottingham,1913 Birmingham-class light cruiser,1916-08-19,55.491706746,-1.251628802,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Nottingham_(1913),,2026-12-17T17:52:33.835110+00:00,wikidata
+Q914066,SS City of Columbus,ship,,41.36,-70.84861111,,,shipwreck,https://en.wikipedia.org/wiki/SS_City_of_Columbus,,2026-12-17T17:52:33.835131+00:00,wikidata
+Q907980,HMS Invincible,1907 Invincible-class battlecruiser,1907-04-13,57.044444444,6.120833333,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Invincible_(1907),,2026-12-17T17:52:33.835139+00:00,wikidata
+Q893167,Q893167,,,54.469486,13.45045,,,shipwreck,,,2026-12-17T17:52:33.835147+00:00,wikidata
+Q917221,SS Morro Castle,"American ocean liner famed for the fire and disaster in September 1934 in New Jersey, U.S.",1934-09-08,40.2281,-73.9942,,,shipwreck,https://en.wikipedia.org/wiki/SS_Morro_Castle_(1930),,2026-12-17T17:52:33.835155+00:00,wikidata
+Q819928,Eduard Bohlen,ship,,-23.996094,14.457482,,,shipwreck,https://en.wikipedia.org/wiki/Eduard_Bohlen,,2026-12-17T17:52:33.835163+00:00,wikidata
+Q911858,Endurance,"barquentine built 1912, used by Sir Ernest Shackleton on a South Pole expedition",2022-03-09,-68.698,-52.444,,,shipwreck,https://en.wikipedia.org/wiki/Endurance_(1912_ship),,2026-12-17T17:52:33.835207+00:00,wikidata
+Q880543,Half Moon,shipwreck,,25.7275,-80.134444,,,shipwreck,https://en.wikipedia.org/wiki/Half_Moon_(shipwreck),,2026-12-17T17:52:33.835215+00:00,wikidata
+Q910287,HMS Natal,1905 Warrior-class armoured cruiser,1904-01-01,57.6874026,-4.08926576,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Natal,,2026-12-17T17:52:33.835223+00:00,wikidata
+Q767546,HMS Codrington,1929 A-class destroyer,1929-08-08,51.12555556,1.33444444,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Codrington,,2026-12-17T17:52:33.835241+00:00,wikidata
+Q779312,HMS Spartan,1942 Dido-class light cruiser,1939-12-21,41.43388889,12.68388889,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Spartan_(95),,2026-12-17T17:52:33.835249+00:00,wikidata
+Q900379,HMS Bounty,1784 survey ship,1784-01-01,-25.068611111,-130.095277777,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Bounty,,2026-12-17T17:52:33.835257+00:00,wikidata
+Q877645,U-282,1943 Type VIIC submarine,1943-02-03,55.466666666,-31.95,,,shipwreck,https://en.wikipedia.org/wiki/German_submarine_U-282,,2026-12-17T17:52:33.835276+00:00,wikidata
+Q830562,German torpedo boat Albatros,1926 Type 23 torpedo boat,1925-10-05,59.09444444,10.79166667,,,shipwreck,https://en.wikipedia.org/wiki/German_torpedo_boat_Albatros,,2026-12-17T17:52:33.835295+00:00,wikidata
+Q834608,HMAS Vampire,1917 V and W-class destroyer,1916-10-10,7.58333333,82.08333333,,,shipwreck,https://en.wikipedia.org/wiki/HMAS_Vampire_(D68),,2026-12-17T17:52:33.835338+00:00,wikidata
+Q776791,Goslar,cargo ship,,5.818192,-55.159113,,,shipwreck,https://en.wikipedia.org/wiki/Goslar_(ship),,2026-12-17T17:52:33.835345+00:00,wikidata
+Q819361,SMS König,1913 König-class battleship,1913-03-01,58.886736668,-3.153493735,,,shipwreck,https://en.wikipedia.org/wiki/SMS_K%C3%B6nig,,2026-12-17T17:52:33.835459+00:00,wikidata
+Q839283,HMS Victory,1737 first-rate ship of the line,1737-02-23,49.70833333,-3.555,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Victory_(1737),,2026-12-17T17:52:33.835465+00:00,wikidata
+Q843092,MS Rigel,"Norwegian cargo ship, 1924-1944",1944-11-27,65.82111111,12.33611111,,,cargo ship,https://en.wikipedia.org/wiki/MS_Rigel,,2026-12-17T17:52:33.835472+00:00,wikidata
+Q901734,HMS Falmouth,1910 Weymouth-class light cruiser,1910-02-21,53.98222222,-0.075,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Falmouth_(1910),,2026-12-17T17:52:33.835508+00:00,wikidata
+Q815476,RV Belgica,Belgian research ship built in 1884,1884-01-01,68.795,16.59361111,,,shipwreck,https://en.wikipedia.org/wiki/RV_Belgica_(1884),,2026-12-17T17:52:33.835544+00:00,wikidata
+Q816161,MV Belpamela,heavy-lift cargo motor ship,,37.73333333,-53.05,,,shipwreck,https://en.wikipedia.org/wiki/MS_Belpamela,,2026-12-17T17:52:33.835581+00:00,wikidata
+Q810735,Batavia,"ship wrecked in 1629 on Houtman Abrolhos with at least 110 men, women and children being murdered during subsequent mutiny",,-28.491644,113.791928,,Indian Ocean,shipwreck,https://en.wikipedia.org/wiki/Batavia_(1628_ship),,2026-12-17T17:52:33.835677+00:00,wikidata
+Q889413,SS Bodegraven,ship,1944-07-02,4.233333333,-11.0,,,shipwreck,,,2026-12-17T17:52:33.835723+00:00,wikidata
+Q756368,SS Atlantic Conveyor,ship built in 1970,1969-08-25,-50.66666667,-54.46666667,,,shipwreck,https://en.wikipedia.org/wiki/SS_Atlantic_Conveyor,,2026-12-17T17:52:33.835789+00:00,wikidata
+Q938422,HMS Guerriere,1799 fifth-rate frigate,1799-09-15,41.7,-55.55,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Guerriere_(1806),,2026-12-17T17:52:33.835807+00:00,wikidata
+Q966226,Terra Nova,ship,,60.2542,-45.9292,,,shipwreck,https://en.wikipedia.org/wiki/Terra_Nova_(ship),,2026-12-17T17:52:33.835814+00:00,wikidata
+Q927741,HMS Glorious,1916 Courageous-class battlecruiser,1916-04-20,68.63333333,3.83333333,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Glorious,,2026-12-17T17:52:33.835822+00:00,wikidata
+Q919124,HMS Kite,1942 Black Swan-class sloop,1942-10-13,73.01666667,3.95,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Kite_(U87),,2026-12-17T17:52:33.835829+00:00,wikidata
+Q954416,HMS Mashona,1937 Tribal-class destroyer,1937-09-03,52.96666667,-11.6,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Mashona,,2026-12-17T17:52:33.835847+00:00,wikidata
+Q940184,SS Valencia,steamboat,,48.70555556,-125.00583333,,,shipwreck,https://en.wikipedia.org/wiki/SS_Valencia,,2026-12-17T17:52:33.835853+00:00,wikidata
+Q941405,HMS Neptune,1933 Leander-class light cruiser,1933-01-31,33.25,13.5,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Neptune_(20),,2026-12-17T17:52:33.835860+00:00,wikidata
+Q970599,HMS Acheron,1930 A-class destroyer,1928-10-29,50.53333333,-1.43333333,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Acheron_(H45),,2026-12-17T17:52:33.835866+00:00,wikidata
+Q967341,HMS Dorsetshire,1929 County-class heavy cruiser,1927-09-21,1.9,77.9,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Dorsetshire_(40),,2026-12-17T17:52:33.835873+00:00,wikidata
+Q994565,SS Roraima,"steamboat, now a shipwreck in the bay of Saint-Pierre, Martinique",,14.741944444,-61.183333333,,,shipwreck,,,2026-12-17T17:52:33.835889+00:00,wikidata
+Q954470,HMS Somali,1937 Tribal-class destroyer,1942-09-25,69.18333333,-15.53333333,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Somali,,2026-12-17T17:52:33.835896+00:00,wikidata
+Q990782,Brother Jonathan,paddle steamer,,41.774722222,-124.347222222,,,shipwreck,https://en.wikipedia.org/wiki/Brother_Jonathan_(steamer),,2026-12-17T17:52:33.835952+00:00,wikidata
+Q933821,Príncipe de Asturias,ship,1914-08-16,-23.945333,-45.227667,,,shipwreck,https://en.wikipedia.org/wiki/SS_Pr%C3%ADncipe_de_Asturias,,2026-12-17T17:52:33.835969+00:00,wikidata
+Q925618,Texas City disaster,1947 explosion,1947-04-16,29.3775,-94.8914,581,,shipwreck,https://en.wikipedia.org/wiki/Texas_City_disaster,,2026-12-17T17:52:33.835987+00:00,wikidata
+Q919325,HMS Dunraven,1911 Q-ship,1909-12-07,48.605,-5.41,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Dunraven,,2026-12-17T17:52:33.836013+00:00,wikidata
+Q984202,SS Sanct Svithun,ship,1943-09-30,62.168868,5.080268,,,shipwreck,https://en.wikipedia.org/wiki/SS_Sanct_Svithun,,2026-12-17T17:52:33.836042+00:00,wikidata
+Q975050,Ixtoc I oil spill,1979-80 industrial disaster in the Gulf of Mexico,1979-06-03,19.41389,-92.33056,,Bay of Campeche,shipwreck,https://en.wikipedia.org/wiki/Ixtoc_I_oil_spill,,2026-12-17T17:52:33.836106+00:00,wikidata
+Q959696,MT Haven,"crude oil carrier that sank off the coast of Genoa, Italy in 1991",,44.36675,8.700028,,,shipwreck,https://en.wikipedia.org/wiki/MT_Haven,,2026-12-17T17:52:33.836183+00:00,wikidata
+Q1245004,Costa Concordia disaster,disaster in which the cruise ship 'Costa Concordia' capsized and sank on 13 January 2012,2012-01-13,42.365277777,10.921666666,32,,shipwreck,https://en.wikipedia.org/wiki/Costa_Concordia_disaster,,2026-12-17T17:52:40.359987+00:00,wikidata
+Q1164760,HMS Dunedin,1918 Danae-class light cruiser,1919-09-13,-3.0,-26.0,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Dunedin,,2026-12-17T17:52:40.360024+00:00,wikidata
+Q1245082,Doris,1927 Circé-class submarine,1924-02-01,52.78933333,3.81933333,,,shipwreck,https://en.wikipedia.org/wiki/French_submarine_Doris_(Q135),,2026-12-17T17:52:40.360036+00:00,wikidata
+Q1194034,HMS Royal George,1756 first-rate ship of the line,1747-01-08,50.75715556,-1.11255,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Royal_George_(1756),,2026-12-17T17:52:40.360045+00:00,wikidata
+Q1221692,HMS Seahorse,1932 S-class submarine,1932-11-15,56.7,0.86666667,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Seahorse_(98S),,2026-12-17T17:52:40.360053+00:00,wikidata
+Q1183092,HMS Aboukir,1900 Cressy-class armored cruiser,1898-11-09,53.0,3.75,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Aboukir_(1900),,2026-12-17T17:52:40.360060+00:00,wikidata
+Q1196587,Exxon Valdez disaster,oil spill,1989-03-24,60.84,-146.8625,,,shipwreck,https://en.wikipedia.org/wiki/Exxon_Valdez_oil_spill,,2026-12-17T17:52:40.360088+00:00,wikidata
+Q1165641,HMS Ocean,1898 Canopus-class pre-dreadnought battleship,1897-02-15,40.0165443,26.2997913,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Ocean_(1898),,2026-12-17T17:52:40.360131+00:00,wikidata
+Q1164870,Prestige oil spill,oil spill in Spain,2002-11-19,42.883333,-9.883333,,,shipwreck,https://en.wikipedia.org/wiki/Prestige_oil_spill,,2026-12-17T17:52:40.360187+00:00,wikidata
+Q1162785,SS Rajputana,1925 liner converted to armed merchant cruiser,1925-08-06,65.833333333,-27.416666666,,,shipwreck,https://en.wikipedia.org/wiki/SS_Rajputana,,2026-12-17T17:52:40.360231+00:00,wikidata
+Q1139953,INS Dakar,1943 T-class submarine,1942-10-22,34.16,26.26,,,shipwreck,https://en.wikipedia.org/wiki/INS_Dakar,,2026-12-17T17:52:40.360250+00:00,wikidata
+Q1140436,Japanese aircraft carrier Ryūjō,Japanese light aircraft carrier,1929-11-26,-6.16666667,160.83333333,,,shipwreck,https://en.wikipedia.org/wiki/Japanese_aircraft_carrier_Ry%C5%ABj%C5%8D,,2026-12-17T17:52:40.360259+00:00,wikidata
+Q1140473,Cristóbal Colón,1898 Giuseppe Garibaldi-class armored cruiser,1896-09-01,76.75,-19.93333333,,,shipwreck,https://en.wikipedia.org/wiki/Spanish_cruiser_Crist%C3%B3bal_Col%C3%B3n,,2026-12-17T17:52:40.360288+00:00,wikidata
+Q1126589,HMS Kashmir,1939 K and N-class destroyer,1941-05-23,34.66666667,24.16666667,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Kashmir_(F12),,2026-12-17T17:52:40.360329+00:00,wikidata
+Q1030246,HMS Sealion,1934 S-class submarine,1933-05-16,55.16666667,2.18333333,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Sealion_(72S),,2026-12-17T17:52:40.360336+00:00,wikidata
+Q1032039,HMS Good Hope,1901 Drake-class armored cruiser,1898-01-01,-36.983611111,-73.813611111,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Good_Hope_(1901),,2026-12-17T17:52:40.360344+00:00,wikidata
+Q1060785,HMS Hampshire,1903 Devonshire-class armored cruiser,1905-07-15,59.117061014,-3.395886661,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Hampshire_(1903),,2026-12-17T17:52:40.360351+00:00,wikidata
+Q1127368,Musashi,1940 Yamato-class battleship,1945-08-31,13.116666666,122.533333333,,,shipwreck,https://en.wikipedia.org/wiki/Japanese_battleship_Musashi,,2026-12-17T17:52:40.360357+00:00,wikidata
+Q1138049,HMS Raglan,1915 Abercrombie-class monitor,1915-04-29,40.23333333,25.96666667,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Raglan,,2026-12-17T17:52:40.360376+00:00,wikidata
+Q1032114,HMS Zealous,1944 W and Z-class destroyer,1944-10-09,31.333333055,32.568056111,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Zealous_(R39),,2026-12-17T17:52:40.360383+00:00,wikidata
+Q1032062,HMS Nelson,1925 Nelson-class battleship,1948-05-19,57.811311989,-5.641854481,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Nelson_(28),,2026-12-17T17:52:40.360391+00:00,wikidata
+Q1024438,CSS Arkansas,1862 Arkansas-class ironclad,1862-04-01,30.487222222,-91.201388888,,,shipwreck,https://en.wikipedia.org/wiki/CSS_Arkansas,,2026-12-17T17:52:40.360404+00:00,wikidata
+Q1032000,HMS Amphion,1911 Active-class scout cruiser,1911-03-15,52.18333333,2.6,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Amphion_(1911),,2026-12-17T17:52:40.360422+00:00,wikidata
+Q1031986,HMAS Sydney,1934 Perth-class light cruiser,1933-07-08,-26.243611111,111.2175,,Indian Ocean,shipwreck,https://en.wikipedia.org/wiki/HMAS_Sydney_(D48),,2026-12-17T17:52:40.360451+00:00,wikidata
+Q1032093,HMS Rawalpindi,1925 ocean liner converted to armed merchant cruiser,1925-09-03,63.39972222,-12.31,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Rawalpindi,,2026-12-17T17:52:40.360459+00:00,wikidata
+Q1032042,HMS Indefatigable,1909 Indefatigable-class battlecruiser,1916-05-31,56.85,5.65,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Indefatigable_(1909),,2026-12-17T17:52:40.360467+00:00,wikidata
+Q1075085,Japanese aircraft carrier Chiyoda,1937 Chitose-class aircraft carrier,1936-12-14,18.61666667,126.75,,,shipwreck,https://en.wikipedia.org/wiki/Japanese_aircraft_carrier_Chiyoda,,2026-12-17T17:52:40.360487+00:00,wikidata
+Q1137985,RMS Moldavia,1903 steamship converted to armed merchant cruiser,1903-03-28,50.3855,-0.47866667,,,shipwreck,https://en.wikipedia.org/wiki/RMS_Moldavia,,2026-12-17T17:52:40.360495+00:00,wikidata
+Q1032063,HMS Monmouth,1901 Monmouth-class armored cruiser,1899-08-29,-36.898055555,-73.845833333,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Monmouth_(1901),,2026-12-17T17:52:40.360536+00:00,wikidata
+Q1131630,HMS Repulse,1916 Renown-class battlecruiser,1916-01-08,55.897786,-4.404423,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Repulse_(1916),,2026-12-17T17:52:40.360555+00:00,wikidata
+Q1094169,SS City of Rio de Janeiro,American passenger ship built in 1878; sank in 1901,,37.813328,-122.489044,,,shipwreck,https://en.wikipedia.org/wiki/SS_City_of_Rio_de_Janeiro,,2026-12-17T17:52:40.360563+00:00,wikidata
+Q1029198,HMS Havock,1936 G and H-class destroyer,1935-05-15,36.871666666,11.14,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Havock_(H43),,2026-12-17T17:52:40.360582+00:00,wikidata
+Q1136114,Russian submarine Kursk explosion,accidental wrecking of a Russian nuclear submarine in 2000,2000-08-12,69.616388888,37.575,118,Barents Sea,shipwreck,https://en.wikipedia.org/wiki/Kursk_submarine_disaster,,2026-12-17T17:52:40.360614+00:00,wikidata
+Q1134543,HMS Coronation,1685 second-rate ship of the line,1685-05-23,50.31666667,-4.18333333,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Coronation,,2026-12-17T17:52:40.360670+00:00,wikidata
+Q1072658,Chikuma,1938 Tone-class cruiser,1938-03-19,11.41666667,126.6,,,shipwreck,https://en.wikipedia.org/wiki/Japanese_cruiser_Chikuma_(1938),,2026-12-17T17:52:40.360688+00:00,wikidata
+Q1090795,French protected cruiser Châteaurenault,ship,1898-05-12,38.25,22.33333333,,,shipwreck,https://en.wikipedia.org/wiki/French_cruiser_Ch%C3%A2teaurenault_(1898),,2026-12-17T17:52:40.360746+00:00,wikidata
+Q1050403,Cataraqui,British emigrant ship wrecked in 1845,1845-08-04,-40.027138888,143.880444444,,,shipwreck,https://en.wikipedia.org/wiki/Cataraqui_(ship),,2026-12-17T17:52:40.360777+00:00,wikidata
+Q1136223,Cospatrick,1856 Blackwall frigate,,-37.0,12.0,,,shipwreck,https://en.wikipedia.org/wiki/Cospatrick_(ship),,2026-12-17T17:52:40.360857+00:00,wikidata
+Q1138715,MV Craigantlet,container ship wrecked in southwestern Scotland 1982,,54.861206,-5.145955,,,shipwreck,https://en.wikipedia.org/wiki/MV_Craigantlet,,2026-12-17T17:52:40.361009+00:00,wikidata
+Q1026780,SS California,1923 liner converted to troopship,1923-04-17,41.25,-15.4,,,shipwreck,https://en.wikipedia.org/wiki/SS_California_(1923),,2026-12-17T17:52:40.361029+00:00,wikidata
+Q1031995,HMS Acasta,1929 A-class destroyer,1930-02-11,68.75,4.5,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Acasta_(H09),,2026-12-17T17:52:40.361048+00:00,wikidata
+Q1026665,HMS Calgarian,1913 armed merchant cruiser,1913-04-19,55.427738797,-6.301921169,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Calgarian,,2026-12-17T17:52:40.361127+00:00,wikidata
+Q1029217,Olympic Bravery,ship built in 1976,,48.47281,-5.10774,,,shipwreck,https://en.wikipedia.org/wiki/Olympic_Bravery,,2026-12-17T17:52:40.361178+00:00,wikidata
+Q1137168,MV Rena,ship built in 1990,,-37.54027778,176.42916667,,,shipwreck,https://en.wikipedia.org/wiki/MV_Rena,,2026-12-17T17:52:40.361259+00:00,wikidata
+Q1469140,HMS Basilisk,1930 B-class destroyer,1931-03-04,51.13777778,2.585,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Basilisk_(H11),,2026-12-17T17:52:45.729940+00:00,wikidata
+Q1472796,HMS Intrepid,1936 I-class destroyer,1936-01-13,37.116666666,26.85,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Intrepid_(D10),,2026-12-17T17:52:45.729957+00:00,wikidata
+Q1466686,HMS Duchess,1932 D-class destroyer,1931-06-12,55.364166666,-6.045,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Duchess_(H64),,2026-12-17T17:52:45.729961+00:00,wikidata
+Q1476031,HMS Courageous,1916 Courageous-class battlecruiser,1915-03-26,50.166666666,-14.75,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Courageous_(50),,2026-12-17T17:52:45.729964+00:00,wikidata
+Q1456648,HMS Triumph,1903 Swiftsure-class pre-dreadnought battleship,1903-01-15,40.0333366,26.2500172,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Triumph_(1903),,2026-12-17T17:52:45.729983+00:00,wikidata
+Q1468894,HMS Boadicea,1930 B-class destroyer,1931-04-07,50.47,-2.49166667,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Boadicea_(H65),,2026-12-17T17:52:45.729985+00:00,wikidata
+Q1472830,HMS Imogen,1936 I-class destroyer,1937-06-02,58.710712921,-3.244697244,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Imogen_(D44),,2026-12-17T17:52:45.729994+00:00,wikidata
+Q1484727,HMS Strongbow,1943 S-class submarine,1943-12-23,7.95,98.81666667,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Strongbow_(P235),,2026-12-17T17:52:45.730000+00:00,wikidata
+Q1439929,Spanish cruiser Vizcaya,1891 Infanta Maria Teresa-class armoured cruiser,1898-07-03,19.96666667,-76.13333333,,,shipwreck,https://en.wikipedia.org/wiki/Spanish_cruiser_Vizcaya,,2026-12-17T17:52:45.730003+00:00,wikidata
+Q1422470,HMS Vandal,1942 U-class submarine,1942-11-23,55.71666667,-5.33333333,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Vandal,,2026-12-17T17:52:45.730005+00:00,wikidata
+Q1491497,RMS Empress of Asia,1912 ocean liner converted to armed merchant cruiser,1912-11-23,1.233333333,103.65,,,shipwreck,https://en.wikipedia.org/wiki/RMS_Empress_of_Asia,,2026-12-17T17:52:45.730007+00:00,wikidata
+Q1494511,HMS Eclipse,1934 E-class destroyer,1934-04-12,37.01666667,27.18333333,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Eclipse_(H08),,2026-12-17T17:52:45.730010+00:00,wikidata
+Q1466257,HMS Exmouth,1934 E-class destroyer,1934-01-30,58.307787468,-2.482367942,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Exmouth_(H02),,2026-12-17T17:52:45.730029+00:00,wikidata
+Q1468235,HMS Daring,1932 D-class destroyer,1932-11-25,58.63745217,-1.750235941,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Daring_(H16),,2026-12-17T17:52:45.730031+00:00,wikidata
+Q1469958,HMS Grenade,1935 G and H-class destroyer,1936-03-28,51.407777777,2.819444444,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Grenade_(H86),,2026-12-17T17:52:45.730047+00:00,wikidata
+Q1471525,HMS Havant,1939 G and H-class destroyer,1939-07-17,51.13333333,2.26361111,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Havant_(H32),,2026-12-17T17:52:45.730049+00:00,wikidata
+Q1471780,HMS Ivanhoe,1937 I-class destroyer,1937-08-24,53.445,3.756666666,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Ivanhoe_(D16),,2026-12-17T17:52:45.730052+00:00,wikidata
+Q1451657,HMS Statesman,1943 S-class submarine,1942-11-02,11.66666667,92.75,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Statesman,,2026-12-17T17:52:45.730070+00:00,wikidata
+Q1470462,HMS Hasty,1936 G and H-class destroyer,1936-05-05,34.166666666,22.0,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Hasty_(H24),,2026-12-17T17:52:45.730073+00:00,wikidata
+Q1471513,HMS Harvester,1939 G and H-class destroyer,1940-05-23,51.38333333,-28.66666667,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Harvester_(H19),,2026-12-17T17:52:45.730087+00:00,wikidata
+Q1384580,explosion of the Elisabeth,ship accident in 1895 near Kleve,1895-03-19,51.845,6.13667,13,,shipwreck,,,2026-12-17T17:52:45.730152+00:00,wikidata
+Q1346578,2012 Lamma Island ferry collision,collision involving two vessels,2012-10-01,22.235555555,114.103888888,,,shipwreck,https://en.wikipedia.org/wiki/2012_Lamma_Island_ferry_collision,,2026-12-17T17:52:45.730155+00:00,wikidata
+Q1441814,Montara oil spill,oil spill in Timor Sea in 2009,,-12.763589,124.502563,,,shipwreck,https://en.wikipedia.org/wiki/Montara_oil_spill,,2026-12-17T17:52:45.730157+00:00,wikidata
+Q1286314,Honda Point disaster,shipwreck,1923-09-08,34.60206,-120.6441,23,,shipwreck,https://en.wikipedia.org/wiki/Honda_Point_disaster,,2026-12-17T17:52:45.730160+00:00,wikidata
+Q1420226,Port Chicago disaster,"1944 explosion in California, United States",1944-07-17,38.0575,-122.029722222,,,shipwreck,https://en.wikipedia.org/wiki/Port_Chicago_disaster,,2026-12-17T17:52:45.730162+00:00,wikidata
+Q1252926,HMHS Dover Castle,1904 passenger/cargo ship converted to a hospital ship,1904-02-04,37.75,7.75,,,cargo ship,https://en.wikipedia.org/wiki/HMHS_Dover_Castle,,2026-12-17T17:52:45.730164+00:00,wikidata
+Q1265298,Dunbar,full-rigged ship wrecked in Sydney Harbour in 1857,,-33.850255059,151.28811564,,,shipwreck,https://en.wikipedia.org/wiki/Dunbar_(1853_ship),,2026-12-17T17:52:45.730167+00:00,wikidata
+Q1399482,USS Dragonet,1943 Balao-class submarine,1946-04-16,47.95,153.133,,,shipwreck,https://en.wikipedia.org/wiki/USS_Dragonet,,2026-12-17T17:52:45.730169+00:00,wikidata
+Q1303953,HMS Manchester,1937 Gloucester-class light cruiser,1937-04-12,36.833333333,11.166666666,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Manchester_(15),,2026-12-17T17:52:45.730171+00:00,wikidata
+Q1404225,HMS Dainty,1932 D-class destroyer,1932-12-22,32.07333333,24.07833333,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Dainty_(H53),,2026-12-17T17:52:45.730176+00:00,wikidata
+Q1337179,HMAS Waterhen,1918 V and W-class destroyer,1938-06-01,32.25,25.33333333,,,shipwreck,https://en.wikipedia.org/wiki/HMAS_Waterhen_(D22),,2026-12-17T17:52:45.730179+00:00,wikidata
+Q1322574,HMS Hermes,1898 Highflyer-class cruiser,1897-04-30,51.10555556,1.83888889,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Hermes_(1898),,2026-12-17T17:52:45.730181+00:00,wikidata
+Q1301397,HMS Pegasus,1897 Pelorus-class protected cruiser,1896-05-01,-6.14833333,39.19333333,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Pegasus_(1897),,2026-12-17T17:52:45.730183+00:00,wikidata
+Q1285139,HMS Ardent,1929 A-class destroyer,1929-06-26,68.75,4.5,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Ardent_(H41),,2026-12-17T17:52:45.730189+00:00,wikidata
+Q1281259,HMS Fiji,1939 Crown Colony-class light cruiser,1938-03-30,34.583,23.17,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Fiji,,2026-12-17T17:52:45.730191+00:00,wikidata
+Q1354883,HMS Warrior,1905 Warrior-class armoured cruiser,1905-11-25,57.649333167,2.948503529,,North Sea,shipwreck,https://en.wikipedia.org/wiki/HMS_Warrior_(1905),,2026-12-17T17:52:45.730196+00:00,wikidata
+Q1333909,HMS Ark Royal,1937 aircraft carrier,1937-04-13,36.05,-4.75,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Ark_Royal_(91),,2026-12-17T17:52:45.730199+00:00,wikidata
+Q1265295,HMS Cornwall,1926 County-class heavy cruiser,1924-10-09,1.9,77.9,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Cornwall_(56),,2026-12-17T17:52:45.730201+00:00,wikidata
+Q1304093,HMS Newcastle,1936 Southampton-class light cruiser,1937-03-05,65.8,-25.316666666,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Newcastle_(C76),,2026-12-17T17:52:45.730207+00:00,wikidata
+Q1325413,MS Hans Hedtoft,20th-century Danish ship,,59.5,-43.0,,,shipwreck,https://en.wikipedia.org/wiki/MS_Hans_Hedtoft,,2026-12-17T17:52:45.730220+00:00,wikidata
+Q1414421,Kléber,1902 Dupleix-class cruiser,1902-09-20,48.28694444,-4.84722222,,,shipwreck,https://en.wikipedia.org/wiki/French_cruiser_Kl%C3%A9ber,,2026-12-17T17:52:45.730222+00:00,wikidata
+Q1337006,HMS Stoic,1943 S-class submarine,1943-04-09,7.9,98.45,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Stoic,,2026-12-17T17:52:45.730231+00:00,wikidata
+Q1354330,MV Erika,tanker built in 1975,1999-12-12,47.15,-4.25,,,shipwreck,https://en.wikipedia.org/wiki/MV_Erika,,2026-12-17T17:52:45.730233+00:00,wikidata
+Q1281924,HMS Iolaire,1881 steam yacht,1881-04-30,58.18822308,-6.357000767,,,shipwreck,https://en.wikipedia.org/wiki/HMY_Iolaire,,2026-12-17T17:52:45.730235+00:00,wikidata
+Q1322538,HMS Russell,1901 Duncan-class pre-dreadnought battleship,1901-02-19,35.9,14.6,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Russell_(1901),,2026-12-17T17:52:45.730244+00:00,wikidata
+Q1286267,SS Edmund Fitzgerald,American Great Lakes freighter,1969-01-01,46.998333333,-85.11,29,,shipwreck,https://en.wikipedia.org/wiki/SS_Edmund_Fitzgerald,,2026-12-17T17:52:45.730260+00:00,wikidata
+Q1359490,HMS Sirdar,1943 S-class submarine,1943-03-26,3.91666667,96.33333333,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Sirdar_(P226),,2026-12-17T17:52:45.730262+00:00,wikidata
+Q1299220,HMS Wakeful,1917 V and W-class destroyer,1917-12-16,51.37888889,2.72277778,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Wakeful_(H88),,2026-12-17T17:52:45.730264+00:00,wikidata
+Q1258822,HMS Goliath,1898 Canopus-class pre-dreadnought battleship,1900-03-27,40.0332718,26.1999531,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Goliath_(1898),,2026-12-17T17:52:45.730280+00:00,wikidata
+Q1303666,Maasilinn ship,,,59.451889,24.738308,,,shipwreck,,,2026-12-17T17:52:45.730296+00:00,wikidata
+Q1323582,HMS Britannia,1904 King Edward VII-class pre-dreadnought battleship,1906-09-08,35.88333333,-5.88333333,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Britannia_(1904),,2026-12-17T17:52:45.730308+00:00,wikidata
+Q1266243,SS Dunraven,ship launched in 1873,1873-01-01,27.703330555,34.121669444,,,shipwreck,https://en.wikipedia.org/wiki/SS_Dunraven,,2026-12-17T17:52:45.730310+00:00,wikidata
+Q1308278,HMS Effingham,1921 Hawkins-class heavy cruiser,1917-04-06,67.278333333,14.058333333,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Effingham,,2026-12-17T17:52:45.730322+00:00,wikidata
+Q1389657,SS Galeka,1899 ocean liner,1899-10-21,49.56666667,0.08333333,,,shipwreck,https://en.wikipedia.org/wiki/SS_Galeka,,2026-12-17T17:52:45.730334+00:00,wikidata
+Q1417674,Finnbirch,ship built in 1978,,56.75083333,17.25166667,,Baltic Sea,shipwreck,https://en.wikipedia.org/wiki/MV_Finnbirch,,2026-12-17T17:52:45.730339+00:00,wikidata
+Q1359531,Temple Hall,motor ship wreck,,28.97728611,-13.52335556,,,shipwreck,https://en.wikipedia.org/wiki/Temple_Hall_(ship),,2026-12-17T17:52:45.730357+00:00,wikidata
+Q1339472,RMS Empress of Ireland,Ocean liner,1914-05-29,48.625,-68.408333,,,shipwreck,https://en.wikipedia.org/wiki/RMS_Empress_of_Ireland,,2026-12-17T17:52:45.730366+00:00,wikidata
+Q1255918,Maldive Victory,,,4.17886111,73.52580556,,,shipwreck,,,2026-12-17T17:52:45.730371+00:00,wikidata
+Q1277201,Earl of Abergavenny,1796 British East India Company ship,1805-02-05,50.602387,-2.409233,,,shipwreck,https://en.wikipedia.org/wiki/Earl_of_Abergavenny_(1796_ship),,2026-12-17T17:52:45.730377+00:00,wikidata
+Q1260199,SS Dronning Maud,Norwegian Hurtigruten ship sunk under controversial circumstances by German bombers during the 1940 Norwegian Campaign,1925-07-03,68.69861667,17.43945,,,shipwreck,https://en.wikipedia.org/wiki/SS_Dronning_Maud_(1925),,2026-12-17T17:52:45.730382+00:00,wikidata
+Q1266305,HMS Dunvegan Castle,1936 liner converted to armed merchant cruiser,1936-03-26,55.05,-11.0,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Dunvegan_Castle,,2026-12-17T17:52:45.730434+00:00,wikidata
+Q1517225,HMS Sikh,1937 Tribal-class destroyer,1937-12-17,32.09777778,24.0,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Sikh_(F82),,2026-12-17T17:52:52.339971+00:00,wikidata
+Q1564434,HMS Bonaventure,1939 Dido-class light cruiser,1939-04-19,33.33333333,26.58333333,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Bonaventure_(31),,2026-12-17T17:52:52.340002+00:00,wikidata
+Q1564130,HMAS Voyager,1918 V and W-class destroyer,1938-04-26,-9.25,125.75,,,shipwreck,https://en.wikipedia.org/wiki/HMAS_Voyager_(D31),,2026-12-17T17:52:52.340010+00:00,wikidata
+Q1564461,HMS Bullen,1943 Captain-class frigate,1943-10-25,58.699582146,-4.202327704,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Bullen,,2026-12-17T17:52:52.340015+00:00,wikidata
+Q1548472,HMS Bedouin,1937 Tribal-class destroyer,1937-01-13,36.2,11.63333333,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Bedouin,,2026-12-17T17:52:52.340020+00:00,wikidata
+Q1514366,HMS Thetis,1938 T-class submarine,1918-07-17,38.25,13.25,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Thetis_(N25),,2026-12-17T17:52:52.340025+00:00,wikidata
+Q1539284,Q1539284,motor ship,,58.96666667,-23.21666667,,,shipwreck,,,2026-12-17T17:52:52.340031+00:00,wikidata
+Q1564186,HMHS Newfoundland,1925 mail and hospital ship,1925-01-24,40.21666667,14.35,,,shipwreck,https://en.wikipedia.org/wiki/HMHS_Newfoundland,,2026-12-17T17:52:52.340037+00:00,wikidata
+Q1564046,HMAS Australia,1911 Indefatigable-class battlecruiser,1921-12-12,-33.890277777,151.768055555,,,shipwreck,https://en.wikipedia.org/wiki/HMAS_Australia_(1911),,2026-12-17T17:52:52.340042+00:00,wikidata
+Q1529778,HMS Niger,1892 Alarm-class torpedo gunboat,1892-12-17,51.22055556,1.44,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Niger_(1892),,2026-12-17T17:52:52.340069+00:00,wikidata
+Q1564407,HMS Blackwood,1942 Evarts-class destroyer escort,1943-03-27,50.11666667,-2.01833333,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Blackwood_(K313),,2026-12-17T17:52:52.340074+00:00,wikidata
+Q1536875,Japanese cruiser Mikuma,1934 Mogami-class cruiser,1942-06-06,29.33333333,173.5,,,shipwreck,https://en.wikipedia.org/wiki/Japanese_cruiser_Mikuma,,2026-12-17T17:52:52.340080+00:00,wikidata
+Q1546764,HMS Gurkha,1937 Tribal-class destroyer,1940-04-09,59.216666666,4.0,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Gurkha_(F20),,2026-12-17T17:52:52.340085+00:00,wikidata
+Q1550343,HMS Kandahar,1939 K and N-class destroyer,1938-01-18,32.95,14.316666666,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Kandahar,,2026-12-17T17:52:52.340099+00:00,wikidata
+Q1564414,HMS Blankney,1940 Hunt-class destroyer,1958-01-01,41.1833,12.45,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Blankney,,2026-12-17T17:52:52.340105+00:00,wikidata
+Q1564166,HMS Crusader,1931 Canadian River-class destroyer,1930-09-12,47.91666667,-43.45,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Crusader_(H60),,2026-12-17T17:52:52.340110+00:00,wikidata
+Q1546204,SMS Brummer,1915 Brummer-class cruiser,1915-12-11,58.89708333,-3.15394444,,,shipwreck,https://en.wikipedia.org/wiki/SMS_Brummer,,2026-12-17T17:52:52.340116+00:00,wikidata
+Q1564466,HMS Calypso,1917 C-class light cruiser,1917-01-24,34.05,24.08333333,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Calypso_(D61),,2026-12-17T17:52:52.340136+00:00,wikidata
+Q1564219,HMS Achates,1929 A-class destroyer,1929-10-04,73.3,30.1,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Achates_(H12),,2026-12-17T17:52:52.340141+00:00,wikidata
+Q1502745,HMS Formidable,1898 Formidable-class pre-dreadnought battleship,1898-03-21,50.21972222,-3.06777778,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Formidable_(1898),,2026-12-17T17:52:52.340146+00:00,wikidata
+Q1530878,HMHS Glenart Castle,1900 liner used as a hospital ship,1900-06-07,51.11666667,-5.05,,,shipwreck,https://en.wikipedia.org/wiki/HMHS_Glenart_Castle,,2026-12-17T17:52:52.340167+00:00,wikidata
+Q1556940,Chuuk Lagoon shipwrecks,WWII shipwrecks in Chuuk Lagoon,,7.416666666,151.783333333,,,shipwreck,,,2026-12-17T17:52:52.340172+00:00,wikidata
+Q1552963,HMS Lutine,1779 Magicienne-class fifth-rate frigate,1779-09-11,53.343055555,5.026111111,,North Sea,shipwreck,https://en.wikipedia.org/wiki/HMS_Lutine_(1793),,2026-12-17T17:52:52.340195+00:00,wikidata
+Q1541225,HMS Agamemnon,1781 Ardent-class third-rate ship of the line,1777-05-01,-34.933055555,-54.981111111,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Agamemnon_(1781),,2026-12-17T17:52:52.340222+00:00,wikidata
+Q1564348,HMS Audacity,1939 escort carrier,1941-06-20,43.75,-19.9,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Audacity,,2026-12-17T17:52:52.340228+00:00,wikidata
+Q1502183,HMS Victoria,1887 Victoria-class ironclad battleship,1890-03-01,34.533333333,35.833333333,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Victoria_(1887),,2026-12-17T17:52:52.340272+00:00,wikidata
+Q1550379,HMS Janus,1938 K and N-class destroyer,1938-11-10,41.433333333,12.633333333,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Janus_(F53),,2026-12-17T17:52:52.340315+00:00,wikidata
+Q1516950,Wahine,ship,,-41.347222222,174.838888888,,,shipwreck,https://en.wikipedia.org/wiki/TEV_Wahine,,2026-12-17T17:52:52.340321+00:00,wikidata
+Q1538037,HMS Defence,1763 Bellona-class third-rate ship of the line,1758-12-15,56.3583,8.1,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Defence_(1763),,2026-12-17T17:52:52.340382+00:00,wikidata
+Q1550356,HMS Jaguar,1938 K and N-class destroyer,1938-11-22,31.88333333,26.3,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Jaguar_(F34),,2026-12-17T17:52:52.340502+00:00,wikidata
+Q1564195,HMHS Salta,,1911-03-13,49.53555556,-0.03833333,,,shipwreck,https://en.wikipedia.org/wiki/HMHS_Salta,,2026-12-17T17:52:52.340554+00:00,wikidata
+Q1564189,HMHS Rewa,ocean liner,1906-02-14,50.91666667,-4.81666667,,,shipwreck,https://en.wikipedia.org/wiki/HMHS_Rewa,,2026-12-17T17:52:52.340721+00:00,wikidata
+Q1514611,RMS Carinthia,1925 liner converted to armed merchant cruiser,1925-02-24,53.21666667,-10.66666667,,,shipwreck,https://en.wikipedia.org/wiki/RMS_Carinthia_(1925),,2026-12-17T17:52:52.340729+00:00,wikidata
+Q1564478,HMS Captain,1869 turret warship,1870-04-01,42.615,-9.39,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Captain_(1869),,2026-12-17T17:52:52.340734+00:00,wikidata
+Q1564721,HMS Foylebank,1930 cargo ship converted to anti-aircraft role,1930-01-01,50.57694444,-2.41944444,,,warship,https://en.wikipedia.org/wiki/HMS_Foylebank,,2026-12-17T17:52:52.340779+00:00,wikidata
+Q1564943,HMS Jersey,1938 K and N-class destroyer,1937-09-20,35.9,14.523333333,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Jersey_(F72),,2026-12-17T17:52:52.340786+00:00,wikidata
+Q1564961,HMS Jupiter,1938 K and N-class destroyer,1938-10-27,-6.75,112.1,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Jupiter_(F85),,2026-12-17T17:52:52.340792+00:00,wikidata
+Q1564691,HMS Exmoor,1940 Hunt-class destroyer,1940-10-18,52.5,2.06666667,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Exmoor_(L61),,2026-12-17T17:52:52.340798+00:00,wikidata
+Q1564757,HMS Gloucester,1937 Gloucester-class light cruiser,1939-01-31,35.83333333,23.0,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Gloucester_(62),,2026-12-17T17:52:52.340804+00:00,wikidata
+Q1564931,HMS Isis,1936 I-class destroyer,1937-06-02,49.45,-0.616667,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Isis_(D87),,2026-12-17T17:52:52.340810+00:00,wikidata
+Q1564709,HMS Firedrake,1934 F-class destroyer,1933-07-05,50.83333333,-25.25,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Firedrake_(H79),,2026-12-17T17:52:52.340817+00:00,wikidata
+Q1565035,HMS M28,1915 M15-class monitor,1915-06-28,40.22861111,25.96277778,,,shipwreck,https://en.wikipedia.org/wiki/HMS_M28,,2026-12-17T17:52:52.340823+00:00,wikidata
+Q1564643,HMS Electra,1934 E-class destroyer,1934-02-15,-5.0,111.0,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Electra_(H27),,2026-12-17T17:52:52.340829+00:00,wikidata
+Q1564849,HMS Hurricane,1939 G and H-class destroyer,1938-06-30,45.166666666,-22.083333333,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Hurricane,,2026-12-17T17:52:52.340835+00:00,wikidata
+Q1564771,HMS Grafton,1935 G and H-class destroyer,1934-08-30,51.4,2.81666667,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Grafton_(H89),,2026-12-17T17:52:52.340870+00:00,wikidata
+Q1564801,HMS Hawke,1891 Edgar-class protected cruiser,1889-06-17,57.06666667,0.01666667,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Hawke_(1891),,2026-12-17T17:52:52.340885+00:00,wikidata
+Q1564962,HMS K4,1916 K-class submarine,1917-01-01,56.258552509,-2.192221492,,,shipwreck,https://en.wikipedia.org/wiki/HMS_K4,,2026-12-17T17:52:52.340900+00:00,wikidata
+Q1564948,HMS Jervis Bay,1922 armed merchant cruiser,1940-11-05,53.68333333,-32.28333333,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Jervis_Bay,,2026-12-17T17:52:52.340906+00:00,wikidata
+Q1564934,HMS Jackal,1938 K and N-class destroyer,1939-04-13,32.633333333,26.333333333,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Jackal_(F22),,2026-12-17T17:52:52.340911+00:00,wikidata
+Q1564539,HMS Cornwallis,1901 Duncan-class pre-dreadnought battleship,1904-02-09,35.1,15.18333333,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Cornwallis_(1901),,2026-12-17T17:52:52.340917+00:00,wikidata
+Q1565048,HMS Majestic,1895 Majestic-class pre-dreadnought battleship,1895-01-31,40.041666666,26.183888888,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Majestic_(1895),,2026-12-17T17:52:52.340923+00:00,wikidata
+Q1564666,HMS Eridge,1940 Hunt-class destroyer,1939-11-21,31.11666667,28.43333333,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Eridge_(L68),,2026-12-17T17:52:52.340930+00:00,wikidata
+Q1564846,HMS Hunter,1936 G and H-class destroyer,1940-04-10,68.414722222,17.172777777,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Hunter_(H35),,2026-12-17T17:52:52.340942+00:00,wikidata
+Q1564854,HMS Hyperion,1936 G and H-class destroyer,1936-12-03,37.666666666,11.516666666,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Hyperion_(H97),,2026-12-17T17:52:52.340949+00:00,wikidata
+Q1564984,HMS Khartoum,1939 K-class destroyer,1937-10-27,12.63333333,43.4,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Khartoum,,2026-12-17T17:52:52.340964+00:00,wikidata
+Q1564805,HMS Hereward,1936 G and H-class destroyer,1936-03-10,35.333333333,26.333333333,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Hereward_(H93),,2026-12-17T17:52:52.340979+00:00,wikidata
+Q1564777,HMS Grenville,1935 G and H-class destroyer,1934-09-29,51.65,2.283333333,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Grenville_(H03),,2026-12-17T17:52:52.340985+00:00,wikidata
+Q1564957,HMS Juno,1938 K and N-class destroyer,1939-08-25,34.583333333,26.566666666,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Juno_(F46),,2026-12-17T17:52:52.340990+00:00,wikidata
+Q1564927,HMS Irresistible,1898 Formidable-class pre-dreadnought battleship,1898-12-15,40.0332832,26.3166428,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Irresistible_(1898),,2026-12-17T17:52:52.341023+00:00,wikidata
+Q1564906,HMS Investigator,Merchant ship used in Arctic exploration,http://www,74.084397,-119.002619,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Investigator_(1848),,2026-12-17T17:52:52.341029+00:00,wikidata
+Q1564835,HMS Hostile,1936 G and H-class destroyer,1940-08-23,36.8833,11.3167,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Hostile,,2026-12-17T17:52:52.341079+00:00,wikidata
+Q1564791,HMS Hardy,1936 G and H-class destroyer,1936-12-11,68.4,17.2,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Hardy_(H87),,2026-12-17T17:52:52.341129+00:00,wikidata
+Q1564647,HMS Encounter,1934 E-class destroyer,1934-11-02,-5.0,111.0,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Encounter_(H10),,2026-12-17T17:52:52.341162+00:00,wikidata
+Q1565067,HMS Matabele,1937 Tribal-class destroyer,1939-01-25,69.35,35.45,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Matabele,,2026-12-17T17:52:52.341239+00:00,wikidata
+Q1565081,HMS Mohawk,1937 Tribal-class destroyer,1941-04-16,34.933333333,11.7,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Mohawk_(F31),,2026-12-17T17:52:52.341324+00:00,wikidata
+Q1672957,SS Irma,Norwegian merchant ship sunk in controversial circumstances in 1944,1944-02-13,49.48333333,-5.7,,,shipwreck,https://en.wikipedia.org/wiki/SS_Irma_(1905),,2026-12-17T17:52:52.341573+00:00,wikidata
+Q1683808,HMT Rohna,1926 cargo liner converted to troopship,1941-03-15,37.02,5.201666666,,,shipwreck,https://en.wikipedia.org/wiki/HMT_Rohna,,2026-12-17T17:52:52.341578+00:00,wikidata
+Q1649696,HMS Curlew,1917 C-class light cruiser,1916-08-21,68.559,16.558,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Curlew_(D42),,2026-12-17T17:52:52.341583+00:00,wikidata
+Q1747910,HMS Coventry,1917 C-class light cruiser,1917-07-06,32.8,28.28333333,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Coventry_(D43),,2026-12-17T17:52:52.341588+00:00,wikidata
+Q1659257,German torpedo boat Iltis,1927 Type 24 torpedo boat,1928-10-01,50.76666667,1.56666667,,,shipwreck,https://en.wikipedia.org/wiki/German_torpedo_boat_Iltis,,2026-12-17T17:52:52.341600+00:00,wikidata
+Q1664018,RMS Rhone,,1867-10-29,18.3687,-64.5356,,,shipwreck,https://en.wikipedia.org/wiki/RMS_Rhone,,2026-12-17T17:52:52.341662+00:00,wikidata
+Q1723924,Q1723924,,,50.02166667,-1.79388889,,,shipwreck,,,2026-12-17T17:52:52.341675+00:00,wikidata
+Q1681845,MS Jan Heweliusz,Polish RoRo-Ferry built in 1977,1993-01-14,54.6,14.21666667,,,shipwreck,https://en.wikipedia.org/wiki/MS_Jan_Heweliusz,,2026-12-17T17:52:52.341694+00:00,wikidata
+Q1565441,HMS Subtle,1944 S-class submarine,1943-02-01,7.46666667,94.93333333,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Subtle_(P251),,2026-12-17T17:52:52.341700+00:00,wikidata
+Q1548370,Lakeview Gusher,"oil spill in the Midway-Sunset Oil Field in Kern County, California, in 1910",,35.0914,-119.401,,,shipwreck,https://en.wikipedia.org/wiki/Lakeview_Gusher,,2026-12-17T17:52:52.341706+00:00,wikidata
+Q1565641,HMS Vanguard,1909 St. Vincent-class dreadnought battleship,1909-02-22,58.857086919,-3.107542424,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Vanguard_(1909),,2026-12-17T17:52:52.341712+00:00,wikidata
+Q1607814,MS Herald of Free Enterprise,passenger and car ferry that capsized at Zeebrugge in March 1987,1987-03-06,51.374583333,3.190555555,,,shipwreck,https://en.wikipedia.org/wiki/Herald_of_Free_Enterprise,,2026-12-17T17:52:52.341717+00:00,wikidata
+Q1565676,HMS Vindictive,1897 Arrogant-class protected cruiser,1897-12-09,51.2393734,2.925602,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Vindictive_(1897),,2026-12-17T17:52:52.341723+00:00,wikidata
+Q1565414,HMS Starfish,1933 S-class submarine,1933-10-27,55.0,7.16666667,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Starfish_(19S),,2026-12-17T17:52:52.341729+00:00,wikidata
+Q1565616,HMS Untamed,1942 U-class submarine,1941-10-09,55.277226899,-5.595102157,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Untamed,,2026-12-17T17:52:52.341734+00:00,wikidata
+Q1565316,HMS Satyr,1942 S-class submarine,1940-06-08,62.26666667,5.1,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Satyr_(P214),,2026-12-17T17:52:52.341739+00:00,wikidata
+Q1565155,HMS Orpheus,1860 Jason-class corvette,1858-05-12,-37.06833333,174.47166667,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Orpheus_(1860),,2026-12-17T17:52:52.341744+00:00,wikidata
+Q1638823,USS Cisco,1942 Balao-class submarine,1942-10-29,9.783333333,121.733333333,,,shipwreck,https://en.wikipedia.org/wiki/USS_Cisco,,2026-12-17T17:52:52.341750+00:00,wikidata
+Q1572476,Nuestra Señora de Atocha,sailing ship,1621-01-01,24.5314,-82.8306,,,shipwreck,https://en.wikipedia.org/wiki/Nuestra_Se%C3%B1ora_de_Atocha,,2026-12-17T17:52:52.341755+00:00,wikidata
+Q1565706,HMY Alexandra,1907 royal yacht,1940-06-09,67.1167,1.0,,,shipwreck,https://en.wikipedia.org/wiki/HMY_Alexandra,,2026-12-17T17:52:52.341760+00:00,wikidata
+Q1565575,HMS Trinidad,1941 Crown Colony-class light cruiser,1941-03-21,73.61666667,23.45,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Trinidad_(46),,2026-12-17T17:52:52.341765+00:00,wikidata
+Q1565434,HMS Sturdy,1943 S-class submarine,1943-12-29,-4.56666667,121.45,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Sturdy_(P248),,2026-12-17T17:52:52.341770+00:00,wikidata
+Q1565691,HMS Warwick,1917 V and W-class destroyer,1918-03-18,49.18333333,-13.63333333,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Warwick_(D25),,2026-12-17T17:52:52.341775+00:00,wikidata
+Q1565684,HMS Vortigern,1917 V and W-class destroyer,1917-10-05,53.08333333,1.36666667,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Vortigern,,2026-12-17T17:52:52.341779+00:00,wikidata
+Q1565159,HMS P222,1941 S-class submarine,1940-08-10,40.48333333,14.33333333,,,shipwreck,https://en.wikipedia.org/wiki/HMS_P222,,2026-12-17T17:52:52.341938+00:00,wikidata
+Q1565147,HMS Ontario,1780 sixth-rate frigate,1780-05-10,43.455,-78.339,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Ontario_(1780),,2026-12-17T17:52:52.341944+00:00,wikidata
+Q1565399,HMS Sportsman,1942 S-class submarine,1942-04-17,43.01666667,7.66666667,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Sportsman,,2026-12-17T17:52:52.341952+00:00,wikidata
+Q1565319,HMS Sceptre,1943 S-class submarine,1940-07-25,64.53333333,10.63333333,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Sceptre_(P215),,2026-12-17T17:52:52.341958+00:00,wikidata
+Q1565351,HMS Shalimar,1943 S-class submarine,1944-04-22,3.91666667,98.83333333,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Shalimar,,2026-12-17T17:52:52.341970+00:00,wikidata
+Q1565490,HMS Tally-Ho,1942 T-class submarine,1941-03-25,5.43333333,99.86666667,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Tally-Ho,,2026-12-17T17:52:52.341975+00:00,wikidata
+Q1565170,HMS Pandora,1779 Porcupine-class post ship,1779-07-03,-11.370978,143.983323,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Pandora_(1779),,2026-12-17T17:52:52.341981+00:00,wikidata
+Q1544903,SS Princess Alice,paddle steamer that sank on the River Thames in 1878,,51.510555555,0.090277777,,,shipwreck,https://en.wikipedia.org/wiki/Sinking_of_SS_Princess_Alice,,2026-12-17T17:52:52.342002+00:00,wikidata
+Q1565439,HMS Stygian,1943 S-class submarine,1949-10-29,5.7,98.95,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Stygian,,2026-12-17T17:52:52.342031+00:00,wikidata
+Q1618842,Hilma Hooker,ship,,12.1039,-68.2895,,,cargo ship,https://en.wikipedia.org/wiki/Hilma_Hooker,,2026-12-17T17:52:52.342037+00:00,wikidata
+Q1595458,RFA Sir Galahad,1966 Round Table-class landing ship logistics,1965-02-01,-51.841,-58.211,,,shipwreck,https://en.wikipedia.org/wiki/RFA_Sir_Galahad_(1966),,2026-12-17T17:52:52.342043+00:00,wikidata
+Q1565446,HMS Sunfish,1936 S-class submarine,1936-09-30,54.46666667,7.18333333,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Sunfish_(81S),,2026-12-17T17:52:52.342063+00:00,wikidata
+Q1565345,HMS Seawolf,1935 S-class submarine,1935-11-28,57.65,9.46666667,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Seawolf_(47S),,2026-12-17T17:52:52.342106+00:00,wikidata
+Q1565103,HMS Naiad,1939 Dido-class light cruiser,1940-07-24,32.01666667,26.33333333,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Naiad_(93),,2026-12-17T17:52:52.342146+00:00,wikidata
+Q1588295,Ehime Maru and USS Greeneville collision,2001 maritime collision,2001-02-09,14.0,-156.0,,,shipwreck,https://en.wikipedia.org/wiki/Ehime_Maru_and_USS_Greeneville_collision,,2026-12-17T17:52:52.342152+00:00,wikidata
+Q1565330,HMS Scylla,1940 Dido-class light cruiser,1940-07-24,45.01,-10.5,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Scylla_(98),,2026-12-17T17:52:52.342164+00:00,wikidata
+Q1604150,RMS Laconia,1911 liner converted to armed merchant cruiser,1911-07-27,52.0,-13.66666667,,,shipwreck,https://en.wikipedia.org/wiki/RMS_Laconia_(1911),,2026-12-17T17:52:52.342178+00:00,wikidata
+Q1578471,Q1578471,,,54.5,18.91666667,,,shipwreck,,,2026-12-17T17:52:52.342560+00:00,wikidata
+Q1565697,HMS Woodpecker,1942 Black Swan-class sloop,1942-12-14,48.81666667,-22.18333333,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Woodpecker_(U08),,2026-12-17T17:52:52.342574+00:00,wikidata
+Q1565564,HMS Tribune,1938 T-class submarine,1937-03-03,39.23333333,15.98333333,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Tribune_(N76),,2026-12-17T17:52:52.342612+00:00,wikidata
+Q1565703,HMVS Cerberus,1868 Cerberus-class monitor,1867-09-01,-37.967811,145.008103,,,shipwreck,https://en.wikipedia.org/wiki/HMVS_Cerberus,,2026-12-17T17:52:52.342617+00:00,wikidata
+Q1582406,RMS Andania,1921 liner converted to armed merchant cruiser,1921-11-01,62.6,-15.15,,,shipwreck,https://en.wikipedia.org/wiki/RMS_Andania_(1921),,2026-12-17T17:52:52.342704+00:00,wikidata
+Q1760614,ORP Orkan,1942 M-class destroyer,1942-11-18,56.13333333,-27.08333333,,,shipwreck,https://en.wikipedia.org/wiki/ORP_Orkan_(G90),,2026-12-17T17:52:58.799137+00:00,wikidata
+Q1789811,Kronan,Swedish warship that served as a flag ship in Swedish navy,1665-10-01,56.44944444,16.67222222,,,shipwreck,https://en.wikipedia.org/wiki/Kronan_(ship),,2026-12-17T17:52:58.799168+00:00,wikidata
+Q1757204,USS Scorpion,"1959 Skipjack-class submarine that sunk on May 22, 1968 without conclusive explanation",1958-08-20,32.915,-33.1482,,,shipwreck,https://en.wikipedia.org/wiki/USS_Scorpion_(SSN-589),,2026-12-17T17:52:58.799177+00:00,wikidata
+Q1759155,USS Hammann,Sims-class destroyer,1939-02-04,30.6,-176.566666666,,,shipwreck,https://en.wikipedia.org/wiki/USS_Hammann_(DD-412),,2026-12-17T17:52:58.799183+00:00,wikidata
+Q1753417,SS Sultana,"US steamboat that exploded on April 27, 1865",1863-01-03,35.190555555,-90.114444444,,,shipwreck,https://en.wikipedia.org/wiki/Sultana_(steamboat),,2026-12-17T17:52:58.799202+00:00,wikidata
+Q1937254,Shigure,1935 Shiratsuyu-class destroyer,1936-09-07,6.0,103.8,,,shipwreck,https://en.wikipedia.org/wiki/Japanese_destroyer_Shigure_(1935),,2026-12-17T17:52:58.799209+00:00,wikidata
+Q1963602,HNLMS O 12,Royal Netherlands Navy submarine,,8.66666667,111.66666667,,,shipwreck,https://en.wikipedia.org/wiki/HNLMS_O_12,,2026-12-17T17:52:58.799215+00:00,wikidata
+Q1805836,Lapuri Wreck,Viking ship found in Finland,,60.4715,27.587,,,shipwreck,,,2026-12-17T17:52:58.799221+00:00,wikidata
+Q1792530,VLCC Metula oil spill,,,-52.5,-69.65,,,shipwreck,https://en.wikipedia.org/wiki/VLCC_Metula_oil_spill,,2026-12-17T17:52:58.799227+00:00,wikidata
+Q1784617,Battle of May Island,British friendly-fire naval disaster,,56.18583333,-2.5575,104,,shipwreck,https://en.wikipedia.org/wiki/Battle_of_May_Island,,2026-12-17T17:52:58.799233+00:00,wikidata
+Q1801639,SS Lamoricière,French passenger liner operated by the Compagnie Générale Transatlantique,1921-02-01,40.0,4.36666667,,,shipwreck,https://en.wikipedia.org/wiki/SS_Lamorici%C3%A8re,,2026-12-17T17:52:58.799238+00:00,wikidata
+Q1850384,Mogami,1934 Mogami-class cruiser,1934-03-14,9.66666667,124.83333333,,,shipwreck,https://en.wikipedia.org/wiki/Japanese_cruiser_Mogami_(1934),,2026-12-17T17:52:58.799245+00:00,wikidata
+Q1808769,MTS Oceanos,cruise ship that sank in 1991,,-32.120833333,29.120277777,,,shipwreck,https://en.wikipedia.org/wiki/MTS_Oceanos,,2026-12-17T17:52:58.799273+00:00,wikidata
+Q1785393,Bourbon Dolphin,ship built in 2006,2007-04-12,59.9305,-0.439333,,,shipwreck,https://en.wikipedia.org/wiki/AHTS_Bourbon_Dolphin,,2026-12-17T17:52:58.799279+00:00,wikidata
+Q1966881,U-502,German world war II submarine,1939-09-25,46.16666667,-6.66666667,,,shipwreck,https://en.wikipedia.org/wiki/German_submarine_U-502,,2026-12-17T17:52:58.799284+00:00,wikidata
+Q1766157,Pandanan Shipwreck,archaeological site in the Philippines,,8.163333,117.051667,,,shipwreck,https://en.wikipedia.org/wiki/Pandanan_shipwreck,,2026-12-17T17:52:58.799331+00:00,wikidata
+Q1777793,ORP Kujawiak,1940 Hunt-class destroyer,1940-10-30,35.88333333,14.58333333,,,shipwreck,https://en.wikipedia.org/wiki/ORP_Kujawiak_(L72),,2026-12-17T17:52:58.799337+00:00,wikidata
+Q1911238,Q1911238,,,52.60172,5.50758,,,shipwreck,,,2026-12-17T17:52:58.799368+00:00,wikidata
+Q1801182,Lakonia,Dutch-built ocean liner that caught fire and sank in 1963,1963-12-29,35.25,-15.25,,,shipwreck,https://en.wikipedia.org/wiki/TSMS_Lakonia,,2026-12-17T17:52:58.799463+00:00,wikidata
+Q1984517,Niagara,side-wheel steamer,1856-09-23,43.2383,-87.8453,,,shipwreck,https://en.wikipedia.org/wiki/Niagara_(steamboat),,2026-12-17T17:52:58.799479+00:00,wikidata
+Q1812739,Nanhai One,Sunken Chinese merchant ship,,21.57602778,111.86880556,,,shipwreck,https://en.wikipedia.org/wiki/Nanhai_One,,2026-12-17T17:52:58.799501+00:00,wikidata
+Q1866834,Llanishen,Welsh freighter sunk during WWI,1917-08-09,42.28421,3.2992,,,shipwreck,,,2026-12-17T17:52:58.799515+00:00,wikidata
+Q1964031,1997 Nakhodka tanker oil spill,,1996-01-02,37.11666667,133.9166667,,Sea of Japan,shipwreck,,,2026-12-17T17:52:58.799521+00:00,wikidata
+Q1868097,Q1868097,wreck of a passengership,,-54.97019444,-67.13116111,,,shipwreck,,,2026-12-17T17:52:58.799543+00:00,wikidata
+Q2143484,HMS Coventry,1974 Type 42 guided missile destroyer,1982-05-25,-51.06,-59.703333333,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Coventry_(D118),,2026-12-17T17:53:03.480615+00:00,wikidata
+Q2025393,HMS C11,1907 C-class submarine,1907-03-27,52.99556,1.5833,,,shipwreck,https://en.wikipedia.org/wiki/HMS_C11,,2026-12-17T17:53:03.480662+00:00,wikidata
+Q2081698,HMS Welshman,1940 Abdiel-class minelayer,1943-02-01,32.2,24.86666667,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Welshman,,2026-12-17T17:53:03.480673+00:00,wikidata
+Q2219090,HMAS AE2,1913 E-class submarine,1912-02-10,40.672371,28.075218,,,shipwreck,https://en.wikipedia.org/wiki/HMAS_AE2,,2026-12-17T17:53:03.480681+00:00,wikidata
+Q2041546,SS Otway,1908 liner converted to armed merchant cruiser,1909-01-01,58.899476353,-6.489116426,,,shipwreck,https://en.wikipedia.org/wiki/SS_Otway,,2026-12-17T17:53:03.480708+00:00,wikidata
+Q2035772,Ostmark,1932 ferry converted to troopship,1932-04-12,56.63333333,12.26666667,,,shipwreck,,,2026-12-17T17:53:03.480728+00:00,wikidata
+Q2207366,SM U-8,1911 Type U 5 submarine,1915-03-04,50.93387,1.25638,,,shipwreck,https://en.wikipedia.org/wiki/SM_U-8,,2026-12-17T17:53:03.480738+00:00,wikidata
+Q2024611,U-528,1942 Type IXC/40 submarine,1940-08-15,46.55,-14.44,,,shipwreck,https://en.wikipedia.org/wiki/German_submarine_U-528,,2026-12-17T17:53:03.480746+00:00,wikidata
+Q2171022,HMT Royal Edward,1907 liner converted to troopship,1907-07-01,36.31,25.51,,,shipwreck,https://en.wikipedia.org/wiki/HMT_Royal_Edward,,2026-12-17T17:53:03.480802+00:00,wikidata
+Q2037358,U-249,1943 Type VIIC submarine,1943-01-23,56.166666666,-10.083333333,,,shipwreck,https://en.wikipedia.org/wiki/German_submarine_U-249,,2026-12-17T17:53:03.480810+00:00,wikidata
+Q2207027,SMS München,1904 Bremen-class cruiser,1905-01-10,56.121597348,-2.774434512,,,shipwreck,https://en.wikipedia.org/wiki/SMS_M%C3%BCnchen,,2026-12-17T17:53:03.480840+00:00,wikidata
+Q2183704,Prinzessin Victoria Luise,German passenger ship,,17.92778,-76.85278,,,shipwreck,https://en.wikipedia.org/wiki/Prinzessin_Victoria_Luise,,2026-12-17T17:53:03.480848+00:00,wikidata
+Q2207041,SMS Nürnberg,1916 Königsberg-class cruiser,1916-04-14,58.878761862,-3.177330059,,,shipwreck,https://en.wikipedia.org/wiki/SMS_N%C3%BCrnberg_(1916),,2026-12-17T17:53:03.480856+00:00,wikidata
+Q2004262,USS Arizona Memorial,memorial to soldiers killed on the USS Arizona during the attack on Pearl Harbor,,21.3649,-157.95,,,shipwreck,https://en.wikipedia.org/wiki/USS_Arizona_Memorial,,2026-12-17T17:53:03.480874+00:00,wikidata
+Q2060895,USS Princeton,1942 Independence-class aircraft carrier,1941-06-02,15.35,123.516666666,,,shipwreck,https://en.wikipedia.org/wiki/USS_Princeton_(CVL-23),,2026-12-17T17:53:03.480882+00:00,wikidata
+Q2041926,Alexander Nevsky,screw frigate of the Russian Imperial Navy,1868-09-25,56.68333333,8.13333333,,,shipwreck,https://en.wikipedia.org/wiki/Russian_frigate_Alexander_Nevsky,,2026-12-17T17:53:03.480900+00:00,wikidata
+Q2072301,Patria disaster,1940 ship bombing in Haifa,1940-11-25,32.81333333,35.02694444,267,,shipwreck,https://en.wikipedia.org/wiki/Patria_disaster,,2026-12-17T17:53:03.480976+00:00,wikidata
+Q2200844,HNLMS O 14,Royal Netherlands Navy O 12 class submarine,,8.66666667,111.66666667,,,shipwreck,https://en.wikipedia.org/wiki/HNLMS_O_14,,2026-12-17T17:53:03.480995+00:00,wikidata
+Q2049158,USS Panay incident,Japanese attack on a US gunboat in 1937,1937-12-12,31.686666666,118.436666666,,,shipwreck,https://en.wikipedia.org/wiki/USS_Panay_incident,,2026-12-17T17:53:03.481025+00:00,wikidata
+Q2162845,HMS Manxman,1940 Abdiel-class minelayer,1939-03-24,36.65,0.25,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Manxman_(M70),,2026-12-17T17:53:03.481044+00:00,wikidata
+Q2031669,SS Orsova,ocean liner of the Orient Line,,56.035805169,-3.550457205,,,shipwreck,https://en.wikipedia.org/wiki/SS_Orsova_(1908),,2026-12-17T17:53:03.481051+00:00,wikidata
+Q2023782,Ondo,British freighter,,54.00861111,8.43833333,,,cargo ship,,,2026-12-17T17:53:03.481081+00:00,wikidata
+Q2150079,HNLMS O 15,O 12-class submarine of the Royal Netherlands Navy,,8.66666667,111.66666667,,,shipwreck,https://en.wikipedia.org/wiki/HNLMS_O_15,,2026-12-17T17:53:03.481088+00:00,wikidata
+Q2206962,SMS Karlsruhe,1916 Königsberg-class cruiser,1916-01-31,58.889086715,-3.189518955,,,shipwreck,https://en.wikipedia.org/wiki/SMS_Karlsruhe_(1916),,2026-12-17T17:53:03.481129+00:00,wikidata
+Q2012907,Q2012907,,,54.2,14.1,,,shipwreck,,,2026-12-17T17:53:03.481247+00:00,wikidata
+Q2397126,HMS Cairo,1918 C-class light cruiser,1917-11-17,37.433333333,10.366666666,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Cairo,,2026-12-17T17:53:08.767683+00:00,wikidata
+Q2302040,RMS Oceanic,1899 ocean liner,,60.117006703,-1.98071742,,,shipwreck,https://en.wikipedia.org/wiki/RMS_Oceanic,,2026-12-17T17:53:08.767752+00:00,wikidata
+Q2449858,HMS Transylvania,1925 liner converted to merchant cruiser,1925-03-11,55.785,-8.22,,,shipwreck,https://en.wikipedia.org/wiki/RMS_Transylvania,,2026-12-17T17:53:08.767767+00:00,wikidata
+Q2420611,Arromanches,1943 Colossus-class light aircraft carrier,1944-12-16,25.033333333,122.333333333,,,shipwreck,https://en.wikipedia.org/wiki/French_aircraft_carrier_Arromanches,,2026-12-17T17:53:08.767776+00:00,wikidata
+Q2470952,USS Sailfish,"1938 Sargo-class submarine, originally named USS Squalus",1938-09-14,42.883333,-70.616667,26,,shipwreck,https://en.wikipedia.org/wiki/USS_Sailfish_(SS-192),,2026-12-17T17:53:08.767785+00:00,wikidata
+Q2337625,SS Reina del Mar,"ship built in 1951, sunken in 1981",1981-06-01,37.95,23.55,,,shipwreck,https://en.wikipedia.org/wiki/SS_Ocean_Monarch_(1950),,2026-12-17T17:53:08.767794+00:00,wikidata
+Q2467318,HMS Charybdis,1940 Dido-class light cruiser,1939-11-09,48.98333333,-3.65,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Charybdis_(88),,2026-12-17T17:53:08.767862+00:00,wikidata
+Q2457787,HMS Jervis,1938 K and N-class destroyer,1946-05-01,32.63333333,26.33333333,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Jervis,,2026-12-17T17:53:08.767873+00:00,wikidata
+Q2299865,Ilmarinen,1931 Väinämöinen-class coastal defence ship,1931-07-09,59.45,21.08333333,,,shipwreck,https://en.wikipedia.org/wiki/Finnish_coastal_defence_ship_Ilmarinen,,2026-12-17T17:53:08.767884+00:00,wikidata
+Q2254160,MV Fu Shan Hai,ship built in 1995,,55.3398,14.7545,,,shipwreck,https://en.wikipedia.org/wiki/MV_Fu_Shan_Hai,,2026-12-17T17:53:08.767893+00:00,wikidata
+Q2463741,Japanese destroyer Kazagumo,1941 Yūgumo-class destroyer,1941-09-26,6.05,125.95,,,shipwreck,https://en.wikipedia.org/wiki/Japanese_destroyer_Kazagumo,,2026-12-17T17:53:08.767927+00:00,wikidata
+Q2494128,HMAS Adelaide,1978 Adelaide-class frigate,2008-01-19,-33.466666666,151.45,,,shipwreck,https://en.wikipedia.org/wiki/HMAS_Adelaide_(FFG_01),,2026-12-17T17:53:08.767948+00:00,wikidata
+Q2335287,USS Sculpin,1938 Sargo-class submarine,1937-09-07,0.0,152.833333333,,,shipwreck,https://en.wikipedia.org/wiki/USS_Sculpin_(SS-191),,2026-12-17T17:53:08.767993+00:00,wikidata
+Q2419950,Quest,schooner-rigged steamship,,53.16666667,-54.45,,,shipwreck,https://en.wikipedia.org/wiki/Quest_(ship),,2026-12-17T17:53:08.768002+00:00,wikidata
+Q2357491,HMS Bluebell,1940 Flower-class corvette,1940-04-24,69.4,33.7,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Bluebell_(K80),,2026-12-17T17:53:08.768047+00:00,wikidata
+Q2288745,USS Philadelphia,American Gunboat in 1776,,38.8912,-77.0295,,,shipwreck,https://en.wikipedia.org/wiki/USS_Philadelphia_(1776),,2026-12-17T17:53:08.768056+00:00,wikidata
+Q2478173,SS Umbria,Italian Shipwreck,1911-12-30,19.63672778,37.29045278,,,shipwreck,https://en.wikipedia.org/wiki/SS_Umbria,,2026-12-17T17:53:08.768089+00:00,wikidata
+Q2392620,Tanio oil spill,ship built in 1958,1980-03-07,49.158028,-4.213944,,English Channel,shipwreck,https://en.wikipedia.org/wiki/Tanio_oil_spill,,2026-12-17T17:53:08.768157+00:00,wikidata
+Q2372559,SS SeaBreeze,"ship built in 1958, sunken in 2000",,36.9059,-72.1472,,,shipwreck,https://en.wikipedia.org/wiki/SS_Federico_C.,,2026-12-17T17:53:08.768177+00:00,wikidata
+Q2265689,Cosco Busan oil spill,2007 oil spill in the San Francisco Bay,,37.80073,-122.37486,,,shipwreck,https://en.wikipedia.org/wiki/Cosco_Busan_oil_spill,,2026-12-17T17:53:08.768185+00:00,wikidata
+Q2298348,Guimaras oil spill,"oil spill that occurred in the Panay Gulf on August 11, 2006",,10.21666667,122.5,,,shipwreck,https://en.wikipedia.org/wiki/Guimaras_oil_spill,,2026-12-17T17:53:08.768205+00:00,wikidata
+Q2735915,HMS Galatea,1934 Arethusa-class light cruiser,1934-08-09,31.28333333,29.21666667,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Galatea_(71),,2026-12-17T17:53:14.319851+00:00,wikidata
+Q2537211,HMS Penelope,1935 Arethusa-class light cruiser,1935-10-15,40.55,13.25,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Penelope_(97),,2026-12-17T17:53:14.319863+00:00,wikidata
+Q2552496,Water Nymph,ship wreck,,54.38277778,12.41666667,,,shipwreck,,,2026-12-17T17:53:14.319871+00:00,wikidata
+Q2625811,HMS Hermione,1939 Dido-class light cruiser,1937-10-06,33.33333333,26.0,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Hermione_(74),,2026-12-17T17:53:14.319874+00:00,wikidata
+Q2697074,USS Massachusetts,1893 Indiana-class battleship,1917-06-09,30.296944,-87.311389,,,shipwreck,https://en.wikipedia.org/wiki/USS_Massachusetts_(BB-2),,2026-12-17T17:53:14.319877+00:00,wikidata
+Q2596664,Japanese destroyer Asashio,1936 Asashio-class destroyer,1937-08-31,-7.25,148.25,,,shipwreck,https://en.wikipedia.org/wiki/Japanese_destroyer_Asashio_(1936),,2026-12-17T17:53:14.319879+00:00,wikidata
+Q2595056,USS Seawolf,1939 Sargo-class submarine,1939-08-15,2.533333333,129.3,,,shipwreck,https://en.wikipedia.org/wiki/USS_Seawolf_(SS-197),,2026-12-17T17:53:14.319884+00:00,wikidata
+Q2573043,HMS Avenger,1940 Avenger-class escort carrier,1939-11-28,36.25,-7.75,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Avenger_(D14),,2026-12-17T17:53:14.319889+00:00,wikidata
+Q2625160,HMS Afridi,1937 Tribal-class destroyer,1936-06-09,66.23333333,5.75,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Afridi_(F07),,2026-12-17T17:53:14.319896+00:00,wikidata
+Q2729626,HMS Abdiel,1940 Abdiel-class minelayer,1941-04-15,40.44305556,17.25166667,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Abdiel_(M39),,2026-12-17T17:53:14.319898+00:00,wikidata
+Q2603065,MS Zenobia,Challenger-class RO-RO ferry which sank in June 1980,,34.8894,33.6508,,,shipwreck,https://en.wikipedia.org/wiki/MS_Zenobia,,2026-12-17T17:53:14.319906+00:00,wikidata
+Q2654282,HMS Liverpool,1758 Coventry-class sixth-rate frigate,1758-02-10,40.5902,-73.8545,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Liverpool_(1758),,2026-12-17T17:53:14.319920+00:00,wikidata
+Q2688393,Normanton Incident,1886 sinking of a British ship off Japan and resulting backlash,1886-10-24,33.471389,135.861944,25,,shipwreck,https://en.wikipedia.org/wiki/Normanton_incident,,2026-12-17T17:53:14.319925+00:00,wikidata
+Q2707799,HMS Cressy,1899 Cressy-class armored cruiser,1914-09-22,52.25027778,3.66888889,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Cressy_(1899),,2026-12-17T17:53:14.319932+00:00,wikidata
+Q2577588,Sinking of the Titanic,maritime disaster in the North Atlantic Ocean on the night of 14–15 April 1912,1912-04-01,41.73194444,-49.94583333,1501,North Atlantic Ocean,shipwreck,https://en.wikipedia.org/wiki/Sinking_of_the_Titanic,,2026-12-17T17:53:14.319937+00:00,wikidata
+Q2623493,HMS Curacoa,1917 C-class light cruiser,1918-02-18,55.83333333,-8.63333333,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Curacoa_(D41),,2026-12-17T17:53:14.319943+00:00,wikidata
+Q2539657,Vergulde Draeck,ship wrecked off the coast of Western Australia,,-31.221391666,115.35905,,Indian Ocean,shipwreck,https://en.wikipedia.org/wiki/Vergulde_Draeck,,2026-12-17T17:53:14.319970+00:00,wikidata
+Q2616711,Antikythera wreck,Roman shipwreck dating from the 2nd quarter of the 1st century BC,-0060-01-0,35.8897,23.3078,,Aegean Sea,shipwreck,https://en.wikipedia.org/wiki/Antikythera_wreck,,2026-12-17T17:53:14.319983+00:00,wikidata
+Q2517397,Verona (1865),,,53.78155,7.78778333,,,shipwreck,,,2026-12-17T17:53:14.320010+00:00,wikidata
+Q2990150,Japanese destroyer Tanikaze,1940 Kagerō-class destroyer,1940-11-01,5.7,120.68333333,,,shipwreck,https://en.wikipedia.org/wiki/Japanese_destroyer_Tanikaze_(1940),,2026-12-17T17:53:19.022299+00:00,wikidata
+Q2841236,Hollandia,"ship of the Dutch East India Company, wrecked in 1743 on her maiden voyage",,49.895,-6.362,,,shipwreck,https://en.wikipedia.org/wiki/Hollandia_(1742_ship),,2026-12-17T17:53:19.022336+00:00,wikidata
+Q2783708,Zuytdorp,ship wrecked on the coast of Western Australia,,-27.186114166,113.936453416,,Indian Ocean,shipwreck,https://en.wikipedia.org/wiki/Zuytdorp,,2026-12-17T17:53:19.022353+00:00,wikidata
+Q2992278,Moskva,1979 Slava-class guided missile cruiser,1983-01-30,45.2951,30.8789,,,shipwreck,https://en.wikipedia.org/wiki/Russian_cruiser_Moskva,,2026-12-17T17:53:19.022366+00:00,wikidata
+Q2991428,Japanese destroyer Arashio,1937 Asashio-class destroyer,1943-04-01,-7.25,148.5,,,shipwreck,https://en.wikipedia.org/wiki/Japanese_destroyer_Arashio,,2026-12-17T17:53:19.022379+00:00,wikidata
+Q2877353,SS Oakburn and Bos 400,historic wreck and dive site at Duiker Point on the Cape Peninsula west coast,,-34.0369,18.308836,,,shipwreck,https://en.wikipedia.org/wiki/BOS_400,,2026-12-17T17:53:19.022415+00:00,wikidata
+Q2884899,Phoenician shipwrecks of Mazarrón,seventh century BC Phoenician shipwreck near the coast of Spain,,37.559444444,-1.268333333,,,shipwreck,https://en.wikipedia.org/wiki/Phoenician_shipwrecks_of_Mazarr%C3%B3n,,2026-12-17T17:53:19.022430+00:00,wikidata
+Q2856051,HMS Shark,1912 Acasta-class destroyer,1912-07-30,57.000566626,6.059366891,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Shark_(1912),,2026-12-17T17:53:19.022443+00:00,wikidata
+Q2790135,U-415,1942 Type VIIC submarine,1941-07-12,48.366666666,-4.483333333,,,shipwreck,https://en.wikipedia.org/wiki/German_submarine_U-415,,2026-12-17T17:53:19.022510+00:00,wikidata
+Q2840678,French corvette Alysse,1941 Flower-class corvette,1940-06-24,46.56,-44.16,,,shipwreck,https://en.wikipedia.org/wiki/French_corvette_Alysse,,2026-12-17T17:53:19.022557+00:00,wikidata
+Q2944627,U-600,1941 Type VIIC submarine,1941-01-25,40.5167,-22.1167,,,shipwreck,https://en.wikipedia.org/wiki/German_submarine_U-600,,2026-12-17T17:53:19.022569+00:00,wikidata
+Q2862787,Armorique,,1879-01-01,48.288845,-4.2802433,,,shipwreck,,,2026-12-17T17:53:19.022583+00:00,wikidata
+Q2866195,HMS Arethusa,1757 fifth-rate frigate,1757-12-01,48.398893,-4.965477,,,shipwreck,https://en.wikipedia.org/wiki/HMS_Arethusa_(1759),,2026-12-17T17:53:19.022678+00:00,wikidata
+Q2956465,Q2956465,,,43.19861,5.22833,,,shipwreck,,,2026-12-17T17:53:19.022691+00:00,wikidata

@@ -1,0 +1,14 @@
+{
+  "timestamp": "2026-12-17T23:53:19.367520",
+  "input_new_records": 18124,
+  "input_existing_records": 5817,
+  "existing_by_source": {
+    "incidents_curated.json": 3768,
+    "emodnet_all.json": 2049
+  },
+  "output_deduplicated": 17843,
+  "duplicates_removed": 281,
+  "match_details_file": "/Users/eshtiaqahmad/ship wrech /ingest/data/processed/dedup_matches.json",
+  "output_json": "/Users/eshtiaqahmad/ship wrech /ingest/data/processed/wikidata_deduped.json",
+  "output_csv": "/Users/eshtiaqahmad/ship wrech /ingest/data/processed/wikidata_deduped.csv"
+}

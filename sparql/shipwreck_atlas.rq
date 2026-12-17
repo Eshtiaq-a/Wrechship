@@ -1,0 +1,85 @@
+# Shipwreck Atlas — Wikidata SPARQL query (v10, final optimized)
+# Gets ALL vessel families: shipwrecks, ferries, submarines, cargo, military,
+# plus environmental incidents (oil spills). One row per wreck.
+# Fields: name, date, coordinates, casualties, sea, description, sources, vessel type.
+PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX wikibase: <http://wikiba.se/ontology#>
+PREFIX schema: <http://schema.org/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX pr: <http://www.wikidata.org/prop/reference/>
+PREFIX bd: <http://www.bigdata.com/rdf#>
+PREFIX p: <http://www.wikidata.org/prop/>
+PREFIX pq: <http://www.wikidata.org/prop/qualifier/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT DISTINCT ?item ?itemLabel ?itemDescription ?date ?lat ?lon ?casualties ?seaLabel
+       ?vesselTypeLabel ?sitelink ?sourceUrl
+WHERE {
+  {
+    # --- 1. Shipwrecks (wrecks classified as shipwreck or subclass) -----------
+    ?item wdt:P31/wdt:P279* wd:Q852190 .
+  } UNION {
+    # --- 2. Maritime disasters / accidents with coordinates --------------------
+    ?item wdt:P31/wdt:P279* wd:Q2620513 ; wdt:P625 [] .
+  } UNION {
+    ?item wdt:P31/wdt:P279* wd:Q2235325 ; wdt:P625 [] .
+  } UNION {
+    # --- 3. Vessel subclasses sunk as casualties (for warship types) ---------
+    ?item wdt:P31/wdt:P279* wd:Q11446 ; wdt:P793/wdt:P279* wd:Q17494486 .
+  } UNION {
+    # --- 4. Environmental incidents: oil spills ------------------------------
+    ?item wdt:P31/wdt:P279* wd:Q220187 .
+  } UNION {
+    # --- 5. Environmental disasters with coordinates -------------------------
+    ?item wdt:P31/wdt:P279* wd:Q4116515 ; wdt:P625 [] .
+  }
+  ?item wdt:P625 ?coord .
+  # WKT format: "Point(lon lat)" - extract correctly
+  BIND(STRBEFORE(STRAFTER(STR(?coord), "Point("), " ") AS ?lonStr)
+  BIND(STRBEFORE(STRAFTER(STR(?coord), " "), ")") AS ?latStr)
+  BIND(xsd:decimal(?latStr) AS ?lat)
+  BIND(xsd:decimal(?lonStr) AS ?lon)
+  OPTIONAL { ?item wdt:P585 ?date . }
+  OPTIONAL { ?item p:P793/pq:P585 ?sinkDate . }
+  BIND(COALESCE(?sinkDate, ?date) AS ?date)
+  OPTIONAL { ?item wdt:P1120 ?casualties . }
+  # Sea/body of water
+  OPTIONAL { ?item wdt:P206 ?sea . }
+  OPTIONAL { ?item wdt:P276 ?loc . ?loc wdt:P31/wdt:P279* wd:Q165 . }
+  BIND(COALESCE(?sea, ?loc) AS ?sea)
+  # Vessel type - check both P31 and P279* for specific types
+  OPTIONAL {
+    ?item wdt:P31 ?vt1 .
+    VALUES ?vt1 {
+      wd:Q105999   # cargo ship
+      wd:Q56061    # ferry
+      wd:Q2810     # submarine
+      wd:Q1047644  # military ship / naval ship
+      wd:Q2031121  # warship
+    }
+  }
+  OPTIONAL {
+    ?item wdt:P279* ?vt2 .
+    VALUES ?vt2 {
+      wd:Q105999   # cargo ship
+      wd:Q56061    # ferry
+      wd:Q2810     # submarine
+      wd:Q1047644  # military ship / naval ship
+      wd:Q2031121  # warship
+    }
+  }
+  BIND(COALESCE(?vt1, ?vt2, wd:Q852190) AS ?vesselType)
+  OPTIONAL {
+    ?sitelink schema:about ?item ;
+              schema:isPartOf <https://en.wikipedia.org/> .
+  }
+  OPTIONAL {
+    ?item prov:wasDerivedFrom ?ref .
+    ?ref pr:P854 ?sourceUrl .
+  }
+  SERVICE wikibase:label {
+    bd:serviceParam wikibase:language "en".
+  }
+}
+LIMIT 20000

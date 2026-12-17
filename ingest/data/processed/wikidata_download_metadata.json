@@ -1,0 +1,14 @@
+{
+  "timestamp": "2026-12-17T17:44:26.695190+00:00",
+  "source": "wikidata-sparql",
+  "query": "sparql/shipwreck_atlas.rq (v10)",
+  "raw_rows": 20000,
+  "unique_records": 18210,
+  "with_coordinates": 18124,
+  "with_dates": 1082,
+  "with_description": 18046,
+  "with_wikipedia": 1152,
+  "output_csv": "/Users/eshtiaqahmad/ship wrech /ingest/data/raw/wikidata_shipwrecks.csv",
+  "query_seconds": 37.2,
+  "cost_usd": 0.0
+}

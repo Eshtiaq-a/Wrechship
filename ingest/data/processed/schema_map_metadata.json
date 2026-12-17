@@ -1,0 +1,13 @@
+{
+  "timestamp": "2026-12-17T23:53:16.221720",
+  "input_file": "/Users/eshtiaqahmad/ship wrech /ingest/data/raw/wikidata_shipwrecks.csv",
+  "output_json": "/Users/eshtiaqahmad/ship wrech /ingest/data/processed/wikidata_mapped.json",
+  "output_csv": "/Users/eshtiaqahmad/ship wrech /ingest/data/processed/wikidata_mapped.csv",
+  "mapped_records": 18124,
+  "skipped_records": 86,
+  "class_distribution": {
+    "other": 18069,
+    "military": 24,
+    "cargo_merchant": 31
+  }
+}
