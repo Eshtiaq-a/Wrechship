@@ -35,3 +35,12 @@ data/incoming/*
 
 # Geocode cache is useful in CI/PRs — keep tracked when present.
 # (Do not ignore data/geocode_cache.json)
+
+# Build output — generated in CI, never committed
+dist/
+
+# Wrangler local state
+.wrangler/
+
+# Scratch files
+scratch/

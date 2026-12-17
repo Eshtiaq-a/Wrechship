@@ -1,39 +1,39 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://www.wreckship.me/category/cargo/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <loc>https://wrechship.pages.dev/category/cargo/</loc>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.wreckship.me/category/enviro/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <loc>https://wrechship.pages.dev/category/enviro/</loc>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.wreckship.me/category/ferry/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <loc>https://wrechship.pages.dev/category/ferry/</loc>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.wreckship.me/category/military/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <loc>https://wrechship.pages.dev/category/military/</loc>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.wreckship.me/category/other/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <loc>https://wrechship.pages.dev/category/other/</loc>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.wreckship.me/category/submarine/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <loc>https://wrechship.pages.dev/category/submarine/</loc>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <priority>0.8</priority>
   </url>
 </urlset>

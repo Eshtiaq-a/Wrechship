@@ -11,6 +11,50 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build static site (npm run build)
+        run: npm run build
+
+      - name: Generate JSON shards for dynamic wreck renderer
+        run: python3 scripts/generate_shards.py
+
+      - name: Generate sitemaps + robots.txt
+        run: python3 scripts/generate_sitemaps.py --dist-only
+
+      - name: Assert dist/ file count < 18000
+        id: filecount
+        run: |
+          COUNT=$(find dist -type f | wc -l)
+          echo "dist file count: $COUNT"
+          if [ "$COUNT" -ge 18000 ]; then
+            echo "ERROR: dist/ has $COUNT files (limit 18000)" >&2
+            exit 1
+          fi
+          echo "count=$COUNT" >> $GITHUB_OUTPUT
+
+      - name: Smoke check shards index exists
+        run: |
+          if [ ! -f dist/data/shards/index.json ]; then
+            echo "ERROR: dist/data/shards/index.json missing" >&2
+            exit 1
+          fi
+          python3 -c "
+          import json, sys
+          with open('dist/data/shards/index.json') as f:
+              idx = json.load(f)
+          assert idx.get('total') == 20930, f'total={idx.get(\"total\")}'
+          assert len(idx.get('slugs', {})) == 20930, f'slugs={len(idx.get(\"slugs\", {}))}'
+          print('shard index OK:', idx['total'], 'slugs,', idx['chunks'], 'chunks')
+          "
+
       - name: Deploy dist to Cloudflare Pages
         uses: cloudflare/wrangler-action@v3
         with:

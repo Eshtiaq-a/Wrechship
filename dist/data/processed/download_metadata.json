@@ -1,9 +1,0 @@
-{
-  "timestamp": "2026-12-17T21:34:32.440824",
-  "total_records": 1820,
-  "sources": {
-    "wreck-data-collector": 910,
-    "shipwrecks_international": 910
-  },
-  "sources_count": 2
-}
