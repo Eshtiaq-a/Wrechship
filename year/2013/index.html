@@ -32,20 +32,43 @@
   </header>
   
   <main id="main" class="page-container">
-    <h1>Maritime Disasters in 2013</h1>
-    <p>2 shipwrecks and incidents documented in our catalogue.</p>
+    <section class="browse-hero">
+      <h1>2013 Maritime Disasters</h1>
+      <p>2 shipwrecks recorded in this year</p>
+    </section>
     
-    <div class="grid">
-      <a href="/wreck/ins-sindhurakshak/" class="card" style="border-left-color: #a78bfa;">
-        <h3>INS Sindhurakshak</h3>
-        <p class="meta">18 casualties • Mumbai Naval Dockyard, India</p>
-      </a>
-      <a href="/wreck/mol-comfort/" class="card" style="border-left-color: #7c93a6;">
-        <h3>MOL Comfort</h3>
-        <p class="meta">Unknown casualties • international waters</p>
-      </a>
+    <div class="wreck-list">
+      <article class="wreck-card" style="border-left-color: #e3b23c;">
+        <div class="wreck-card-header">
+          <span class="wreck-category" style="background: #e3b23c;">Cargo/Merchant</span>
+          <time datetime="2013-01-01">17 June 2013</time>
+        </div>
+        <h2><a href="/wreck/mol-comfort/">MOL Comfort</a></h2>
+        <div class="wreck-meta">
+          <span>📍 14.4330°N, 66.4330°E</span>
+          <span>☠ Unknown casualties</span>
+          <span>🌊 international waters</span>
+        </div>
+      </article>
+      <article class="wreck-card" style="border-left-color: #a78bfa;">
+        <div class="wreck-card-header">
+          <span class="wreck-category" style="background: #a78bfa;">Submarine</span>
+          <time datetime="2013-01-01">2013-08-14</time>
+        </div>
+        <h2><a href="/wreck/ins-sindhurakshak/">INS Sindhurakshak</a></h2>
+        <div class="wreck-meta">
+          <span>📍 18.9300°N, 72.8400°E</span>
+          <span>☠ 18 casualties</span>
+          <span>🌊 Mumbai Naval Dockyard, India</span>
+        </div>
+      </article>
     </div>
   </main>
-  <footer>&copy; 2026 Wreckship</footer>
+  
+  <footer class="site-footer">
+    <p>&copy; 2026 Wreckship | <a href="/">Home</a> | <a href="/wrecks/">All Wrecks</a></p>
+  </footer>
+  
+  <script defer src="/analytics.js"></script>
 </body>
 </html>

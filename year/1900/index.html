@@ -32,16 +32,31 @@
   </header>
   
   <main id="main" class="page-container">
-    <h1>Maritime Disasters in 1900</h1>
-    <p>1 shipwrecks and incidents documented in our catalogue.</p>
+    <section class="browse-hero">
+      <h1>1900 Maritime Disasters</h1>
+      <p>1 shipwrecks recorded in this year</p>
+    </section>
     
-    <div class="grid">
-      <a href="/wreck/antikythera-wreck/" class="card" style="border-left-color: #7c93a6;">
-        <h3>Antikythera wreck</h3>
-        <p class="meta">Unknown casualties • international waters</p>
-      </a>
+    <div class="wreck-list">
+      <article class="wreck-card" style="border-left-color: #e3b23c;">
+        <div class="wreck-card-header">
+          <span class="wreck-category" style="background: #e3b23c;">Cargo/Merchant</span>
+          <time datetime="1900-01-01">An ancient shipwreck discovered in October 1900 near the island of Antikythera. The wreck contained many artifacts and the world's oldest known analog computer, the Antikythera mechanism.</time>
+        </div>
+        <h2><a href="/wreck/antikythera-wreck/">Antikythera wreck</a></h2>
+        <div class="wreck-meta">
+          <span>📍 35.8897°N, 23.3078°E</span>
+          <span>☠ Unknown casualties</span>
+          <span>🌊 international waters</span>
+        </div>
+      </article>
     </div>
   </main>
-  <footer>&copy; 2026 Wreckship</footer>
+  
+  <footer class="site-footer">
+    <p>&copy; 2026 Wreckship | <a href="/">Home</a> | <a href="/wrecks/">All Wrecks</a></p>
+  </footer>
+  
+  <script defer src="/analytics.js"></script>
 </body>
 </html>

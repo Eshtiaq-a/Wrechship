@@ -32,20 +32,43 @@
   </header>
   
   <main id="main" class="page-container">
-    <h1>Maritime Disasters in 2018</h1>
-    <p>2 shipwrecks and incidents documented in our catalogue.</p>
+    <section class="browse-hero">
+      <h1>2018 Maritime Disasters</h1>
+      <p>2 shipwrecks recorded in this year</p>
+    </section>
     
-    <div class="grid">
-      <a href="/wreck/mv-nyerere/" class="card" style="border-left-color: #7c93a6;">
-        <h3>MV Nyerere</h3>
-        <p class="meta">228 casualties • Lake Victoria, Tanzania</p>
-      </a>
-      <a href="/wreck/sanchi-mt-sanchi/" class="card" style="border-left-color: #7c93a6;">
-        <h3>Sanchi (MT Sanchi)</h3>
-        <p class="meta">32 casualties • East China Sea, off Shanghai</p>
-      </a>
+    <div class="wreck-list">
+      <article class="wreck-card" style="border-left-color: #c98b4a;">
+        <div class="wreck-card-header">
+          <span class="wreck-category" style="background: #c98b4a;">Environmental</span>
+          <time datetime="2018-01-01">2018-01-06</time>
+        </div>
+        <h2><a href="/wreck/sanchi-mt-sanchi/">Sanchi (MT Sanchi)</a></h2>
+        <div class="wreck-meta">
+          <span>📍 30.8000°N, 124.9700°E</span>
+          <span>☠ 32 casualties</span>
+          <span>🌊 East China Sea, off Shanghai</span>
+        </div>
+      </article>
+      <article class="wreck-card" style="border-left-color: #2dd4bf;">
+        <div class="wreck-card-header">
+          <span class="wreck-category" style="background: #2dd4bf;">Passenger/Ferry</span>
+          <time datetime="2018-01-01">2018-09-20</time>
+        </div>
+        <h2><a href="/wreck/mv-nyerere/">MV Nyerere</a></h2>
+        <div class="wreck-meta">
+          <span>📍 2.2700°S, 32.8800°E</span>
+          <span>☠ 228 casualties</span>
+          <span>🌊 Lake Victoria, Tanzania</span>
+        </div>
+      </article>
     </div>
   </main>
-  <footer>&copy; 2026 Wreckship</footer>
+  
+  <footer class="site-footer">
+    <p>&copy; 2026 Wreckship | <a href="/">Home</a> | <a href="/wrecks/">All Wrecks</a></p>
+  </footer>
+  
+  <script defer src="/analytics.js"></script>
 </body>
 </html>

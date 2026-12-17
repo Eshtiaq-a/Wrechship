@@ -32,20 +32,43 @@
   </header>
   
   <main id="main" class="page-container">
-    <h1>Maritime Disasters in 2016</h1>
-    <p>2 shipwrecks and incidents documented in our catalogue.</p>
+    <section class="browse-hero">
+      <h1>2016 Maritime Disasters</h1>
+      <p>2 shipwrecks recorded in this year</p>
+    </section>
     
-    <div class="grid">
-      <a href="/wreck/ins-betwa/" class="card" style="border-left-color: #e8734a;">
-        <h3>INS Betwa</h3>
-        <p class="meta">2 casualties • Mumbai naval dockyard</p>
-      </a>
-      <a href="/wreck/mv-sinar-bangun/" class="card" style="border-left-color: #7c93a6;">
-        <h3>MV Sinar Bangun</h3>
-        <p class="meta">Unknown casualties • Capsized, Lake Toba, Indonesia</p>
-      </a>
+    <div class="wreck-list">
+      <article class="wreck-card" style="border-left-color: #2dd4bf;">
+        <div class="wreck-card-header">
+          <span class="wreck-category" style="background: #2dd4bf;">Passenger/Ferry</span>
+          <time datetime="2016-01-01">2016-06-18</time>
+        </div>
+        <h2><a href="/wreck/mv-sinar-bangun/">MV Sinar Bangun</a></h2>
+        <div class="wreck-meta">
+          <span>📍 2.6200°N, 98.8500°E</span>
+          <span>☠ Unknown casualties</span>
+          <span>🌊 Capsized, Lake Toba, Indonesia</span>
+        </div>
+      </article>
+      <article class="wreck-card" style="border-left-color: #e8734a;">
+        <div class="wreck-card-header">
+          <span class="wreck-category" style="background: #e8734a;">Military</span>
+          <time datetime="2016-01-01">2016-12-06</time>
+        </div>
+        <h2><a href="/wreck/ins-betwa/">INS Betwa</a></h2>
+        <div class="wreck-meta">
+          <span>📍 18.9500°N, 72.8500°E</span>
+          <span>☠ 2 casualties</span>
+          <span>🌊 Mumbai naval dockyard</span>
+        </div>
+      </article>
     </div>
   </main>
-  <footer>&copy; 2026 Wreckship</footer>
+  
+  <footer class="site-footer">
+    <p>&copy; 2026 Wreckship | <a href="/">Home</a> | <a href="/wrecks/">All Wrecks</a></p>
+  </footer>
+  
+  <script defer src="/analytics.js"></script>
 </body>
 </html>
