@@ -39,6 +39,29 @@
   --ly-scale: 0.98;
 }
 
+/* Original globe CSS variables for category colors */
+:root {
+  --military: #e8734a;
+  --ferry: #2dd4bf;
+  --submarine: #a78bfa;
+  --cargo: #e3b23c;
+  --enviro: #c98b4a;
+  --submersible: #7c5cbf;
+  --other: #6b9080;
+  --bg: #0a0d14;
+  --panel-bg: rgba(19, 24, 36, 0.85);
+  --panel-border: rgba(233, 237, 243, 0.1);
+  --text: #e9edf3;
+  --accent: #5ab9fc;
+  --bg-deep: #05080f;
+  --panel: #0b1520e6;
+  --panel-solid: #0d1826;
+  --line: rgba(125, 167, 201, 0.14);
+  --line-bright: rgba(45, 212, 191, 0.35);
+  --text-dim: #8891a1;
+  --text-faint: #54575f;
+}
+
 /* Full-screen globe container */
 #globe-app-frame {
   position: fixed;
@@ -206,6 +229,16 @@
 .globe-cluster .cp-item { display: block; width: 100%; text-align: left; padding: 8px 12px; background: none; border: none; color: var(--p-ink); border-radius: var(--r-sm); cursor: pointer; font-family: var(--font-text); font-size: 14px; }
 .globe-cluster .cp-item:hover { background: var(--p-bg); }
 
+/* On This Day */
+#onThisDay {
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+#onThisDay:hover {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+  transform: translateY(-1px);
+}
+
 /* Mobile adjustments */
 @media (max-width: 1024px) {
   .globe-sidebar { left: 12px; right: 12px; width: auto; bottom: 120px; top: auto; max-height: 40vh; }
@@ -220,6 +253,53 @@
   .globe-header .nav__links { display: none; }
   .globe-sidebar { bottom: 100px; max-height: 35vh; }
   .globe-detail { max-height: 45vh; }
+}
+
+/* Search dropdown */
+.search-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: var(--p-surface);
+  border: 1px solid var(--p-line);
+  border-radius: var(--r-md);
+  margin-top: 4px;
+  max-height: 300px;
+  overflow: auto;
+  z-index: 10;
+  display: none;
+}
+.search-dropdown.open { display: block; }
+.search-dropdown .search-result {
+  padding: 10px 12px;
+  cursor: pointer;
+  border-bottom: 1px solid var(--p-line);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.search-dropdown .search-result:hover { background: var(--p-bg); }
+.search-dropdown .search-result:last-child { border-bottom: none; }
+
+/* Incident row styles */
+.incident-item {
+  display: flex; align-items: flex-start; gap: 10px; padding: 10px;
+  background: transparent;
+  border: 1px solid var(--p-line);
+  border-radius: var(--r-md); color: var(--p-ink);
+  width: 100%; text-align: left; cursor: pointer;
+  font-family: var(--font-text); font-size: 13px; line-height: 1.4;
+  transition: all 0.15s;
+}
+.incident-item:hover { background: var(--p-bg); }
+.incident-item.selected {
+  background: var(--p-accent);
+  border-color: var(--p-accent);
+  color: var(--p-accent-ink);
+}
+.incident-item .color-swatch {
+  width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; margin-top: 3px;
 }
 </style>
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
@@ -280,7 +360,7 @@
     <div class="searchRow" style="margin-bottom: 16px; position: relative;">
       <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 20px; height: 20px; color: var(--p-muted);"><circle cx="11" cy="11" r="7" /><path d="M21 21l-4.3-4.3" /></svg>
       <input id="searchInput" type="text" placeholder="Search vessel or incident…" aria-label="Search vessel or incident" autocomplete="off" style="width: 100%; padding: 12px 12px 12px 44px; background: var(--p-bg); border: 1px solid var(--p-line); border-radius: var(--r-md); color: var(--p-ink); font-family: var(--font-text); font-size: 14px;">
-      <div id="searchDropdown" class="search-dropdown" style="position: absolute; top: 100%; left: 0; right: 0; background: var(--p-surface); border: 1px solid var(--p-line); border-radius: var(--r-md); margin-top: 4px; max-height: 300px; overflow: auto; z-index: 10; display: none;"></div>
+      <div id="searchDropdown" class="search-dropdown"></div>
     </div>
 
     <div id="onThisDay" style="padding: 12px; background: rgba(255,255,255,0.05); border-radius: var(--r-md); font-size: 13px; line-height: 1.5; color: var(--p-muted); margin-bottom: 16px;">
@@ -357,7 +437,7 @@
 <script type="module" src="/assets/assets/system.js"></script>
 <script type="module" src="/assets/assets/layout/layout.js"></script>
 
-<!-- Full Globe Application - Adapted from original -->
+<!-- Full Globe Application - Original full-featured version -->
 <script type="module">
 import * as THREE from 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.module.js';
 
@@ -380,35 +460,43 @@ const state = {
   onThisDayData: []
 };
 
+// Category mapping from original cls to display names
+const CLS_TO_LABEL = {
+  'military': 'Military',
+  'passenger_ferry': 'Passenger/Ferry',
+  'ferry': 'Passenger/Ferry',
+  'submarine': 'Submarine',
+  'submersible': 'Submersible',
+  'cargo_merchant': 'Cargo/Merchant',
+  'cargo': 'Cargo/Merchant',
+  'environmental': 'Environmental',
+  'enviro': 'Environmental',
+  'other_maritime_incident': 'Other Incident',
+  'unknown': 'Unknown'
+};
+
 // Category colors (matching original)
 const CATEGORY_COLORS = {
-  'Military': '#e74c3c',
-  'Passenger/Ferry': '#3498db',
-  'Cargo/Merchant': '#f39c12',
-  'Fishing': '#27ae60',
-  'Submarine': '#9b59b6',
-  'Submersible': '#8e44ad',
-  'Environmental': '#e67e22',
-  'Tanker': '#e74c3c',
-  'Cargo': '#f39c12',
-  'Passenger': '#3498db',
-  'Ferry': '#3498db',
-  'Tug': '#95a5a6',
-  'Research': '#1abc9c',
-  'Yacht': '#e91e63',
+  'Military': '#e8734a',
+  'Passenger/Ferry': '#2dd4bf',
+  'Cargo/Merchant': '#e3b23c',
+  'Submarine': '#a78bfa',
+  'Submersible': '#7c5cbf',
+  'Environmental': '#c98b4a',
+  'Other Incident': '#6b9080',
   'Unknown': '#7f8c8d'
 };
 
-// Category icons (SVG paths)
-const CATEGORY_ICONS = {
-  'Military': 'M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5',
-  'Passenger/Ferry': 'M4 2h16a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm0 2v16h16V4H4z',
-  'Cargo/Merchant': 'M21 13v10c0 1.1-.9 2-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5.5M18 12a2 2 0 0 0 0-4 2 2 0 0 0 0 4z',
-  'Fishing': 'M2 16s9-15 20-4C23 16 8 24 8 24',
-  'Submarine': 'M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8z',
-  'Submersible': 'M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8z',
-  'Environmental': 'M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z',
-  'default': 'M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2z'
+// Category colors for THREE.js (hex)
+const CATEGORY_HEX = {
+  'Military': 0xe8734a,
+  'Passenger/Ferry': 0x2dd4bf,
+  'Cargo/Merchant': 0xe3b23c,
+  'Submarine': 0xa78bfa,
+  'Submersible': 0x7c5cbf,
+  'Environmental': 0xc98b4a,
+  'Other Incident': 0x6b9080,
+  'Unknown': 0x7f8c8d
 };
 
 // ============================================
@@ -517,137 +605,376 @@ const stars = new THREE.Points(starsGeo, starsMat);
 scene.add(stars);
 
 // ============================================
-// WRECK MARKERS (Points)
+// WRECK MARKERS (Points) - category-specific batching
 // ============================================
-const markerGeo = new THREE.BufferGeometry();
-const maxMarkers = 6000;
-const markerPos = new Float32Array(maxMarkers * 3);
-const markerCol = new Float32Array(maxMarkers * 3);
-const markerSize = new Float32Array(maxMarkers);
-const markerIdx = new Float32Array(maxMarkers);
-const markerCat = new Float32Array(maxMarkers);
-markerGeo.setAttribute('position', new THREE.BufferAttribute(markerPos, 3));
-markerGeo.setAttribute('color', new THREE.BufferAttribute(markerCol, 3));
-markerGeo.setAttribute('size', new THREE.BufferAttribute(markerSize, 1));
-markerGeo.setAttribute('index', new THREE.BufferAttribute(markerIdx, 1));
-markerGeo.setAttribute('category', new THREE.BufferAttribute(markerCat, 1));
-
-const markerMat = new THREE.PointsMaterial({
-  size: 4,
-  vertexColors: true,
-  transparent: true,
-  opacity: 0.95,
-  sizeAttenuation: true,
-  depthTest: true,
-  depthWrite: false
-});
-const markers = new THREE.Points(markerGeo, markerMat);
-markers.renderOrder = 1;
-scene.add(markers);
-
-// Hover highlight
-const hoverGeo = new THREE.SphereGeometry(1.02, 32, 32);
-const hoverMat = new THREE.MeshBasicMaterial({
-  color: 0x5ab9fc,
-  transparent: true,
-  opacity: 0,
-  side: THREE.BackSide
-});
-const hoverMesh = new THREE.Mesh(hoverGeo, hoverMat);
-scene.add(hoverMesh);
-
-// Selected highlight
-const selectGeo = new THREE.SphereGeometry(1.025, 32, 32);
-const selectMat = new THREE.MeshBasicMaterial({
-  color: 0xf39c12,
-  transparent: true,
-  opacity: 0,
-  side: THREE.BackSide
-});
-const selectMesh = new THREE.Mesh(selectGeo, selectMat);
-scene.add(selectMesh);
+const markerObjects = [];
+const maxMarkersPerCategory = 2000;
 
 // ============================================
-// DATA LOADING
+// DATA LOADING - Use original data files + worker.js
 // ============================================
 async function loadWreckData() {
   try {
-    const response = await fetch('/data/wrecks.json');
-    if (!response.ok) throw new Error('Failed to load wreck data');
-    const data = await response.json();
-    state.wrecks = data.features || data;
-    console.log(`Loaded ${state.wrecks.length} wrecks`);
+    // Load curated incidents (incidents_curated.json)
+    const curatedResponse = await fetch('/data/incidents_curated.json');
+    let curatedData = [];
+    if (curatedResponse.ok) {
+      curatedData = await curatedResponse.json();
+      console.log(`Loaded ${curatedData.length} curated incidents`);
+    }
+
+    // Load EMODNET data (emodnet_all.json)
+    const emodnetResponse = await fetch('/data/emodnet_all.json');
+    let emodnetData = [];
+    if (emodnetResponse.ok) {
+      emodnetData = await emodnetResponse.json();
+      console.log(`Loaded ${emodnetData.length} EMODNET incidents`);
+    }
+
+    // Process both datasets like the original worker.js
+    state.wrecks = processIncidents(curatedData, emodnetData);
+    console.log(`Total processed wrecks: ${state.wrecks.length}`);
+    
     processWrecks();
     updateUI();
   } catch (e) {
     console.error('Error loading wreck data:', e);
-    // Try alternative path
-    try {
-      const response = await fetch('/emodnet_raw_extracted.js');
-      // This is a JS file, not JSON - skip for now
-    } catch {}
   }
 }
 
+function processIncidents(curated, emodnet) {
+  const all = [];
+  
+  // Process curated incidents
+  curated.forEach(inc => {
+    const processed = normalizeIncident(inc);
+    if (processed) all.push(processed);
+  });
+  
+  // Process EMODNET incidents
+  emodnet.forEach(inc => {
+    const processed = normalizeIncident(inc);
+    if (processed) all.push(processed);
+  });
+  
+  return all;
+}
+
+function normalizeIncident(inc) {
+  // Handle both formats
+  const name = inc.name || inc.properties?.name || 'Unknown';
+  const lat = parseFloat(inc.lat) || parseFloat(inc.properties?.lat) || parseFloat(inc.latitude) || parseFloat(inc.properties?.latitude);
+  const lon = parseFloat(inc.lon) || parseFloat(inc.properties?.lon) || parseFloat(inc.longitude) || parseFloat(inc.properties?.longitude);
+  
+  if (isNaN(lat) || isNaN(lon)) return null;
+  
+  // Get category from cls or category
+  const cls = inc.cls || inc.category || inc.properties?.category || 'unknown';
+  const category = CLS_TO_LABEL[cls] || cls;
+  
+  // Get year from date or year
+  let year = inc.year || inc.properties?.year;
+  if (!year && inc.date) {
+    const d = new Date(inc.date);
+    if (!isNaN(d.getTime())) year = d.getFullYear();
+  }
+  if (!year && inc.properties?.date) {
+    const d = new Date(inc.properties.date);
+    if (!isNaN(d.getTime())) year = d.getFullYear();
+  }
+  year = parseInt(year) || 0;
+  
+  // Get casualties/deaths
+  let casualties = inc.deaths || inc.casualties || inc.properties?.deaths || inc.properties?.casualties;
+  if (typeof casualties === 'string' && casualties.toLowerCase() === 'unknown') casualties = 0;
+  casualties = parseInt(casualties) || 0;
+  
+  // Get sea/location
+  const sea = inc.sea || inc.properties?.sea || inc.location || inc.properties?.location || 'Unknown';
+  
+  // Get description
+  const desc = inc.desc || inc.description || inc.properties?.desc || inc.properties?.description || '';
+  
+  // Get sources
+  let sources = inc.src || inc.sources || inc.properties?.src || inc.properties?.sources || [];
+  if (!Array.isArray(sources)) sources = [];
+  sources = sources.filter(s => s && typeof s === 'string' && s.startsWith('http')).map(url => ({ url, name: url }));
+  
+  // Get slug/id
+  const slug = inc.slug || inc.id || inc.properties?.slug || inc.properties?.id || name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  
+  return {
+    name,
+    lat,
+    lon,
+    category,
+    cls,
+    year,
+    casualties,
+    sea,
+    desc,
+    sources,
+    slug,
+    id: slug,
+    // For display
+    properties: {
+      name,
+      lat,
+      lon,
+      category,
+      year,
+      casualties,
+      sea,
+      desc,
+      sources,
+      slug,
+      id: slug
+    }
+  };
+}
+
+// ============================================
+// MARKER CREATION
+// ============================================
+function createMarkers() {
+  // Group by category
+  const byClass = {};
+  state.filtered.forEach((w, i) => {
+    const cat = w.category || 'Unknown';
+    if (!byClass[cat]) byClass[cat] = [];
+    byClass[cat].push({ ...w, _index: i });
+  });
+  
+  // Remove old markers
+  markerObjects.forEach(obj => scene.remove(obj));
+  markerObjects.length = 0;
+  
+  // Create markers per category
+  Object.keys(byClass).forEach(cat => {
+    const list = byClass[cat];
+    const color = CATEGORY_HEX[cat] || CATEGORY_HEX['Unknown'];
+    
+    // Create canvas texture for ship icon
+    const tex = createShipIconTexture(cat, color);
+    
+    const mat = new THREE.PointsMaterial({
+      map: tex, size: 0.36, transparent: true, depthTest: true, depthWrite: false, sizeAttenuation: true, alphaTest: 0.1
+    });
+    
+    const posArray = new Float32Array(list.length * 3);
+    for (let i = 0; i < list.length; i++) {
+      const disp = displayLatLon(list[i]);
+      const pos = latLonToVector3(disp.lat, disp.lon, 1.008);
+      posArray[i * 3] = pos.x; posArray[i * 3 + 1] = pos.y; posArray[i * 3 + 2] = pos.z;
+    }
+    
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+    
+    const points = new THREE.Points(geo, mat);
+    points.userData = { isMarkers: true, list: list, baseSize: 0.36, category: cat };
+    scene.add(points);
+    markerObjects.push(points);
+  });
+  
+  updateMarkerSizes();
+}
+
+function createShipIconTexture(cls, colorHex) {
+  const sz = 128;
+  const c = document.createElement('canvas'); c.width = sz; c.height = sz;
+  const ctx = c.getContext('2d');
+  const col = '#' + colorHex.toString(16).padStart(6, '0');
+  
+  const tex = new THREE.CanvasTexture(c);
+  
+  // Simple ship shape as fallback
+  ctx.fillStyle = col;
+  ctx.beginPath();
+  ctx.moveTo(64, 10);
+  ctx.lineTo(74, 50);
+  ctx.lineTo(74, 90);
+  ctx.lineTo(54, 90);
+  ctx.lineTo(54, 50);
+  ctx.closePath();
+  ctx.fill();
+  
+  tex.needsUpdate = true;
+  return tex;
+}
+
+// ============================================
+// HELPER FUNCTIONS (from original)
+// ============================================
+const RADIUS = 1;
+
+function latLonToVector3(lat, lon, radius) {
+  const phi = (90 - lat) * Math.PI / 180;
+  const theta = (lon + 180) * Math.PI / 180;
+  return new THREE.Vector3(
+    -radius * Math.sin(phi) * Math.cos(theta),
+    radius * Math.cos(phi),
+    radius * Math.sin(phi) * Math.sin(theta)
+  );
+}
+
+// Stack detection & fanning (from original)
+const STACK_COORD_DECIMALS = 3;
+function stackCoordKey(lat, lon) {
+  return Number(lat).toFixed(STACK_COORD_DECIMALS) + '|' + Number(lon).toFixed(STACK_COORD_DECIMALS);
+}
+
+function annotateStacks(list) {
+  const groups = new Map();
+  for (let i = 0; i < list.length; i++) {
+    const inc = list[i];
+    const key = stackCoordKey(inc.lat, inc.lon);
+    let bucket = groups.get(key);
+    if (!bucket) { bucket = []; groups.set(key, bucket); }
+    bucket.push(inc);
+  }
+  
+  let stackCount = 0, stackedWrecks = 0;
+  groups.forEach((members, key) => {
+    const size = members.length;
+    if (size > 1) { stackCount += 1; stackedWrecks += size; }
+    members.sort((a, b) => {
+      const ya = a.year || 0;
+      const yb = b.year || 0;
+      if (ya !== yb) return ya - yb;
+      return String(a.name || '').localeCompare(String(b.name || ''));
+    });
+    for (let i = 0; i < members.length; i++) {
+      members[i]._stackKey = key;
+      members[i]._stackSize = size;
+      members[i]._stackIndex = i;
+    }
+  });
+  return { stackCount, stackedWrecks, uniqueLocations: groups.size };
+}
+
+const STACK_BASE_RADIUS_DEG = 0.07;
+const STACK_RING_STEP_DEG = 0.045;
+const STACK_GOLDEN_ANGLE = 2.399963229728653;
+
+function displayLatLon(inc) {
+  const size = inc._stackSize || 1;
+  if (size < 2) return { lat: inc.lat, lon: inc.lon };
+  const idx = inc._stackIndex || 0;
+  const ring = Math.floor(idx / 5);
+  const stackBoost = 1 + Math.min(1.4, (size - 2) * 0.08);
+  const radiusDeg = (STACK_BASE_RADIUS_DEG + ring * STACK_RING_STEP_DEG) * stackBoost;
+  const angle = idx * STACK_GOLDEN_ANGLE;
+  const cosLat = Math.cos(inc.lat * Math.PI / 180);
+  const lonScale = Math.max(0.25, Math.abs(cosLat));
+  return {
+    lat: inc.lat + Math.cos(angle) * radiusDeg,
+    lon: inc.lon + (Math.sin(angle) * radiusDeg) / lonScale
+  };
+}
+
+function fmtCoords(lat, lon) {
+  const la = Math.abs(lat).toFixed(4) + "°" + (lat >= 0 ? "N" : "S");
+  const lo = Math.abs(lon).toFixed(4) + "°" + (lon >= 0 ? "E" : "W");
+  return la + ", " + lo;
+}
+
+function fmtDeaths(n) {
+  if (!n || n === 'Unknown' || n === 'unknown') return 'Unknown';
+  if (typeof n === 'number') {
+    if (!Number.isFinite(n)) return 'Unknown';
+    if (n <= 0) return 'None reported';
+    return n.toLocaleString() + ' (est.)';
+  }
+  const s = String(n).trim();
+  if (!s) return 'Unknown';
+  if (/^\d[\d,.\s+\-–—to]*\d/.test(s) || /^\d+\+?$/.test(s) || /\d/.test(s)) return s;
+  return s;
+}
+
+// Parse date like original
+const MONTH_MAP = {
+  'january': 1, 'february': 2, 'march': 3, 'april': 4, 'may': 5, 'june': 6,
+  'july': 7, 'august': 8, 'september': 9, 'october': 10, 'november': 11, 'december': 12
+};
+const MONTH_NAMES = ['', 'January', 'February', 'March', 'April', 'May', 'June',
+  'July', 'August', 'September', 'October', 'November', 'December'];
+
+function parseDate(raw) {
+  const result = { year: null, month: null, day: null, iso: null, raw: raw || '' };
+  if (!raw) return result;
+  const s = raw.trim();
+  
+  const isoMatch = s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (isoMatch) {
+    result.year = parseInt(isoMatch[1], 10);
+    result.month = parseInt(isoMatch[2], 10);
+    result.day = parseInt(isoMatch[3], 10);
+    result.iso = s;
+    return result;
+  }
+  
+  const dmyMatch = s.match(/^(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})$/);
+  if (dmyMatch) {
+    const m = MONTH_MAP[dmyMatch[2].toLowerCase()];
+    if (m) {
+      result.day = parseInt(dmyMatch[1], 10);
+      result.month = m;
+      result.year = parseInt(dmyMatch[3], 10);
+      result.iso = result.year + '-' + String(result.month).padStart(2, '0') + '-' + String(result.day).padStart(2, '0');
+      return result;
+    }
+  }
+  
+  const yearMatch = s.match(/^(\d{4})$/);
+  if (yearMatch) {
+    result.year = parseInt(yearMatch[1], 10);
+    return result;
+  }
+  
+  const anyYear = s.match(/\b(\d{4})\b/);
+  if (anyYear) result.year = parseInt(anyYear[1], 10);
+  return result;
+}
+
+function fmtDate(dateInfo) {
+  if (!dateInfo || dateInfo.year === null) return 'Date unknown';
+  if (dateInfo.iso && dateInfo.month !== null && dateInfo.day !== null) {
+    return MONTH_NAMES[dateInfo.month] + ' ' + dateInfo.day + ', ' + dateInfo.year;
+  }
+  if (dateInfo.month !== null) {
+    return MONTH_NAMES[dateInfo.month] + ' ' + dateInfo.year + ' (exact day unknown)';
+  }
+  return dateInfo.year + ' (exact date unknown)';
+}
+
+function incidentYear(inc) {
+  const d = parseDate(inc.date || inc.properties?.date);
+  return d.year;
+}
+
+// ============================================
+// UI UPDATE FUNCTIONS
+// ============================================
 function processWrecks() {
   state.filtered = state.wrecks.filter(w => {
-    const props = w.properties || w;
-    const year = parseInt(props.year) || 0;
-    const cat = props.category || 'Unknown';
+    const year = w.year || 0;
+    const cat = w.category || 'Unknown';
     return year >= state.yearFrom && year <= state.yearTo &&
            (state.categories.size === 0 || state.categories.has(cat)) &&
            (state.searchQuery === '' || 
-            (props.name && props.name.toLowerCase().includes(state.searchQuery.toLowerCase())) ||
-            (props.id && props.id.toLowerCase().includes(state.searchQuery.toLowerCase())));
+            (w.name && w.name.toLowerCase().includes(state.searchQuery.toLowerCase())));
   });
   
+  // Annotate stacks for filtered wrecks
+  annotateStacks(state.filtered);
+  
   // Update markers
-  updateMarkers();
+  createMarkers();
   updateIncidentList();
   updateLegend();
   updateFilters();
-}
-
-function updateMarkers() {
-  let idx = 0;
-  const catList = Array.from(new Set(state.wrecks.map(w => (w.properties || w).category || 'Unknown')));
-  
-  state.filtered.forEach((w, i) => {
-    const props = w.properties || w;
-    const lat = parseFloat(props.lat) || parseFloat(props.latitude);
-    const lon = parseFloat(props.lon) || parseFloat(props.longitude);
-    
-    if (isNaN(lat) || isNaN(lon)) return;
-    
-    // Convert lat/lon to 3D position
-    const phi = (90 - lat) * Math.PI / 180;
-    const theta = (lon + 180) * Math.PI / 180;
-    const r = 1.01;
-    
-    markerPos[idx * 3] = r * Math.sin(phi) * Math.cos(theta);
-    markerPos[idx * 3 + 1] = r * Math.cos(phi);
-    markerPos[idx * 3 + 2] = r * Math.sin(phi) * Math.sin(theta);
-    
-    const cat = props.category || 'Unknown';
-    const color = CATEGORY_COLORS[cat] || CATEGORY_COLORS.default || '#5ab9fc';
-    const c = new THREE.Color(color);
-    markerCol[idx * 3] = c.r;
-    markerCol[idx * 3 + 1] = c.g;
-    markerCol[idx * 3 + 2] = c.b;
-    
-    markerSize[idx] = 4 + Math.min((props.casualties || 0) / 100, 8);
-    markerIdx[idx] = state.wrecks.indexOf(w);
-    markerCat[idx] = catList.indexOf(cat);
-    
-    idx++;
-  });
-  
-  markerGeo.setDrawRange(0, idx);
-  markerGeo.attributes.position.needsUpdate = true;
-  markerGeo.attributes.color.needsUpdate = true;
-  markerGeo.attributes.size.needsUpdate = true;
-  markerGeo.attributes.index.needsUpdate = true;
-  markerGeo.attributes.category.needsUpdate = true;
+  updateStats();
 }
 
 function updateIncidentList() {
@@ -655,23 +982,15 @@ function updateIncidentList() {
   if (!list) return;
   
   list.innerHTML = state.filtered.slice(0, 200).map((w, i) => {
-    const props = w.properties || w;
-    const cat = props.category || 'Unknown';
+    const cat = w.category || 'Unknown';
     const color = CATEGORY_COLORS[cat] || '#5ab9fc';
-    const year = props.year || '?';
-    const name = props.name || props.id || 'Unknown';
-    const casualties = props.casualties ? ` (${props.casualties.toLocaleString()})` : '';
+    const year = w.year || '?';
+    const name = w.name || 'Unknown';
+    const casualties = w.casualties ? ` (${w.casualties.toLocaleString()})` : '';
     const isSelected = state.selected === w;
     
-    return `<button class="incident-item ${isSelected ? 'selected' : ''}" data-index="${state.wrecks.indexOf(w)}" style="
-      display: flex; align-items: flex-start; gap: 10px; padding: 10px;
-      background: ${isSelected ? 'var(--p-accent)' : 'transparent'};
-      border: 1px solid ${isSelected ? 'var(--p-accent)' : 'var(--p-line)'};
-      border-radius: var(--r-md); color: ${isSelected ? 'var(--p-accent-ink)' : 'var(--p-ink)'};
-      width: 100%; text-align: left; cursor: pointer;
-      font-family: var(--font-text); font-size: 13px; line-height: 1.4;
-      transition: all 0.15s;">
-      <span style="width: 10px; height: 10px; border-radius: 2px; background: ${color}; flex-shrink: 0; margin-top: 3px;"></span>
+    return `<button class="incident-item ${isSelected ? 'selected' : ''}" data-index="${state.wrecks.indexOf(w)}">
+      <span class="color-swatch" style="background: ${color};"></span>
       <div style="flex: 1; min-width: 0;">
         <div style="font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${name}</div>
         <div style="font-size: 11px; color: var(--p-muted);">${year}${casualties} • ${cat}</div>
@@ -698,11 +1017,11 @@ function updateLegend() {
   const container = document.getElementById('legendItems');
   if (!container) return;
   
-  const cats = Array.from(new Set(state.filtered.map(w => (w.properties || w).category || 'Unknown'))).sort();
+  const cats = Array.from(new Set(state.filtered.map(w => w.category || 'Unknown'))).sort();
   
   container.innerHTML = cats.map(cat => {
     const color = CATEGORY_COLORS[cat] || '#5ab9fc';
-    const count = state.filtered.filter(w => (w.properties || w).category === cat).length;
+    const count = state.filtered.filter(w => w.category === cat).length;
     return `<div class="li"><span class="sw" style="background: ${color};"></span><span>${cat}</span><span style="margin-left: auto; color: var(--p-muted); font-size: 11px;">${count}</span></div>`;
   }).join('');
 }
@@ -711,7 +1030,7 @@ function updateFilters() {
   const container = document.getElementById('filterChips');
   if (!container) return;
   
-  const cats = Array.from(new Set(state.wrecks.map(w => (w.properties || w).category || 'Unknown'))).sort();
+  const cats = Array.from(new Set(state.wrecks.map(w => w.category || 'Unknown'))).sort();
   
   container.innerHTML = cats.map(cat => {
     const isActive = state.categories.has(cat);
@@ -736,40 +1055,41 @@ function updateFilters() {
   });
 }
 
+function updateStats() {
+  const totalEl = document.getElementById('statTotal');
+  const shownEl = document.getElementById('statShown');
+  if (totalEl) totalEl.textContent = state.wrecks.length.toLocaleString();
+  if (shownEl) shownEl.textContent = state.filtered.length.toLocaleString();
+}
+
 // ============================================
 // WRECK SELECTION & DETAIL PANEL
 // ============================================
 function selectWreck(w) {
   state.selected = w;
-  const props = w.properties || w;
   
-  // Update detail panel
   const detail = document.getElementById('detail');
   const title = document.getElementById('detailTitle');
   const sub = document.getElementById('detailSub');
   const body = document.getElementById('detailBody');
   
-  if (title) title.textContent = props.name || props.id || 'Unknown Wreck';
-  if (sub) sub.textContent = `${props.year || '?'} • ${props.category || 'Unknown'} • ${props.casualties ? props.casualties.toLocaleString() + ' casualties' : 'Casualties unknown'}`;
+  if (title) title.textContent = w.name || 'Unknown Wreck';
+  if (sub) sub.textContent = `${w.year || '?'} • ${w.category || 'Unknown'} • ${fmtDeaths(w.casualties)}`;
   
   if (body) {
-    const lat = parseFloat(props.lat) || parseFloat(props.latitude);
-    const lon = parseFloat(props.lon) || parseFloat(props.longitude);
-    const coordStr = !isNaN(lat) && !isNaN(lon) ? `${lat.toFixed(4)}°, ${lon.toFixed(4)}°` : 'Unknown location';
-    
-    const sources = props.sources || [];
-    const primarySource = props.primary_source || (sources.length > 0 ? sources[0] : null);
-    const websiteUrl = props.website_url || props.url || (primarySource ? primarySource.url : null);
+    const coordStr = fmtCoords(w.lat, w.lon);
+    const wreckPageUrl = `/wreck/${w.slug}/`;
+    const sources = w.sources || [];
     
     body.innerHTML = `
       <div class="grid2" style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px;">
         <div class="cell"><div class="k" style="font-size: 11px; color: var(--p-muted); text-transform: uppercase; letter-spacing: 0.05em;">Coordinates</div><div class="v" style="font-family: var(--font-mono); font-size: 13px;">${coordStr}</div></div>
-        <div class="cell"><div class="k" style="font-size: 11px; color: var(--p-muted); text-transform: uppercase; letter-spacing: 0.05em;">Category</div><div class="v">${props.category || 'Unknown'}</div></div>
-        <div class="cell"><div class="k" style="font-size: 11px; color: var(--p-muted); text-transform: uppercase; letter-spacing: 0.05em;">Year</div><div class="v">${props.year || '?'}</div></div>
-        <div class="cell"><div class="k" style="font-size: 11px; color: var(--p-muted); text-transform: uppercase; letter-spacing: 0.05em;">Casualties</div><div class="v">${props.casualties ? props.casualties.toLocaleString() : 'Unknown'}</div></div>
+        <div class="cell"><div class="k" style="font-size: 11px; color: var(--p-muted); text-transform: uppercase; letter-spacing: 0.05em;">Category</div><div class="v">${w.category || 'Unknown'}</div></div>
+        <div class="cell"><div class="k" style="font-size: 11px; color: var(--p-muted); text-transform: uppercase; letter-spacing: 0.05em;">Year</div><div class="v">${w.year || '?'}</div></div>
+        <div class="cell"><div class="k" style="font-size: 11px; color: var(--p-muted); text-transform: uppercase; letter-spacing: 0.05em;">Casualties</div><div class="v">${fmtDeaths(w.casualties)}</div></div>
       </div>
-      ${props.description ? `<div class="desc" style="margin-bottom: 16px; line-height: 1.6; font-size: 14px; color: var(--p-ink);">${props.description}</div>` : ''}
-      ${websiteUrl ? `<div class="wreck-link" style="margin-bottom: 16px; padding: 12px; background: var(--p-bg); border-radius: var(--r-md); border: 1px solid var(--p-line);"><a href="${websiteUrl}" target="_blank" rel="noopener noreferrer" style="color: var(--p-accent); text-decoration: none; display: flex; align-items: center; gap: 8px;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> View wreck page</a></div>` : ''}
+      ${w.desc ? `<div class="desc" style="margin-bottom: 16px; line-height: 1.6; font-size: 14px; color: var(--p-ink);">${w.desc}</div>` : ''}
+      <div class="wreck-link" style="margin-bottom: 16px; padding: 12px; background: var(--p-bg); border-radius: var(--r-md); border: 1px solid var(--p-line);"><a href="${wreckPageUrl}" target="_blank" rel="noopener noreferrer" style="color: var(--p-accent); text-decoration: none; display: flex; align-items: center; gap: 8px;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> This wreck on Wreckship</a></div>
       <div class="srcSection">
         <h4 style="font-size: 12px; font-weight: 600; color: var(--p-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px;">Sources &amp; References</h4>
         <div style="display: flex; flex-direction: column; gap: 6px;">
@@ -777,37 +1097,28 @@ function selectWreck(w) {
         </div>
       </div>
       <div style="margin-top: 16px; display: flex; gap: 8px; flex-wrap: wrap;">
-        <a href="/wreck/${props.id || props.slug}/" class="btn btn--secondary" style="font-size: 12px;">Full Details</a>
-        <a href="/api/wrecks/${props.id}/" class="btn btn--ghost" style="font-size: 12px;">API</a>
+        <a href="${wreckPageUrl}" class="btn btn--secondary" style="font-size: 12px;">Full Details</a>
+        <a href="/api/wrecks/${w.id}/" class="btn btn--ghost" style="font-size: 12px;">API</a>
       </div>
     `;
   }
   
   detail.classList.add('open');
   updateIncidentList();
-  
-  // Update selection highlight
-  const idx = state.wrecks.indexOf(w);
-  if (idx >= 0) {
-    selectMesh.material.opacity = 0.4;
-    // Position will be updated in render loop
-  }
 }
 
 function highlightWreck(index) {
   state.hovered = index;
-  hoverMesh.material.opacity = 0.3;
+  // Could add hover effect here
 }
 
 function clearHover() {
   state.hovered = null;
-  hoverMesh.material.opacity = 0;
 }
 
 function closeDetail() {
   document.getElementById('detail').classList.remove('open');
   state.selected = null;
-  selectMesh.material.opacity = 0;
   updateIncidentList();
 }
 
@@ -827,19 +1138,14 @@ if (searchInput) {
     // Update dropdown
     if (state.searchQuery.length > 1) {
       const matches = state.wrecks
-        .filter(w => {
-          const props = w.properties || w;
-          const name = (props.name || props.id || '').toLowerCase();
-          return name.includes(state.searchQuery.toLowerCase());
-        })
+        .filter(w => w.name && w.name.toLowerCase().includes(state.searchQuery.toLowerCase()))
         .slice(0, 8);
       
       if (matches.length > 0) {
         searchDropdown.innerHTML = matches.map(w => {
-          const props = w.properties || w;
-          const cat = props.category || 'Unknown';
+          const cat = w.category || 'Unknown';
           const color = CATEGORY_COLORS[cat] || '#5ab9fc';
-          return `<div class="search-result" data-index="${state.wrecks.indexOf(w)}" style="padding: 10px 12px; cursor: pointer; border-bottom: 1px solid var(--p-line); display: flex; align-items: center; gap: 10px;"><span style="width: 8px; height: 8px; border-radius: 2px; background: ${color};"></span><div><div style="font-weight: 500; font-size: 13px;">${props.name || props.id}</div><div style="font-size: 11px; color: var(--p-muted);">${props.year} • ${cat}</div></div></div>`;
+          return `<div class="search-result" data-index="${state.wrecks.indexOf(w)}" style="padding: 10px 12px; cursor: pointer; border-bottom: 1px solid var(--p-line); display: flex; align-items: center; gap: 10px;"><span style="width: 8px; height: 8px; border-radius: 2px; background: ${color};"></span><div><div style="font-weight: 500; font-size: 13px;">${w.name}</div><div style="font-size: 11px; color: var(--p-muted);">${w.year} • ${cat}</div></div>`;
         }).join('');
         searchDropdown.style.display = 'block';
         
@@ -909,7 +1215,6 @@ if (timelineSlider) {
   timelineSlider.addEventListener('input', () => {
     const year = parseInt(timelineSlider.value);
     timelineYear.textContent = year;
-    // Show only wrecks from this year
     state.yearFrom = year;
     state.yearTo = year;
     yearFrom.value = year;
@@ -965,33 +1270,19 @@ canvas.addEventListener('mousemove', (e) => {
   mouse.y = -(e.clientY / window.innerHeight) * 2 + 1;
   
   raycaster.setFromCamera(mouse, camera);
-  const intersects = raycaster.intersectObject(markers);
   
-  if (intersects.length > 0) {
-    const idx = intersects[0].object.geometry.attributes.index.array[intersects[0].index];
-    highlightWreck(idx);
-    
-    // Check for cluster
-    const nearby = state.filtered.filter((w, i) => {
-      const props = w.properties || w;
-      const lat = parseFloat(props.lat) || parseFloat(props.latitude);
-      const lon = parseFloat(props.lon) || parseFloat(props.longitude);
-      if (isNaN(lat) || isNaN(lon)) return false;
-      const selProps = state.filtered[idx].properties || state.filtered[idx];
-      const selLat = parseFloat(selProps.lat) || parseFloat(selProps.latitude);
-      const selLon = parseFloat(selProps.lon) || parseFloat(selProps.longitude);
-      const dist = Math.sqrt(Math.pow(lat - selLat, 2) + Math.pow(lon - selLon, 2));
-      return dist < 0.5; // ~50km
-    });
-    
-    if (nearby.length > 1) {
-      showClusterPicker(nearby, e.clientX, e.clientY);
-    } else {
-      hideClusterPicker();
+  // Check intersection with marker objects
+  for (const points of markerObjects) {
+    const intersects = raycaster.intersectObject(points);
+    if (intersects.length > 0) {
+      const hit = intersects[0];
+      const idx = hit.index;
+      const wreck = points.userData.list[idx];
+      if (wreck) {
+        highlightWreck(state.wrecks.indexOf(wreck));
+        break;
+      }
     }
-  } else {
-    clearHover();
-    hideClusterPicker();
   }
 });
 
@@ -1000,14 +1291,20 @@ canvas.addEventListener('click', (e) => {
   mouse.y = -(e.clientY / window.innerHeight) * 2 + 1;
   
   raycaster.setFromCamera(mouse, camera);
-  const intersects = raycaster.intersectObject(markers);
   
-  if (intersects.length > 0) {
-    const idx = intersects[0].object.geometry.attributes.index.array[intersects[0].index];
-    selectWreck(state.filtered[idx]);
-  } else {
-    closeDetail();
+  for (const points of markerObjects) {
+    const intersects = raycaster.intersectObject(points);
+    if (intersects.length > 0) {
+      const hit = intersects[0];
+      const idx = hit.index;
+      const wreck = points.userData.list[idx];
+      if (wreck) {
+        selectWreck(wreck);
+        return;
+      }
+    }
   }
+  closeDetail();
 });
 
 // Touch support
@@ -1018,42 +1315,21 @@ canvas.addEventListener('touchstart', (e) => {
     mouse.y = -(touch.clientY / window.innerHeight) * 2 + 1;
     
     raycaster.setFromCamera(mouse, camera);
-    const intersects = raycaster.intersectObject(markers);
     
-    if (intersects.length > 0) {
-      const idx = intersects[0].object.geometry.attributes.index.array[intersects[0].index];
-      selectWreck(state.filtered[idx]);
+    for (const points of markerObjects) {
+      const intersects = raycaster.intersectObject(points);
+      if (intersects.length > 0) {
+        const hit = intersects[0];
+        const idx = hit.index;
+        const wreck = points.userData.list[idx];
+        if (wreck) {
+          selectWreck(wreck);
+          return;
+        }
+      }
     }
   }
 }, { passive: true });
-
-function showClusterPicker(wrecks, x, y) {
-  const picker = document.getElementById('clusterPicker');
-  const items = document.getElementById('clusterItems');
-  
-  items.innerHTML = wrecks.map(w => {
-    const props = w.properties || w;
-    const cat = props.category || 'Unknown';
-    const color = CATEGORY_COLORS[cat] || '#5ab9fc';
-    return `<button class="cp-item" data-index="${state.wrecks.indexOf(w)}" style="display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px; border-radius: var(--r-sm); background: none; border: none; color: var(--p-ink); font-family: var(--font-text); font-size: 13px; cursor: pointer;"><span style="width: 10px; height: 10px; border-radius: 2px; background: ${color};"></span><div><div style="font-weight: 500;">${props.name || props.id}</div><div style="font-size: 11px; color: var(--p-muted);">${props.year} • ${cat}</div></div></button>`;
-  }).join('');
-  
-  items.querySelectorAll('.cp-item').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const idx = parseInt(btn.dataset.index);
-      selectWreck(state.wrecks[idx]);
-      hideClusterPicker();
-    });
-  });
-  
-  picker.style.left = `${Math.min(x + 10, window.innerWidth - 340)}px`;
-  picker.style.top = `${Math.min(y + 10, window.innerHeight - 300)}px`;
-  picker.classList.add('open');
-}
-
-function hideClusterPicker() {
-  document.getElementById('clusterPicker').classList.remove('open');
-}
 
 // ============================================
 // ON THIS DAY
@@ -1096,39 +1372,6 @@ function animate() {
     earth.rotation.y += state.rotationSpeed;
     wire.rotation.y += state.rotationSpeed;
     atmosphere.rotation.y += state.rotationSpeed;
-  }
-  
-  // Update hover highlight position
-  if (state.hovered !== null && state.hovered < state.filtered.length) {
-    const w = state.filtered[state.hovered];
-    const props = w.properties || w;
-    const lat = parseFloat(props.lat) || parseFloat(props.latitude);
-    const lon = parseFloat(props.lon) || parseFloat(props.longitude);
-    if (!isNaN(lat) && !isNaN(lon)) {
-      const phi = (90 - lat) * Math.PI / 180;
-      const theta = (lon + 180) * Math.PI / 180;
-      hoverMesh.position.set(
-        1.02 * Math.sin(phi) * Math.cos(theta),
-        1.02 * Math.cos(phi),
-        1.02 * Math.sin(phi) * Math.sin(theta)
-      );
-    }
-  }
-  
-  // Update selection highlight position
-  if (state.selected) {
-    const props = state.selected.properties || state.selected;
-    const lat = parseFloat(props.lat) || parseFloat(props.latitude);
-    const lon = parseFloat(props.lon) || parseFloat(props.longitude);
-    if (!isNaN(lat) && !isNaN(lon)) {
-      const phi = (90 - lat) * Math.PI / 180;
-      const theta = (lon + 180) * Math.PI / 180;
-      selectMesh.position.set(
-        1.025 * Math.sin(phi) * Math.cos(theta),
-        1.025 * Math.cos(phi),
-        1.025 * Math.sin(phi) * Math.sin(theta)
-      );
-    }
   }
   
   // Slowly rotate stars
