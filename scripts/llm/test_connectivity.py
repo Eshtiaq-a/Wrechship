@@ -227,12 +227,13 @@ def test_openapi(base_url: str, key: Optional[str]) -> Dict[str, Any]:
                            latency_ms, http_status=200)
 
     paths = sorted(spec.get("paths", {}).keys()) if isinstance(spec, dict) else []
-    has_chat = "/chat/completions" in paths
+    has_chat = any(p.endswith("/chat/completions") for p in paths)
     text = raw.decode("utf-8", errors="replace")
     rf_declared = "response_format" in text
     json_object_mentioned = "json_object" in text
 
-    detail = (f"HTTP 200; {len(paths)} paths; /chat/completions present: "
+    detail = (f"HTTP 200; {len(paths)} paths; "
+              f"{{base}}/chat/completions present: "
               f"{has_chat}; response_format declared: {rf_declared}; "
               f"json_object mentioned: {json_object_mentioned}")
     if paths:
@@ -317,18 +318,21 @@ def test_models_list(base_url: str, key: Optional[str],
                            f"unexpected /models shape: {type(ids).__name__}",
                            latency_ms, via=_via())
 
-    openapi_text = ""
+    # If the schema was exposed, re-fetch it (cheap on localhost) and grep the
+    # raw text for the auto* alias names — they are router config, not
+    # necessarily /models rows.
+    openapi_raw = ""
     if openapi_result.get("extra", {}).get("http_status") == 200:
-        # cheap re-fetch is avoided: alias-in-openapi is checked from test 2's
-        # recorded booleans only if the spec body is still needed; refetch is
-        # cheap and local, but we prefer the recorded evidence when present.
-        openapi_text = json.dumps(openapi_result.get("extra", {}).get("paths", []))
+        _s, _h, _raw, _e = raw_request("GET", base_url + "/openapi.json",
+                                       timeout=10)
+        if not _e and _s == 200:
+            openapi_raw = _raw.decode("utf-8", errors="replace")
 
     alias_report: Dict[str, Dict[str, bool]] = {}
     for alias in AUTO_ALIASES:
         alias_report[alias] = {
             "in_models_list": alias in ids,
-            "in_openapi": (f'"{alias}"' in openapi_text),
+            "in_openapi": (f'"{alias}"' in openapi_raw),
         }
     in_models = [a for a, v in alias_report.items() if v["in_models_list"]]
     in_openapi = [a for a, v in alias_report.items() if v["in_openapi"]]
@@ -336,7 +340,8 @@ def test_models_list(base_url: str, key: Optional[str],
     detail = (f"HTTP 200 via {_via()}; {len(ids)} models; "
               f"auto aliases in models list: "
               f"{', '.join(in_models) if in_models else 'none'}; "
-              f"in openapi: {', '.join(in_openapi) if in_openapi else 'none'}. "
+              f"quoted in openapi schema: "
+              f"{', '.join(in_openapi) if in_openapi else 'none'}. "
               f"Router aliases need not appear in /models; acceptance of "
               f"'auto' is verified by chat_smoke (test 5).")
     return make_result("4. models_list", "pass", detail, latency_ms,
