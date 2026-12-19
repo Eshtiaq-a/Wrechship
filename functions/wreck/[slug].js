@@ -4,6 +4,8 @@
  * Server-renders full HTML matching the static wreck-template.html
  */
 
+import { securityHeaders } from '../_security-headers.js';
+
 // Category colors matching design-taste-frontend
 const CATEGORY_COLORS = {
   military: '#e8734a',
@@ -24,6 +26,39 @@ const CATEGORY_LABELS = {
   submersible: 'Submersible',
   other: 'Other',
 };
+
+// --- Output-escaping helpers (Phase 2 security remediation) ---------------
+// escHtml: for text content (element bodies, title, aria-label).
+const escHtml = (s) => String(s ?? '')
+  .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+  .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+// escAttr: aliases escHtml (it is already safe inside "…" and '…' attributes).
+const escAttr = escHtml;
+// escJsSingle: for string literals inside single-quoted JS (inline gtag).
+const escJsSingle = (s) => String(s ?? '')
+  .replace(/\\/g, '\\\\').replace(/'/g, "\\'")
+  .replace(/</g, '\\u003c').replace(/>/g, '\\u003e')
+  .replace(/[\u0000-\u001f]/g, (c) => '\\u' + c.charCodeAt(0).toString(16).padStart(4, '0'));
+// escJsonAttr: JSON for data-attributes='…' (single-quoted HTML attribute).
+const escJsonAttr = (obj) => escHtml(JSON.stringify(obj));
+
+// P6: scheme allowlist for external hrefs -- only http/https may be emitted.
+const isSafeHttpUrl = (u) => {
+  try { const p = new URL(String(u)); return p.protocol === 'https:' || p.protocol === 'http:'; }
+  catch { return false; }
+};
+
+// P8: derive the site base origin from the request URL; non-https origins
+// (e.g. local harness http origins) fall back to the production origin so
+// canonical URLs, og:url and social images stay correct in every environment.
+function siteBaseUrl(requestUrl) {
+  try {
+    const o = new URL(requestUrl).origin;
+    return o.startsWith('https://') ? o : 'https://wrechship.pages.dev';
+  } catch {
+    return 'https://wrechship.pages.dev';
+  }
+}
 
 function slugify(text) {
   if (!text) return 'unknown';
@@ -81,14 +116,14 @@ function hexToRgb(hex) {
   return `${r}, ${g}, ${b}`;
 }
 
-function generateSchemaOrg(wreck, slug, categoryColor) {
+function generateSchemaOrg(wreck, slug, categoryColor, base) {
   const name = wreck.name;
   const desc = wreck.desc || 'No detailed description available for this wreck.';
   const year = parseYear(wreck.date) || 'Unknown';
   const lat = wreck.lat;
   const lon = wreck.lon;
   const sea = wreck.sea || 'Unknown location';
-  const imageUrl = `https://wrechship.pages.dev/assets/social/wrecks/${slug}.png`;
+  const imageUrl = `${base}/assets/social/wrecks/${slug}.png`;
 
   return {
     '@context': 'https://schema.org',
@@ -105,7 +140,7 @@ function generateSchemaOrg(wreck, slug, categoryColor) {
         longitude: lon,
       },
     },
-    url: `https://wrechship.pages.dev/wreck/${slug}/`,
+    url: `${base}/wreck/${slug}/`,
     image: imageUrl,
     additionalType: 'MaritimeDisaster',
   };
@@ -117,7 +152,7 @@ async function findExternalLinks(wreck) {
   const srcArr = Array.isArray(src) ? src : [src];
 
   for (const url of srcArr) {
-    if (typeof url === 'string' && url.startsWith('http')) {
+    if (typeof url === 'string' && isSafeHttpUrl(url)) {
       links.push({
         url,
         title: 'Source',
@@ -128,7 +163,7 @@ async function findExternalLinks(wreck) {
 
   const name = wreck.name;
   if (name && !links.some(l => l.url.includes('wikipedia'))) {
-    const wikiUrl = `https://en.wikipedia.org/wiki/${name.replace(/ /g, '_')}`;
+    const wikiUrl = `https://en.wikipedia.org/wiki/${name.replace(/ /g, '_').replace(/"/g, '%22')}`;
     links.push({
       url: wikiUrl,
       title: 'Wikipedia',
@@ -152,7 +187,7 @@ function getPrimaryWebsite(wreck) {
   const srcArr = Array.isArray(src) ? src : [src];
 
   for (const url of srcArr) {
-    if (typeof url === 'string' && url.startsWith('http')) {
+    if (typeof url === 'string' && isSafeHttpUrl(url)) {
       const domain = url.split('/')[2] || url;
       return {
         url,
@@ -165,7 +200,7 @@ function getPrimaryWebsite(wreck) {
 
   const name = wreck.name;
   if (name) {
-    const wikiUrl = `https://en.wikipedia.org/wiki/${name.replace(/ /g, '_')}`;
+    const wikiUrl = `https://en.wikipedia.org/wiki/${name.replace(/ /g, '_').replace(/"/g, '%22')}`;
     return {
       url: wikiUrl,
       title: 'Wikipedia',
@@ -229,14 +264,14 @@ function generateSourcesHtml(sources, wreckName) {
   for (const source of sources) {
     html += `
         <article class="card card--row card--open span-6">
-          <h3>${source.title}</h3>
+          <h3>${escHtml(source.title)}</h3>
           <p>Primary historical account with complete incident details, vessel specifications, and historical context.</p>
           <div class="panel">
-            <a href="${source.url}" target="_blank" rel="noopener noreferrer" class="source-link" data-track-event="click_source_link" data-attributes='{"source": "${source.domain}", "wreck": "${wreckName}"'>
+            <a href="${escAttr(source.url)}" target="_blank" rel="noopener noreferrer" class="source-link" data-track-event="click_source_link" data-attributes='${escJsonAttr({ source: source.domain, wreck: wreckName })}'>
               <div class="ui ui-panel ui-win" data-ui="window" style="height: 100%;">
                 <div class="ui-win__bar">
                   <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                  <span class="ui-win__crumb"><svg class="ui-brand" aria-hidden="true" fill="currentColor" viewBox="0 0 256 195"><g><path d="M118.249172,51.2326115 L118.249172,194.005605 L0,194.005605 L118.249172,51.2326115 Z M118.249172,2.84217094e-14 C118.249172,32.6440764 91.7686624,59.124586 59.124586,59.124586 C26.4805096,59.124586 0,32.6440764 0,2.84217094e-14 L118.249172,2.84217094e-14 Z M137.750828,194.005605 C137.750828,161.328917 164.198726,134.881019 196.875414,134.881019 C229.552102,134.881019 256,161.361529 256,194.005605 L137.750828,194.005605 Z M137.750828,142.740382 L137.750828,0 L256,0 L137.750828,142.740382 Z" fill="currentColor"></path></g></svg>${source.domain} <i>/</i> <b>${source.title}</b></span>
+                  <span class="ui-win__crumb"><svg class="ui-brand" aria-hidden="true" fill="currentColor" viewBox="0 0 256 195"><g><path d="M118.249172,51.2326115 L118.249172,194.005605 L0,194.005605 L118.249172,51.2326115 Z M118.249172,2.84217094e-14 C118.249172,32.6440764 91.7686624,59.124586 59.124586,59.124586 C26.4805096,59.124586 0,32.6440764 0,2.84217094e-14 L118.249172,2.84217094e-14 Z M137.750828,194.005605 C137.750828,161.328917 164.198726,134.881019 196.875414,134.881019 C229.552102,134.881019 256,161.361529 256,194.005605 L137.750828,194.005605 Z M137.750828,142.740382 L137.750828,0 L256,0 L137.750828,142.740382 Z" fill="currentColor"></path></g></svg>${escHtml(source.domain)} <i>/</i> <b>${escHtml(source.title)}</b></span>
                 </div>
                 <div class="ui-win__body">
                   <div class="ui-win__main">
@@ -271,9 +306,9 @@ function generateNewsHtml(newsItems, wreckName, wreckColor) {
         <article class="card card--row card--open span-4 news-card" data-type="${item.type}">
           <div class="news-badge" style="background: ${badgeBg}; color: ${badgeColor};">${item.type.charAt(0).toUpperCase() + item.type.slice(1)}</div>
           <time class="news-date" datetime="${item.date}">${item.date}</time>
-          <h3 class="news-title">${item.title}</h3>
-          <p class="news-summary">${item.summary}</p>
-          <a href="#" class="news-link" data-track-event="click_news_link" data-attributes='{"news_type": "${item.type}", "wreck": "${wreckName}"'>Read more <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12l6-6 6 6"/></svg></a>
+          <h3 class="news-title">${escHtml(item.title)}</h3>
+          <p class="news-summary">${escHtml(item.summary)}</p>
+          <a href="#" class="news-link" data-track-event="click_news_link" data-attributes='${escJsonAttr({ news_type: item.type, wreck: wreckName })}'>Read more <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12l6-6 6 6"/></svg></a>
         </article>`;
   }
   return html;
@@ -287,10 +322,10 @@ function generateRelatedHtml(related) {
   for (const rel of related) {
     const [relSlug, relName] = rel;
     html += `
-        <a href="/wreck/${relSlug}/" class="card card--row card--open span-6 related-wreck" style="border-left: 4px solid var(--wreck-color);" data-track-event="click_related_wreck" data-attributes='{"related_wreck": "${relName}"'>
+        <a href="/wreck/${relSlug}/" class="card card--row card--open span-6 related-wreck" style="border-left: 4px solid var(--wreck-color);" data-track-event="click_related_wreck" data-attributes='${escJsonAttr({ related_wreck: relName })}'>
           <div class="related-color" style="background: var(--wreck-color);"></div>
           <div class="related-info">
-            <span class="related-name">${relName}</span>
+            <span class="related-name">${escHtml(relName)}</span>
             <span class="related-meta">Related incident</span>
           </div>
         </a>`;
@@ -298,9 +333,9 @@ function generateRelatedHtml(related) {
   return html;
 }
 
-function getWreckImageUrl(wreck) {
+function getWreckImageUrl(wreck, base) {
   const slug = wreck.slug || slugify(wreck.name);
-  return `https://wrechship.pages.dev/assets/social/wrecks/${slug}.png`;
+  return `${base}/assets/social/wrecks/${slug}.png`;
 }
 
 function getWreckImagePath(wreck) {
@@ -311,7 +346,13 @@ function getWreckImagePath(wreck) {
 export async function onRequestGet({ params, env, request }) {
   const rawSlug = params.slug || '';
   // Normalize slug: remove trailing slash, decode URL encoding
-  const slug = decodeURIComponent(rawSlug).replace(/\/+$/, '').toLowerCase();
+  // P2: malformed % sequences must fall through to the natural 404, never throw.
+  let slug;
+  try {
+    slug = decodeURIComponent(rawSlug).replace(/\/+$/, '').toLowerCase();
+  } catch {
+    slug = String(rawSlug).replace(/\/+$/, '').toLowerCase();
+  }
 
   // Fetch index to find shard
   const indexUrl = new URL('/data/shards/index.json', request.url);
@@ -378,6 +419,7 @@ export async function onRequestGet({ params, env, request }) {
       'content-type': 'text/html;charset=UTF-8',
       'cache-control': 'public, max-age=0, must-revalidate; s-maxage=86400',
       'x-rendered-by': 'wreckship-function',
+      ...securityHeaders(),
     },
   });
 }
@@ -409,11 +451,13 @@ function notFoundResponse(request) {
       'content-type': 'text/html;charset=UTF-8',
       'cache-control': 'public, max-age=0, must-revalidate; s-maxage=86400',
       'x-rendered-by': 'wreckship-function',
+      ...securityHeaders(),
     },
   });
 }
 
 async function renderWreckPage(wreck, slug, requestUrl) {
+  const base = siteBaseUrl(requestUrl);
   const name = wreck.name;
   const date = wreck.date;
   const lat = wreck.lat;
@@ -453,12 +497,12 @@ async function renderWreckPage(wreck, slug, requestUrl) {
   const sources = await findExternalLinks(wreck);
   const primaryWebsite = getPrimaryWebsite(wreck);
   const newsItems = generateNewsSection(wreck);
-  const imageUrl = getWreckImageUrl(wreck);
+  const imageUrl = getWreckImageUrl(wreck, base);
   const imagePath = getWreckImagePath(wreck);
 
-  const canonicalUrl = `https://wrechship.pages.dev/wreck/${slug}/`;
+  const canonicalUrl = `${base}/wreck/${slug}/`;
   const description = `Explore the ${name} shipwreck (${year}). Details: ${deathsDisplay} casualties, location: ${coordsDisplay}, ${sea}. Interactive map, sources, news, and data exports.`;
-  const schema = generateSchemaOrg(wreck, slug, categoryColor);
+  const schema = generateSchemaOrg(wreck, slug, categoryColor, base);
 
   // Build sources HTML
   const sourcesHtml = generateSourcesHtml(sources, name);
@@ -481,7 +525,7 @@ async function renderWreckPage(wreck, slug, requestUrl) {
       </div>
       <div class="grid fill">
         <div class="span-12">
-          <a href="${primaryWebsite.url}" target="_blank" rel="noopener noreferrer" class="wreck-website-link" data-track-event="click_primary_website" data-attributes='{"source": "${primaryWebsite.domain}", "wreck": "${name}"'>
+          <a href="${escAttr(primaryWebsite.url)}" target="_blank" rel="noopener noreferrer" class="wreck-website-link" data-track-event="click_primary_website" data-attributes='${escJsonAttr({ source: primaryWebsite.domain, wreck: name })}'>
             <div class="card card--row card--open" style="--p-h: 100px; display: flex; align-items: center; gap: 24px;">
               <div class="website-icon" style="width: 48px; height: 48px; border-radius: var(--r-md); background: var(--wreck-color); display: flex; align-items: center; justify-content: center;">
                 <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="var(--p-accent-ink)" stroke-width="2">
@@ -491,8 +535,8 @@ async function renderWreckPage(wreck, slug, requestUrl) {
                 </svg>
               </div>
               <div class="website-info">
-                <span class="website-title">${primaryWebsite.title} — ${name}</span>
-                <span class="website-domain">${primaryWebsite.domain}</span>
+                <span class="website-title">${escHtml(primaryWebsite.title)} — ${escHtml(name)}</span>
+                <span class="website-domain">${escHtml(primaryWebsite.domain)}</span>
               </div>
               <span class="website-external" aria-hidden="true">
                 <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
@@ -519,7 +563,7 @@ async function renderWreckPage(wreck, slug, requestUrl) {
       </div>
       <div class="grid fill">
         <div class="span-12">
-          <a href="${canonicalUrl}" class="wreck-own-link" data-track-event="click_own_page" data-attributes='{"wreck": "${name}"'>
+          <a href="${canonicalUrl}" class="wreck-own-link" data-track-event="click_own_page" data-attributes='${escJsonAttr({ wreck: name })}'>
             <div class="card card--row card--open" style="--p-h: 100px; display: flex; align-items: center; gap: 24px; border-left: 4px solid var(--wreck-color);">
               <div class="website-icon" style="width: 48px; height: 48px; border-radius: var(--r-md); background: var(--wreck-color); display: flex; align-items: center; justify-content: center;">
                 <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="var(--p-accent-ink)" stroke-width="2">
@@ -529,7 +573,7 @@ async function renderWreckPage(wreck, slug, requestUrl) {
                 </svg>
               </div>
               <div class="website-info">
-                <span class="website-title">Wreckship — ${name} Detail Page</span>
+                <span class="website-title">Wreckship — ${escHtml(name)} Detail Page</span>
                 <span class="website-domain">wrechship.pages.dev/wreck/${slug}/</span>
               </div>
               <span class="website-external" aria-hidden="true">
@@ -561,28 +605,28 @@ page-kind: wreck-detail
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>${name} — Shipwreck Details | Wreckship</title>
-<meta name="description" content="${description}">
+<title>${escHtml(name)} — Shipwreck Details | Wreckship</title>
+<meta name="description" content="${escAttr(description)}">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Wreckship">
 <meta property="og:locale" content="en_US">
 <meta property="og:url" content="${canonicalUrl}">
-<meta property="og:title" content="${name} — Shipwreck Details | Wreckship">
-<meta property="og:description" content="${description}">
+<meta property="og:title" content="${escAttr(name)} — Shipwreck Details | Wreckship">
+<meta property="og:description" content="${escAttr(description)}">
 <meta property="og:image" content="${imageUrl}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="${name} shipwreck location and details">
+<meta property="og:image:alt" content="${escAttr(name)} shipwreck location and details">
 <meta property="article:published_time" content="${year}-01-01T00:00:00Z">
 <meta property="article:modified_time" content="2026-12-17T00:00:00Z">
 <meta property="article:section" content="Maritime Disasters">
 <meta property="article:tag" content="${categoryLabel}">
 <meta property="article:tag" content="${year}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="${name} — Shipwreck Details">
-<meta name="twitter:description" content="${description}">
+<meta name="twitter:title" content="${escAttr(name)} — Shipwreck Details">
+<meta name="twitter:description" content="${escAttr(description)}">
 <meta name="twitter:image" content="${imageUrl}">
-<meta name="twitter:image:alt" content="${name} shipwreck">
+<meta name="twitter:image:alt" content="${escAttr(name)} shipwreck">
 
 <!-- Schema.org JSON-LD -->
 <script type="application/ld+json">
@@ -697,7 +741,7 @@ ${schemaJson}
   <section class="hero hero--photo wreck-hero" data-enter aria-labelledby="wreck-h" data-moment="cursor-spotlight" data-moment-opts='{"radius": 0.35}'>
     <div class="wrap">
       <div class="wreck-hero__media">
-        <img src="${imagePath}" alt="${name} shipwreck location map" loading="eager" fetchpriority="high">
+        <img src="${imagePath}" alt="${escAttr(name)} shipwreck location map" loading="eager" fetchpriority="high">
         <div class="wreck-hero__overlay"></div>
         <div class="wreck-hero__badge">
           <span class="pill pill--initial" style="--pill-bg: var(--wreck-color); --pill-ink: var(--p-accent-ink);">${categoryLabel}</span>
@@ -713,8 +757,8 @@ ${schemaJson}
       <div class="wreck-hero__content">
         <div class="wreck-hero__c">
           <a class="pill" href="/#proof"><span>5,566 wrecks documented</span><span class="muted">1742–2024</span></a>
-          <h1 id="wreck-h" aria-label="${name} — Shipwreck Details"><span class="ly-mark" aria-hidden="true" style="--mark-color: var(--wreck-color);"></span> ${name}</h1>
-          <p class="wreck-hero__lead" style="color: var(--p-ink);">${desc}</p>
+          <h1 id="wreck-h" aria-label="${escAttr(name)} — Shipwreck Details"><span class="ly-mark" aria-hidden="true" style="--mark-color: var(--wreck-color);"></span> ${escHtml(name)}</h1>
+          <p class="wreck-hero__lead" style="color: var(--p-ink);">${escHtml(desc)}</p>
           <div class="btn-row" style="margin-top: 24px;">
             <a class="btn btn--primary" href="/globe/?wreck=${slug}">Explore on globe</a>
             <a class="btn btn--secondary" href="#exports">Export data</a>
@@ -758,7 +802,7 @@ ${schemaJson}
       </div>
       <div class="wreck-description" style="margin-top: 32px;">
         <h3>What happened</h3>
-        <p>${desc}</p>
+        <p>${escHtml(desc)}</p>
       </div>
     </div>
   </section>
@@ -810,28 +854,28 @@ ${relatedHtml}
         <h2 id="exports-h">Export data</h2>
       </div>
       <div class="grid">
-        <a href="/api/wreck/${slug}.json" class="card card--row card--open span-3 export-btn" data-track-event="click_export" data-attributes='{"format": "json"}'>
+        <a href="/api/wreck/${slug}.json" class="card card--row card--open span-3 export-btn" data-track-event="click_export" data-attributes='${escJsonAttr({ format: 'json' })}'>
           <div class="ui-avatar" data-tone="1" style="width: 40px; height: 40px;">J</div>
           <div>
             <span class="t-card">JSON</span>
             <span class="t-small muted">GeoJSON FeatureCollection</span>
           </div>
         </a>
-        <a href="/api/wreck/${slug}.csv" class="card card--row card--open span-3 export-btn" data-track-event="click_export" data-attributes='{"format": "csv"}'>
+        <a href="/api/wreck/${slug}.csv" class="card card--row card--open span-3 export-btn" data-track-event="click_export" data-attributes='${escJsonAttr({ format: 'csv' })}'>
           <div class="ui-avatar" data-tone="2" style="width: 40px; height: 40px;">C</div>
           <div>
             <span class="t-card">CSV</span>
             <span class="t-small muted">Flat table, all fields</span>
           </div>
         </a>
-        <a href="/api/wreck/${slug}.kml" class="card card--row card--open span-3 export-btn" data-track-event="click_export" data-attributes='{"format": "kml"}'>
+        <a href="/api/wreck/${slug}.kml" class="card card--row card--open span-3 export-btn" data-track-event="click_export" data-attributes='${escJsonAttr({ format: 'kml' })}'>
           <div class="ui-avatar" data-tone="3" style="width: 40px; height: 40px;">K</div>
           <div>
             <span class="t-card">KML</span>
             <span class="t-small muted">For Google Earth</span>
           </div>
         </a>
-        <a href="/api/wreck/${slug}.gpx" class="card card--row card--open span-3 export-btn" data-track-event="click_export" data-attributes='{"format": "gpx"}'>
+        <a href="/api/wreck/${slug}.gpx" class="card card--row card--open span-3 export-btn" data-track-event="click_export" data-attributes='${escJsonAttr({ format: 'gpx' })}'>
           <div class="ui-avatar" data-tone="4" style="width: 40px; height: 40px;">G</div>
           <div>
             <span class="t-card">GPX</span>
@@ -903,11 +947,11 @@ ${relatedHtml}
   document.addEventListener('DOMContentLoaded', function() {
     if (window.gtag) {
       gtag('event', 'view_wreck_page', {
-        'wreck_name': '${name}',
-        'wreck_year': '${year}',
-        'wreck_category': '${cls}',
-        'casualty_count': '${deathsDisplay}',
-        'coordinates': '${latFmt}°${latDir}, ${lonFmt}°${lonDir}'
+        'wreck_name': '${escJsSingle(name)}',
+        'wreck_year': '${escJsSingle(String(year))}',
+        'wreck_category': '${escJsSingle(cls)}',
+        'casualty_count': '${escJsSingle(deathsDisplay)}',
+        'coordinates': '${escJsSingle(coordsDisplay)}'
       });
     }
   });

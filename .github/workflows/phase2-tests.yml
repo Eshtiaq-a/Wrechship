@@ -1,0 +1,162 @@
+name: Phase 2 security & data-quality tests
+
+# Phase 2 CI gate: exercises the real build artifacts (same prep as deploy.yml)
+# plus the new security and data-quality tooling. Runs on phase2/** branches,
+# PRs against the branch, and manual dispatch.
+#
+# NOTE: some steps reference scripts landing during Phase 2 (scripts/quality_score.py,
+# scripts/enrich_pilot.py, security checks in tests/render_harness.mjs). Until those
+# patches land, this workflow is expected to be red — that is intentional and the
+# failures should NOT be suppressed (no continue-on-error anywhere below).
+#
+# FreeLLMAPI is localhost-only (127.0.0.1:31415); GitHub runners cannot reach it and
+# the API key must never be consumed by CI. Live connectivity is validated locally
+# per docs/wreckship-improvement/PHASE2D_FREELLMAPI_CONNECTIVITY.md — hence there is
+# deliberately NO scripts/llm/test_connectivity.py step here.
+
+on:
+  push:
+    branches:
+      - 'phase2/**'
+  workflow_dispatch:
+  pull_request:
+    types: [opened, synchronize]
+
+permissions:
+  contents: read
+
+jobs:
+  phase2-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      # package-lock.json is committed in this repo, so npm ci is correct.
+      - name: Install dependencies
+        run: npm ci
+
+      # ---- build the same artifacts deploy.yml builds, so tests run against
+      # ---- the real dist/ output -------------------------------------------
+
+      - name: Build static site (npm run build)
+        run: npm run build
+
+      - name: Generate JSON shards for dynamic wreck renderer
+        run: python3 scripts/generate_shards.py
+
+      - name: Generate sitemaps + robots.txt
+        run: python3 scripts/generate_sitemaps.py --dist-only
+
+      # ---- data pipeline ------------------------------------------------------
+
+      - name: Pipeline tests (expect 82 OK)
+        run: python3 tests/pipeline_tests.py
+
+      - name: Step 1 full gates
+        run: python3 tests/verify_step1.py
+
+      - name: Deterministic quality score (expect 20930 records)
+        run: |
+          python3 scripts/quality_score.py
+          # Parse guard: the catalogue baked into dist/ must still hold exactly
+          # 20930 records (same invariant deploy.yml asserts on the shard index).
+          python3 -c "
+          import json
+          with open('dist/data/shards/index.json') as f:
+              idx = json.load(f)
+          assert idx.get('total') == 20930, f\"total={idx.get('total')}\"
+          assert len(idx.get('slugs', {})) == 20930, f\"slugs={len(idx.get('slugs', {}))}\"
+          print('quality-score parse guard OK:', idx['total'], 'records')
+          "
+
+      - name: Enrich pilot offline dry-run (no network, no secrets)
+        run: python3 scripts/enrich_pilot.py --dry-run
+
+      # ---- renderer security suite --------------------------------------------
+      # tests/render_harness.mjs --security writes a JSON summary to stdout and
+      # exits 0 even when assertions fail, so a separate step interprets it.
+
+      - name: Render harness security suite
+        run: |
+          node tests/render_harness.mjs titanic,obrien,janga-siev-221,steuben --security > /tmp/security_summary.json
+          echo "security summary written: $(wc -c < /tmp/security_summary.json) bytes"
+
+      - name: Evaluate security gate
+        run: |
+          python3 - <<'PY'
+          import json
+          import sys
+
+          with open('/tmp/security_summary.json') as fh:
+              s = json.load(fh)
+
+          failures = []
+
+          if s.get('harness_ok') is False:
+              failures.append(f"harness fatal: {s.get('fatal')}")
+
+          sec = s.get('security')
+          if not isinstance(sec, dict) or not sec:
+              failures.append('security section missing from harness summary')
+          else:
+              if sec.get('error'):
+                  failures.append(f"security suite error: {sec['error']}")
+
+              # 1. Raw malformed slugs: must 404, never throw (URIError must not leak).
+              for entry in sec.get('raw_slugs', []):
+                  slug = entry.get('slug')
+                  for kind in ('renderer', 'api'):
+                      probe = entry.get(kind)
+                      if not isinstance(probe, dict):
+                          failures.append(f"raw slug {slug!r} ({kind}): probe missing")
+                          continue
+                      if probe.get('skipped'):
+                          failures.append(f"raw slug {slug!r} ({kind}): probe skipped ({probe.get('skipped')})")
+                          continue
+                      if probe.get('urierror_leaks'):
+                          failures.append(f"URIError leak on raw slug {slug!r} ({kind}): {probe.get('error')}")
+                      if probe.get('status') != 404:
+                          failures.append(
+                              f"raw slug {slug!r} ({kind}) returned status {probe.get('status')}, expected 404"
+                          )
+
+              # 2. Quote-bearing records: data-attributes JSON + inline gtag script must hold up.
+              for rec in sec.get('quote_records', []):
+                  slug = rec.get('slug')
+                  if rec.get('error'):
+                      failures.append(f"quote record {slug!r} errored: {rec.get('error')}")
+                      continue
+                  checks = rec.get('checks') or {}
+                  if checks.get('data_attributes_json_ok') is not True:
+                      da = checks.get('data_attributes') or {}
+                      failures.append(
+                          f"data_attributes_json_ok is false for {slug!r} "
+                          f"(failures={da.get('failures')}, first_error={da.get('first_error')})"
+                      )
+                  if checks.get('gtag_parses') is not True:
+                      gtag = checks.get('gtag') or {}
+                      failures.append(
+                          f"gtag_parses is false for {slug!r} "
+                          f"(parses={gtag.get('parses')}, error={gtag.get('error')})"
+                      )
+
+          if failures:
+              print('SECURITY GATE FAILED:')
+              for line in failures:
+                  print(' -', line)
+              sys.exit(1)
+
+          print('SECURITY GATE PASSED')
+          PY

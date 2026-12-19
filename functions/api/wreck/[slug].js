@@ -4,6 +4,19 @@
  * Returns GeoJSON Feature for the wreck
  */
 
+import { securityHeaders } from '../../_security-headers.js';
+
+// Base URL from request origin (Workers runtime has no process.env);
+// non-https origins fall back to the production pages.dev host.
+function siteBaseUrl(requestUrl) {
+  try {
+    const o = new URL(requestUrl).origin;
+    return o.startsWith('https://') ? o : 'https://wrechship.pages.dev';
+  } catch {
+    return 'https://wrechship.pages.dev';
+  }
+}
+
 const CATEGORY_COLORS = {
   military: '#e8734a',
   ferry: '#2dd4bf',
@@ -41,7 +54,14 @@ function parseYear(dateStr) {
 export async function onRequestGet({ params, env, request }) {
   const rawSlug = params.slug || '';
   // Handle .json/.csv/.kml/.gpx suffixes and trailing slashes
-  const slug = decodeURIComponent(rawSlug).replace(/\.(json|csv|kml|gpx)$/i, '').replace(/\/+$/, '').toLowerCase();
+  let slug;
+  try {
+    slug = decodeURIComponent(rawSlug).replace(/\.(json|csv|kml|gpx)$/i, '').replace(/\/+$/, '').toLowerCase();
+  } catch {
+    // Malformed % sequence (URIError): use the raw slug (same suffix strip,
+    // slash strip and lowercase) so the natural 404 path runs instead of 500.
+    slug = String(rawSlug).replace(/\.(json|csv|kml|gpx)$/i, '').replace(/\/+$/, '').toLowerCase();
+  }
 
   // Fetch index to find shard
   const indexUrl = new URL('/data/shards/index.json', request.url);
@@ -115,8 +135,8 @@ export async function onRequestGet({ params, env, request }) {
   const categoryColor = CATEGORY_COLORS[cls] || CATEGORY_COLORS.other;
   const categoryLabel = CATEGORY_LABELS[cls] || CATEGORY_LABELS.other;
   const year = parseYear(date) || 'Unknown';
-  const canonicalUrl = `https://wrechship.pages.dev/wreck/${slug}/`;
-  const imageUrl = `https://wrechship.pages.dev/assets/social/wrecks/${slug}.png`;
+  const canonicalUrl = `${siteBaseUrl(request.url)}/wreck/${lookupSlug}/`;
+  const imageUrl = `${siteBaseUrl(request.url)}/assets/social/wrecks/${lookupSlug}.png`;
 
   const feature = {
     type: 'Feature',
@@ -126,7 +146,7 @@ export async function onRequestGet({ params, env, request }) {
     },
     properties: {
       name,
-      slug,
+      slug: lookupSlug,
       date,
       year,
       category: cls,
@@ -143,7 +163,7 @@ export async function onRequestGet({ params, env, request }) {
   };
 
   // Format negotiated by extension: .json (default) | .csv | .kml | .gpx
-  const fmt = (decodeURIComponent(params.slug || '').match(/\.(json|csv|kml|gpx)$/i) || [])[1]?.toLowerCase() || 'json';
+  const fmt = (String(rawSlug).match(/\.(json|csv|kml|gpx)$/i) || [])[1]?.toLowerCase() || 'json';
 
   if (fmt === 'csv') {
     const esc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
@@ -156,6 +176,7 @@ export async function onRequestGet({ params, env, request }) {
         'access-control-allow-origin': '*',
         'cache-control': 'public, max-age=3600, s-maxage=86400',
         'x-rendered-by': 'wreckship-function',
+        ...securityHeaders(),
       },
     });
   }
@@ -180,6 +201,7 @@ export async function onRequestGet({ params, env, request }) {
         'access-control-allow-origin': '*',
         'cache-control': 'public, max-age=3600, s-maxage=86400',
         'x-rendered-by': 'wreckship-function',
+        ...securityHeaders(),
       },
     });
   }
@@ -201,6 +223,7 @@ export async function onRequestGet({ params, env, request }) {
         'access-control-allow-origin': '*',
         'cache-control': 'public, max-age=3600, s-maxage=86400',
         'x-rendered-by': 'wreckship-function',
+        ...securityHeaders(),
       },
     });
   }
@@ -216,6 +239,7 @@ function jsonResponse(data, status) {
       'access-control-allow-origin': '*',
       'cache-control': 'public, max-age=3600, s-maxage=86400',
       'x-rendered-by': 'wreckship-function',
+      ...securityHeaders(),
     },
   });
 }
