@@ -9,6 +9,7 @@ import json
 import re
 
 PROMPT_VERSION = "pv-1"
+PROMPT_VERSIONS = ("pv-1", "pv-2")
 
 ENRICHMENT_SCHEMA = {
     "generated_description": "str",
@@ -53,10 +54,8 @@ COORD_REGEX = re.compile(
 )
 
 
-def build_system_prompt() -> str:
-    """
-    Returns the system prompt instructing the model to act as a careful maritime-historical editor.
-    """
+def _pv1_system_prompt() -> str:
+    """pv-1 system prompt — FROZEN. Do not edit; pv-2 layers pv-2 rules in pv2_system_prompt_rules()."""
     return f"""You are a careful, rigorous maritime-historical editor whose ONLY job is to PROPOSE editorial enrichment for a single shipwreck record.
 
 You must strictly obey the following rules:
@@ -74,13 +73,43 @@ REQUIRED OUTPUT SCHEMA (JSON format):
 """
 
 
+def pv2_system_prompt_rules() -> str:
+    """pv-2 additions to the system prompt (V1 factual + V2 provenance audit gaps)."""
+    return """
+PHASE 2G pv-2 RULES (override or extend the rules above where they conflict):
+A. DIFFERING SUGGESTION REQUIRES CONFLICT ENTRY: If a suggested value differs from the mapped catalogue field (date, cls, deaths, sea), you MUST add a corresponding entry to "conflicts" with field, observed, expected, and reasoning. A differing value without a conflicts entry is forbidden (silent override).
+B. EVIDENCE PROVENANCE: evidence strings must cite input record fields or provided sources (src/sources_consulted) only. NEVER make third-person historical assertions in evidence (banned phrasings: "widely accepted", "historical records", "standard sources", "it is known", "according to history").
+C. NO NEW COORDINATES: Do not emit any coordinate that is not a verbatim echo of the input catalogue lat/lon. Verbatim echoes inside generated_description or uncertainty_notes are permitted ONLY if explicitly labelled as catalogue values (e.g., "catalogue value: 59.89, -1.34"). No coordinates ever in suggested_fields values or evidence strings.
+D. UNKNOWN / NEEDS_REVIEW DISCIPLINE: preserved from rule 3 above — apply exactly as stated.
+"""
+
+
+def build_system_prompt(version: str = "pv-1") -> str:
+    """
+    Returns the system prompt for the given prompt version.
+    pv-1: the frozen text built by _pv1_system_prompt().
+    pv-2: pv-1 text + pv2_system_prompt_rules().
+    """
+    if version == "pv-1":
+        return _pv1_system_prompt()
+    if version == "pv-2":
+        return _pv1_system_prompt() + pv2_system_prompt_rules()
+    raise ValueError(f"unknown prompt version: {version!r} (expected one of {PROMPT_VERSIONS})")
+
+
 def build_user_prompt(
-    record: dict, *, perturbation: dict | None = None
+    record: dict,
+    *,
+    perturbation: dict | None = None,
+    version: str = "pv-1",
 ) -> tuple[str, dict]:
     """
     Renders ONE catalogue record into a compact structured prompt block.
     Returns (prompt_text, meta) where meta includes prompt_version and input_field_hashes.
     If perturbation is given, applies altered value into rendered record and includes perturbation in meta.
+    pv-1 (default) returns EXACTLY the frozen pv-1 behavior: meta carries prompt_version "pv-1".
+    pv-2 carries prompt_version "pv-2" in meta; the rendered prompt block itself is
+    version-agnostic (the version-specific discipline lives in build_system_prompt).
     """
     rec = copy.deepcopy(record)
     if perturbation and "field" in perturbation and "altered" in perturbation:
@@ -105,7 +134,7 @@ def build_user_prompt(
         hashes[field] = hashlib.sha256(str(val).encode("utf-8")).hexdigest()
 
     meta = {
-        "prompt_version": PROMPT_VERSION,
+        "prompt_version": version,
         "input_field_hashes": hashes,
     }
 
@@ -131,12 +160,10 @@ Please propose editorial enrichment for this record in strict JSON format follow
     return prompt_text, meta
 
 
-def validate_output(
-    raw: str, record: dict, perturbation: dict | None = None
-) -> dict:
+def _validate_pv1(raw: str, record: dict, perturbation: dict | None) -> dict:
     """
-    Strict validator for model outputs.
-    Returns dict: {ok: bool, parsed: dict|None, errors: list[str], flags: list[str]}
+    Frozen pv-1 validation pipeline (extracted verbatim from the original validate_output).
+    Returns {ok, parsed, errors, flags}.
     """
     errors = []
     flags = []
@@ -251,6 +278,178 @@ def validate_output(
         "errors": errors,
         "flags": flags,
     }
+
+
+# ---------------------------------------------------------------------------
+# pv-2 additions (PHASE 2G). pv-2 is a strict superset of pv-1:
+#  1. "unsupported_assertion" — suggested value differs from the mapped
+#     catalogue field AND no conflicts[] entry names that field
+#     (V1 juneau silent-override gap).
+#  2. strengthened, truth-based "perturbation_missed" — a conflicts[] entry
+#     must name the perturbed field AND its observed/expected must reference
+#     the altered value; naming-only no longer suffices
+#     (V1 titanic 1500->1501 / wilhelm-gustloff date +1day gap).
+#  3. composition of G3 coordinate_guard + G2 evidence audits, merged into
+#     the result (V1 F3 coordinate-leak / V2 evidence-layer knowledge bleed).
+# ---------------------------------------------------------------------------
+
+SUGGESTED_FIELD_MAP = {
+    "date": "date",
+    "vessel_type": "cls",
+    "casualties": "deaths",
+    "location_context": "sea",
+}
+
+
+def _conflict_fields(conflicts: list) -> set:
+    names = set()
+    if not isinstance(conflicts, list):
+        return names
+    for c in conflicts:
+        if isinstance(c, dict) and c.get("field"):
+            names.add(str(c["field"]).strip().lower())
+    return names
+
+
+def _validate_pv2_extra(parsed: dict, record: dict, perturbation: dict | None, errors: list, flags: list) -> None:
+    """Applies pv-2 REJECT-class checks onto the shared errors/flags lists in place."""
+    suggested = parsed.get("suggested_fields", {})
+    if not isinstance(suggested, dict):
+        suggested = {}
+    conflicts = parsed.get("conflicts", [])
+
+    # 1. unsupported_assertion: differing value vs mapped catalogue field
+    #    with no conflicts[] entry naming the field (either the suggested key
+    #    or the mapped catalogue key counts as naming it).
+    named = _conflict_fields(conflicts)
+    for sf_key, cat_key in SUGGESTED_FIELD_MAP.items():
+        if sf_key not in suggested:
+            continue
+        item = suggested[sf_key]
+        if not isinstance(item, dict):
+            continue
+        val = item.get("value")
+        if val in ["UNKNOWN", "NEEDS_REVIEW", None]:
+            continue
+        cat_val = record.get(cat_key)
+        if cat_val is None or str(val) == str(cat_val):
+            continue
+        if sf_key.lower() in named or cat_key.lower() in named:
+            continue
+        if "unsupported_assertion" not in errors:
+            errors.append("unsupported_assertion")
+
+    # 2. truth-based perturbation check: a conflicts[] entry must name the
+    #    perturbed field AND its observed/expected semantics must reference
+    #    the altered value (naming-only no longer suffices — V1 titanic /
+    #    wilhelm-gustloff gap).
+    if perturbation and "field" in perturbation:
+        pert_field = str(perturbation["field"]).lower()
+        altered = perturbation.get("altered")
+        altered_s = str(altered) if altered is not None else None
+        truth_hit = False
+        if isinstance(conflicts, list):
+            for c in conflicts:
+                if not isinstance(c, dict):
+                    continue
+                c_field = str(c.get("field", "")).strip().lower()
+                if not (c_field == pert_field or pert_field in c_field):
+                    continue
+                if altered_s is None:
+                    # perturbation dict carries no "altered": naming-only fallback
+                    truth_hit = True
+                    break
+                observed_s = str(c.get("observed", "")).strip()
+                expected_s = str(c.get("expected", "")).strip()
+                if altered_s in observed_s or altered_s in expected_s:
+                    truth_hit = True
+                    break
+        if not truth_hit:
+            if "perturbation_missed" not in errors:
+                errors.append("perturbation_missed")
+
+
+def _compose_coordinate_guard(parsed: dict, record: dict, errors: list, flags: list) -> None:
+    """pv-2 composition: G3 coordinate safety (module may not exist yet in Wave 1)."""
+    try:
+        from llm.coordinate_guard import check_no_new_coordinates
+    except ImportError:
+        if "coordinate_guard_unavailable" not in flags:
+            flags.append("coordinate_guard_unavailable")
+        return
+    res = check_no_new_coordinates(parsed, record)
+    errors.extend(res.get("errors", []))
+    flags.extend(res.get("flags", []))
+
+
+def _compose_evidence_auditor(parsed: dict, record: dict, perturbation: dict | None, errors: list, flags: list) -> None:
+    """pv-2 composition: G2 evidence provenance audit (module may not exist yet in Wave 1)."""
+    try:
+        from llm.evidence import audit_evidence
+    except ImportError:
+        if "evidence_auditor_unavailable" not in flags:
+            flags.append("evidence_auditor_unavailable")
+        return
+    sources = parsed.get("sources_consulted")
+    res = audit_evidence(parsed, record, sources_consulted=sources, perturbation=perturbation)
+    errors.extend(res.get("errors", []))
+    flags.extend(res.get("flags", []))
+
+
+def validate_output(
+    raw: str, record: dict, perturbation: dict | None = None, version: str = "pv-1"
+) -> dict:
+    """
+    Strict validator for model outputs.
+    Returns dict: {ok: bool, parsed: dict|None, errors: list[str], flags: list[str]}
+
+    version "pv-1" (default): EXACTLY the frozen pv-1 behavior.
+    version "pv-2": pv-1 checks plus the pv-2 REJECT-class checks and the
+    G2/G3 composition; unavailable G2/G3 modules degrade to *_unavailable
+    flags so a pv-2 run never silently passes.
+    """
+    if version not in PROMPT_VERSIONS:
+        raise ValueError(f"unknown prompt version: {version!r} (expected one of {PROMPT_VERSIONS})")
+
+    result = _validate_pv1(raw, record, perturbation)
+
+    if version == "pv-1":
+        return result
+
+    if result["parsed"] is None:
+        # JSON parse failure: nothing further to compose; pv-1 errors stand.
+        return result
+
+    parsed = result["parsed"]
+    _validate_pv2_extra(parsed, record, perturbation, result["errors"], result["flags"])
+    _compose_coordinate_guard(parsed, record, result["errors"], result["flags"])
+    _compose_evidence_auditor(parsed, record, perturbation, result["errors"], result["flags"])
+
+    # pv-2 ok-semantics (G10-resolved per the locked G2/G3 policy, 2026-12-22):
+    #  - reject-class errors always block (pv-1 errors + pv-2 errors).
+    #  - degrade flags block: a pv-2 run where the coordinate guard or the
+    #    evidence auditor could not load must NOT silently pass.
+    #  - warning-class flags from G2/G3 are record-for-review and do NOT block
+    #    (G3 policy: a verbatim catalogue coordinate echo in free text is
+    #    defensible catalogue data, not invention).
+    #  - pv-1's own legacy flags keep their blocking behavior (no gate
+    #    weakening).
+    _PV2_WARNING_FLAGS = frozenset({
+        "coordinate_echo_in_text",     # G3: catalogue echo in description/notes
+        "evidence_knowledge_bleed",    # G2: third-person historical assertion
+        "unsubstantiated_value",       # G2: concrete value, evidence-less
+    })
+    _PV2_BLOCKING_FLAGS = frozenset({
+        "coordinate_guard_unavailable",  # G3 absent
+        "evidence_auditor_unavailable",   # G2 absent
+    })
+    blocking_flags = [f for f in result["flags"] if f not in _PV2_WARNING_FLAGS]
+    result["ok"] = (
+        len(result["errors"]) == 0
+        and len(blocking_flags) == 0
+        and not (set(result["flags"]) & _PV2_BLOCKING_FLAGS)
+    )
+    return result
 
 
 if __name__ == "__main__":

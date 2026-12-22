@@ -1,0 +1,59 @@
+{
+  "id": "wsk-katina-p",
+  "original_record_key": {
+    "name": "Katina P",
+    "slug": "katina-p",
+    "record_content_hash": "d8523245a90f427c"
+  },
+  "generated_description": "Katina P, a cargo vessel, wrecked in African waters at approximately -25.58S, 32.98E. Sinking date and casualty figures are not documented in the provided source.",
+  "suggested_fields": {
+    "date": {
+      "value": "UNKNOWN",
+      "confidence": 0.0,
+      "evidence": "Not documented in provided source"
+    },
+    "vessel_type": {
+      "value": "cargo",
+      "confidence": 0.95,
+      "evidence": "Catalogue classification"
+    },
+    "casualties": {
+      "value": "UNKNOWN",
+      "confidence": 0.0,
+      "evidence": "Not documented in provided source"
+    },
+    "location_context": {
+      "value": "African waters",
+      "confidence": 0.85,
+      "evidence": "Provided coordinates approximately -25.58S, 32.98E"
+    }
+  },
+  "sources_consulted": [
+    "https://en.wikipedia.org/wiki/List_of_shipwrecks_of_Africa"
+  ],
+  "conflicts": [],
+  "insufficient_evidence_fields": [
+    "date",
+    "casualties"
+  ],
+  "uncertainty_notes": "Sinking date and casualty figures are not provided in the source. The location context 'African waters' is derived from the coordinates and general catalogue listing; specific coastal or offshore locality is not documented.",
+  "fact_check": {
+    "verdict": "consistent",
+    "conflicts": [],
+    "checks_run": [
+      "schema_types",
+      "coordinate_ban",
+      "no_evidence",
+      "invented_date",
+      "perturbation"
+    ]
+  },
+  "confidence": 0.44999999999999996,
+  "model": "agnes/agnes-3.0-flash",
+  "provider": "freellmapi",
+  "prompt_version": "pv-1",
+  "generated_at": "2026-12-20T06:48:07.321901+00:00",
+  "validation_status": "approved",
+  "validation_flags": [],
+  "perturbation_applied": false
+}

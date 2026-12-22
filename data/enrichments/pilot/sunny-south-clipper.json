@@ -1,0 +1,60 @@
+{
+  "id": "wsk-sunny-south-clipper",
+  "original_record_key": {
+    "name": "Sunny South (clipper)",
+    "slug": "sunny-south-clipper",
+    "record_content_hash": "42a3bfbad365b49c"
+  },
+  "generated_description": "A cargo vessel named Sunny South was listed among African shipwrecks. The specific date, casualties, and precise circumstances of the sinking are not provided in the available source material. The location is approximated at the given coordinates.",
+  "suggested_fields": {
+    "date": {
+      "value": "UNKNOWN",
+      "confidence": 0.0,
+      "evidence": "The catalogue record explicitly states the date is unknown. The provided Wikipedia source is a list index that does not expand on individual vessel details in this prompt's input."
+    },
+    "vessel_type": {
+      "value": "cargo",
+      "confidence": 0.9,
+      "evidence": "The catalogue record explicitly classifies the vessel as 'cargo'. The name includes '(clipper)', but 'cargo' is the provided classification field value."
+    },
+    "casualties": {
+      "value": "UNKNOWN",
+      "confidence": 0.0,
+      "evidence": "The catalogue record explicitly states deaths/casualties are unknown. No other source provided details."
+    },
+    "location_context": {
+      "value": "Africa",
+      "confidence": 0.9,
+      "evidence": "The catalogue record identifies the Sea/Location as 'Africa' and the coordinate precision as 'approx'."
+    }
+  },
+  "sources_consulted": [
+    "https://en.wikipedia.org/wiki/List_of_shipwrecks_of_Africa"
+  ],
+  "conflicts": [],
+  "insufficient_evidence_fields": [
+    "date",
+    "casualties",
+    "sinking_circumstances"
+  ],
+  "uncertainty_notes": "The primary source provided is a Wikipedia index page. While it confirms the existence of the entry in a broader list, it does not contain the detailed narrative required to fill the 'UNKNOWN' fields. Therefore, no speculative data has been added. The vessel type 'cargo' is retained as the highest-confidence available classification based on the catalogue ground truth, despite the '(clipper)' descriptor which may imply a specific rigging or speed classification rather than a cargo hold status.",
+  "fact_check": {
+    "verdict": "consistent",
+    "conflicts": [],
+    "checks_run": [
+      "schema_types",
+      "coordinate_ban",
+      "no_evidence",
+      "invented_date",
+      "perturbation"
+    ]
+  },
+  "confidence": 0.45,
+  "model": "agnes/agnes-3.0-flash",
+  "provider": "freellmapi",
+  "prompt_version": "pv-1",
+  "generated_at": "2026-12-20T06:48:12.836985+00:00",
+  "validation_status": "approved",
+  "validation_flags": [],
+  "perturbation_applied": false
+}

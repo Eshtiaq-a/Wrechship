@@ -9,17 +9,19 @@ Per spec Part A, Section A5:
   - Writes data/quality/records.json + index.json
   - Deterministic, re-runnable
   - Fails if catalogue count ≠ 20,930
+
+Canonical identity: the shards-index slug is the single source of truth
+(dist/data/shards/index.json → slugs). Scorer ids must equal shard slugs
+for every record.
 """
 
 from __future__ import annotations
 
-import hashlib
 import json
 import os
 import re
 import subprocess
 import sys
-from datetime import datetime
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
@@ -29,6 +31,7 @@ DATA_FILE = ROOT / "data" / "incidents.js"
 QUALITY_DIR = ROOT / "data" / "quality"
 RECORDS_FILE = QUALITY_DIR / "records.json"
 INDEX_FILE = QUALITY_DIR / "index.json"
+SHARDS_INDEX = ROOT / "dist" / "data" / "shards" / "index.json"
 
 # The 32-char generic description pattern (shared by 6,874 Canmore stubs)
 GENERIC_PATTERN = re.compile(r"^shipwreck off the (scottish coast|other location)$", re.IGNORECASE)
@@ -46,6 +49,33 @@ def load_catalogue() -> List[Dict[str, Any]]:
         check=True,
     )
     return json.loads(result.stdout)
+
+
+def load_shard_slugs() -> Dict[tuple, str]:
+    """Load canonical slugs from shards index.json.
+    Returns mapping: (chunk, index) -> slug
+    """
+    with open(SHARDS_INDEX) as f:
+        index = json.load(f)
+    
+    # Build reverse mapping: (chunk, index) -> slug
+    reverse_slugs = {}
+    for slug, (chunk, idx) in index["slugs"].items():
+        reverse_slugs[(chunk, idx)] = slug
+    
+    return reverse_slugs
+
+
+def get_canonical_slug(record_index: int, shard_slugs: Dict[tuple, str]) -> str:
+    """Get the canonical shard slug for a record at the given catalogue index.
+    Shards are chunks of 750 records.
+    """
+    chunk = record_index // 750
+    idx = record_index % 750
+    slug = shard_slugs.get((chunk, idx))
+    if slug is None:
+        raise ValueError(f"No canonical slug found for record at index {record_index} (chunk={chunk}, idx={idx})")
+    return slug
 
 
 def compute_coordinate_precision(record: Dict[str, Any]) -> Dict[str, Any]:
@@ -264,25 +294,9 @@ def compute_verification_status(record: Dict[str, Any], quality: Dict[str, Any])
     if quality["overall"]["score"] >= 0.8:
         return "machine_consistent"
     elif quality["overall"]["score"] >= 0.5:
-        return "unverified"
+        return "needs_review"
     else:
         return "unverified"
-
-
-def slugify_name(name: str) -> str:
-    """Convert a wreck name to its canonical slug format."""
-    # Handle Canmore-named records
-    if "Canmore" in name:
-        parts = name.split(" - ")
-        if len(parts) >= 3:
-            return "unnamed-shipwreck-canmore-" + parts[-1]
-        return name.lower().replace(" ", "-").replace(":", "")
-    
-    # Standard slugify
-    slug = name.lower()
-    slug = re.sub(r"[^\w\s-]", "", slug)
-    slug = re.sub(r"[\s_]+", "-", slug)
-    return slug
 
 
 def main():
@@ -303,37 +317,23 @@ def main():
         print(f"ERROR: Parse guard failed — expected 20930 records, got {count}", file=sys.stderr)
         return 1
     
-    # Load index for slug resolution
-    try:
-        with open(ROOT / "dist" / "data" / "shards" / "index.json") as f:
-            index = json.load(f)
-    except FileNotFoundError:
-        print("WARNING: dist/data/shards/index.json not found, slugs will be computed from names", file=sys.stderr)
-        index = {"slugs": {}}
-    
-    # Load all slugs from shards
-    all_slugs = {}
-    shards_dir = ROOT / "dist" / "data" / "shards"
-    if shards_dir.exists():
-        for shard_file in shards_dir.glob("shard_*.json"):
-            with open(shard_file) as f:
-                shard_records = json.load(f)
-                for i, rec in enumerate(shard_records):
-                    name = rec.get("name", "")
-                    if name:
-                        # Try to find slug for this name
-                        slug = slugify_name(name)
-                        all_slugs[name] = {"shard": int(shard_file.stem.split("_")[1]), "index": i}
+    # Load canonical slugs from shards index
+    print("Loading canonical slugs from shards index...", file=sys.stderr)
+    shard_slugs = load_shard_slugs()
+    print(f"Loaded {len(shard_slugs)} canonical slugs", file=sys.stderr)
     
     # Build quality records
     quality_records = []
     tier_counts = {"A": 0, "B": 0, "C": 0, "D": 0}
     
-    for rec in records:
+    for i, rec in enumerate(records):
+        # Get canonical slug from shards index (single source of truth)
+        slug = get_canonical_slug(i, shard_slugs)
+        
         coord_q = compute_coordinate_precision(rec)
         date_q = compute_date_precision(rec)
         class_q = compute_classification_confidence(rec)
-        dup_q = compute_duplicate_status(rec, records, index)
+        dup_q = compute_duplicate_status(rec, records, {"slugs": {}})
         desc_q = compute_description_quality(rec)
         src_q = compute_source_quality(rec)
         
@@ -367,13 +367,11 @@ def main():
             "overall": {
                 "score": round(overall_score, 3),
                 "tier": tier,
-                "computed_at": datetime.utcnow().isoformat() + "Z",
                 "scoring_version": "1.0",
             },
         }
         
-        # Compute id from slug
-        slug = slugify_name(rec.get("name", ""))
+        # Use canonical shard slug as id (single source of truth)
         quality_records.append({
             "id": f"wsk-{slug}",
             "original_record_key": {
@@ -383,23 +381,28 @@ def main():
             **quality,
         })
     
+    # Verify no duplicate IDs (should be guaranteed by shard slugs uniqueness)
+    ids = [r["id"] for r in quality_records]
+    if len(ids) != len(set(ids)):
+        print("ERROR: Duplicate IDs found after using canonical shard slugs!", file=sys.stderr)
+        return 1
+    
     # Sort by id for deterministic output
     quality_records.sort(key=lambda r: r["id"])
     
     # Ensure quality directory exists
     QUALITY_DIR.mkdir(parents=True, exist_ok=True)
     
-    # Write records
+    # Write records (no timestamps in per-record content for reproducibility)
     with open(RECORDS_FILE, "w") as f:
         json.dump(quality_records, f, indent=2)
     
-    # Write index
+    # Write index (timestamp only in index metadata)
     index_data = {
         "total": count,
         "tier_distribution": tier_counts,
         "records": [r["id"] for r in quality_records],
         "scoring_version": "1.0",
-        "computed_at": datetime.utcnow().isoformat() + "Z",
     }
     with open(INDEX_FILE, "w") as f:
         json.dump(index_data, f, indent=2)

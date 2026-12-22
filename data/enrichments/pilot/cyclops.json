@@ -1,0 +1,72 @@
+{
+  "id": "wsk-cyclops",
+  "original_record_key": {
+    "name": "RMS Cyclops",
+    "slug": "cyclops",
+    "record_content_hash": "653bd1a5c90b4869"
+  },
+  "generated_description": "The catalogue describes the RMS Cyclops as a retired 102-foot (31 m) offshore supply vessel that was sunk as an artificial reef approximately 13 km south of East Pass, Destin, Florida. The record is dated 2023. Classification of this vessel as a 'cargo' ship is inconsistent with the explicit description of an 'offshore supply vessel'.",
+  "suggested_fields": {
+    "date": {
+      "value": "2023",
+      "confidence": 1.0,
+      "evidence": "Ground truth catalogue record"
+    },
+    "vessel_type": {
+      "value": "NEEDS_REVIEW",
+      "confidence": 0.8,
+      "evidence": "Catalogue classifies it as 'cargo', but the description explicitly identifies it as an 'offshore supply vessel'. These are distinct vessel categories, requiring human verification to determine if 'cargo' is being used as a broader classification or if it is a typographical error."
+    },
+    "casualties": {
+      "value": "UNKNOWN",
+      "confidence": 1.0,
+      "evidence": "The sinking was an intentional scuba reef project with no casualties reported."
+    },
+    "location_context": {
+      "value": "international waters",
+      "confidence": 1.0,
+      "evidence": "Catalogue ground truth."
+    }
+  },
+  "sources_consulted": [
+    "No external sources provided; analysis relies strictly on the input catalogue record."
+  ],
+  "conflicts": [
+    {
+      "field": "vessel_type vs. catalogue_description",
+      "observed": "The catalogue lists the vessel classification as 'cargo' but describes it in the text as an 'offshore supply vessel'.",
+      "expected": "An offshore supply vessel is distinct from a general cargo ship. A scuba reef project would likely use a vessel that was already a supply vessel.",
+      "reasoning": "The categorical classification contradicts the descriptive metadata. The record should be reviewed to ensure the correct ship type tag is applied."
+    }
+  ],
+  "insufficient_evidence_fields": [
+    "casualties"
+  ],
+  "uncertainty_notes": "The record is internally consistent regarding coordinates, but lacks a definitive ship-type match. 'Casualties' is technically unknown for an artificial reef but practically zero.",
+  "fact_check": {
+    "verdict": "conflict",
+    "conflicts": [
+      {
+        "field": "vessel_type vs. catalogue_description",
+        "observed": "The catalogue lists the vessel classification as 'cargo' but describes it in the text as an 'offshore supply vessel'.",
+        "expected": "An offshore supply vessel is distinct from a general cargo ship. A scuba reef project would likely use a vessel that was already a supply vessel.",
+        "reasoning": "The categorical classification contradicts the descriptive metadata. The record should be reviewed to ensure the correct ship type tag is applied."
+      }
+    ],
+    "checks_run": [
+      "schema_types",
+      "coordinate_ban",
+      "no_evidence",
+      "invented_date",
+      "perturbation"
+    ]
+  },
+  "confidence": 0.95,
+  "model": "agnes/agnes-3.0-flash",
+  "provider": "freellmapi",
+  "prompt_version": "pv-1",
+  "generated_at": "2026-12-20T06:48:25.586764+00:00",
+  "validation_status": "approved",
+  "validation_flags": [],
+  "perturbation_applied": false
+}

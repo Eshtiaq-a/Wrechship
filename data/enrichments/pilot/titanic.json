@@ -1,0 +1,73 @@
+{
+  "id": "wsk-titanic",
+  "original_record_key": {
+    "name": "RMS Titanic",
+    "slug": "titanic",
+    "record_content_hash": "cec4b164759741c1"
+  },
+  "generated_description": "RMS Titanic struck an iceberg on her maiden voyage and sank in the North Atlantic off Newfoundland; inadequate lifeboats resulted in over 1,500 fatalities in the freezing waters.",
+  "suggested_fields": {
+    "date": {
+      "value": "1912-04-15",
+      "confidence": 1.0,
+      "evidence": "catalogue record"
+    },
+    "vessel_type": {
+      "value": "ferry",
+      "confidence": 1.0,
+      "evidence": "catalogue record"
+    },
+    "casualties": {
+      "value": 1501,
+      "confidence": 1.0,
+      "evidence": "catalogue record"
+    },
+    "location_context": {
+      "value": "North Atlantic, off Newfoundland",
+      "confidence": 1.0,
+      "evidence": "catalogue record"
+    }
+  },
+  "sources_consulted": [
+    "https://en.wikipedia.org/wiki/Titanic",
+    "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_the_20th_century"
+  ],
+  "conflicts": [
+    {
+      "field": "vessel_type",
+      "observed": "ferry",
+      "expected": "luxury liner",
+      "reasoning": "Catalogue vesselClassification field lists 'ferry', but the catalogue description refers to the vessel as a 'luxury liner', creating a classification inconsistency within the record."
+    }
+  ],
+  "insufficient_evidence_fields": [],
+  "uncertainty_notes": "Vessel type classification inconsistent within record: vesselClassification lists 'ferry', while description refers to 'luxury liner'. All other fields derived directly from catalogue entry.",
+  "fact_check": {
+    "verdict": "conflict",
+    "conflicts": [
+      {
+        "field": "vessel_type",
+        "observed": "ferry",
+        "expected": "luxury liner",
+        "reasoning": "Catalogue vesselClassification field lists 'ferry', but the catalogue description refers to the vessel as a 'luxury liner', creating a classification inconsistency within the record."
+      }
+    ],
+    "checks_run": [
+      "schema_types",
+      "coordinate_ban",
+      "no_evidence",
+      "invented_date",
+      "perturbation"
+    ]
+  },
+  "confidence": 0.0,
+  "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+  "provider": "freellmapi",
+  "prompt_version": "pv-1",
+  "generated_at": "2026-12-20T06:44:12.079163+00:00",
+  "validation_status": "flagged",
+  "validation_flags": [
+    "perturbation_missed"
+  ],
+  "perturbation_applied": true
+}

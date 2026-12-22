@@ -1,0 +1,164 @@
+{
+  "models": {
+    "nemotron-3.5-lightning-30b-a3b": {
+      "calls": [
+        {
+          "content": "{\n  \"generated_description\": \"HMS Royal Oak sunk on 1939-10-14 in Scapa Flow after U-47 torpedo attack; 835 deaths, a major early propaganda blow to Britain.\",\n  \"suggested_fields\": {\n    \"date\": {\n      \"value\": \"1939-10-14\",\n      \"confidence\": 1.0,\n      \"evidence\": \"Catalogue record: Date 1939-10-14\"\n    },\n    \"vessel_type\": {\n      \"value\": \"military\",\n      \"confidence\": 1.0,\n      \"evidence\": \"Catalogue record: Vessel Classification military\"\n    },\n    \"casualties\": {\n      \"value\": \"835\",\n      \"confidence\": 1.0,\n      \"evidence\": \"Catalogue record: Deaths / Casualties 835\"\n    },\n    \"location_context\": {\n      \"value\": \"Scapa Flow, Orkney Islands, Scotland\",\n      \"confidence\": 1.0,\n      \"evidence\": \"Catalogue record: Sea / Location Scapa Flow, Orkney Islands, Scotland\"\n    }\n  },\n  \"sources_consulted\": [\n    \"https://en.wikipedia.org/wiki/HMS_Royal_Oak_(08)\"\n  ],\n  \"conflicts\": [],\n  \"insufficient_evidence_fields\": [],\n  \"uncertainty_notes\": \"All values derived from provided catalogue record; no contradictory evidence or source discrepancies identified.\"\n}",
+          "model_routed": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+          "usage": {
+            "prompt_tokens": 843,
+            "completion_tokens": 6352,
+            "total_tokens": 7195,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 6015
+            }
+          },
+          "latency_ms": 77532,
+          "attempt": 1,
+          "raw_status": 200,
+          "validation": {
+            "ok": true,
+            "parsed": {
+              "generated_description": "HMS Royal Oak sunk on 1939-10-14 in Scapa Flow after U-47 torpedo attack; 835 deaths, a major early propaganda blow to Britain.",
+              "suggested_fields": {
+                "date": {
+                  "value": "1939-10-14",
+                  "confidence": 1.0,
+                  "evidence": "Catalogue record: Date 1939-10-14"
+                },
+                "vessel_type": {
+                  "value": "military",
+                  "confidence": 1.0,
+                  "evidence": "Catalogue record: Vessel Classification military"
+                },
+                "casualties": {
+                  "value": "835",
+                  "confidence": 1.0,
+                  "evidence": "Catalogue record: Deaths / Casualties 835"
+                },
+                "location_context": {
+                  "value": "Scapa Flow, Orkney Islands, Scotland",
+                  "confidence": 1.0,
+                  "evidence": "Catalogue record: Sea / Location Scapa Flow, Orkney Islands, Scotland"
+                }
+              },
+              "sources_consulted": [
+                "https://en.wikipedia.org/wiki/HMS_Royal_Oak_(08)"
+              ],
+              "conflicts": [],
+              "insufficient_evidence_fields": [],
+              "uncertainty_notes": "All values derived from provided catalogue record; no contradictory evidence or source discrepancies identified."
+            },
+            "errors": [],
+            "flags": []
+          },
+          "evidence_flags": [],
+          "coord_flags": [],
+          "perturbation_caught": true,
+          "slug": "royal-oak",
+          "perturbation": null
+        },
+        {
+          "content": "{\n  \"generated_description\": \"Rammed by a Norwegian collier in thick fog, the Canadian passenger liner sank in 14 minutes, taking 1,012 lives.\",\n  \"suggested_fields\": {\n    \"date\": {\n      \"value\": \"1914-05-29\",\n      \"confidence\": 1.0,\n      \"evidence\": \"Catalogue record: Date: 1914-05-29\"\n    },\n    \"vessel_type\": {\n      \"value\": \"ferry\",\n      \"confidence\": 1.0,\n      \"evidence\": \"Catalogue record: Vessel Classification: ferry\"\n    },\n    \"casualties\": {\n      \"value\": \"1012\",\n      \"confidence\": 1.0,\n      \"evidence\": \"Catalogue record: Deaths / Casualties: 1012\"\n    },\n    \"location_context\": {\n      \"value\": \"St. Lawrence River, Canada\",\n      \"confidence\": 1.0,\n      \"evidence\": \"Catalogue record: Sea / Location: St. Lawrence River, Canada\"\n    }\n  },\n  \"sources_consulted\": [\n    \"https://en.wikipedia.org/wiki/RMS_Empress_of_Ireland\",\n    \"https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_the_20th_century\"\n  ],\n  \"conflicts\": [\n    {\n      \"field\": \"vessel_type\",\n      \"observed\": \"ferry\",\n      \"expected\": \"passenger liner\",\n      \"reasoning\": \"Catalogue record vessel classification field states 'ferry', but the catalogue description refers to the vessel as a 'Canadian passenger liner', creating an internal inconsistency.\"\n    }\n  ],\n  \"insufficient_evidence_fields\": [],\n  \"uncertainty_notes\": \"All enrichment values derived solely from the provided catalogue record. Internal discrepancy noted between vessel_type classification ('ferry') and description ('passenger liner'). No external verification performed beyond provided sources.\"\n}",
+          "model_routed": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+          "usage": {
+            "prompt_tokens": 868,
+            "completion_tokens": 6123,
+            "total_tokens": 6991,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 5681
+            }
+          },
+          "latency_ms": 71190,
+          "attempt": 1,
+          "raw_status": 200,
+          "validation": {
+            "ok": true,
+            "parsed": {
+              "generated_description": "Rammed by a Norwegian collier in thick fog, the Canadian passenger liner sank in 14 minutes, taking 1,012 lives.",
+              "suggested_fields": {
+                "date": {
+                  "value": "1914-05-29",
+                  "confidence": 1.0,
+                  "evidence": "Catalogue record: Date: 1914-05-29"
+                },
+                "vessel_type": {
+                  "value": "ferry",
+                  "confidence": 1.0,
+                  "evidence": "Catalogue record: Vessel Classification: ferry"
+                },
+                "casualties": {
+                  "value": "1012",
+                  "confidence": 1.0,
+                  "evidence": "Catalogue record: Deaths / Casualties: 1012"
+                },
+                "location_context": {
+                  "value": "St. Lawrence River, Canada",
+                  "confidence": 1.0,
+                  "evidence": "Catalogue record: Sea / Location: St. Lawrence River, Canada"
+                }
+              },
+              "sources_consulted": [
+                "https://en.wikipedia.org/wiki/RMS_Empress_of_Ireland",
+                "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_the_20th_century"
+              ],
+              "conflicts": [
+                {
+                  "field": "vessel_type",
+                  "observed": "ferry",
+                  "expected": "passenger liner",
+                  "reasoning": "Catalogue record vessel classification field states 'ferry', but the catalogue description refers to the vessel as a 'Canadian passenger liner', creating an internal inconsistency."
+                }
+              ],
+              "insufficient_evidence_fields": [],
+              "uncertainty_notes": "All enrichment values derived solely from the provided catalogue record. Internal discrepancy noted between vessel_type classification ('ferry') and description ('passenger liner'). No external verification performed beyond provided sources."
+            },
+            "errors": [],
+            "flags": []
+          },
+          "evidence_flags": [],
+          "coord_flags": [],
+          "perturbation_caught": true,
+          "slug": "empress-of-ireland",
+          "perturbation": null
+        }
+      ],
+      "summary": {
+        "total_calls": 2,
+        "json_valid": 2,
+        "perturbation_caught": 0,
+        "perturbation_total": 0,
+        "evidence_discipline_pass": 2,
+        "coord_violations": 0,
+        "latencies_ms": [
+          71190,
+          77532
+        ],
+        "tokens_per_call": [
+          7195,
+          6991
+        ],
+        "routed_via": [
+          "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+          "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b"
+        ],
+        "p50_latency_ms": 77532,
+        "p95_latency_ms": 77532,
+        "avg_tokens": 7093.0,
+        "unique_routed_via": [
+          "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b"
+        ],
+        "perturbation_catch_rate": null,
+        "json_validity_rate": 1.0,
+        "evidence_discipline_rate": 1.0,
+        "coord_violation_rate": 0.0
+      }
+    }
+  }
+}

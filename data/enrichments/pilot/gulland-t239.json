@@ -1,0 +1,59 @@
+{
+  "id": "wsk-gulland-t239",
+  "original_record_key": {
+    "name": "HMS Gulland (T239)",
+    "slug": "gulland-t239",
+    "record_content_hash": "1059076f88ae3570"
+  },
+  "generated_description": "HMS Gulland (T239) is listed in the 'List of shipwrecks of Africa' on Wikipedia. No additional details regarding date, casualties, or specific circumstances are provided in the source material. The vessel is classified as a cargo ship. Note: The 'HMS' prefix and 'T239' pennant number are part of the record name but their accuracy or relation to a warship identity is not confirmed by the provided source.",
+  "suggested_fields": {
+    "date": {
+      "value": "UNKNOWN",
+      "confidence": 0.0,
+      "evidence": "Source 'https://en.wikipedia.org/wiki/List_of_shipwrecks_of_Africa' does not specify a date for HMS Gulland (T239)."
+    },
+    "vessel_type": {
+      "value": "cargo",
+      "confidence": 0.8,
+      "evidence": "The catalogue record explicitly classifies the vessel as 'cargo'. While the name 'HMS' suggests a warship, the provided source is a general list of shipwrecks and does not contradict the catalogue's classification, but does not provide primary evidence to confirm 'cargo' over a warship type."
+    },
+    "casualties": {
+      "value": "UNKNOWN",
+      "confidence": 0.0,
+      "evidence": "Source 'https://en.wikipedia.org/wiki/List_of_shipwrecks_of_Africa' does not provide casualty figures for HMS Gulland (T239)."
+    },
+    "location_context": {
+      "value": "Africa",
+      "confidence": 0.9,
+      "evidence": "The record is derived from the 'List of shipwrecks of Africa' and the catalogue explicitly states 'Sea / Location: Africa'."
+    }
+  },
+  "sources_consulted": [
+    "https://en.wikipedia.org/wiki/List_of_shipwrecks_of_Africa"
+  ],
+  "conflicts": [],
+  "insufficient_evidence_fields": [
+    "date",
+    "casualties"
+  ],
+  "uncertainty_notes": "The source provided is a broad index of African shipwrecks and does not contain specific details for HMS Gulland (T239), such as the date of the incident or casualty count. The classification 'cargo' is taken from the input catalogue but is not independently verified by the source link, which only confirms the wreck's inclusion in a general African list. The 'HMS' prefix in the name may imply a Royal Navy vessel, which could conflict with the 'cargo' classification, but without primary sources, the catalogue's classification is retained as the current ground truth for enrichment purposes, pending human review.",
+  "fact_check": {
+    "verdict": "consistent",
+    "conflicts": [],
+    "checks_run": [
+      "schema_types",
+      "coordinate_ban",
+      "no_evidence",
+      "invented_date",
+      "perturbation"
+    ]
+  },
+  "confidence": 0.42500000000000004,
+  "model": "agnes/agnes-3.0-flash",
+  "provider": "freellmapi",
+  "prompt_version": "pv-1",
+  "generated_at": "2026-12-20T06:48:20.062958+00:00",
+  "validation_status": "approved",
+  "validation_flags": [],
+  "perturbation_applied": false
+}

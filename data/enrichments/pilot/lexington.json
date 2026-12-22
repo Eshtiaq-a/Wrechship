@@ -1,0 +1,56 @@
+{
+  "id": "wsk-lexington",
+  "original_record_key": {
+    "name": "Lexington",
+    "slug": "lexington",
+    "record_content_hash": "2f505b719a4b8928"
+  },
+  "generated_description": "The cargo vessel Lexington is recorded as a shipwreck off the Scottish coast in international waters, with unknown date and casualties.",
+  "suggested_fields": {
+    "date": {
+      "value": "UNKNOWN",
+      "confidence": 0.0,
+      "evidence": "catalogue record indicates Unknown"
+    },
+    "vessel_type": {
+      "value": "cargo",
+      "confidence": 0.95,
+      "evidence": "catalogue record states vessel classification cargo"
+    },
+    "casualties": {
+      "value": "UNKNOWN",
+      "confidence": 0.0,
+      "evidence": "catalogue record indicates Unknown"
+    },
+    "location_context": {
+      "value": "international waters off the Scottish coast",
+      "confidence": 0.9,
+      "evidence": "catalogue description and location field indicate international waters off the Scottish coast"
+    }
+  },
+  "sources_consulted": [
+    "https://www.wikidata.org/wiki/Q103778439"
+  ],
+  "conflicts": [],
+  "insufficient_evidence_fields": [],
+  "uncertainty_notes": "Date and casualties are explicitly marked as unknown in the catalogue, so confidence is zero. Location is described as international waters off the Scottish coast with approximate coordinate precision, leading to moderate confidence.",
+  "fact_check": {
+    "verdict": "consistent",
+    "conflicts": [],
+    "checks_run": [
+      "schema_types",
+      "coordinate_ban",
+      "no_evidence",
+      "invented_date",
+      "perturbation"
+    ]
+  },
+  "confidence": 0.4625,
+  "model": "requesty/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+  "provider": "freellmapi",
+  "prompt_version": "pv-1",
+  "generated_at": "2026-12-20T06:51:02.476877+00:00",
+  "validation_status": "approved",
+  "validation_flags": [],
+  "perturbation_applied": false
+}

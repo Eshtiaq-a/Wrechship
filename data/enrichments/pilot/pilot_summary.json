@@ -1,0 +1,35 @@
+{
+  "generated_at": "2026-12-20T06:51:02.486676+00:00",
+  "mode": "live",
+  "base_url": "http://127.0.0.1:31415/v1",
+  "model_requested": "auto",
+  "prompt_version": "pv-1",
+  "counts": {
+    "validation_rejected": 2,
+    "skipped:checkpoint_processed": 1,
+    "processed": 17
+  },
+  "llm_attempts": 19,
+  "tokens": {
+    "prompt": 73774,
+    "completion": 32985,
+    "total": 106759
+  },
+  "routing": {
+    "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b": 4,
+    "agnes/agnes-3.0-flash": 14,
+    "requesty/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning": 1
+  },
+  "legacy_checkpoint_migrated": 0,
+  "exit_code": 1,
+  "artifacts": [
+    "data/enrichments/pilot/REVIEW_SHEET.md",
+    "data/enrichments/pilot/pilot_results.json",
+    "data/enrichments/pilot/pilot_summary.json",
+    "data/enrichments/pilot/pilot_execution.log"
+  ],
+  "success_criteria": {
+    "target": ">=3 successfully enriched eligible records (if eligible)",
+    "gates": "pv-1 validator unchanged; no quality gate weakened"
+  }
+}
