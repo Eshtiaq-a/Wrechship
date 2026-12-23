@@ -44,3 +44,8 @@ dist/
 
 # Scratch files
 scratch/
+
+# Pilot runtime state (generated, not for commit)
+data/enrichments/pilot/.checkpoint.json*
+data/quality/*.backup
+.tmpfn/
