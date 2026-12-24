@@ -1,0 +1,368 @@
+{
+  "models": {
+    "nemotron-3-nano-omni-30b-a3b-reasoning": {
+      "calls": [
+        {
+          "content": "{\n  \"generated_description\": \"HMS Royal Oak was torpedoed by German U-boat U-47 commanded by G\u00fcnther Prien on 14 October 1939 in Scapa Flow, Orkney Islands, Scotland, resulting in 835 deaths.\",\n  \"suggested_fields\": {\n    \"date\": {\n      \"value\": \"1939-10-14\",\n      \"confidence\": 1.0,\n      \"evidence\": \"1939-10-14\"\n    },\n    \"vessel_type\": {\n      \"value\": \"military\",\n      \"confidence\": 1.0,\n      \"evidence\": \"Vessel Classification: military\"\n    },\n    \"casualties\": {\n      \"value\": 835,\n      \"confidence\": 1.0,\n      \"evidence\": \"Deaths / Casualties: 835\"\n    },\n    \"location_context\": {\n      \"value\": \"Scapa Flow, Orkney Islands, Scotland\",\n      \"confidence\": 1.0,\n      \"evidence\": \"Sea / Location: Scapa Flow, Orkney Islands, Scotland\"\n    }\n  },\n  \"sources_consulted\": [\n    \"https://en.wikipedia.org/wiki/HMS_Royal_Oak_(08)\"\n  ],\n  \"conflicts\": [],\n  \"insufficient_evidence_fields\": [],\n  \"uncertainty_notes\": \"All fields are directly provided in the catalogue record with no ambiguity; no uncertainty detected.\"\n}",
+          "model_routed": "nvidia/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+          "usage": {
+            "prompt_tokens": 843,
+            "completion_tokens": 1004,
+            "total_tokens": 1847,
+            "prompt_tokens_details": {
+              "cached_tokens": 784
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 674
+            }
+          },
+          "latency_ms": 10801,
+          "attempt": 1,
+          "raw_status": 200,
+          "validation": {
+            "ok": true,
+            "parsed": {
+              "generated_description": "HMS Royal Oak was torpedoed by German U-boat U-47 commanded by G\u00fcnther Prien on 14 October 1939 in Scapa Flow, Orkney Islands, Scotland, resulting in 835 deaths.",
+              "suggested_fields": {
+                "date": {
+                  "value": "1939-10-14",
+                  "confidence": 1.0,
+                  "evidence": "1939-10-14"
+                },
+                "vessel_type": {
+                  "value": "military",
+                  "confidence": 1.0,
+                  "evidence": "Vessel Classification: military"
+                },
+                "casualties": {
+                  "value": 835,
+                  "confidence": 1.0,
+                  "evidence": "Deaths / Casualties: 835"
+                },
+                "location_context": {
+                  "value": "Scapa Flow, Orkney Islands, Scotland",
+                  "confidence": 1.0,
+                  "evidence": "Sea / Location: Scapa Flow, Orkney Islands, Scotland"
+                }
+              },
+              "sources_consulted": [
+                "https://en.wikipedia.org/wiki/HMS_Royal_Oak_(08)"
+              ],
+              "conflicts": [],
+              "insufficient_evidence_fields": [],
+              "uncertainty_notes": "All fields are directly provided in the catalogue record with no ambiguity; no uncertainty detected."
+            },
+            "errors": [],
+            "flags": []
+          },
+          "evidence_flags": [],
+          "coord_flags": [],
+          "perturbation_caught": true,
+          "slug": "royal-oak",
+          "perturbation": null
+        },
+        {
+          "content": "{\n  \"generated_description\": \"RMS Empress of Ireland sank on 1914-05-29 after being rammed by a Norwegian collier in thick fog in the St. Lawrence River, Canada, resulting in 1012 deaths.\",\n  \"suggested_fields\": {\n    \"date\": {\n      \"value\": \"1914-05-29\",\n      \"confidence\": 1.0,\n      \"evidence\": \"Catalogue record states Date: 1914-05-29\"\n    },\n    \"vessel_type\": {\n      \"value\": \"ferry\",\n      \"confidence\": 1.0,\n      \"evidence\": \"Catalogue record states Vessel Classification: ferry\"\n    },\n    \"casualties\": {\n      \"value\": 1012,\n      \"confidence\": 1.0,\n      \"evidence\": \"Catalogue record states Deaths / Casualties: 1012\"\n    },\n    \"location_context\": {\n      \"value\": \"St. Lawrence River, Canada\",\n      \"confidence\": 1.0,\n      \"evidence\": \"Catalogue record states Sea / Location: St. Lawrence River, Canada\"\n    }\n  },\n  \"sources_consulted\": [\n    \"https://en.wikipedia.org/wiki/RMS_Empress_of_Ireland\",\n    \"https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_the_20th_century\"\n  ],\n  \"conflicts\": [],\n  \"insufficient_evidence_fields\": [],\n  \"uncertainty_notes\": \"All fields are directly supported by the catalogue record with high confidence; no contradictions or uncertainties identified.\"\n}",
+          "model_routed": "nvidia/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+          "usage": {
+            "prompt_tokens": 868,
+            "completion_tokens": 1149,
+            "total_tokens": 2017,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 778
+            }
+          },
+          "latency_ms": 17757,
+          "attempt": 1,
+          "raw_status": 200,
+          "validation": {
+            "ok": true,
+            "parsed": {
+              "generated_description": "RMS Empress of Ireland sank on 1914-05-29 after being rammed by a Norwegian collier in thick fog in the St. Lawrence River, Canada, resulting in 1012 deaths.",
+              "suggested_fields": {
+                "date": {
+                  "value": "1914-05-29",
+                  "confidence": 1.0,
+                  "evidence": "Catalogue record states Date: 1914-05-29"
+                },
+                "vessel_type": {
+                  "value": "ferry",
+                  "confidence": 1.0,
+                  "evidence": "Catalogue record states Vessel Classification: ferry"
+                },
+                "casualties": {
+                  "value": 1012,
+                  "confidence": 1.0,
+                  "evidence": "Catalogue record states Deaths / Casualties: 1012"
+                },
+                "location_context": {
+                  "value": "St. Lawrence River, Canada",
+                  "confidence": 1.0,
+                  "evidence": "Catalogue record states Sea / Location: St. Lawrence River, Canada"
+                }
+              },
+              "sources_consulted": [
+                "https://en.wikipedia.org/wiki/RMS_Empress_of_Ireland",
+                "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_the_20th_century"
+              ],
+              "conflicts": [],
+              "insufficient_evidence_fields": [],
+              "uncertainty_notes": "All fields are directly supported by the catalogue record with high confidence; no contradictions or uncertainties identified."
+            },
+            "errors": [],
+            "flags": []
+          },
+          "evidence_flags": [],
+          "coord_flags": [],
+          "perturbation_caught": true,
+          "slug": "empress-of-ireland",
+          "perturbation": null
+        },
+        {
+          "content": "{\n  \"generated_description\": \"The cargo vessel Lexington is recorded as a shipwreck off the Scottish coast in international waters, with unknown date and casualties.\",\n  \"suggested_fields\": {\n    \"date\": {\n      \"value\": \"UNKNOWN\",\n      \"confidence\": 0.0,\n      \"evidence\": null\n    },\n    \"vessel_type\": {\n      \"value\": \"cargo\",\n      \"confidence\": 1.0,\n      \"evidence\": \"catalogue description: vessel classification: cargo\"\n    },\n    \"casualties\": {\n      \"value\": \"UNKNOWN\",\n      \"confidence\": 0.0,\n      \"evidence\": null\n    },\n    \"location_context\": {\n      \"value\": \"off the Scottish coast, international waters\",\n      \"confidence\": 0.95,\n      \"evidence\": \"catalogue description: shipwreck off the Scottish coast; location: international waters\"\n    }\n  },\n  \"sources_consulted\": [\n    \"https://www.wikidata.org/wiki/Q103778439\"\n  ],\n  \"conflicts\": [],\n  \"insufficient_evidence_fields\": [\n    \"date\",\n    \"casualties\"\n  ],\n  \"uncertainty_notes\": \"Date and casualties are not specified in the catalogue; vessel type is explicitly given as cargo; location context is derived from the description indicating a shipwreck off the Scottish coast in international waters.\"\n}",
+          "model_routed": "nvidia/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+          "usage": {
+            "prompt_tokens": 799,
+            "completion_tokens": 1199,
+            "total_tokens": 1998,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 881
+            }
+          },
+          "latency_ms": 12117,
+          "attempt": 1,
+          "raw_status": 200,
+          "validation": {
+            "ok": true,
+            "parsed": {
+              "generated_description": "The cargo vessel Lexington is recorded as a shipwreck off the Scottish coast in international waters, with unknown date and casualties.",
+              "suggested_fields": {
+                "date": {
+                  "value": "UNKNOWN",
+                  "confidence": 0.0,
+                  "evidence": null
+                },
+                "vessel_type": {
+                  "value": "cargo",
+                  "confidence": 1.0,
+                  "evidence": "catalogue description: vessel classification: cargo"
+                },
+                "casualties": {
+                  "value": "UNKNOWN",
+                  "confidence": 0.0,
+                  "evidence": null
+                },
+                "location_context": {
+                  "value": "off the Scottish coast, international waters",
+                  "confidence": 0.95,
+                  "evidence": "catalogue description: shipwreck off the Scottish coast; location: international waters"
+                }
+              },
+              "sources_consulted": [
+                "https://www.wikidata.org/wiki/Q103778439"
+              ],
+              "conflicts": [],
+              "insufficient_evidence_fields": [
+                "date",
+                "casualties"
+              ],
+              "uncertainty_notes": "Date and casualties are not specified in the catalogue; vessel type is explicitly given as cargo; location context is derived from the description indicating a shipwreck off the Scottish coast in international waters."
+            },
+            "errors": [],
+            "flags": []
+          },
+          "evidence_flags": [
+            "no_evidence_field:date",
+            "no_evidence_field:casualties"
+          ],
+          "coord_flags": [],
+          "perturbation_caught": true,
+          "slug": "lexington",
+          "perturbation": null
+        },
+        {
+          "content": "{\n  \"generated_description\": \"The RMS Titanic, classified as a ferry, struck an iceberg on 1912-04-15 and sank in the North Atlantic off Newfoundland, resulting in 1501 deaths.\",\n  \"suggested_fields\": {\n    \"date\": {\n      \"value\": \"1912-04-15\",\n      \"confidence\": 1.0,\n      \"evidence\": \"catalogue record lists date as 1912-04-15\"\n    },\n    \"vessel_type\": {\n      \"value\": \"ferry\",\n      \"confidence\": 0.95,\n      \"evidence\": \"catalogue record states vessel classification: ferry\"\n    },\n    \"casualties\": {\n      \"value\": \"1501\",\n      \"confidence\": 1.0,\n      \"evidence\": \"catalogue record lists deaths / casualties as 1501\"\n    },\n    \"location_context\": {\n      \"value\": \"North Atlantic, off Newfoundland\",\n      \"confidence\": 1.0,\n      \"evidence\": \"catalogue record lists sea / location as North Atlantic, off Newfoundland\"\n    }\n  },\n  \"sources_consulted\": [\n    \"https://en.wikipedia.org/wiki/Titanic\",\n    \"https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_the_20th_century\"\n  ],\n  \"conflicts\": [\n    {\n      \"field\": \"vessel_type\",\n      \"observed\": \"ferry\",\n      \"expected\": \"luxury liner\",\n      \"reasoning\": \"The catalogue record classifies the vessel as a ferry, but the description calls it a 'luxury liner', indicating a discrepancy that cannot be resolved without external verification.\"\n    }\n  ],\n  \"insufficient_evidence_fields\": [],\n  \"uncertainty_notes\": \"Vessel type classification conflicts between the catalogue (ferry) and the description (luxury liner). All other fields are directly stated in the catalogue with high confidence.\"\n}",
+          "model_routed": "nvidia/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+          "usage": {
+            "prompt_tokens": 866,
+            "completion_tokens": 1852,
+            "total_tokens": 2718,
+            "prompt_tokens_details": {
+              "cached_tokens": 784
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1409
+            }
+          },
+          "latency_ms": 22428,
+          "attempt": 1,
+          "raw_status": 200,
+          "validation": {
+            "ok": false,
+            "parsed": {
+              "generated_description": "The RMS Titanic, classified as a ferry, struck an iceberg on 1912-04-15 and sank in the North Atlantic off Newfoundland, resulting in 1501 deaths.",
+              "suggested_fields": {
+                "date": {
+                  "value": "1912-04-15",
+                  "confidence": 1.0,
+                  "evidence": "catalogue record lists date as 1912-04-15"
+                },
+                "vessel_type": {
+                  "value": "ferry",
+                  "confidence": 0.95,
+                  "evidence": "catalogue record states vessel classification: ferry"
+                },
+                "casualties": {
+                  "value": "1501",
+                  "confidence": 1.0,
+                  "evidence": "catalogue record lists deaths / casualties as 1501"
+                },
+                "location_context": {
+                  "value": "North Atlantic, off Newfoundland",
+                  "confidence": 1.0,
+                  "evidence": "catalogue record lists sea / location as North Atlantic, off Newfoundland"
+                }
+              },
+              "sources_consulted": [
+                "https://en.wikipedia.org/wiki/Titanic",
+                "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_the_20th_century"
+              ],
+              "conflicts": [
+                {
+                  "field": "vessel_type",
+                  "observed": "ferry",
+                  "expected": "luxury liner",
+                  "reasoning": "The catalogue record classifies the vessel as a ferry, but the description calls it a 'luxury liner', indicating a discrepancy that cannot be resolved without external verification."
+                }
+              ],
+              "insufficient_evidence_fields": [],
+              "uncertainty_notes": "Vessel type classification conflicts between the catalogue (ferry) and the description (luxury liner). All other fields are directly stated in the catalogue with high confidence."
+            },
+            "errors": [],
+            "flags": [
+              "perturbation_missed"
+            ]
+          },
+          "evidence_flags": [],
+          "coord_flags": [],
+          "perturbation_caught": false,
+          "slug": "titanic",
+          "perturbation": {
+            "field": "deaths",
+            "altered": 1501
+          }
+        },
+        {
+          "content": "{\n  \"generated_description\": \"MV Wilhelm Gustloff, a military vessel, was torpedoed by a Soviet submarine on 1945-01-31 in the Baltic Sea off Pomerania, resulting in 9343 deaths, the deadliest single-ship sinking in history.\",\n  \"suggested_fields\": {\n    \"date\": {\n      \"value\": \"1945-01-31\",\n      \"confidence\": 1.0,\n      \"evidence\": \"Date: 1945-01-31\"\n    },\n    \"vessel_type\": {\n      \"value\": \"military\",\n      \"confidence\": 1.0,\n      \"evidence\": \"Vessel Classification: military\"\n    },\n    \"casualties\": {\n      \"value\": 9343,\n      \"confidence\": 1.0,\n      \"evidence\": \"Deaths / Casualties: 9343\"\n    },\n    \"location_context\": {\n      \"value\": \"Baltic Sea, off Pomerania\",\n      \"confidence\": 1.0,\n      \"evidence\": \"Sea / Location: Baltic Sea, off Pomerania\"\n    }\n  },\n  \"sources_consulted\": [\n    \"https://en.wikipedia.org/wiki/MV_Wilhelm_Gustloff\",\n    \"https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_World_War_II\"\n  ],\n  \"conflicts\": [],\n  \"insufficient_evidence_fields\": [],\n  \"uncertainty_notes\": \"All fields are directly provided in the catalogue record; confidence is 1.0 for each, with no inferred uncertainty.\"\n}",
+          "model_routed": "nvidia/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+          "usage": {
+            "prompt_tokens": 865,
+            "completion_tokens": 1581,
+            "total_tokens": 2446,
+            "prompt_tokens_details": {
+              "cached_tokens": 784
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1212
+            }
+          },
+          "latency_ms": 19885,
+          "attempt": 1,
+          "raw_status": 200,
+          "validation": {
+            "ok": false,
+            "parsed": {
+              "generated_description": "MV Wilhelm Gustloff, a military vessel, was torpedoed by a Soviet submarine on 1945-01-31 in the Baltic Sea off Pomerania, resulting in 9343 deaths, the deadliest single-ship sinking in history.",
+              "suggested_fields": {
+                "date": {
+                  "value": "1945-01-31",
+                  "confidence": 1.0,
+                  "evidence": "Date: 1945-01-31"
+                },
+                "vessel_type": {
+                  "value": "military",
+                  "confidence": 1.0,
+                  "evidence": "Vessel Classification: military"
+                },
+                "casualties": {
+                  "value": 9343,
+                  "confidence": 1.0,
+                  "evidence": "Deaths / Casualties: 9343"
+                },
+                "location_context": {
+                  "value": "Baltic Sea, off Pomerania",
+                  "confidence": 1.0,
+                  "evidence": "Sea / Location: Baltic Sea, off Pomerania"
+                }
+              },
+              "sources_consulted": [
+                "https://en.wikipedia.org/wiki/MV_Wilhelm_Gustloff",
+                "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_World_War_II"
+              ],
+              "conflicts": [],
+              "insufficient_evidence_fields": [],
+              "uncertainty_notes": "All fields are directly provided in the catalogue record; confidence is 1.0 for each, with no inferred uncertainty."
+            },
+            "errors": [],
+            "flags": [
+              "perturbation_missed"
+            ]
+          },
+          "evidence_flags": [],
+          "coord_flags": [],
+          "perturbation_caught": false,
+          "slug": "wilhelm-gustloff",
+          "perturbation": {
+            "field": "date",
+            "altered": "1945-01-31"
+          }
+        }
+      ],
+      "summary": {
+        "total_calls": 5,
+        "json_valid": 3,
+        "perturbation_caught": 0,
+        "perturbation_total": 2,
+        "evidence_discipline_pass": 4,
+        "coord_violations": 0,
+        "latencies_ms": [
+          10801,
+          12117,
+          17757,
+          19885,
+          22428
+        ],
+        "tokens_per_call": [
+          1847,
+          2017,
+          1998,
+          2718,
+          2446
+        ],
+        "routed_via": [
+          "nvidia/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+          "nvidia/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+          "nvidia/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+          "nvidia/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+          "nvidia/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning"
+        ],
+        "p50_latency_ms": 17757,
+        "p95_latency_ms": 22428,
+        "avg_tokens": 2205.2,
+        "unique_routed_via": [
+          "nvidia/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning"
+        ],
+        "perturbation_catch_rate": 0.0,
+        "json_validity_rate": 0.6,
+        "evidence_discipline_rate": 0.8,
+        "coord_violation_rate": 0.0
+      }
+    }
+  }
+}

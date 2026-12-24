@@ -1,0 +1,59 @@
+{
+  "id": "wsk-unnamed-shipwreck-canmore-289539",
+  "original_record_key": {
+    "name": "Unnamed Shipwreck - Canmore 289539",
+    "slug": "unnamed-shipwreck-canmore-289539",
+    "record_content_hash": "dd33ac1c8a627b27"
+  },
+  "generated_description": "An unclassified cargo vessel that sank in international waters off the Scottish coast. The date and circumstances of loss are currently unknown.",
+  "suggested_fields": {
+    "date": {
+      "value": "UNKNOWN",
+      "confidence": 1.0,
+      "evidence": "The catalogue record explicitly lists the date as Unknown."
+    },
+    "vessel_type": {
+      "value": "cargo",
+      "confidence": 1.0,
+      "evidence": "The catalogue record lists Vessel Classification as cargo."
+    },
+    "casualties": {
+      "value": "UNKNOWN",
+      "confidence": 1.0,
+      "evidence": "The catalogue record lists Deaths / Casualties as Unknown."
+    },
+    "location_context": {
+      "value": "International waters off the Scottish coast",
+      "confidence": 1.0,
+      "evidence": "The catalogue record lists Sea / Location as international waters and the description as off the Scottish coast."
+    }
+  },
+  "sources_consulted": [
+    "http://www.wikidata.org/entity/Q103924149"
+  ],
+  "conflicts": [],
+  "insufficient_evidence_fields": [
+    "date",
+    "casualties"
+  ],
+  "uncertainty_notes": "All field values are derived strictly from the provided catalogue record. No external facts have been introduced. The source provided is a Wikidata link; the catalogue data is treated as the primary ground truth for this proposal.",
+  "fact_check": {
+    "verdict": "consistent",
+    "conflicts": [],
+    "checks_run": [
+      "schema_types",
+      "coordinate_ban",
+      "no_evidence",
+      "invented_date",
+      "perturbation"
+    ]
+  },
+  "confidence": 1.0,
+  "model": "agnes/agnes-3.0-flash",
+  "provider": "freellmapi",
+  "prompt_version": "pv-1",
+  "generated_at": "2026-12-20T06:47:58.060329+00:00",
+  "validation_status": "approved",
+  "validation_flags": [],
+  "perturbation_applied": false
+}

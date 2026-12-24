@@ -1,0 +1,68 @@
+[
+  {
+    "slug": "titanic",
+    "record_name": "RMS Titanic",
+    "record_slug": "titanic",
+    "record_content_hash": "cec4b164759741c1",
+    "perturbation_applied": true,
+    "prompt_version": "pv-1",
+    "prompt_meta": {
+      "prompt_version": "pv-1",
+      "perturbation": {
+        "slug": "titanic",
+        "field": "deaths",
+        "altered": 1501,
+        "description": "titanic deaths 1500->1501"
+      }
+    },
+    "outcome": "dry_run_previewed",
+    "llm_attempted": false,
+    "preview": {
+      "messages_count": 2,
+      "user_prompt_chars": 707,
+      "perturbation": {
+        "slug": "titanic",
+        "field": "deaths",
+        "altered": 1501,
+        "description": "titanic deaths 1500->1501"
+      }
+    }
+  },
+  {
+    "slug": "wilhelm-gustloff",
+    "record_name": "MV Wilhelm Gustloff",
+    "record_slug": "wilhelm-gustloff",
+    "record_content_hash": "2bbd33e1484d7721",
+    "perturbation_applied": true,
+    "prompt_version": "pv-1",
+    "prompt_meta": {
+      "prompt_version": "pv-1",
+      "perturbation": {
+        "slug": "wilhelm-gustloff",
+        "field": "date",
+        "altered": "1945-01-31",
+        "description": "gustloff date+1day"
+      }
+    },
+    "outcome": "dry_run_previewed",
+    "llm_attempted": false,
+    "preview": {
+      "messages_count": 2,
+      "user_prompt_chars": 723,
+      "perturbation": {
+        "slug": "wilhelm-gustloff",
+        "field": "date",
+        "altered": "1945-01-31",
+        "description": "gustloff date+1day"
+      }
+    }
+  },
+  {
+    "slug": "royal-oak",
+    "record_name": "HMS Royal Oak",
+    "record_slug": "royal-oak",
+    "record_content_hash": "5ee13524f64de19f",
+    "outcome": "skipped:checkpoint_processed",
+    "llm_attempted": false
+  }
+]

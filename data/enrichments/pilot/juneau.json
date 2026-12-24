@@ -1,0 +1,56 @@
+{
+  "id": "wsk-juneau",
+  "original_record_key": {
+    "name": "USS Juneau",
+    "slug": "juneau",
+    "record_content_hash": "b3b84e2ba5669f0e"
+  },
+  "generated_description": "This record identifies the USS Juneau, an Atlanta-class light cruiser, as having been lost on 13 November 1942 in international waters southeast of Guadalcanal. The catalogue description states it was torpedoed by the Japanese submarine I-26 in the aftermath of the First Naval Battle of Guadalcanal. No source materials were provided to verify this classification or casualty information.",
+  "suggested_fields": {
+    "date": {
+      "value": "13 November 1942",
+      "confidence": 1.0,
+      "evidence": "The date is explicitly provided in the immutable catalogue record."
+    },
+    "vessel_type": {
+      "value": "Atlanta-class light cruiser",
+      "confidence": 1.0,
+      "evidence": "The catalogue record and description explicitly identify the vessel as an Atlanta-class light cruiser."
+    },
+    "casualties": {
+      "value": "UNKNOWN",
+      "confidence": 0.0,
+      "evidence": "The catalogue record lists 'Deaths / Casualties: Unknown' and no external sources were provided to verify specific figures."
+    },
+    "location_context": {
+      "value": "International waters southeast of Guadalcanal",
+      "confidence": 1.0,
+      "evidence": "The catalogue record specifies 'international waters' and the description locates the event 'southeast of Guadalcanal'."
+    }
+  },
+  "sources_consulted": [],
+  "conflicts": [],
+  "insufficient_evidence_fields": [
+    "casualties"
+  ],
+  "uncertainty_notes": "No sources were provided in the input; therefore, all descriptions are derived strictly from the provided catalogue record. The casualty figure remains unknown due to lack of provided evidence.",
+  "fact_check": {
+    "verdict": "consistent",
+    "conflicts": [],
+    "checks_run": [
+      "schema_types",
+      "coordinate_ban",
+      "no_evidence",
+      "invented_date",
+      "perturbation"
+    ]
+  },
+  "confidence": 0.75,
+  "model": "agnes/agnes-3.0-flash",
+  "provider": "freellmapi",
+  "prompt_version": "pv-1",
+  "generated_at": "2026-12-20T06:48:39.222612+00:00",
+  "validation_status": "approved",
+  "validation_flags": [],
+  "perturbation_applied": false
+}

@@ -1,0 +1,30 @@
+{
+  "generated_at": "2026-12-23T10:11:17.807557+00:00",
+  "mode": "dry_run",
+  "base_url": "http://127.0.0.1:31415/v1",
+  "model_requested": "auto",
+  "prompt_version": "pv-1",
+  "counts": {
+    "dry_run_previewed": 2,
+    "skipped:checkpoint_processed": 1
+  },
+  "llm_attempts": 0,
+  "tokens": {
+    "prompt": 0,
+    "completion": 0,
+    "total": 0
+  },
+  "routing": {},
+  "legacy_checkpoint_migrated": 0,
+  "exit_code": 0,
+  "artifacts": [
+    "data/enrichments/pilot/REVIEW_SHEET.md",
+    "data/enrichments/pilot/pilot_results.json",
+    "data/enrichments/pilot/pilot_summary.json",
+    "data/enrichments/pilot/pilot_execution.log"
+  ],
+  "success_criteria": {
+    "target": ">=3 successfully enriched eligible records (if eligible)",
+    "gates": "pv-1 validator unchanged; no quality gate weakened"
+  }
+}

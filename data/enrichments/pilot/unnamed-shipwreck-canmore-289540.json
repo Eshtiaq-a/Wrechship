@@ -1,0 +1,59 @@
+{
+  "id": "wsk-unnamed-shipwreck-canmore-289540",
+  "original_record_key": {
+    "name": "Unnamed Shipwreck - Canmore 289540",
+    "slug": "unnamed-shipwreck-canmore-289540",
+    "record_content_hash": "03560b7ab35bcfe8"
+  },
+  "generated_description": "Unidentified cargo vessel wrecked off the Scottish coast, recorded in international waters near latitude 59.89 and longitude -1.34 (approximate). No date of loss, casualty figures, or specific vessel identity are currently known.",
+  "suggested_fields": {
+    "date": {
+      "value": "UNKNOWN",
+      "confidence": 1.0,
+      "evidence": "Catalogue record explicitly states 'Date: Unknown'; no date provided in the sole source (Wikidata Q103924150) is verifiable from the input."
+    },
+    "vessel_type": {
+      "value": "cargo",
+      "confidence": 0.85,
+      "evidence": "Directly stated in catalogue field 'Vessel Classification: cargo'."
+    },
+    "casualties": {
+      "value": "UNKNOWN",
+      "confidence": 1.0,
+      "evidence": "Catalogue record explicitly states 'Deaths / Casualties: Unknown'."
+    },
+    "location_context": {
+      "value": "international waters off the Scottish coast",
+      "confidence": 0.8,
+      "evidence": "Catalogue fields 'Sea / Location: international waters' and 'Catalogue Description: shipwreck off the Scottish coast' combined."
+    }
+  },
+  "sources_consulted": [
+    "http://www.wikidata.org/entity/Q103924150"
+  ],
+  "conflicts": [],
+  "insufficient_evidence_fields": [
+    "date",
+    "casualties"
+  ],
+  "uncertainty_notes": "The sole provided source is a Wikidata item; without access to its structured statements, no additional enrichment (such as a specific date, nationality, or fate details) can be verified. Coordinates are marked 'approx' in the catalogue, so no coordinate-based precision upgrade is proposed. No casualty figures, sinking date, or vessel name can be responsibly inferred from the available evidence.",
+  "fact_check": {
+    "verdict": "consistent",
+    "conflicts": [],
+    "checks_run": [
+      "schema_types",
+      "coordinate_ban",
+      "no_evidence",
+      "invented_date",
+      "perturbation"
+    ]
+  },
+  "confidence": 0.9125,
+  "model": "agnes/agnes-3.0-flash",
+  "provider": "freellmapi",
+  "prompt_version": "pv-1",
+  "generated_at": "2026-12-20T06:47:55.633125+00:00",
+  "validation_status": "approved",
+  "validation_flags": [],
+  "perturbation_applied": false
+}

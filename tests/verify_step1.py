@@ -330,7 +330,7 @@ def check_sitemaps(catalogue):
     # Static pages — only pages that actually exist (index.html in dist/ or root)
     static = ['about/', 'attribution/', 'contact/', 'cookies/', 'privacy/', 'docs/',
               'api/', 'library/', 'near-me/', 'compare/', 'contribute/', 'newsletter/',
-              'premium/', 'wrecks/', 'embeds/', 'samples/']
+              'premium/', 'wrecks/', 'embeds/', 'samples/', 'explore/']
     for s in static:
         if (DIST / s / 'index.html').exists() or (DIST / (s.rstrip('/') + '.html')).exists():
             expected_urls.add(f'{BASE_URL}/{s}')

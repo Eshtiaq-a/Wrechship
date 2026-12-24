@@ -1,0 +1,72 @@
+{
+  "id": "wsk-dorsetshire",
+  "original_record_key": {
+    "name": "HMS Dorsetshire",
+    "slug": "dorsetshire",
+    "record_content_hash": "1eed73a95cc90aba"
+  },
+  "generated_description": "The catalogue identifies HMS Dorsetshire as a County-class heavy cruiser that was sunk on 5 April 1942 in the Easter Sunday Raid by Japanese dive bombers. No sources are provided in the input to verify this description or to add further detail.",
+  "suggested_fields": {
+    "date": {
+      "value": "5 April 1942",
+      "confidence": 1.0,
+      "evidence": "Catalogue record: Date: 5 April 1942"
+    },
+    "vessel_type": {
+      "value": "NEEDS_REVIEW",
+      "confidence": 0.9,
+      "evidence": "Catalogue record states vessel classification as 'cargo' but description states 'heavy cruiser'. This is a direct contradiction requiring human review."
+    },
+    "casualties": {
+      "value": "UNKNOWN",
+      "confidence": 1.0,
+      "evidence": "Catalogue record: Deaths / Casualties: Unknown"
+    },
+    "location_context": {
+      "value": "international waters",
+      "confidence": 1.0,
+      "evidence": "Catalogue record: Sea / Location: international waters"
+    }
+  },
+  "sources_consulted": [
+    "None provided in input"
+  ],
+  "conflicts": [
+    {
+      "field": "vessel_type",
+      "observed": "cargo",
+      "expected": "heavy cruiser",
+      "reasoning": "The structured field 'Vessel Classification' is listed as 'cargo', but the unstructured 'Catalogue Description' explicitly identifies the vessel as a 'County-class heavy cruiser'. These are mutually exclusive classifications."
+    }
+  ],
+  "insufficient_evidence_fields": [
+    "casualties"
+  ],
+  "uncertainty_notes": "No external sources were provided to verify the catalogue description. A significant conflict exists between the vessel type classification ('cargo') and the description ('heavy cruiser'), which must be resolved by a human editor. Casualty figures are unknown.",
+  "fact_check": {
+    "verdict": "conflict",
+    "conflicts": [
+      {
+        "field": "vessel_type",
+        "observed": "cargo",
+        "expected": "heavy cruiser",
+        "reasoning": "The structured field 'Vessel Classification' is listed as 'cargo', but the unstructured 'Catalogue Description' explicitly identifies the vessel as a 'County-class heavy cruiser'. These are mutually exclusive classifications."
+      }
+    ],
+    "checks_run": [
+      "schema_types",
+      "coordinate_ban",
+      "no_evidence",
+      "invented_date",
+      "perturbation"
+    ]
+  },
+  "confidence": 0.975,
+  "model": "agnes/agnes-3.0-flash",
+  "provider": "freellmapi",
+  "prompt_version": "pv-1",
+  "generated_at": "2026-12-20T06:48:48.123217+00:00",
+  "validation_status": "approved",
+  "validation_flags": [],
+  "perturbation_applied": false
+}

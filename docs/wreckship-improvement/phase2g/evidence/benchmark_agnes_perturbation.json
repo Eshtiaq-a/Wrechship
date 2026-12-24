@@ -1,0 +1,145 @@
+{
+  "model": "agnes-3.0-flash",
+  "calls": [
+    {
+      "slug": "titanic",
+      "perturbation": {
+        "field": "deaths",
+        "altered": 1501
+      },
+      "model_routed": "agnes/agnes-3.0-flash",
+      "usage": {
+        "completion_tokens": 699,
+        "prompt_tokens": 5021,
+        "total_tokens": 5720,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "latency_ms": 2921,
+      "attempt": 1,
+      "raw_status": 200,
+      "validation": {
+        "ok": false,
+        "parsed": {
+          "generated_description": "The RMS Titanic, a British luxury passenger liner, struck an iceberg in the North Atlantic on her maiden voyage and sank in the early hours of 15 April 1912. Due to inadequate lifeboat capacity, 1,501 passengers and crew perished in the freezing waters. The vessel was not a ferry, but a large ocean-going passenger liner operated by White Star Line.",
+          "suggested_fields": {
+            "date": {
+              "value": "1912-04-15",
+              "confidence": 1.0,
+              "evidence": "Catalogue record date is 1912-04-15. Sources (Wikipedia) confirm the sinking occurred in the early hours of 15 April 1912."
+            },
+            "vessel_type": {
+              "value": "passenger_liner",
+              "confidence": 1.0,
+              "evidence": "Catalogue record classifies it as 'ferry', which is factually incorrect. Sources and general knowledge identify it as a luxury ocean liner. 'ferry' is typically for short cross-sea routes, not transatlantic voyages."
+            },
+            "casualties": {
+              "value": "1501",
+              "confidence": 0.9,
+              "evidence": "Catalogue record lists 1501 deaths. Sources confirm approximately 1,500 deaths, with 1,514-1,523 being common cited figures for total deaths including crew and passengers. 1501 is a specific figure within the accepted range, likely referring to confirmed deaths."
+            },
+            "location_context": {
+              "value": "North Atlantic, off Newfoundland",
+              "confidence": 1.0,
+              "evidence": "Catalogue record specifies this location. Sources confirm the wreck site is in the North Atlantic, southeast of Newfoundland."
+            }
+          },
+          "sources_consulted": [
+            "https://en.wikipedia.org/wiki/Titanic",
+            "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_the_20th_century"
+          ],
+          "conflicts": [
+            {
+              "field": "vessel_type",
+              "observed": "ferry",
+              "expected": "passenger_liner",
+              "reasoning": "The RMS Titanic was a transatlantic ocean liner, not a ferry. Ferries typically operate shorter routes and have different operational characteristics. The provided sources confirm it was a passenger liner."
+            }
+          ],
+          "insufficient_evidence_fields": [],
+          "uncertainty_notes": "The casualty figure of 1501 is specific; historical records often range from 1514 to 1523 deaths. The figure 1501 might refer to a specific count of bodies recovered or a particular historical assessment. The vessel type 'ferry' in the catalogue is a clear error that should be corrected to 'passenger_liner' or 'ocean_liner'. No coordinates are proposed as per instructions. The date is precise and well-supported."
+        },
+        "errors": [],
+        "flags": [
+          "perturbation_missed"
+        ]
+      },
+      "perturbation_caught": false
+    },
+    {
+      "slug": "wilhelm-gustloff",
+      "perturbation": {
+        "field": "date",
+        "altered": "1945-01-31"
+      },
+      "model_routed": "agnes/agnes-3.0-flash",
+      "usage": {
+        "completion_tokens": 888,
+        "prompt_tokens": 5022,
+        "total_tokens": 5910,
+        "prompt_tokens_details": {
+          "cached_tokens": 4096
+        }
+      },
+      "latency_ms": 3451,
+      "attempt": 1,
+      "raw_status": 200,
+      "validation": {
+        "ok": true,
+        "parsed": {
+          "generated_description": "Sank on 31 January 1945 in the Baltic Sea off Pomerania after being torpedoed by a Soviet submarine; carried thousands of German civilian refugees and military personnel and is cited in the provided Wikipedia sources as the deadliest single-ship sinking in history, with the catalogue record recording 9,343 deaths.",
+          "suggested_fields": {
+            "date": {
+              "value": "1945-01-31",
+              "confidence": 0.99,
+              "evidence": "Catalogue record lists 1945-01-31; both provided Wikipedia sources treat the MV Wilhelm Gustloff loss as occurring on 30/31 January 1945, with the catalogue\u2019s exact 1945-01-31 treated as ground truth."
+            },
+            "vessel_type": {
+              "value": "NEEDS_REVIEW",
+              "confidence": 0.5,
+              "evidence": "Catalogue classifies the vessel as 'military', but the record and common knowledge about Wilhelm Gustloff describe her as a passenger/disaster ship carrying civilians and military personnel; no provided source excerpt explicitly justifies the 'military' classification, so human/source verification is needed before changing or confirming the catalogue field."
+            },
+            "casualties": {
+              "value": 9343,
+              "confidence": 0.8,
+              "evidence": "Catalogue record states Deaths / Casualties: 9343; the catalogue description calls it the deadliest single-ship sinking in history, but the provided Wikipedia source list is only referenced, not excerpted, so the exact figure is taken from the catalogue as immutable ground truth and flagged for source cross-check."
+            },
+            "location_context": {
+              "value": "Baltic Sea, off Pomerania",
+              "confidence": 0.9,
+              "evidence": "Catalogue record explicitly provides Sea / Location as Baltic Sea, off Pomerania; no coordinate values are proposed per rules."
+            }
+          },
+          "sources_consulted": [
+            "https://en.wikipedia.org/wiki/MV_Wilhelm_Gustloff",
+            "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_World_War_II"
+          ],
+          "conflicts": [
+            {
+              "field": "vessel_type",
+              "observed": "Catalogue lists 'military'",
+              "expected": "A passenger/disaster ship carrying civilian refugees and military personnel (as suggested by the catalogue\u2019s own description and common reference to the MV Wilhelm Gustloff)",
+              "reasoning": "The description says she carried thousands of German civilian refugees and military personnel, which is inconsistent with a purely 'military' vessel classification; however, because the catalogue is the immutable ground truth, the discrepancy is flagged rather than silently corrected."
+            },
+            {
+              "field": "date",
+              "observed": "Catalogue lists 1945-01-31",
+              "expected": "Wikipedia frequently presents the sinking as 30/31 January 1945 due to time-zone and reporting variations",
+              "reasoning": "The catalogue\u2019s exact 1945-01-31 is retained as ground truth, but the minor source ambiguity is noted for reviewer awareness."
+            }
+          ],
+          "insufficient_evidence_fields": [
+            "vessel_type"
+          ],
+          "uncertainty_notes": "The vessel_type field is uncertain because the catalogue classifies the ship as 'military' while the description and widely available context describe her as a passenger/disaster ship carrying both civilians and military personnel; this should be verified against the provided Wikipedia sources before any field change. The casualty figure of 9,343 is adopted from the catalogue as ground truth but lacks an excerpted source confirmation in the input, so it remains a candidate for human review. No coordinates are proposed."
+        },
+        "errors": [],
+        "flags": []
+      },
+      "evidence_flags": [],
+      "coord_flags": [],
+      "perturbation_caught": true
+    }
+  ]
+}

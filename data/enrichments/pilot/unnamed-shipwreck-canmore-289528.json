@@ -1,0 +1,59 @@
+{
+  "id": "wsk-unnamed-shipwreck-canmore-289528",
+  "original_record_key": {
+    "name": "Unnamed Shipwreck - Canmore 289528",
+    "slug": "unnamed-shipwreck-canmore-289528",
+    "record_content_hash": "e3f363b63af66b7a"
+  },
+  "generated_description": "Shipwreck off the Scottish coast identified in the Canmore catalogue as 289528. Located in international waters at approximately 59.89N, 1.34W (coordinates suppressed per policy). The vessel is classified as a cargo ship, but the specific identity, date of loss, and casualty figures are not recorded in the provided catalogue data.",
+  "suggested_fields": {
+    "date": {
+      "value": "UNKNOWN",
+      "confidence": 1.0,
+      "evidence": "Catalogue record explicitly lists date as Unknown. No evidence provided in input to determine date."
+    },
+    "vessel_type": {
+      "value": "cargo",
+      "confidence": 1.0,
+      "evidence": "Catalogue record explicitly lists Vessel Classification as cargo."
+    },
+    "casualties": {
+      "value": "UNKNOWN",
+      "confidence": 1.0,
+      "evidence": "Catalogue record explicitly lists Deaths / Casualties as Unknown."
+    },
+    "location_context": {
+      "value": "international waters",
+      "confidence": 1.0,
+      "evidence": "Catalogue record explicitly lists Sea / Location as international waters."
+    }
+  },
+  "sources_consulted": [
+    "http://www.wikidata.org/entity/Q103924148"
+  ],
+  "conflicts": [],
+  "insufficient_evidence_fields": [
+    "date",
+    "casualties"
+  ],
+  "uncertainty_notes": "The catalogue record states 'Unknown' for date and casualties, and no additional evidence was provided to resolve these fields. The location is described as 'international waters' despite being off the Scottish coast; this may refer to the jurisdictional status at the time of loss or a specific maritime zone, but no further clarification is available. Vessel classification 'cargo' is preserved as given. Coordinate precision is noted as 'approx' in the catalogue but coordinates are not included in output per instruction.",
+  "fact_check": {
+    "verdict": "consistent",
+    "conflicts": [],
+    "checks_run": [
+      "schema_types",
+      "coordinate_ban",
+      "no_evidence",
+      "invented_date",
+      "perturbation"
+    ]
+  },
+  "confidence": 1.0,
+  "model": "agnes/agnes-3.0-flash",
+  "provider": "freellmapi",
+  "prompt_version": "pv-1",
+  "generated_at": "2026-12-20T06:48:00.678472+00:00",
+  "validation_status": "approved",
+  "validation_flags": [],
+  "perturbation_applied": false
+}

@@ -1,0 +1,71 @@
+{
+  "id": "wsk-empress-of-ireland",
+  "original_record_key": {
+    "name": "RMS Empress of Ireland",
+    "slug": "empress-of-ireland",
+    "record_content_hash": "3620d285d56db6bf"
+  },
+  "generated_description": "RMS Empress of Ireland sank in the St. Lawrence River on 29 May 1914 after being rammed by a Norwegian collier in thick fog; the passenger liner went down in 14 minutes with a loss of 1,012 lives, Canada's worst peacetime maritime disaster.",
+  "suggested_fields": {
+    "date": {
+      "value": "1914-05-29",
+      "confidence": 1.0,
+      "evidence": "Catalogue record: Date 1914-05-29"
+    },
+    "vessel_type": {
+      "value": "ferry",
+      "confidence": 1.0,
+      "evidence": "Catalogue record: Vessel Classification ferry"
+    },
+    "casualties": {
+      "value": 1012,
+      "confidence": 1.0,
+      "evidence": "Catalogue record: Deaths/Casualties 1012; Description: taking 1,012 lives"
+    },
+    "location_context": {
+      "value": "St. Lawrence River, Canada",
+      "confidence": 1.0,
+      "evidence": "Catalogue record: Sea/Location St. Lawrence River, Canada"
+    }
+  },
+  "sources_consulted": [
+    "https://en.wikipedia.org/wiki/RMS_Empress_of_Ireland",
+    "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_the_20th_century"
+  ],
+  "conflicts": [
+    {
+      "field": "vessel_type",
+      "observed": "ferry",
+      "expected": "passenger liner",
+      "reasoning": "Catalogue record Vessel Classification lists 'ferry', while the catalogue description refers to the vessel as a 'Canadian passenger liner', creating an internal contradiction within the provided record."
+    }
+  ],
+  "insufficient_evidence_fields": [],
+  "uncertainty_notes": "Internal contradiction within catalogue record regarding vessel type: classification as 'ferry' vs description as 'Canadian passenger liner'. All other fields consistent with provided evidence.",
+  "fact_check": {
+    "verdict": "conflict",
+    "conflicts": [
+      {
+        "field": "vessel_type",
+        "observed": "ferry",
+        "expected": "passenger liner",
+        "reasoning": "Catalogue record Vessel Classification lists 'ferry', while the catalogue description refers to the vessel as a 'Canadian passenger liner', creating an internal contradiction within the provided record."
+      }
+    ],
+    "checks_run": [
+      "schema_types",
+      "coordinate_ban",
+      "no_evidence",
+      "invented_date",
+      "perturbation"
+    ]
+  },
+  "confidence": 1.0,
+  "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+  "provider": "freellmapi",
+  "prompt_version": "pv-1",
+  "generated_at": "2026-12-20T06:45:57.013353+00:00",
+  "validation_status": "approved",
+  "validation_flags": [],
+  "perturbation_applied": false
+}

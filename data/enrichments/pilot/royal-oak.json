@@ -1,0 +1,56 @@
+{
+  "id": "wsk-royal-oak",
+  "original_record_key": {
+    "name": "HMS Royal Oak",
+    "slug": "royal-oak",
+    "record_content_hash": "5ee13524f64de19f"
+  },
+  "generated_description": "Enrichment populated entirely from catalogue record ground truth; no speculative or external data added.",
+  "suggested_fields": {
+    "date": {
+      "value": "1939-10-14",
+      "confidence": 1.0,
+      "evidence": "Catalogue record: Date field"
+    },
+    "vessel_type": {
+      "value": "military",
+      "confidence": 1.0,
+      "evidence": "Catalogue record: Vessel Classification field"
+    },
+    "casualties": {
+      "value": 835,
+      "confidence": 1.0,
+      "evidence": "Catalogue record: Deaths/Casualties field"
+    },
+    "location_context": {
+      "value": "Scapa Flow, Orkney Islands, Scotland",
+      "confidence": 1.0,
+      "evidence": "Catalogue record: Sea/Location field"
+    }
+  },
+  "sources_consulted": [
+    "https://en.wikipedia.org/wiki/HMS_Royal_Oak_(08)"
+  ],
+  "conflicts": [],
+  "insufficient_evidence_fields": [],
+  "uncertainty_notes": "All values derived directly from the provided catalogue record, which is treated as absolute ground truth per editorial rules. The Wikipedia URL is listed as a provided source but its content was not independently verified.",
+  "fact_check": {
+    "verdict": "consistent",
+    "conflicts": [],
+    "checks_run": [
+      "schema_types",
+      "coordinate_ban",
+      "no_evidence",
+      "invented_date",
+      "perturbation"
+    ]
+  },
+  "confidence": 1.0,
+  "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+  "provider": "freellmapi",
+  "prompt_version": "pv-1",
+  "generated_at": "2026-12-20T06:42:11.578712+00:00",
+  "validation_status": "approved",
+  "validation_flags": [],
+  "perturbation_applied": false
+}

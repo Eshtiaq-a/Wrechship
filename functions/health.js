@@ -1,3 +1,5 @@
+import { securityHeaders } from './_security-headers.js';
+
 /**
  * Cloudflare Pages Function: Health Check
  * GET /health
@@ -32,6 +34,7 @@ export async function onRequestGet({ env, request }) {
     service: 'wreckship-functions',
   }), {
     headers: {
+      ...securityHeaders(),
       'content-type': 'application/json;charset=UTF-8',
       'cache-control': 'no-cache, no-store, must-revalidate',
       'access-control-allow-origin': '*',

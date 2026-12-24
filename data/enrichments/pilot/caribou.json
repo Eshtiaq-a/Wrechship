@@ -1,0 +1,56 @@
+{
+  "id": "wsk-caribou",
+  "original_record_key": {
+    "name": "SS Caribou",
+    "slug": "caribou",
+    "record_content_hash": "45324bf55311257f"
+  },
+  "generated_description": "The catalogue record identifies the SS Caribou as a passenger ferry that was torpedoed in the Cabot Strait, Canada, on 14 October 1942. No further details are provided.",
+  "suggested_fields": {
+    "date": {
+      "value": "1942-10-14",
+      "confidence": 1.0,
+      "evidence": "Directly taken from the immutable catalogue record."
+    },
+    "vessel_type": {
+      "value": "ferry",
+      "confidence": 1.0,
+      "evidence": "Directly taken from the immutable catalogue record."
+    },
+    "casualties": {
+      "value": "UNKNOWN",
+      "confidence": 0.0,
+      "evidence": "The catalogue record explicitly states 'Unknown' for deaths/casualties, and no other sources were provided to verify this."
+    },
+    "location_context": {
+      "value": "Cabot Strait, Canada",
+      "confidence": 1.0,
+      "evidence": "Directly taken from the immutable catalogue record's Sea / Location field."
+    }
+  },
+  "sources_consulted": [],
+  "conflicts": [],
+  "insufficient_evidence_fields": [
+    "casualties"
+  ],
+  "uncertainty_notes": "The record provides a date, vessel type, location, and cause of sinking, but the casualty figure is explicitly unknown. No sources were provided to verify or expand upon the information in the catalogue.",
+  "fact_check": {
+    "verdict": "consistent",
+    "conflicts": [],
+    "checks_run": [
+      "schema_types",
+      "coordinate_ban",
+      "no_evidence",
+      "invented_date",
+      "perturbation"
+    ]
+  },
+  "confidence": 0.75,
+  "model": "agnes/agnes-3.0-flash",
+  "provider": "freellmapi",
+  "prompt_version": "pv-1",
+  "generated_at": "2026-12-20T06:48:32.313726+00:00",
+  "validation_status": "approved",
+  "validation_flags": [],
+  "perturbation_applied": false
+}

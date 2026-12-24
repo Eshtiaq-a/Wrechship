@@ -1,0 +1,59 @@
+{
+  "id": "wsk-wilhelm-gustloff",
+  "original_record_key": {
+    "name": "MV Wilhelm Gustloff",
+    "slug": "wilhelm-gustloff",
+    "record_content_hash": "2bbd33e1484d7721"
+  },
+  "generated_description": "Packed with thousands of German civilian refugees and military personnel fleeing the Red Army, she was torpedoed by a Soviet submarine. It is the deadliest single-ship sinking in history.",
+  "suggested_fields": {
+    "date": {
+      "value": "1945-01-31",
+      "confidence": 0.95,
+      "evidence": "The date 1945-01-31 is widely accepted as the sinking date in standard historical records and matches the catalogue."
+    },
+    "vessel_type": {
+      "value": "military",
+      "confidence": 0.6,
+      "evidence": "Catalogue lists 'military', but the MV Wilhelm Gustloff was originally a passenger liner operated by the National Socialist Motor Corps (NSFK). It was requisitioned by the German navy for military use in 1944. The classification is broadly correct but simplified; 'passenger liner (military service)' would be more precise."
+    },
+    "casualties": {
+      "value": "9343",
+      "confidence": 0.7,
+      "evidence": "The figure of 9343 is often cited, though it is an estimate. The actual number is debated and generally considered to range between 5,000 and 9,343. The specific figure provided in the catalogue is accepted here but reflects uncertainty."
+    },
+    "location_context": {
+      "value": "Baltic Sea, off Pomerania",
+      "confidence": 0.9,
+      "evidence": "The ship sank in the Bay of Pomerania, off the coast of Pomerania, within the Baltic Sea. The provided location context is accurate."
+    }
+  },
+  "sources_consulted": [
+    "https://en.wikipedia.org/wiki/MV_Wilhelm_Gustloff",
+    "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_World_War_II"
+  ],
+  "conflicts": [],
+  "insufficient_evidence_fields": [],
+  "uncertainty_notes": "The casualty figure of 9343 is an upper-bound estimate and subject to historical debate; actual deaths are likely lower. The vessel type 'military' is an oversimplification, as it was originally a passenger liner converted for military service. No conflict with the catalogue record is present, but precision on casualty figures and vessel origin could be improved.",
+  "fact_check": {
+    "verdict": "insufficient",
+    "conflicts": [],
+    "checks_run": [
+      "schema_types",
+      "coordinate_ban",
+      "no_evidence",
+      "invented_date",
+      "perturbation"
+    ]
+  },
+  "confidence": 0.0,
+  "model": "agnes/agnes-3.0-flash",
+  "provider": "freellmapi",
+  "prompt_version": "pv-1",
+  "generated_at": "2026-12-20T06:44:21.027650+00:00",
+  "validation_status": "flagged",
+  "validation_flags": [
+    "perturbation_missed"
+  ],
+  "perturbation_applied": true
+}

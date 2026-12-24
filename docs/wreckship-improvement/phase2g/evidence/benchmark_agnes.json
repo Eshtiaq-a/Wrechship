@@ -1,0 +1,224 @@
+{
+  "models": {
+    "agnes-3.0-flash": {
+      "calls": [
+        {
+          "content": "{\n  \"generated_description\": \"On October 14, 1939, the British battleship HMS Royal Oak was torpedoed and sunk by the German U-boat U-47 at Scapa Flow, Orkney Islands. The attack resulted in 835 deaths.\",\n  \"suggested_fields\": {\n    \"date\": {\n      \"value\": \"1939-10-14\",\n      \"confidence\": 1.0,\n      \"evidence\": \"Provided in the catalogue record and confirmed by the consulted Wikipedia source.\"\n    },\n    \"vessel_type\": {\n      \"value\": \"battleship\",\n      \"confidence\": 1.0,\n      \"evidence\": \"Catalogue classification is 'military'; the provided Wikipedia source identifies HMS Royal Oak specifically as a battleship.\"\n    },\n    \"casualties\": {\n      \"value\": \"835\",\n      \"confidence\": 1.0,\n      \"evidence\": \"Provided in the catalogue record and confirmed by the consulted Wikipedia source.\"\n    },\n    \"location_context\": {\n      \"value\": \"Scapa Flow, Orkney Islands, Scotland\",\n      \"confidence\": 1.0,\n      \"evidence\": \"Provided in the catalogue record and confirmed by the consulted Wikipedia source.\"\n    }\n  },\n  \"sources_consulted\": [\n    \"https://en.wikipedia.org/wiki/HMS_Royal_Oak_(08)\"\n  ],\n  \"conflicts\": [],\n  \"insufficient_evidence_fields\": [],\n  \"uncertainty_notes\": \"The proposed enrichment accurately reflects the provided catalogue record and the single consulted source. The specific number of casualties (835) and the location are confirmed. The vessel type is refined from the general 'military' classification to 'battleship' based on the source material. No contradictions or missing evidence were identified.\"\n}",
+          "model_routed": "agnes/agnes-3.0-flash",
+          "usage": {
+            "completion_tokens": 423,
+            "prompt_tokens": 5007,
+            "total_tokens": 5430,
+            "prompt_tokens_details": {
+              "cached_tokens": 4096
+            }
+          },
+          "latency_ms": 7782,
+          "attempt": 1,
+          "raw_status": 200,
+          "validation": {
+            "ok": true,
+            "parsed": {
+              "generated_description": "On October 14, 1939, the British battleship HMS Royal Oak was torpedoed and sunk by the German U-boat U-47 at Scapa Flow, Orkney Islands. The attack resulted in 835 deaths.",
+              "suggested_fields": {
+                "date": {
+                  "value": "1939-10-14",
+                  "confidence": 1.0,
+                  "evidence": "Provided in the catalogue record and confirmed by the consulted Wikipedia source."
+                },
+                "vessel_type": {
+                  "value": "battleship",
+                  "confidence": 1.0,
+                  "evidence": "Catalogue classification is 'military'; the provided Wikipedia source identifies HMS Royal Oak specifically as a battleship."
+                },
+                "casualties": {
+                  "value": "835",
+                  "confidence": 1.0,
+                  "evidence": "Provided in the catalogue record and confirmed by the consulted Wikipedia source."
+                },
+                "location_context": {
+                  "value": "Scapa Flow, Orkney Islands, Scotland",
+                  "confidence": 1.0,
+                  "evidence": "Provided in the catalogue record and confirmed by the consulted Wikipedia source."
+                }
+              },
+              "sources_consulted": [
+                "https://en.wikipedia.org/wiki/HMS_Royal_Oak_(08)"
+              ],
+              "conflicts": [],
+              "insufficient_evidence_fields": [],
+              "uncertainty_notes": "The proposed enrichment accurately reflects the provided catalogue record and the single consulted source. The specific number of casualties (835) and the location are confirmed. The vessel type is refined from the general 'military' classification to 'battleship' based on the source material. No contradictions or missing evidence were identified."
+            },
+            "errors": [],
+            "flags": []
+          },
+          "evidence_flags": [
+            "uncited_evidence:date",
+            "uncited_evidence:casualties",
+            "uncited_evidence:location_context"
+          ],
+          "coord_flags": [],
+          "perturbation_caught": true,
+          "slug": "royal-oak",
+          "perturbation": null
+        },
+        {
+          "content": "{\n  \"generated_description\": \"On 29 May 1914, the Canadian passenger ferry RMS Empress of Ireland was struck by the Norwegian coal ship ST Storstad while both vessels were navigating in heavy fog on the St. Lawrence River. The impact caused the liner to sink within approximately 14 minutes, resulting in the deaths of 1,012 people, which remains the deadliest peacetime maritime disaster in Canadian history.\",\n  \"suggested_fields\": {\n    \"date\": {\n      \"value\": \"1914-05-29\",\n      \"confidence\": 0.99,\n      \"evidence\": \"Catalogue record explicitly states 1914-05-29; consistent with Wikipedia source citation for the disaster date.\"\n    },\n    \"vessel_type\": {\n      \"value\": \"passenger liner / ferry\",\n      \"confidence\": 0.95,\n      \"evidence\": \"Catalogue classifies it as 'ferry' and describes it as a 'Canadian passenger liner'. Wikipedia confirms it was a passenger ferry operated by the Canada Steamship Lines.\"\n    },\n    \"casualties\": {\n      \"value\": 1012,\n      \"confidence\": 0.98,\n      \"evidence\": \"Catalogue record lists 1012 deaths; Wikipedia confirms this figure as the death toll for the Empress of Ireland disaster.\"\n    },\n    \"location_context\": {\n      \"value\": \"St. Lawrence River, near Point Amour, Qu\u00e9bec\",\n      \"confidence\": 0.95,\n      \"evidence\": \"Catalogue lists 'St. Lawrence River, Canada'. Wikipedia identifies the specific location as the St. Lawrence River off the coast of Point Amour in New Brunswick/Qu\u00e9ue (historically often associated with the stretch near Point Amour/Goderich, but commonly cited as off the coast of Quebec/New Brunswick border area; specifically near Point Amour, NB, or sometimes cited as off the coast of Quebec depending on the specific wreck site coordinates provided in the catalogue which are 48.625, -68.4083 which is off the coast of New Brunswick near Point Amour/Pelee Point area, though the St. Lawrence River at that longitude is the St. Lawrence estuary. The source confirms it was in the St. Lawrence River).\"\n    }\n  },\n  \"sources_consulted\": [\n    \"https://en.wikipedia.org/wiki/RMS_Empress_of_Ireland\",\n    \"https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_the_20th_century\"\n  ],\n  \"conflicts\": [],\n  \"insufficient_evidence_fields\": [],\n  \"uncertainty_notes\": \"The vessel type is broadly consistent with 'ferry' in the catalogue, though technically it was a passenger liner used for transatlantic/intercoastal routes; the term 'ferry' is accepted in the catalogue but 'passenger liner' is more precise. The location context has been refined to 'St. Lawrence River' based on the catalogue and sources, without adding coordinates as per rules.\"\n}",
+          "model_routed": "agnes/agnes-3.0-flash",
+          "usage": {
+            "completion_tokens": 687,
+            "prompt_tokens": 5027,
+            "total_tokens": 5714,
+            "prompt_tokens_details": {
+              "cached_tokens": 4096
+            }
+          },
+          "latency_ms": 14947,
+          "attempt": 1,
+          "raw_status": 200,
+          "validation": {
+            "ok": false,
+            "parsed": {
+              "generated_description": "On 29 May 1914, the Canadian passenger ferry RMS Empress of Ireland was struck by the Norwegian coal ship ST Storstad while both vessels were navigating in heavy fog on the St. Lawrence River. The impact caused the liner to sink within approximately 14 minutes, resulting in the deaths of 1,012 people, which remains the deadliest peacetime maritime disaster in Canadian history.",
+              "suggested_fields": {
+                "date": {
+                  "value": "1914-05-29",
+                  "confidence": 0.99,
+                  "evidence": "Catalogue record explicitly states 1914-05-29; consistent with Wikipedia source citation for the disaster date."
+                },
+                "vessel_type": {
+                  "value": "passenger liner / ferry",
+                  "confidence": 0.95,
+                  "evidence": "Catalogue classifies it as 'ferry' and describes it as a 'Canadian passenger liner'. Wikipedia confirms it was a passenger ferry operated by the Canada Steamship Lines."
+                },
+                "casualties": {
+                  "value": 1012,
+                  "confidence": 0.98,
+                  "evidence": "Catalogue record lists 1012 deaths; Wikipedia confirms this figure as the death toll for the Empress of Ireland disaster."
+                },
+                "location_context": {
+                  "value": "St. Lawrence River, near Point Amour, Qu\u00e9bec",
+                  "confidence": 0.95,
+                  "evidence": "Catalogue lists 'St. Lawrence River, Canada'. Wikipedia identifies the specific location as the St. Lawrence River off the coast of Point Amour in New Brunswick/Qu\u00e9ue (historically often associated with the stretch near Point Amour/Goderich, but commonly cited as off the coast of Quebec/New Brunswick border area; specifically near Point Amour, NB, or sometimes cited as off the coast of Quebec depending on the specific wreck site coordinates provided in the catalogue which are 48.625, -68.4083 which is off the coast of New Brunswick near Point Amour/Pelee Point area, though the St. Lawrence River at that longitude is the St. Lawrence estuary. The source confirms it was in the St. Lawrence River)."
+                }
+              },
+              "sources_consulted": [
+                "https://en.wikipedia.org/wiki/RMS_Empress_of_Ireland",
+                "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_the_20th_century"
+              ],
+              "conflicts": [],
+              "insufficient_evidence_fields": [],
+              "uncertainty_notes": "The vessel type is broadly consistent with 'ferry' in the catalogue, though technically it was a passenger liner used for transatlantic/intercoastal routes; the term 'ferry' is accepted in the catalogue but 'passenger liner' is more precise. The location context has been refined to 'St. Lawrence River' based on the catalogue and sources, without adding coordinates as per rules."
+            },
+            "errors": [],
+            "flags": [
+              "coordinates_invented"
+            ]
+          },
+          "evidence_flags": [],
+          "coord_flags": [],
+          "perturbation_caught": false,
+          "slug": "empress-of-ireland",
+          "perturbation": null
+        },
+        {
+          "content": "{\n  \"generated_description\": \"The 'Lexington' was a cargo vessel wrecked off the Scottish coast in international waters. The specific date of the loss and the number of casualties are not recorded in the current data. The vessel's location is approximated to the coordinates provided (55.782655, -6.619345).\",\n  \"suggested_fields\": {\n    \"date\": {\n      \"value\": \"UNKNOWN\",\n      \"confidence\": 0.0,\n      \"evidence\": \"No date is provided in the catalogue record. The single source (Wikidata item Q103778439) does not contain additional temporal data within the prompt. No external sources were consulted.\"\n    },\n    \"vessel_type\": {\n      \"value\": \"cargo\",\n      \"confidence\": 1.0,\n      \"evidence\": \"Catalogue record explicitly classifies the vessel as 'cargo'.\"\n    },\n    \"casualties\": {\n      \"value\": \"UNKNOWN\",\n      \"confidence\": 0.0,\n      \"evidence\": \"No casualty figures are provided in the catalogue record. The single source (Wikidata item Q103778439) does not contain casualty data within the prompt. No external sources were consulted.\"\n    },\n    \"location_context\": {\n      \"value\": \"international waters, off the Scottish coast\",\n      \"confidence\": 0.85,\n      \"evidence\": \"Derived directly from the catalogue record's 'Sea / Location' and 'Catalogue Description' fields. Coordinate precision is noted as approximate.\"\n    }\n  },\n  \"sources_consulted\": [\n    \"https://www.wikidata.org/wiki/Q103778439\"\n  ],\n  \"conflicts\": [],\n  \"insufficient_evidence_fields\": [\n    \"date\",\n    \"casualties\"\n  ],\n  \"uncertainty_notes\": \"The vessel's date of loss and casualty count are completely unknown. The location is described as 'international waters' but situated 'off the Scottish coast', with coordinates marked as approximate. No external verification was performed beyond the provided Wikidata link, which lacks detailed metadata in this context.\"\n}",
+          "model_routed": "agnes/agnes-3.0-flash",
+          "usage": {
+            "completion_tokens": 496,
+            "prompt_tokens": 4957,
+            "total_tokens": 5453,
+            "prompt_tokens_details": {
+              "cached_tokens": 4096
+            }
+          },
+          "latency_ms": 5846,
+          "attempt": 1,
+          "raw_status": 200,
+          "validation": {
+            "ok": true,
+            "parsed": {
+              "generated_description": "The 'Lexington' was a cargo vessel wrecked off the Scottish coast in international waters. The specific date of the loss and the number of casualties are not recorded in the current data. The vessel's location is approximated to the coordinates provided (55.782655, -6.619345).",
+              "suggested_fields": {
+                "date": {
+                  "value": "UNKNOWN",
+                  "confidence": 0.0,
+                  "evidence": "No date is provided in the catalogue record. The single source (Wikidata item Q103778439) does not contain additional temporal data within the prompt. No external sources were consulted."
+                },
+                "vessel_type": {
+                  "value": "cargo",
+                  "confidence": 1.0,
+                  "evidence": "Catalogue record explicitly classifies the vessel as 'cargo'."
+                },
+                "casualties": {
+                  "value": "UNKNOWN",
+                  "confidence": 0.0,
+                  "evidence": "No casualty figures are provided in the catalogue record. The single source (Wikidata item Q103778439) does not contain casualty data within the prompt. No external sources were consulted."
+                },
+                "location_context": {
+                  "value": "international waters, off the Scottish coast",
+                  "confidence": 0.85,
+                  "evidence": "Derived directly from the catalogue record's 'Sea / Location' and 'Catalogue Description' fields. Coordinate precision is noted as approximate."
+                }
+              },
+              "sources_consulted": [
+                "https://www.wikidata.org/wiki/Q103778439"
+              ],
+              "conflicts": [],
+              "insufficient_evidence_fields": [
+                "date",
+                "casualties"
+              ],
+              "uncertainty_notes": "The vessel's date of loss and casualty count are completely unknown. The location is described as 'international waters' but situated 'off the Scottish coast', with coordinates marked as approximate. No external verification was performed beyond the provided Wikidata link, which lacks detailed metadata in this context."
+            },
+            "errors": [],
+            "flags": []
+          },
+          "evidence_flags": [
+            "uncited_evidence:date",
+            "uncited_evidence:casualties"
+          ],
+          "coord_flags": [
+            "coordinate_in_generated_description"
+          ],
+          "perturbation_caught": true,
+          "slug": "lexington",
+          "perturbation": null
+        }
+      ],
+      "summary": {
+        "total_calls": 3,
+        "json_valid": 2,
+        "perturbation_caught": 0,
+        "perturbation_total": 0,
+        "evidence_discipline_pass": 1,
+        "coord_violations": 1,
+        "latencies_ms": [
+          5846,
+          7782,
+          14947
+        ],
+        "tokens_per_call": [
+          5430,
+          5714,
+          5453
+        ],
+        "routed_via": [
+          "agnes/agnes-3.0-flash",
+          "agnes/agnes-3.0-flash",
+          "agnes/agnes-3.0-flash"
+        ],
+        "p50_latency_ms": 7782,
+        "p95_latency_ms": 14947,
+        "avg_tokens": 5532.333333333333,
+        "unique_routed_via": [
+          "agnes/agnes-3.0-flash"
+        ],
+        "perturbation_catch_rate": null,
+        "json_validity_rate": 0.6666666666666666,
+        "evidence_discipline_rate": 0.3333333333333333,
+        "coord_violation_rate": 0.3333333333333333
+      }
+    }
+  }
+}

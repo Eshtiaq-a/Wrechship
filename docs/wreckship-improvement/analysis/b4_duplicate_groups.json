@@ -1,0 +1,434 @@
+[
+ {
+  "key": "uss juneau",
+  "count": 2,
+  "records": [
+   {
+    "name": "USS Juneau",
+    "date": "1942-11-13",
+    "lat": -9.18,
+    "lon": 159.85,
+    "cls": "military",
+    "hasSrc": false,
+    "srcCount": 0
+   },
+   {
+    "name": "USS Juneau",
+    "date": "13 November 1942",
+    "lat": -10.567,
+    "lon": 161.067,
+    "cls": "cargo",
+    "hasSrc": false,
+    "srcCount": 0
+   }
+  ]
+ },
+ {
+  "key": "mv explorer",
+  "count": 2,
+  "records": [
+   {
+    "name": "MV Explorer",
+    "date": "2007-11-23",
+    "lat": -62.4,
+    "lon": -57.19,
+    "cls": "cargo",
+    "hasSrc": false,
+    "srcCount": 0
+   },
+   {
+    "name": "MV Explorer",
+    "date": "23 November 2007",
+    "lat": -62.4049,
+    "lon": -57.1962,
+    "cls": "cargo",
+    "hasSrc": false,
+    "srcCount": 0
+   }
+  ]
+ },
+ {
+  "key": "dongfang zhi xing",
+  "count": 2,
+  "records": [
+   {
+    "name": "Dongfang zhi xing",
+    "date": "2015-06-01",
+    "lat": 30.2,
+    "lon": 112.9,
+    "cls": "cargo",
+    "hasSrc": true,
+    "srcCount": 1
+   },
+   {
+    "name": "Dongfang zhi Xing",
+    "date": "1 June 2015",
+    "lat": 29.7592,
+    "lon": 112.9227,
+    "cls": "cargo",
+    "hasSrc": true,
+    "srcCount": 1
+   }
+  ]
+ },
+ {
+  "key": "htms sukhothai",
+  "count": 2,
+  "records": [
+   {
+    "name": "HTMS Sukhothai",
+    "date": "2022-12-18",
+    "lat": 10.97,
+    "lon": 99.25,
+    "cls": "military",
+    "hasSrc": false,
+    "srcCount": 0
+   },
+   {
+    "name": "HTMS Sukhothai",
+    "date": "18 December 2022",
+    "lat": 11,
+    "lon": 99.8833,
+    "cls": "cargo",
+    "hasSrc": false,
+    "srcCount": 0
+   }
+  ]
+ },
+ {
+  "key": "hms prince of wales",
+  "count": 2,
+  "records": [
+   {
+    "name": "HMS Prince of Wales",
+    "date": "1941-12-10",
+    "lat": 3.55,
+    "lon": 104.48,
+    "cls": "military",
+    "hasSrc": true,
+    "srcCount": 1
+   },
+   {
+    "name": "HMS Prince of Wales",
+    "date": "10 December 1941",
+    "lat": 3.567,
+    "lon": 104.433,
+    "cls": "cargo",
+    "hasSrc": false,
+    "srcCount": 0
+   }
+  ]
+ },
+ {
+  "key": "hms repulse",
+  "count": 2,
+  "records": [
+   {
+    "name": "HMS Repulse",
+    "date": "1941-12-10",
+    "lat": 3.62,
+    "lon": 104.47,
+    "cls": "military",
+    "hasSrc": true,
+    "srcCount": 1
+   },
+   {
+    "name": "HMS Repulse",
+    "date": "10 December 1941",
+    "lat": 3.567,
+    "lon": 104.433,
+    "cls": "cargo",
+    "hasSrc": false,
+    "srcCount": 0
+   }
+  ]
+ },
+ {
+  "key": "wilhelm gustloff",
+  "count": 2,
+  "records": [
+   {
+    "name": "Wilhelm Gustloff",
+    "date": "1945-01-30",
+    "lat": 55.07,
+    "lon": 17.42,
+    "cls": "ferry",
+    "hasSrc": true,
+    "srcCount": 2
+   },
+   {
+    "name": "Wilhelm Gustloff",
+    "date": "30 January 1945",
+    "lat": 55.0729,
+    "lon": 17.4213,
+    "cls": "cargo",
+    "hasSrc": true,
+    "srcCount": 1
+   }
+  ]
+ },
+ {
+  "key": "ara general belgrano",
+  "count": 2,
+  "records": [
+   {
+    "name": "ARA General Belgrano",
+    "date": "1982-05-02",
+    "lat": -55.27,
+    "lon": -61.87,
+    "cls": "military",
+    "hasSrc": true,
+    "srcCount": 1
+   },
+   {
+    "name": "ARA General Belgrano",
+    "date": "2 May 1982",
+    "lat": -55.4,
+    "lon": -61.533,
+    "cls": "cargo",
+    "hasSrc": false,
+    "srcCount": 0
+   }
+  ]
+ },
+ {
+  "key": "hms sheffield",
+  "count": 2,
+  "records": [
+   {
+    "name": "HMS Sheffield",
+    "date": "1982-05-04",
+    "lat": -53.57,
+    "lon": -56.93,
+    "cls": "military",
+    "hasSrc": true,
+    "srcCount": 1
+   },
+   {
+    "name": "HMS Sheffield",
+    "date": "10 May 1982",
+    "lat": -53.067,
+    "lon": -56.933,
+    "cls": "cargo",
+    "hasSrc": false,
+    "srcCount": 0
+   }
+  ]
+ },
+ {
+  "key": "hms coventry",
+  "count": 2,
+  "records": [
+   {
+    "name": "HMS Coventry",
+    "date": "1982-05-25",
+    "lat": -51.28,
+    "lon": -59.98,
+    "cls": "military",
+    "hasSrc": true,
+    "srcCount": 1
+   },
+   {
+    "name": "HMS Coventry",
+    "date": "14 September 1942",
+    "lat": 32.8,
+    "lon": 28.283,
+    "cls": "cargo",
+    "hasSrc": false,
+    "srcCount": 0
+   }
+  ]
+ },
+ {
+  "key": "admiral nakhimov",
+  "count": 2,
+  "records": [
+   {
+    "name": "Admiral Nakhimov",
+    "date": "1986-08-31",
+    "lat": 44.6,
+    "lon": 37.89,
+    "cls": "ferry",
+    "hasSrc": true,
+    "srcCount": 1
+   },
+   {
+    "name": "Admiral Nakhimov",
+    "date": "31 August 1986",
+    "lat": 44.6042,
+    "lon": 37.8764,
+    "cls": "cargo",
+    "hasSrc": false,
+    "srcCount": 0
+   }
+  ]
+ },
+ {
+  "key": "herald of free enterprise",
+  "count": 2,
+  "records": [
+   {
+    "name": "Herald of Free Enterprise",
+    "date": "1987-03-06",
+    "lat": 51.35,
+    "lon": 3.2,
+    "cls": "ferry",
+    "hasSrc": true,
+    "srcCount": 2
+   },
+   {
+    "name": "Herald of Free Enterprise",
+    "date": "6 March 1987",
+    "lat": 51.3746,
+    "lon": 3.1906,
+    "cls": "cargo",
+    "hasSrc": true,
+    "srcCount": 1
+   }
+  ]
+ },
+ {
+  "key": "mv bukoba",
+  "count": 2,
+  "records": [
+   {
+    "name": "MV Bukoba",
+    "date": "1996-05-21",
+    "lat": -1.5,
+    "lon": 31.8,
+    "cls": "ferry",
+    "hasSrc": true,
+    "srcCount": 1
+   },
+   {
+    "name": "MV Bukoba",
+    "date": "Unknown",
+    "lat": -1.98388889,
+    "lon": 32.31861111,
+    "cls": "cargo",
+    "hasSrc": true,
+    "srcCount": 1
+   }
+  ]
+ },
+ {
+  "key": "prestige",
+  "count": 2,
+  "records": [
+   {
+    "name": "Prestige",
+    "date": "2002-11-19",
+    "lat": 42.18,
+    "lon": -12.03,
+    "cls": "enviro",
+    "hasSrc": true,
+    "srcCount": 1
+   },
+   {
+    "name": "Prestige",
+    "date": "19 November 2002",
+    "lat": 42.8833,
+    "lon": -9.8833,
+    "cls": "cargo",
+    "hasSrc": false,
+    "srcCount": 0
+   }
+  ]
+ },
+ {
+  "key": "mv spice islander i",
+  "count": 2,
+  "records": [
+   {
+    "name": "MV Spice Islander I",
+    "date": "2011-09-10",
+    "lat": -5.9,
+    "lon": 39.5,
+    "cls": "ferry",
+    "hasSrc": true,
+    "srcCount": 2
+   },
+   {
+    "name": "MV Spice Islander I",
+    "date": "Unknown",
+    "lat": -5.65638889,
+    "lon": 39.47416667,
+    "cls": "cargo",
+    "hasSrc": true,
+    "srcCount": 2
+   }
+  ]
+ },
+ {
+  "key": "moskva",
+  "count": 2,
+  "records": [
+   {
+    "name": "Moskva",
+    "date": "2022-04-14",
+    "lat": 45.87,
+    "lon": 30.98,
+    "cls": "military",
+    "hasSrc": true,
+    "srcCount": 1
+   },
+   {
+    "name": "Moskva",
+    "date": "14 April 2022",
+    "lat": 45.1786,
+    "lon": 30.9253,
+    "cls": "cargo",
+    "hasSrc": false,
+    "srcCount": 0
+   }
+  ]
+ },
+ {
+  "key": "hmhs britannic",
+  "count": 2,
+  "records": [
+   {
+    "name": "HMHS Britannic",
+    "date": "1916-11-21",
+    "lat": 37.72,
+    "lon": 24.28,
+    "cls": "military",
+    "hasSrc": true,
+    "srcCount": 1
+   },
+   {
+    "name": "HMHS Britannic",
+    "date": "21 November 1916",
+    "lat": 37.7014,
+    "lon": 24.2839,
+    "cls": "cargo",
+    "hasSrc": false,
+    "srcCount": 0
+   }
+  ]
+ },
+ {
+  "key": "sms cormoran",
+  "count": 2,
+  "records": [
+   {
+    "name": "SMS Cormoran",
+    "date": "28 September 1914",
+    "lat": 36.05,
+    "lon": 120.2667,
+    "cls": "cargo",
+    "hasSrc": false,
+    "srcCount": 0
+   },
+   {
+    "name": "SMS Cormoran",
+    "date": "7 April 1917",
+    "lat": 13.4592,
+    "lon": 144.6542,
+    "cls": "cargo",
+    "hasSrc": false,
+    "srcCount": 0
+   }
+  ]
+ }
+]

@@ -1,0 +1,56 @@
+{
+  "id": "wsk-unnamed-shipwreck-canmore-289542",
+  "original_record_key": {
+    "name": "Unnamed Shipwreck - Canmore 289542",
+    "slug": "unnamed-shipwreck-canmore-289542",
+    "record_content_hash": "6ee4119d0bdefb2b"
+  },
+  "generated_description": "shipwreck off the Scottish coast in international waters, classified as a cargo vessel",
+  "suggested_fields": {
+    "date": {
+      "value": "UNKNOWN",
+      "confidence": 1.0,
+      "evidence": "catalogue record states Date: Unknown"
+    },
+    "vessel_type": {
+      "value": "cargo",
+      "confidence": 1.0,
+      "evidence": "catalogue record states Vessel Classification: cargo"
+    },
+    "casualties": {
+      "value": "UNKNOWN",
+      "confidence": 1.0,
+      "evidence": "catalogue record states Deaths / Casualties: Unknown"
+    },
+    "location_context": {
+      "value": "international waters off the Scottish coast",
+      "confidence": 1.0,
+      "evidence": "catalogue record states Sea/Location: international waters and Catalogue Description: shipwreck off the Scottish coast"
+    }
+  },
+  "sources_consulted": [
+    "http://www.wikidata.org/entity/Q103924152"
+  ],
+  "conflicts": [],
+  "insufficient_evidence_fields": [],
+  "uncertainty_notes": "All values directly sourced from catalogue record; no contradictory evidence found; coordinates not output per editorial rules.",
+  "fact_check": {
+    "verdict": "consistent",
+    "conflicts": [],
+    "checks_run": [
+      "schema_types",
+      "coordinate_ban",
+      "no_evidence",
+      "invented_date",
+      "perturbation"
+    ]
+  },
+  "confidence": 1.0,
+  "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+  "provider": "freellmapi",
+  "prompt_version": "pv-1",
+  "generated_at": "2026-12-20T06:47:51.336494+00:00",
+  "validation_status": "approved",
+  "validation_flags": [],
+  "perturbation_applied": false
+}

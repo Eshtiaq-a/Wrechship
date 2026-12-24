@@ -1,0 +1,70 @@
+{
+  "id": "wsk-khukri",
+  "original_record_key": {
+    "name": "INS Khukri",
+    "slug": "khukri",
+    "record_content_hash": "e988f1ab53a72da7"
+  },
+  "generated_description": "INS Khukri, an Indian Navy Blackwood-class frigate, was torpedoed by the Pakistani submarine PNS Hangor on 9 December 1971. The vessel sank in international waters in the vicinity of Diu, India. The catalogue record classifies it as a cargo vessel, which appears inconsistent with its known classification as a warship. The specific number of casualties is not recorded in the provided catalogue entry.",
+  "suggested_fields": {
+    "date": {
+      "value": "9 December 1971",
+      "confidence": 1.0,
+      "evidence": "Directly stated in the catalogue record under 'Date'."
+    },
+    "vessel_type": {
+      "value": "NEEDS_REVIEW",
+      "confidence": 0.2,
+      "evidence": "Catalogue classifies as 'cargo', but the description identifies it as a 'Blackwood-class frigate'. A frigate is a warship, not a cargo vessel. This requires human review to correct the classification."
+    },
+    "casualties": {
+      "value": "UNKNOWN",
+      "confidence": 1.0,
+      "evidence": "Catalogue explicitly states 'Deaths / Casualties: Unknown' and no sources are provided to contradict this."
+    },
+    "location_context": {
+      "value": "International waters off Diu, India",
+      "confidence": 1.0,
+      "evidence": "Derived from catalogue fields 'Sea / Location: international waters' and the description 'off Diu, India'. No coordinates are included per instructions."
+    }
+  },
+  "sources_consulted": [],
+  "conflicts": [
+    {
+      "field": "vessel_type",
+      "observed": "cargo",
+      "expected": "frigate (warship)",
+      "reasoning": "The catalogue's 'Vessel Classification' field lists the ship as 'cargo', but the 'Catalogue Description' explicitly identifies it as a 'Blackwood-class frigate'. A frigate is a naval warship, not a cargo ship. This is a direct internal contradiction within the catalogue record."
+    }
+  ],
+  "insufficient_evidence_fields": [
+    "casualties"
+  ],
+  "uncertainty_notes": "No external sources were provided. The vessel type conflict is based solely on the internal contradiction within the catalogue record. The casualty figure remains 'UNKNOWN' as per the original record, with no available evidence to fill this gap. The location context is described qualitatively to avoid outputting coordinates.",
+  "fact_check": {
+    "verdict": "conflict",
+    "conflicts": [
+      {
+        "field": "vessel_type",
+        "observed": "cargo",
+        "expected": "frigate (warship)",
+        "reasoning": "The catalogue's 'Vessel Classification' field lists the ship as 'cargo', but the 'Catalogue Description' explicitly identifies it as a 'Blackwood-class frigate'. A frigate is a naval warship, not a cargo ship. This is a direct internal contradiction within the catalogue record."
+      }
+    ],
+    "checks_run": [
+      "schema_types",
+      "coordinate_ban",
+      "no_evidence",
+      "invented_date",
+      "perturbation"
+    ]
+  },
+  "confidence": 0.8,
+  "model": "agnes/agnes-3.0-flash",
+  "provider": "freellmapi",
+  "prompt_version": "pv-1",
+  "generated_at": "2026-12-20T06:48:44.545332+00:00",
+  "validation_status": "approved",
+  "validation_flags": [],
+  "perturbation_applied": false
+}

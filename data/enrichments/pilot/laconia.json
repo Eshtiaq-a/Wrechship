@@ -1,0 +1,70 @@
+{
+  "id": "wsk-laconia",
+  "original_record_key": {
+    "name": "RMS Laconia",
+    "slug": "laconia",
+    "record_content_hash": "aab58a4d284c1caf"
+  },
+  "generated_description": "The RMS Laconia was an armed passenger liner. The incident involved it being torpedoed off West Africa on 1942-09-12.",
+  "suggested_fields": {
+    "date": {
+      "value": "1942-09-12",
+      "confidence": 0.9,
+      "evidence": "Catalogue record explicitly lists Date: 1942-09-12."
+    },
+    "vessel_type": {
+      "value": "passenger_liner",
+      "confidence": 0.9,
+      "evidence": "Catalogue description states 'armed passenger liner'; the 'ferry' classification in the field appears to be an error based on the provided text."
+    },
+    "casualties": {
+      "value": "UNKNOWN",
+      "confidence": 0.0,
+      "evidence": "Catalogue record explicitly lists 'Deaths / Casualties: Unknown' and no sources are provided to resolve this."
+    },
+    "location_context": {
+      "value": "off West Africa",
+      "confidence": 0.9,
+      "evidence": "Catalogue record lists 'Sea / Location: Torpedoed, off West Africa'."
+    }
+  },
+  "sources_consulted": [],
+  "conflicts": [
+    {
+      "field": "vessel_type",
+      "observed": "ferry",
+      "expected": "passenger_liner",
+      "reasoning": "The catalogue description explicitly identifies the vessel as an 'armed passenger liner', which contradicts the 'ferry' classification provided in the field. No external sources are available to definitively resolve this contradiction, but the internal description takes precedence over the field label in the absence of other evidence."
+    }
+  ],
+  "insufficient_evidence_fields": [
+    "casualties"
+  ],
+  "uncertainty_notes": "No sources were provided in the input record. All enrichments are derived solely from the internal catalogue fields. The discrepancy between the vessel classification field and the description field cannot be definitively resolved without external sources. Coordinates are omitted from all output fields as per instructions.",
+  "fact_check": {
+    "verdict": "conflict",
+    "conflicts": [
+      {
+        "field": "vessel_type",
+        "observed": "ferry",
+        "expected": "passenger_liner",
+        "reasoning": "The catalogue description explicitly identifies the vessel as an 'armed passenger liner', which contradicts the 'ferry' classification provided in the field. No external sources are available to definitively resolve this contradiction, but the internal description takes precedence over the field label in the absence of other evidence."
+      }
+    ],
+    "checks_run": [
+      "schema_types",
+      "coordinate_ban",
+      "no_evidence",
+      "invented_date",
+      "perturbation"
+    ]
+  },
+  "confidence": 0.675,
+  "model": "agnes/agnes-3.0-flash",
+  "provider": "freellmapi",
+  "prompt_version": "pv-1",
+  "generated_at": "2026-12-20T06:48:30.511635+00:00",
+  "validation_status": "approved",
+  "validation_flags": [],
+  "perturbation_applied": false
+}

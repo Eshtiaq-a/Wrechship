@@ -1,0 +1,59 @@
+{
+  "id": "wsk-unnamed-shipwreck-canmore-289544",
+  "original_record_key": {
+    "name": "Unnamed Shipwreck - Canmore 289544",
+    "slug": "unnamed-shipwreck-canmore-289544",
+    "record_content_hash": "ffd78e4274ec47e5"
+  },
+  "generated_description": "Unnamed cargo shipwreck (Canmore 289544) off the Scottish coast in international waters.",
+  "suggested_fields": {
+    "date": {
+      "value": "UNKNOWN",
+      "confidence": 0,
+      "evidence": "catalogue record states Date: Unknown; no supporting evidence provided"
+    },
+    "vessel_type": {
+      "value": "cargo",
+      "confidence": 1,
+      "evidence": "catalogue record - Vessel Classification: cargo"
+    },
+    "casualties": {
+      "value": "UNKNOWN",
+      "confidence": 0,
+      "evidence": "catalogue record states Deaths / Casualties: Unknown; no supporting evidence provided"
+    },
+    "location_context": {
+      "value": "international waters off the Scottish coast",
+      "confidence": 0.8,
+      "evidence": "catalogue record - Sea/Location: international waters; Catalogue Description: shipwreck off the Scottish coast"
+    }
+  },
+  "sources_consulted": [
+    "http://www.wikidata.org/entity/Q103924153"
+  ],
+  "conflicts": [],
+  "insufficient_evidence_fields": [
+    "date",
+    "casualties"
+  ],
+  "uncertainty_notes": "Date and casualties are unknown per catalogue record with no supporting evidence. Vessel classification given as cargo per record. Coordinate precision is approximate. Location context combines explicit 'international waters' with descriptive 'off the Scottish coast'. No content from provided Wikidata source was verified beyond the catalogue record.",
+  "fact_check": {
+    "verdict": "consistent",
+    "conflicts": [],
+    "checks_run": [
+      "schema_types",
+      "coordinate_ban",
+      "no_evidence",
+      "invented_date",
+      "perturbation"
+    ]
+  },
+  "confidence": 0.45,
+  "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+  "provider": "freellmapi",
+  "prompt_version": "pv-1",
+  "generated_at": "2026-12-20T06:47:22.745519+00:00",
+  "validation_status": "approved",
+  "validation_flags": [],
+  "perturbation_applied": false
+}

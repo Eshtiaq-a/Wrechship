@@ -1,0 +1,59 @@
+{
+  "id": "wsk-globe-star-ship",
+  "original_record_key": {
+    "name": "Globe Star (ship)",
+    "slug": "globe-star-ship",
+    "record_content_hash": "0d1f079756324110"
+  },
+  "generated_description": "Globe Star (cargo ship) recorded as a shipwreck off Africa. The specific date and casualty figures are unknown, and the vessel is only described in the source as an entry on the Wikipedia list of African shipwrecks.",
+  "suggested_fields": {
+    "date": {
+      "value": "UNKNOWN",
+      "confidence": 0.9,
+      "evidence": "Catalogue record explicitly lists Date: Unknown; the provided source contains no specific date information."
+    },
+    "vessel_type": {
+      "value": "cargo",
+      "confidence": 0.95,
+      "evidence": "Catalogue record lists Vessel Classification: cargo; Wikipedia article confirms Globe Star was a cargo ship."
+    },
+    "casualties": {
+      "value": "UNKNOWN",
+      "confidence": 0.9,
+      "evidence": "Catalogue record lists Deaths / Casualties: Unknown; no figures are provided in the source."
+    },
+    "location_context": {
+      "value": "Africa",
+      "confidence": 0.9,
+      "evidence": "Catalogue record lists Sea / Location: Africa; source is 'List of shipwrecks of Africa'."
+    }
+  },
+  "sources_consulted": [
+    "https://en.wikipedia.org/wiki/List_of_shipwrecks_of_Africa"
+  ],
+  "conflicts": [],
+  "insufficient_evidence_fields": [
+    "date",
+    "casualties"
+  ],
+  "uncertainty_notes": "Coordinate precision is marked as 'approx' in the catalogue record; no exact location details beyond 'Africa' are available in the provided source. The record is minimal, and a short description is appropriate given the limited evidence.",
+  "fact_check": {
+    "verdict": "consistent",
+    "conflicts": [],
+    "checks_run": [
+      "schema_types",
+      "coordinate_ban",
+      "no_evidence",
+      "invented_date",
+      "perturbation"
+    ]
+  },
+  "confidence": 0.9125,
+  "model": "agnes/agnes-3.0-flash",
+  "provider": "freellmapi",
+  "prompt_version": "pv-1",
+  "generated_at": "2026-12-20T06:48:04.600828+00:00",
+  "validation_status": "approved",
+  "validation_flags": [],
+  "perturbation_applied": false
+}
