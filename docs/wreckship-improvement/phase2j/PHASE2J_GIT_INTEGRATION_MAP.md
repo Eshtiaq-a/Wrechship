@@ -63,6 +63,9 @@ Base branch inspected: `main` (HEAD pre-merge `0d59c9c7`)
 
 ## 6. Post-merge state
 - `main` HEAD post-merge = `4fc4d46f32bcb87ff2b64e6b15105064e6e8e6aa` (merge commit).
-- Pushed to `origin/main` via `git push origin main` → `0d59c9c7..4fc4d46f main -> main` (no force-push).
-- `git ls-remote origin refs/heads/main` = `4fc4d46f…` (matches local).
+- Pushed to `origin/main` via `git push origin main` → first `0d59c9c7..4fc4d46f` (merge), then `4fc4d46f..60018695` (reports commit). No force-push.
+- `git ls-remote origin refs/heads/main` = `60018695…` (matches local `main`).
 - Catalogue `data/incidents.js` SHA-256 post-merge = `a079589c6a285ec460bb38b7b6104ada9cb6dc9cda1d35d800b26fc15a8719eb` (unchanged, matches the recorded baseline).
+
+## 7. Prior-session empty-commit correction
+- A previous session reported a reports commit `73a31573` that does **not** exist in the object store: the report files had been written outside the git repo (path-trailing-space error), so the commit was `--allow-empty`. The 4 report files were re-created inside the git repo and committed as the non-empty `60018695` (4 files, 238 insertions).
