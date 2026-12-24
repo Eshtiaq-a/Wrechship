@@ -36,26 +36,28 @@ def _deduplicate_findings(findings):
     """
     De-duplicate correlated signals across findings.
 
-    Approach: group findings by their message string. For each group, keep only
+    Approach: group findings by their code string. For each group, keep only
     the most severe severity. This prevents double-penalizing the same defect
     (e.g., a knowledge-bleed flag and an unsupported-claim finding derived from
-    the same evidence string are counted once).
+    the same evidence string are counted once). The de-duplication key is the
+    evidence string content / code; if multiple findings map to the same code,
+    only the most severe severity among them is counted for scoring purposes.
 
     Returns a list of deduplicated findings.
     """
     if not findings:
         return []
 
-    # Group by message string
+    # Group by code string (representing evidence string content)
     groups = {}
     for f in findings:
-        msg = f.get("message", "")
-        if msg not in groups:
-            groups[msg] = []
-        groups[msg].append(f)
+        code = f.get("code", "")
+        if code not in groups:
+            groups[code] = []
+        groups[code].append(f)
 
     deduped = []
-    for msg, group in groups.items():
+    for code, group in groups.items():
         # Keep the most severe severity in this group
         severity_order = {"critical": 0, "major": 1, "minor": 2}
         most_severe = min(group, key=lambda f: severity_order.get(f.get("severity", "minor"), 3))
@@ -152,21 +154,21 @@ def evaluate_enrichment(parsed, record, evidence_audit, provenance, validation=N
     if provenance and provenance.get("fields"):
         for field, pinfo in provenance["fields"].items():
             trust_level = pinfo.get("trust_level", 0)
-            if trust_level <= 1:
-                # Low trust - unsupported claim
-                raw_findings.append({
-                    "severity": "major",
-                    "code": "unsupported_claim",
-                    "field": field,
-                    "message": f"Low provenance trust level {trust_level} for field '{field}'",
-                })
-            elif trust_level == 0:
+            if trust_level == 0:
                 # No evidence at all
                 raw_findings.append({
                     "severity": "critical",
                     "code": "no_provenance",
                     "field": field,
                     "message": f"No provenance evidence for field '{field}'",
+                })
+            elif trust_level <= 1:
+                # Low trust - unsupported claim
+                raw_findings.append({
+                    "severity": "major",
+                    "code": "unsupported_claim",
+                    "field": field,
+                    "message": f"Low provenance trust level {trust_level} for field '{field}'",
                 })
 
     # Validation errors
@@ -198,7 +200,17 @@ def evaluate_enrichment(parsed, record, evidence_audit, provenance, validation=N
         )
     else:
         decision = "APPROVED_FOR_HUMAN_REVIEW"
-        decision_reason = "Only minor or no defects found"
+        minor_msgs = "; ".join(
+            f"{f['code']}: {f['message']}" for f in findings if f["severity"] == "minor"
+        )
+        if minor_msgs:
+            decision_reason = (
+                "APPROVED_FOR_HUMAN_REVIEW: only minor defects found ("
+                + minor_msgs
+                + ")"
+            )
+        else:
+            decision_reason = "APPROVED_FOR_HUMAN_REVIEW: no defects found"
 
     # Step 4: Compute scores (advisory only - cannot upgrade decision)
     # factual_confidence based on validator ok, perturbation caught, conflict presence
@@ -215,8 +227,15 @@ def evaluate_enrichment(parsed, record, evidence_audit, provenance, validation=N
             else:
                 factual_confidence = 0.5
     else:
-        # No validation - neutral score
-        factual_confidence = 0.5
+        # No validation data: penalize factual confidence by the deduplicated
+        # defect severities so a critical/major defect cannot leave the
+        # advisory confidence neutral. Scores remain advisory only and can
+        # never upgrade or downgrade the severity-driven decision.
+        critical_count = sum(1 for f in findings if f["severity"] == "critical")
+        major_count = sum(1 for f in findings if f["severity"] == "major")
+        factual_confidence = round(
+            max(0.0, 0.5 - 0.3 * critical_count - 0.1 * major_count), 3
+        )
 
     # provenance_quality based on G2 trust levels (0..4) averaged per field
     provenance_quality = 0.5  # default neutral

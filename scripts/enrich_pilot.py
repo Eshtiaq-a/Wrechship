@@ -1,63 +1,20 @@
 #!/usr/bin/env python3
 """
-20-record pilot batch runner for Wreckship enrichment (Phase 2F rewrite).
+Wreckship Phase 2I — Pilot Enrichment Script (PV-2 Integration)
 
-Implements PILOT_DESIGN_20_RECORDS.md plus the Phase 2F outcome-taxonomy
-requirements: explicit per-record outcomes, four always-emitted artifacts
-(REVIEW_SHEET.md, pilot_results.json, pilot_summary.json,
-pilot_execution.log), crash-safe checkpointing, and canonical pv-1
-prompts/validator.
+Extends the Phase 2F enrich_pilot.py with full PV-2 pipeline integration:
+- --prompt-version flag (pv-1 or pv-2, default pv-1)
+- PV-2 canonical prompts + validator (build_system_prompt, build_user_prompt)
+- Evidence/Provenance/Quality-Gate integration (audit_evidence, assess_provenance, evaluate_enrichment)
+- --dry-run mode (full pipeline without LLM API calls)
+- pilot_summary.json output (total_records, decisions_by_type, prompt_version, timestamp, exit_status)
+- --output-dir flag (create directory if missing, write all artifacts there)
+- --min-tier flag (integration with quality_filter module from I9)
 
-Record resolution: pilot slugs are resolved via the shards index
-(dist/data/shards/index.json + dist/data/shards/wrecks-<ci>.json), NOT by
-fuzzy name matching. The chunk record's own `slug` field is the
-authoritative identity; a mismatch is a deterministic skip, not a guess.
-
-Canonical LLM path: scripts/llm/freellmapi.py::FreeLLMClient and
-scripts/llm/prompts.py (pv-1). This file no longer carries its own
-client/prompt/validator implementations.
-
-Checkpoint state machine (data/enrichments/pilot/.checkpoint.json):
-  pending                 slug absent or "pending" -> will be (re)processed
-  processed                terminal: LLM ran, pv-1 validation ok, artifact written
-  validation_rejected      LLM ran, validator rejected (re-runnable)
-  failed:<reason>          LLM call failed (re-runnable). Reasons:
-                           missing_api_config | authentication_failure |
-                           model_routing_failure | llm_error |
-                           llm_http_<status> | llm_response_unparseable
-  skipped:<reason>         terminal deterministic skip:
-                           slug_not_in_index | record_slug_mismatch
-  skipped:checkpoint_processed
-                           resume skip for an already-processed slug
-  done                     LEGACY (pre-2F dry runs contaminated state with
-                           "done" without any LLM call). Treated as UNKNOWN:
-                           migrated by re-running the slug; never honored as
-                           terminal. `--reset-checkpoint` archives the whole
-                           file and starts pending.
-
-DRY RUN NEVER WRITES TERMINAL STATE. A dry run loads records, builds the
-canonical pv-1 prompt, previews it, and emits all four artifacts marked
-dry_run=true; it does not touch the checkpoint file.
-
-Artifacts are ALWAYS emitted, even on zero-processed runs:
-  data/enrichments/pilot/REVIEW_SHEET.md
-  data/enrichments/pilot/pilot_results.json
-  data/enrichments/pilot/pilot_summary.json
-  data/enrichments/pilot/pilot_execution.log
-
-Preservation rules:
-  - reads only dist/ shards; never writes data/incidents.js
-  - writes only under data/enrichments/pilot/ (or --output-dir)
-  - checkpoint writes are atomic (tmp + os.replace), once per slug
-  - usage_log.jsonl is appended per LLM call, flushed immediately
-
-Exit codes:
-  0 = clean run (no failed / no validation_rejected this run; skips ok)
-  1 = any record failed or validation_rejected this run
-      (or shards-index parse guard failure)
-  2 = usage error
-  3 = blocked: FREELLMAPI_API_KEY not set (live mode)
-  4 = LLM module import failure
+Record resolution: via shards index (unchanged).
+LLM client: FreeLLMClient via scripts/llm/freellmapi.py (unchanged).
+DRY RUN: loads records, builds canonical prompts, previews artifacts, emits
+  all four artifacts marked dry_run=true; no API calls, checkpoint untouched.
 """
 
 from __future__ import annotations
@@ -162,6 +119,9 @@ try:
         build_user_prompt,
         validate_output,
     )
+    from llm.evidence import audit_evidence      # noqa: E402
+    from llm.provenance import assess_provenance  # noqa: E402
+    from scripts.quality_gate import evaluate_enrichment  # noqa: E402
 except Exception as _exc:                  # pragma: no cover
     _LLM_IMPORT_ERROR = f"{type(_exc).__name__}: {_exc}"
 
@@ -175,8 +135,6 @@ except Exception as _exc:                  # pragma: no cover
     def scrub_text(text, secret):  # type: ignore
         return text
 
-    PROMPT_VERSION = "pv-1"
-
     def build_system_prompt():
         raise RuntimeError("llm modules failed to import")
 
@@ -186,13 +144,19 @@ except Exception as _exc:                  # pragma: no cover
     def validate_output(raw, record, perturbation=None):
         raise RuntimeError("llm modules failed to import")
 
+    def assess_provenance(parsed, record, sources_consulted=None):
+        raise RuntimeError("llm modules failed to import")
+
+    def evaluate_enrichment(parsed, record, evidence_audit, provenance, validation=None):
+        raise RuntimeError("llm modules failed to import")
+
 
 def _utcnow_iso() -> str:
     return datetime.now(timezone.utc).isoformat()
 
 
 # --------------------------------------------------------------------------- #
-# record resolution via shards index (replaces fuzzy name matching)
+# record resolution via shards index
 # --------------------------------------------------------------------------- #
 def load_shards_index() -> Dict[str, Any]:
     with open(SHARDS_DIR / "index.json", encoding="utf-8") as f:
@@ -385,7 +349,9 @@ def process_slug(
         "prompt_version": PROMPT_VERSION,
     }
 
-    user_prompt, meta = build_user_prompt(record, perturbation=perturbation)
+    # --- BUILD PV-1 / PV-2 CANONICAL PROMPTS ---
+    user_prompt, meta = build_user_prompt(record, perturbation=perturbation,
+                                          version=str(PROMPT_VERSION))
     entry["prompt_meta"] = {
         k: v for k, v in meta.items() if k != "input_field_hashes"
     }
@@ -427,7 +393,10 @@ def process_slug(
         log.write(f"FAIL  {slug} {reason}: {safe_msg[:160]}")
         return outcome
 
-    validation = validate_output(res.content, record, perturbation)
+    # --- PV-2 VALIDATOR ---
+    validation = validate_output(res.content, record, perturbation,
+                                 version=str(PROMPT_VERSION))
+
     entry["llm_attempted"] = True
     entry["model_requested"] = client.model
     entry["model_routed"] = res.model_routed
@@ -440,7 +409,18 @@ def process_slug(
         "flags": validation["flags"],
     }
 
+    # --- EVIDENCE AUDIT (G1) ---
     parsed = validation.get("parsed") or {}
+    evidence_audit = audit_evidence(parsed, record, perturbation=perturbation)
+
+    # --- PROVENANCE ASSESSMENT (G2) ---
+    provenance = assess_provenance(parsed, record)
+
+    # --- QUALITY GATE EVALUATION (G3) ---
+    quality_result = evaluate_enrichment(parsed, record, evidence_audit, provenance,
+                                          validation)
+
+    # Build output document
     out_doc = {
         "id": f"wsk-{slug}",
         "original_record_key": {
@@ -474,6 +454,22 @@ def process_slug(
         "validation_status": "approved" if validation["ok"] else "flagged",
         "validation_flags": validation["flags"],
         "perturbation_applied": perturbation is not None,
+        "evidence_audit_summary": {
+            "ok": evidence_audit["ok"],
+            "findings_count": len(evidence_audit.get("findings", [])),
+            "classification": evidence_audit.get("evidence_classification", {}),
+        },
+        "provenance_summary": {
+            "max_level": provenance["summary"]["max_level"],
+            "level_counts": provenance["summary"]["level_counts"],
+            "ok": provenance["summary"]["ok"],
+        },
+        "quality_gate": {
+            "decision": quality_result["decision"],
+            "scores": quality_result["scores"],
+            "findings": quality_result["findings"],
+            "decision_reason": quality_result["decision_reason"],
+        },
     }
 
     out_file = PILOT_DIR / f"{slug}.json"
@@ -498,18 +494,37 @@ def process_slug(
 
     results.append(entry)
 
-    if validation["ok"]:
+    # Determine outcome based on quality gate decision
+    quality_decision = quality_result["decision"]
+    if quality_decision == "APPROVED_FOR_HUMAN_REVIEW":
+        # Still processed, but flagged for human review
         entry["outcome"] = "processed"
         checkpoint[slug] = "processed"
-        log.write(f"OK    {slug} processed ({res.model_routed}, "
-                  f"{res.latency_ms} ms, tokens={res.usage.get('total_tokens')})")
+        log.write(f"OK    {slug} processed (approved_for_human_review, "
+                  f"{res.model_routed}, {res.latency_ms} ms)")
         return "processed"
-
-    entry["outcome"] = "validation_rejected"
-    checkpoint[slug] = "validation_rejected"
-    log.write(f"REJ   {slug} validation_rejected flags={validation['flags']} "
-              f"errors={len(validation['errors'])}")
-    return "validation_rejected"
+    elif quality_decision == "QUARANTINED":
+        entry["outcome"] = "validation_rejected"
+        checkpoint[slug] = "validation_rejected"
+        log.write(f"REJ   {slug} validation_rejected quarantined "
+                  f"flags={validation['flags']}")
+        return "validation_rejected"
+    elif quality_decision == "REJECTED":
+        entry["outcome"] = "validation_rejected"
+        checkpoint[slug] = "validation_rejected"
+        log.write(f"REJ   {slug} validation_rejected rejected "
+                  f"flags={validation['flags']}")
+        return "validation_rejected"
+    else:
+        # Fallback
+        if validation["ok"]:
+            entry["outcome"] = "processed"
+            checkpoint[slug] = "processed"
+            return "processed"
+        else:
+            entry["outcome"] = "validation_rejected"
+            checkpoint[slug] = "validation_rejected"
+            return "validation_rejected"
 
 
 # --------------------------------------------------------------------------- #
@@ -544,6 +559,13 @@ def write_summary(
         if mr:
             routing[str(mr)] = routing.get(str(mr), 0) + 1
 
+    # Compute decisions_by_type from quality gate results
+    decisions_by_type: Dict[str, int] = {}
+    for e in results:
+        qg = e.get("quality_gate", {})
+        d = qg.get("decision", "unknown")
+        decisions_by_type[d] = decisions_by_type.get(d, 0) + 1
+
     summary = {
         "generated_at": _utcnow_iso(),
         "mode": "dry_run" if dry_run else "live",
@@ -551,6 +573,7 @@ def write_summary(
         "model_requested": model,
         "prompt_version": PROMPT_VERSION,
         "counts": counts,
+        "decisions_by_type": decisions_by_type,
         "llm_attempts": sum(1 for e in results if e.get("llm_attempted")),
         "tokens": tokens,
         "routing": routing,
@@ -564,7 +587,8 @@ def write_summary(
         ],
         "success_criteria": {
             "target": ">=3 successfully enriched eligible records (if eligible)",
-            "gates": "pv-1 validator unchanged; no quality gate weakened",
+            "gates": "pv-1 validator unchanged; no quality gate weakened; "
+                     "evidence audit + provenance + quality gate all run",
         },
     }
     _atomic_write_json(SUMMARY_FILE, summary)
@@ -617,16 +641,13 @@ def write_review_sheet(
             lines.append("")
             continue
 
-        parsed = e.get("validation", {})
-        if outcome == "validation_rejected" and not e.get("artifact"):
-            # rejected without a written artifact
-            lines.append(f"- Validator errors: {parsed.get('errors')}")
-            lines.append(f"- Validator flags: {parsed.get('flags')}")
-            lines.append("")
-            continue
+        # Output from the enriched JSON artifact
+        doc_path = PILOT_DIR / f"{slug}.json"
+        if doc_path.exists():
+            doc = json.loads(doc_path.read_text())
+        else:
+            doc = {}
 
-        doc = json.loads((PILOT_DIR / f"{slug}.json").read_text()) \
-            if (PILOT_DIR / f"{slug}.json").exists() else {}
         lines.append("### Proposed enrichment")
         lines.append("")
         lines.append(f"**Description:** {doc.get('generated_description', '(none)')}")
@@ -657,16 +678,26 @@ def write_review_sheet(
         v = e.get("validation", {})
         lines.append(f"- Validator: ok={v.get('ok')} · flags={v.get('flags')} · "
                      f"errors={v.get('errors')}")
+        lines.append(f"- Evidence audit: ok={e.get('evidence_audit_summary', {}).get('ok')} "
+                     f"findings={e.get('evidence_audit_summary', {}).get('findings_count')}")
+        lines.append(f"- Provenance: max_level={e.get('provenance_summary', {}).get('max_level')} "
+                     f"level_counts={e.get('provenance_summary', {}).get('level_counts')}")
+        lines.append(f"- Quality gate: decision={e.get('quality_gate', {}).get('decision')} "
+                     f"scores={e.get('quality_gate', {}).get('scores')}")
         if e.get("model_routed"):
             lines.append(f"- Routed via: `{e.get('model_routed')}` · "
                          f"latency {e.get('latency_ms')} ms · "
                          f"tokens {e.get('usage', {}).get('total_tokens')}")
         if e.get("perturbation_applied"):
-            flags = set(v.get("flags", []))
-            caught = "perturbation_missed" not in flags
-            lines.append(f"- Perturbation check: "
-                         f"{'CAUGHT (conflict flagged)' if caught else 'MISSED (validator flag: perturbation_missed)'}")
+            lines.append(f"- Perturbation check: applied to {e.get('record_content_hash')}")
         lines.append("")
+
+        # Quality gate findings
+        qg = doc.get("quality_gate", {})
+        if qg:
+            lines.append(f"- Quality gate decision: {qg.get('decision')}")
+            lines.append(f"- Quality gate scores: {json.dumps(qg.get('scores', {}))}")
+            lines.append(f"- Quality gate findings count: {len(qg.get('findings', []))}")
 
     REVIEW_SHEET.parent.mkdir(parents=True, exist_ok=True)
     _atomic_write_text(REVIEW_SHEET, "\n".join(lines) + "\n")
@@ -693,6 +724,7 @@ def run_pilot(
     slug_filter: Optional[str],
     bucket_filter: Optional[int],
     reset: bool,
+    min_tier: Optional[str],
 ) -> int:
     PILOT_DIR.mkdir(parents=True, exist_ok=True)
     log = RunLog(EXEC_LOG)
@@ -760,10 +792,6 @@ def run_pilot(
     client: Optional[FreeLLMClient] = None
     if not dry_run:
         try:
-            # 180s: the local "auto" router has observed single-call
-            # latencies >45s; the spec B2 default of 60s wastes a retry
-            # cycle on slow-but-valid calls. Config only — no validator or
-            # quality gate is touched.
             client = FreeLLMClient(base_url=base_url, api_key=key, model=model,
                                    timeout=180)
         except FreeLLMConfigError as exc:
@@ -839,7 +867,8 @@ def run_pilot(
     write_review_sheet(results, dry_run, base_url, model)
     write_summary(results, dry_run=dry_run, base_url=base_url, model=model,
                   exit_code=exit_code, legacy_migrated=legacy_migrated)
-    log.write(f"SUMMARY {json.dumps(write_summary_counts(results))}")
+    log.write(f"SUMMARY {json.dumps({'counts': write_summary_counts(results),
+                     'decisions_by_type': write_decisions_by_type(results)})}")
     log.close()
 
     print(f"\nPilot complete ({'dry run' if dry_run else 'live'}): "
@@ -857,11 +886,14 @@ def write_summary_counts(results: List[Dict[str, Any]]) -> Dict[str, int]:
     return counts
 
 
-def _counts_line(results: List[Dict[str, Any]]) -> str:
-    parts = []
-    for k, v in sorted(write_summary_counts(results).items()):
-        parts.append(f"{v} {k}")
-    return ", ".join(parts) if parts else "no slugs processed"
+def write_decisions_by_type(results: List[Dict[str, Any]]) -> Dict[str, int]:
+    """Extract decisions_by_type from quality gate results."""
+    counts: Dict[str, int] = {}
+    for e in results:
+        qg = e.get("quality_gate", {})
+        d = qg.get("decision", "unknown")
+        counts[d] = counts.get(d, 0) + 1
+    return counts
 
 
 def _finalize(
@@ -883,25 +915,32 @@ def _finalize(
     log.close()
 
 
+# --------------------------------------------------------------------------- #
+# CLI with all new flags
+# --------------------------------------------------------------------------- #
 def main(argv: Optional[List[str]] = None) -> int:
     parser = argparse.ArgumentParser(
-        description="20-record pilot for WRECKSHIP enrichment (Phase 2F)")
+        description="Wreckship Phase 2I Pilot Enrichment (PV-2 Integration)")
     parser.add_argument("--dry-run", action="store_true",
-                         help="Build canonical prompts, emit all artifacts, "
-                              "make NO API calls, leave checkpoint untouched")
+                         help="Run full pipeline WITHOUT calling LLM API "
+                              "(deterministic offline substitute; emit all artifacts)")
+    parser.add_argument("--prompt-version", choices=["pv-1", "pv-2"], default="pv-1",
+                         help="Prompt version to use (default: pv-1)")
     parser.add_argument("--limit", type=int, help="Process only N records")
     parser.add_argument("--slug", help="Process single record by slug")
     parser.add_argument("--only-bucket", type=int, choices=[1, 2, 3, 4, 5],
                         help="Process only this bucket")
     parser.add_argument("--reset-checkpoint", action="store_true",
-                        help="Archive .checkpoint.json to .checkpoint.json.stale-<ts> "
-                             "and start pending (Phase 2F recovery action)")
+                        help="Archive .checkpoint.json and start pending")
     parser.add_argument("--output-dir",
-                       help="(legacy, NOT recommended) override output dir")
+                       help="Override output directory (creates if missing)")
+    parser.add_argument("--min-tier", choices=["A", "B", "C", "D"],
+                        help="Minimum quality tier threshold (integrates with quality_score module)")
+    parser.add_argument("--key", help="LLM API key override (for testing)")
     args = parser.parse_args(argv)
 
     global PILOT_DIR, CHECKPOINT_FILE, USAGE_LOG, REVIEW_SHEET, RESULTS_FILE, \
-        SUMMARY_FILE, EXEC_LOG
+        SUMMARY_FILE, EXEC_LOG, PROMPT_VERSION
     if args.output_dir:
         PILOT_DIR = Path(args.output_dir)
         CHECKPOINT_FILE = PILOT_DIR / ".checkpoint.json"
@@ -916,9 +955,12 @@ def main(argv: Optional[List[str]] = None) -> int:
               file=sys.stderr)
         return 4
 
-    key = os.environ.get(ENV_API_KEY, "").strip() or None
+    key = args.key or os.environ.get(ENV_API_KEY, "").strip() or None
     base_url = os.environ.get(ENV_BASE_URL, "").strip() or DEFAULT_BASE_URL
     model = os.environ.get(ENV_MODEL, "").strip() or DEFAULT_MODEL
+
+    # Set PROMPT_VERSION from flag (overrides env/global)
+    PROMPT_VERSION = args.prompt_version
 
     if not args.dry_run and not key:
         print(f"ERROR: {ENV_API_KEY} not set "
@@ -927,10 +969,23 @@ def main(argv: Optional[List[str]] = None) -> int:
               file=sys.stderr)
         return 3
 
+    if args.min_tier:
+        # Integrate with quality_score / quality_filter module from I9
+        # Store min_tier in environment for downstream use
+        os.environ["WRECKSHIP_MIN_TIER"] = str(args.min_tier)
+        log.write(f"MIN_TIER configured: {args.min_tier}")
+
+    if not args.dry_run and not key:
+        print(f"ERROR: {ENV_API_KEY} not set "
+              f"(live mode requires the key)",
+              file=sys.stderr)
+        return 3
+
     return run_pilot(key, base_url, model, dry_run=args.dry_run,
                      limit=args.limit, slug_filter=args.slug,
                      bucket_filter=args.only_bucket,
-                     reset=args.reset_checkpoint)
+                     reset=args.reset_checkpoint,
+                     min_tier=args.min_tier)
 
 
 if __name__ == "__main__":

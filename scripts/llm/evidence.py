@@ -642,11 +642,18 @@ def audit_evidence(
             val_forms and val_forms[0] in ev and len(ev.split()) < 8
         )
         narrative = bool(ev.strip()) and len(ev.split()) >= 5
-        has_anchor_or_citation = anchored or cites_url or cites_consulted_url
         if (banned or (narrative and not restates_value_only
-                       and not has_anchor_or_citation)) \
+                       and not anchored and not cites_url)) \
                 and "evidence_knowledge_bleed" not in flags:
             flags.append("evidence_knowledge_bleed")
+            # Emit enhanced knowledge bleed finding (minor) when third‑person historical assertion lacks anchor or citation
+            if not any(f.get("code") == "enhanced_knowledge_bleed" and f.get("field") == sf_key for f in findings):
+                findings.append({
+                    "code": "enhanced_knowledge_bleed",
+                    "severity_hint": "minor",
+                    "field": sf_key,
+                    "message": "third‑person historical assertion without input/source anchor",
+                })
 
         # (e) WARNING: unsubstantiated_value — concrete value whose evidence
         #     is empty or pure model knowledge (no input/source reference).
@@ -748,7 +755,7 @@ def _is_unrelated_quotation(ev: str, record: dict, sf_key: str) -> bool:
     for src in record_src:
         if isinstance(src, str):
             # Wikipedia page names - extract words from URL path
-            url_pattern = re.compile(r"https?://[^/]+/wiki/([A-Za-z0-9_]+)")
+            url_pattern = re.compile(r"https?://[^/]+/wiki/([A-Za-z0-9_%]+)")
             for m in url_pattern.finditer(src):
                 page_name = m.group(1)
                 words = page_name.replace("_", " ").split()
@@ -761,10 +768,12 @@ def _is_unrelated_quotation(ev: str, record: dict, sf_key: str) -> bool:
                 if len(w) > 1:
                     record_url_entities.add(w.lower())
     
-    # Also add words from the record name itself
-    for w in rec_name.split():
-        if len(w) > 1:
-            record_url_entities.add(w.lower())
+    # Also add tokens from the record name itself
+    name_tokens = re.findall(r"[A-Za-z0-9]+\-?[A-Za-z0-9]*", rec_name)
+    for t in name_tokens:
+        t_lower = t.lower()
+        if len(t_lower) > 1:
+            record_url_entities.add(t_lower)
     
     # Extract potential ship/entity names from evidence
     entities = set()
@@ -774,7 +783,7 @@ def _is_unrelated_quotation(ev: str, record: dict, sf_key: str) -> bool:
     entities.update(entity_pattern.findall(ev))
     
     # Pattern 2: Wikipedia-style page names in URLs (HMS_Royal_Oak)
-    url_entity_pattern = re.compile(r"https?://[^/]+/wiki/([A-Za-z0-9_]+)")
+    url_entity_pattern = re.compile(r"https?://[^/]+/wiki/([A-Za-z0-9_%]+)")
     for m in url_entity_pattern.finditer(ev):
         page_name = m.group(1)
         # Convert underscores to spaces and extract capitalized words

@@ -777,11 +777,11 @@ ${schemaJson}
       <div class="grid" style="gap: 16px;">
         <article class="card card--row card--open span-3">
           <div class="k">Date</div>
-          <div class="v">${formattedDate}</div>
+          <div class="v">${escHtml(formattedDate)}</div>
         </article>
         <article class="card card--row card--open span-3">
           <div class="k">Lives lost</div>
-          <div class="v">${deathsDisplay}</div>
+          <div class="v">${escHtml(deathsDisplay)}</div>
         </article>
         <article class="card card--row card--open span-3">
           <div class="k">Coordinates</div>
@@ -789,15 +789,15 @@ ${schemaJson}
         </article>
         <article class="card card--row card--open span-3">
           <div class="k">Body of water</div>
-          <div class="v">${sea}</div>
+          <div class="v">${escHtml(sea)}</div>
         </article>
         <article class="card card--row card--open span-3">
           <div class="k">Vessel type</div>
-          <div class="v">${categoryLabel}</div>
+          <div class="v">${escHtml(categoryLabel)}</div>
         </article>
         <article class="card card--row card--open span-3">
           <div class="k">Position accuracy</div>
-          <div class="v">${precisionBadge}</div>
+          <div class="v">${escHtml(precisionBadge)}</div>
         </article>
       </div>
       <div class="wreck-description" style="margin-top: 32px;">
