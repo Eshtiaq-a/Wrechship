@@ -83,9 +83,11 @@ _DEG_ONLY_RE = re.compile(
 )
 # 59.89N / 32.98 E (digit-adjacent NSEW letter form)
 _DEC_LETTER_RE = re.compile(r"-?\d{1,3}(?:\.\d+)?\s?[NSEW]\b", re.IGNORECASE)
-# 41.4 -70.0 / 41.4, -70.0 / -25.58, 32.98 / 59.5; -2.1
+# 41.4 -70.0 / 41.4, -70.0 / -25.58, 32.98 / 59.5; -2.1  (decimal pairs;
+# the integer prefix is widened to 4-5 digits so out-of-range values such as
+# 1000.5 / 2000.5 are still detected and rejected, not silently bypassed)
 _PAIR_RE = re.compile(
-    r"(?<!\d)(-?\d{1,3}\.\d+)(?:\s*[,;]?\s*|\s+)(-?\d{1,3}\.\d+)(?!\d)",
+    r"(?<!\d)(-?\d{1,5}\.\d+)(?:\s*[,;]?\s*|\s+)(-?\d{1,5}\.\d+)(?!\d)",
     re.IGNORECASE,
 )
 # "at approximately 41.4, -70.0", "located at 59.89, -1.34", "near ..."
@@ -93,13 +95,16 @@ _PHRASE_RE = re.compile(
     r"\b(?:at|located|situated|positioned|near)\s+"
     r"(?:approximately\s+|around\s+|~\s*)?"
     r"(?:approximately\s+)?"
-    r"(-?\d{1,3}\.\d+\s*(?:[NSEW])?\s*[,;]?\s*-?\d{1,3}\.\d+)",
+    r"(-?\d{1,5}\.\d+\s*(?:[NSEW])?\s*[,;]?\s*-?\d{1,5}\.\d+)",
     re.IGNORECASE,
 )
-# "latitude 59.89", "longitude -1.34", "coordinates 41.4, -70.0"
+# "latitude 59.89", "longitude -1.34", "latitude: 95.0", "lon: 200" —
+# keyword forms. A colon separator and integer values are accepted so that
+# "lat: 95, lon: 200" / "latitude: 95.0" cannot bypass detection.
 _KW_RE = re.compile(
-    r"\b(?:lat(?:itude)?|lon(?:gitude)?|coordinates?)\s+"
-    r"(?:approximately\s+|-)?(-?\d{1,3}(?:\.\d+)?)(?:\s*[NSEW])?",
+    r"\b(?:lat(?:itude)?|lon(?:gitude)?|coordinates?)\s*:?\s*"
+    r"(?:(?:approximately|around)\s+)?"
+    r"(-?\d{1,5}(?:\.\d+)?)(?:\s*[NSEW])?",
     re.IGNORECASE,
 )
 
@@ -256,7 +261,37 @@ def _decimal_values(snippet: str) -> list:
         if letter.upper() in ("S", "W") and v > 0:
             v = -v
         vals.append(v)
+    if vals:
+        return vals
+    # K4-CG-04: bare integer coordinate forms (e.g. "lon: 200") that no
+    # decimal/DMS branch captured. Only when the token is a standalone
+    # integer possibly followed by an NSEW hemisphere letter.
+    for m in re.finditer(r"-?\d{1,5}(?:\s?[NSEW])?(?!\d)", snippet):
+        tok = m.group(0)
+        num = re.match(r"-?\d+", tok).group(0)
+        v = float(num)
+        letter = tok[len(num):].strip()
+        if letter.upper() in ("S", "W") and v > 0:
+            v = -v
+        vals.append(v)
     return vals
+
+
+def _in_valid_range(vals: list) -> bool:
+    """True iff every coordinate value lies within the valid coordinate range.
+
+    A latitude/longitude component is only ever in [-180, 180] (latitude is
+    stricter at [-90, 90], but the union bound is the hard gate). Any snippet
+    containing an impossible value (999.0, 200.0, 1000.5) is therefore NEVER
+    a legitimate catalogue echo — it is a NEW/altered coordinate and is
+    rejected (K4-CG-01 / K4-CG-02).
+    """
+    for v in vals:
+        if v is None or v != v:  # NaN
+            return False
+        if not (-180.0 <= v <= 180.0):
+            return False
+    return True
 
 
 def _is_echo(snippet: str, record: dict, tol: float = ECHO_TOLERANCE_DEG) -> bool:
@@ -264,17 +299,31 @@ def _is_echo(snippet: str, record: dict, tol: float = ECHO_TOLERANCE_DEG) -> boo
 
     Echo = within `tol` of the record's own lat/lon, or the record's raw
     coordinate string form appears verbatim in the snippet. A snippet that
-    contains no value near the catalogue's own coordinates can never be an
-    echo; a record with no parseable lat/lon has no echo basis at all.
+    contains ANY out-of-range value can never be an echo (it is a new
+    coordinate and must be rejected); a record with no parseable lat/lon and
+    no raw string form has no echo basis at all.
     """
+    refs = _catalogue_refs(record)
+    vals = _decimal_values(snippet)
+
+    # Range gate (K4-CG-01/02): an impossible value anywhere in the snippet
+    # disqualifies it as a pure echo, even if a verbatim record string form
+    # also appears (e.g. "59.89, 999.0" echoing record form "59.89").
+    if vals and not _in_valid_range(vals):
+        return False
+
+    # Verbatim string-form echo: the record's own raw coordinate string
+    # appears in the snippet. This covers DMS/string records that
+    # _catalogue_refs() cannot parse to floats (K4-CG-06). Only trusted when
+    # no impossible value is present (already gated above).
     forms = _string_forms(record)
     if forms and any(f in snippet for f in forms):
         return True
-    refs = _catalogue_refs(record)
+
     if not refs:
         return False
-    vals = _decimal_values(snippet)
     if not vals:
+        # No decimal values and no verbatim form -> no echo basis.
         return False
     return all(any(abs(v - r) <= tol for r in refs) for v in vals)
 

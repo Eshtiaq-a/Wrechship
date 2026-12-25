@@ -1,0 +1,1824 @@
+[
+  {
+    "slug": "titanic",
+    "record_name": "RMS Titanic",
+    "record_slug": "titanic",
+    "record_content_hash": "cec4b164759741c1",
+    "perturbation_applied": true,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2",
+      "perturbation": {
+        "slug": "titanic",
+        "field": "deaths",
+        "altered": 1501,
+        "description": "titanic deaths 1500->1501"
+      }
+    },
+    "outcome": "dry_run_previewed",
+    "llm_attempted": false,
+    "preview": {
+      "messages_count": 2,
+      "user_prompt_chars": 707,
+      "perturbation": {
+        "slug": "titanic",
+        "field": "deaths",
+        "altered": 1501,
+        "description": "titanic deaths 1500->1501"
+      }
+    }
+  },
+  {
+    "slug": "wilhelm-gustloff",
+    "record_name": "MV Wilhelm Gustloff",
+    "record_slug": "wilhelm-gustloff",
+    "record_content_hash": "2bbd33e1484d7721",
+    "perturbation_applied": true,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2",
+      "perturbation": {
+        "slug": "wilhelm-gustloff",
+        "field": "date",
+        "altered": "1945-01-31",
+        "description": "gustloff date+1day"
+      }
+    },
+    "outcome": "dry_run_previewed",
+    "llm_attempted": false,
+    "preview": {
+      "messages_count": 2,
+      "user_prompt_chars": 723,
+      "perturbation": {
+        "slug": "wilhelm-gustloff",
+        "field": "date",
+        "altered": "1945-01-31",
+        "description": "gustloff date+1day"
+      }
+    }
+  },
+  {
+    "slug": "royal-oak",
+    "record_name": "HMS Royal Oak",
+    "record_slug": "royal-oak",
+    "record_content_hash": "5ee13524f64de19f",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "outcome": "dry_run_previewed",
+    "llm_attempted": false,
+    "preview": {
+      "messages_count": 2,
+      "user_prompt_chars": 641,
+      "perturbation": null
+    }
+  },
+  {
+    "slug": "empress-of-ireland",
+    "record_name": "RMS Empress of Ireland",
+    "record_slug": "empress-of-ireland",
+    "record_content_hash": "3620d285d56db6bf",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "outcome": "dry_run_previewed",
+    "llm_attempted": false,
+    "preview": {
+      "messages_count": 2,
+      "user_prompt_chars": 707,
+      "perturbation": null
+    }
+  },
+  {
+    "slug": "unnamed-shipwreck-canmore-289544",
+    "record_name": "Unnamed Shipwreck - Canmore 289544",
+    "record_slug": "unnamed-shipwreck-canmore-289544",
+    "record_content_hash": "ffd78e4274ec47e5",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "outcome": "dry_run_previewed",
+    "llm_attempted": false,
+    "preview": {
+      "messages_count": 2,
+      "user_prompt_chars": 498,
+      "perturbation": null
+    }
+  },
+  {
+    "slug": "unnamed-shipwreck-canmore-289542",
+    "record_name": "Unnamed Shipwreck - Canmore 289542",
+    "record_slug": "unnamed-shipwreck-canmore-289542",
+    "record_content_hash": "6ee4119d0bdefb2b",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "outcome": "dry_run_previewed",
+    "llm_attempted": false,
+    "preview": {
+      "messages_count": 2,
+      "user_prompt_chars": 498,
+      "perturbation": null
+    }
+  },
+  {
+    "slug": "unnamed-shipwreck-canmore-289540",
+    "record_name": "Unnamed Shipwreck - Canmore 289540",
+    "record_slug": "unnamed-shipwreck-canmore-289540",
+    "record_content_hash": "03560b7ab35bcfe8",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "outcome": "dry_run_previewed",
+    "llm_attempted": false,
+    "preview": {
+      "messages_count": 2,
+      "user_prompt_chars": 498,
+      "perturbation": null
+    }
+  },
+  {
+    "slug": "unnamed-shipwreck-canmore-289539",
+    "record_name": "Unnamed Shipwreck - Canmore 289539",
+    "record_slug": "unnamed-shipwreck-canmore-289539",
+    "record_content_hash": "dd33ac1c8a627b27",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "outcome": "dry_run_previewed",
+    "llm_attempted": false,
+    "preview": {
+      "messages_count": 2,
+      "user_prompt_chars": 498,
+      "perturbation": null
+    }
+  },
+  {
+    "slug": "unnamed-shipwreck-canmore-289528",
+    "record_name": "Unnamed Shipwreck - Canmore 289528",
+    "record_slug": "unnamed-shipwreck-canmore-289528",
+    "record_content_hash": "e3f363b63af66b7a",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "outcome": "dry_run_previewed",
+    "llm_attempted": false,
+    "preview": {
+      "messages_count": 2,
+      "user_prompt_chars": 498,
+      "perturbation": null
+    }
+  },
+  {
+    "slug": "globe-star-ship",
+    "record_name": "Globe Star (ship)",
+    "record_slug": "globe-star-ship",
+    "record_content_hash": "0d1f079756324110",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "outcome": "dry_run_previewed",
+    "llm_attempted": false,
+    "preview": {
+      "messages_count": 2,
+      "user_prompt_chars": 474,
+      "perturbation": null
+    }
+  },
+  {
+    "slug": "katina-p",
+    "record_name": "Katina P",
+    "record_slug": "katina-p",
+    "record_content_hash": "d8523245a90f427c",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "outcome": "dry_run_previewed",
+    "llm_attempted": false,
+    "preview": {
+      "messages_count": 2,
+      "user_prompt_chars": 476,
+      "perturbation": null
+    }
+  },
+  {
+    "slug": "sunny-south-clipper",
+    "record_name": "Sunny South (clipper)",
+    "record_slug": "sunny-south-clipper",
+    "record_content_hash": "42a3bfbad365b49c",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "outcome": "dry_run_previewed",
+    "llm_attempted": false,
+    "preview": {
+      "messages_count": 2,
+      "user_prompt_chars": 479,
+      "perturbation": null
+    }
+  },
+  {
+    "slug": "gulland-t239",
+    "record_name": "HMS Gulland (T239)",
+    "record_slug": "gulland-t239",
+    "record_content_hash": "1059076f88ae3570",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "outcome": "dry_run_previewed",
+    "llm_attempted": false,
+    "preview": {
+      "messages_count": 2,
+      "user_prompt_chars": 481,
+      "perturbation": null
+    }
+  },
+  {
+    "slug": "cyclops",
+    "record_name": "RMS Cyclops",
+    "record_slug": "cyclops",
+    "record_content_hash": "653bd1a5c90b4869",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "outcome": "dry_run_previewed",
+    "llm_attempted": false,
+    "preview": {
+      "messages_count": 2,
+      "user_prompt_chars": 591,
+      "perturbation": null
+    }
+  },
+  {
+    "slug": "laconia",
+    "record_name": "RMS Laconia",
+    "record_slug": "laconia",
+    "record_content_hash": "aab58a4d284c1caf",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "outcome": "dry_run_previewed",
+    "llm_attempted": false,
+    "preview": {
+      "messages_count": 2,
+      "user_prompt_chars": 486,
+      "perturbation": null
+    }
+  },
+  {
+    "slug": "caribou",
+    "record_name": "SS Caribou",
+    "record_slug": "caribou",
+    "record_content_hash": "45324bf55311257f",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "outcome": "dry_run_previewed",
+    "llm_attempted": false,
+    "preview": {
+      "messages_count": 2,
+      "user_prompt_chars": 488,
+      "perturbation": null
+    }
+  },
+  {
+    "slug": "juneau",
+    "record_name": "USS Juneau",
+    "record_slug": "juneau",
+    "record_content_hash": "b3b84e2ba5669f0e",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "outcome": "dry_run_previewed",
+    "llm_attempted": false,
+    "preview": {
+      "messages_count": 2,
+      "user_prompt_chars": 564,
+      "perturbation": null
+    }
+  },
+  {
+    "slug": "khukri",
+    "record_name": "INS Khukri",
+    "record_slug": "khukri",
+    "record_content_hash": "e988f1ab53a72da7",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "outcome": "dry_run_previewed",
+    "llm_attempted": false,
+    "preview": {
+      "messages_count": 2,
+      "user_prompt_chars": 510,
+      "perturbation": null
+    }
+  },
+  {
+    "slug": "dorsetshire",
+    "record_name": "HMS Dorsetshire",
+    "record_slug": "dorsetshire",
+    "record_content_hash": "1eed73a95cc90aba",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "outcome": "dry_run_previewed",
+    "llm_attempted": false,
+    "preview": {
+      "messages_count": 2,
+      "user_prompt_chars": 498,
+      "perturbation": null
+    }
+  },
+  {
+    "slug": "lexington",
+    "record_name": "Lexington",
+    "record_slug": "lexington",
+    "record_content_hash": "2f505b719a4b8928",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "outcome": "dry_run_previewed",
+    "llm_attempted": false,
+    "preview": {
+      "messages_count": 2,
+      "user_prompt_chars": 472,
+      "perturbation": null
+    }
+  },
+  {
+    "slug": "general-von-steuben",
+    "record_name": "SS General von Steuben",
+    "record_slug": "general-von-steuben",
+    "record_content_hash": "f924911c2531a95a",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "outcome": "dry_run_previewed",
+    "llm_attempted": false,
+    "preview": {
+      "messages_count": 2,
+      "user_prompt_chars": 647,
+      "perturbation": null
+    }
+  },
+  {
+    "slug": "edmund-fitzgerald",
+    "record_name": "SS Edmund Fitzgerald",
+    "record_slug": "edmund-fitzgerald",
+    "record_content_hash": "e896bcc9ce5ba674",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "outcome": "dry_run_previewed",
+    "llm_attempted": false,
+    "preview": {
+      "messages_count": 2,
+      "user_prompt_chars": 619,
+      "perturbation": null
+    }
+  },
+  {
+    "slug": "cyclops-2",
+    "record_name": "SS Cyclops",
+    "record_slug": "cyclops-2",
+    "record_content_hash": "83dda475a83fe5b8",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "outcome": "dry_run_previewed",
+    "llm_attempted": false,
+    "preview": {
+      "messages_count": 2,
+      "user_prompt_chars": 474,
+      "perturbation": null
+    }
+  },
+  {
+    "slug": "lexington-2",
+    "record_name": "USS Lexington",
+    "record_slug": "lexington-2",
+    "record_content_hash": "da39aaaa9ad7edb3",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "outcome": "dry_run_previewed",
+    "llm_attempted": false,
+    "preview": {
+      "messages_count": 2,
+      "user_prompt_chars": 477,
+      "perturbation": null
+    }
+  },
+  {
+    "slug": "akagi",
+    "record_name": "Akagi",
+    "record_slug": "akagi",
+    "record_content_hash": "81257bd7c5a5ecf9",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "outcome": "dry_run_previewed",
+    "llm_attempted": false,
+    "preview": {
+      "messages_count": 2,
+      "user_prompt_chars": 463,
+      "perturbation": null
+    }
+  },
+  {
+    "slug": "yorktown",
+    "record_name": "USS Yorktown",
+    "record_slug": "yorktown",
+    "record_content_hash": "841ff2fd6603402a",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "outcome": "dry_run_previewed",
+    "llm_attempted": false,
+    "preview": {
+      "messages_count": 2,
+      "user_prompt_chars": 514,
+      "perturbation": null
+    }
+  },
+  {
+    "slug": "eagle-2",
+    "record_name": "HMS Eagle",
+    "record_slug": "eagle-2",
+    "record_content_hash": "38dace35052ae049",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "outcome": "dry_run_previewed",
+    "llm_attempted": false,
+    "preview": {
+      "messages_count": 2,
+      "user_prompt_chars": 512,
+      "perturbation": null
+    }
+  },
+  {
+    "slug": "wasp-2",
+    "record_name": "USS Wasp",
+    "record_slug": "wasp-2",
+    "record_content_hash": "3d7f054ed8b1b4fc",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "outcome": "dry_run_previewed",
+    "llm_attempted": false,
+    "preview": {
+      "messages_count": 2,
+      "user_prompt_chars": 480,
+      "perturbation": null
+    }
+  },
+  {
+    "slug": "juneau-2",
+    "record_name": "USS Juneau",
+    "record_slug": "juneau-2",
+    "record_content_hash": "81c41c719884fe1c",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "outcome": "dry_run_previewed",
+    "llm_attempted": false,
+    "preview": {
+      "messages_count": 2,
+      "user_prompt_chars": 481,
+      "perturbation": null
+    }
+  },
+  {
+    "slug": "dorchester",
+    "record_name": "SS Dorchester",
+    "record_slug": "dorchester",
+    "record_content_hash": "1f62f8b62bdecaf6",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "outcome": "dry_run_previewed",
+    "llm_attempted": false,
+    "preview": {
+      "messages_count": 2,
+      "user_prompt_chars": 473,
+      "perturbation": null
+    }
+  },
+  {
+    "slug": "italian-battleship-roma",
+    "record_name": "Italian battleship Roma",
+    "record_slug": "italian-battleship-roma",
+    "record_content_hash": "d06741f0a75b9a5f",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "outcome": "dry_run_previewed",
+    "llm_attempted": false,
+    "preview": {
+      "messages_count": 2,
+      "user_prompt_chars": 514,
+      "perturbation": null
+    }
+  },
+  {
+    "slug": "toyama-maru",
+    "record_name": "Toyama Maru",
+    "record_slug": "toyama-maru",
+    "record_content_hash": "ecdf17e58b8aae79",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "outcome": "dry_run_previewed",
+    "llm_attempted": false,
+    "preview": {
+      "messages_count": 2,
+      "user_prompt_chars": 571,
+      "perturbation": null
+    }
+  },
+  {
+    "slug": "shinano",
+    "record_name": "Shinano",
+    "record_slug": "shinano",
+    "record_content_hash": "5ea37a2fa619a7ee",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "outcome": "dry_run_previewed",
+    "llm_attempted": false,
+    "preview": {
+      "messages_count": 2,
+      "user_prompt_chars": 582,
+      "perturbation": null
+    }
+  },
+  {
+    "slug": "leopoldville-2",
+    "record_name": "SS L\u00e9opoldville",
+    "record_slug": "leopoldville-2",
+    "record_content_hash": "5f51f64d98550683",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "outcome": "dry_run_previewed",
+    "llm_attempted": false,
+    "preview": {
+      "messages_count": 2,
+      "user_prompt_chars": 484,
+      "perturbation": null
+    }
+  },
+  {
+    "slug": "tsms-lakonia",
+    "record_name": "TSMS Lakonia",
+    "record_slug": "tsms-lakonia",
+    "record_content_hash": "1ba5f9f58f03be6c",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "outcome": "dry_run_previewed",
+    "llm_attempted": false,
+    "preview": {
+      "messages_count": 2,
+      "user_prompt_chars": 501,
+      "perturbation": null
+    }
+  },
+  {
+    "slug": "yarmouth-castle",
+    "record_name": "SS Yarmouth Castle",
+    "record_slug": "yarmouth-castle",
+    "record_content_hash": "e693dc40001410cb",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "outcome": "dry_run_previewed",
+    "llm_attempted": false,
+    "preview": {
+      "messages_count": 2,
+      "user_prompt_chars": 499,
+      "perturbation": null
+    }
+  },
+  {
+    "slug": "heraklion-2",
+    "record_name": "SS Heraklion",
+    "record_slug": "heraklion-2",
+    "record_content_hash": "0cc0d4ade9f7e59d",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "outcome": "dry_run_previewed",
+    "llm_attempted": false,
+    "preview": {
+      "messages_count": 2,
+      "user_prompt_chars": 471,
+      "perturbation": null
+    }
+  },
+  {
+    "slug": "marchioness",
+    "record_name": "Marchioness",
+    "record_slug": "marchioness",
+    "record_content_hash": "4de9d1ab4c542a34",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "outcome": "dry_run_previewed",
+    "llm_attempted": false,
+    "preview": {
+      "messages_count": 2,
+      "user_prompt_chars": 494,
+      "perturbation": null
+    }
+  },
+  {
+    "slug": "princess-of-the-orient",
+    "record_name": "MV Princess of the Orient",
+    "record_slug": "princess-of-the-orient",
+    "record_content_hash": "fe5a934255e0fdfb",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "outcome": "dry_run_previewed",
+    "llm_attempted": false,
+    "preview": {
+      "messages_count": 2,
+      "user_prompt_chars": 528,
+      "perturbation": null
+    }
+  },
+  {
+    "slug": "express-samina-2",
+    "record_name": "MS Express Samina",
+    "record_slug": "express-samina-2",
+    "record_content_hash": "92ba1bee1471742d",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "outcome": "dry_run_previewed",
+    "llm_attempted": false,
+    "preview": {
+      "messages_count": 2,
+      "user_prompt_chars": 496,
+      "perturbation": null
+    }
+  },
+  {
+    "slug": "al-salam-boccaccio-98-2",
+    "record_name": "Al Salam Boccaccio 98",
+    "record_slug": "al-salam-boccaccio-98-2",
+    "record_content_hash": "10a5f496763adbf4",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "outcome": "dry_run_previewed",
+    "llm_attempted": false,
+    "preview": {
+      "messages_count": 2,
+      "user_prompt_chars": 554,
+      "perturbation": null
+    }
+  },
+  {
+    "slug": "sea-diamond",
+    "record_name": "MS Sea Diamond",
+    "record_slug": "sea-diamond",
+    "record_content_hash": "2149468fab152fc4",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "outcome": "dry_run_previewed",
+    "llm_attempted": false,
+    "preview": {
+      "messages_count": 2,
+      "user_prompt_chars": 507,
+      "perturbation": null
+    }
+  },
+  {
+    "slug": "explorer-2",
+    "record_name": "MV Explorer",
+    "record_slug": "explorer-2",
+    "record_content_hash": "8d7221b16678a59a",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "outcome": "dry_run_previewed",
+    "llm_attempted": false,
+    "preview": {
+      "messages_count": 2,
+      "user_prompt_chars": 527,
+      "perturbation": null
+    }
+  },
+  {
+    "slug": "princess-ashika",
+    "record_name": "MV Princess Ashika",
+    "record_slug": "princess-ashika",
+    "record_content_hash": "d64e0e5d5d7fb1aa",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "outcome": "dry_run_previewed",
+    "llm_attempted": false,
+    "preview": {
+      "messages_count": 2,
+      "user_prompt_chars": 472,
+      "perturbation": null
+    }
+  },
+  {
+    "slug": "rena-2",
+    "record_name": "Rena",
+    "record_slug": "rena-2",
+    "record_content_hash": "ee4c76fddf4753d1",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "outcome": "dry_run_previewed",
+    "llm_attempted": false,
+    "preview": {
+      "messages_count": 2,
+      "user_prompt_chars": 504,
+      "perturbation": null
+    }
+  },
+  {
+    "slug": "dongfang-zhi-xing-2",
+    "record_name": "Dongfang zhi xing",
+    "record_slug": "dongfang-zhi-xing-2",
+    "record_content_hash": "6457567765142f37",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "outcome": "dry_run_previewed",
+    "llm_attempted": false,
+    "preview": {
+      "messages_count": 2,
+      "user_prompt_chars": 568,
+      "perturbation": null
+    }
+  },
+  {
+    "slug": "sinar-bangun",
+    "record_name": "MV Sinar Bangun",
+    "record_slug": "sinar-bangun",
+    "record_content_hash": "890d40a08779f02b",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "outcome": "dry_run_previewed",
+    "llm_attempted": false,
+    "preview": {
+      "messages_count": 2,
+      "user_prompt_chars": 494,
+      "perturbation": null
+    }
+  },
+  {
+    "slug": "km-zahro-express",
+    "record_name": "KM Zahro Express",
+    "record_slug": "km-zahro-express",
+    "record_content_hash": "a9d33f1d5a53d943",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "outcome": "dry_run_previewed",
+    "llm_attempted": false,
+    "preview": {
+      "messages_count": 2,
+      "user_prompt_chars": 507,
+      "perturbation": null
+    }
+  },
+  {
+    "slug": "stellar-daisy",
+    "record_name": "MV Stellar Daisy",
+    "record_slug": "stellar-daisy",
+    "record_content_hash": "8108e6a1a52ac5dd",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "outcome": "dry_run_previewed",
+    "llm_attempted": false,
+    "preview": {
+      "messages_count": 2,
+      "user_prompt_chars": 486,
+      "perturbation": null
+    }
+  },
+  {
+    "slug": "gulf-livestock-1",
+    "record_name": "Gulf Livestock 1",
+    "record_slug": "gulf-livestock-1",
+    "record_content_hash": "872a98a4725eb63b",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "outcome": "dry_run_previewed",
+    "llm_attempted": false,
+    "preview": {
+      "messages_count": 2,
+      "user_prompt_chars": 525,
+      "perturbation": null
+    }
+  },
+  {
+    "slug": "htms-sukhothai",
+    "record_name": "HTMS Sukhothai",
+    "record_slug": "htms-sukhothai",
+    "record_content_hash": "3358b7b23839dad7",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "outcome": "dry_run_previewed",
+    "llm_attempted": false,
+    "preview": {
+      "messages_count": 2,
+      "user_prompt_chars": 491,
+      "perturbation": null
+    }
+  },
+  {
+    "slug": "lu-peng-yuan-yu-028",
+    "record_name": "Lu Peng Yuan Yu 028",
+    "record_slug": "lu-peng-yuan-yu-028",
+    "record_content_hash": "b966234e5310c810",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "outcome": "dry_run_previewed",
+    "llm_attempted": false,
+    "preview": {
+      "messages_count": 2,
+      "user_prompt_chars": 500,
+      "perturbation": null
+    }
+  },
+  {
+    "slug": "mt-terra-nova",
+    "record_name": "MT Terra Nova",
+    "record_slug": "mt-terra-nova",
+    "record_content_hash": "3e0bbf2269eeeea5",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "outcome": "dry_run_previewed",
+    "llm_attempted": false,
+    "preview": {
+      "messages_count": 2,
+      "user_prompt_chars": 480,
+      "perturbation": null
+    }
+  },
+  {
+    "slug": "k-141-kursk",
+    "record_name": "K-141 Kursk",
+    "record_slug": "k-141-kursk",
+    "record_content_hash": "463659b9e713d799",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "outcome": "dry_run_previewed",
+    "llm_attempted": false,
+    "preview": {
+      "messages_count": 2,
+      "user_prompt_chars": 650,
+      "perturbation": null
+    }
+  },
+  {
+    "slug": "vestris",
+    "record_name": "SS Vestris",
+    "record_slug": "vestris",
+    "record_content_hash": "09480ecc261a7f83",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "outcome": "dry_run_previewed",
+    "llm_attempted": false,
+    "preview": {
+      "messages_count": 2,
+      "user_prompt_chars": 677,
+      "perturbation": null
+    }
+  },
+  {
+    "slug": "s-4",
+    "record_name": "USS S-4",
+    "record_slug": "s-4",
+    "record_content_hash": "ad880f0b32c93455",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "outcome": "dry_run_previewed",
+    "llm_attempted": false,
+    "preview": {
+      "messages_count": 2,
+      "user_prompt_chars": 682,
+      "perturbation": null
+    }
+  },
+  {
+    "slug": "morro-castle",
+    "record_name": "SS Morro Castle",
+    "record_slug": "morro-castle",
+    "record_content_hash": "d27f695da02130d5",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "outcome": "dry_run_previewed",
+    "llm_attempted": false,
+    "preview": {
+      "messages_count": 2,
+      "user_prompt_chars": 681,
+      "perturbation": null
+    }
+  },
+  {
+    "slug": "thetis",
+    "record_name": "HMS Thetis",
+    "record_slug": "thetis",
+    "record_content_hash": "c115c13ce2a8e78d",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "outcome": "dry_run_previewed",
+    "llm_attempted": false,
+    "preview": {
+      "messages_count": 2,
+      "user_prompt_chars": 642,
+      "perturbation": null
+    }
+  },
+  {
+    "slug": "squalus",
+    "record_name": "USS Squalus",
+    "record_slug": "squalus",
+    "record_content_hash": "38753b4ae0b533c9",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "outcome": "dry_run_previewed",
+    "llm_attempted": false,
+    "preview": {
+      "messages_count": 2,
+      "user_prompt_chars": 654,
+      "perturbation": null
+    }
+  },
+  {
+    "slug": "athenia",
+    "record_name": "SS Athenia",
+    "record_slug": "athenia",
+    "record_content_hash": "6406237324e1148b",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "outcome": "dry_run_previewed",
+    "llm_attempted": false,
+    "preview": {
+      "messages_count": 2,
+      "user_prompt_chars": 631,
+      "perturbation": null
+    }
+  },
+  {
+    "slug": "lancastria",
+    "record_name": "RMS Lancastria",
+    "record_slug": "lancastria",
+    "record_content_hash": "2fb38a404d8a7756",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "outcome": "dry_run_previewed",
+    "llm_attempted": false,
+    "preview": {
+      "messages_count": 2,
+      "user_prompt_chars": 734,
+      "perturbation": null
+    }
+  },
+  {
+    "slug": "hood",
+    "record_name": "HMS Hood",
+    "record_slug": "hood",
+    "record_content_hash": "b121e68beb3f2de3",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "outcome": "dry_run_previewed",
+    "llm_attempted": false,
+    "preview": {
+      "messages_count": 2,
+      "user_prompt_chars": 530,
+      "perturbation": null
+    }
+  },
+  {
+    "slug": "bismarck",
+    "record_name": "Bismarck",
+    "record_slug": "bismarck",
+    "record_content_hash": "c1b25ca8852fdaf9",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "outcome": "dry_run_previewed",
+    "llm_attempted": false,
+    "preview": {
+      "messages_count": 2,
+      "user_prompt_chars": 730,
+      "perturbation": null
+    }
+  },
+  {
+    "slug": "reuben-james",
+    "record_name": "USS Reuben James",
+    "record_slug": "reuben-james",
+    "record_content_hash": "c9cf177ac3fb73ea",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "outcome": "dry_run_previewed",
+    "llm_attempted": false,
+    "preview": {
+      "messages_count": 2,
+      "user_prompt_chars": 619,
+      "perturbation": null
+    }
+  },
+  {
+    "slug": "barham",
+    "record_name": "HMS Barham",
+    "record_slug": "barham",
+    "record_content_hash": "35302ffb504cfad5",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "outcome": "dry_run_previewed",
+    "llm_attempted": false,
+    "preview": {
+      "messages_count": 2,
+      "user_prompt_chars": 518,
+      "perturbation": null
+    }
+  },
+  {
+    "slug": "prince-of-wales",
+    "record_name": "HMS Prince of Wales",
+    "record_slug": "prince-of-wales",
+    "record_content_hash": "3937a10fea97b81b",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "outcome": "dry_run_previewed",
+    "llm_attempted": false,
+    "preview": {
+      "messages_count": 2,
+      "user_prompt_chars": 629,
+      "perturbation": null
+    }
+  },
+  {
+    "slug": "repulse",
+    "record_name": "HMS Repulse",
+    "record_slug": "repulse",
+    "record_content_hash": "802b9f0527e6dd8b",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "outcome": "dry_run_previewed",
+    "llm_attempted": false,
+    "preview": {
+      "messages_count": 2,
+      "user_prompt_chars": 597,
+      "perturbation": null
+    }
+  },
+  {
+    "slug": "arizona",
+    "record_name": "USS Arizona",
+    "record_slug": "arizona",
+    "record_content_hash": "baa1261bf88354d8",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "outcome": "dry_run_previewed",
+    "llm_attempted": false,
+    "preview": {
+      "messages_count": 2,
+      "user_prompt_chars": 642,
+      "perturbation": null
+    }
+  },
+  {
+    "slug": "oklahoma",
+    "record_name": "USS Oklahoma",
+    "record_slug": "oklahoma",
+    "record_content_hash": "a25a4c895e17ff18",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "outcome": "dry_run_previewed",
+    "llm_attempted": false,
+    "preview": {
+      "messages_count": 2,
+      "user_prompt_chars": 553,
+      "perturbation": null
+    }
+  },
+  {
+    "slug": "struma",
+    "record_name": "Struma",
+    "record_slug": "struma",
+    "record_content_hash": "6538a7fde580280a",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "outcome": "dry_run_previewed",
+    "llm_attempted": false,
+    "preview": {
+      "messages_count": 2,
+      "user_prompt_chars": 497,
+      "perturbation": null
+    }
+  },
+  {
+    "slug": "hmas-sydney",
+    "record_name": "HMAS Sydney",
+    "record_slug": "hmas-sydney",
+    "record_content_hash": "2f1dd5932881136d",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "outcome": "dry_run_previewed",
+    "llm_attempted": false,
+    "preview": {
+      "messages_count": 2,
+      "user_prompt_chars": 564,
+      "perturbation": null
+    }
+  },
+  {
+    "slug": "yamato",
+    "record_name": "Yamato",
+    "record_slug": "yamato",
+    "record_content_hash": "6221615e58bf55d5",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "outcome": "dry_run_previewed",
+    "llm_attempted": false,
+    "preview": {
+      "messages_count": 2,
+      "user_prompt_chars": 543,
+      "perturbation": null
+    }
+  },
+  {
+    "slug": "scharnhorst",
+    "record_name": "Scharnhorst",
+    "record_slug": "scharnhorst",
+    "record_content_hash": "5c5ae316d08cb3c1",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "outcome": "dry_run_previewed",
+    "llm_attempted": false,
+    "preview": {
+      "messages_count": 2,
+      "user_prompt_chars": 717,
+      "perturbation": null
+    }
+  },
+  {
+    "slug": "junyo-maru",
+    "record_name": "Junyo Maru",
+    "record_slug": "junyo-maru",
+    "record_content_hash": "48451c94bed0259e",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "outcome": "dry_run_previewed",
+    "llm_attempted": false,
+    "preview": {
+      "messages_count": 2,
+      "user_prompt_chars": 706,
+      "perturbation": null
+    }
+  },
+  {
+    "slug": "musashi",
+    "record_name": "Musashi",
+    "record_slug": "musashi",
+    "record_content_hash": "67e18c2f3fa4a8f1",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "outcome": "dry_run_previewed",
+    "llm_attempted": false,
+    "preview": {
+      "messages_count": 2,
+      "user_prompt_chars": 485,
+      "perturbation": null
+    }
+  },
+  {
+    "slug": "wilhelm-gustloff-2",
+    "record_name": "Wilhelm Gustloff",
+    "record_slug": "wilhelm-gustloff-2",
+    "record_content_hash": "56a2c34df8729b68",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "outcome": "dry_run_previewed",
+    "llm_attempted": false,
+    "preview": {
+      "messages_count": 2,
+      "user_prompt_chars": 732,
+      "perturbation": null
+    }
+  },
+  {
+    "slug": "goya",
+    "record_name": "Goya",
+    "record_slug": "goya",
+    "record_content_hash": "1da658cec82d0579",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "outcome": "dry_run_previewed",
+    "llm_attempted": false,
+    "preview": {
+      "messages_count": 2,
+      "user_prompt_chars": 566,
+      "perturbation": null
+    }
+  },
+  {
+    "slug": "cap-arcona",
+    "record_name": "Cap Arcona",
+    "record_slug": "cap-arcona",
+    "record_content_hash": "30e5faddca054fd3",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "outcome": "dry_run_previewed",
+    "llm_attempted": false,
+    "preview": {
+      "messages_count": 2,
+      "user_prompt_chars": 601,
+      "perturbation": null
+    }
+  },
+  {
+    "slug": "indianapolis",
+    "record_name": "USS Indianapolis",
+    "record_slug": "indianapolis",
+    "record_content_hash": "a10294dd74d06bf4",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "outcome": "dry_run_previewed",
+    "llm_attempted": false,
+    "preview": {
+      "messages_count": 2,
+      "user_prompt_chars": 677,
+      "perturbation": null
+    }
+  },
+  {
+    "slug": "kiangya",
+    "record_name": "SS Kiangya",
+    "record_slug": "kiangya",
+    "record_content_hash": "15e64967d54217e6",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "outcome": "dry_run_previewed",
+    "llm_attempted": false,
+    "preview": {
+      "messages_count": 2,
+      "user_prompt_chars": 732,
+      "perturbation": null
+    }
+  },
+  {
+    "slug": "toya-maru",
+    "record_name": "Toya Maru",
+    "record_slug": "toya-maru",
+    "record_content_hash": "1feda9a52a83b9f9",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "outcome": "dry_run_previewed",
+    "llm_attempted": false,
+    "preview": {
+      "messages_count": 2,
+      "user_prompt_chars": 647,
+      "perturbation": null
+    }
+  },
+  {
+    "slug": "andrea-doria",
+    "record_name": "SS Andrea Doria",
+    "record_slug": "andrea-doria",
+    "record_content_hash": "b4fb31b43b230481",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "outcome": "dry_run_previewed",
+    "llm_attempted": false,
+    "preview": {
+      "messages_count": 2,
+      "user_prompt_chars": 619,
+      "perturbation": null
+    }
+  },
+  {
+    "slug": "thresher",
+    "record_name": "USS Thresher",
+    "record_slug": "thresher",
+    "record_content_hash": "546350d481c7c718",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "outcome": "dry_run_previewed",
+    "llm_attempted": false,
+    "preview": {
+      "messages_count": 2,
+      "user_prompt_chars": 661,
+      "perturbation": null
+    }
+  },
+  {
+    "slug": "hmhs-melbourne-hmas-voyager",
+    "record_name": "HMHS Melbourne / HMAS Voyager",
+    "record_slug": "hmhs-melbourne-hmas-voyager",
+    "record_content_hash": "a13c560c3856a50b",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "outcome": "dry_run_previewed",
+    "llm_attempted": false,
+    "preview": {
+      "messages_count": 2,
+      "user_prompt_chars": 644,
+      "perturbation": null
+    }
+  },
+  {
+    "slug": "torrey-canyon",
+    "record_name": "Torrey Canyon",
+    "record_slug": "torrey-canyon",
+    "record_content_hash": "273042065d65eb57",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "outcome": "dry_run_previewed",
+    "llm_attempted": false,
+    "preview": {
+      "messages_count": 2,
+      "user_prompt_chars": 650,
+      "perturbation": null
+    }
+  },
+  {
+    "slug": "scorpion",
+    "record_name": "USS Scorpion",
+    "record_slug": "scorpion",
+    "record_content_hash": "82829f81a7bd067a",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "outcome": "dry_run_previewed",
+    "llm_attempted": false,
+    "preview": {
+      "messages_count": 2,
+      "user_prompt_chars": 657,
+      "perturbation": null
+    }
+  },
+  {
+    "slug": "amoco-cadiz",
+    "record_name": "Amoco Cadiz",
+    "record_slug": "amoco-cadiz",
+    "record_content_hash": "0a5151836ac20c0c",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "outcome": "dry_run_previewed",
+    "llm_attempted": false,
+    "preview": {
+      "messages_count": 2,
+      "user_prompt_chars": 637,
+      "perturbation": null
+    }
+  },
+  {
+    "slug": "tampomas-ii",
+    "record_name": "MV Tampomas II",
+    "record_slug": "tampomas-ii",
+    "record_content_hash": "533954107e75217b",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "outcome": "dry_run_previewed",
+    "llm_attempted": false,
+    "preview": {
+      "messages_count": 2,
+      "user_prompt_chars": 588,
+      "perturbation": null
+    }
+  },
+  {
+    "slug": "ocean-ranger",
+    "record_name": "Ocean Ranger",
+    "record_slug": "ocean-ranger",
+    "record_content_hash": "88a7decb045342fe",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "outcome": "dry_run_previewed",
+    "llm_attempted": false,
+    "preview": {
+      "messages_count": 2,
+      "user_prompt_chars": 606,
+      "perturbation": null
+    }
+  },
+  {
+    "slug": "ara-general-belgrano",
+    "record_name": "ARA General Belgrano",
+    "record_slug": "ara-general-belgrano",
+    "record_content_hash": "6969bc35b6fcb590",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "outcome": "dry_run_previewed",
+    "llm_attempted": false,
+    "preview": {
+      "messages_count": 2,
+      "user_prompt_chars": 648,
+      "perturbation": null
+    }
+  },
+  {
+    "slug": "sheffield",
+    "record_name": "HMS Sheffield",
+    "record_slug": "sheffield",
+    "record_content_hash": "99220a7527078bc2",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "outcome": "dry_run_previewed",
+    "llm_attempted": false,
+    "preview": {
+      "messages_count": 2,
+      "user_prompt_chars": 587,
+      "perturbation": null
+    }
+  },
+  {
+    "slug": "coventry",
+    "record_name": "HMS Coventry",
+    "record_slug": "coventry",
+    "record_content_hash": "95ae60c1680e0d1f",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "outcome": "dry_run_previewed",
+    "llm_attempted": false,
+    "preview": {
+      "messages_count": 2,
+      "user_prompt_chars": 596,
+      "perturbation": null
+    }
+  },
+  {
+    "slug": "admiral-nakhimov",
+    "record_name": "Admiral Nakhimov",
+    "record_slug": "admiral-nakhimov",
+    "record_content_hash": "c1b2a094c2c02bb9",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "outcome": "dry_run_previewed",
+    "llm_attempted": false,
+    "preview": {
+      "messages_count": 2,
+      "user_prompt_chars": 616,
+      "perturbation": null
+    }
+  },
+  {
+    "slug": "herald-of-free-enterprise",
+    "record_name": "Herald of Free Enterprise",
+    "record_slug": "herald-of-free-enterprise",
+    "record_content_hash": "6db44f148f364a23",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "outcome": "dry_run_previewed",
+    "llm_attempted": false,
+    "preview": {
+      "messages_count": 2,
+      "user_prompt_chars": 718,
+      "perturbation": null
+    }
+  },
+  {
+    "slug": "dona-paz",
+    "record_name": "MV Do\u00f1a Paz",
+    "record_slug": "dona-paz",
+    "record_content_hash": "98984785b7f35363",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "outcome": "dry_run_previewed",
+    "llm_attempted": false,
+    "preview": {
+      "messages_count": 2,
+      "user_prompt_chars": 597,
+      "perturbation": null
+    }
+  },
+  {
+    "slug": "exxon-valdez",
+    "record_name": "Exxon Valdez",
+    "record_slug": "exxon-valdez",
+    "record_content_hash": "ed761b702e0d82cd",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "outcome": "dry_run_previewed",
+    "llm_attempted": false,
+    "preview": {
+      "messages_count": 2,
+      "user_prompt_chars": 638,
+      "perturbation": null
+    }
+  },
+  {
+    "slug": "k-278-komsomolets",
+    "record_name": "K-278 Komsomolets",
+    "record_slug": "k-278-komsomolets",
+    "record_content_hash": "1a612099fbbf74da",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "outcome": "dry_run_previewed",
+    "llm_attempted": false,
+    "preview": {
+      "messages_count": 2,
+      "user_prompt_chars": 532,
+      "perturbation": null
+    }
+  },
+  {
+    "slug": "salem-express",
+    "record_name": "MV Salem Express",
+    "record_slug": "salem-express",
+    "record_content_hash": "91853c570a5d4c13",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "outcome": "dry_run_previewed",
+    "llm_attempted": false,
+    "preview": {
+      "messages_count": 2,
+      "user_prompt_chars": 692,
+      "perturbation": null
+    }
+  },
+  {
+    "slug": "abg-5",
+    "record_name": "ABG 5",
+    "record_slug": "abg-5",
+    "record_content_hash": "f7fb582e878fd10f",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "outcome": "dry_run_previewed",
+    "llm_attempted": false,
+    "preview": {
+      "messages_count": 2,
+      "user_prompt_chars": 547,
+      "perturbation": null
+    }
+  },
+  {
+    "slug": "estonia",
+    "record_name": "MS Estonia",
+    "record_slug": "estonia",
+    "record_content_hash": "cb9114abf0a86383",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "outcome": "dry_run_previewed",
+    "llm_attempted": false,
+    "preview": {
+      "messages_count": 2,
+      "user_prompt_chars": 718,
+      "perturbation": null
+    }
+  }
+]

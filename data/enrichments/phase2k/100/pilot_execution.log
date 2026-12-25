@@ -1,0 +1,103 @@
+===== run started 2026-12-24T17:15:10.246892+00:00 =====
+2026-12-24T17:15:10.275466+00:00 DRY   titanic (RMS Titanic) prompt previewed; no API call; checkpoint untouched
+2026-12-24T17:15:10.275555+00:00 DRY   wilhelm-gustloff (MV Wilhelm Gustloff) prompt previewed; no API call; checkpoint untouched
+2026-12-24T17:15:10.275611+00:00 DRY   royal-oak (HMS Royal Oak) prompt previewed; no API call; checkpoint untouched
+2026-12-24T17:15:10.275656+00:00 DRY   empress-of-ireland (RMS Empress of Ireland) prompt previewed; no API call; checkpoint untouched
+2026-12-24T17:15:10.275690+00:00 DRY   unnamed-shipwreck-canmore-289544 (Unnamed Shipwreck - Canmore 289544) prompt previewed; no API call; checkpoint untouched
+2026-12-24T17:15:10.275720+00:00 DRY   unnamed-shipwreck-canmore-289542 (Unnamed Shipwreck - Canmore 289542) prompt previewed; no API call; checkpoint untouched
+2026-12-24T17:15:10.275747+00:00 DRY   unnamed-shipwreck-canmore-289540 (Unnamed Shipwreck - Canmore 289540) prompt previewed; no API call; checkpoint untouched
+2026-12-24T17:15:10.275775+00:00 DRY   unnamed-shipwreck-canmore-289539 (Unnamed Shipwreck - Canmore 289539) prompt previewed; no API call; checkpoint untouched
+2026-12-24T17:15:10.275802+00:00 DRY   unnamed-shipwreck-canmore-289528 (Unnamed Shipwreck - Canmore 289528) prompt previewed; no API call; checkpoint untouched
+2026-12-24T17:15:10.275837+00:00 DRY   globe-star-ship (Globe Star (ship)) prompt previewed; no API call; checkpoint untouched
+2026-12-24T17:15:10.275871+00:00 DRY   katina-p (Katina P) prompt previewed; no API call; checkpoint untouched
+2026-12-24T17:15:10.275902+00:00 DRY   sunny-south-clipper (Sunny South (clipper)) prompt previewed; no API call; checkpoint untouched
+2026-12-24T17:15:10.275935+00:00 DRY   gulland-t239 (HMS Gulland (T239)) prompt previewed; no API call; checkpoint untouched
+2026-12-24T17:15:10.275971+00:00 DRY   cyclops (RMS Cyclops) prompt previewed; no API call; checkpoint untouched
+2026-12-24T17:15:10.276004+00:00 DRY   laconia (RMS Laconia) prompt previewed; no API call; checkpoint untouched
+2026-12-24T17:15:10.276035+00:00 DRY   caribou (SS Caribou) prompt previewed; no API call; checkpoint untouched
+2026-12-24T17:15:10.276066+00:00 DRY   juneau (USS Juneau) prompt previewed; no API call; checkpoint untouched
+2026-12-24T17:15:10.276096+00:00 DRY   khukri (INS Khukri) prompt previewed; no API call; checkpoint untouched
+2026-12-24T17:15:10.276127+00:00 DRY   dorsetshire (HMS Dorsetshire) prompt previewed; no API call; checkpoint untouched
+2026-12-24T17:15:10.276154+00:00 DRY   lexington (Lexington) prompt previewed; no API call; checkpoint untouched
+2026-12-24T17:15:10.276188+00:00 DRY   general-von-steuben (SS General von Steuben) prompt previewed; no API call; checkpoint untouched
+2026-12-24T17:15:10.276221+00:00 DRY   edmund-fitzgerald (SS Edmund Fitzgerald) prompt previewed; no API call; checkpoint untouched
+2026-12-24T17:15:10.276254+00:00 DRY   cyclops-2 (SS Cyclops) prompt previewed; no API call; checkpoint untouched
+2026-12-24T17:15:10.276286+00:00 DRY   lexington-2 (USS Lexington) prompt previewed; no API call; checkpoint untouched
+2026-12-24T17:15:10.276318+00:00 DRY   akagi (Akagi) prompt previewed; no API call; checkpoint untouched
+2026-12-24T17:15:10.276349+00:00 DRY   yorktown (USS Yorktown) prompt previewed; no API call; checkpoint untouched
+2026-12-24T17:15:10.276380+00:00 DRY   eagle-2 (HMS Eagle) prompt previewed; no API call; checkpoint untouched
+2026-12-24T17:15:10.276410+00:00 DRY   wasp-2 (USS Wasp) prompt previewed; no API call; checkpoint untouched
+2026-12-24T17:15:10.276441+00:00 DRY   juneau-2 (USS Juneau) prompt previewed; no API call; checkpoint untouched
+2026-12-24T17:15:10.276470+00:00 DRY   dorchester (SS Dorchester) prompt previewed; no API call; checkpoint untouched
+2026-12-24T17:15:10.276499+00:00 DRY   italian-battleship-roma (Italian battleship Roma) prompt previewed; no API call; checkpoint untouched
+2026-12-24T17:15:10.276532+00:00 DRY   toyama-maru (Toyama Maru) prompt previewed; no API call; checkpoint untouched
+2026-12-24T17:15:10.276562+00:00 DRY   shinano (Shinano) prompt previewed; no API call; checkpoint untouched
+2026-12-24T17:15:10.276601+00:00 DRY   leopoldville-2 (SS Léopoldville) prompt previewed; no API call; checkpoint untouched
+2026-12-24T17:15:10.276632+00:00 DRY   tsms-lakonia (TSMS Lakonia) prompt previewed; no API call; checkpoint untouched
+2026-12-24T17:15:10.276661+00:00 DRY   yarmouth-castle (SS Yarmouth Castle) prompt previewed; no API call; checkpoint untouched
+2026-12-24T17:15:10.276690+00:00 DRY   heraklion-2 (SS Heraklion) prompt previewed; no API call; checkpoint untouched
+2026-12-24T17:15:10.276720+00:00 DRY   marchioness (Marchioness) prompt previewed; no API call; checkpoint untouched
+2026-12-24T17:15:10.276750+00:00 DRY   princess-of-the-orient (MV Princess of the Orient) prompt previewed; no API call; checkpoint untouched
+2026-12-24T17:15:10.276780+00:00 DRY   express-samina-2 (MS Express Samina) prompt previewed; no API call; checkpoint untouched
+2026-12-24T17:15:10.276810+00:00 DRY   al-salam-boccaccio-98-2 (Al Salam Boccaccio 98) prompt previewed; no API call; checkpoint untouched
+2026-12-24T17:15:10.276841+00:00 DRY   sea-diamond (MS Sea Diamond) prompt previewed; no API call; checkpoint untouched
+2026-12-24T17:15:10.276870+00:00 DRY   explorer-2 (MV Explorer) prompt previewed; no API call; checkpoint untouched
+2026-12-24T17:15:10.276899+00:00 DRY   princess-ashika (MV Princess Ashika) prompt previewed; no API call; checkpoint untouched
+2026-12-24T17:15:10.276927+00:00 DRY   rena-2 (Rena) prompt previewed; no API call; checkpoint untouched
+2026-12-24T17:15:10.276958+00:00 DRY   dongfang-zhi-xing-2 (Dongfang zhi xing) prompt previewed; no API call; checkpoint untouched
+2026-12-24T17:15:10.276990+00:00 DRY   sinar-bangun (MV Sinar Bangun) prompt previewed; no API call; checkpoint untouched
+2026-12-24T17:15:10.277019+00:00 DRY   km-zahro-express (KM Zahro Express) prompt previewed; no API call; checkpoint untouched
+2026-12-24T17:15:10.277048+00:00 DRY   stellar-daisy (MV Stellar Daisy) prompt previewed; no API call; checkpoint untouched
+2026-12-24T17:15:10.277077+00:00 DRY   gulf-livestock-1 (Gulf Livestock 1) prompt previewed; no API call; checkpoint untouched
+2026-12-24T17:15:10.277106+00:00 DRY   htms-sukhothai (HTMS Sukhothai) prompt previewed; no API call; checkpoint untouched
+2026-12-24T17:15:10.277134+00:00 DRY   lu-peng-yuan-yu-028 (Lu Peng Yuan Yu 028) prompt previewed; no API call; checkpoint untouched
+2026-12-24T17:15:10.277163+00:00 DRY   mt-terra-nova (MT Terra Nova) prompt previewed; no API call; checkpoint untouched
+2026-12-24T17:15:10.277195+00:00 DRY   k-141-kursk (K-141 Kursk) prompt previewed; no API call; checkpoint untouched
+2026-12-24T17:15:10.277226+00:00 DRY   vestris (SS Vestris) prompt previewed; no API call; checkpoint untouched
+2026-12-24T17:15:10.277257+00:00 DRY   s-4 (USS S-4) prompt previewed; no API call; checkpoint untouched
+2026-12-24T17:15:10.277288+00:00 DRY   morro-castle (SS Morro Castle) prompt previewed; no API call; checkpoint untouched
+2026-12-24T17:15:10.277314+00:00 DRY   thetis (HMS Thetis) prompt previewed; no API call; checkpoint untouched
+2026-12-24T17:15:10.277344+00:00 DRY   squalus (USS Squalus) prompt previewed; no API call; checkpoint untouched
+2026-12-24T17:15:10.277374+00:00 DRY   athenia (SS Athenia) prompt previewed; no API call; checkpoint untouched
+2026-12-24T17:15:10.277405+00:00 DRY   lancastria (RMS Lancastria) prompt previewed; no API call; checkpoint untouched
+2026-12-24T17:15:10.277435+00:00 DRY   hood (HMS Hood) prompt previewed; no API call; checkpoint untouched
+2026-12-24T17:15:10.277465+00:00 DRY   bismarck (Bismarck) prompt previewed; no API call; checkpoint untouched
+2026-12-24T17:15:10.277503+00:00 DRY   reuben-james (USS Reuben James) prompt previewed; no API call; checkpoint untouched
+2026-12-24T17:15:10.277533+00:00 DRY   barham (HMS Barham) prompt previewed; no API call; checkpoint untouched
+2026-12-24T17:15:10.277564+00:00 DRY   prince-of-wales (HMS Prince of Wales) prompt previewed; no API call; checkpoint untouched
+2026-12-24T17:15:10.277593+00:00 DRY   repulse (HMS Repulse) prompt previewed; no API call; checkpoint untouched
+2026-12-24T17:15:10.277630+00:00 DRY   arizona (USS Arizona) prompt previewed; no API call; checkpoint untouched
+2026-12-24T17:15:10.277660+00:00 DRY   oklahoma (USS Oklahoma) prompt previewed; no API call; checkpoint untouched
+2026-12-24T17:15:10.277689+00:00 DRY   struma (Struma) prompt previewed; no API call; checkpoint untouched
+2026-12-24T17:15:10.277718+00:00 DRY   hmas-sydney (HMAS Sydney) prompt previewed; no API call; checkpoint untouched
+2026-12-24T17:15:10.277756+00:00 DRY   yamato (Yamato) prompt previewed; no API call; checkpoint untouched
+2026-12-24T17:15:10.277787+00:00 DRY   scharnhorst (Scharnhorst) prompt previewed; no API call; checkpoint untouched
+2026-12-24T17:15:10.277818+00:00 DRY   junyo-maru (Junyo Maru) prompt previewed; no API call; checkpoint untouched
+2026-12-24T17:15:10.277848+00:00 DRY   musashi (Musashi) prompt previewed; no API call; checkpoint untouched
+2026-12-24T17:15:10.277879+00:00 DRY   wilhelm-gustloff-2 (Wilhelm Gustloff) prompt previewed; no API call; checkpoint untouched
+2026-12-24T17:15:10.277910+00:00 DRY   goya (Goya) prompt previewed; no API call; checkpoint untouched
+2026-12-24T17:15:10.277941+00:00 DRY   cap-arcona (Cap Arcona) prompt previewed; no API call; checkpoint untouched
+2026-12-24T17:15:10.277973+00:00 DRY   indianapolis (USS Indianapolis) prompt previewed; no API call; checkpoint untouched
+2026-12-24T17:15:10.278005+00:00 DRY   kiangya (SS Kiangya) prompt previewed; no API call; checkpoint untouched
+2026-12-24T17:15:10.278036+00:00 DRY   toya-maru (Toya Maru) prompt previewed; no API call; checkpoint untouched
+2026-12-24T17:15:10.278066+00:00 DRY   andrea-doria (SS Andrea Doria) prompt previewed; no API call; checkpoint untouched
+2026-12-24T17:15:10.278097+00:00 DRY   thresher (USS Thresher) prompt previewed; no API call; checkpoint untouched
+2026-12-24T17:15:10.278127+00:00 DRY   hmhs-melbourne-hmas-voyager (HMHS Melbourne / HMAS Voyager) prompt previewed; no API call; checkpoint untouched
+2026-12-24T17:15:10.278160+00:00 DRY   torrey-canyon (Torrey Canyon) prompt previewed; no API call; checkpoint untouched
+2026-12-24T17:15:10.278191+00:00 DRY   scorpion (USS Scorpion) prompt previewed; no API call; checkpoint untouched
+2026-12-24T17:15:10.278220+00:00 DRY   amoco-cadiz (Amoco Cadiz) prompt previewed; no API call; checkpoint untouched
+2026-12-24T17:15:10.278250+00:00 DRY   tampomas-ii (MV Tampomas II) prompt previewed; no API call; checkpoint untouched
+2026-12-24T17:15:10.278279+00:00 DRY   ocean-ranger (Ocean Ranger) prompt previewed; no API call; checkpoint untouched
+2026-12-24T17:15:10.278310+00:00 DRY   ara-general-belgrano (ARA General Belgrano) prompt previewed; no API call; checkpoint untouched
+2026-12-24T17:15:10.278342+00:00 DRY   sheffield (HMS Sheffield) prompt previewed; no API call; checkpoint untouched
+2026-12-24T17:15:10.278372+00:00 DRY   coventry (HMS Coventry) prompt previewed; no API call; checkpoint untouched
+2026-12-24T17:15:10.278402+00:00 DRY   admiral-nakhimov (Admiral Nakhimov) prompt previewed; no API call; checkpoint untouched
+2026-12-24T17:15:10.278432+00:00 DRY   herald-of-free-enterprise (Herald of Free Enterprise) prompt previewed; no API call; checkpoint untouched
+2026-12-24T17:15:10.278462+00:00 DRY   dona-paz (MV Doña Paz) prompt previewed; no API call; checkpoint untouched
+2026-12-24T17:15:10.278494+00:00 DRY   exxon-valdez (Exxon Valdez) prompt previewed; no API call; checkpoint untouched
+2026-12-24T17:15:10.278525+00:00 DRY   k-278-komsomolets (K-278 Komsomolets) prompt previewed; no API call; checkpoint untouched
+2026-12-24T17:15:10.278555+00:00 DRY   salem-express (MV Salem Express) prompt previewed; no API call; checkpoint untouched
+2026-12-24T17:15:10.278585+00:00 DRY   abg-5 (ABG 5) prompt previewed; no API call; checkpoint untouched
+2026-12-24T17:15:10.278617+00:00 DRY   estonia (MS Estonia) prompt previewed; no API call; checkpoint untouched
+2026-12-24T17:15:10.281877+00:00 SUMMARY {"counts": {"dry_run_previewed": 100}, "decisions_by_type": {"unknown": 100}}
+===== run finished 2026-12-24T17:15:10.281893+00:00 =====

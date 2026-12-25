@@ -1,0 +1,37 @@
+{
+  "generated_at": "2026-12-24T17:15:10.280483+00:00",
+  "mode": "dry_run",
+  "base_url": "http://127.0.0.1:31415/v1",
+  "model_requested": "auto",
+  "prompt_version": "pv-2",
+  "counts": {
+    "dry_run_previewed": 100
+  },
+  "decisions_by_type": {
+    "unknown": 100
+  },
+  "llm_attempts": 0,
+  "tokens": {
+    "prompt": 0,
+    "completion": 0,
+    "total": 0
+  },
+  "routing": {},
+  "legacy_checkpoint_migrated": 0,
+  "exit_code": 0,
+  "artifacts": [
+    "data/enrichments/phase2k/100/REVIEW_SHEET.md",
+    "data/enrichments/phase2k/100/pilot_results.json",
+    "data/enrichments/phase2k/100/pilot_summary.json",
+    "data/enrichments/phase2k/100/pilot_execution.log",
+    "data/enrichments/phase2k/100/rejected_records.json",
+    "data/enrichments/phase2k/100/quarantined_records.json",
+    "data/enrichments/phase2k/100/provenance_report.json",
+    "data/enrichments/phase2k/100/evidence_audit.json",
+    "data/enrichments/phase2k/100/execution.log"
+  ],
+  "success_criteria": {
+    "target": ">=3 successfully enriched eligible records (if eligible)",
+    "gates": "pv-1 validator unchanged; no quality gate weakened; evidence audit + provenance + quality gate all run"
+  }
+}

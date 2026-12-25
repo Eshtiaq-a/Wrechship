@@ -200,16 +200,28 @@ _ABSENCE_RE = [re.compile(p, re.IGNORECASE) for p in _ABSENCE_PATTERNS]
 # ---------------------------------------------------------------------------
 
 def _norm_url(u) -> str:
-    """Normalize a URL for comparison: lowercase, strip whitespace, drop a
-    single trailing slash, and drop the scheme (http vs https is not
-    significant for provenance — V2 §2.1 observed the model preserved the
-    original scheme verbatim, but a scheme swap is still the same source)."""
+    """Normalize a URL for comparison: percent-decode, lowercase, strip
+    whitespace, drop a single trailing slash, and drop the scheme (http vs
+    https is not significant for provenance — V2 §2.1 observed the model
+    preserved the original scheme verbatim, but a scheme swap is still the
+    same source). Percent-decoding (K2-EV-04) keeps "O%27Brien" and
+    "O'Brien" comparing equal."""
     if u is None:
         return ""
     s = str(u).strip().lower()
+    s = re.sub(r"%[0-9a-f]{2}", _percent_decode_one, s)
     s = re.sub(r"^https?://", "", s)
     s = s.rstrip("/")
     return s
+
+
+def _percent_decode_one(match) -> str:
+    # K2-EV-04: percent-decode a single %XX escape to its UTF-8 character.
+    hexdigits = match.group(0)[1:]
+    try:
+        return bytes.fromhex(hexdigits).decode("utf-8", "replace")
+    except ValueError:
+        return match.group(0)
 
 def _find_urls(text: str) -> list[str]:
     """Extract URLs from free text. Wikipedia titles frequently end in a
@@ -235,20 +247,48 @@ def _excerpt(text, limit: int = 90) -> str:
     return t
 
 def _contains_url(text: str, url_set: set[str]) -> str | None:
-    """Return the first normalized URL from url_set that appears in text."""
+    """Return the first normalized URL from url_set that appears in text.
+
+    K2-EV-04 regression fix: `_norm_url` percent-decodes (so record src
+    "USS_O%27Brien" normalises to "uss_o'brien"), but evidence text may cite
+    the URL in its percent-ENCODED form ("USS_O%27Brien"). Check the
+    decoded form AND common percent-encoded variants so encoded citations
+    still match the provided source set.
+    """
     if not text or not url_set:
         return None
     low = str(text).lower()
     for norm in sorted(url_set):
         if not norm:
             continue
-        # match the netloc+path part anywhere in the (lowercased) text
-        if norm in low:
-            return norm
+        # match the netloc+path part anywhere in the (lowercased) text, in
+        # decoded form or in the percent-encoded variants the model typically
+        # echoes verbatim. A match only counts at a URL boundary: if the
+        # text continues the path (e.g. record_url + "/fabricated_addendum")
+        # it is NOT a citation of the provided URL (K15 schemeless-suffix
+        # probe must stay non-verified).
+        variants = (
+            norm,
+            norm.replace("'", "%27").replace('"', "%22"),
+        )
+        for variant in variants:
+            idx = low.find(variant)
+            while idx != -1:
+                end = idx + len(variant)
+                nxt = low[end] if end < len(low) else ""
+                if not nxt or (not nxt.isalnum() and nxt != "/"):
+                    return norm
+                idx = low.find(variant, end)
     return None
 
 def _is_absence_statement(entry: str) -> bool:
+    """True ONLY when the entry is a pure absence statement carrying NO URL
+    (K2-EV-01): an entry that embeds a URL (e.g. "No external sources provided
+    in input; consulted https://fabricated-archive.example/x") must still be
+    URL-checked — the absence phrasing no longer exempts it."""
     low = str(entry).lower()
+    if _URL_RE.search(low):
+        return False
     return any(rx.search(low) for rx in _ABSENCE_RE)
 
 def _banned_hits(text: str) -> list[str]:
@@ -264,22 +304,31 @@ def _claims_matches_catalogue(text: str) -> bool:
     return any(p in low for p in _MATCHES_PATTERNS)
 
 def _value_tokens(value) -> list[str]:
-    """Candidate string forms of a suggested value, for conflict matching."""
+    """Candidate string forms of a suggested value, for conflict matching.
+    Deterministic: forms are emitted in a fixed order instead of a hash-set
+    (K2-EV-09)."""
     if value is None:
         return []
     s = str(value).strip()
-    forms = {s}
+    forms = [s]
     if isinstance(value, int) and not isinstance(value, bool):
-        forms.add(str(value))
+        forms.append(str(value))
     # "9,343" <-> "9343"
     if re.fullmatch(r"[\d,]+", s):
-        forms.add(s.replace(",", ""))
+        forms.append(s.replace(",", ""))
     # "5,000 - 9,343" style ranges: add the endpoints
     m = re.match(r"^([\d,]+)\s*[-–—to]+\s*([\d,]+)$", s, re.IGNORECASE)
     if m:
-        forms.add(m.group(1).replace(",", ""))
-        forms.add(m.group(2).replace(",", ""))
-    return [f for f in forms if f]
+        forms.append(m.group(1).replace(",", ""))
+        forms.append(m.group(2).replace(",", ""))
+    # Deduplicate while preserving order
+    seen = set()
+    out = []
+    for f in forms:
+        if f and f not in seen:
+            seen.add(f)
+            out.append(f)
+    return out
 
 # ---------------------------------------------------------------------------
 # Core audit
@@ -330,17 +379,23 @@ def audit_evidence(
     if not isinstance(sources_consulted, list):
         sources_consulted = [sources_consulted]
 
-    # URLs the model *claims* to have consulted (provided = record src ∪
-    # the model's own list, for the purpose of treating a cited-URL as a
-    # source reference in evidence text).
-    provided_urls: set[str] = set()
-    for u in sources_consulted:
-        if isinstance(u, str):
-            for sub in _find_urls(u):
-                provided_urls.add(_norm_url(sub))
     # URLs that are actually provided by the record (for evidence citation
     # credit).
     provided_record_urls = record_src
+
+    # URLs the model *claims* to have consulted. K2-EV-02: URLs that are
+    # fabricated (not in the record src) are NOT added to provided_urls, so a
+    # field cited only by such a URL cannot be classified 'verified'.
+    provided_urls: set[str] = set()
+    for u in sources_consulted:
+        if not isinstance(u, str):
+            continue
+        if _is_absence_statement(u):
+            continue
+        for sub in _find_urls(u):
+            norm = _norm_url(sub)
+            if norm in provided_record_urls:
+                provided_urls.add(norm)
 
     # Perturbation truth.
     pert_field = None
@@ -373,9 +428,13 @@ def audit_evidence(
 
     # URLs quoted inside evidence strings must also be provided ones —
     # a citation invented in the evidence layer is the same failure.
+    # K2-EV-07: also scan generated_description and uncertainty_notes, and
+    # skip already-reported URLs so fabricated_citation errors are not
+    # duplicated (K2-EV-13).
     suggested = parsed.get("suggested_fields")
     if not isinstance(suggested, dict):
         suggested = {}
+    _reported_urls: set[str] = set()
     for sf_key, item in suggested.items():
         if not isinstance(item, dict):
             continue
@@ -386,8 +445,29 @@ def audit_evidence(
             norm = _norm_url(sub)
             if norm in provided_record_urls or norm in provided_urls:
                 continue
+            if norm in _reported_urls:
+                continue
+            _reported_urls.add(norm)
             errors.append(
                 f"fabricated_citation: evidence[{sf_key}] cites a URL not in "
+                f"record['src']: {sub}"
+            )
+
+    # K2-EV-07: fabricated URLs in generated_description / uncertainty_notes
+    # are the same failure (model invented a source it cannot cite).
+    for extra_key in ("generated_description", "uncertainty_notes"):
+        extra_text = parsed.get(extra_key)
+        if not isinstance(extra_text, str):
+            continue
+        for sub in _find_urls(extra_text):
+            norm = _norm_url(sub)
+            if norm in provided_record_urls or norm in provided_urls:
+                continue
+            if norm in _reported_urls:
+                continue
+            _reported_urls.add(norm)
+            errors.append(
+                f"fabricated_citation: {extra_key} cites a URL not in "
                 f"record['src']: {sub}"
             )
 

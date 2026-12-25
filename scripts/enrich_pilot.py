@@ -104,6 +104,7 @@ PERTURBATIONS = [
 # canonical llm modules (scripts/llm/) — import failures surface as exit 4
 # --------------------------------------------------------------------------- #
 sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.insert(0, str(ROOT))  # K7-PL-01: unqualified `python3 scripts/enrich_pilot.py`
 _LLM_IMPORT_ERROR: Optional[str] = None
 try:
     from llm.freellmapi import (          # noqa: E402
@@ -155,9 +156,114 @@ def _utcnow_iso() -> str:
     return datetime.now(timezone.utc).isoformat()
 
 
+def _rel_or_abs(path: Path) -> str:
+    """K7-PL-03: report artifacts relative to the repo root when they are
+    inside it, absolute otherwise (e.g. `--output-dir /tmp/...`)."""
+    try:
+        return str(path.relative_to(ROOT))
+    except ValueError:
+        return str(path)
+
+
+def _counts_line(results: List[Dict[str, Any]]) -> str:
+    """K7-PL-02: human-readable outcome counts for the completion banner."""
+    counts: Dict[str, int] = {}
+    for e in results:
+        o = e.get("outcome", "unknown")
+        counts[o] = counts.get(o, 0) + 1
+    return " ".join(f"{v} {k}" for k, v in sorted(counts.items()))
+
+
+def write_required_artifacts(results: List[Dict[str, Any]]) -> None:
+    """K7-PL-06: emit the required audit artifacts alongside the core ones.
+
+    - rejected_records.json      every terminal rejection
+    - quarantined_records.json   every quarantined record (re-reviewable)
+    - provenance_report.json     per-slug provenance summaries
+    - evidence_audit.json        per-slug evidence audit summaries
+    - execution.log              canonical name for the execution log
+    """
+    PILOT_DIR.mkdir(parents=True, exist_ok=True)
+    rejected = [e for e in results if e.get("outcome") == "rejected"]
+    quarantined = [e for e in results if e.get("outcome") == "quarantined"]
+    _atomic_write_json(PILOT_DIR / "rejected_records.json", rejected)
+    _atomic_write_json(PILOT_DIR / "quarantined_records.json", quarantined)
+
+    provenance_report = [
+        {"slug": e["slug"], **e.get("provenance_summary", {})}
+        for e in results if e.get("provenance_summary")
+    ]
+    _atomic_write_json(PILOT_DIR / "provenance_report.json", provenance_report)
+
+    evidence_report = [
+        {"slug": e["slug"], **e.get("evidence_audit_summary", {})}
+        for e in results if e.get("evidence_audit_summary")
+    ]
+    _atomic_write_json(PILOT_DIR / "evidence_audit.json", evidence_report)
+
+    exec_log_target = PILOT_DIR / "execution.log"
+    if EXEC_LOG.exists():
+        exec_log_target.write_text(EXEC_LOG.read_text(encoding="utf-8"),
+                                   encoding="utf-8")
+
+
+
 # --------------------------------------------------------------------------- #
 # record resolution via shards index
 # --------------------------------------------------------------------------- #
+def _deterministic_extension_slugs(count: int) -> List[str]:
+    """K7-PL-04 / Phase 2K scale gate: return up to `count` slugs that
+    EXTEND the designed 20-slug pilot set, deterministically, in shards-index
+    (chunk, row) order. Excludes slugs already in PILOT_SLUGS. Returns []
+    when the index is unavailable so the pilot honestly stays at its designed
+    set rather than fabricating scale.
+    """
+    try:
+        index = load_shards_index()
+        slugs_map = index.get("slugs", {}) or {}
+    except FileNotFoundError:
+        return []
+    owned = set(PILOT_SLUGS)
+    ordered = sorted(
+        (
+            (int(loc[0]), int(loc[1]), slug)
+            for slug, loc in slugs_map.items()
+            if isinstance(loc, (list, tuple)) and len(loc) == 2
+            and slug not in owned
+        )
+    )
+    return [slug for _, _, slug in ordered[:count]]
+
+
+def _record_tier(record: Dict[str, Any]) -> Optional[str]:
+    """K7-PL-04: compute a record's quality tier (A>B>C>D) via quality_score.
+
+    Mirrors quality_score.main() scoring: overall = 0.25*coord + 0.25*date
+    + 0.15*class + 0.15*src + 0.20*desc; tier A>=0.8, B>=0.5, C>=0.2, else D.
+    Returns None when quality_score is unavailable (no filtering applied).
+    """
+    try:
+        import importlib
+        qs = importlib.import_module("quality_score")
+    except Exception:
+        return None
+    coord = qs.compute_coordinate_precision(record)
+    date = qs.compute_date_precision(record)
+    cls = qs.compute_classification_confidence(record)
+    src = qs.compute_source_quality(record)
+    desc = qs.compute_description_quality(record)
+    overall = (0.25 * coord["score"] + 0.25 * date["score"]
+               + 0.15 * cls["score"] + 0.15 * src["score"]
+               + 0.20 * desc["score"])
+    if overall >= 0.8:
+        return "A"
+    if overall >= 0.5:
+        return "B"
+    if overall >= 0.2:
+        return "C"
+    return "D"
+
+
 def load_shards_index() -> Dict[str, Any]:
     with open(SHARDS_DIR / "index.json", encoding="utf-8") as f:
         return json.load(f)
@@ -371,7 +477,7 @@ def process_slug(
 
     assert client is not None
     messages = [
-        {"role": "system", "content": build_system_prompt()},
+        {"role": "system", "content": build_system_prompt(version=str(PROMPT_VERSION))},
         {"role": "user", "content": user_prompt},
     ]
 
@@ -420,7 +526,18 @@ def process_slug(
     quality_result = evaluate_enrichment(parsed, record, evidence_audit, provenance,
                                           validation)
 
-    # Build output document
+    # K7-PL-07: copy the gate result onto the results entry so summaries /
+    # decisions_by_type can be computed from results (never "unknown").
+    entry["quality_gate"] = {
+        "decision": quality_result["decision"],
+        "scores": quality_result["scores"],
+        "findings": quality_result["findings"],
+        "decision_reason": quality_result["decision_reason"],
+    }
+
+    # K14-QF-02 (CRITICAL): automated eligibility is NEVER human approval.
+    # Machine validation may make a record eligible, but the status must stay
+    # pending human review; nothing here is "approved" automatically.
     out_doc = {
         "id": f"wsk-{slug}",
         "original_record_key": {
@@ -451,7 +568,10 @@ def process_slug(
         "provider": "freellmapi",
         "prompt_version": PROMPT_VERSION,
         "generated_at": _utcnow_iso(),
-        "validation_status": "approved" if validation["ok"] else "flagged",
+        "validation_status": "pending_human_review",
+        "human_approval_required": True,
+        "auto_approved": False,
+        "machine_eligible": bool(validation["ok"]),
         "validation_flags": validation["flags"],
         "perturbation_applied": perturbation is not None,
         "evidence_audit_summary": {
@@ -474,7 +594,7 @@ def process_slug(
 
     out_file = PILOT_DIR / f"{slug}.json"
     _atomic_write_json(out_file, out_doc)
-    entry["artifact"] = str(out_file.relative_to(ROOT))
+    entry["artifact"] = _rel_or_abs(out_file)
 
     # usage log: append per call, flushed immediately
     with open(USAGE_LOG, "a", encoding="utf-8") as uf:
@@ -504,17 +624,19 @@ def process_slug(
                   f"{res.model_routed}, {res.latency_ms} ms)")
         return "processed"
     elif quality_decision == "QUARANTINED":
-        entry["outcome"] = "validation_rejected"
-        checkpoint[slug] = "validation_rejected"
-        log.write(f"REJ   {slug} validation_rejected quarantined "
+        # K14-QF-03: quarantined (re-reviewable) is distinct from rejected
+        # (terminal quality failure).
+        entry["outcome"] = "quarantined"
+        checkpoint[slug] = "quarantined"
+        log.write(f"QUAR  {slug} quarantined for re-review "
                   f"flags={validation['flags']}")
-        return "validation_rejected"
+        return "quarantined"
     elif quality_decision == "REJECTED":
-        entry["outcome"] = "validation_rejected"
-        checkpoint[slug] = "validation_rejected"
-        log.write(f"REJ   {slug} validation_rejected rejected "
+        entry["outcome"] = "rejected"
+        checkpoint[slug] = "rejected"
+        log.write(f"REJ   {slug} rejected "
                   f"flags={validation['flags']}")
-        return "validation_rejected"
+        return "rejected"
     else:
         # Fallback
         if validation["ok"]:
@@ -522,9 +644,9 @@ def process_slug(
             checkpoint[slug] = "processed"
             return "processed"
         else:
-            entry["outcome"] = "validation_rejected"
-            checkpoint[slug] = "validation_rejected"
-            return "validation_rejected"
+            entry["outcome"] = "rejected"
+            checkpoint[slug] = "rejected"
+            return "rejected"
 
 
 # --------------------------------------------------------------------------- #
@@ -580,10 +702,15 @@ def write_summary(
         "legacy_checkpoint_migrated": legacy_migrated,
         "exit_code": exit_code,
         "artifacts": [
-            str(REVIEW_SHEET.relative_to(ROOT)),
-            str(RESULTS_FILE.relative_to(ROOT)),
-            str(SUMMARY_FILE.relative_to(ROOT)),
-            str(EXEC_LOG.relative_to(ROOT)),
+            _rel_or_abs(REVIEW_SHEET),
+            _rel_or_abs(RESULTS_FILE),
+            _rel_or_abs(SUMMARY_FILE),
+            _rel_or_abs(EXEC_LOG),
+            _rel_or_abs(PILOT_DIR / "rejected_records.json"),
+            _rel_or_abs(PILOT_DIR / "quarantined_records.json"),
+            _rel_or_abs(PILOT_DIR / "provenance_report.json"),
+            _rel_or_abs(PILOT_DIR / "evidence_audit.json"),
+            _rel_or_abs(PILOT_DIR / "execution.log"),
         ],
         "success_criteria": {
             "target": ">=3 successfully enriched eligible records (if eligible)",
@@ -743,7 +870,16 @@ def run_pilot(
     # -- select slugs ------------------------------------------------------ #
     slugs_to_process = list(PILOT_SLUGS)
     if limit:
-        slugs_to_process = slugs_to_process[:limit]
+        if limit <= len(slugs_to_process):
+            slugs_to_process = slugs_to_process[:limit]
+        else:
+            # K7-PL-04 / Phase 2K scale gate: deterministically extend beyond
+            # the designed 20-slug set so a controlled 100/500/1000-record
+            # pilot can be run. New slugs are taken in shards-index (chunk,
+            # row) order and are appended after the designed set.
+            extra = _deterministic_extension_slugs(limit - len(slugs_to_process))
+            slugs_to_process = slugs_to_process + extra
+
     if slug_filter:
         slugs_to_process = [s for s in PILOT_SLUGS if s == slug_filter]
         if not slugs_to_process:
@@ -787,6 +923,37 @@ def run_pilot(
         log.write(f"SKIP  {slug} skipped:{tag}")
     if not dry_run:
         save_checkpoint(checkpoint)
+
+    # -- K7-PL-04: apply --min-tier quality filter (A>B>C>D) --------------- #
+    if min_tier:
+        tier_rank = {"A": 4, "B": 3, "C": 2, "D": 1}
+        threshold = tier_rank.get(str(min_tier).upper(), 1)
+        kept: List[str] = []
+        for slug in slugs_to_process:
+            rec = records.get(slug)
+            if rec is None:
+                continue  # unresolved; already recorded as skipped above
+            tier = _record_tier(rec)
+            if tier is None:
+                # quality_score unavailable: do not filter (honest no-op)
+                kept.append(slug)
+                continue
+            if tier_rank.get(tier, 0) >= threshold:
+                kept.append(slug)
+            else:
+                results.append({
+                    "slug": slug, "record_name": rec.get("name"),
+                    "record_slug": rec.get("slug"),
+                    "record_content_hash": record_content_hash(rec),
+                    "outcome": f"skipped:below_min_tier_{min_tier}",
+                    "llm_attempted": False,
+                    "failure": {"reason": "below_min_tier",
+                                "error": f"record tier {tier} < {min_tier}"},
+                })
+                checkpoint[slug] = f"skipped:below_min_tier_{min_tier}"
+                log.write(f"SKIP  {slug} below min-tier {min_tier} "
+                          f"(record tier {tier})")
+        slugs_to_process = kept
 
     # -- client -------------------------------------------------------------- #
     client: Optional[FreeLLMClient] = None
@@ -867,6 +1034,7 @@ def run_pilot(
     write_review_sheet(results, dry_run, base_url, model)
     write_summary(results, dry_run=dry_run, base_url=base_url, model=model,
                   exit_code=exit_code, legacy_migrated=legacy_migrated)
+    write_required_artifacts(results)
     log.write(f"SUMMARY {json.dumps({'counts': write_summary_counts(results),
                      'decisions_by_type': write_decisions_by_type(results)})}")
     log.close()
@@ -909,6 +1077,7 @@ def _finalize(
         print(f"WARNING: review sheet write failed: {exc}", file=sys.stderr)
     write_summary(results, dry_run=dry_run, base_url=base_url, model=model,
                   exit_code=exit_code, legacy_migrated=legacy_migrated)
+    write_required_artifacts(results)
     if extra_note:
         log.write(f"NOTE {extra_note}")
     log.write(f"SUMMARY (early-exit {exit_code}) {json.dumps(write_summary_counts(results))}")
@@ -970,10 +1139,10 @@ def main(argv: Optional[List[str]] = None) -> int:
         return 3
 
     if args.min_tier:
-        # Integrate with quality_score / quality_filter module from I9
-        # Store min_tier in environment for downstream use
+        # K7-PL-04: previously wrote to an undefined `log` (NameError) and
+        # never filtered. Store the threshold; run_pilot applies it.
         os.environ["WRECKSHIP_MIN_TIER"] = str(args.min_tier)
-        log.write(f"MIN_TIER configured: {args.min_tier}")
+        print(f"MIN_TIER configured: {args.min_tier}", file=sys.stderr)
 
     if not args.dry_run and not key:
         print(f"ERROR: {ENV_API_KEY} not set "
