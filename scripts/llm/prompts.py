@@ -4,7 +4,9 @@ Pure Python, stdlib only.
 """
 
 import copy
+import datetime
 import hashlib
+import importlib
 import json
 import re
 
@@ -369,31 +371,112 @@ def _validate_pv2_extra(parsed: dict, record: dict, perturbation: dict | None, e
                 errors.append("perturbation_missed")
 
 
+def _import_sibling(mod_name: str, attr: str):
+    """Import a sibling module within the SAME package this module was loaded
+    from (K5-PV-05). The `llm` package can be imported as `llm` (scripts/ on
+    sys.path) or `scripts.llm` (repo root on sys.path); resolving the sibling
+    relative to `__package__` works under both, while staying deterministic:
+    a sibling that is genuinely unavailable (or explicitly forced absent, as
+    the pv-2 degrade tests do) returns None so the *_unavailable degrade flag
+    fires instead of silently passing.
+    """
+    pkg = __package__
+    if not pkg:  # defensive: prompts.py is imported as a module, not a script
+        pkg = __name__.rsplit(".", 1)[0] if "." in __name__ else "llm"
+    try:
+        mod = importlib.import_module(f"{pkg}.{mod_name}")
+    except (ImportError, ModuleNotFoundError):
+        return None
+    return getattr(mod, attr, None)
+
+
 def _compose_coordinate_guard(parsed: dict, record: dict, errors: list, flags: list) -> None:
     """pv-2 composition: G3 coordinate safety (module may not exist yet in Wave 1)."""
-    try:
-        from llm.coordinate_guard import check_no_new_coordinates
-    except ImportError:
+    checker = _import_sibling("coordinate_guard", "check_no_new_coordinates")
+    if checker is None:
         if "coordinate_guard_unavailable" not in flags:
             flags.append("coordinate_guard_unavailable")
         return
-    res = check_no_new_coordinates(parsed, record)
+    res = checker(parsed, record)
     errors.extend(res.get("errors", []))
     flags.extend(res.get("flags", []))
 
 
 def _compose_evidence_auditor(parsed: dict, record: dict, perturbation: dict | None, errors: list, flags: list) -> None:
     """pv-2 composition: G2 evidence provenance audit (module may not exist yet in Wave 1)."""
-    try:
-        from llm.evidence import audit_evidence
-    except ImportError:
+    auditor = _import_sibling("evidence", "audit_evidence")
+    if auditor is None:
         if "evidence_auditor_unavailable" not in flags:
             flags.append("evidence_auditor_unavailable")
         return
     sources = parsed.get("sources_consulted")
-    res = audit_evidence(parsed, record, sources_consulted=sources, perturbation=perturbation)
+    res = auditor(parsed, record, sources_consulted=sources, perturbation=perturbation)
     errors.extend(res.get("errors", []))
     flags.extend(res.get("flags", []))
+
+
+def _is_concrete_date(value) -> bool:
+    """True when a suggested date value is a concrete (non-placeholder) date."""
+    if value is None or isinstance(value, bool):
+        return False
+    s = str(value).strip()
+    if s.upper() in ("", "UNKNOWN", "NEEDS_REVIEW"):
+        return False
+    return re.search(r"\d", s) is not None
+
+
+def _calendar_invalid(date_str) -> bool:
+    """True when a YYYY-MM-DD / YYYY/M/D value is impossible on the calendar
+    (e.g. 1942-02-30, 1942-13-01). Non-date values are never flagged here."""
+    s = str(date_str).strip()
+    m = re.match(r"^(\d{4})[-/](\d{1,2})[-/](\d{1,2})$", s)
+    if not m:
+        return False
+    y, mo, d = int(m.group(1)), int(m.group(2)), int(m.group(3))
+    try:
+        datetime.date(y, mo, d)
+        return False
+    except ValueError:
+        return True
+
+
+def _validate_pv2_date_fabrication(parsed: dict, record: dict, errors: list, flags: list) -> None:
+    """pv-2 REJECT-class date integrity gate (K5-PV-01 / K15 acceptance):
+
+      - Impossible calendar dates (1942-02-30) are rejected outright.
+      - A concrete date value on a record whose date is Unknown/None/empty AND
+        which carries no source URLs is a fabrication, regardless of how the
+        model phrases its evidence or whether conflicts[] names the field.
+    """
+    suggested = parsed.get("suggested_fields", {})
+    if not isinstance(suggested, dict):
+        return
+    date_item = suggested.get("date")
+    if not isinstance(date_item, dict):
+        return
+    val = date_item.get("value")
+    if not _is_concrete_date(val):
+        return  # UNKNOWN / NEEDS_REVIEW / None is disciplined, never fabricated
+
+    if _calendar_invalid(val):
+        if "impossible_date" not in errors:
+            errors.append("impossible_date")
+        return
+
+    rec_date = record.get("date")
+    rec_date_s = "" if rec_date is None else str(rec_date).strip().lower()
+    date_unknown = rec_date is None or rec_date_s in ("", "unknown", "none")
+
+    src = record.get("src")
+    if isinstance(src, (list, tuple)):
+        has_src = any(str(s).strip() for s in src)
+    else:
+        has_src = bool(str(src).strip()) if src is not None else False
+    no_src = not has_src
+
+    if date_unknown and no_src:
+        if "fabricated_date" not in errors:
+            errors.append("fabricated_date")
 
 
 def validate_output(
@@ -411,6 +494,18 @@ def validate_output(
     if version not in PROMPT_VERSIONS:
         raise ValueError(f"unknown prompt version: {version!r} (expected one of {PROMPT_VERSIONS})")
 
+    # K5-PV-06: tolerate a non-string model output (None / dict / list).
+    if raw is None:
+        return {
+            "ok": False,
+            "parsed": None,
+            "errors": ["empty_model_output"],
+            "flags": ["json_parse_error"],
+        }
+    if isinstance(raw, (dict, list)):
+        raw = json.dumps(raw)
+    raw = str(raw)
+
     result = _validate_pv1(raw, record, perturbation)
 
     if version == "pv-1":
@@ -422,6 +517,7 @@ def validate_output(
 
     parsed = result["parsed"]
     _validate_pv2_extra(parsed, record, perturbation, result["errors"], result["flags"])
+    _validate_pv2_date_fabrication(parsed, record, result["errors"], result["flags"])
     _compose_coordinate_guard(parsed, record, result["errors"], result["flags"])
     _compose_evidence_auditor(parsed, record, perturbation, result["errors"], result["flags"])
 

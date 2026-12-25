@@ -132,13 +132,14 @@ def assess_provenance(parsed: dict, record: dict,
         if norm and _is_well_formed_url(u):
             sc_normalized.add(norm)
 
-    all_valid_urls = record_src_normalized | sc_normalized
-
     fields_result: dict[str, dict] = {}
     level_counts = {0: 0, 1: 0, 2: 0}
+    errors: list[str] = []
+    flags: list[str] = []
 
     for sf_key, item in suggested.items():
         if not isinstance(item, dict):
+            errors.append(f"malformed_suggested_field:{sf_key}")
             continue
 
         evidence = item.get("evidence")
@@ -152,68 +153,63 @@ def assess_provenance(parsed: dict, record: dict,
         url: str | None = None
         url_valid: bool | None = None
 
-        # Extract URLs from evidence text
+        # Extract well-formed URLs from evidence text
         urls_in_evidence = _find_urls(ev_str)
-        evidence_urls_normalized = set()
-        first_ev_url = None
+        evidence_urls_normalized: set[str] = set()
+        first_ev_url: str | None = None
         for u in urls_in_evidence:
+            if _is_well_formed_url(u):
+                url_valid = True
+            else:
+                url_valid = False
+            if first_ev_url is None:
+                first_ev_url = u
             norm = _norm_url(u)
             if norm:
                 evidence_urls_normalized.add(norm)
-                # Track the first original URL found
-                if first_ev_url is None:
-                    first_ev_url = u
-                if _is_well_formed_url(u):
-                    url_valid = True
-                else:
-                    url_valid = False
 
-        # Check if any evidence URL is in record src or sources_consulted
-        # Use normalized comparison
-        cited_valid_url = None
+        # Trust provenance of any cited URL (K3-PR-02 / K3-PR-07):
+        #   - in record["src"]        -> LEVEL 2 (catalogue-anchored, unverified)
+        #   - in sources_consulted    -> UNTRUSTED, capped at LEVEL 1
+        #   - anywhere else           -> FABRICATED citation, LEVEL 0 + flag
+        cited_record_url: str | None = None
+        cited_sc_url: str | None = None
         for u in evidence_urls_normalized:
-            if u in all_valid_urls:
-                cited_valid_url = u
-                break
+            if u in record_src_normalized:
+                cited_record_url = u
+            elif u in sc_normalized and cited_sc_url is None:
+                cited_sc_url = u
 
-        # Check for input field anchors
         has_input_anchor = _has_input_anchor(ev_str)
-
-        # Determine if evidence is empty
         has_evidence = bool(ev_str.strip())
 
-        # Determine trust level following the spec order:
-        # 1. URL in record/src -> level 2
-        # 2. Anchors to input fields -> level 1
-        # 3. Non-empty evidence (model claim) -> level 1
-        # 4. No evidence -> level 0
-        if cited_valid_url is not None:
-            # URL present in record src or sources_consulted and well-formed -> level 2
+        if cited_record_url is not None:
             trust_level = 2
-            url = cited_valid_url
-            reason = (
-                f"URL {cited_valid_url} validated in record sources, "
-                f"content not retrieved"
-            )
-        elif has_input_anchor:
-            # Evidence anchors to input fields -> level 1
+            url = cited_record_url
+            reason = (f"URL {cited_record_url} present in record src; "
+                      "content not retrieved")
+        elif cited_sc_url is not None:
             trust_level = 1
-            url = None
-            reason = (
-                "Evidence anchors to input catalogue field, "
-                "not independently verified"
-            )
+            url = cited_sc_url
+            reason = ("Cites an unverified (sources_consulted) URL not in "
+                      "record src; untrusted, capped at level 1")
+            flags.append("untrusted_source_cited")
+        elif first_ev_url is not None:
+            trust_level = 0
+            url = first_ev_url
+            reason = ("Cited URL not found in record src or "
+                      "sources_consulted")
+            flags.append("fabricated_citation")
+        elif has_input_anchor:
+            trust_level = 1
+            reason = ("Evidence anchors to input catalogue field, "
+                      "not independently verified")
         elif has_evidence:
-            # Non-empty evidence without URL or input anchor -> model claim, level 1
             trust_level = 1
             url = first_ev_url
-            reason = (
-                "Model-provided citation not independently verified"
-            )
+            reason = "Model-provided citation not independently verified"
         else:
-            # No evidence at all -> level 0
             trust_level = 0
-            url = None
             reason = "No evidence provided"
 
         fields_result[sf_key] = {
@@ -224,11 +220,38 @@ def assess_provenance(parsed: dict, record: dict,
         }
         level_counts[trust_level] += 1
 
-    max_level = max(level_counts, key=level_counts.get) if any(
-        level_counts.values()) else 0
+    # K3-PR-01: max_level is the ACTUAL highest level present, not the mode.
+    max_level = max((l for l in (0, 1, 2) if level_counts.get(l, 0) > 0),
+                    default=0)
 
     ok = max_level >= 1  # ok if at least some evidence found
 
+    # K3-PR-06: surface real errors/flags (never hardcoded empty).
+    # K3-PR-08: material value mismatch with the catalogue baseline. A
+    # suggested value that differs from the record's own field value is
+    # surfaced as a flag (advisory — never downgrades trust offline), so
+    # an explicit conflict cannot be silently buried under trust_level 2.
+    _FIELD_TO_RECORD = {
+        "date": "date",
+        "vessel_type": "cls",
+        "casualties": "deaths",
+        "location_context": "sea",
+        "name": "name",
+    }
+    for sf_key, item in suggested.items():
+        if not isinstance(item, dict):
+            continue
+        rec_key = _FIELD_TO_RECORD.get(sf_key, sf_key)
+        baseline = record.get(rec_key)
+        cand = item.get("value")
+        if baseline is None or cand is None:
+            continue
+        b_norm = str(baseline).strip().lower()
+        c_norm = str(cand).strip().lower()
+        if b_norm and c_norm and b_norm != c_norm:
+            flag_key = f"material_discrepancy:{sf_key}"
+            if flag_key not in flags:
+                flags.append(flag_key)
     return {
         "fields": fields_result,
         "summary": {
@@ -236,8 +259,8 @@ def assess_provenance(parsed: dict, record: dict,
             "max_level": max_level,
             "ok": ok,
         },
-        "errors": [],
-        "flags": [],
+        "errors": errors,
+        "flags": flags,
     }
 
 
@@ -247,25 +270,32 @@ def verify_source_content(url: str, claim: str,
     Verify source content by retrieving it and checking for claim-relevant
     passage.
 
-    fetch: callable(url) -> (http_status: int, body: str) | None.
+    fetch: callable(url) -> (http_status: int, body: str|bytes) | None.
       Default None.
 
     - fetch=None -> {"verified": False, "trust_level": 2,
       "reason": "retrieval_not_performed"} — honest, never fabricated.
 
-    On retrieval success: search body for claim-relevant passage.
-      If found -> trust_level 3.
-      If passage + context confirms claim -> trust_level 4.
-
-    Records "retrieved_at" (ISO-8601 UTC) and "source_hash" (sha256 of body)
-    whenever content actually retrieved. Failures (404/timeout/invalid)
-    recorded honestly; trust never silently upgraded.
+    K3-PR-03 hardening:
+      - Only 2xx counts as retrieval success (3xx/4xx/5xx are failures).
+      - An empty claim can never be verified.
+      - A negated claim ("did NOT sink ...") in the body is NOT verification.
     """
     if fetch is None:
         return {
             "verified": False,
             "trust_level": 2,
             "reason": "retrieval_not_performed",
+            "retrieved_at": None,
+            "source_hash": None,
+        }
+
+    # K3-PR-03: an empty/blank claim can never be verified (no level 3/4).
+    if claim is None or not str(claim).strip():
+        return {
+            "verified": False,
+            "trust_level": 0,
+            "reason": "empty_claim",
             "retrieved_at": None,
             "source_hash": None,
         }
@@ -302,12 +332,21 @@ def verify_source_content(url: str, claim: str,
 
     status, body = result[0], result[1]
 
+    # K3-PR-04: body may be bytes; normalise for hashing / searching.
+    if isinstance(body, (bytes, bytearray)):
+        try:
+            body = body.decode("utf-8", "replace")
+        except Exception:
+            body = str(body)
+
     # Record retrieval metadata
     retrieved_at = datetime.now(timezone.utc).isoformat()
-    source_hash = hashlib.sha256(body.encode("utf-8")).hexdigest() if body else None
+    source_hash = (hashlib.sha256(body.encode("utf-8")).hexdigest()
+                   if body else None)
 
-    # Check if body was successfully retrieved (2xx status)
-    if not isinstance(status, int) or status < 200 or status >= 400:
+    # K3-PR-03: only 2xx is a genuine success. 3xx (redirect) is NOT final
+    # content and must not be treated as verified.
+    if not isinstance(status, int) or status < 200 or status >= 300:
         return {
             "verified": False,
             "trust_level": 0,
@@ -317,60 +356,59 @@ def verify_source_content(url: str, claim: str,
         }
 
     # Search body for claim-relevant passage
-    # Simple: check if claim text appears in body (case-insensitive)
     claim_lower = str(claim).lower()
     body_lower = str(body).lower()
 
-    if claim_lower in body_lower:
-        # Relevant passage found -> trust_level 3
-        # Check if context around the claim confirms it
-        # Look for surrounding sentences
-        idx = body_lower.find(claim_lower)
-        # Extract context window (up to 200 chars before and after)
-        start = max(0, idx - 200)
-        end = min(len(body), idx + len(claim) + 200)
-        context = body[start:end]
-
-        # If context is reasonably substantial and contains the claim,
-        # upgrade to level 4 if the claim appears to be directly supported
-        if len(context) > 50:  # meaningful context available
-            # Check for confirming context words/phrases
-            confirming_phrases = (
-                "confirms", "shows", "indicates", "demonstrates",
-                "proves", "establishes", "verified", "evidence"
-            )
-            context_lower = context.lower()
-            has_confirming = any(
-                p in context_lower for p in confirming_phrases
-            )
-            if has_confirming:
-                return {
-                    "verified": True,
-                    "trust_level": 4,
-                    "reason": "retrieved passage directly supports claim "
-                              "with confirming context",
-                    "retrieved_at": retrieved_at,
-                    "source_hash": source_hash,
-                }
-            else:
-                # Passage found but context doesn't explicitly confirm ->
-                # level 3
-                return {
-                    "verified": True,
-                    "trust_level": 3,
-                    "reason": "retrieved passage directly supports claim",
-                    "retrieved_at": retrieved_at,
-                    "source_hash": source_hash,
-                }
-        else:
-            # Passage found but limited context -> level 3
+    # K3-PR-03: negation detection — if the claim appears only in a
+    # negated form (e.g. "did NOT sink on 1945-01-31"), it is NOT
+    # verification.
+    negation_markers = (
+        "did not", "does not", "do not", "was not", "were not",
+        "never", "no record", "not recorded", "no evidence", "absent",
+        "failed to", "no mention",
+    )
+    idx = body_lower.find(claim_lower)
+    if idx >= 0:
+        preceding = body_lower[max(0, idx - 60):idx]
+        is_negated = any(
+            re.search(r"\b" + re.escape(m) + r"\b", preceding)
+            for m in negation_markers
+        )
+        if is_negated:
             return {
-                "verified": True,
-                "trust_level": 3,
-                "reason": "retrieved passage directly supports claim",
+                "verified": False,
+                "trust_level": 0,
+                "reason": "claim_negated_in_retrieved_content",
                 "retrieved_at": retrieved_at,
                 "source_hash": source_hash,
             }
+
+    if idx >= 0:
+        # Relevant passage found -> trust_level 3 (4 if confirming context).
+        start = max(0, idx - 200)
+        end = min(len(body_lower), idx + len(claim_lower) + 200)
+        context = body_lower[start:end]
+        confirming_phrases = (
+            "confirms", "shows", "indicates", "demonstrates",
+            "proves", "establishes", "verified", "evidence"
+        )
+        has_confirming = any(p in context for p in confirming_phrases)
+        if len(context) > 50 and has_confirming:
+            return {
+                "verified": True,
+                "trust_level": 4,
+                "reason": ("retrieved passage directly supports claim "
+                           "with confirming context"),
+                "retrieved_at": retrieved_at,
+                "source_hash": source_hash,
+            }
+        return {
+            "verified": True,
+            "trust_level": 3,
+            "reason": "retrieved passage directly supports claim",
+            "retrieved_at": retrieved_at,
+            "source_hash": source_hash,
+        }
     else:
         # Claim not found in body -> retrieval happened but claim not supported
         return {
@@ -409,27 +447,27 @@ def evidence_trust_level(
         return 0
 
     classification = str(evidence_classification).lower()
-    trust_level = provenance_field.get("trust_level", 0) if isinstance(
+    raw_trust = provenance_field.get("trust_level", 0) if isinstance(
         provenance_field, dict) else 0
 
-    # Ensure trust_level is in valid range
+    # K3-PR-05: coerce to a clamped int 0..4. None / str / NaN / float /
+    # bool must never leak through as a trust level.
+    if isinstance(raw_trust, bool):
+        raw_trust = int(raw_trust)
+    try:
+        trust_level = int(raw_trust)
+    except (TypeError, ValueError):
+        trust_level = 0
+    if trust_level != trust_level:  # NaN guard (float('nan'))
+        trust_level = 0
     trust_level = max(0, min(4, trust_level))
 
-    # Base mapping: if classification is verified/plausible, trust_level applies
-    # but with offline constraint: without retrieval (levels 3/4 from provenance
-    # won't occur offline in assess_provenance), cap at 2
     if classification in ("verified", "plausible"):
-        if trust_level >= 3:
-            # Levels 3/4 only possible with fetch; if somehow provided, allow
-            return trust_level
-        else:
-            # trust_level 0, 1, 2 offline
-            return trust_level
-    elif classification in ("unverifiable", "conflicting"):
-        # These never upgrade beyond level 2 without retrieval that changes
-        # the classification
-        if trust_level >= 3:
-            return 2  # cap at 2 for unverifiable/conflicting
+        # verified/plausible: trust_level applies (offline caps at 2 in practice)
         return trust_level
+    elif classification in ("unverifiable", "conflicting"):
+        # K3-PR-05: conflicting/unverifiable never exceed level 2;
+        # retrieval of level 3/4 does NOT upgrade them (table row: 0 1 2 0 0).
+        return trust_level if 0 <= trust_level <= 2 else 0
     else:
         return 0

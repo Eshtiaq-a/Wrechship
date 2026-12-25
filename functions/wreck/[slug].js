@@ -749,7 +749,7 @@ ${schemaJson}
         <div class="wreck-hero__coords">
           <div><span class="coord-label">Coordinates:</span> <span class="coord-value">${latFmt}°${latDir}, ${lonFmt}°${lonDir}</span></div>
           <div><span class="coord-label">Date:</span> <span class="coord-value">${year}</span></div>
-          <div><span class="coord-label">Casualties:</span> <span class="coord-value">${deathsDisplay}</span></div>
+          <div><span class="coord-label">Casualties:</span> <span class="coord-value">${escHtml(deathsDisplay)}</span></div>
         </div>
       </div>
     </div>
