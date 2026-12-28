@@ -33,6 +33,9 @@ reproducible.
 | `scripts/llm/freellmapi.py` | FreeLLMAPI adapter (local, free tier). |
 | `tests/` | All test suites (see §7). |
 | `functions/` | Cloudflare Pages functions: `wreck/[slug].js`, `api/wreck/[slug].js`, `health.js`, `_security-headers.js`. |
+| `.claude/agents/` | Permanent multi-agent organisation: 35 numbered definitions (00–34) + 5 legacy Phase 2K role files (see `.claude/agent-registry/AGENTS.md`). |
+| `.claude/rules/` | Shared + division agent rules (`SHARED-RULES.md`, `DIVISIONS.md`). |
+| `.claude/orchestration/` | Master roadmap, execution ledger, defect register, ownership registry, deliverables index. |
 
 ## 3. Enrichment pipeline chain
 
@@ -94,16 +97,18 @@ python3 scripts/generate_shards.py     # RUN BEFORE quality-ids / source-quality
 # Quality-gate self-running suite (NOT a pytest file — run directly)
 python3 tests/test_quality_gate.py     # expect 50/50 PASS
 
-# Full pytest roster (188 tests)
+# Full pytest roster (193 tests)
 python3 -m pytest tests/test_prompts_pv2.py tests/test_evidence.py tests/test_provenance.py \
   tests/test_coordinate_guard.py tests/test_source_quality.py tests/test_quality_ids.py \
   tests/test_adversarial_k15.py tests/test_integration.py tests/test_enrich_pilot_integration.py \
-  tests/test_adversarial_k3.py        # expect 188 passed, 0 failed
+  tests/test_adversarial_k3.py        # expect 193 passed, 0 failed
 ```
 
 Notes: `test_quality_gate.py` is a self-runner — do not add it to the pytest
 roster. 13 harmless `PytestReturnNotNoneWarning`s in `test_provenance.py` are
-expected.
+expected. `test_adversarial_k3.py` is collected by the pytest roster above and
+also runs standalone as a self-runner (`python3 tests/test_adversarial_k3.py`,
+expect 20/20).
 
 ## 8. Git rules
 
@@ -129,23 +134,28 @@ expected.
 
 ## 10. Current state + known limitations + how to resume
 
-**State (2026-12-25):** branch `phase2/phase2k-production-reliability` at
-`a3d075c1` (= local main = origin/main). All Phase 2K work is **uncommitted** in
-the working tree: 7 modified source files, 4 new test files, pilot outputs,
-docs. Full suite green: 50/50 self-runner + 188 pytest. dist = 7,721 files
-(under the 18,000 Cloudflare Free file gate).
+**State (2026-12-29):** Phase 2K closure + Claude Code migration complete.
+`main` = `origin/main` (all Phase 2K commits pushed). Permanent multi-agent
+organisation in place: 35 numbered agents (`.claude/agents/00-`…`34-`), shared
+rules (`.claude/rules/`), registry + orchestration (`.claude/agent-registry/`,
+`.claude/orchestration/`), startup docs (`.claude/README.md`).
+Full suite green: 50/50 gate self-runner + 193 pytest + 20/20 k3 self-runner.
+dist = 7,719 files (under the 18,000 Cloudflare Free file gate).
+Catalogue SHA `a079589c…15a8719eb` intact.
 
 **Known limitations:**
-- Live-LLM path unexercised in this session (dry-run only); 13 pytest warnings
-  in `test_provenance.py` are cosmetic.
-- 100-record gate passed; 500/1000-record scale progression not yet run
-  (`data/enrichments/phase2k/500|1000/` are empty dirs, created on demand by
-  `--output-dir`).
-- Cloudflare deploy not confirmed live by user.
+- Live-LLM response verification (D-05) not tested — owner-gated, deferred
+  to Phase 2L's 100-record controlled run.
+- 14 cosmetic pytest warnings (13 in `test_provenance.py` + 1) are expected;
+  tracked, not suppressed.
+- 500/1000-record scale progression not yet run (empty on-demand dirs via
+  `--output-dir`) — Phase 2L/2M scope.
+- Cloudflare deploy for the final state not confirmed live by owner.
 
-**To resume:** read
-`docs/wreckship-improvement/phase2k/PHASE2K_FINAL_CLOSURE_REPORT.md` (verdict +
-next actions), then execute the commit plan in
-`PHASE2K_GIT_INTEGRATION_REPORT.md` (verify SHA before/after each commit),
-merge `--no-ff` to main, push, `git ls-remote origin refs/heads/main`.
-Optionally start a Claude Code session with this file as context.
+**To resume Phase 2L (owner sign-off on 2K closure first):** read
+`docs/wreckship-improvement/phase2k/FINAL_REPORT_TO_OWNER.md` (verdict + sign-
+off request) and `FINAL_AUDIT_REPORT.md` (CLEAN-WITH-NOTES). Start Claude
+Code with this file as context; launch agent 00 (`.claude/README.md` "How to
+start the Chief Orchestrator"). 2L = 100-record controlled enrichment (first
+live-LLM run — export `.env`, gateway at `http://127.0.0.1:31415/v1`).
+Do NOT start 2L without explicit owner authorization.
