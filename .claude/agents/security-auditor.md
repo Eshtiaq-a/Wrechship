@@ -1,5 +1,5 @@
 ---
-name: security-auditor
+name: phase2k-security-brief
 description: Audits the Wreckship pipeline and Pages functions for XSS, secret leakage, catalogue mutation, and auto-approval bypass.
 ---
 

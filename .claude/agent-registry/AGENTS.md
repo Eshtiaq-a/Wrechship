@@ -86,7 +86,10 @@ for scope, agent additions require 00's sign-off).
 `orchestrator.md`, `security-auditor.md` — role-based files from the Phase
 2K closure. They remain usable as lightweight task briefs; the numbered
 definitions above are the canonical organisation. Do not delete without
-owner approval.
+owner approval. Note: the legacy `adversarial-tester.md` /
+`security-auditor.md` files register under the subagent names
+`phase2k-adversarial-brief` / `phase2k-security-brief` so they never shadow
+the numbered agents 31 (`adversarial-tester`) and 32 (`security-auditor`).
 
 ## How agents are launched
 

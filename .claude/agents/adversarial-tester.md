@@ -1,5 +1,5 @@
 ---
-name: adversarial-tester
+name: phase2k-adversarial-brief
 description: Authors and runs adversarial probes (fabricated citations, impossible coordinates, trust-level inflation) against the Wreckship pipeline.
 ---
 
