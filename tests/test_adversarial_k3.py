@@ -51,7 +51,8 @@ for _p in (_ROOT, _SCRIPTS):
     if _p not in sys.path:
         sys.path.insert(0, _p)
 
-from quality_gate import evaluate_enrichment, _deduplicate_findings  # noqa: E402
+from quality_gate import (evaluate_enrichment, _deduplicate_findings,  # noqa: E402
+                         _is_validation_ok_false, _norm_severity)
 from llm.evidence import audit_evidence  # noqa: E402
 from llm.provenance import assess_provenance, evidence_trust_level  # noqa: E402
 from llm.prompts import validate_output  # noqa: E402
@@ -910,6 +911,83 @@ def test_k3_rejected_record_preservation():
         for k, v in saved.items():
             setattr(ep, k, v)
         shutil.rmtree(tmp, ignore_errors=True)
+
+
+# ===========================================================================
+# 16. K1-QG-04 / K1-QG-08 DIRECT REGRESSION PROBES
+# ===========================================================================
+
+def test_k3_k1_qg_04_distinct_fields_share_code():
+    """K1-QG-04 regression — two DISTINCT no_provenance findings that
+    share a code but differ in field must BOTH survive deduplication,
+    and an exact duplicate of one of them must collapse to the most
+    severe severity (not the first).
+    Root cause: the original dedup keyed on bare `code`, silently
+    dropping findings that only differed in `field`/`message`."""
+    findings = [
+        {"code": "no_provenance", "field": "deaths",
+         "message": "no provenance for deaths", "severity": "major"},
+        {"code": "no_provenance", "field": "casualties",
+         "message": "no provenance for casualties", "severity": "critical"},
+        {"code": "no_provenance", "field": "deaths",
+         "message": "no provenance for deaths", "severity": "critical"},
+    ]
+    deduped = _deduplicate_findings(findings)
+    by_field = {f.get("field"): f for f in deduped}
+    assert "deaths" in by_field and "casualties" in by_field, deduped
+    assert by_field["deaths"]["severity"] == "critical"
+    assert len(deduped) == 2, f"expected 2 groups, got {deduped}"
+
+
+def test_k3_k1_qg_04_missing_keys_no_keyerror():
+    """K1-QG-04 regression — findings missing code/field/message keys
+    must not raise KeyError during deduplication; each distinct shape
+    still survives as its own group."""
+    findings = [{}, {"code": "c"}, {"field": "f", "message": "m"}]
+    deduped = _deduplicate_findings(findings)
+    assert len(deduped) == 3, deduped
+    assert _deduplicate_findings([]) == []
+
+
+def test_k3_k1_qg_08_validation_ok_falsy_coercion():
+    """K1-QG-08 regression — validation.ok coercion.
+    Only boolean True means ok=True; None/0/0.0/'0'/'false'/'none'/
+    'null' (case-insensitive) and ANY unknown value fail-safe to
+    ok=False. (Helper _is_validation_ok_false returns True when ok
+    should be treated as False.)"""
+    for falsy in [0, 0.0, None, "0", "false", "none", "null",
+                  "False", "FALSE", "banana", False]:
+        assert _is_validation_ok_false(falsy) is True, falsy
+    assert _is_validation_ok_false(True) is False
+
+
+def test_k3_k1_qg_08_string_false_end_to_end():
+    """K1-QG-08 regression — end-to-end: validation.ok as the string
+    'false' plus a non-empty errors list must yield REJECTED, never
+    APPROVED_FOR_HUMAN_REVIEW, even with a clean record and clean
+    evidence/provenance."""
+    res = evaluate_enrichment({}, {}, None, None,
+                              validation={"ok": "false", "errors": ["e1"]})
+    assert res["decision"] == "REJECTED", res
+    res2 = evaluate_enrichment(
+        {"vessel_type": "frigate"}, {"vessel_type": "frigate"},
+        {"ok": True, "findings": []},
+        {"trust_level": 4, "findings": []},
+        validation={"ok": 0, "errors": []})
+    # ok=0 with no errors -> major validation_failed finding -> QUARANTINED
+    # (never APPROVED); decision_reason cites the failed validation.
+    assert res2["decision"] == "QUARANTINED", res2
+
+
+def test_k3_severity_consistency_fails_closed():
+    """Severity consistency — _norm_severity fails CLOSED: unknown,
+    missing, None and empty values normalize to 'major' (never
+    'minor'), while the canonical levels pass through case-insensitively."""
+    assert _norm_severity("critical") == "critical"
+    assert _norm_severity("CRITICAL") == "critical"
+    assert _norm_severity("Major") == "major"
+    for bogus in [None, "", "bogus", "severe", 3, []]:
+        assert _norm_severity(bogus) == "major", bogus
 
 
 # ===========================================================================
