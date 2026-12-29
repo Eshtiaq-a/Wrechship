@@ -275,7 +275,8 @@
       border-bottom: none;
     }
     
-    .search-result-item:hover {
+    .search-result-item:hover,
+    .search-result-item.active {
       background: var(--panel-solid);
     }
     
@@ -292,7 +293,8 @@
       transition: transform 0.2s;
     }
     
-    .search-result-item:hover::before {
+    .search-result-item:hover::before,
+    .search-result-item.active::before {
       transform: scaleY(1);
     }
     
@@ -1471,9 +1473,10 @@
       const precision = wreck.precision || 'unknown';
       const slug = slugify(wreck.name);
       
+      const sideClass = String(selector || '').toLowerCase();
       return `
-        <div class="panel-header ${selector}">
-          <span class="panel-badge ${selector}">${label}</span>
+        <div class="panel-header ${sideClass}">
+          <span class="panel-badge ${sideClass}">${label}</span>
           <h2 class="panel-name"><a href="/wreck/${slug}/" style="color: inherit; text-decoration: none;">${escapeHtml(wreck.name)}</a></h2>
         </div>
         <div class="panel-body">
@@ -1545,14 +1548,17 @@
       casualtiesChart.innerHTML = `
         <div class="bar-row">
           <span class="bar-label">Wreck A</span>
-          <div class="bar-wrapper">
+          <div class="bar-wrapper" style="grid-column: span 2;">
             <div class="bar a" style="width: ${pctA}%"><span class="bar-value">${formatDeaths(selectedA.deaths)}</span></div>
           </div>
-          <div class="bar-wrapper">
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">Wreck B</span>
+          <div class="bar-wrapper" style="grid-column: span 2;">
             <div class="bar b" style="width: ${pctB}%"><span class="bar-value">${formatDeaths(selectedB.deaths)}</span></div>
           </div>
-          ${diffBadge}
         </div>
+        ${diffBadge ? `<div style="text-align: center;">${diffBadge}</div>` : ''}
       `;
       
       // Year chart
@@ -1578,22 +1584,25 @@
       yearChart.innerHTML = `
         <div class="bar-row">
           <span class="bar-label">Wreck A</span>
-          <div class="bar-wrapper">
+          <div class="bar-wrapper" style="grid-column: span 2;">
             <div class="bar a" style="width: ${yearPctA}%"><span class="bar-value">${yearA || '?'}</span></div>
           </div>
-          <div class="bar-wrapper">
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">Wreck B</span>
+          <div class="bar-wrapper" style="grid-column: span 2;">
             <div class="bar b" style="width: ${yearPctB}%"><span class="bar-value">${yearB || '?'}</span></div>
           </div>
-          ${yearDiffBadge}
         </div>
+        ${yearDiffBadge ? `<div style="text-align: center;">${yearDiffBadge}</div>` : ''}
       `;
       
       // Category comparison - more stats
       const stats = [
-        { label: 'Casualties', a: deathsA, b: deathsB, higherIsWorse: true, format: 'deaths' },
-        { label: 'Year', a: yearA, b: yearB, higherIsWorse: false, format: 'year' },
-        { label: 'Latitude', a: Math.abs(selectedA.lat || 0), b: Math.abs(selectedB.lat || 0), higherIsWorse: false, format: 'lat' },
-        { label: 'Longitude', a: Math.abs(selectedA.lon || 0), b: Math.abs(selectedB.lon || 0), higherIsWorse: false, format: 'lon' },
+        { label: 'Casualties', a: deathsA, b: deathsB, higherIsWorse: true, winnerLabel: 'Higher', format: 'deaths' },
+        { label: 'Year', a: yearA, b: yearB, higherIsWorse: false, winnerLabel: 'Earlier', format: 'year' },
+        { label: 'Latitude', a: Math.abs(selectedA.lat || 0), b: Math.abs(selectedB.lat || 0), higherIsWorse: false, winnerLabel: 'Lower', format: 'lat' },
+        { label: 'Longitude', a: Math.abs(selectedA.lon || 0), b: Math.abs(selectedB.lon || 0), higherIsWorse: false, winnerLabel: 'Lower', format: 'lon' },
       ];
       
       categoryComparison.innerHTML = stats.map((stat, i) => {
@@ -1613,12 +1622,12 @@
           <div class="category-card ${aWins && !equal && !bothZero ? 'winner' : ''}" style="animation-delay: ${i * 0.1}s;">
             <div class="category-name">${stat.label} (A)</div>
             <div class="category-value">${formatValue(stat.a)}</div>
-            ${aWins && !equal && !bothZero ? '<span class="category-winner-badge">Lower</span>' : ''}
+            ${aWins && !equal && !bothZero ? `<span class="category-winner-badge">${stat.winnerLabel}</span>` : ''}
           </div>
           <div class="category-card ${bWins && !equal && !bothZero ? 'winner' : ''}" style="animation-delay: ${i * 0.1 + 0.05}s;">
             <div class="category-name">${stat.label} (B)</div>
             <div class="category-value">${formatValue(stat.b)}</div>
-            ${bWins && !equal && !bothZero ? '<span class="category-winner-badge">Lower</span>' : ''}
+            ${bWins && !equal && !bothZero ? `<span class="category-winner-badge">${stat.winnerLabel}</span>` : ''}
           </div>
         `;
       }).join('');

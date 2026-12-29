@@ -1218,6 +1218,15 @@
     function displayResults(results, radius) {
       if (radiusDisplayEl) radiusDisplayEl.textContent = `${radius} km radius`;
       
+      const accuracyLabel = currentPosition && currentPosition.accuracy
+        ? `±${Math.round(currentPosition.accuracy)}m accuracy`
+        : (currentPosition ? `${currentPosition.lat.toFixed(4)}, ${currentPosition.lon.toFixed(4)}` : '');
+      updateStatus(
+        'success',
+        `Found ${results.length} wreck${results.length !== 1 ? 's' : ''} within ${radius} km`,
+        accuracyLabel
+      );
+      
       resultsCountEl.textContent = `${results.length} wreck${results.length !== 1 ? 's' : ''} found`;
       resultsDistanceEl.textContent = `within ${radius} km of your location`;
       resultsSummaryEl.style.display = 'block';
