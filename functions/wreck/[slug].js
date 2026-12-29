@@ -470,12 +470,12 @@ async function renderWreckPage(wreck, slug, requestUrl, env) {
   const isoDate = parseIsoDate(date);
   const catSlug = categoryHubSlug(cls);
 
-  // Crisp Google SERP title (~50-60 chars target to prevent truncation/rewrites)
+  // Crisp Google SERP title (<= ~60 chars target to prevent truncation/rewrites)
   const pageTitle = parsedYear
-    ? (name.length <= 24
+    ? (name.length <= 16
         ? `${name} (${parsedYear}) Shipwreck: Location & History | Wreckship`
         : `${name} (${parsedYear}) Shipwreck | Wreckship`)
-    : (name.length <= 28
+    : (name.length <= 22
         ? `${name} Shipwreck: Location & History | Wreckship`
         : `${name} Shipwreck | Wreckship`);
 
@@ -483,6 +483,16 @@ async function renderWreckPage(wreck, slug, requestUrl, env) {
   const deathClause = hasKnownDeaths ? `${deathsDisplay} casualties, ` : '';
   const rawDesc = `${name} shipwreck${parsedYear ? ` (${parsedYear})` : ''} in ${sea}: ${deathClause}coordinates ${coordsDisplay}, primary sources, and interactive 3D map.`;
   const description = rawDesc.length > 158 ? rawDesc.slice(0, 155).replace(/\s+\S*$/, '') + '…' : rawDesc;
+
+  // Answer-first factual summary for human readers & AI Overview RAG extraction (100% record-derived)
+  const summaryParts = [
+    `${name} is a documented ${categoryLabel.toLowerCase()} shipwreck`,
+    parsedYear ? `from ${formattedDate !== 'Unknown' ? formattedDate : parsedYear}` : null,
+    sea && sea !== 'Unknown location' ? `located in ${sea}` : null,
+    `at coordinates ${coordsDisplay} (${precision.toLowerCase()} position accuracy)`,
+    hasKnownDeaths ? `with ${deathsDisplay} recorded casualties` : null,
+  ].filter(Boolean);
+  const answerSummary = summaryParts.join(' ') + '.';
   const schema = generateSchemaOrg(wreck, slug, categoryColor, base, imageUrl);
 
   // Build sources HTML
@@ -749,7 +759,7 @@ ${schemaJson}
           ${breadcrumbNavHtml}
           <a class="pill" href="/#proof"><span>20,930 wrecks documented</span><span class="muted">1742–2024</span></a>
           <h1 id="wreck-h" aria-label="${escAttr(name)} — Shipwreck Details"><span class="ly-mark" aria-hidden="true" style="--mark-color: var(--wreck-color);"></span> ${escHtml(name)}</h1>
-          <p class="wreck-hero__lead" style="color: var(--p-ink);">${escHtml(desc)}</p>
+          <p class="wreck-hero__lead" style="color: var(--p-ink);">${escHtml(answerSummary)}</p>
           <div class="btn-row" style="margin-top: 24px;">
             <a class="btn btn--primary" href="/globe/?wreck=${slug}">Explore on globe</a>
             <a class="btn btn--secondary" href="#exports">Export data</a>
@@ -792,8 +802,24 @@ ${schemaJson}
         </article>
       </div>
       <div class="wreck-description" style="margin-top: 32px;">
-        <h3>What happened</h3>
+        <h3>Historical overview &amp; key facts</h3>
         <p>${escHtml(desc)}</p>
+        <table class="wreck-facts-table" style="width: 100%; border-collapse: collapse; margin-top: 20px; font-size: 14px;">
+          <thead>
+            <tr style="border-bottom: 1px solid rgba(255,255,255,0.14); text-align: left;">
+              <th style="padding: 10px 8px; color: var(--p-muted); font-weight: 500;">Fact</th>
+              <th style="padding: 10px 8px; color: var(--p-muted); font-weight: 500;">Documented Value</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);"><td style="padding: 10px 8px; color: var(--p-muted);">Vessel / Incident</td><td style="padding: 10px 8px;">${escHtml(name)}</td></tr>
+            <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);"><td style="padding: 10px 8px; color: var(--p-muted);">Date</td><td style="padding: 10px 8px;">${escHtml(formattedDate)}</td></tr>
+            <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);"><td style="padding: 10px 8px; color: var(--p-muted);">Body of Water</td><td style="padding: 10px 8px;">${escHtml(sea)}</td></tr>
+            <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);"><td style="padding: 10px 8px; color: var(--p-muted);">Coordinates</td><td style="padding: 10px 8px; font-family: var(--font-mono);">${latFmt}°${latDir}, ${lonFmt}°${lonDir} (${escHtml(precision)})</td></tr>
+            <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);"><td style="padding: 10px 8px; color: var(--p-muted);">Vessel Class</td><td style="padding: 10px 8px;">${escHtml(categoryLabel)}</td></tr>
+            <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);"><td style="padding: 10px 8px; color: var(--p-muted);">Recorded Casualties</td><td style="padding: 10px 8px;">${escHtml(deathsDisplay)}</td></tr>
+          </tbody>
+        </table>
       </div>
     </div>
   </section>

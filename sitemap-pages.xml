@@ -73,18 +73,6 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://www.wreckship.me/embeds/</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.wreckship.me/newsletter/</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://www.wreckship.me/privacy/</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
