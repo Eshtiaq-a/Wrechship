@@ -515,6 +515,34 @@ import fx from '/assets/assets/effects/fx.js';
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const EASE_ENTER = 'cubic-bezier(.22, 1, .36, 1)';
   let navigating = false;
+  let activeMounted = null;
+  let pendingTimers = [];
+
+  function resetTransitionState() {
+    navigating = false;
+    while (pendingTimers.length) {
+      clearTimeout(pendingTimers.pop());
+    }
+    if (activeMounted && typeof activeMounted.destroy === 'function') {
+      try { activeMounted.destroy(); } catch (_) {}
+    }
+    activeMounted = null;
+    document.querySelectorAll('[data-globe-transition]').forEach(el => el.remove());
+    const mainEl = document.querySelector('main');
+    const navEl = document.querySelector('header.nav');
+    for (const el of [mainEl, navEl]) {
+      if (!el) continue;
+      el.style.transition = '';
+      el.style.transform = '';
+      el.style.opacity = '';
+      el.style.filter = '';
+      el.style.willChange = '';
+      el.style.transformOrigin = '';
+    }
+  }
+
+  window.addEventListener('pageshow', resetTransitionState);
+  window.addEventListener('pagehide', resetTransitionState);
 
   function triggerZoomTransition(event) {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
@@ -527,11 +555,12 @@ import fx from '/assets/assets/effects/fx.js';
 
     if (prefersReducedMotion) {
       const fade = document.createElement('div');
+      fade.setAttribute('data-globe-transition', '1');
       fade.style.cssText = 'position:fixed;inset:0;background:#05080f;opacity:0;z-index:99999;pointer-events:none;transition:opacity 180ms ease;';
       document.body.appendChild(fade);
       fade.offsetHeight;
       fade.style.opacity = '1';
-      setTimeout(() => { window.location.href = targetUrl; }, 190);
+      pendingTimers.push(setTimeout(() => { window.location.href = targetUrl; }, 190));
       return;
     }
 
@@ -552,6 +581,7 @@ import fx from '/assets/assets/effects/fx.js';
 
     // 2. Deep-space atmospheric backdrop matching /globe/ (#05080f)
     const backdrop = document.createElement('div');
+    backdrop.setAttribute('data-globe-transition', '1');
     backdrop.style.cssText = `
       position: fixed;
       inset: 0;
@@ -565,6 +595,7 @@ import fx from '/assets/assets/effects/fx.js';
     // 3. Soft cobalt orbital halo + dotted-globe zooming smoothly toward viewer
     const stageSize = Math.min(window.innerWidth, window.innerHeight) * 0.78;
     const halo = document.createElement('div');
+    halo.setAttribute('data-globe-transition', '1');
     halo.style.cssText = `
       position: fixed;
       left: 50%;
@@ -585,6 +616,7 @@ import fx from '/assets/assets/effects/fx.js';
     `;
 
     const globeStage = document.createElement('div');
+    globeStage.setAttribute('data-globe-transition', '1');
     globeStage.style.cssText = `
       position: fixed;
       left: 50%;
@@ -603,13 +635,13 @@ import fx from '/assets/assets/effects/fx.js';
       transition: transform 760ms ${EASE_IN_OUT}, opacity 340ms ease;
     `;
 
-    let mounted = null;
     try {
-      mounted = fx.mount(globeStage, 'dotted-globe', {
+      activeMounted = fx.mount(globeStage, 'dotted-globe', {
         palette: { bg: '#05080f', surface: '#101828', ink: '#e9edf3', accent: '#3b66ff' },
         params: { speed: 1.8, size: 1.0, spacing: 6, glow: 0.65, tilt: 16, calm: 0.2 }
       });
     } catch (_) {
+      activeMounted = null;
       globeStage.innerHTML = `<svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="#3b66ff" stroke-width="0.5" style="display:block;"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2.5 9h19M2.5 15h19M12 2v20"/></svg>`;
     }
 
@@ -632,15 +664,18 @@ import fx from '/assets/assets/effects/fx.js';
     globeStage.style.opacity = '0.96';
     globeStage.style.transform = 'scale(1.55)';
 
-    setTimeout(() => {
+    pendingTimers.push(setTimeout(() => {
       halo.style.opacity = '0';
       globeStage.style.opacity = '0';
-    }, 520);
+    }, 520));
 
-    setTimeout(() => {
-      if (mounted && typeof mounted.destroy === 'function') mounted.destroy();
+    pendingTimers.push(setTimeout(() => {
+      if (activeMounted && typeof activeMounted.destroy === 'function') {
+        try { activeMounted.destroy(); } catch (_) {}
+      }
+      activeMounted = null;
       window.location.href = targetUrl;
-    }, 740);
+    }, 740));
   }
 
   document.querySelectorAll('[data-explore-globe]').forEach(btn => {
