@@ -88,7 +88,7 @@ moments: cursor-spotlight (hero), counter-rolls (proof)
 <meta name="page-type" content="software">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..700&family=Funnel+Sans:wght@400..600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..700&family=Funnel+Sans:wght@400..600&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/assets/system.css">
 <link rel="stylesheet" href="/assets/assets/ui/cards.css">
 <link rel="stylesheet" href="/assets/assets/motion/motion.css">
@@ -149,6 +149,72 @@ moments: cursor-spotlight (hero), counter-rolls (proof)
 }
 .ui-code__pre { overflow-x: auto; white-space: pre; font-size: 11px; line-height: 1.5; }
 .ui-win__main { overflow-x: auto; }
+
+/* Driftmap-inspired obsidian & royal-cobalt pill navbar theme */
+header.nav {
+  background: rgba(8, 9, 15, 0.94);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  font-family: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+}
+header.nav .nav__bar {
+  min-height: 70px;
+  gap: 24px;
+}
+header.nav .nav__logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  color: #ffffff;
+  font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  text-decoration: none;
+}
+.nav__compass {
+  width: 26px;
+  height: 26px;
+  flex: none;
+  display: block;
+}
+header.nav .nav__links {
+  margin-left: 18px;
+  gap: 28px;
+}
+header.nav .nav__link {
+  font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  font-size: 14.5px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: #a7afc0;
+  transition: color 160ms ease;
+}
+header.nav .nav__link:hover,
+header.nav .nav__link:focus-visible {
+  color: #ffffff;
+}
+header.nav .nav__actions .btn--primary {
+  height: 40px;
+  padding: 0 22px;
+  border-radius: 9999px;
+  background: #2548f5;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  box-shadow: 0 2px 12px rgba(37, 72, 245, 0.28);
+  transition: background 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+}
+header.nav .nav__actions .btn--primary:hover {
+  background: #3355ff;
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(37, 72, 245, 0.42);
+}
 </style>
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script src="/assets/assets/backgrounds/backgrounds.js"></script>
@@ -163,7 +229,7 @@ moments: cursor-spotlight (hero), counter-rolls (proof)
 <header class="nav">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">Skip to content</a>
-    <a class="nav__logo" href="/"><span class="mark" data-mark="initial" aria-hidden="true"></span>Wreckship</a>
+    <a class="nav__logo" href="/"><svg class="nav__compass" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="#ffffff"/><polygon points="14,5 17.6,14 10.4,14" fill="#2548f5"/><polygon points="14,23 17.6,14 10.4,14" fill="#0b0e18"/></svg><span>Wreckship</span></a>
     <nav class="nav__links" aria-label="Main">
       <div class="nav__item">
         <a class="nav__link" href="#product">Product <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
