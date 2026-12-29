@@ -49,3 +49,10 @@ scratch/
 data/enrichments/pilot/.checkpoint.json*
 data/quality/*.backup
 .tmpfn/
+
+# HyperFrames build artifacts
+./**/.hyperframes/
+video/hero-shipwreck/.hyperframes/
+
+# Render raw videos (keep only final output)
+video/**/render-raw.mp4
