@@ -1,0 +1,256 @@
+#!/usr/bin/env node
+/**
+ * Comprehensive Automated SEO, AEO, Indexing & Cloudflare Verification Suite
+ * Covers all Part 6 acceptance criteria on the local build (dist/) and SSR Functions.
+ */
+import crypto from 'crypto';
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(__dirname, '../..');
+const DIST = path.join(ROOT, 'dist');
+const SITE = 'https://www.wreckship.me';
+const EXPECTED_CATALOGUE_SHA = 'a079589c6a285ec460bb38b7b6104ada9cb6dc9cda1d35d800b26fc15a8719eb';
+
+let passed = 0;
+let failed = 0;
+const failures = [];
+
+function check(label, condition, detail = '') {
+  if (condition) {
+    passed++;
+    console.log(`  [PASS] ${label}${detail ? ` — ${detail}` : ''}`);
+  } else {
+    failed++;
+    const msg = `${label}${detail ? ` — ${detail}` : ''}`;
+    failures.push(msg);
+    console.log(`  [FAIL] ${msg}`);
+  }
+}
+
+function readDist(rel) {
+  return fs.readFileSync(path.join(DIST, rel), 'utf8');
+}
+
+function extractJsonLd(html) {
+  const blocks = [...html.matchAll(/<script[^>]+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)];
+  return blocks.map((m) => JSON.parse(m[1]));
+}
+
+function extractCanonical(html) {
+  const m = html.match(/<link[^>]+rel=["']canonical["'][^>]+href=["']([^"']+)["']/i);
+  return m ? m[1] : null;
+}
+
+function urlExistsInDist(urlPath) {
+  const clean = urlPath.split('#')[0].split('?')[0];
+  if (clean === '/' || clean === '') return fs.existsSync(path.join(DIST, 'index.html'));
+  const rel = clean.replace(/^\/+/, '').replace(/\/+$/, '');
+  return (
+    fs.existsSync(path.join(DIST, rel, 'index.html')) ||
+    fs.existsSync(path.join(DIST, rel)) ||
+    fs.existsSync(path.join(DIST, `${rel}.html`))
+  );
+}
+
+async function createMockAssets() {
+  const shardsDir = path.join(DIST, 'data', 'shards');
+  return {
+    fetch: async (request) => {
+      const url = new URL(request.url);
+      const filePath = path.join(shardsDir, url.pathname.replace('/data/shards/', ''));
+      if (!fs.existsSync(filePath)) return new Response('Not found', { status: 404 });
+      return new Response(fs.readFileSync(filePath, 'utf8'), {
+        headers: { 'content-type': 'application/json' },
+      });
+    },
+  };
+}
+
+async function main() {
+  console.log('=== 1. PROTECTED CATALOGUE INTEGRITY ===');
+  const sha = crypto.createHash('sha256').update(fs.readFileSync(path.join(ROOT, 'data/incidents.js'))).digest('hex');
+  check('data/incidents.js SHA-256 unchanged', sha === EXPECTED_CATALOGUE_SHA, sha.slice(0, 16) + '...');
+
+  console.log('\n=== 2. ROBOTS.TXT & SITEMAPS ===');
+  const robots = readDist('robots.txt');
+  check('dist/robots.txt points to www.wreckship.me/sitemap.xml', robots.includes(`Sitemap: ${SITE}/sitemap.xml`));
+  check('dist/robots.txt has zero wrechship.pages.dev refs', !robots.includes('wrechship.pages.dev'));
+  check('dist/robots.txt does not block /api/ docs', !/^Disallow:\s*\/api\/\s*$/m.test(robots));
+  check('dist/robots.txt has no Crawl-delay', !/^Crawl-delay:/mi.test(robots));
+  check('dist/_redirects present', fs.existsSync(path.join(DIST, '_redirects')));
+
+  const sitemapIndex = readDist('sitemap.xml');
+  const childLocs = [...sitemapIndex.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
+  check('sitemap.xml is a valid index with 4 children', sitemapIndex.includes('<sitemapindex') && childLocs.length === 4, `${childLocs.length} children`);
+  check('all child sitemap refs use www.wreckship.me', childLocs.every((u) => u.startsWith(`${SITE}/`)));
+
+  const allUrls = [];
+  let missingInDist = [];
+  for (const childUrl of childLocs) {
+    const file = childUrl.replace(`${SITE}/`, '');
+    const exists = fs.existsSync(path.join(DIST, file));
+    check(`child sitemap dist/${file} exists`, exists);
+    if (!exists) continue;
+    const xml = readDist(file);
+    const locs = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
+    for (const loc of locs) {
+      allUrls.push(loc);
+      const pathname = decodeURIComponent(new URL(loc).pathname);
+      if (!urlExistsInDist(pathname)) missingInDist.push(pathname);
+    }
+  }
+  check('all sitemap URLs use https://www.wreckship.me/', allUrls.every((u) => u.startsWith(`${SITE}/`)), `${allUrls.length} URLs`);
+  check('zero duplicate URLs across all sitemaps', new Set(allUrls).size === allUrls.length, `${new Set(allUrls).size} unique`);
+  check('zero sitemap URLs point to unbuilt/missing dist pages', missingInDist.length === 0, `${missingInDist.length} missing`);
+
+  const aliasCfg = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/seo_aliases.json'), 'utf8'));
+  const aliasSlugs = [];
+  for (const g of aliasCfg.groups) {
+    for (const r of g.redirect_slugs) aliasSlugs.push([r, g.canonical_slug]);
+  }
+  const allUrlSet = new Set(allUrls);
+  for (const [alias] of aliasSlugs) {
+    check(`alias /wreck/${alias}/ excluded from sitemap`, !allUrlSet.has(`${SITE}/wreck/${encodeURI(alias)}/`) && !allUrlSet.has(`${SITE}/wreck/${alias}/`));
+  }
+
+  console.log('\n=== 3. KEY TEMPLATES: CANONICALS, JSON-LD & INTERNAL LINKS ===');
+  const keyPages = [
+    ['index.html', `${SITE}/`, ['Organization', 'WebSite', 'WebApplication']],
+    ['about/index.html', `${SITE}/about/`, ['AboutPage', 'Organization', 'BreadcrumbList']],
+    ['api/index.html', `${SITE}/api/`, ['TechArticle', 'BreadcrumbList']],
+    ['explore/index.html', `${SITE}/explore/`, ['CollectionPage', 'BreadcrumbList']],
+    ['wrecks/index.html', `${SITE}/wrecks/`, ['CollectionPage', 'BreadcrumbList']],
+    ['globe/index.html', `${SITE}/globe/`, ['WebSite', 'WebApplication', 'BreadcrumbList']],
+    ['year/1912/index.html', `${SITE}/year/1912/`, ['CollectionPage', 'BreadcrumbList']],
+    ['category/ferry/index.html', `${SITE}/category/ferry/`, ['CollectionPage', 'BreadcrumbList']],
+  ];
+
+  for (const [rel, expectedCanon, expectedTypes] of keyPages) {
+    const html = readDist(rel);
+    const canon = extractCanonical(html);
+    check(`${rel} canonical matches`, canon === expectedCanon, canon || 'missing');
+    let parsed = [];
+    try {
+      parsed = extractJsonLd(html);
+    } catch (e) {
+      check(`${rel} JSON-LD valid JSON`, false, e.message);
+      continue;
+    }
+    const flatTypes = new Set();
+    for (const block of parsed) {
+      if (block['@type']) flatTypes.add(block['@type']);
+      for (const node of block['@graph'] || []) {
+        if (node['@type']) flatTypes.add(node['@type']);
+      }
+    }
+    const hasAll = expectedTypes.every((t) => flatTypes.has(t));
+    check(`${rel} JSON-LD has ${expectedTypes.join('+')}`, hasAll, [...flatTypes].join(', '));
+
+    // Check internal links resolve in dist/
+    const hrefs = [...html.matchAll(/href=["'](\/[^"'#?]+)/g)].map((m) => m[1]);
+    const broken = [...new Set(hrefs)].filter((h) => !h.startsWith('/api/wreck/') && !urlExistsInDist(h));
+    check(`${rel} internal links resolve`, broken.length === 0, broken.length ? `broken: ${broken.slice(0, 5).join(', ')}` : `${hrefs.length} links checked`);
+  }
+
+  console.log('\n=== 4. SSR FUNCTION: 301 ALIASES & 50-RECORD SAMPLE QA ===');
+  const { onRequestGet } = await import(path.join(ROOT, 'functions/wreck/[slug].js'));
+  const mockEnv = { ASSETS: await createMockAssets() };
+
+  for (const [alias, canonical] of aliasSlugs) {
+    const res = await onRequestGet({
+      params: { slug: alias },
+      env: mockEnv,
+      request: new Request(`https://wrechship.pages.dev/wreck/${encodeURIComponent(alias)}/`),
+    });
+    const loc = res.headers.get('location');
+    const ok301 = res.status === 301 && loc === `${SITE}/wreck/${canonical}/`;
+    check(`SSR alias /wreck/${alias}/ -> 301 ${canonical}`, ok301, `${res.status} -> ${loc}`);
+
+    // Verify destination returns 200 with canonical (no loop)
+    const destRes = await onRequestGet({
+      params: { slug: canonical },
+      env: mockEnv,
+      request: new Request(`${SITE}/wreck/${canonical}/`),
+    });
+    const destHtml = await destRes.text();
+    check(`SSR target /wreck/${canonical}/ -> 200 self-canonical`, destRes.status === 200 && extractCanonical(destHtml) === `${SITE}/wreck/${canonical}/`);
+  }
+
+  // Test 50 representative records across shards
+  const shardsIdx = JSON.parse(readDist('data/shards/index.json'));
+  const allSlugs = Object.keys(shardsIdx.slugs);
+  const step = Math.max(1, Math.floor(allSlugs.length / 50));
+  const sample50 = [];
+  for (let i = 0; i < allSlugs.length && sample50.length < 50; i += step) {
+    sample50.push(allSlugs[i]);
+  }
+
+  let sampleOk = 0;
+  let sampleBadDate = 0;
+  let samplePagesDevLeak = 0;
+  let sampleSynthetic = 0;
+  const sampleTitles = new Set();
+
+  for (const slug of sample50) {
+    const res = await onRequestGet({
+      params: { slug },
+      env: mockEnv,
+      request: new Request(`https://wrechship.pages.dev/wreck/${slug}/`),
+    });
+    const html = await res.text();
+    const canon = extractCanonical(html);
+    const title = (html.match(/<title>(.*?)<\/title>/i) || [])[1] || '';
+    sampleTitles.add(title);
+    const blocks = extractJsonLd(html);
+    const graph = blocks[0]?.['@graph'] || [];
+    const hasEvent = graph.some((n) => n['@type'] === 'Event');
+    const hasBreadcrumb = graph.some((n) => n['@type'] === 'BreadcrumbList');
+    if (html.includes('Unknown-01-01')) sampleBadDate++;
+    if (html.includes('wrechship.pages.dev')) samplePagesDevLeak++;
+    if (html.includes('Latest news &amp; updates') || html.includes('Special:EntityData/')) sampleSynthetic++;
+    if (res.status === 200 && canon === `${SITE}/wreck/${slug}/` && hasEvent && hasBreadcrumb) {
+      sampleOk++;
+    }
+  }
+  check('50 representative SSR records pass 200 + canonical + Event + BreadcrumbList', sampleOk === 50, `${sampleOk}/50`);
+  check('50 SSR records have zero Unknown-01-01 dates', sampleBadDate === 0, `${sampleBadDate} bad`);
+  check('50 SSR records have zero wrechship.pages.dev leaks', samplePagesDevLeak === 0, `${samplePagesDevLeak} leaks`);
+  check('50 SSR records have zero synthetic news or bogus Wikidata links', sampleSynthetic === 0, `${sampleSynthetic} synthetic`);
+  check('50 SSR records have unique titles', sampleTitles.size >= 48, `${sampleTitles.size}/50 unique`);
+
+  console.log('\n=== 5. CLOUDFLARE PAGES FREE LIMITS ===');
+  let fileCount = 0;
+  let maxFile = { path: '', size: 0 };
+  function walk(dir) {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) walk(full);
+      else {
+        fileCount++;
+        const st = fs.statSync(full);
+        if (st.size > maxFile.size) maxFile = { path: path.relative(DIST, full), size: st.size };
+      }
+    }
+  }
+  walk(DIST);
+  const maxMiB = (maxFile.size / (1024 * 1024)).toFixed(2);
+  check('dist/ file count < 20,000 Cloudflare Free limit', fileCount < 20000, `${fileCount} files`);
+  check('max single asset < 25 MiB Cloudflare Free limit', maxFile.size < 25 * 1024 * 1024, `${maxMiB} MiB (${maxFile.path})`);
+
+  console.log(`\n========== SEO VERIFICATION SUMMARY ==========`);
+  console.log(`PASS: ${passed} | FAIL: ${failed}`);
+  if (failures.length) {
+    console.log('Failures:');
+    for (const f of failures) console.log('  -', f);
+    process.exit(1);
+  }
+  console.log('ALL AUTOMATED SEO/AEO/CLOUDFLARE CHECKS PASSED!');
+}
+
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});

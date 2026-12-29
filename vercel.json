@@ -1,4 +1,21 @@
 {
   "buildCommand": "npm run build",
-  "outputDirectory": "dist"
+  "outputDirectory": "dist",
+  "redirects": [
+    { "source": "/about.html", "destination": "/about/", "permanent": true },
+    { "source": "/contact.html", "destination": "/contact/", "permanent": true },
+    { "source": "/privacy.html", "destination": "/privacy/", "permanent": true },
+    { "source": "/cookies.html", "destination": "/cookies/", "permanent": true },
+    { "source": "/attribution.html", "destination": "/attribution/", "permanent": true },
+    { "source": "/wreck/dongfang-zhi-xing", "destination": "/wreck/dong-fang-zhi-xing/", "permanent": true },
+    { "source": "/wreck/dongfang-zhi-xing/", "destination": "/wreck/dong-fang-zhi-xing/", "permanent": true },
+    { "source": "/wreck/do%C3%B1a-paz", "destination": "/wreck/dona-paz/", "permanent": true },
+    { "source": "/wreck/do%C3%B1a-paz/", "destination": "/wreck/dona-paz/", "permanent": true },
+    { "source": "/wreck/kursk", "destination": "/wreck/k-141-kursk/", "permanent": true },
+    { "source": "/wreck/kursk/", "destination": "/wreck/k-141-kursk/", "permanent": true },
+    { "source": "/wreck/kursk-k-141", "destination": "/wreck/k-141-kursk/", "permanent": true },
+    { "source": "/wreck/kursk-k-141/", "destination": "/wreck/k-141-kursk/", "permanent": true },
+    { "source": "/wreck/steuben", "destination": "/wreck/general-von-steuben/", "permanent": true },
+    { "source": "/wreck/steuben/", "destination": "/wreck/general-von-steuben/", "permanent": true }
+  ]
 }

@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <sitemap>
-    <loc>https://wrechship.pages.dev/sitemap-wrecks.xml</loc>
-    <lastmod>2026-12-18</lastmod>
+    <loc>https://www.wreckship.me/sitemap-wrecks.xml</loc>
+    <lastmod>2026-12-30</lastmod>
   </sitemap>
   <sitemap>
-    <loc>https://wrechship.pages.dev/sitemap-yearly.xml</loc>
-    <lastmod>2026-12-18</lastmod>
+    <loc>https://www.wreckship.me/sitemap-yearly.xml</loc>
+    <lastmod>2026-12-30</lastmod>
   </sitemap>
   <sitemap>
-    <loc>https://wrechship.pages.dev/sitemap-category.xml</loc>
-    <lastmod>2026-12-18</lastmod>
+    <loc>https://www.wreckship.me/sitemap-category.xml</loc>
+    <lastmod>2026-12-30</lastmod>
   </sitemap>
   <sitemap>
-    <loc>https://wrechship.pages.dev/sitemap-pages.xml</loc>
-    <lastmod>2026-12-18</lastmod>
+    <loc>https://www.wreckship.me/sitemap-pages.xml</loc>
+    <lastmod>2026-12-30</lastmod>
   </sitemap>
 </sitemapindex>

@@ -6,15 +6,12 @@
 
 import { securityHeaders } from '../../_security-headers.js';
 
-// Base URL from request origin (Workers runtime has no process.env);
-// non-https origins fall back to the production pages.dev host.
-function siteBaseUrl(requestUrl) {
-  try {
-    const o = new URL(requestUrl).origin;
-    return o.startsWith('https://') ? o : 'https://wrechship.pages.dev';
-  } catch {
-    return 'https://wrechship.pages.dev';
-  }
+// Production canonical origin — always emit www.wreckship.me regardless of
+// whether the request arrives via custom domain, preview, or pages.dev.
+const CANONICAL_BASE = 'https://www.wreckship.me';
+
+function siteBaseUrl() {
+  return CANONICAL_BASE;
 }
 
 const CATEGORY_COLORS = {

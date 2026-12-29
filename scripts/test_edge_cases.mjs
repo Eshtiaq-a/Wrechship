@@ -38,8 +38,8 @@ async function main() {
       env: mockEnv,
       request: new Request(`https://wreckship.me/wreck/${encodeURIComponent(alias)}/`),
     });
-    const html = await res.text();
-    check(`alias "${alias}" -> ${canonical}`, res.status === 200 && html.includes(`/wreck/${canonical}/`), `status ${res.status}`);
+    const loc = res.headers.get('location') || '';
+    check(`alias "${alias}" -> 301 ${canonical}`, res.status === 301 && loc === `https://www.wreckship.me/wreck/${canonical}/`, `status ${res.status} -> ${loc}`);
   }
 
   console.log('\n=== Random slug sampling (20 slugs) ===');
@@ -109,14 +109,14 @@ async function main() {
   });
   check('trailing slash normalized', slashRes.status === 200);
 
-  // Slug with URL encoding (e.g. doña-paz)
+  // Slug with URL encoding (e.g. doña-paz) -> 301 to canonical dona-paz
   const enc = encodeURIComponent('doña-paz');
   const encRes = await wreckMod.onRequestGet({
     params: { slug: enc },
     env: mockEnv,
     request: new Request(`https://wreckship.me/wreck/${enc}/`),
   });
-  check('URL-encoded unicode alias (doña-paz)', encRes.status === 200, `status ${encRes.status}`);
+  check('URL-encoded unicode alias (doña-paz) -> 301', encRes.status === 301 && encRes.headers.get('location') === 'https://www.wreckship.me/wreck/dona-paz/', `status ${encRes.status}`);
 
   // API with .csv (should still return GeoJSON — csv/kml/gpx not implemented, JSON is the wire format)
   const csvRes = await apiMod.onRequestGet({

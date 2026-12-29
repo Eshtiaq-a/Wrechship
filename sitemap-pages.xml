@@ -1,146 +1,146 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://wrechship.pages.dev/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <loc>https://www.wreckship.me/</loc>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://wrechship.pages.dev/globe/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <loc>https://www.wreckship.me/globe/</loc>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://wrechship.pages.dev/wrecks/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <loc>https://www.wreckship.me/wrecks/</loc>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://wrechship.pages.dev/explore/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <loc>https://www.wreckship.me/explore/</loc>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://wrechship.pages.dev/api/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <loc>https://www.wreckship.me/api/</loc>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://wrechship.pages.dev/about/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <loc>https://www.wreckship.me/about/</loc>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://wrechship.pages.dev/near-me/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <loc>https://www.wreckship.me/near-me/</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://wrechship.pages.dev/compare/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <loc>https://www.wreckship.me/compare/</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://wrechship.pages.dev/attribution/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <loc>https://www.wreckship.me/attribution/</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://wrechship.pages.dev/contact/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <loc>https://www.wreckship.me/contact/</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://wrechship.pages.dev/contribute/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <loc>https://www.wreckship.me/contribute/</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://wrechship.pages.dev/cookies/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <loc>https://www.wreckship.me/cookies/</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://wrechship.pages.dev/embeds/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <loc>https://www.wreckship.me/embeds/</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://wrechship.pages.dev/newsletter/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <loc>https://www.wreckship.me/newsletter/</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://wrechship.pages.dev/privacy/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <loc>https://www.wreckship.me/privacy/</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://wrechship.pages.dev/explore/cargo-merchant/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <loc>https://www.wreckship.me/explore/cargo-merchant/</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://wrechship.pages.dev/explore/environmental/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <loc>https://www.wreckship.me/explore/environmental/</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://wrechship.pages.dev/explore/military/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <loc>https://www.wreckship.me/explore/military/</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://wrechship.pages.dev/explore/modern-disasters/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <loc>https://www.wreckship.me/explore/modern-disasters/</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://wrechship.pages.dev/explore/passenger-ferry/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <loc>https://www.wreckship.me/explore/passenger-ferry/</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://wrechship.pages.dev/explore/submarine/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <loc>https://www.wreckship.me/explore/submarine/</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://wrechship.pages.dev/explore/titanic-era-liners/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <loc>https://www.wreckship.me/explore/titanic-era-liners/</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://wrechship.pages.dev/explore/world-war-i/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <loc>https://www.wreckship.me/explore/world-war-i/</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://wrechship.pages.dev/explore/world-war-ii/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <loc>https://www.wreckship.me/explore/world-war-ii/</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>

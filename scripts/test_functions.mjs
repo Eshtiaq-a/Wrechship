@@ -51,21 +51,23 @@ async function testWreckRenderer() {
   console.log(`   HTML length: ${titanicHtml.length}`);
   
   const checks = [
-    { name: 'Title tag', test: titanicHtml.includes('<title>RMS Titanic — Shipwreck Details | Wreckship</title>') },
-    { name: 'Canonical URL', test: titanicHtml.includes('<link rel="canonical" href="https://wrechship.pages.dev/wreck/titanic/">') },
-    { name: 'Schema.org JSON-LD', test: titanicHtml.includes('"@type": "Event"') && titanicHtml.includes('"name": "RMS Titanic"') },
+    { name: 'Title tag', test: titanicHtml.includes('<title>RMS Titanic (1912) — Shipwreck Location, Casualties &amp; History | Wreckship</title>') },
+    { name: 'Canonical URL', test: titanicHtml.includes('<link rel="canonical" href="https://www.wreckship.me/wreck/titanic/">') },
+    { name: 'Schema.org Event JSON-LD', test: titanicHtml.includes('"@type": "Event"') && titanicHtml.includes('"name": "RMS Titanic"') },
+    { name: 'Schema.org BreadcrumbList JSON-LD', test: titanicHtml.includes('"@type": "BreadcrumbList"') },
     { name: 'GeoCoordinates', test: titanicHtml.includes('"@type": "GeoCoordinates"') && titanicHtml.includes('"latitude": 41.7255') && titanicHtml.includes('"longitude": -49.9469') },
     { name: 'OG tags', test: titanicHtml.includes('og:title') && titanicHtml.includes('og:description') && titanicHtml.includes('og:image') },
     { name: 'Twitter cards', test: titanicHtml.includes('twitter:card') && titanicHtml.includes('twitter:title') },
     { name: 'Wreck hero section', test: titanicHtml.includes('wreck-hero') && titanicHtml.includes('RMS Titanic') },
+    { name: 'Visible breadcrumbs', test: titanicHtml.includes('aria-label="Breadcrumb"') },
     { name: 'Key details section', test: titanicHtml.includes('Incident details') && titanicHtml.includes('Lives lost') },
     { name: 'Primary source link', test: titanicHtml.includes('Primary source') },
-    { name: 'Own page link', test: titanicHtml.includes('This wreck on Wreckship') },
+    { name: 'Own page link', test: titanicHtml.includes('This wreck on Wreckship') && titanicHtml.includes('www.wreckship.me/wreck/titanic/') },
     { name: 'Sources section', test: titanicHtml.includes('Sources &amp; references') },
-    { name: 'News section', test: titanicHtml.includes('Latest news &amp; updates') },
+    { name: 'No fabricated news or bogus Wikidata', test: !titanicHtml.includes('Latest news &amp; updates') && !titanicHtml.includes('Special:EntityData/') },
     { name: 'Export buttons', test: titanicHtml.includes('/api/wreck/titanic.json') && titanicHtml.includes('/api/wreck/titanic.csv') },
     { name: 'Share buttons', test: titanicHtml.includes('Twitter') && titanicHtml.includes('Facebook') && titanicHtml.includes('LinkedIn') },
-    { name: 'Footer', test: titanicHtml.includes('Wreckship') && titanicHtml.includes('Explore 5,566 wrecks') },
+    { name: 'Footer', test: titanicHtml.includes('Wreckship') && titanicHtml.includes('Explore 20,930 wrecks') },
     { name: 'CSS variables', test: titanicHtml.includes('--wreck-color:') && titanicHtml.includes('--wreck-color-rgb:') },
     { name: 'Stylesheet links', test: titanicHtml.includes('/assets/assets/system.css') && titanicHtml.includes('/assets/assets/layout/layout.css') },
     { name: 'Cache-Control header', test: titanicRes.headers.get('cache-control')?.includes('s-maxage=86400') },
@@ -160,7 +162,7 @@ async function testApiEndpoint() {
     { name: 'Casualties property', test: apiData.properties.casualties === 1500 },
     { name: 'CORS header *', test: apiRes.headers.get('access-control-allow-origin') === '*' },
     { name: 'Content-Type geo+json', test: apiRes.headers.get('content-type')?.includes('geo+json') },
-    { name: 'Canonical URL in properties', test: apiData.properties.canonicalUrl === 'https://wrechship.pages.dev/wreck/titanic/' },
+    { name: 'Canonical URL in properties', test: apiData.properties.canonicalUrl === 'https://www.wreckship.me/wreck/titanic/' },
   ];
   
   let passed = 0;

@@ -48,16 +48,12 @@ const isSafeHttpUrl = (u) => {
   catch { return false; }
 };
 
-// P8: derive the site base origin from the request URL; non-https origins
-// (e.g. local harness http origins) fall back to the production origin so
-// canonical URLs, og:url and social images stay correct in every environment.
-function siteBaseUrl(requestUrl) {
-  try {
-    const o = new URL(requestUrl).origin;
-    return o.startsWith('https://') ? o : 'https://wrechship.pages.dev';
-  } catch {
-    return 'https://wrechship.pages.dev';
-  }
+// Canonical production origin — always emit https://www.wreckship.me so preview
+// or pages.dev requests never leak staging canonicals into search indexes.
+const CANONICAL_BASE = 'https://www.wreckship.me';
+
+function siteBaseUrl() {
+  return CANONICAL_BASE;
 }
 
 function slugify(text) {
@@ -116,156 +112,144 @@ function hexToRgb(hex) {
   return `${r}, ${g}, ${b}`;
 }
 
+function parseIsoDate(dateStr) {
+  if (!dateStr) return null;
+  const s = String(dateStr).trim();
+  if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+  const y = parseYear(s);
+  return y ? String(y) : null;
+}
+
+function categoryHubSlug(cls) {
+  const valid = new Set(['military', 'ferry', 'submarine', 'cargo', 'enviro', 'other']);
+  return valid.has(cls) ? cls : null;
+}
+
 function generateSchemaOrg(wreck, slug, categoryColor, base) {
   const name = wreck.name;
-  const desc = wreck.desc || 'No detailed description available for this wreck.';
-  const year = parseYear(wreck.date) || 'Unknown';
-  const lat = wreck.lat;
-  const lon = wreck.lon;
-  const sea = wreck.sea || 'Unknown location';
+  const desc = wreck.desc || `Historical shipwreck record for ${name} in the Wreckship maritime database.`;
+  const isoDate = parseIsoDate(wreck.date);
+  const lat = Number(wreck.lat);
+  const lon = Number(wreck.lon);
+  const hasGeo = Number.isFinite(lat) && Number.isFinite(lon);
+  const sea = wreck.sea || 'Maritime location';
   const imageUrl = `${base}/assets/social/wrecks/${slug}.png`;
+  const canonicalUrl = `${base}/wreck/${slug}/`;
+  const cls = wreck.cls || 'other';
+  const categoryLabel = getCategoryLabel(cls);
+  const catSlug = categoryHubSlug(cls);
+
+  const srcArr = Array.isArray(wreck.src) ? wreck.src : (wreck.src ? [wreck.src] : []);
+  const verifiedSources = srcArr.filter((u) => typeof u === 'string' && isSafeHttpUrl(u));
+
+  const place = {
+    '@type': 'Place',
+    name: sea,
+  };
+  if (hasGeo) {
+    place.geo = {
+      '@type': 'GeoCoordinates',
+      latitude: lat,
+      longitude: lon,
+    };
+  }
+
+  const eventNode = {
+    '@type': 'Event',
+    '@id': `${canonicalUrl}#event`,
+    name,
+    description: desc,
+    location: place,
+    url: canonicalUrl,
+    image: imageUrl,
+    additionalType: 'https://schema.org/Event',
+  };
+  if (isoDate) {
+    eventNode.startDate = isoDate;
+  }
+  if (verifiedSources.length > 0) {
+    eventNode.sameAs = verifiedSources;
+  }
+
+  const breadcrumbItems = [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: `${base}/` },
+    { '@type': 'ListItem', position: 2, name: 'Notable Wrecks', item: `${base}/wrecks/` },
+  ];
+  if (catSlug) {
+    breadcrumbItems.push({
+      '@type': 'ListItem',
+      position: 3,
+      name: `${categoryLabel} Shipwrecks`,
+      item: `${base}/category/${catSlug}/`,
+    });
+  }
+  breadcrumbItems.push({
+    '@type': 'ListItem',
+    position: breadcrumbItems.length + 1,
+    name,
+    item: canonicalUrl,
+  });
 
   return {
     '@context': 'https://schema.org',
-    '@type': 'Event',
-    name,
-    description: desc,
-    startDate: `${year}-01-01`,
-    location: {
-      '@type': 'Place',
-      name: sea,
-      geo: {
-        '@type': 'GeoCoordinates',
-        latitude: lat,
-        longitude: lon,
+    '@graph': [
+      eventNode,
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${canonicalUrl}#breadcrumb`,
+        itemListElement: breadcrumbItems,
       },
-    },
-    url: `${base}/wreck/${slug}/`,
-    image: imageUrl,
-    additionalType: 'MaritimeDisaster',
+    ],
   };
 }
 
-async function findExternalLinks(wreck) {
+function findExternalLinks(wreck) {
   const links = [];
+  const seen = new Set();
   const src = wreck.src || [];
   const srcArr = Array.isArray(src) ? src : [src];
 
-  for (const url of srcArr) {
-    if (typeof url === 'string' && isSafeHttpUrl(url)) {
-      links.push({
-        url,
-        title: 'Source',
-        domain: url.split('/')[2] || url,
-      });
+  for (const rawUrl of srcArr) {
+    if (typeof rawUrl === 'string' && isSafeHttpUrl(rawUrl) && !seen.has(rawUrl)) {
+      seen.add(rawUrl);
+      let domain = rawUrl;
+      try { domain = new URL(rawUrl).hostname; } catch {}
+      const title = domain.includes('wikipedia.org')
+        ? 'Wikipedia'
+        : domain.includes('wikidata.org')
+          ? 'Wikidata'
+          : domain.includes('emodnet')
+            ? 'EMODnet'
+            : 'Historical Source';
+      links.push({ url: rawUrl, title, domain });
     }
   }
-
-  const name = wreck.name;
-  if (name && !links.some(l => l.url.includes('wikipedia'))) {
-    const wikiUrl = `https://en.wikipedia.org/wiki/${name.replace(/ /g, '_').replace(/"/g, '%22')}`;
-    links.push({
-      url: wikiUrl,
-      title: 'Wikipedia',
-      domain: 'en.wikipedia.org',
-    });
-  }
-
-  // Wikidata EntityData hash id — Web Crypto SHA-256, first 8 hex chars (Workers-compatible)
-  const hash = await hashName(name);
-  links.push({
-    url: `https://www.wikidata.org/wiki/Special:EntityData/${hash}`,
-    title: 'Wikidata',
-    domain: 'www.wikidata.org',
-  });
 
   return links;
 }
 
 function getPrimaryWebsite(wreck) {
-  const src = wreck.src || [];
-  const srcArr = Array.isArray(src) ? src : [src];
-
-  for (const url of srcArr) {
-    if (typeof url === 'string' && isSafeHttpUrl(url)) {
-      const domain = url.split('/')[2] || url;
-      return {
-        url,
-        title: 'Primary Source',
-        domain,
-        type: 'primary',
-      };
-    }
-  }
-
-  const name = wreck.name;
-  if (name) {
-    const wikiUrl = `https://en.wikipedia.org/wiki/${name.replace(/ /g, '_').replace(/"/g, '%22')}`;
-    return {
-      url: wikiUrl,
-      title: 'Wikipedia',
-      domain: 'en.wikipedia.org',
-      type: 'wiki',
-    };
+  const links = findExternalLinks(wreck);
+  if (links.length > 0) {
+    return { ...links[0], type: 'primary' };
   }
   return null;
 }
 
-function generateNewsSection(wreck) {
-  const name = wreck.name;
-  const year = parseYear(wreck.date);
-  const cls = wreck.cls;
-  const sea = wreck.sea;
-
-  const newsItems = [];
-
-  if (year && year > 1950) {
-    newsItems.push({
-      title: `New Survey Data for ${name}`,
-      summary: `Recent sonar surveys have provided updated depth measurements and structural analysis of the ${name} wreck site.`,
-      date: '2024',
-      type: 'survey',
-    });
-  }
-
-  const categoryNews = {
-    ferry: `Maritime Safety Lessons from ${name}`,
-    military: `Naval History: The Legacy of ${name}`,
-    cargo: `Commercial Shipping Impact: ${name}`,
-    submarine: `Submarine Warfare: ${name}`,
-    enviro: `Environmental Impact Assessment: ${name}`,
-    submersible: `Deep-Sea Exploration: ${name}`,
-  };
-
-  if (cls in categoryNews) {
-    newsItems.push({
-      title: categoryNews[cls],
-      summary: `New research examines the broader implications of the ${name} disaster on maritime regulations and safety protocols.`,
-      date: '2024',
-      type: 'research',
-    });
-  }
-
-  if (sea) {
-    const region = sea.split(',')[0];
-    newsItems.push({
-      title: `${region} Maritime Heritage Updates`,
-      summary: `Ongoing preservation efforts and new interpretive exhibits for wrecks in the ${region} region.`,
-      date: '2023-2024',
-      type: 'heritage',
-    });
-  }
-
-  return newsItems;
-}
-
 function generateSourcesHtml(sources, wreckName) {
+  if (!sources || sources.length === 0) {
+    return `
+        <article class="card card--row card--open span-12">
+          <h3>Catalogue Attribution</h3>
+          <p>This record is compiled from Wreckship's historical maritime incident catalogue. See <a href="/attribution/">data sources &amp; attribution</a> or <a href="/contribute/">submit a primary reference</a>.</p>
+        </article>`;
+  }
   let html = '';
   for (const source of sources) {
     html += `
         <article class="card card--row card--open span-6">
           <h3>${escHtml(source.title)}</h3>
-          <p>Primary historical account with complete incident details, vessel specifications, and historical context.</p>
+          <p>Verified external reference for ${escHtml(wreckName)} (${escHtml(source.domain)}).</p>
           <div class="panel">
             <a href="${escAttr(source.url)}" target="_blank" rel="noopener noreferrer" class="source-link" data-track-event="click_source_link" data-attributes='${escJsonAttr({ source: source.domain, wreck: wreckName })}'>
               <div class="ui ui-panel ui-win" data-ui="window" style="height: 100%;">
@@ -275,40 +259,12 @@ function generateSourcesHtml(sources, wreckName) {
                 </div>
                 <div class="ui-win__body">
                   <div class="ui-win__main">
-                    <p style="color: var(--p-muted); font-size: 14px;">Click to open full source with complete incident details, vessel specifications, and historical context.</p>
+                    <p style="color: var(--p-muted); font-size: 14px;">Open external source for historical details and archival citations.</p>
                   </div>
                 </div>
               </div>
             </a>
           </div>
-        </article>`;
-  }
-  return html;
-}
-
-function generateNewsHtml(newsItems, wreckName, wreckColor) {
-  const badgeColors = {
-    survey: 'var(--wreck-color)',
-    research: '#a78bfa',
-    heritage: wreckColor,
-  };
-  const badgeTextColors = {
-    survey: 'var(--p-accent-ink)',
-    research: 'var(--p-accent-ink)',
-    heritage: '#000',
-  };
-
-  let html = '';
-  for (const item of newsItems) {
-    const badgeBg = badgeColors[item.type] || 'var(--wreck-color)';
-    const badgeColor = badgeTextColors[item.type] || 'var(--p-accent-ink)';
-    html += `
-        <article class="card card--row card--open span-4 news-card" data-type="${item.type}">
-          <div class="news-badge" style="background: ${badgeBg}; color: ${badgeColor};">${item.type.charAt(0).toUpperCase() + item.type.slice(1)}</div>
-          <time class="news-date" datetime="${item.date}">${item.date}</time>
-          <h3 class="news-title">${escHtml(item.title)}</h3>
-          <p class="news-summary">${escHtml(item.summary)}</p>
-          <a href="#" class="news-link" data-track-event="click_news_link" data-attributes='${escJsonAttr({ news_type: item.type, wreck: wreckName })}'>Read more <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12l6-6 6 6"/></svg></a>
         </article>`;
   }
   return html;
@@ -373,12 +329,21 @@ export async function onRequestGet({ params, env, request }) {
 
   const index = await indexRes.json();
   
-  // Check aliases first
-  let lookupSlug = slug;
-  if (index.aliases && index.aliases[slug]) {
-    lookupSlug = index.aliases[slug];
+  // WS3: Permanent 301 redirect for verified alias slugs (never serve 200 duplicates)
+  if (index.aliases && index.aliases[slug] && index.aliases[slug] !== slug) {
+    const canonicalSlug = index.aliases[slug];
+    return new Response(null, {
+      status: 301,
+      headers: {
+        location: `${CANONICAL_BASE}/wreck/${canonicalSlug}/`,
+        'cache-control': 'public, max-age=86400',
+        'x-rendered-by': 'wreckship-function',
+        ...securityHeaders(),
+      },
+    });
   }
-  
+
+  const lookupSlug = slug;
   const lookup = index.slugs[lookupSlug];
 
   if (!lookup) {
@@ -493,25 +458,47 @@ async function renderWreckPage(wreck, slug, requestUrl) {
     unknown: '❓ Location uncertain',
   }[precision.toLowerCase()] || precision;
 
-  // External links
-  const sources = await findExternalLinks(wreck);
+  // External links (verified sources only — no fabricated URLs)
+  const sources = findExternalLinks(wreck);
   const primaryWebsite = getPrimaryWebsite(wreck);
-  const newsItems = generateNewsSection(wreck);
   const imageUrl = getWreckImageUrl(wreck, base);
   const imagePath = getWreckImagePath(wreck);
 
   const canonicalUrl = `${base}/wreck/${slug}/`;
-  const description = `Explore the ${name} shipwreck (${year}). Details: ${deathsDisplay} casualties, location: ${coordsDisplay}, ${sea}. Interactive map, sources, news, and data exports.`;
+  const parsedYear = parseYear(date);
+  const isoDate = parseIsoDate(date);
+  const catSlug = categoryHubSlug(cls);
+
+  const pageTitle = parsedYear
+    ? `${name} (${parsedYear}) — Shipwreck Location, Casualties & History | Wreckship`
+    : `${name} — Shipwreck Location, Coordinates & History | Wreckship`;
+
+  const deathClause = (deaths !== null && deaths !== undefined && String(deaths).trim() !== '')
+    ? `${deathsDisplay} recorded casualties, `
+    : '';
+  const description = `${name} shipwreck${parsedYear ? ` (${parsedYear})` : ''} in ${sea}: ${deathClause}coordinates ${coordsDisplay}, historical summary, sources, and 3D map on Wreckship.`;
   const schema = generateSchemaOrg(wreck, slug, categoryColor, base);
 
   // Build sources HTML
   const sourcesHtml = generateSourcesHtml(sources, name);
 
-  // Build news HTML
-  const newsHtml = generateNewsHtml(newsItems, name, categoryColor);
-
   // Build related wrecks HTML
   const relatedHtml = generateRelatedHtml(wreck.rel);
+
+  const publishedMetaTag = isoDate && /^\d{4}-\d{2}-\d{2}$/.test(isoDate)
+    ? `<meta property="article:published_time" content="${isoDate}T00:00:00Z">\n`
+    : (parsedYear ? `<meta property="article:published_time" content="${parsedYear}-01-01T00:00:00Z">\n` : '');
+
+  const breadcrumbNavHtml = `
+    <nav class="breadcrumbs" aria-label="Breadcrumb" style="margin-bottom: 16px; font-size: 14px; color: var(--p-muted);">
+      <ol style="display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0;">
+        <li><a href="/">Home</a> <span aria-hidden="true">/</span></li>
+        <li><a href="/wrecks/">Notable Wrecks</a> <span aria-hidden="true">/</span></li>
+        ${catSlug ? `<li><a href="/category/${catSlug}/">${escHtml(categoryLabel)}</a> <span aria-hidden="true">/</span></li>` : ''}
+        ${parsedYear ? `<li><a href="/year/${parsedYear}/">${parsedYear}</a> <span aria-hidden="true">/</span></li>` : ''}
+        <li aria-current="page" style="color: var(--p-ink);">${escHtml(name)}</li>
+      </ol>
+    </nav>`;
 
   // Primary source section
   let primarySourceHtml = '';
@@ -574,7 +561,7 @@ async function renderWreckPage(wreck, slug, requestUrl) {
               </div>
               <div class="website-info">
                 <span class="website-title">Wreckship — ${escHtml(name)} Detail Page</span>
-                <span class="website-domain">wrechship.pages.dev/wreck/${slug}/</span>
+                <span class="website-domain">www.wreckship.me/wreck/${slug}/</span>
               </div>
               <span class="website-external" aria-hidden="true">
                 <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
@@ -605,25 +592,22 @@ page-kind: wreck-detail
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>${escHtml(name)} — Shipwreck Details | Wreckship</title>
+<title>${escHtml(pageTitle)}</title>
 <meta name="description" content="${escAttr(description)}">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Wreckship">
 <meta property="og:locale" content="en_US">
 <meta property="og:url" content="${canonicalUrl}">
-<meta property="og:title" content="${escAttr(name)} — Shipwreck Details | Wreckship">
+<meta property="og:title" content="${escAttr(pageTitle)}">
 <meta property="og:description" content="${escAttr(description)}">
 <meta property="og:image" content="${imageUrl}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="${escAttr(name)} shipwreck location and details">
-<meta property="article:published_time" content="${year}-01-01T00:00:00Z">
-<meta property="article:modified_time" content="2026-12-17T00:00:00Z">
-<meta property="article:section" content="Maritime Disasters">
+${publishedMetaTag}<meta property="article:section" content="Maritime Disasters">
 <meta property="article:tag" content="${categoryLabel}">
-<meta property="article:tag" content="${year}">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="${escAttr(name)} — Shipwreck Details">
+${parsedYear ? `<meta property="article:tag" content="${parsedYear}">\n` : ''}<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${escAttr(pageTitle)}">
 <meta name="twitter:description" content="${escAttr(description)}">
 <meta name="twitter:image" content="${imageUrl}">
 <meta name="twitter:image:alt" content="${escAttr(name)} shipwreck">
@@ -756,7 +740,8 @@ ${schemaJson}
     <div class="wrap">
       <div class="wreck-hero__content">
         <div class="wreck-hero__c">
-          <a class="pill" href="/#proof"><span>5,566 wrecks documented</span><span class="muted">1742–2024</span></a>
+          ${breadcrumbNavHtml}
+          <a class="pill" href="/#proof"><span>20,930 wrecks documented</span><span class="muted">1742–2024</span></a>
           <h1 id="wreck-h" aria-label="${escAttr(name)} — Shipwreck Details"><span class="ly-mark" aria-hidden="true" style="--mark-color: var(--wreck-color);"></span> ${escHtml(name)}</h1>
           <p class="wreck-hero__lead" style="color: var(--p-ink);">${escHtml(desc)}</p>
           <div class="btn-row" style="margin-top: 24px;">
@@ -819,18 +804,6 @@ ${ownPageHtml}
       </div>
       <div class="grid">
 ${sourcesHtml}
-      </div>
-    </div>
-  </section>
-
-  <!-- NEWS & UPDATES with peek-list moment -->
-  <section class="section" id="news" aria-labelledby="news-h" data-moment="peek-list" data-moment-opts='{"stagger": 80}'>
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="news-h">Latest news &amp; updates</h2>
-      </div>
-      <div class="grid">
-${newsHtml}
       </div>
     </div>
   </section>
@@ -922,7 +895,7 @@ ${relatedHtml}
 <footer class="footer footer--dark footer-columns ground-inverse" aria-labelledby="close-h" style="--h: 2;">
   <div class="wrap">
     <div class="closing__cta close--word">
-      <div class="section-head"><h2 id="close-h">Explore 5,566 wrecks on the globe</h2></div>
+      <div class="section-head"><h2 id="close-h">Explore 20,930 wrecks on the globe</h2></div>
       <a class="btn btn--primary btn--xl btn--wide" href="/globe/?wreck=${slug}">Explore globe<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
     </div>
     <div class="closing__links">

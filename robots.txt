@@ -1,25 +1,34 @@
+# Wreckship robots.txt — Production (https://www.wreckship.me)
+# Public maritime-history pages, hubs, and /api/ documentation are crawlable.
+
 User-agent: *
 Allow: /
+Allow: /api/$
 Allow: /googled1ce53816b48a1c1.html
-
-Sitemap: https://wrechship.pages.dev/sitemap.xml
-
-# ✅ SCOUTING: Optimization from AGY Framework (100x Growth Strategy)
-# Added sitemaps for crawling traced wreck pages directly
-Sitemap: https://wrechship.pages.dev/sitemap-yearly.xml
-Sitemap: https://wrechship.pages.dev/sitemap-category.xml
-
-# Respectful crawling for rapid indexation
-Crawl-delay: 1
-
-# Admin and API areas should be restricted
 Disallow: /admin/
-Disallow: /api/
-Disallow: /data/
+Disallow: /data/incoming/
+Disallow: /data/quality/
+Disallow: /data/enrichments/
+Disallow: /tests.html
+Disallow: /validate_data.html
 
-# ✅ 100x Growth Strategy: Allow wreck variants on Rise and general browse
-Allow: /wreck/
-Allow: /wrecks/
+# Search and AI-answer crawlers explicitly allowed on public content
+User-agent: Googlebot
+Allow: /
 
-# Allow analytics script indexing
-Allow: /assets/analytics.js
+User-agent: Bingbot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+Sitemap: https://www.wreckship.me/sitemap.xml

@@ -21,15 +21,16 @@ fs.mkdirSync(path.join(OUT_DIR, 'wreck'), { recursive: true });
 fs.mkdirSync(path.join(OUT_DIR, 'assets'), { recursive: true });
 fs.mkdirSync(path.join(OUT_DIR, 'data'), { recursive: true });
 
-// Helper to copy files
-function copyDir(src, dest) {
+// Helper to copy files with optional directory exclusions
+function copyDir(src, dest, excludeDirs = new Set()) {
   if (!fs.existsSync(src)) return;
   fs.mkdirSync(dest, { recursive: true });
   for (const entry of fs.readdirSync(src, { withFileTypes: true })) {
+    if (entry.isDirectory() && excludeDirs.has(entry.name)) continue;
     const srcPath = path.join(src, entry.name);
     const destPath = path.join(dest, entry.name);
     if (entry.isDirectory()) {
-      copyDir(srcPath, destPath);
+      copyDir(srcPath, destPath, excludeDirs);
     } else {
       fs.copyFileSync(srcPath, destPath);
     }
@@ -38,7 +39,8 @@ function copyDir(src, dest) {
 
 // Copy static assets preserving exact repo paths (/assets/assets/..., /assets/icons/..., etc.)
 copyDir(path.join(ROOT, 'assets'), path.join(OUT_DIR, 'assets'));
-copyDir(path.join(ROOT, 'data'), path.join(OUT_DIR, 'data'));
+// Exclude internal pipeline/quality artifacts (e.g., 22 MiB quality/records.json) from deployed dist/
+copyDir(path.join(ROOT, 'data'), path.join(OUT_DIR, 'data'), new Set(['quality', 'enrichments', 'incoming']));
 copyDir(path.join(ROOT, 'photos'), path.join(OUT_DIR, 'photos'));
 copyDir(path.join(ROOT, 'globe', 'features'), path.join(OUT_DIR, 'globe', 'features'));
 
@@ -51,14 +53,19 @@ const rootFiles = [
   'contact.html',
   'cookies.html',
   'privacy.html',
+  'googled1ce53816b48a1c1.html',
   'worker.js',
   'emodnet_data.js',
   'cookie-consent.js',
   'analytics.js',
   'favicon.png',
+  'pages.css',
   '_headers',
+  '_redirects',
   'netlify.toml',
   'sitemap.xml',
+  'sitemap-pages.xml',
+  'sitemap-wrecks.xml',
   'sitemap-category.xml',
   'sitemap-yearly.xml',
   'robots.txt',

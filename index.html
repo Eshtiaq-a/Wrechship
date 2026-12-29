@@ -10,16 +10,72 @@ moments: cursor-spotlight (hero), counter-rolls (proof)
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Wreckship: Maritime disaster data for researchers &amp; developers</title>
-<meta name="description" content="Interactive 3D globe mapping 22,950+ shipwrecks and maritime incidents (1742–2024). Search, API, and data exports for researchers, developers, and institutions.">
+<title>Wreckship — Global Shipwreck Database &amp; Interactive 3D Map</title>
+<meta name="description" content="Explore 20,930 documented shipwrecks and maritime disasters (1742–2024) on an interactive 3D globe. Search by vessel, year, or category, inspect coordinates and sources.">
+<meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Wreckship: Maritime disaster data for researchers &amp; developers">
-<meta property="og:description" content="Interactive 3D globe mapping 22,950+ shipwrecks and maritime incidents. Search, API, exports.">
+<meta property="og:site_name" content="Wreckship">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://www.wreckship.me/">
+<meta property="og:title" content="Wreckship — Global Shipwreck Database &amp; Interactive 3D Map">
+<meta property="og:description" content="Explore 20,930 documented shipwrecks and maritime disasters (1742–2024) on an interactive 3D globe with coordinates, primary sources, and GeoJSON/CSV exports.">
 <meta property="og:image" content="https://www.wreckship.me/assets/social/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Wreckship interactive 3D shipwreck globe and maritime history database">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Wreckship — Global Shipwreck Database &amp; Interactive 3D Map">
+<meta name="twitter:description" content="Explore 20,930 documented shipwrecks and maritime disasters on an interactive 3D globe with coordinates, primary sources, and data exports.">
+<meta name="twitter:image" content="https://www.wreckship.me/assets/social/og-default.png">
+<meta name="twitter:image:alt" content="Wreckship interactive 3D shipwreck globe">
 <link rel="icon" href="/assets/icons/mark-initial.svg" type="image/svg+xml">
 <meta name="theme-color" content="#0a0d14">
 <link rel="canonical" href="https://www.wreckship.me/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.wreckship.me/#org",
+      "name": "Wreckship",
+      "url": "https://www.wreckship.me/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://www.wreckship.me/assets/social/og-default.png",
+        "width": 1200,
+        "height": 630
+      },
+      "sameAs": [
+        "https://github.com/Eshtiaq-a/Wrechship"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.wreckship.me/#site",
+      "name": "Wreckship",
+      "url": "https://www.wreckship.me/",
+      "description": "Independent maritime history database and interactive 3D globe documenting 20,930 shipwrecks and maritime incidents worldwide.",
+      "publisher": {
+        "@id": "https://www.wreckship.me/#org"
+      }
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://www.wreckship.me/#app",
+      "name": "Wreckship Interactive 3D Shipwreck Globe",
+      "url": "https://www.wreckship.me/globe/",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Any",
+      "isAccessibleForFree": true,
+      "publisher": {
+        "@id": "https://www.wreckship.me/#org"
+      },
+      "description": "Interactive 3D WebGL globe mapping 20,930 documented shipwrecks and maritime disasters with coordinates, casualties, vessel categories, and GeoJSON/CSV/KML/GPX exports."
+    }
+  ]
+}
+</script>
 <script>
   (function () {
     var p = new URLSearchParams(window.location.search);
@@ -148,9 +204,9 @@ moments: cursor-spotlight (hero), counter-rolls (proof)
   <section class="hero hero--centred" data-enter aria-labelledby="hero-h" data-moment="cursor-spotlight" data-moment-opts='{"radius": 0.4}'>
     <div class="wrap"><div class="hero-text">
       <div class="hero__c">
-        <a class="pill" href="#proof"><span>22,950 wrecks documented</span><span class="muted">1742–2024</span></a>
-        <h1 id="hero-h" aria-label="Wreckship: Maritime disaster data for researchers &amp; developers"><span class="ly-mark" aria-hidden="true"></span> Wreckship: Maritime disaster data for researchers &amp; developers</h1>
-        <p class="hero__lead" style="color: var(--p-ink);">An interactive 3D globe mapping every major shipwreck and maritime incident. Search by vessel, year, or category. Export JSON, CSV, KML, GPX. Build on our API.</p>
+        <a class="pill" href="#proof"><span>20,930 wrecks documented</span><span class="muted">1742–2024</span></a>
+        <h1 id="hero-h" aria-label="Wreckship: Global Shipwreck Database &amp; Interactive 3D Map"><span class="ly-mark" aria-hidden="true"></span> Wreckship: Global Shipwreck Database &amp; 3D Map</h1>
+        <p class="hero__lead" style="color: var(--p-ink);">An open maritime history archive mapping 20,930 documented shipwrecks and maritime incidents on an interactive 3D globe. Search by vessel, year, or category, inspect verified coordinates and primary sources, or export GeoJSON, CSV, KML, and GPX.</p>
         <div class="btn-row"><a class="btn btn--primary" href="/globe/" data-explore-globe><svg class="explore-globe-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.8 9.2h18.4M2.8 14.8h18.4"/></svg><span>Explore globe</span></a></div>
       </div>
     </div></div>
@@ -167,7 +223,7 @@ moments: cursor-spotlight (hero), counter-rolls (proof)
           <!-- Card 1: Search & Explore -->
           <article class="card card--row card--open span-6">
             <h3>Search wrecks by name, year, or category</h3>
-            <p>Filter 22,950 incidents by vessel type, casualty count, or coordinates. The globe updates instantly. Every wreck page includes sources, news, and related incidents.</p>
+            <p>Filter 20,930 documented incidents by vessel type, casualty count, or coordinates. The globe updates instantly, and each wreck page includes coordinates, historical summaries, sources, and related incidents.</p>
             <div class="panel">
               <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:400px;--ax:max(24px, 50% - 200px);--ay:48px;--ay-sm:16px" data-ui-loop>
                 <div class="ui ui-panel ui-search" data-ui="search">
@@ -261,7 +317,7 @@ moments: cursor-spotlight (hero), counter-rolls (proof)
       </div>
       <div class="grid" data-moment="counter-rolls">
         <article class="card card--row card--open span-3">
-          <strong class="t-stat" data-m-count>5566</strong>
+          <strong class="t-stat" data-m-count>20930</strong>
           <p>Wrecks documented</p>
         </article>
         <article class="card card--row card--open span-3">
@@ -269,15 +325,36 @@ moments: cursor-spotlight (hero), counter-rolls (proof)
           <p>Years covered (1742–2024)</p>
         </article>
         <article class="card card--row card--open span-3">
-          <strong class="t-stat" data-m-count>40</strong>
+          <strong class="t-stat" data-m-count>6</strong>
           <p>Vessel categories</p>
         </article>
         <article class="card card--row card--open span-3">
-          <strong class="t-stat" data-m-count>12</strong>
-          <p>Export formats</p>
+          <strong class="t-stat" data-m-count>4</strong>
+          <p>Open export formats</p>
         </article>
       </div>
-      <p style="margin-top: 32px; text-align: center; color: var(--p-muted); font-size: 14px;">Data sourced from EMODnet, Wikipedia, Wikidata, and contributor submissions. Every wreck page cites primary sources. Open corrections via <a href="https://github.com/wreckship" style="color: var(--p-accent);">GitHub</a>.</p>
+      <p style="margin-top: 32px; text-align: center; color: var(--p-muted); font-size: 14px;">Data sourced from EMODnet, Wikipedia, Wikidata, and public maritime archives. Open corrections via <a href="https://github.com/Eshtiaq-a/Wrechship" style="color: var(--p-accent);">GitHub</a>.</p>
+      <nav aria-label="Browse shipwreck hubs" style="margin-top: 24px; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; font-size: 14px;">
+        <a href="/wrecks/" style="color: var(--p-accent);">Notable Shipwrecks</a>
+        <span aria-hidden="true" style="color: var(--p-muted);">&middot;</span>
+        <a href="/explore/" style="color: var(--p-accent);">Curated Collections</a>
+        <span aria-hidden="true" style="color: var(--p-muted);">&middot;</span>
+        <a href="/category/ferry/" style="color: var(--p-accent);">Passenger &amp; Ferry</a>
+        <span aria-hidden="true" style="color: var(--p-muted);">&middot;</span>
+        <a href="/category/military/" style="color: var(--p-accent);">Military</a>
+        <span aria-hidden="true" style="color: var(--p-muted);">&middot;</span>
+        <a href="/category/submarine/" style="color: var(--p-accent);">Submarines</a>
+        <span aria-hidden="true" style="color: var(--p-muted);">&middot;</span>
+        <a href="/category/cargo/" style="color: var(--p-accent);">Cargo &amp; Merchant</a>
+        <span aria-hidden="true" style="color: var(--p-muted);">&middot;</span>
+        <a href="/category/enviro/" style="color: var(--p-accent);">Environmental</a>
+        <span aria-hidden="true" style="color: var(--p-muted);">&middot;</span>
+        <a href="/year/1912/" style="color: var(--p-accent);">1912 Disasters</a>
+        <span aria-hidden="true" style="color: var(--p-muted);">&middot;</span>
+        <a href="/year/1945/" style="color: var(--p-accent);">1945 Disasters</a>
+        <span aria-hidden="true" style="color: var(--p-muted);">&middot;</span>
+        <a href="/api/" style="color: var(--p-accent);">API Docs</a>
+      </nav>
     </div>
   </section>
 
@@ -308,10 +385,10 @@ moments: cursor-spotlight (hero), counter-rolls (proof)
                   <div class="ui-win__main">
                     <div class="ui-win__cols" aria-hidden="true"><span>Metric</span><span>Value</span></div>
                     <ul class="ui-win__rows">
-                      <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">W</span><span class="ui-win__who">Wrecks</span><span class="ui-win__sub">22,950 documented</span><span class="ui-win__st">+</span><span class="ui-win__age"></span></li>
+                      <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">W</span><span class="ui-win__who">Wrecks</span><span class="ui-win__sub">20,930 documented</span><span class="ui-win__st">+</span><span class="ui-win__age"></span></li>
                       <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">Y</span><span class="ui-win__who">Years</span><span class="ui-win__sub">1742–2024</span><span class="ui-win__st">282</span><span class="ui-win__age"></span></li>
-                      <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">C</span><span class="ui-win__who">Categories</span><span class="ui-win__sub">40 vessel types</span><span class="ui-win__st">+</span><span class="ui-win__age"></span></li>
-                      <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">E</span><span class="ui-win__who">Exports</span><span class="ui-win__sub">12 formats</span><span class="ui-win__st">+</span><span class="ui-win__age"></span></li>
+                      <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">C</span><span class="ui-win__who">Categories</span><span class="ui-win__sub">6 primary vessel classes</span><span class="ui-win__st">6</span><span class="ui-win__age"></span></li>
+                      <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">E</span><span class="ui-win__who">Exports</span><span class="ui-win__sub">GeoJSON, CSV, KML, GPX</span><span class="ui-win__st">4</span><span class="ui-win__age"></span></li>
                       <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="5">A</span><span class="ui-win__who">API</span><span class="ui-win__sub">Sub-100ms latency</span><span class="ui-win__st is-done">99.7%</span><span class="ui-win__age"></span></li>
                       <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">G</span><span class="ui-win__who">Globe</span><span class="ui-win__sub">Three.js, WebGL</span><span class="ui-win__st is-on">Live</span><span class="ui-win__age"></span></li>
                     </ul>
@@ -329,7 +406,7 @@ moments: cursor-spotlight (hero), counter-rolls (proof)
 <footer class="footer footer--dark footer-columns ground-inverse" aria-labelledby="close-h" style="--h: 2;">
   <div class="wrap">
     <div class="closing__cta close--word">
-      <div class="section-head"><h2 id="close-h">Start exploring 22,950 wrecks</h2></div>
+      <div class="section-head"><h2 id="close-h">Start exploring 20,930 wrecks</h2></div>
       <a class="btn btn--primary btn--xl btn--wide" href="/globe/" data-explore-globe><svg class="explore-globe-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.8 9.2h18.4M2.8 14.8h18.4"/></svg><span>Explore globe</span><svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
     </div>
     <div class="closing__links">

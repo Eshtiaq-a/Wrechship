@@ -52,10 +52,48 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.wreckship.me/"},
-      {"@type": "ListItem", "position": 2, "name": "Notable wrecks", "item": "https://www.wreckship.me/wrecks/"}
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": "https://www.wreckship.me/wrecks/#page",
+        "url": "https://www.wreckship.me/wrecks/",
+        "name": "Notable Shipwrecks Directory",
+        "description": "Curated directory of 200 major historical shipwrecks and maritime disasters with dates, coordinates, casualties, and archival sources.",
+        "isPartOf": {"@id": "https://www.wreckship.me/#site"},
+        "mainEntity": {
+          "@type": "ItemList",
+          "numberOfItems": 200,
+          "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "MV Wilhelm Gustloff", "url": "https://www.wreckship.me/wreck/wilhelm-gustloff/"},
+            {"@type": "ListItem", "position": 2, "name": "Goya", "url": "https://www.wreckship.me/wreck/goya/"},
+            {"@type": "ListItem", "position": 3, "name": "Cap Arcona", "url": "https://www.wreckship.me/wreck/cap-arcona/"},
+            {"@type": "ListItem", "position": 4, "name": "SS General von Steuben", "url": "https://www.wreckship.me/wreck/general-von-steuben/"},
+            {"@type": "ListItem", "position": 5, "name": "MV Doña Paz", "url": "https://www.wreckship.me/wreck/dona-paz/"},
+            {"@type": "ListItem", "position": 6, "name": "RMS Lancastria", "url": "https://www.wreckship.me/wreck/lancastria/"},
+            {"@type": "ListItem", "position": 7, "name": "Junyo Maru", "url": "https://www.wreckship.me/wreck/junyo-maru/"},
+            {"@type": "ListItem", "position": 8, "name": "Toyama Maru", "url": "https://www.wreckship.me/wreck/toyama-maru/"},
+            {"@type": "ListItem", "position": 9, "name": "Armenia", "url": "https://www.wreckship.me/wreck/armenia/"},
+            {"@type": "ListItem", "position": 10, "name": "Yamato", "url": "https://www.wreckship.me/wreck/yamato/"},
+            {"@type": "ListItem", "position": 11, "name": "Bismarck", "url": "https://www.wreckship.me/wreck/bismarck/"},
+            {"@type": "ListItem", "position": 12, "name": "Tamatsu Maru", "url": "https://www.wreckship.me/wreck/tamatsu-maru/"},
+            {"@type": "ListItem", "position": 13, "name": "Oria", "url": "https://www.wreckship.me/wreck/oria/"},
+            {"@type": "ListItem", "position": 14, "name": "RMS Titanic", "url": "https://www.wreckship.me/wreck/titanic/"},
+            {"@type": "ListItem", "position": 15, "name": "RMS Lusitania", "url": "https://www.wreckship.me/wreck/lusitania/"},
+            {"@type": "ListItem", "position": 16, "name": "USS Arizona", "url": "https://www.wreckship.me/wreck/arizona/"},
+            {"@type": "ListItem", "position": 17, "name": "RMS Empress of Ireland", "url": "https://www.wreckship.me/wreck/empress-of-ireland/"},
+            {"@type": "ListItem", "position": 18, "name": "Mayasan Maru", "url": "https://www.wreckship.me/wreck/mayasan-maru/"},
+            {"@type": "ListItem", "position": 19, "name": "MS Estonia", "url": "https://www.wreckship.me/wreck/estonia/"},
+            {"@type": "ListItem", "position": 20, "name": "Nikkin Maru", "url": "https://www.wreckship.me/wreck/nikkin-maru/"}
+          ]
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.wreckship.me/"},
+          {"@type": "ListItem", "position": 2, "name": "Notable wrecks", "item": "https://www.wreckship.me/wrecks/"}
+        ]
+      }
     ]
   }
   </script>
@@ -92,7 +130,7 @@
       <h1>Notable shipwrecks</h1>
       <div class="subtitle">200 curated records with dedicated SEO pages</div>
       <p>These pages highlight major maritime disasters from the Wreckship catalogue. Open any record for facts and sources, or jump into the interactive 3D map.</p>
-      <p class="explore-callout">Prefer themes? Browse <a href="/explore/">Explore collections</a> by category, wartime period, or on-this-day matches.</p>
+      <p class="explore-callout">Prefer themes? Browse <a href="/explore/">Explore collections</a>, filter by vessel class (<a href="/category/ferry/">Passenger/Ferry</a>, <a href="/category/military/">Military</a>, <a href="/category/submarine/">Submarine</a>, <a href="/category/cargo/">Cargo</a>, <a href="/category/enviro/">Environmental</a>), or jump to key years (<a href="/year/1912/">1912</a>, <a href="/year/1915/">1915</a>, <a href="/year/1941/">1941</a>, <a href="/year/1945/">1945</a>, <a href="/year/1987/">1987</a>, <a href="/year/1994/">1994</a>).</p>
       <ol>
         <li><a href="/wreck/wilhelm-gustloff/">MV Wilhelm Gustloff</a> <span style="color:var(--text-dim)">— 1945-01-30</span></li>
         <li><a href="/wreck/goya/">Goya</a> <span style="color:var(--text-dim)">— 16 April 1945</span></li>

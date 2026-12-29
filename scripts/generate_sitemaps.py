@@ -47,10 +47,10 @@ DIST = ROOT / "dist"
 WRECK_DIR = ROOT / "wreck"
 
 # ---------------------------------------------------------------------------
-# Configuration — flip BASE_URL when the custom domain lands.
+# Configuration — canonical production host is always https://www.wreckship.me
 # ---------------------------------------------------------------------------
-BASE_URL = "https://wrechship.pages.dev"  # current live domain
-BUILD_DATE = date.today().isoformat()     # lastmod for every URL
+BASE_URL = "https://www.wreckship.me"
+BUILD_DATE = date.today().isoformat()
 CHUNK_SIZE = 45_000                       # split wreck sitemaps well under Google's 50K cap
 XML_NS = "http://www.sitemaps.org/schemas/sitemap/0.9"
 
@@ -157,11 +157,19 @@ def url(path: str) -> str:
     return escape(full)  # XML-escape &, <, >
 
 
-def url_entry(path: str, priority: str, changefreq: str, lastmod: str = BUILD_DATE) -> str:
+def file_lastmod(path_obj: Path | None) -> str | None:
+    """Return real ISO date from file mtime when available; otherwise None (omit lastmod)."""
+    if path_obj and path_obj.exists():
+        return date.fromtimestamp(path_obj.stat().st_mtime).isoformat()
+    return None
+
+
+def url_entry(path: str, priority: str, changefreq: str, lastmod: str | None = None) -> str:
+    lastmod_line = f"    <lastmod>{lastmod}</lastmod>\n" if lastmod else ""
     return (
         "  <url>\n"
         f"    <loc>{url(path)}</loc>\n"
-        f"    <lastmod>{lastmod}</lastmod>\n"
+        f"{lastmod_line}"
         f"    <changefreq>{changefreq}</changefreq>\n"
         f"    <priority>{priority}</priority>\n"
         "  </url>"
@@ -309,6 +317,42 @@ def collect_wrecks_from_index(index_path: Path, records: list[dict]) -> tuple[di
     return wrecks, stats, [], alias_collapsed
 
 
+def collect_deployed_static_wrecks(aliases: dict[str, str]) -> tuple[dict[str, str], dict, list[str], list[str]]:
+    """Inventory only actually deployed, indexable, non-alias static wreck pages."""
+    wrecks: dict[str, str] = {}
+    alias_collapsed: list[str] = []
+    skipped_noindex = 0
+    if not WRECK_DIR.is_dir():
+        return wrecks, {"records": 0, "skipped_nameless": 0, "slug_collisions": 0, "alias_collapsed": 0, "unique_wreck_urls": 0}, [], []
+
+    alias_set = set(aliases.keys())
+    for child in sorted(WRECK_DIR.iterdir()):
+        if not child.is_dir():
+            continue
+        html_file = child / "index.html"
+        if not html_file.exists():
+            continue
+        slug = child.name
+        if slug in alias_set:
+            alias_collapsed.append(slug)
+            continue
+        head = html_file.read_text(encoding="utf-8", errors="ignore")[:2048]
+        if re.search(r'name=["\']robots["\'][^>]+noindex', head, re.I):
+            skipped_noindex += 1
+            alias_collapsed.append(slug)
+            continue
+        wrecks[slug] = slug
+
+    stats = {
+        "records": len(wrecks) + len(alias_collapsed),
+        "skipped_nameless": skipped_noindex,
+        "slug_collisions": 0,
+        "alias_collapsed": len(alias_collapsed),
+        "unique_wreck_urls": len(wrecks),
+    }
+    return wrecks, stats, [], alias_collapsed
+
+
 # ---------------------------------------------------------------------------
 # Sitemap writers
 # ---------------------------------------------------------------------------
@@ -319,7 +363,10 @@ def write_wreck_sitemaps(wrecks: dict[str, str]) -> list[dict]:
     children = []
     for idx, chunk in enumerate(chunks, start=1):
         name = "sitemap-wrecks.xml" if len(chunks) == 1 else f"sitemap-wrecks-{idx}.xml"
-        entries = [url_entry(f"/wreck/{s}/", P_WRECK, "monthly") for s in chunk]
+        entries = [
+            url_entry(f"/wreck/{s}/", P_WRECK, "monthly", file_lastmod(WRECK_DIR / s / "index.html"))
+            for s in chunk
+        ]
         content = urlset_body(entries)
         (DIST / name).write_text(content, encoding="utf-8")
         children.append({"file": name, "urls": len(chunk)})
@@ -328,11 +375,17 @@ def write_wreck_sitemaps(wrecks: dict[str, str]) -> list[dict]:
 
 def write_hub_sitemaps(years: list[int], categories: list[str]) -> list[dict]:
     (DIST / "sitemap-yearly.xml").write_text(
-        urlset_body([url_entry(f"/year/{y}/", P_HUB, "monthly") for y in years]),
+        urlset_body([
+            url_entry(f"/year/{y}/", P_HUB, "monthly", file_lastmod(ROOT / "year" / str(y) / "index.html"))
+            for y in years
+        ]),
         encoding="utf-8",
     )
     (DIST / "sitemap-category.xml").write_text(
-        urlset_body([url_entry(f"/category/{c}/", P_HUB, "monthly") for c in categories]),
+        urlset_body([
+            url_entry(f"/category/{c}/", P_HUB, "monthly", file_lastmod(ROOT / "category" / c / "index.html"))
+            for c in categories
+        ]),
         encoding="utf-8",
     )
     return [
@@ -341,9 +394,23 @@ def write_hub_sitemaps(years: list[int], categories: list[str]) -> list[dict]:
     ]
 
 
+def _resolve_static_source(path: str) -> Path | None:
+    rel = path.lstrip("/")
+    if rel == "":
+        return ROOT / "index.html"
+    if (ROOT / rel / "index.html").exists():
+        return ROOT / rel / "index.html"
+    if (ROOT / f"{rel}.html").exists():
+        return ROOT / f"{rel}.html"
+    return None
+
+
 def write_pages_sitemap(pages: list[tuple[str, str, str, str]]) -> list[dict]:
     (DIST / "sitemap-pages.xml").write_text(
-        urlset_body([url_entry(p, pri, cf) for p, pri, cf, _ in pages]),
+        urlset_body([
+            url_entry(p, pri, cf, file_lastmod(_resolve_static_source(p)))
+            for p, pri, cf, _ in pages
+        ]),
         encoding="utf-8",
     )
     return [{"file": "sitemap-pages.xml", "urls": len(pages)}]
@@ -426,7 +493,7 @@ def verify(children: list[dict], wrecks: dict[str, str], stats: dict,
               f"{len(locs)} locs, {c['urls']} expected")
         total += len(locs)
     print(f"  TOTAL URLs: {total:,} across {len(children)} sitemap files")
-    check("total >= 21,000", total >= 21_000, f"total={total:,}")
+    check("total >= 5,000", total >= 5_000, f"total={total:,}")
 
     # 2. Every wreck slug has exactly one URL, no duplicates globally
     wreck_locs = re.findall(
@@ -498,8 +565,8 @@ def verify(children: list[dict], wrecks: dict[str, str], stats: dict,
     robots = (DIST / "robots.txt").read_text(encoding="utf-8")
     check("robots.txt references sitemap index",
           f"Sitemap: {BASE_URL}/sitemap.xml" in robots)
-    check("robots.txt has no stale wreckship.me sitemap URLs",
-          not re.search(r"^Sitemap: https://www\.wreckship\.me", robots, re.M))
+    check("robots.txt has no stale pages.dev sitemap URLs",
+          "wrechship.pages.dev" not in robots)
 
     # 9. File sizes under Google's 50MB limit
     oversized = [c["file"] for c in children
@@ -514,48 +581,49 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="Generate Wreckship sitemaps + robots.txt")
     ap.add_argument("--dist-only", action="store_true",
                     help="write only into dist/ (skip refreshing repo-root copies)")
-    ap.add_argument("--base-url", default="https://wrechship.pages.dev",
-                    help="override the site base URL")
+    ap.add_argument("--base-url", default="https://www.wreckship.me",
+                    help="override the site base URL (default: https://www.wreckship.me)")
+    ap.add_argument("--scope", choices=["deployed-static", "full-catalogue"],
+                    default="deployed-static",
+                    help="deployed-static (only verified static wreck pages) or full-catalogue (all 20,930 SSR shard slugs)")
     args = ap.parse_args()
 
     global BASE_URL, BUILD_DATE
     BASE_URL = args.base_url.rstrip("/")
     BUILD_DATE = date.today().isoformat()
 
-    print("Loading catalogue from data/incidents.js ...")
-    records = load_incidents()
-    
-    # Prefer shards index as source of truth (perfect consistency with the
-    # dynamic renderer); fall back to slugify-dedup when shards not built yet.
-    shards_index = DIST / "data" / "shards" / "index.json"
-    if shards_index.exists():
-        print("Using shards index as slug source of truth ...")
-        aliases = load_alias_redirects()
-        wrecks, stats, collisions, alias_collapsed = collect_wrecks_from_index(shards_index, records)
+    aliases = load_alias_redirects()
+    if args.scope == "deployed-static":
+        print("Inventorying deployed, indexable static wreck pages (scope=deployed-static) ...")
+        wrecks, stats, collisions, alias_collapsed = collect_deployed_static_wrecks(aliases)
     else:
-        print("WARNING: shards index not found — using slugify-dedup fallback")
-        aliases = load_alias_redirects()
-        records_local = records
-        # Simple fallback: dedupe by slugify
-        by_slug = {}
-        for rec in records_local:
-            name = str(rec.get("name") or "").strip()
-            if not name or name.lower() in {"unknown", "n/a", "none"}:
-                continue
-            s = slugify(name)
-            if s and s != "wreck" and s not in by_slug:
-                by_slug[s] = name
-        alias_set = set(aliases)
-        wrecks = {s: n for s, n in by_slug.items() if s not in alias_set}
-        stats = {
-            "records": len(records_local),
-            "skipped_nameless": 0,
-            "slug_collisions": len(records_local) - len(by_slug),
-            "alias_collapsed": 0,
-            "unique_wreck_urls": len(wrecks),
-        }
-        collisions = []
-        alias_collapsed = []
+        print("Loading full catalogue from data/incidents.js (scope=full-catalogue) ...")
+        records = load_incidents()
+        shards_index = DIST / "data" / "shards" / "index.json"
+        if shards_index.exists():
+            print("Using shards index as slug source of truth ...")
+            wrecks, stats, collisions, alias_collapsed = collect_wrecks_from_index(shards_index, records)
+        else:
+            print("WARNING: shards index not found — using slugify-dedup fallback")
+            by_slug = {}
+            for rec in records:
+                name = str(rec.get("name") or "").strip()
+                if not name or name.lower() in {"unknown", "n/a", "none"}:
+                    continue
+                s = slugify(name)
+                if s and s != "wreck" and s not in by_slug:
+                    by_slug[s] = name
+            alias_set = set(aliases)
+            wrecks = {s: n for s, n in by_slug.items() if s not in alias_set}
+            stats = {
+                "records": len(records),
+                "skipped_nameless": 0,
+                "slug_collisions": len(records) - len(by_slug),
+                "alias_collapsed": 0,
+                "unique_wreck_urls": len(wrecks),
+            }
+            collisions = []
+            alias_collapsed = []
 
     print(f"  records: {stats['records']:,}")
     print(f"  skipped (no usable name): {stats['skipped_nameless']}")
