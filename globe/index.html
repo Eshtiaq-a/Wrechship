@@ -360,7 +360,9 @@ type: funnel (Funnel Display / Funnel Sans + DM Mono)
 
     @media (max-width: 680px) {
       #headerNavContainer {
-        display: none;
+        flex: 1 1 140px;
+        max-width: none;
+        min-width: 0;
       }
     }
 
@@ -2095,6 +2097,7 @@ type: funnel (Funnel Display / Funnel Sans + DM Mono)
 
       function resetToNormalState() {
         activeFilters = new Set(Object.keys(CLASS_META));
+        window.activeFilters = activeFilters;
         searchTerm = "";
         const sInput = document.getElementById('searchInput');
         if (sInput) sInput.value = "";
@@ -2148,6 +2151,7 @@ type: funnel (Funnel Display / Funnel Sans + DM Mono)
             } else {
               activeFilters = new Set([k]);
             }
+            window.activeFilters = activeFilters;
             refreshUI();
           };
           chipWrap.appendChild(el);
@@ -2590,7 +2594,7 @@ type: funnel (Funnel Display / Funnel Sans + DM Mono)
          THREE.JS GLOBE — Exact Original Scene, Earth, Moon, Ship SVG Icons & Controls
          ============================================================================ */
       let scene, camera, renderer, globeGroup, markerObjects = [];
-      let dragging = false, lastX = 0, lastY = 0, velX = 0, velY = 0;
+      let dragging = false, lastX = 0, lastY = 0, downX = 0, downY = 0, velX = 0, velY = 0;
       let draggingMoon = false, lastMoonX = 0, lastMoonY = 0;
       let preFlyRotationX = 0.3;
       let preFlyRotationY = 0;
@@ -2690,7 +2694,7 @@ type: funnel (Funnel Display / Funnel Sans + DM Mono)
 
         if (shouldCinematicZoom) {
           const sb = document.getElementById('sidebar');
-          const hudEls = [sb, document.querySelector('.legend'), document.querySelector('.controls'), document.querySelector('.timeline-wrap')].filter(Boolean);
+          const hudEls = [sb, document.getElementById('legend'), document.getElementById('controls'), document.getElementById('timelineBottom')].filter(Boolean);
           hudEls.forEach((el) => {
             el.style.opacity = '0';
             el.style.transition = 'opacity 680ms cubic-bezier(0.16, 1, 0.3, 1)';
@@ -3044,6 +3048,8 @@ type: funnel (Funnel Display / Funnel Sans + DM Mono)
         dragging = true;
         lastX = e.clientX;
         lastY = e.clientY;
+        downX = e.clientX;
+        downY = e.clientY;
         velX = 0; velY = 0;
         canvas.classList.add('dragging');
       }
@@ -3120,7 +3126,7 @@ type: funnel (Funnel Display / Funnel Sans + DM Mono)
           draggingMoon = false;
           return;
         }
-        if (dragging && Math.abs(e.clientX - lastX) < 3 && Math.abs(e.clientY - lastY) < 3) {
+        if (dragging && Math.hypot(e.clientX - downX, e.clientY - downY) < 6) {
           const rect = canvas.getBoundingClientRect();
           mouse.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
           mouse.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
@@ -3207,8 +3213,6 @@ type: funnel (Funnel Display / Funnel Sans + DM Mono)
           targetSprite.visible = true;
         }
 
-        openDetail(inc);
-        buildList();
         if (flyTo && inc && globeGroup && camera) {
           if (detailEl && !detailEl.classList.contains('open')) {
             preFlyRotationX = globeGroup.rotation.x;
@@ -3216,6 +3220,11 @@ type: funnel (Funnel Display / Funnel Sans + DM Mono)
             preFlyZoom = camera.position.z;
             preFlyAutoRotate = autoRotate;
           }
+        }
+
+        openDetail(inc);
+        buildList();
+        if (flyTo && inc && globeGroup && camera) {
           stopAutoRotate();
 
           let targetY = -(inc.lon + 90) * (Math.PI / 180);
