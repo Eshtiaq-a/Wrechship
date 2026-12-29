@@ -383,7 +383,7 @@ export async function onRequestGet({ params, env, request }) {
   return new Response(html, {
     headers: {
       'content-type': 'text/html;charset=UTF-8',
-      'cache-control': 'public, max-age=0, must-revalidate; s-maxage=86400',
+      'cache-control': 'public, max-age=0, must-revalidate, s-maxage=86400',
       'x-rendered-by': 'wreckship-function',
       ...securityHeaders(),
     },
@@ -415,7 +415,7 @@ function notFoundResponse(request) {
     status: 404,
     headers: {
       'content-type': 'text/html;charset=UTF-8',
-      'cache-control': 'public, max-age=0, must-revalidate; s-maxage=86400',
+      'cache-control': 'public, max-age=0, must-revalidate, s-maxage=86400',
       'x-rendered-by': 'wreckship-function',
       ...securityHeaders(),
     },
@@ -943,8 +943,8 @@ ${relatedHtml}
   </div>
 </footer>
 
-<script type="module" src="/assets/system.js"></script>
-<script type="module" src="/assets/layout/layout.js"></script>
+<script type="module" src="/assets/assets/system.js"></script>
+<script type="module" src="/assets/assets/layout/layout.js"></script>
 
 <!-- Analytics -->
 <script defer src="/analytics.js"></script>

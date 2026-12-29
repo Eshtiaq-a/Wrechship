@@ -3,27 +3,55 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Shipwrecks Near Me - Wreckship</title>
-  <meta name="description" content="Find shipwrecks near your current location. Explore maritime disasters within 50km, 100km, or 500km radius using GPS geolocation.">
+  <title>Shipwrecks Near Me — Geographic Wreck Finder | Wreckship</title>
+  <meta name="description" content="Find documented shipwrecks within 50 km to 500 km of your GPS location or manual coordinates using Wreckship's Haversine distance calculator.">
   <link rel="canonical" href="https://www.wreckship.me/near-me/">
-  <meta name="robots" content="index,follow">
+  <meta name="robots" content="index,follow,max-image-preview:large">
   
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Wreckship">
   <meta property="og:locale" content="en_US">
   <meta property="og:url" content="https://www.wreckship.me/near-me/">
-  <meta property="og:title" content="Shipwrecks Near Me">
-  <meta property="og:description" content="Find shipwrecks near your current location using GPS.">
-  <meta property="og:image" content="https://www.wreckship.me/favicon.png">
+  <meta property="og:title" content="Shipwrecks Near Me — Geographic Wreck Finder | Wreckship">
+  <meta property="og:description" content="Find documented shipwrecks within 50 km to 500 km of your GPS location or manual coordinates using Wreckship's Haversine distance calculator.">
+  <meta property="og:image" content="https://www.wreckship.me/assets/social/og-default.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Wreckship — global shipwrecks and maritime incidents database">
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Shipwrecks Near Me - Wreckship">
-  <meta name="twitter:description" content="Find shipwrecks near your current location.">
-  <meta name="twitter:image" content="https://www.wreckship.me/favicon.png">
+  <meta name="twitter:title" content="Shipwrecks Near Me — Geographic Wreck Finder | Wreckship">
+  <meta name="twitter:description" content="Find documented shipwrecks within 50 km to 500 km of your GPS location or manual coordinates using Wreckship's Haversine distance calculator.">
+  <meta name="twitter:image" content="https://www.wreckship.me/assets/social/og-default.png">
   
   <link rel="icon" href="/favicon.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://www.wreckship.me/near-me/#page",
+        "url": "https://www.wreckship.me/near-me/",
+        "name": "Shipwrecks Near Me — Geographic Wreck Finder | Wreckship",
+        "description": "Find documented shipwrecks within 50 km to 500 km of your GPS location or manual coordinates using Wreckship's Haversine distance calculator.",
+        "isPartOf": {
+          "@id": "https://www.wreckship.me/#site"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.wreckship.me/"},
+          {"@type": "ListItem", "position": 2, "name": "Shipwrecks Near Me", "item": "https://www.wreckship.me/near-me/"}
+        ]
+      }
+    ]
+  }
+  </script>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/pages.css">
   <style>
@@ -718,6 +746,67 @@
       animation: shake 0.5s ease;
     }
     
+    /* Explanatory guide */
+    .guide-section {
+      max-width: 900px;
+      margin: 3rem auto 0;
+      padding: 2rem;
+      background: var(--panel-solid);
+      border: 1px solid var(--panel-border);
+      border-radius: 16px;
+      line-height: 1.7;
+    }
+
+    .guide-section h2 {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      margin: 0 0 0.75rem;
+      color: var(--text);
+    }
+
+    .guide-section h3 {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      margin: 1.5rem 0 0.5rem;
+      color: var(--text);
+    }
+
+    .guide-section p,
+    .guide-section li {
+      color: var(--text-dim);
+      font-size: 0.95rem;
+    }
+
+    .guide-section ul {
+      padding-left: 1.25rem;
+      margin: 0.5rem 0 1rem;
+    }
+
+    .guide-section a {
+      color: var(--accent);
+    }
+
+    .precision-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+      font-size: 0.9rem;
+    }
+
+    .precision-table th,
+    .precision-table td {
+      text-align: left;
+      padding: 0.65rem 0.75rem;
+      border-bottom: 1px solid var(--panel-border);
+      color: var(--text-dim);
+    }
+
+    .precision-table th {
+      color: var(--text);
+      font-family: var(--font-display);
+      font-weight: 600;
+    }
+
     /* Footer */
     footer {
       margin-top: 3rem;
@@ -781,7 +870,7 @@
   
   <header class="site-header">
     <a href="/" class="brand"><span class="dot"></span>WRECKSHIP</a>
-    <nav><a href="/">Map</a> <a href="/wrecks/">Wrecks</a></nav>
+    <nav aria-label="Main Navigation"><a href="/">Home</a> <a href="/globe/">Globe</a> <a href="/wrecks/">Wrecks</a> <a href="/explore/">Explore</a> <a href="/api/">API</a> <a href="/about/">About</a></nav>
   </header>
   
   <main id="main" class="page-container">
@@ -841,15 +930,59 @@
     </div>
     
     <div class="error-message" id="errorMessage" style="display: none;"></div>
+
+    <section class="guide-section" aria-labelledby="near-me-guide-heading">
+      <h2 id="near-me-guide-heading">How Geographic Radius Lookup Works</h2>
+      <p><strong>Wreckship Near Me</strong> locates documented shipwrecks and maritime incidents within a <strong>50 km, 100 km, 250 km, or 500 km</strong> radius of your browser geolocation or any manually entered decimal-degree latitude and longitude. All distance calculations run locally in your browser using the <strong>Haversine great-circle formula</strong> against the Wreckship catalogue—your coordinates are never transmitted to or stored on an external server.</p>
+      <p>Matching records are sorted from nearest to farthest (up to 200 results per query) and display vessel class, year of loss, water body, recorded casualties, and a direct link to each incident’s full archival record. If your browser blocks geolocation or you are researching a distant coastline, enter any valid latitude (<code>-90</code> to <code>90</code>) and longitude (<code>-180</code> to <code>180</code>) in decimal degrees.</p>
+
+      <h3>Coordinate Precision Tiers</h3>
+      <p>Historical maritime records originate from diverse hydrographic surveys, official inquiries, and archival logs. Because seabed positions are not always confirmed to meter-level accuracy, Wreckship tracks coordinate precision explicitly rather than fabricating pinpoint locations:</p>
+      <table class="precision-table">
+        <thead>
+          <tr>
+            <th>Precision Tier</th>
+            <th>Meaning</th>
+            <th>Typical Source</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Exact</strong></td>
+            <td>Verified wreck-site seabed position</td>
+            <td>Hydrographic surveys (such as EMODnet), multibeam sonar, or confirmed dive logs</td>
+          </tr>
+          <tr>
+            <td><strong>Approximate</strong></td>
+            <td>Reported sinking zone, headland, or strait</td>
+            <td>Contemporary shipping reports, naval logs, or regional charts</td>
+          </tr>
+          <tr>
+            <td><strong>Uncertain / Estimated</strong></td>
+            <td>Broad sea area where primary sources disagree</td>
+            <td>Older historical chronicles without surviving navigational fixes</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Explore More Maritime Data</h3>
+      <p>Want to inspect global wreck density visually or download spatial records? Launch the interactive <a href="/globe/">3D Shipwreck Globe</a>, browse the <a href="/wrecks/">Notable Shipwrecks Directory</a>, filter thematic hubs in <a href="/explore/">Explore</a>, or fetch GeoJSON, CSV, KML, and GPX exports via our <a href="/api/">API &amp; Exports</a> page. This tool is intended strictly for historical research and education—never use it for marine navigation or diving safety.</p>
+    </section>
   </main>
   
   <footer style="text-align: center; padding: 2rem; color: var(--text-dim); font-size: 0.9rem;">
     <p>&copy; 2026 Wreckship | Maritime Disaster Database</p>
     <p style="margin-top: 0.5rem;">
-      <a href="/about/" style="color: var(--accent);">About</a> · 
+      <a href="/">Home</a> · 
+      <a href="/globe/">Globe</a> · 
+      <a href="/wrecks/">Wrecks</a> · 
+      <a href="/explore/">Explore</a> · 
+      <a href="/api/">API</a> · 
+      <a href="/about/">About</a> · 
+      <a href="/attribution/">Attribution</a> · 
       <a href="/contact/">Contact</a> · 
       <a href="/privacy/">Privacy</a> · 
-      <a href="/api/">API</a>
+      <a href="/cookies/">Cookies</a>
     </p>
   </footer>
 

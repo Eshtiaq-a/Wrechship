@@ -40,8 +40,44 @@ function extractJsonLd(html) {
 }
 
 function extractCanonical(html) {
-  const m = html.match(/<link[^>]+rel=["']canonical["'][^>]+href=["']([^"']+)["']/i);
+  const m = html.match(/<link[^>]+rel=["']canonical["'][^>]+href=["']([^"']+)["']/i)
+    || html.match(/<link[^>]+href=["']([^"']+)["'][^>]+rel=["']canonical["']/i);
   return m ? m[1] : null;
+}
+
+function extractMetaContent(html, attrName, attrValue) {
+  const re1 = new RegExp(`<meta[^>]+${attrName}=["']${attrValue}["'][^>]+content=["']([^"']*)["']`, 'i');
+  const re2 = new RegExp(`<meta[^>]+content=["']([^"']*)["'][^>]+${attrName}=["']${attrValue}["']`, 'i');
+  const m = html.match(re1) || html.match(re2);
+  return m ? m[1] : null;
+}
+
+function countVisibleWords(html) {
+  const bodyMatch = html.match(/<body[^>]*>([\s\S]*?)<\/body>/i);
+  const raw = bodyMatch ? bodyMatch[1] : html;
+  const text = raw
+    .replace(/<!--[\s\S]*?-->/g, ' ')
+    .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<svg\b[^>]*>[\s\S]*?<\/svg>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&[a-z#0-9]+;/gi, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (!text) return 0;
+  return text.split(/\s+/).filter(Boolean).length;
+}
+
+function resolveDistHtmlPath(urlPath) {
+  const clean = urlPath.split('#')[0].split('?')[0];
+  if (clean === '/' || clean === '') return path.join(DIST, 'index.html');
+  const rel = clean.replace(/^\/+/, '').replace(/\/+$/, '');
+  const candidates = [
+    path.join(DIST, rel, 'index.html'),
+    path.join(DIST, `${rel}.html`),
+    path.join(DIST, rel),
+  ];
+  return candidates.find((p) => fs.existsSync(p) && fs.statSync(p).isFile()) || null;
 }
 
 function urlExistsInDist(urlPath) {
@@ -221,6 +257,37 @@ async function main() {
   check('50 SSR records have zero synthetic news or bogus Wikidata links', sampleSynthetic === 0, `${sampleSynthetic} synthetic`);
   check('50 SSR records have unique titles', sampleTitles.size >= 48, `${sampleTitles.size}/50 unique`);
 
+  // Verify SSR script asset paths & Cache-Control syntax on 200 and 404
+  const ssr200 = await onRequestGet({
+    params: { slug: 'titanic' },
+    env: mockEnv,
+    request: new Request(`${SITE}/wreck/titanic/`),
+  });
+  const ssr200Html = await ssr200.text();
+  const ssr200Cc = ssr200.headers.get('cache-control') || '';
+  const ssr404 = await onRequestGet({
+    params: { slug: 'definitely-not-a-wreck-404-check' },
+    env: mockEnv,
+    request: new Request(`${SITE}/wreck/definitely-not-a-wreck-404-check/`),
+  });
+  const ssr404Cc = ssr404.headers.get('cache-control') || '';
+  check(
+    'SSR 200 references valid /assets/assets/{system,layout/layout}.js (no 404 /assets/system.js)',
+    ssr200Html.includes('/assets/assets/system.js') &&
+      ssr200Html.includes('/assets/assets/layout/layout.js') &&
+      !ssr200Html.includes('"/assets/system.js"') &&
+      !ssr200Html.includes('"/assets/layout/layout.js"') &&
+      urlExistsInDist('/assets/assets/system.js') &&
+      urlExistsInDist('/assets/assets/layout/layout.js')
+  );
+  check(
+    'SSR 200 & 404 Cache-Control use valid comma syntax (no semicolon)',
+    !ssr200Cc.includes(';') &&
+      ssr200Cc.includes('must-revalidate, s-maxage=86400') &&
+      !ssr404Cc.includes(';'),
+    `200="${ssr200Cc}", 404="${ssr404Cc}"`
+  );
+
   console.log('\n=== 5. CLOUDFLARE PAGES FREE LIMITS ===');
   let fileCount = 0;
   let maxFile = { path: '', size: 0 };
@@ -239,6 +306,107 @@ async function main() {
   const maxMiB = (maxFile.size / (1024 * 1024)).toFixed(2);
   check('dist/ file count < 20,000 Cloudflare Free limit', fileCount < 20000, `${fileCount} files`);
   check('max single asset < 25 MiB Cloudflare Free limit', maxFile.size < 25 * 1024 * 1024, `${maxMiB} MiB (${maxFile.path})`);
+
+  console.log('\n=== 6. SITEMAP-PAGES.XML FULL AUDIT (ALL 22 URLS) ===');
+  const pagesSitemapXml = readDist('sitemap-pages.xml');
+  const pageLocs = [...pagesSitemapXml.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
+  check('dist/sitemap-pages.xml has 22 URLs', pageLocs.length === 22, `${pageLocs.length} URLs`);
+
+  for (const loc of pageLocs) {
+    const pathname = decodeURIComponent(new URL(loc).pathname);
+    const htmlPath = resolveDistHtmlPath(pathname);
+    if (!htmlPath) {
+      check(`page ${pathname} exists in dist/`, false, 'missing file');
+      continue;
+    }
+    const html = fs.readFileSync(htmlPath, 'utf8');
+    const canon = extractCanonical(html);
+    const h1Count = (html.match(/<h1\b[^>]*>/gi) || []).length;
+    const ogImage = extractMetaContent(html, 'property', 'og:image') || '';
+    const twitterImage = extractMetaContent(html, 'name', 'twitter:image') || '';
+    const words = countVisibleWords(html);
+
+    let jsonLdValid = false;
+    let jsonLdCount = 0;
+    let jsonLdErr = '';
+    try {
+      const blocks = extractJsonLd(html);
+      jsonLdCount = blocks.length;
+      jsonLdValid = blocks.length >= 1;
+    } catch (e) {
+      jsonLdErr = e.message;
+    }
+
+    const noFaviconOg = !/favicon\.png/i.test(ogImage) && !/favicon\.png/i.test(twitterImage) && ogImage.length > 0;
+    const ok =
+      canon === loc &&
+      h1Count === 1 &&
+      jsonLdValid &&
+      noFaviconOg &&
+      words >= 180;
+
+    const detail = `canon=${canon === loc ? 'ok' : canon}, h1=${h1Count}, jsonld=${jsonLdValid ? jsonLdCount : jsonLdErr || '0'}, og=${noFaviconOg ? 'ok' : ogImage || 'missing'}, words=${words}`;
+    check(`sitemap-pages ${pathname}`, ok, detail);
+  }
+
+  console.log('\n=== 7. MIDDLEWARE: PAGES.DEV NOINDEX GUARD ===');
+  const mwMod = await import(path.join(ROOT, 'functions/_middleware.js'));
+  const mwTests = [
+    {
+      label: 'wrechship.pages.dev gets X-Robots-Tag: noindex, nofollow',
+      url: 'https://wrechship.pages.dev/',
+      status: 200,
+      expectNoindex: true,
+    },
+    {
+      label: 'preview.wrechship.pages.dev gets X-Robots-Tag: noindex, nofollow',
+      url: 'https://preview.wrechship.pages.dev/wreck/titanic/',
+      status: 200,
+      expectNoindex: true,
+    },
+    {
+      label: 'wrechship.pages.dev 304 preserves status + X-Robots-Tag',
+      url: 'https://wrechship.pages.dev/index.html',
+      status: 304,
+      expectNoindex: true,
+    },
+    {
+      label: 'www.wreckship.me does NOT get noindex',
+      url: 'https://www.wreckship.me/',
+      status: 200,
+      expectNoindex: false,
+    },
+    {
+      label: 'wreckship.me apex does NOT get noindex',
+      url: 'https://wreckship.me/',
+      status: 200,
+      expectNoindex: false,
+    },
+  ];
+  for (const t of mwTests) {
+    const res = await mwMod.onRequest({
+      request: new Request(t.url),
+      next: async () => new Response(t.status === 304 ? null : 'ok', { status: t.status }),
+    });
+    const xrt = res.headers.get('x-robots-tag') || '';
+    const ok = t.expectNoindex
+      ? res.status === t.status && xrt.toLowerCase() === 'noindex, nofollow'
+      : res.status === t.status && !/noindex/i.test(xrt);
+    check(t.label, ok, `status=${res.status}, X-Robots-Tag="${xrt || '(none)'}"`);
+  }
+
+  console.log('\n=== 8. SECURITY HEADERS INTEGRITY (_headers & dist/_headers) ===');
+  for (const [label, filePath] of [['root _headers', path.join(ROOT, '_headers')], ['dist/_headers', path.join(DIST, '_headers')]]) {
+    const exists = fs.existsSync(filePath);
+    check(`${label} exists`, exists);
+    if (!exists) continue;
+    const raw = fs.readFileSync(filePath, 'utf8');
+    check(`${label} has Content-Security-Policy`, /^\s*Content-Security-Policy:\s*default-src 'self'.*frame-ancestors 'none'.*upgrade-insecure-requests/m.test(raw));
+    check(`${label} has Strict-Transport-Security (HSTS)`, /^\s*Strict-Transport-Security:\s*max-age=31536000;\s*includeSubDomains;\s*preload/m.test(raw));
+    check(`${label} has X-Frame-Options: DENY`, /^\s*X-Frame-Options:\s*DENY/m.test(raw));
+    check(`${label} has X-Content-Type-Options: nosniff`, /^\s*X-Content-Type-Options:\s*nosniff/m.test(raw));
+    check(`${label} has Referrer-Policy`, /^\s*Referrer-Policy:\s*strict-origin-when-cross-origin/m.test(raw));
+  }
 
   console.log(`\n========== SEO VERIFICATION SUMMARY ==========`);
   console.log(`PASS: ${passed} | FAIL: ${failed}`);

@@ -3,27 +3,55 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Compare Shipwrecks - Wreckship</title>
-  <meta name="description" content="Compare two shipwrecks side by side. Analyze casualties, dates, locations, and categories with visual charts and detailed statistics.">
+  <title>Compare Shipwrecks Side by Side | Wreckship</title>
+  <meta name="description" content="Compare any two documented shipwrecks side by side by date, recorded casualties, vessel class, location, great-circle distance, and coordinate precision.">
   <link rel="canonical" href="https://www.wreckship.me/compare/">
-  <meta name="robots" content="index,follow">
+  <meta name="robots" content="index,follow,max-image-preview:large">
   
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Wreckship">
   <meta property="og:locale" content="en_US">
   <meta property="og:url" content="https://www.wreckship.me/compare/">
-  <meta property="og:title" content="Compare Shipwrecks Side by Side">
-  <meta property="og:description" content="Compare any two shipwrecks with detailed statistics and visual charts.">
-  <meta property="og:image" content="https://www.wreckship.me/favicon.png">
+  <meta property="og:title" content="Compare Shipwrecks Side by Side | Wreckship">
+  <meta property="og:description" content="Compare any two documented shipwrecks side by side by date, recorded casualties, vessel class, location, great-circle distance, and coordinate precision.">
+  <meta property="og:image" content="https://www.wreckship.me/assets/social/og-default.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Wreckship — global shipwrecks and maritime incidents database">
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Compare Shipwrecks - Wreckship">
-  <meta name="twitter:description" content="Compare any two shipwrecks side by side.">
-  <meta name="twitter:image" content="https://www.wreckship.me/favicon.png">
+  <meta name="twitter:title" content="Compare Shipwrecks Side by Side | Wreckship">
+  <meta name="twitter:description" content="Compare any two documented shipwrecks side by side by date, recorded casualties, vessel class, location, great-circle distance, and coordinate precision.">
+  <meta name="twitter:image" content="https://www.wreckship.me/assets/social/og-default.png">
   
   <link rel="icon" href="/favicon.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://www.wreckship.me/compare/#page",
+        "url": "https://www.wreckship.me/compare/",
+        "name": "Compare Shipwrecks Side by Side | Wreckship",
+        "description": "Compare any two documented shipwrecks side by side by date, recorded casualties, vessel class, location, great-circle distance, and coordinate precision.",
+        "isPartOf": {
+          "@id": "https://www.wreckship.me/#site"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.wreckship.me/"},
+          {"@type": "ListItem", "position": 2, "name": "Compare Shipwrecks", "item": "https://www.wreckship.me/compare/"}
+        ]
+      }
+    ]
+  }
+  </script>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/pages.css">
   <style>
@@ -873,6 +901,61 @@
       line-height: 1.6;
     }
     
+    .guide-section {
+      max-width: 900px;
+      margin: 2.5rem auto 0;
+      padding: 2rem;
+      background: var(--panel-solid);
+      border: 1px solid var(--panel-border);
+      border-radius: 16px;
+      line-height: 1.7;
+    }
+
+    .guide-section h2 {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      margin: 0 0 0.75rem;
+      color: var(--text);
+    }
+
+    .guide-section h3 {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      margin: 1.5rem 0 0.5rem;
+      color: var(--text);
+    }
+
+    .guide-section p,
+    .guide-section li {
+      color: var(--text-dim);
+      font-size: 0.95rem;
+    }
+
+    .guide-section a {
+      color: var(--accent);
+    }
+
+    .metrics-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+      font-size: 0.9rem;
+    }
+
+    .metrics-table th,
+    .metrics-table td {
+      text-align: left;
+      padding: 0.65rem 0.75rem;
+      border-bottom: 1px solid var(--panel-border);
+      color: var(--text-dim);
+    }
+
+    .metrics-table th {
+      color: var(--text);
+      font-family: var(--font-display);
+      font-weight: 600;
+    }
+
     footer {
       margin-top: 3rem;
     }
@@ -933,7 +1016,7 @@
   
   <header class="site-header">
     <a href="/" class="brand"><span class="dot"></span>WRECKSHIP</a>
-    <nav><a href="/">Map</a> <a href="/wrecks/">Wrecks</a></nav>
+    <nav aria-label="Main Navigation"><a href="/">Home</a> <a href="/globe/">Globe</a> <a href="/wrecks/">Wrecks</a> <a href="/explore/">Explore</a> <a href="/api/">API</a> <a href="/about/">About</a></nav>
   </header>
   
   <main id="main" class="page-container">
@@ -1038,15 +1121,63 @@
       <h2 class="empty-state-title">Select two shipwrecks to compare</h2>
       <p>Search for wrecks by name, year, or location in the selectors above</p>
     </div>
+
+    <!-- Explanatory Guide -->
+    <section class="guide-section" aria-labelledby="compare-guide-heading">
+      <h2 id="compare-guide-heading">How Side-by-Side Shipwreck Comparison Works</h2>
+      <p><strong>Wreckship Compare</strong> lets historians, students, and researchers place any two documented maritime incidents side by side. Search for Wreck A and Wreck B by vessel name, sinking year, or sea/water body to generate aligned fact panels, proportional casualty and timeline bar charts, an automated comparative summary, and the great-circle distance in kilometers between both wreck sites.</p>
+      <p>Every comparison updates the page URL with shareable query parameters (<code>?a=&lt;slug&gt;&amp;b=&lt;slug&gt;</code>), making it straightforward to bookmark or cite specific pairings—for example, comparing two World War II naval losses, two passenger liner sinkings, or incidents in the same ocean basin.</p>
+
+      <h3>Key Metrics Compared</h3>
+      <table class="metrics-table">
+        <thead>
+          <tr>
+            <th>Metric</th>
+            <th>What Is Displayed</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Date &amp; Year of Loss</strong></td>
+            <td>Documented sinking date and timeline gap in years between the two incidents</td>
+          </tr>
+          <tr>
+            <td><strong>Recorded Casualties</strong></td>
+            <td>Published fatality totals and ratio where both records have numeric counts; labeled <em>Unknown</em> when unverified</td>
+          </tr>
+          <tr>
+            <td><strong>Vessel Category</strong></td>
+            <td>Standardized class: Military, Ferry/Passenger, Submarine, Cargo, Environmental, Submersible, or Other</td>
+          </tr>
+          <tr>
+            <td><strong>Location &amp; Distance</strong></td>
+            <td>Sea or water body, decimal-degree coordinates, coordinate precision tier, and Haversine separation in kilometers</td>
+          </tr>
+          <tr>
+            <td><strong>Primary Sources</strong></td>
+            <td>Direct links to each vessel’s archival citations and canonical Wreckship dossier</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Continue Exploring</h3>
+      <p>Looking for records to compare? Browse the <a href="/wrecks/">Notable Shipwrecks Directory</a>, explore curated eras and vessel classes in <a href="/explore/">Explore</a>, visualize global patterns on the <a href="/globe/">3D Globe</a>, or download machine-readable GeoJSON and CSV records from the <a href="/api/">Wreckship API</a>.</p>
+    </section>
   </main>
   
   <footer style="text-align: center; padding: 2rem; color: var(--text-dim); font-size: 0.9rem;">
     <p>&copy; 2026 Wreckship | Maritime Disaster Database</p>
     <p style="margin-top: 0.5rem;">
-      <a href="/about/" style="color: var(--accent);">About</a> · 
+      <a href="/">Home</a> · 
+      <a href="/globe/">Globe</a> · 
+      <a href="/wrecks/">Wrecks</a> · 
+      <a href="/explore/">Explore</a> · 
+      <a href="/api/">API</a> · 
+      <a href="/about/">About</a> · 
+      <a href="/attribution/">Attribution</a> · 
       <a href="/contact/">Contact</a> · 
       <a href="/privacy/">Privacy</a> · 
-      <a href="/api/">API</a>
+      <a href="/cookies/">Cookies</a>
     </p>
   </footer>
 
