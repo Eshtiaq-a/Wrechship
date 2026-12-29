@@ -482,6 +482,7 @@ def evaluate_enrichment(parsed, record, evidence_audit, provenance, validation=N
     )
 
     # Step 5: Return result - scores are advisory, decision is severity-driven
+    # Include the binary Phase 2L final outcome alongside the gate diagnostic
     return {
         "findings": findings,
         "scores": {
@@ -492,6 +493,7 @@ def evaluate_enrichment(parsed, record, evidence_audit, provenance, validation=N
         },
         "decision": decision,
         "decision_reason": decision_reason,
+        "binary_outcome": binary_outcome,  # Phase 2L: PASS or FAIL
     }
 
 
