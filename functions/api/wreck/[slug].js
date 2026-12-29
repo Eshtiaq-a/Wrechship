@@ -211,6 +211,7 @@ export async function onRequestGet({ params, env, request }) {
     <name>${esc(name)}</name>
     <desc>${esc(desc)}</desc>
     <time>${/^\d{4}-\d{2}-\d{2}$/.test(String(date)) ? date + 'T00:00:00Z' : ''}</time>
+    <link href="${esc(canonicalUrl)}"/>
   </wpt>
 </gpx>`;
     return new Response(gpx, {

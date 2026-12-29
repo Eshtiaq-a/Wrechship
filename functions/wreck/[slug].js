@@ -692,7 +692,6 @@ ${schemaJson}
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
 <link rel="modulepreload" href="/assets/assets/moments/moments.js">
 <link rel="modulepreload" href="/assets/assets/moments/lib.js">
-<link rel="modulepreload" href="/assets/assets/moments/peek-list/moment.js">
 <link rel="modulepreload" href="/assets/assets/moments/cursor-spotlight/moment.js">
 </head>
 <body>
