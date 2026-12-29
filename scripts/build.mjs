@@ -6,6 +6,7 @@ import fs from 'fs';
 import path from 'path';
 import zlib from 'zlib';
 import { gzipSync, brotliCompressSync } from 'zlib';
+import { execFileSync } from 'child_process';
 
 const ROOT = path.dirname(import.meta.dirname);
 const OUT_DIR = path.join(ROOT, 'dist');
@@ -349,6 +350,14 @@ self.addEventListener('fetch', e => {
     `<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js');}</script>\n</body>`
   );
   fs.writeFileSync(path.join(OUT_DIR, 'index.html'), indexHtml);
+
+  // Generate shards (28 chunks + index.json) into dist/data/shards/ so SSR
+  // Cloudflare Pages Functions always have index.json after `npm run build`.
+  console.log('Generating wreck data shards...');
+  execFileSync('python3', [path.join(ROOT, 'scripts', 'generate_shards.py')], {
+    cwd: ROOT,
+    stdio: 'inherit',
+  });
 
   console.log('Build complete!');
   console.log(`Output: ${OUT_DIR}`);
