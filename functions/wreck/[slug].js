@@ -827,8 +827,8 @@ ${primarySourceHtml}
 
 ${ownPageHtml}
 
-  <!-- SOURCES with peek-list moment -->
-  <section class="section bg-deep" id="sources" aria-labelledby="sources-h" data-moment="peek-list" data-moment-opts='{"stagger": 80}'>
+  <!-- SOURCES -->
+  <section class="section bg-deep" id="sources" aria-labelledby="sources-h">
     <div class="wrap">
       <div class="section-head">
         <h2 id="sources-h">Sources &amp; references</h2>
