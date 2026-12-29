@@ -2679,7 +2679,46 @@ type: funnel (Funnel Display / Funnel Sans + DM Mono)
         const stage = getStageSize();
         scene = new THREE.Scene();
         camera = new THREE.PerspectiveCamera(45, stage.w / stage.h, 0.1, 1000);
-        camera.position.z = 13;
+        const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let fromLanding = false;
+        try {
+          fromLanding = sessionStorage.getItem('wreckship_globe_enter') === '1';
+          if (fromLanding) sessionStorage.removeItem('wreckship_globe_enter');
+        } catch (_) {}
+        const shouldCinematicZoom = !reducedMotion && (fromLanding || !window.location.search);
+        camera.position.z = shouldCinematicZoom ? 25.5 : 13;
+
+        if (shouldCinematicZoom) {
+          const sb = document.getElementById('sidebar');
+          const hudEls = [sb, document.querySelector('.legend'), document.querySelector('.controls'), document.querySelector('.timeline-wrap')].filter(Boolean);
+          hudEls.forEach((el) => {
+            el.style.opacity = '0';
+            el.style.transition = 'opacity 680ms cubic-bezier(0.16, 1, 0.3, 1)';
+          });
+          const startTime = performance.now();
+          const duration = 1050;
+          const startZ = 25.5;
+          const endZ = 13;
+          const stepEntrance = (now) => {
+            const t = Math.min(1, (now - startTime) / duration);
+            // Smooth ease-out-quartic descent from space into Earth orbit
+            const ease = 1 - Math.pow(1 - t, 4);
+            camera.position.z = startZ + (endZ - startZ) * ease;
+            if (typeof updateMarkerSizes === 'function') updateMarkerSizes();
+            if (t > 0.35) {
+              hudEls.forEach((el) => { el.style.opacity = '1'; });
+            }
+            if (t < 1) {
+              requestAnimationFrame(stepEntrance);
+            } else {
+              hudEls.forEach((el) => {
+                el.style.opacity = '';
+                el.style.transition = '';
+              });
+            }
+          };
+          requestAnimationFrame(stepEntrance);
+        }
 
         renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
         renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));

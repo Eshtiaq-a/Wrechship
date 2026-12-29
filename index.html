@@ -523,38 +523,66 @@ import fx from '/assets/assets/effects/fx.js';
     navigating = true;
 
     const targetUrl = this.href || '/globe/';
-    const icon = this.querySelector('.explore-globe-icon') || this;
-    const rect = icon.getBoundingClientRect();
-    const startX = rect.left + rect.width / 2;
-    const startY = rect.top + rect.height / 2;
+    try { sessionStorage.setItem('wreckship_globe_enter', '1'); } catch (_) {}
 
     if (prefersReducedMotion) {
       const fade = document.createElement('div');
-      fade.style.cssText = 'position:fixed;inset:0;background:#0a0d14;opacity:0;z-index:99999;pointer-events:none;transition:opacity 150ms cubic-bezier(.2,.8,.2,1);';
+      fade.style.cssText = 'position:fixed;inset:0;background:#05080f;opacity:0;z-index:99999;pointer-events:none;transition:opacity 180ms ease;';
       document.body.appendChild(fade);
       fade.offsetHeight;
       fade.style.opacity = '1';
-      setTimeout(() => { window.location.href = targetUrl; }, 160);
+      setTimeout(() => { window.location.href = targetUrl; }, 190);
       return;
     }
 
-    // 1. Deep-ocean backdrop (#0a0d14)
+    const EASE_OUT_EXPO = 'cubic-bezier(0.16, 1, 0.3, 1)';
+    const EASE_IN_OUT = 'cubic-bezier(0.65, 0, 0.35, 1)';
+
+    // 1. Gently dolly the landing page forward & dissolve
+    const mainEl = document.querySelector('main');
+    const navEl = document.querySelector('header.nav');
+    if (mainEl) {
+      mainEl.style.transition = `transform 680ms ${EASE_OUT_EXPO}, opacity 520ms ease, filter 620ms ease`;
+      mainEl.style.transformOrigin = 'center 42%';
+      mainEl.style.willChange = 'transform, opacity, filter';
+    }
+    if (navEl) {
+      navEl.style.transition = 'opacity 420ms ease';
+    }
+
+    // 2. Deep-space atmospheric backdrop matching /globe/ (#05080f)
     const backdrop = document.createElement('div');
     backdrop.style.cssText = `
       position: fixed;
       inset: 0;
-      background: radial-gradient(circle at ${startX}px ${startY}px, #131824 0%, #0a0d14 70%);
+      background: radial-gradient(circle at 50% 50%, #101b33 0%, #070b14 55%, #05080f 100%);
+      opacity: 0;
+      z-index: 99997;
+      pointer-events: none;
+      transition: opacity 560ms ${EASE_OUT_EXPO};
+    `;
+
+    // 3. Soft cobalt orbital halo + dotted-globe zooming smoothly toward viewer
+    const stageSize = Math.min(window.innerWidth, window.innerHeight) * 0.78;
+    const halo = document.createElement('div');
+    halo.style.cssText = `
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      width: ${stageSize * 1.18}px;
+      height: ${stageSize * 1.18}px;
+      margin-left: ${-(stageSize * 1.18) / 2}px;
+      margin-top: ${-(stageSize * 1.18) / 2}px;
+      border-radius: 50%;
+      border: 1px solid rgba(37, 72, 245, 0.35);
+      box-shadow: 0 0 80px rgba(37, 72, 245, 0.25), inset 0 0 60px rgba(90, 185, 252, 0.14);
       opacity: 0;
       z-index: 99998;
       pointer-events: none;
-      transition: opacity 450ms ${EASE_ENTER};
+      transform: scale(0.32);
+      will-change: transform, opacity;
+      transition: transform 740ms ${EASE_IN_OUT}, opacity 380ms ease;
     `;
-
-    // 2. Dotted-globe stage (from design-taste-frontend effects) zooming out from the button's globe icon
-    const stageSize = Math.min(window.innerWidth, window.innerHeight) * 0.92;
-    const initScale = Math.max(rect.width, 20) / stageSize;
-    const dx = startX - window.innerWidth / 2;
-    const dy = startY - window.innerHeight / 2;
 
     const globeStage = document.createElement('div');
     globeStage.style.cssText = `
@@ -569,37 +597,50 @@ import fx from '/assets/assets/effects/fx.js';
       pointer-events: none;
       border-radius: 50%;
       overflow: hidden;
-      opacity: 0.95;
-      transform: translate(${dx}px, ${dy}px) scale(${initScale});
+      opacity: 0;
+      transform: scale(0.34);
       will-change: transform, opacity;
-      transition: transform 680ms ${EASE_ENTER}, opacity 280ms ${EASE_ENTER} 420ms;
+      transition: transform 760ms ${EASE_IN_OUT}, opacity 340ms ease;
     `;
 
-    // Mount design-taste-frontend dotted-globe effect inside the zooming stage
     let mounted = null;
     try {
       mounted = fx.mount(globeStage, 'dotted-globe', {
-        palette: { bg: '#0a0d14', surface: '#131824', ink: '#e9edf3', accent: '#5ab9fc' },
-        params: { speed: 2.2, size: 1.0, spacing: 7, glow: 0.55, tilt: 14, calm: 0.25 }
+        palette: { bg: '#05080f', surface: '#101828', ink: '#e9edf3', accent: '#3b66ff' },
+        params: { speed: 1.8, size: 1.0, spacing: 6, glow: 0.65, tilt: 16, calm: 0.2 }
       });
     } catch (_) {
-      globeStage.innerHTML = `<svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="#5ab9fc" stroke-width="0.6" style="display:block;"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2.5 9h19M2.5 15h19M12 2v20"/></svg>`;
+      globeStage.innerHTML = `<svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="#3b66ff" stroke-width="0.5" style="display:block;"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2.5 9h19M2.5 15h19M12 2v20"/></svg>`;
     }
 
     document.body.appendChild(backdrop);
+    document.body.appendChild(halo);
     document.body.appendChild(globeStage);
 
-    // Force layout before animating
+    // Force layout, then launch synchronized camera-zoom motion
     backdrop.offsetHeight;
+    if (mainEl) {
+      mainEl.style.transform = 'scale(1.06)';
+      mainEl.style.opacity = '0';
+      mainEl.style.filter = 'blur(6px)';
+    }
+    if (navEl) navEl.style.opacity = '0.25';
 
     backdrop.style.opacity = '1';
-    globeStage.style.transform = 'translate(0px, 0px) scale(2.4)';
-    globeStage.style.opacity = '0';
+    halo.style.opacity = '0.85';
+    halo.style.transform = 'scale(1.85)';
+    globeStage.style.opacity = '0.96';
+    globeStage.style.transform = 'scale(1.55)';
+
+    setTimeout(() => {
+      halo.style.opacity = '0';
+      globeStage.style.opacity = '0';
+    }, 520);
 
     setTimeout(() => {
       if (mounted && typeof mounted.destroy === 'function') mounted.destroy();
       window.location.href = targetUrl;
-    }, 660);
+    }, 740);
   }
 
   document.querySelectorAll('[data-explore-globe]').forEach(btn => {
