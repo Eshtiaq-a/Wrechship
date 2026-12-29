@@ -51,7 +51,7 @@ async function testWreckRenderer() {
   console.log(`   HTML length: ${titanicHtml.length}`);
   
   const checks = [
-    { name: 'Title tag', test: titanicHtml.includes('<title>RMS Titanic (1912) — Shipwreck Location, Casualties &amp; History | Wreckship</title>') },
+    { name: 'Title tag', test: titanicHtml.includes('<title>RMS Titanic (1912) Shipwreck: Location &amp; History | Wreckship</title>') },
     { name: 'Canonical URL', test: titanicHtml.includes('<link rel="canonical" href="https://www.wreckship.me/wreck/titanic/">') },
     { name: 'Schema.org Event JSON-LD', test: titanicHtml.includes('"@type": "Event"') && titanicHtml.includes('"name": "RMS Titanic"') },
     { name: 'Schema.org BreadcrumbList JSON-LD', test: titanicHtml.includes('"@type": "BreadcrumbList"') },

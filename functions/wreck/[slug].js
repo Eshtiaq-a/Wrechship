@@ -125,7 +125,7 @@ function categoryHubSlug(cls) {
   return valid.has(cls) ? cls : null;
 }
 
-function generateSchemaOrg(wreck, slug, categoryColor, base) {
+function generateSchemaOrg(wreck, slug, categoryColor, base, imageUrl) {
   const name = wreck.name;
   const desc = wreck.desc || `Historical shipwreck record for ${name} in the Wreckship maritime database.`;
   const isoDate = parseIsoDate(wreck.date);
@@ -133,7 +133,6 @@ function generateSchemaOrg(wreck, slug, categoryColor, base) {
   const lon = Number(wreck.lon);
   const hasGeo = Number.isFinite(lat) && Number.isFinite(lon);
   const sea = wreck.sea || 'Maritime location';
-  const imageUrl = `${base}/assets/social/wrecks/${slug}.png`;
   const canonicalUrl = `${base}/wreck/${slug}/`;
   const cls = wreck.cls || 'other';
   const categoryLabel = getCategoryLabel(cls);
@@ -289,14 +288,16 @@ function generateRelatedHtml(related) {
   return html;
 }
 
-function getWreckImageUrl(wreck, base) {
-  const slug = wreck.slug || slugify(wreck.name);
-  return `${base}/assets/social/wrecks/${slug}.png`;
-}
-
-function getWreckImagePath(wreck) {
-  const slug = wreck.slug || slugify(wreck.name);
-  return `/assets/social/wrecks/${slug}.png`;
+async function resolveWreckImagePath(slug, env, requestUrl) {
+  const candidate = `/assets/social/wrecks/${slug}.png`;
+  try {
+    if (env && env.ASSETS) {
+      const checkUrl = new URL(candidate, requestUrl);
+      const res = await env.ASSETS.fetch(new Request(checkUrl, { method: 'HEAD' }));
+      if (res && res.ok) return candidate;
+    }
+  } catch {}
+  return '/assets/social/og-default.png';
 }
 
 export async function onRequestGet({ params, env, request }) {
@@ -377,7 +378,7 @@ export async function onRequestGet({ params, env, request }) {
   }
 
   // Build the HTML page
-  const html = await renderWreckPage(wreck, lookupSlug, request.url);
+  const html = await renderWreckPage(wreck, lookupSlug, request.url, env);
 
   return new Response(html, {
     headers: {
@@ -421,7 +422,7 @@ function notFoundResponse(request) {
   });
 }
 
-async function renderWreckPage(wreck, slug, requestUrl) {
+async function renderWreckPage(wreck, slug, requestUrl, env) {
   const base = siteBaseUrl(requestUrl);
   const name = wreck.name;
   const date = wreck.date;
@@ -461,23 +462,28 @@ async function renderWreckPage(wreck, slug, requestUrl) {
   // External links (verified sources only — no fabricated URLs)
   const sources = findExternalLinks(wreck);
   const primaryWebsite = getPrimaryWebsite(wreck);
-  const imageUrl = getWreckImageUrl(wreck, base);
-  const imagePath = getWreckImagePath(wreck);
+  const imagePath = await resolveWreckImagePath(slug, env, requestUrl);
+  const imageUrl = `${base}${imagePath}`;
 
   const canonicalUrl = `${base}/wreck/${slug}/`;
   const parsedYear = parseYear(date);
   const isoDate = parseIsoDate(date);
   const catSlug = categoryHubSlug(cls);
 
+  // Crisp Google SERP title (~50-60 chars target to prevent truncation/rewrites)
   const pageTitle = parsedYear
-    ? `${name} (${parsedYear}) — Shipwreck Location, Casualties & History | Wreckship`
-    : `${name} — Shipwreck Location, Coordinates & History | Wreckship`;
+    ? (name.length <= 24
+        ? `${name} (${parsedYear}) Shipwreck: Location & History | Wreckship`
+        : `${name} (${parsedYear}) Shipwreck | Wreckship`)
+    : (name.length <= 28
+        ? `${name} Shipwreck: Location & History | Wreckship`
+        : `${name} Shipwreck | Wreckship`);
 
-  const deathClause = (deaths !== null && deaths !== undefined && String(deaths).trim() !== '')
-    ? `${deathsDisplay} recorded casualties, `
-    : '';
-  const description = `${name} shipwreck${parsedYear ? ` (${parsedYear})` : ''} in ${sea}: ${deathClause}coordinates ${coordsDisplay}, historical summary, sources, and 3D map on Wreckship.`;
-  const schema = generateSchemaOrg(wreck, slug, categoryColor, base);
+  const hasKnownDeaths = deaths !== null && deaths !== undefined && String(deaths).trim() !== '' && String(deaths).trim().toLowerCase() !== 'unknown';
+  const deathClause = hasKnownDeaths ? `${deathsDisplay} casualties, ` : '';
+  const rawDesc = `${name} shipwreck${parsedYear ? ` (${parsedYear})` : ''} in ${sea}: ${deathClause}coordinates ${coordsDisplay}, primary sources, and interactive 3D map.`;
+  const description = rawDesc.length > 158 ? rawDesc.slice(0, 155).replace(/\s+\S*$/, '') + '…' : rawDesc;
+  const schema = generateSchemaOrg(wreck, slug, categoryColor, base, imageUrl);
 
   // Build sources HTML
   const sourcesHtml = generateSourcesHtml(sources, name);
