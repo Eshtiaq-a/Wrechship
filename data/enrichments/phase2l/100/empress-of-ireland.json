@@ -1,0 +1,139 @@
+{
+  "id": "wsk-empress-of-ireland",
+  "original_record_key": {
+    "name": "RMS Empress of Ireland",
+    "slug": "empress-of-ireland",
+    "record_content_hash": "3620d285d56db6bf"
+  },
+  "generated_description": "On 29 May 1914, the Canadian passenger liner RMS Empress of Ireland, operating as a transatlantic ferry, struck the Norwegian collier Storstad in thick fog on the St. Lawrence River, Canada. The vessel sank in approximately 14 minutes, resulting in 1,012 fatalities. This event is identified in the provided sources as Canada's worst peacetime maritime disaster.",
+  "suggested_fields": {
+    "date": {
+      "value": "1914-05-29",
+      "confidence": 1.0,
+      "evidence": "Direct match with catalogue record Date field: 1914-05-29."
+    },
+    "vessel_type": {
+      "value": "ferry",
+      "confidence": 1.0,
+      "evidence": "Direct match with catalogue record Vessel Classification field: ferry."
+    },
+    "casualties": {
+      "value": "1012",
+      "confidence": 1.0,
+      "evidence": "Direct match with catalogue record Deaths / Casualties field: 1012."
+    },
+    "location_context": {
+      "value": "St. Lawrence River, Canada",
+      "confidence": 1.0,
+      "evidence": "Direct match with catalogue record Sea / Location field: St. Lawrence River, Canada."
+    }
+  },
+  "sources_consulted": [
+    "https://en.wikipedia.org/wiki/RMS_Empress_of_Ireland",
+    "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_the_20th_century"
+  ],
+  "conflicts": [],
+  "insufficient_evidence_fields": [],
+  "uncertainty_notes": "The vessel is classically described as a passenger ship or mail steamer; the catalogue's classification as 'ferry' is retained as ground truth. The specific name of the collier (Storstad) is included in the description as a contextual enrichment derived from the provided Wikipedia sources, but is not a structured field. No conflicts were identified between the catalogue record and the provided sources.",
+  "fact_check": {
+    "verdict": "consistent",
+    "conflicts": [],
+    "checks_run": [
+      "schema_types",
+      "coordinate_ban",
+      "no_evidence",
+      "invented_date",
+      "perturbation"
+    ]
+  },
+  "confidence": 1.0,
+  "model": "agnes/agnes-3.0-flash",
+  "provider": "freellmapi",
+  "prompt_version": "pv-2",
+  "generated_at": "2026-12-29T13:06:30.519947+00:00",
+  "validation_status": "pending_human_review",
+  "human_approval_required": true,
+  "auto_approved": false,
+  "machine_eligible": true,
+  "validation_flags": [],
+  "perturbation_applied": false,
+  "evidence_audit_summary": {
+    "ok": true,
+    "findings_count": 4,
+    "classification": {
+      "date": "verified",
+      "vessel_type": "verified",
+      "casualties": "verified",
+      "location_context": "verified"
+    }
+  },
+  "provenance_summary": {
+    "max_level": 1,
+    "level_counts": {
+      "0": 0,
+      "1": 4,
+      "2": 0
+    },
+    "ok": true
+  },
+  "quality_gate": {
+    "decision": "QUARANTINED",
+    "scores": {
+      "factual_confidence": 1.0,
+      "provenance_quality": 0.25,
+      "evidence_support": 1.0,
+      "overall": 0.775
+    },
+    "findings": [
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "date",
+        "message": "field date: evidence contains quotation(s) about a different ship/event, not related to RMS Empress of Ireland"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "vessel_type",
+        "message": "field vessel_type: evidence contains quotation(s) about a different ship/event, not related to RMS Empress of Ireland"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "casualties",
+        "message": "field casualties: evidence contains quotation(s) about a different ship/event, not related to RMS Empress of Ireland"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "location_context",
+        "message": "field location_context: evidence contains quotation(s) about a different ship/event, not related to RMS Empress of Ireland"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "casualties",
+        "message": "Low provenance trust level 1 for field 'casualties'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "date",
+        "message": "Low provenance trust level 1 for field 'date'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "location_context",
+        "message": "Low provenance trust level 1 for field 'location_context'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "vessel_type",
+        "message": "Low provenance trust level 1 for field 'vessel_type'"
+      }
+    ],
+    "decision_reason": "Major defect detected: unrelated_quotation: field date: evidence contains quotation(s) about a different ship/event, not related to RMS Empress of Ireland; unrelated_quotation: field vessel_type: evidence contains quotation(s) about a different ship/event, not related to RMS Empress of Ireland; unrelated_quotation: field casualties: evidence contains quotation(s) about a different ship/event, not related to RMS Empress of Ireland; unrelated_quotation: field location_context: evidence contains quotation(s) about a different ship/event, not related to RMS Empress of Ireland; unsupported_claim: Low provenance trust level 1 for field 'casualties'; unsupported_claim: Low provenance trust level 1 for field 'date'; unsupported_claim: Low provenance trust level 1 for field 'location_context'; unsupported_claim: Low provenance trust level 1 for field 'vessel_type'"
+  }
+}

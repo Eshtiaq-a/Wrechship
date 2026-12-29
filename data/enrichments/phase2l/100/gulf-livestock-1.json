@@ -1,0 +1,158 @@
+{
+  "id": "wsk-gulf-livestock-1",
+  "original_record_key": {
+    "name": "Gulf Livestock 1",
+    "slug": "gulf-livestock-1",
+    "record_content_hash": "872a98a4725eb63b"
+  },
+  "generated_description": "Gulf Livestock 1 was recorded as a livestock carrier in the catalogue. It was lost during Typhoon Maysak in the East China Sea on 2020-09-02. The catalogue classifies it as military, which conflicts with its vessel type description.",
+  "suggested_fields": {
+    "date": {
+      "value": "2020-09-02",
+      "confidence": 0.9,
+      "evidence": "Catalogue record field: Date"
+    },
+    "vessel_type": {
+      "value": "livestock carrier",
+      "confidence": 0.8,
+      "evidence": "Catalogue Description: 'Gulf Livestock 1 was a livestock carrier.' This conflicts with Vessel Classification: 'military'."
+    },
+    "casualties": {
+      "value": "UNKNOWN",
+      "confidence": 0.0,
+      "evidence": "Catalogue record field: Deaths / Casualties is listed as Unknown. No sources provided to verify."
+    },
+    "location_context": {
+      "value": "Lost during Typhoon Maysak, East China Sea",
+      "confidence": 0.9,
+      "evidence": "Catalogue record field: Sea / Location"
+    }
+  },
+  "sources_consulted": [],
+  "conflicts": [
+    {
+      "field": "vessel_type",
+      "observed": "military (from Vessel Classification)",
+      "expected": "livestock carrier (from Catalogue Description)",
+      "reasoning": "The catalogue description explicitly identifies the vessel as a livestock carrier, which contradicts the military classification provided in the structured field. No sources are provided to resolve this discrepancy."
+    }
+  ],
+  "insufficient_evidence_fields": [
+    "casualties"
+  ],
+  "uncertainty_notes": "No sources were provided in the input record, so all suggestions rely solely on the catalogue record. The conflict between 'military' classification and 'livestock carrier' description cannot be resolved without external verification. Casualty figures are explicitly marked Unknown in the catalogue, and no additional information is available.",
+  "fact_check": {
+    "verdict": "conflict",
+    "conflicts": [
+      {
+        "field": "vessel_type",
+        "observed": "military (from Vessel Classification)",
+        "expected": "livestock carrier (from Catalogue Description)",
+        "reasoning": "The catalogue description explicitly identifies the vessel as a livestock carrier, which contradicts the military classification provided in the structured field. No sources are provided to resolve this discrepancy."
+      }
+    ],
+    "checks_run": [
+      "schema_types",
+      "coordinate_ban",
+      "no_evidence",
+      "invented_date",
+      "perturbation"
+    ]
+  },
+  "confidence": 0.65,
+  "model": "agnes/agnes-3.0-flash",
+  "provider": "freellmapi",
+  "prompt_version": "pv-2",
+  "generated_at": "2026-12-29T13:12:11.001035+00:00",
+  "validation_status": "pending_human_review",
+  "human_approval_required": true,
+  "auto_approved": false,
+  "machine_eligible": true,
+  "validation_flags": [],
+  "perturbation_applied": false,
+  "evidence_audit_summary": {
+    "ok": true,
+    "findings_count": 5,
+    "classification": {
+      "date": "verified",
+      "vessel_type": "verified",
+      "casualties": "verified",
+      "location_context": "verified"
+    }
+  },
+  "provenance_summary": {
+    "max_level": 1,
+    "level_counts": {
+      "0": 0,
+      "1": 4,
+      "2": 0
+    },
+    "ok": true
+  },
+  "quality_gate": {
+    "decision": "QUARANTINED",
+    "scores": {
+      "factual_confidence": 1.0,
+      "provenance_quality": 0.25,
+      "evidence_support": 1.0,
+      "overall": 0.775
+    },
+    "findings": [
+      {
+        "severity": "major",
+        "code": "contradictory_evidence",
+        "field": "vessel_type",
+        "message": "field vessel_type: evidence contains contradictory value relative to claimed value 'livestock carrier'"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "vessel_type",
+        "message": "field vessel_type: evidence contains quotation(s) about a different ship/event, not related to Gulf Livestock 1"
+      },
+      {
+        "severity": "major",
+        "code": "numeric_date_mismatch",
+        "field": "vessel_type",
+        "message": "field vessel_type: numeric/date value in evidence differs from claimed/recorded value"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "casualties",
+        "message": "field casualties: evidence contains quotation(s) about a different ship/event, not related to Gulf Livestock 1"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "location_context",
+        "message": "field location_context: evidence contains quotation(s) about a different ship/event, not related to Gulf Livestock 1"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "casualties",
+        "message": "Low provenance trust level 1 for field 'casualties'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "date",
+        "message": "Low provenance trust level 1 for field 'date'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "location_context",
+        "message": "Low provenance trust level 1 for field 'location_context'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "vessel_type",
+        "message": "Low provenance trust level 1 for field 'vessel_type'"
+      }
+    ],
+    "decision_reason": "Major defect detected: contradictory_evidence: field vessel_type: evidence contains contradictory value relative to claimed value 'livestock carrier'; unrelated_quotation: field vessel_type: evidence contains quotation(s) about a different ship/event, not related to Gulf Livestock 1; numeric_date_mismatch: field vessel_type: numeric/date value in evidence differs from claimed/recorded value; unrelated_quotation: field casualties: evidence contains quotation(s) about a different ship/event, not related to Gulf Livestock 1; unrelated_quotation: field location_context: evidence contains quotation(s) about a different ship/event, not related to Gulf Livestock 1; unsupported_claim: Low provenance trust level 1 for field 'casualties'; unsupported_claim: Low provenance trust level 1 for field 'date'; unsupported_claim: Low provenance trust level 1 for field 'location_context'; unsupported_claim: Low provenance trust level 1 for field 'vessel_type'"
+  }
+}

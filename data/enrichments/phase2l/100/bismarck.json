@@ -1,0 +1,147 @@
+{
+  "id": "wsk-bismarck",
+  "original_record_key": {
+    "name": "Bismarck",
+    "slug": "bismarck",
+    "record_content_hash": "c1b25ca8852fdaf9"
+  },
+  "generated_description": "The German battleship Bismarck was sunk on 27 May 1941 in the North Atlantic west of Brest, France. After damaging HMS Hood, she was cornered by a larger British fleet, crippled by torpedo bombers, and finally scuttled by her own crew. This event is one of the most famous naval engagements of the Second World War.",
+  "suggested_fields": {
+    "date": {
+      "value": "1941-05-27",
+      "confidence": 0.98,
+      "evidence": "Catalogue record explicitly states 'Date: 1941-05-27'."
+    },
+    "vessel_type": {
+      "value": "battleship",
+      "confidence": 0.95,
+      "evidence": "Catalogue description refers to 'German battleship' and 'Vessel Classification: military'. 'Battleship' is more specific than 'military' but consistent with the description."
+    },
+    "casualties": {
+      "value": "2091",
+      "confidence": 0.95,
+      "evidence": "Catalogue record explicitly states 'Deaths / Casualties: 2091'."
+    },
+    "location_context": {
+      "value": "North Atlantic, west of Brest, France",
+      "confidence": 0.95,
+      "evidence": "Catalogue record explicitly states 'Sea / Location: North Atlantic, west of Brest, France'."
+    }
+  },
+  "sources_consulted": [
+    "https://en.wikipedia.org/wiki/German_battleship_Bismarck",
+    "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_World_War_II"
+  ],
+  "conflicts": [
+    {
+      "field": "vessel_type",
+      "observed": "military",
+      "expected": "battleship",
+      "reasoning": "The catalogue record classifies the vessel as 'military', but the description explicitly identifies it as a 'German battleship'. 'Battleship' is a more precise and accurate classification for a specific record enrichment. This is a refinement, not a contradiction, but a conflict entry is required per rule 2G-A because the suggested value differs from the mapped catalogue field."
+    }
+  ],
+  "insufficient_evidence_fields": [],
+  "uncertainty_notes": "The catalogue data is consistent with the well-documented historical record of the Bismarck's sinking. The casualty figure of 2091 is widely cited but can vary by source; the catalogue value is preserved here. No coordinates are included in the output per rule 7.",
+  "fact_check": {
+    "verdict": "conflict",
+    "conflicts": [
+      {
+        "field": "vessel_type",
+        "observed": "military",
+        "expected": "battleship",
+        "reasoning": "The catalogue record classifies the vessel as 'military', but the description explicitly identifies it as a 'German battleship'. 'Battleship' is a more precise and accurate classification for a specific record enrichment. This is a refinement, not a contradiction, but a conflict entry is required per rule 2G-A because the suggested value differs from the mapped catalogue field."
+      }
+    ],
+    "checks_run": [
+      "schema_types",
+      "coordinate_ban",
+      "no_evidence",
+      "invented_date",
+      "perturbation"
+    ]
+  },
+  "confidence": 0.9575,
+  "model": "agnes/agnes-3.0-flash",
+  "provider": "freellmapi",
+  "prompt_version": "pv-2",
+  "generated_at": "2026-12-29T13:15:02.935949+00:00",
+  "validation_status": "pending_human_review",
+  "human_approval_required": true,
+  "auto_approved": false,
+  "machine_eligible": true,
+  "validation_flags": [],
+  "perturbation_applied": false,
+  "evidence_audit_summary": {
+    "ok": true,
+    "findings_count": 3,
+    "classification": {
+      "date": "verified",
+      "vessel_type": "verified",
+      "casualties": "verified",
+      "location_context": "verified"
+    }
+  },
+  "provenance_summary": {
+    "max_level": 1,
+    "level_counts": {
+      "0": 0,
+      "1": 4,
+      "2": 0
+    },
+    "ok": true
+  },
+  "quality_gate": {
+    "decision": "QUARANTINED",
+    "scores": {
+      "factual_confidence": 1.0,
+      "provenance_quality": 0.25,
+      "evidence_support": 1.0,
+      "overall": 0.775
+    },
+    "findings": [
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "vessel_type",
+        "message": "field vessel_type: evidence contains quotation(s) about a different ship/event, not related to Bismarck"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "casualties",
+        "message": "field casualties: evidence contains quotation(s) about a different ship/event, not related to Bismarck"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "location_context",
+        "message": "field location_context: evidence contains quotation(s) about a different ship/event, not related to Bismarck"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "casualties",
+        "message": "Low provenance trust level 1 for field 'casualties'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "date",
+        "message": "Low provenance trust level 1 for field 'date'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "location_context",
+        "message": "Low provenance trust level 1 for field 'location_context'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "vessel_type",
+        "message": "Low provenance trust level 1 for field 'vessel_type'"
+      }
+    ],
+    "decision_reason": "Major defect detected: unrelated_quotation: field vessel_type: evidence contains quotation(s) about a different ship/event, not related to Bismarck; unrelated_quotation: field casualties: evidence contains quotation(s) about a different ship/event, not related to Bismarck; unrelated_quotation: field location_context: evidence contains quotation(s) about a different ship/event, not related to Bismarck; unsupported_claim: Low provenance trust level 1 for field 'casualties'; unsupported_claim: Low provenance trust level 1 for field 'date'; unsupported_claim: Low provenance trust level 1 for field 'location_context'; unsupported_claim: Low provenance trust level 1 for field 'vessel_type'"
+  }
+}

@@ -1,0 +1,158 @@
+{
+  "id": "wsk-ara-general-belgrano",
+  "original_record_key": {
+    "name": "ARA General Belgrano",
+    "slug": "ara-general-belgrano",
+    "record_content_hash": "6969bc35b6fcb590"
+  },
+  "generated_description": "Torpedoed by the British nuclear submarine HMS Conqueror during the Falklands War on 2 May 1982. The sinking of the Argentine cruiser, formerly the USS Phoenix, remains the conflict's most lethal single episode, resulting in 323 fatalities. The wreck lies at catalogue coordinates: -55.27, -61.87 in the South Atlantic, near the Falkland Islands.",
+  "suggested_fields": {
+    "date": {
+      "value": "1982-05-02",
+      "confidence": 0.95,
+      "evidence": "Catalogue record explicitly lists the date as 1982-05-02; Wikipedia source confirms the sinking occurred on 2 May 1982."
+    },
+    "vessel_type": {
+      "value": "military",
+      "confidence": 0.95,
+      "evidence": "Catalogue record classifies the vessel as military; Wikipedia identifies it as an Argentine Navy cruiser."
+    },
+    "casualties": {
+      "value": 323,
+      "confidence": 0.95,
+      "evidence": "Catalogue record lists 323 deaths; Wikipedia source confirms 323 crew members were lost."
+    },
+    "location_context": {
+      "value": "South Atlantic, near the Falkland Islands",
+      "confidence": 0.95,
+      "evidence": "Catalogue record specifies this location; Wikipedia confirms the sinking occurred approximately 18 miles off the coast of Pebble Island."
+    }
+  },
+  "sources_consulted": [
+    "https://en.wikipedia.org/wiki/ARA_General_Belgrano"
+  ],
+  "conflicts": [],
+  "insufficient_evidence_fields": [],
+  "uncertainty_notes": "All suggested fields align with the catalogue record and the provided source. No contradictions were identified. Coordinates are not repeated as new data, only referenced as catalogue values within the description where explicitly permitted.",
+  "fact_check": {
+    "verdict": "insufficient",
+    "conflicts": [],
+    "checks_run": [
+      "schema_types",
+      "coordinate_ban",
+      "no_evidence",
+      "invented_date",
+      "perturbation"
+    ]
+  },
+  "confidence": 0.95,
+  "model": "agnes/agnes-3.0-flash",
+  "provider": "freellmapi",
+  "prompt_version": "pv-2",
+  "generated_at": "2026-12-29T13:18:05.817615+00:00",
+  "validation_status": "pending_human_review",
+  "human_approval_required": true,
+  "auto_approved": false,
+  "machine_eligible": true,
+  "validation_flags": [
+    "coordinate_echo_in_text"
+  ],
+  "perturbation_applied": false,
+  "evidence_audit_summary": {
+    "ok": true,
+    "findings_count": 7,
+    "classification": {
+      "date": "verified",
+      "vessel_type": "verified",
+      "casualties": "verified",
+      "location_context": "verified"
+    }
+  },
+  "provenance_summary": {
+    "max_level": 1,
+    "level_counts": {
+      "0": 0,
+      "1": 4,
+      "2": 0
+    },
+    "ok": true
+  },
+  "quality_gate": {
+    "decision": "QUARANTINED",
+    "scores": {
+      "factual_confidence": 1.0,
+      "provenance_quality": 0.25,
+      "evidence_support": 1.0,
+      "overall": 0.775
+    },
+    "findings": [
+      {
+        "severity": "major",
+        "code": "contradictory_evidence",
+        "field": "date",
+        "message": "field date: evidence contains contradictory value relative to claimed value '1982-05-02'"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "date",
+        "message": "field date: evidence contains quotation(s) about a different ship/event, not related to ARA General Belgrano"
+      },
+      {
+        "severity": "major",
+        "code": "numeric_date_mismatch",
+        "field": "date",
+        "message": "field date: numeric/date value in evidence differs from claimed/recorded value"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "vessel_type",
+        "message": "field vessel_type: evidence contains quotation(s) about a different ship/event, not related to ARA General Belgrano"
+      },
+      {
+        "severity": "major",
+        "code": "contradictory_evidence",
+        "field": "location_context",
+        "message": "field location_context: evidence contains contradictory value relative to claimed value 'South Atlantic, near the Falkland Islands'"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "location_context",
+        "message": "field location_context: evidence contains quotation(s) about a different ship/event, not related to ARA General Belgrano"
+      },
+      {
+        "severity": "major",
+        "code": "numeric_date_mismatch",
+        "field": "location_context",
+        "message": "field location_context: numeric/date value in evidence differs from claimed/recorded value"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "casualties",
+        "message": "Low provenance trust level 1 for field 'casualties'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "date",
+        "message": "Low provenance trust level 1 for field 'date'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "location_context",
+        "message": "Low provenance trust level 1 for field 'location_context'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "vessel_type",
+        "message": "Low provenance trust level 1 for field 'vessel_type'"
+      }
+    ],
+    "decision_reason": "Major defect detected: contradictory_evidence: field date: evidence contains contradictory value relative to claimed value '1982-05-02'; unrelated_quotation: field date: evidence contains quotation(s) about a different ship/event, not related to ARA General Belgrano; numeric_date_mismatch: field date: numeric/date value in evidence differs from claimed/recorded value; unrelated_quotation: field vessel_type: evidence contains quotation(s) about a different ship/event, not related to ARA General Belgrano; contradictory_evidence: field location_context: evidence contains contradictory value relative to claimed value 'South Atlantic, near the Falkland Islands'; unrelated_quotation: field location_context: evidence contains quotation(s) about a different ship/event, not related to ARA General Belgrano; numeric_date_mismatch: field location_context: numeric/date value in evidence differs from claimed/recorded value; unsupported_claim: Low provenance trust level 1 for field 'casualties'; unsupported_claim: Low provenance trust level 1 for field 'date'; unsupported_claim: Low provenance trust level 1 for field 'location_context'; unsupported_claim: Low provenance trust level 1 for field 'vessel_type'"
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "id": "wsk-eagle-2",
+  "original_record_key": {
+    "name": "HMS Eagle",
+    "slug": "eagle-2",
+    "record_content_hash": "38dace35052ae049"
+  },
+  "generated_description": "The catalogue record for HMS Eagle (dated 11 August 1942) lists a 'cargo' vessel, yet its description identifies it as an aircraft carrier that was torpedoed by U-73. No external sources were provided in the input record to verify these details or resolve the classification discrepancy.",
+  "suggested_fields": {
+    "date": {
+      "value": "11 August 1942",
+      "confidence": 1.0,
+      "evidence": "Catalogue record field: Date"
+    },
+    "vessel_type": {
+      "value": "NEEDS_REVIEW",
+      "confidence": 0.2,
+      "evidence": "Conflict between Catalogue Classification ('cargo') and Catalogue Description ('aircraft carrier') within the input record."
+    },
+    "casualties": {
+      "value": "Unknown",
+      "confidence": 1.0,
+      "evidence": "Catalogue record field: Deaths / Casualties"
+    },
+    "location_context": {
+      "value": "international waters",
+      "confidence": 1.0,
+      "evidence": "Catalogue record field: Sea / Location"
+    }
+  },
+  "sources_consulted": [],
+  "conflicts": [
+    {
+      "field": "vessel_type",
+      "observed": "cargo",
+      "expected": "aircraft carrier",
+      "reasoning": "The 'Vessel Classification' field in the catalogue record is 'cargo', but the 'Catalogue Description' states it was 'An aircraft carrier'. Without external sources provided, this discrepancy cannot be resolved."
+    }
+  ],
+  "insufficient_evidence_fields": [
+    "vessel_type"
+  ],
+  "uncertainty_notes": "The input record contains no external sources. The vessel type is highly uncertain due to a direct contradiction between the classification field and the description. Coordinates and location context are taken directly from the catalogue fields without independent verification.",
+  "fact_check": {
+    "verdict": "conflict",
+    "conflicts": [
+      {
+        "field": "vessel_type",
+        "observed": "cargo",
+        "expected": "aircraft carrier",
+        "reasoning": "The 'Vessel Classification' field in the catalogue record is 'cargo', but the 'Catalogue Description' states it was 'An aircraft carrier'. Without external sources provided, this discrepancy cannot be resolved."
+      }
+    ],
+    "checks_run": [
+      "schema_types",
+      "coordinate_ban",
+      "no_evidence",
+      "invented_date",
+      "perturbation"
+    ]
+  },
+  "confidence": 0.8,
+  "model": "agnes/agnes-3.0-flash",
+  "provider": "freellmapi",
+  "prompt_version": "pv-2",
+  "generated_at": "2026-12-29T13:09:05.179756+00:00",
+  "validation_status": "pending_human_review",
+  "human_approval_required": true,
+  "auto_approved": false,
+  "machine_eligible": true,
+  "validation_flags": [],
+  "perturbation_applied": false,
+  "evidence_audit_summary": {
+    "ok": true,
+    "findings_count": 3,
+    "classification": {
+      "date": "verified",
+      "vessel_type": "verified",
+      "casualties": "verified",
+      "location_context": "verified"
+    }
+  },
+  "provenance_summary": {
+    "max_level": 1,
+    "level_counts": {
+      "0": 0,
+      "1": 4,
+      "2": 0
+    },
+    "ok": true
+  },
+  "quality_gate": {
+    "decision": "QUARANTINED",
+    "scores": {
+      "factual_confidence": 1.0,
+      "provenance_quality": 0.25,
+      "evidence_support": 1.0,
+      "overall": 0.775
+    },
+    "findings": [
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "vessel_type",
+        "message": "field vessel_type: evidence contains quotation(s) about a different ship/event, not related to HMS Eagle"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "casualties",
+        "message": "field casualties: evidence contains quotation(s) about a different ship/event, not related to HMS Eagle"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "location_context",
+        "message": "field location_context: evidence contains quotation(s) about a different ship/event, not related to HMS Eagle"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "casualties",
+        "message": "Low provenance trust level 1 for field 'casualties'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "date",
+        "message": "Low provenance trust level 1 for field 'date'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "location_context",
+        "message": "Low provenance trust level 1 for field 'location_context'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "vessel_type",
+        "message": "Low provenance trust level 1 for field 'vessel_type'"
+      }
+    ],
+    "decision_reason": "Major defect detected: unrelated_quotation: field vessel_type: evidence contains quotation(s) about a different ship/event, not related to HMS Eagle; unrelated_quotation: field casualties: evidence contains quotation(s) about a different ship/event, not related to HMS Eagle; unrelated_quotation: field location_context: evidence contains quotation(s) about a different ship/event, not related to HMS Eagle; unsupported_claim: Low provenance trust level 1 for field 'casualties'; unsupported_claim: Low provenance trust level 1 for field 'date'; unsupported_claim: Low provenance trust level 1 for field 'location_context'; unsupported_claim: Low provenance trust level 1 for field 'vessel_type'"
+  }
+}

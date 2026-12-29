@@ -1,0 +1,158 @@
+{
+  "id": "wsk-htms-sukhothai",
+  "original_record_key": {
+    "name": "HTMS Sukhothai",
+    "slug": "htms-sukhothai",
+    "record_content_hash": "3358b7b23839dad7"
+  },
+  "generated_description": "HTMS Sukhothai was a corvette. Incident: Capsized/sank, Gulf of Thailand.",
+  "suggested_fields": {
+    "date": {
+      "value": "2022-12-18",
+      "confidence": 1.0,
+      "evidence": "Catalogue Date field: 2022-12-18"
+    },
+    "vessel_type": {
+      "value": "military",
+      "confidence": 1.0,
+      "evidence": "Catalogue Vessel Classification field: military"
+    },
+    "casualties": {
+      "value": "Unknown",
+      "confidence": 1.0,
+      "evidence": "Catalogue Deaths / Casualties field: Unknown"
+    },
+    "location_context": {
+      "value": "Gulf of Thailand",
+      "confidence": 0.95,
+      "evidence": "Catalogue Sea / Location field: Capsized/sank, Gulf of Thailand; Catalogue Latitude: 10.97, Longitude: 99.25"
+    }
+  },
+  "sources_consulted": [
+    "None provided"
+  ],
+  "conflicts": [],
+  "insufficient_evidence_fields": [
+    "casualties"
+  ],
+  "uncertainty_notes": "No external sources were provided to verify or enrich the record beyond the catalogue data. The casualty figure is explicitly listed as Unknown. The vessel type is recorded as 'military' in the classification, while the description mentions it was a 'corvette', which is consistent but not explicitly defined by the sources. The location is specified as the Gulf of Thailand with approximate coordinates.",
+  "fact_check": {
+    "verdict": "consistent",
+    "conflicts": [],
+    "checks_run": [
+      "schema_types",
+      "coordinate_ban",
+      "no_evidence",
+      "invented_date",
+      "perturbation"
+    ]
+  },
+  "confidence": 0.0,
+  "model": "agnes/agnes-3.0-flash",
+  "provider": "freellmapi",
+  "prompt_version": "pv-2",
+  "generated_at": "2026-12-29T13:12:12.391980+00:00",
+  "validation_status": "pending_human_review",
+  "human_approval_required": true,
+  "auto_approved": false,
+  "machine_eligible": false,
+  "validation_flags": [],
+  "perturbation_applied": false,
+  "evidence_audit_summary": {
+    "ok": true,
+    "findings_count": 5,
+    "classification": {
+      "date": "verified",
+      "vessel_type": "verified",
+      "casualties": "verified",
+      "location_context": "verified"
+    }
+  },
+  "provenance_summary": {
+    "max_level": 1,
+    "level_counts": {
+      "0": 0,
+      "1": 4,
+      "2": 0
+    },
+    "ok": true
+  },
+  "quality_gate": {
+    "decision": "REJECTED",
+    "scores": {
+      "factual_confidence": 0.1,
+      "provenance_quality": 0.25,
+      "evidence_support": 1.0,
+      "overall": 0.415
+    },
+    "findings": [
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "vessel_type",
+        "message": "field vessel_type: evidence contains quotation(s) about a different ship/event, not related to HTMS Sukhothai"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "casualties",
+        "message": "field casualties: evidence contains quotation(s) about a different ship/event, not related to HTMS Sukhothai"
+      },
+      {
+        "severity": "major",
+        "code": "contradictory_evidence",
+        "field": "location_context",
+        "message": "field location_context: evidence contains contradictory value relative to claimed value 'Gulf of Thailand'"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "location_context",
+        "message": "field location_context: evidence contains quotation(s) about a different ship/event, not related to HTMS Sukhothai"
+      },
+      {
+        "severity": "major",
+        "code": "numeric_date_mismatch",
+        "field": "location_context",
+        "message": "field location_context: numeric/date value in evidence differs from claimed/recorded value"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "casualties",
+        "message": "Low provenance trust level 1 for field 'casualties'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "date",
+        "message": "Low provenance trust level 1 for field 'date'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "location_context",
+        "message": "Low provenance trust level 1 for field 'location_context'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "vessel_type",
+        "message": "Low provenance trust level 1 for field 'vessel_type'"
+      },
+      {
+        "severity": "critical",
+        "code": "validation_error",
+        "field": null,
+        "message": "unsupported_assertion"
+      },
+      {
+        "severity": "critical",
+        "code": "validation_error",
+        "field": null,
+        "message": "coordinate_in_suggested_field"
+      }
+    ],
+    "decision_reason": "Critical defect detected: validation_error: unsupported_assertion; validation_error: coordinate_in_suggested_field"
+  }
+}

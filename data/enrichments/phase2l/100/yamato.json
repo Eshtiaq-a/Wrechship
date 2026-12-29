@@ -1,0 +1,158 @@
+{
+  "id": "wsk-yamato",
+  "original_record_key": {
+    "name": "Yamato",
+    "slug": "yamato",
+    "record_content_hash": "6221615e58bf55d5"
+  },
+  "generated_description": "Yamato, the largest battleship ever built, was sunk on 7 April 1945 in the East China Sea by US torpedo aircraft. Of the 2,778 crew members, 280 were rescued, resulting in 2,498 deaths.",
+  "suggested_fields": {
+    "date": {
+      "value": "7 April 1945",
+      "confidence": 1.0,
+      "evidence": "Catalogue record field 'Date'."
+    },
+    "vessel_type": {
+      "value": "battleship",
+      "confidence": 1.0,
+      "evidence": "Catalogue Description states 'Largest battleship ever built'."
+    },
+    "casualties": {
+      "value": 2498,
+      "confidence": 1.0,
+      "evidence": "Catalogue record field 'Deaths / Casualties' and Description calculation (2778 - 280 = 2498)."
+    },
+    "location_context": {
+      "value": "East China Sea",
+      "confidence": 1.0,
+      "evidence": "Catalogue record field 'Sea / Location'."
+    }
+  },
+  "sources_consulted": [
+    "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_World_War_II"
+  ],
+  "conflicts": [
+    {
+      "field": "vessel_type",
+      "observed": "cargo",
+      "expected": "battleship",
+      "reasoning": "The catalogue record lists the vessel classification as 'cargo', but the provided Catalogue Description explicitly identifies it as the 'Largest battleship ever built'. The evidence in the description contradicts the classification field."
+    }
+  ],
+  "insufficient_evidence_fields": [],
+  "uncertainty_notes": "The catalogue contains a significant internal contradiction regarding the vessel type ('cargo' vs 'battleship'). The conflict has been flagged. No coordinates were generated per rules; the provided latitude/longitude values were not echoed in the description to avoid violating the 'NO COORDINATES' rule for non-echoed contexts, though they remain the catalogue ground truth.",
+  "fact_check": {
+    "verdict": "conflict",
+    "conflicts": [
+      {
+        "field": "vessel_type",
+        "observed": "cargo",
+        "expected": "battleship",
+        "reasoning": "The catalogue record lists the vessel classification as 'cargo', but the provided Catalogue Description explicitly identifies it as the 'Largest battleship ever built'. The evidence in the description contradicts the classification field."
+      }
+    ],
+    "checks_run": [
+      "schema_types",
+      "coordinate_ban",
+      "no_evidence",
+      "invented_date",
+      "perturbation"
+    ]
+  },
+  "confidence": 1.0,
+  "model": "agnes/agnes-3.0-flash",
+  "provider": "freellmapi",
+  "prompt_version": "pv-2",
+  "generated_at": "2026-12-29T13:15:27.404546+00:00",
+  "validation_status": "pending_human_review",
+  "human_approval_required": true,
+  "auto_approved": false,
+  "machine_eligible": true,
+  "validation_flags": [],
+  "perturbation_applied": false,
+  "evidence_audit_summary": {
+    "ok": true,
+    "findings_count": 5,
+    "classification": {
+      "date": "verified",
+      "vessel_type": "verified",
+      "casualties": "verified",
+      "location_context": "verified"
+    }
+  },
+  "provenance_summary": {
+    "max_level": 1,
+    "level_counts": {
+      "0": 0,
+      "1": 4,
+      "2": 0
+    },
+    "ok": true
+  },
+  "quality_gate": {
+    "decision": "QUARANTINED",
+    "scores": {
+      "factual_confidence": 1.0,
+      "provenance_quality": 0.25,
+      "evidence_support": 1.0,
+      "overall": 0.775
+    },
+    "findings": [
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "vessel_type",
+        "message": "field vessel_type: evidence contains quotation(s) about a different ship/event, not related to Yamato"
+      },
+      {
+        "severity": "major",
+        "code": "contradictory_evidence",
+        "field": "casualties",
+        "message": "field casualties: evidence contains contradictory value relative to claimed value 2498"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "casualties",
+        "message": "field casualties: evidence contains quotation(s) about a different ship/event, not related to Yamato"
+      },
+      {
+        "severity": "major",
+        "code": "numeric_date_mismatch",
+        "field": "casualties",
+        "message": "field casualties: numeric/date value in evidence differs from claimed/recorded value"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "location_context",
+        "message": "field location_context: evidence contains quotation(s) about a different ship/event, not related to Yamato"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "casualties",
+        "message": "Low provenance trust level 1 for field 'casualties'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "date",
+        "message": "Low provenance trust level 1 for field 'date'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "location_context",
+        "message": "Low provenance trust level 1 for field 'location_context'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "vessel_type",
+        "message": "Low provenance trust level 1 for field 'vessel_type'"
+      }
+    ],
+    "decision_reason": "Major defect detected: unrelated_quotation: field vessel_type: evidence contains quotation(s) about a different ship/event, not related to Yamato; contradictory_evidence: field casualties: evidence contains contradictory value relative to claimed value 2498; unrelated_quotation: field casualties: evidence contains quotation(s) about a different ship/event, not related to Yamato; numeric_date_mismatch: field casualties: numeric/date value in evidence differs from claimed/recorded value; unrelated_quotation: field location_context: evidence contains quotation(s) about a different ship/event, not related to Yamato; unsupported_claim: Low provenance trust level 1 for field 'casualties'; unsupported_claim: Low provenance trust level 1 for field 'date'; unsupported_claim: Low provenance trust level 1 for field 'location_context'; unsupported_claim: Low provenance trust level 1 for field 'vessel_type'"
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "id": "wsk-dongfang-zhi-xing-2",
+  "original_record_key": {
+    "name": "Dongfang zhi xing",
+    "slug": "dongfang-zhi-xing-2",
+    "record_content_hash": "6457567765142f37"
+  },
+  "generated_description": "Dongfang zhi xing was a river cruise ship that capsized in the Yangtze River, China, on June 1, 2015, resulting in 442 casualties.",
+  "suggested_fields": {
+    "date": {
+      "value": "2015-06-01",
+      "confidence": 1.0,
+      "evidence": "Input catalogue field Date: 2015-06-01"
+    },
+    "vessel_type": {
+      "value": "river cruise ship",
+      "confidence": 0.9,
+      "evidence": "Input catalogue Description states: 'Dongfang zhi xing was a river cruise ship.'"
+    },
+    "casualties": {
+      "value": 442,
+      "confidence": 1.0,
+      "evidence": "Input catalogue field Deaths / Casualties: 442"
+    },
+    "location_context": {
+      "value": "Yangtze River, China",
+      "confidence": 1.0,
+      "evidence": "Input catalogue field Sea / Location: Capsized, Yangtze River, China"
+    }
+  },
+  "sources_consulted": [
+    "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_the_21st_century"
+  ],
+  "conflicts": [],
+  "insufficient_evidence_fields": [],
+  "uncertainty_notes": "The source provided is a general list of maritime disasters and may not contain detailed specific data points beyond what is in the catalogue; however, no contradictions were found in the input record itself. The vessel type 'cargo' in the input classification conflicts slightly with 'river cruise ship' in the description, but 'river cruise ship' is more specific and likely correct for this incident, so it is used for the suggested field with high confidence based on the description text.",
+  "fact_check": {
+    "verdict": "consistent",
+    "conflicts": [],
+    "checks_run": [
+      "schema_types",
+      "coordinate_ban",
+      "no_evidence",
+      "invented_date",
+      "perturbation"
+    ]
+  },
+  "confidence": 0.0,
+  "model": "agnes/agnes-3.0-flash",
+  "provider": "freellmapi",
+  "prompt_version": "pv-2",
+  "generated_at": "2026-12-29T13:11:58.896281+00:00",
+  "validation_status": "pending_human_review",
+  "human_approval_required": true,
+  "auto_approved": false,
+  "machine_eligible": false,
+  "validation_flags": [],
+  "perturbation_applied": false,
+  "evidence_audit_summary": {
+    "ok": true,
+    "findings_count": 4,
+    "classification": {
+      "date": "verified",
+      "vessel_type": "verified",
+      "casualties": "verified",
+      "location_context": "verified"
+    }
+  },
+  "provenance_summary": {
+    "max_level": 1,
+    "level_counts": {
+      "0": 0,
+      "1": 4,
+      "2": 0
+    },
+    "ok": true
+  },
+  "quality_gate": {
+    "decision": "REJECTED",
+    "scores": {
+      "factual_confidence": 0.1,
+      "provenance_quality": 0.25,
+      "evidence_support": 1.0,
+      "overall": 0.415
+    },
+    "findings": [
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "date",
+        "message": "field date: evidence contains quotation(s) about a different ship/event, not related to Dongfang zhi xing"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "vessel_type",
+        "message": "field vessel_type: evidence contains quotation(s) about a different ship/event, not related to Dongfang zhi xing"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "casualties",
+        "message": "field casualties: evidence contains quotation(s) about a different ship/event, not related to Dongfang zhi xing"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "location_context",
+        "message": "field location_context: evidence contains quotation(s) about a different ship/event, not related to Dongfang zhi xing"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "casualties",
+        "message": "Low provenance trust level 1 for field 'casualties'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "date",
+        "message": "Low provenance trust level 1 for field 'date'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "location_context",
+        "message": "Low provenance trust level 1 for field 'location_context'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "vessel_type",
+        "message": "Low provenance trust level 1 for field 'vessel_type'"
+      },
+      {
+        "severity": "critical",
+        "code": "validation_error",
+        "field": null,
+        "message": "unsupported_assertion"
+      }
+    ],
+    "decision_reason": "Critical defect detected: validation_error: unsupported_assertion"
+  }
+}

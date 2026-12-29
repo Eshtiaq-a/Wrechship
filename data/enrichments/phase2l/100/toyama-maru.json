@@ -1,0 +1,132 @@
+{
+  "id": "wsk-toyama-maru",
+  "original_record_key": {
+    "name": "Toyama Maru",
+    "slug": "toyama-maru",
+    "record_content_hash": "ecdf17e58b8aae79"
+  },
+  "generated_description": "Toyama Maru, a military vessel, was torpedoed by USS Sturgeon on June 29, 1944, south-west of Japan. It was carrying over 6,000 personnel from the 44th Independent Mixed Brigade. The incident resulted in approximately 5,400 deaths, leaving around 600 survivors. The coordinates provided in the catalogue are approximate.",
+  "suggested_fields": {
+    "date": {
+      "value": "1944-06-29",
+      "confidence": 0.95,
+      "evidence": "Catalogue record specifies date 1944-06-29."
+    },
+    "vessel_type": {
+      "value": "military",
+      "confidence": 0.95,
+      "evidence": "Catalogue record lists Vessel Classification as 'military'."
+    },
+    "casualties": {
+      "value": "5400",
+      "confidence": 0.95,
+      "evidence": "Catalogue record lists Deaths / Casualties as 5400."
+    },
+    "location_context": {
+      "value": "Torpedoed, south-west of Japan",
+      "confidence": 0.95,
+      "evidence": "Catalogue record lists Sea / Location as 'Torpedoed, south-west of Japan'."
+    }
+  },
+  "sources_consulted": [
+    "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_World_War_II"
+  ],
+  "conflicts": [],
+  "insufficient_evidence_fields": [],
+  "uncertainty_notes": "The catalogue description notes the vessel was carrying '6000+' personnel and had '~600 survivors,' which is consistent with the stated 5400 casualties. The coordinate precision is marked as 'approx' in the catalogue. No conflicts were identified between the provided source and the catalogue record fields.",
+  "fact_check": {
+    "verdict": "consistent",
+    "conflicts": [],
+    "checks_run": [
+      "schema_types",
+      "coordinate_ban",
+      "no_evidence",
+      "invented_date",
+      "perturbation"
+    ]
+  },
+  "confidence": 0.95,
+  "model": "agnes/agnes-3.0-flash",
+  "provider": "freellmapi",
+  "prompt_version": "pv-2",
+  "generated_at": "2026-12-29T13:09:20.380923+00:00",
+  "validation_status": "pending_human_review",
+  "human_approval_required": true,
+  "auto_approved": false,
+  "machine_eligible": true,
+  "validation_flags": [],
+  "perturbation_applied": false,
+  "evidence_audit_summary": {
+    "ok": true,
+    "findings_count": 3,
+    "classification": {
+      "date": "verified",
+      "vessel_type": "verified",
+      "casualties": "verified",
+      "location_context": "verified"
+    }
+  },
+  "provenance_summary": {
+    "max_level": 1,
+    "level_counts": {
+      "0": 0,
+      "1": 4,
+      "2": 0
+    },
+    "ok": true
+  },
+  "quality_gate": {
+    "decision": "QUARANTINED",
+    "scores": {
+      "factual_confidence": 1.0,
+      "provenance_quality": 0.25,
+      "evidence_support": 1.0,
+      "overall": 0.775
+    },
+    "findings": [
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "vessel_type",
+        "message": "field vessel_type: evidence contains quotation(s) about a different ship/event, not related to Toyama Maru"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "casualties",
+        "message": "field casualties: evidence contains quotation(s) about a different ship/event, not related to Toyama Maru"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "location_context",
+        "message": "field location_context: evidence contains quotation(s) about a different ship/event, not related to Toyama Maru"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "casualties",
+        "message": "Low provenance trust level 1 for field 'casualties'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "date",
+        "message": "Low provenance trust level 1 for field 'date'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "location_context",
+        "message": "Low provenance trust level 1 for field 'location_context'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "vessel_type",
+        "message": "Low provenance trust level 1 for field 'vessel_type'"
+      }
+    ],
+    "decision_reason": "Major defect detected: unrelated_quotation: field vessel_type: evidence contains quotation(s) about a different ship/event, not related to Toyama Maru; unrelated_quotation: field casualties: evidence contains quotation(s) about a different ship/event, not related to Toyama Maru; unrelated_quotation: field location_context: evidence contains quotation(s) about a different ship/event, not related to Toyama Maru; unsupported_claim: Low provenance trust level 1 for field 'casualties'; unsupported_claim: Low provenance trust level 1 for field 'date'; unsupported_claim: Low provenance trust level 1 for field 'location_context'; unsupported_claim: Low provenance trust level 1 for field 'vessel_type'"
+  }
+}

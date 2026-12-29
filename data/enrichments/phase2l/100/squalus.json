@@ -1,0 +1,140 @@
+{
+  "id": "wsk-squalus",
+  "original_record_key": {
+    "name": "USS Squalus",
+    "slug": "squalus",
+    "record_content_hash": "38753b4ae0b533c9"
+  },
+  "generated_description": "On 23 May 1939, the USS Squalus sank off Portsmouth, New Hampshire, after a main induction valve failure flooded the vessel during a test dive. The newly developed McCann Rescue Chamber was used to rescue 33 crew members, but 26 men died in the flooded aft compartments.",
+  "suggested_fields": {
+    "date": {
+      "value": "1939-05-23",
+      "confidence": 1.0,
+      "evidence": "Input field 'Date' in catalogue record."
+    },
+    "vessel_type": {
+      "value": "submarine",
+      "confidence": 1.0,
+      "evidence": "Input field 'Vessel Classification' in catalogue record."
+    },
+    "casualties": {
+      "value": 26,
+      "confidence": 1.0,
+      "evidence": "Input field 'Deaths / Casualties' in catalogue record; consistent with 'Catalogue Description' stating 26 men died."
+    },
+    "location_context": {
+      "value": "Atlantic Ocean, off Portsmouth, New Hampshire, USA",
+      "confidence": 1.0,
+      "evidence": "Input field 'Sea / Location' in catalogue record."
+    }
+  },
+  "sources_consulted": [
+    "https://en.wikipedia.org/wiki/USS_Squalus"
+  ],
+  "conflicts": [],
+  "insufficient_evidence_fields": [],
+  "uncertainty_notes": "No conflicts detected. All suggested field values are exact echoes of the corresponding input catalogue fields. Coordinate values (latitude 42.87, longitude -70.62) have precision 'approx' and were intentionally omitted from all output fields per rule 7.",
+  "fact_check": {
+    "verdict": "insufficient",
+    "conflicts": [],
+    "checks_run": [
+      "schema_types",
+      "coordinate_ban",
+      "no_evidence",
+      "invented_date",
+      "perturbation"
+    ]
+  },
+  "confidence": 1.0,
+  "model": "agnes/agnes-3.0-flash",
+  "provider": "freellmapi",
+  "prompt_version": "pv-2",
+  "generated_at": "2026-12-29T13:12:36.354176+00:00",
+  "validation_status": "pending_human_review",
+  "human_approval_required": true,
+  "auto_approved": false,
+  "machine_eligible": true,
+  "validation_flags": [
+    "coordinate_echo_in_text"
+  ],
+  "perturbation_applied": false,
+  "evidence_audit_summary": {
+    "ok": true,
+    "findings_count": 4,
+    "classification": {
+      "date": "verified",
+      "vessel_type": "verified",
+      "casualties": "verified",
+      "location_context": "verified"
+    }
+  },
+  "provenance_summary": {
+    "max_level": 1,
+    "level_counts": {
+      "0": 0,
+      "1": 4,
+      "2": 0
+    },
+    "ok": true
+  },
+  "quality_gate": {
+    "decision": "QUARANTINED",
+    "scores": {
+      "factual_confidence": 1.0,
+      "provenance_quality": 0.25,
+      "evidence_support": 1.0,
+      "overall": 0.775
+    },
+    "findings": [
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "date",
+        "message": "field date: evidence contains quotation(s) about a different ship/event, not related to USS Squalus"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "vessel_type",
+        "message": "field vessel_type: evidence contains quotation(s) about a different ship/event, not related to USS Squalus"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "casualties",
+        "message": "field casualties: evidence contains quotation(s) about a different ship/event, not related to USS Squalus"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "location_context",
+        "message": "field location_context: evidence contains quotation(s) about a different ship/event, not related to USS Squalus"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "casualties",
+        "message": "Low provenance trust level 1 for field 'casualties'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "date",
+        "message": "Low provenance trust level 1 for field 'date'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "location_context",
+        "message": "Low provenance trust level 1 for field 'location_context'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "vessel_type",
+        "message": "Low provenance trust level 1 for field 'vessel_type'"
+      }
+    ],
+    "decision_reason": "Major defect detected: unrelated_quotation: field date: evidence contains quotation(s) about a different ship/event, not related to USS Squalus; unrelated_quotation: field vessel_type: evidence contains quotation(s) about a different ship/event, not related to USS Squalus; unrelated_quotation: field casualties: evidence contains quotation(s) about a different ship/event, not related to USS Squalus; unrelated_quotation: field location_context: evidence contains quotation(s) about a different ship/event, not related to USS Squalus; unsupported_claim: Low provenance trust level 1 for field 'casualties'; unsupported_claim: Low provenance trust level 1 for field 'date'; unsupported_claim: Low provenance trust level 1 for field 'location_context'; unsupported_claim: Low provenance trust level 1 for field 'vessel_type'"
+  }
+}

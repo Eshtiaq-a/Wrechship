@@ -1,0 +1,134 @@
+{
+  "id": "wsk-s-4",
+  "original_record_key": {
+    "name": "USS S-4",
+    "slug": "s-4",
+    "record_content_hash": "ad880f0b32c93455"
+  },
+  "generated_description": "The US Navy submarine S-4 (SS-109) sank on December 17, 1927, after colliding with the US Coast Guard cutter Paulding during a surfacing drill off Cape Cod. All 40 crew members were lost. The disaster spurred major advances in submarine rescue equipment.",
+  "suggested_fields": {
+    "date": {
+      "value": "1927-12-17",
+      "confidence": 1.0,
+      "evidence": "Catalogue record Date field: 1927-12-17."
+    },
+    "vessel_type": {
+      "value": "submarine",
+      "confidence": 1.0,
+      "evidence": "Catalogue record Vessel Classification: submarine."
+    },
+    "casualties": {
+      "value": 40,
+      "confidence": 1.0,
+      "evidence": "Catalogue record Deaths / Casualties: 40; Catalogue Description: 'All 40 crew were lost'."
+    },
+    "location_context": {
+      "value": "Atlantic Ocean, off Provincetown, Massachusetts, USA",
+      "confidence": 1.0,
+      "evidence": "Catalogue record Sea / Location field."
+    }
+  },
+  "sources_consulted": [
+    "https://en.wikipedia.org/wiki/USS_S-4_(SS-109)"
+  ],
+  "conflicts": [],
+  "insufficient_evidence_fields": [],
+  "uncertainty_notes": "No uncertainties identified. The generated description aligns with the catalogue record and the provided source. Coordinates (42.05, -70.18) are preserved as catalogue values with approx precision and are not included in the generated description or suggested fields per Phase 2G rules.",
+  "fact_check": {
+    "verdict": "insufficient",
+    "conflicts": [],
+    "checks_run": [
+      "schema_types",
+      "coordinate_ban",
+      "no_evidence",
+      "invented_date",
+      "perturbation"
+    ]
+  },
+  "confidence": 1.0,
+  "model": "agnes/agnes-3.0-flash",
+  "provider": "freellmapi",
+  "prompt_version": "pv-2",
+  "generated_at": "2026-12-29T13:12:30.349181+00:00",
+  "validation_status": "pending_human_review",
+  "human_approval_required": true,
+  "auto_approved": false,
+  "machine_eligible": true,
+  "validation_flags": [
+    "coordinate_echo_in_text"
+  ],
+  "perturbation_applied": false,
+  "evidence_audit_summary": {
+    "ok": true,
+    "findings_count": 3,
+    "classification": {
+      "date": "verified",
+      "vessel_type": "verified",
+      "casualties": "verified",
+      "location_context": "verified"
+    }
+  },
+  "provenance_summary": {
+    "max_level": 1,
+    "level_counts": {
+      "0": 0,
+      "1": 4,
+      "2": 0
+    },
+    "ok": true
+  },
+  "quality_gate": {
+    "decision": "QUARANTINED",
+    "scores": {
+      "factual_confidence": 1.0,
+      "provenance_quality": 0.25,
+      "evidence_support": 1.0,
+      "overall": 0.775
+    },
+    "findings": [
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "vessel_type",
+        "message": "field vessel_type: evidence contains quotation(s) about a different ship/event, not related to USS S-4"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "casualties",
+        "message": "field casualties: evidence contains quotation(s) about a different ship/event, not related to USS S-4"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "location_context",
+        "message": "field location_context: evidence contains quotation(s) about a different ship/event, not related to USS S-4"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "casualties",
+        "message": "Low provenance trust level 1 for field 'casualties'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "date",
+        "message": "Low provenance trust level 1 for field 'date'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "location_context",
+        "message": "Low provenance trust level 1 for field 'location_context'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "vessel_type",
+        "message": "Low provenance trust level 1 for field 'vessel_type'"
+      }
+    ],
+    "decision_reason": "Major defect detected: unrelated_quotation: field vessel_type: evidence contains quotation(s) about a different ship/event, not related to USS S-4; unrelated_quotation: field casualties: evidence contains quotation(s) about a different ship/event, not related to USS S-4; unrelated_quotation: field location_context: evidence contains quotation(s) about a different ship/event, not related to USS S-4; unsupported_claim: Low provenance trust level 1 for field 'casualties'; unsupported_claim: Low provenance trust level 1 for field 'date'; unsupported_claim: Low provenance trust level 1 for field 'location_context'; unsupported_claim: Low provenance trust level 1 for field 'vessel_type'"
+  }
+}

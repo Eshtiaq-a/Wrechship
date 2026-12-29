@@ -1,0 +1,175 @@
+{
+  "id": "wsk-goya",
+  "original_record_key": {
+    "name": "Goya",
+    "slug": "goya",
+    "record_content_hash": "1da658cec82d0579"
+  },
+  "generated_description": "Goya was a German transport ship carrying civilians and wounded soldiers that sank in 1945. The catalogue describes the casualty figure as 7,200 deaths, which represents a significant deviation from the commonly cited 7,000 for this specific event. The ship's location is cataloged in international waters at the provided coordinates. No additional historical context or specific operational details are provided in the input record.",
+  "suggested_fields": {
+    "date": {
+      "value": "16 April 1945",
+      "confidence": 1.0,
+      "evidence": "Catalogue field: Date"
+    },
+    "vessel_type": {
+      "value": "transport ship",
+      "confidence": 0.95,
+      "evidence": "Catalogue Description explicitly identifies the vessel as 'A German transport ship', which is more specific than the Vessel Classification field 'cargo'."
+    },
+    "casualties": {
+      "value": 7200,
+      "confidence": 1.0,
+      "evidence": "Catalogue field: Deaths / Casualties. The value is preserved as the ground truth of the record despite external historical consensus often citing 7,000."
+    },
+    "location_context": {
+      "value": "international waters",
+      "confidence": 1.0,
+      "evidence": "Catalogue field: Sea / Location"
+    }
+  },
+  "sources_consulted": [
+    "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_World_War_II"
+  ],
+  "conflicts": [
+    {
+      "field": "casualties",
+      "observed": 7200,
+      "expected": "7,000",
+      "reasoning": "The provided source (Wikipedia list) and common historical records for the Goya disaster typically cite 7,000 dead (including the 7,000 German civilians and wounded soldiers mentioned in the description context). The catalogue's specific integer of 7200 is a deviation that should be flagged for verification."
+    }
+  ],
+  "insufficient_evidence_fields": [
+    "vessel_type (specific operational role beyond 'transport')",
+    "precise sinking circumstances beyond 'torpedoed'"
+  ],
+  "uncertainty_notes": "The catalogue description references 'L-3' as the attacking submarine. While U-boat L-3 is a known designation, the specific engagement details (such as L-3's identity relative to U-441 or other boats involved in Goya's final hours) are not provided in the input evidence, preventing a detailed narrative expansion. The casualty count of 7200 is strictly preserved from the input data but conflicts with the source citation's implied figure of 7,000.",
+  "fact_check": {
+    "verdict": "conflict",
+    "conflicts": [
+      {
+        "field": "casualties",
+        "observed": 7200,
+        "expected": "7,000",
+        "reasoning": "The provided source (Wikipedia list) and common historical records for the Goya disaster typically cite 7,000 dead (including the 7,000 German civilians and wounded soldiers mentioned in the description context). The catalogue's specific integer of 7200 is a deviation that should be flagged for verification."
+      }
+    ],
+    "checks_run": [
+      "schema_types",
+      "coordinate_ban",
+      "no_evidence",
+      "invented_date",
+      "perturbation"
+    ]
+  },
+  "confidence": 0.0,
+  "model": "agnes/agnes-3.0-flash",
+  "provider": "freellmapi",
+  "prompt_version": "pv-2",
+  "generated_at": "2026-12-29T13:15:39.796851+00:00",
+  "validation_status": "pending_human_review",
+  "human_approval_required": true,
+  "auto_approved": false,
+  "machine_eligible": false,
+  "validation_flags": [
+    "evidence_knowledge_bleed"
+  ],
+  "perturbation_applied": false,
+  "evidence_audit_summary": {
+    "ok": true,
+    "findings_count": 6,
+    "classification": {
+      "date": "verified",
+      "vessel_type": "verified",
+      "casualties": "verified",
+      "location_context": "verified"
+    }
+  },
+  "provenance_summary": {
+    "max_level": 1,
+    "level_counts": {
+      "0": 0,
+      "1": 4,
+      "2": 0
+    },
+    "ok": true
+  },
+  "quality_gate": {
+    "decision": "REJECTED",
+    "scores": {
+      "factual_confidence": 0.1,
+      "provenance_quality": 0.25,
+      "evidence_support": 1.0,
+      "overall": 0.415
+    },
+    "findings": [
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "vessel_type",
+        "message": "field vessel_type: evidence contains quotation(s) about a different ship/event, not related to Goya"
+      },
+      {
+        "severity": "major",
+        "code": "contradictory_evidence",
+        "field": "casualties",
+        "message": "field casualties: evidence contains contradictory value relative to claimed value 7200"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "casualties",
+        "message": "field casualties: evidence contains quotation(s) about a different ship/event, not related to Goya"
+      },
+      {
+        "severity": "major",
+        "code": "numeric_date_mismatch",
+        "field": "casualties",
+        "message": "field casualties: numeric/date value in evidence differs from claimed/recorded value"
+      },
+      {
+        "severity": "minor",
+        "code": "enhanced_knowledge_bleed",
+        "field": "casualties",
+        "message": "third\u2011person historical assertion without input/source anchor"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "location_context",
+        "message": "field location_context: evidence contains quotation(s) about a different ship/event, not related to Goya"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "casualties",
+        "message": "Low provenance trust level 1 for field 'casualties'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "date",
+        "message": "Low provenance trust level 1 for field 'date'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "location_context",
+        "message": "Low provenance trust level 1 for field 'location_context'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "vessel_type",
+        "message": "Low provenance trust level 1 for field 'vessel_type'"
+      },
+      {
+        "severity": "critical",
+        "code": "validation_error",
+        "field": null,
+        "message": "unsupported_assertion"
+      }
+    ],
+    "decision_reason": "Critical defect detected: validation_error: unsupported_assertion"
+  }
+}

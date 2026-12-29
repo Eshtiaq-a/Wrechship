@@ -1,0 +1,146 @@
+{
+  "id": "wsk-oklahoma",
+  "original_record_key": {
+    "name": "USS Oklahoma",
+    "slug": "oklahoma",
+    "record_content_hash": "a25a4c895e17ff18"
+  },
+  "generated_description": "Hulk of a Nevada-class battleship (USS Oklahoma, catalogued here as a cargo vessel) that sank while under tow approximately 500 nautical miles northeast of Hawaii. The catalogue description references the 7 December 1941 event, which is contextually relevant but not part of this specific 1947 sinking record. No casualty figures are provided in the catalogue.",
+  "suggested_fields": {
+    "date": {
+      "value": "17 May 1947",
+      "confidence": 1.0,
+      "evidence": "Catalogue record field 'Date'."
+    },
+    "vessel_type": {
+      "value": "cargo",
+      "confidence": 1.0,
+      "evidence": "Catalogue record field 'Vessel Classification'."
+    },
+    "casualties": {
+      "value": "UNKNOWN",
+      "confidence": 0.0,
+      "evidence": "Catalogue record field 'Deaths / Casualties' is listed as 'Unknown' and no other source data is provided."
+    },
+    "location_context": {
+      "value": "international waters",
+      "confidence": 1.0,
+      "evidence": "Catalogue record field 'Sea / Location'."
+    }
+  },
+  "sources_consulted": [
+    "Catalogue record"
+  ],
+  "conflicts": [],
+  "insufficient_evidence_fields": [
+    "casualties"
+  ],
+  "uncertainty_notes": "The catalogue classifies the vessel as 'cargo', while the description identifies it as a 'Nevada-class battleship' hulk. This is recorded as a classification nuance (hulk under tow may be classified as cargo/non-combatant in wreck records) rather than a direct conflict requiring correction, as the instructions prohibit contradicting the catalogue ground truth. No sources were provided beyond the catalogue itself, so no external verification of casualty figures or precise sinking circumstances is possible. The '500 nautical miles northeast of Hawaii' distance is taken directly from the catalogue description.",
+  "fact_check": {
+    "verdict": "consistent",
+    "conflicts": [],
+    "checks_run": [
+      "schema_types",
+      "coordinate_ban",
+      "no_evidence",
+      "invented_date",
+      "perturbation"
+    ]
+  },
+  "confidence": 0.0,
+  "model": "agnes/agnes-3.0-flash",
+  "provider": "freellmapi",
+  "prompt_version": "pv-2",
+  "generated_at": "2026-12-29T13:15:16.245266+00:00",
+  "validation_status": "pending_human_review",
+  "human_approval_required": true,
+  "auto_approved": false,
+  "machine_eligible": false,
+  "validation_flags": [],
+  "perturbation_applied": false,
+  "evidence_audit_summary": {
+    "ok": false,
+    "findings_count": 3,
+    "classification": {
+      "date": "verified",
+      "vessel_type": "verified",
+      "casualties": "verified",
+      "location_context": "verified"
+    }
+  },
+  "provenance_summary": {
+    "max_level": 1,
+    "level_counts": {
+      "0": 0,
+      "1": 4,
+      "2": 0
+    },
+    "ok": true
+  },
+  "quality_gate": {
+    "decision": "REJECTED",
+    "scores": {
+      "factual_confidence": 0.1,
+      "provenance_quality": 0.25,
+      "evidence_support": 1.0,
+      "overall": 0.415
+    },
+    "findings": [
+      {
+        "severity": "critical",
+        "code": "evidence_audit_failed",
+        "field": null,
+        "message": "fabricated_citation: sources_consulted entry is neither a provided source URL nor an explicit absence statement: Catalogue record"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "vessel_type",
+        "message": "field vessel_type: evidence contains quotation(s) about a different ship/event, not related to USS Oklahoma"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "casualties",
+        "message": "field casualties: evidence contains quotation(s) about a different ship/event, not related to USS Oklahoma"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "location_context",
+        "message": "field location_context: evidence contains quotation(s) about a different ship/event, not related to USS Oklahoma"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "casualties",
+        "message": "Low provenance trust level 1 for field 'casualties'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "date",
+        "message": "Low provenance trust level 1 for field 'date'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "location_context",
+        "message": "Low provenance trust level 1 for field 'location_context'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "vessel_type",
+        "message": "Low provenance trust level 1 for field 'vessel_type'"
+      },
+      {
+        "severity": "critical",
+        "code": "validation_error",
+        "field": null,
+        "message": "fabricated_citation: sources_consulted entry is neither a provided source URL nor an explicit absence statement: Catalogue record"
+      }
+    ],
+    "decision_reason": "Critical defect detected: evidence_audit_failed: fabricated_citation: sources_consulted entry is neither a provided source URL nor an explicit absence statement: Catalogue record; validation_error: fabricated_citation: sources_consulted entry is neither a provided source URL nor an explicit absence statement: Catalogue record"
+  }
+}

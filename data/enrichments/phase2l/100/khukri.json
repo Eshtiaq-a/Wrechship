@@ -1,0 +1,170 @@
+{
+  "id": "wsk-khukri",
+  "original_record_key": {
+    "name": "INS Khukri",
+    "slug": "khukri",
+    "record_content_hash": "e988f1ab53a72da7"
+  },
+  "generated_description": "The INS Khukri, a Blackwood-class frigate of the Indian Navy, was sunk on 9 December 1971 in international waters off Diu, India. The vessel was torpedoed by the Pakistan Navy submarine PNS Hangor during the 1971 Indo-Pakistani War. The catalogue lists the vessel classification as 'cargo', which conflicts with its known service as a warship; this discrepancy is flagged below and the catalogue value is preserved as ground truth.",
+  "suggested_fields": {
+    "date": {
+      "value": "9 December 1971",
+      "confidence": 1.0,
+      "evidence": "Catalogue field 'Date' explicitly states '9 December 1971'. No contradictory evidence provided."
+    },
+    "vessel_type": {
+      "value": "NEEDS_REVIEW",
+      "confidence": 0.3,
+      "evidence": "Catalogue lists 'cargo', but the catalogue description identifies the vessel as a 'Blackwood-class frigate'. These are mutually exclusive; the 'cargo' classification appears to be an error, but per ground-truth rule, it cannot be silently overridden. A human reviewer must verify the correct classification."
+    },
+    "casualties": {
+      "value": "UNKNOWN",
+      "confidence": 0.0,
+      "evidence": "Catalogue field 'Deaths / Casualties' explicitly states 'Unknown'. No sources provided to fill this gap."
+    },
+    "location_context": {
+      "value": "international waters off Diu, India",
+      "confidence": 0.95,
+      "evidence": "Catalogue description states 'off Diu, India' and catalogue sea field states 'international waters'. These are consistent and can be combined for context."
+    }
+  },
+  "sources_consulted": [],
+  "conflicts": [
+    {
+      "field": "vessel_type",
+      "observed": "cargo",
+      "expected": "frigate (Blackwood-class)",
+      "reasoning": "The catalogue classification 'cargo' directly contradicts the catalogue description, which identifies the vessel as a 'Blackwood-class frigate'. A frigate is a warship, not a cargo vessel. The 'cargo' value is likely a data-entry error."
+    }
+  ],
+  "insufficient_evidence_fields": [
+    "casualties"
+  ],
+  "uncertainty_notes": "The vessel_type conflict is significant and should be resolved by a domain expert. The catalogue description provides strong evidence that the vessel was a frigate, but the structured field 'cargo' must be treated as ground truth until formally corrected. No casualty data is available in the provided record, and no external sources were consulted to fill this gap. The coordinate precision is marked as 'exact', but per Phase 2G rules, no coordinates are emitted in suggested fields.",
+  "fact_check": {
+    "verdict": "conflict",
+    "conflicts": [
+      {
+        "field": "vessel_type",
+        "observed": "cargo",
+        "expected": "frigate (Blackwood-class)",
+        "reasoning": "The catalogue classification 'cargo' directly contradicts the catalogue description, which identifies the vessel as a 'Blackwood-class frigate'. A frigate is a warship, not a cargo vessel. The 'cargo' value is likely a data-entry error."
+      }
+    ],
+    "checks_run": [
+      "schema_types",
+      "coordinate_ban",
+      "no_evidence",
+      "invented_date",
+      "perturbation"
+    ]
+  },
+  "confidence": 0.0,
+  "model": "agnes/agnes-3.0-flash",
+  "provider": "freellmapi",
+  "prompt_version": "pv-2",
+  "generated_at": "2026-12-29T13:08:36.780084+00:00",
+  "validation_status": "pending_human_review",
+  "human_approval_required": true,
+  "auto_approved": false,
+  "machine_eligible": false,
+  "validation_flags": [],
+  "perturbation_applied": false,
+  "evidence_audit_summary": {
+    "ok": true,
+    "findings_count": 6,
+    "classification": {
+      "date": "verified",
+      "vessel_type": "verified",
+      "casualties": "verified",
+      "location_context": "verified"
+    }
+  },
+  "provenance_summary": {
+    "max_level": 1,
+    "level_counts": {
+      "0": 0,
+      "1": 4,
+      "2": 0
+    },
+    "ok": true
+  },
+  "quality_gate": {
+    "decision": "REJECTED",
+    "scores": {
+      "factual_confidence": 0.1,
+      "provenance_quality": 0.25,
+      "evidence_support": 1.0,
+      "overall": 0.415
+    },
+    "findings": [
+      {
+        "severity": "major",
+        "code": "contradictory_evidence",
+        "field": "date",
+        "message": "field date: evidence contains contradictory value relative to claimed value '9 December 1971'"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "date",
+        "message": "field date: evidence contains quotation(s) about a different ship/event, not related to INS Khukri"
+      },
+      {
+        "severity": "major",
+        "code": "numeric_date_mismatch",
+        "field": "date",
+        "message": "field date: numeric/date value in evidence differs from claimed/recorded value"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "vessel_type",
+        "message": "field vessel_type: evidence contains quotation(s) about a different ship/event, not related to INS Khukri"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "casualties",
+        "message": "field casualties: evidence contains quotation(s) about a different ship/event, not related to INS Khukri"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "location_context",
+        "message": "field location_context: evidence contains quotation(s) about a different ship/event, not related to INS Khukri"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "casualties",
+        "message": "Low provenance trust level 1 for field 'casualties'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "date",
+        "message": "Low provenance trust level 1 for field 'date'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "location_context",
+        "message": "Low provenance trust level 1 for field 'location_context'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "vessel_type",
+        "message": "Low provenance trust level 1 for field 'vessel_type'"
+      },
+      {
+        "severity": "critical",
+        "code": "validation_error",
+        "field": null,
+        "message": "unsupported_assertion"
+      }
+    ],
+    "decision_reason": "Critical defect detected: validation_error: unsupported_assertion"
+  }
+}

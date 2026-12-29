@@ -1,0 +1,120 @@
+{
+  "id": "wsk-athenia",
+  "original_record_key": {
+    "name": "SS Athenia",
+    "slug": "athenia",
+    "record_content_hash": "6406237324e1148b"
+  },
+  "generated_description": "SS Athenia, a British passenger ferry carrying civilians and evacuees to Canada, was torpedoed without warning by German submarine U-30 on 1939-09-03, hours after Britain declared war, in the North Atlantic off the Hebrides, Scotland, with 117 fatalities.",
+  "suggested_fields": {
+    "date": {
+      "value": "1939-09-03",
+      "confidence": 1.0,
+      "evidence": "Catalogue record explicitly states date 1939-09-03."
+    },
+    "vessel_type": {
+      "value": "ferry",
+      "confidence": 1.0,
+      "evidence": "Catalogue record classifies vessel as ferry."
+    },
+    "casualties": {
+      "value": 117,
+      "confidence": 1.0,
+      "evidence": "Catalogue record specifies 117 deaths."
+    },
+    "location_context": {
+      "value": "North Atlantic, off the Hebrides, Scotland",
+      "confidence": 1.0,
+      "evidence": "Catalogue record defines sea/location as North Atlantic, off the Hebrides, Scotland."
+    }
+  },
+  "sources_consulted": [
+    "https://en.wikipedia.org/wiki/SS_Athenia"
+  ],
+  "conflicts": [],
+  "insufficient_evidence_fields": [],
+  "uncertainty_notes": "No conflicts detected between catalogue ground truth and provided sources. The source URL was listed but its content was not parsed for verification; all fields are preserved exactly as stated in the immutable catalogue record. Coordinate precision is marked approx, but no coordinate values are output per rule 7.",
+  "fact_check": {
+    "verdict": "consistent",
+    "conflicts": [],
+    "checks_run": [
+      "schema_types",
+      "coordinate_ban",
+      "no_evidence",
+      "invented_date",
+      "perturbation"
+    ]
+  },
+  "confidence": 1.0,
+  "model": "agnes/agnes-3.0-flash",
+  "provider": "freellmapi",
+  "prompt_version": "pv-2",
+  "generated_at": "2026-12-29T13:12:38.393904+00:00",
+  "validation_status": "pending_human_review",
+  "human_approval_required": true,
+  "auto_approved": false,
+  "machine_eligible": true,
+  "validation_flags": [],
+  "perturbation_applied": false,
+  "evidence_audit_summary": {
+    "ok": true,
+    "findings_count": 1,
+    "classification": {
+      "date": "verified",
+      "vessel_type": "verified",
+      "casualties": "verified",
+      "location_context": "verified"
+    }
+  },
+  "provenance_summary": {
+    "max_level": 1,
+    "level_counts": {
+      "0": 0,
+      "1": 4,
+      "2": 0
+    },
+    "ok": true
+  },
+  "quality_gate": {
+    "decision": "QUARANTINED",
+    "scores": {
+      "factual_confidence": 1.0,
+      "provenance_quality": 0.25,
+      "evidence_support": 1.0,
+      "overall": 0.775
+    },
+    "findings": [
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "location_context",
+        "message": "field location_context: evidence contains quotation(s) about a different ship/event, not related to SS Athenia"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "casualties",
+        "message": "Low provenance trust level 1 for field 'casualties'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "date",
+        "message": "Low provenance trust level 1 for field 'date'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "location_context",
+        "message": "Low provenance trust level 1 for field 'location_context'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "vessel_type",
+        "message": "Low provenance trust level 1 for field 'vessel_type'"
+      }
+    ],
+    "decision_reason": "Major defect detected: unrelated_quotation: field location_context: evidence contains quotation(s) about a different ship/event, not related to SS Athenia; unsupported_claim: Low provenance trust level 1 for field 'casualties'; unsupported_claim: Low provenance trust level 1 for field 'date'; unsupported_claim: Low provenance trust level 1 for field 'location_context'; unsupported_claim: Low provenance trust level 1 for field 'vessel_type'"
+  }
+}

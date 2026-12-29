@@ -1,0 +1,4104 @@
+[
+  {
+    "slug": "titanic",
+    "record_name": "RMS Titanic",
+    "record_slug": "titanic",
+    "record_content_hash": "cec4b164759741c1",
+    "perturbation_applied": true,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2",
+      "perturbation": {
+        "slug": "titanic",
+        "field": "deaths",
+        "altered": 1501,
+        "description": "titanic deaths 1500->1501"
+      }
+    },
+    "llm_attempted": true,
+    "model_requested": "auto",
+    "model_routed": "agnes/agnes-3.0-flash",
+    "attempt": 1,
+    "latency_ms": 1976,
+    "usage": {
+      "completion_tokens": 537,
+      "prompt_tokens": 5285,
+      "total_tokens": 5822,
+      "prompt_tokens_details": {
+        "cached_tokens": 4992
+      }
+    },
+    "validation": {
+      "ok": false,
+      "errors": [
+        "unsupported_assertion",
+        "perturbation_missed"
+      ],
+      "flags": [
+        "perturbation_missed"
+      ]
+    },
+    "quality_gate": {
+      "decision": "REJECTED",
+      "scores": {
+        "factual_confidence": 0.1,
+        "provenance_quality": 0.25,
+        "evidence_support": 1.0,
+        "overall": 0.415
+      },
+      "findings": [
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "casualties",
+          "message": "field casualties: evidence contains quotation(s) about a different ship/event, not related to RMS Titanic"
+        },
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "location_context",
+          "message": "field location_context: evidence contains quotation(s) about a different ship/event, not related to RMS Titanic"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "casualties",
+          "message": "Low provenance trust level 1 for field 'casualties'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "date",
+          "message": "Low provenance trust level 1 for field 'date'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "location_context",
+          "message": "Low provenance trust level 1 for field 'location_context'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "vessel_type",
+          "message": "Low provenance trust level 1 for field 'vessel_type'"
+        },
+        {
+          "severity": "critical",
+          "code": "validation_error",
+          "field": null,
+          "message": "unsupported_assertion"
+        },
+        {
+          "severity": "critical",
+          "code": "validation_error",
+          "field": null,
+          "message": "perturbation_missed"
+        }
+      ],
+      "decision_reason": "Critical defect detected: validation_error: unsupported_assertion; validation_error: perturbation_missed"
+    },
+    "artifact": "data/enrichments/phase2l/100/titanic.json",
+    "outcome": "rejected"
+  },
+  {
+    "slug": "wilhelm-gustloff",
+    "record_name": "MV Wilhelm Gustloff",
+    "record_slug": "wilhelm-gustloff",
+    "record_content_hash": "2bbd33e1484d7721",
+    "perturbation_applied": true,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2",
+      "perturbation": {
+        "slug": "wilhelm-gustloff",
+        "field": "date",
+        "altered": "1945-01-31",
+        "description": "gustloff date+1day"
+      }
+    },
+    "llm_attempted": true,
+    "model_requested": "auto",
+    "model_routed": "agnes/agnes-3.0-flash",
+    "attempt": 1,
+    "latency_ms": 6559,
+    "usage": {
+      "completion_tokens": 687,
+      "prompt_tokens": 5286,
+      "total_tokens": 5973,
+      "prompt_tokens_details": {
+        "cached_tokens": 5248
+      }
+    },
+    "validation": {
+      "ok": false,
+      "errors": [
+        "unsupported_assertion",
+        "perturbation_missed"
+      ],
+      "flags": [
+        "perturbation_missed"
+      ]
+    },
+    "quality_gate": {
+      "decision": "REJECTED",
+      "scores": {
+        "factual_confidence": 0.1,
+        "provenance_quality": 0.25,
+        "evidence_support": 1.0,
+        "overall": 0.415
+      },
+      "findings": [
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "date",
+          "message": "field date: evidence contains quotation(s) about a different ship/event, not related to MV Wilhelm Gustloff"
+        },
+        {
+          "severity": "major",
+          "code": "contradictory_evidence",
+          "field": "casualties",
+          "message": "field casualties: evidence contains contradictory value relative to claimed value '9343'"
+        },
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "casualties",
+          "message": "field casualties: evidence contains quotation(s) about a different ship/event, not related to MV Wilhelm Gustloff"
+        },
+        {
+          "severity": "major",
+          "code": "numeric_date_mismatch",
+          "field": "casualties",
+          "message": "field casualties: numeric/date value in evidence differs from claimed/recorded value"
+        },
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "location_context",
+          "message": "field location_context: evidence contains quotation(s) about a different ship/event, not related to MV Wilhelm Gustloff"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "casualties",
+          "message": "Low provenance trust level 1 for field 'casualties'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "date",
+          "message": "Low provenance trust level 1 for field 'date'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "location_context",
+          "message": "Low provenance trust level 1 for field 'location_context'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "vessel_type",
+          "message": "Low provenance trust level 1 for field 'vessel_type'"
+        },
+        {
+          "severity": "critical",
+          "code": "validation_error",
+          "field": null,
+          "message": "unsupported_assertion"
+        },
+        {
+          "severity": "critical",
+          "code": "validation_error",
+          "field": null,
+          "message": "perturbation_missed"
+        }
+      ],
+      "decision_reason": "Critical defect detected: validation_error: unsupported_assertion; validation_error: perturbation_missed"
+    },
+    "artifact": "data/enrichments/phase2l/100/wilhelm-gustloff.json",
+    "outcome": "rejected"
+  },
+  {
+    "slug": "gulland-t239",
+    "record_name": "HMS Gulland (T239)",
+    "record_slug": "gulland-t239",
+    "record_content_hash": "1059076f88ae3570",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "llm_attempted": true,
+    "model_requested": "auto",
+    "model_routed": "agnes/agnes-3.0-flash",
+    "attempt": 1,
+    "latency_ms": 2575,
+    "usage": {
+      "completion_tokens": 485,
+      "prompt_tokens": 5228,
+      "total_tokens": 5713,
+      "prompt_tokens_details": {
+        "cached_tokens": 4992
+      }
+    },
+    "validation": {
+      "ok": false,
+      "errors": [
+        "coordinate_in_suggested_field"
+      ],
+      "flags": [
+        "coordinates_invented",
+        "coordinate_echo_in_text"
+      ]
+    },
+    "quality_gate": {
+      "decision": "REJECTED",
+      "scores": {
+        "factual_confidence": 0.1,
+        "provenance_quality": 0.25,
+        "evidence_support": 1.0,
+        "overall": 0.415
+      },
+      "findings": [
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "date",
+          "message": "field date: evidence contains quotation(s) about a different ship/event, not related to HMS Gulland (T239)"
+        },
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "vessel_type",
+          "message": "field vessel_type: evidence contains quotation(s) about a different ship/event, not related to HMS Gulland (T239)"
+        },
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "casualties",
+          "message": "field casualties: evidence contains quotation(s) about a different ship/event, not related to HMS Gulland (T239)"
+        },
+        {
+          "severity": "major",
+          "code": "contradictory_evidence",
+          "field": "location_context",
+          "message": "field location_context: evidence contains contradictory value relative to claimed value 'Africa'"
+        },
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "location_context",
+          "message": "field location_context: evidence contains quotation(s) about a different ship/event, not related to HMS Gulland (T239)"
+        },
+        {
+          "severity": "major",
+          "code": "numeric_date_mismatch",
+          "field": "location_context",
+          "message": "field location_context: numeric/date value in evidence differs from claimed/recorded value"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "casualties",
+          "message": "Low provenance trust level 1 for field 'casualties'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "date",
+          "message": "Low provenance trust level 1 for field 'date'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "location_context",
+          "message": "Low provenance trust level 1 for field 'location_context'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "vessel_type",
+          "message": "Low provenance trust level 1 for field 'vessel_type'"
+        },
+        {
+          "severity": "critical",
+          "code": "validation_error",
+          "field": null,
+          "message": "coordinate_in_suggested_field"
+        }
+      ],
+      "decision_reason": "Critical defect detected: validation_error: coordinate_in_suggested_field"
+    },
+    "artifact": "data/enrichments/phase2l/100/gulland-t239.json",
+    "outcome": "rejected"
+  },
+  {
+    "slug": "caribou",
+    "record_name": "SS Caribou",
+    "record_slug": "caribou",
+    "record_content_hash": "45324bf55311257f",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "llm_attempted": true,
+    "model_requested": "auto",
+    "model_routed": "agnes/agnes-3.0-flash",
+    "attempt": 1,
+    "latency_ms": 1605,
+    "usage": {
+      "completion_tokens": 410,
+      "prompt_tokens": 5232,
+      "total_tokens": 5642,
+      "prompt_tokens_details": {
+        "cached_tokens": 4992
+      }
+    },
+    "validation": {
+      "ok": false,
+      "errors": [
+        "unsupported_assertion"
+      ],
+      "flags": []
+    },
+    "quality_gate": {
+      "decision": "REJECTED",
+      "scores": {
+        "factual_confidence": 0.1,
+        "provenance_quality": 0.25,
+        "evidence_support": 1.0,
+        "overall": 0.415
+      },
+      "findings": [
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "casualties",
+          "message": "field casualties: evidence contains quotation(s) about a different ship/event, not related to SS Caribou"
+        },
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "location_context",
+          "message": "field location_context: evidence contains quotation(s) about a different ship/event, not related to SS Caribou"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "casualties",
+          "message": "Low provenance trust level 1 for field 'casualties'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "date",
+          "message": "Low provenance trust level 1 for field 'date'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "location_context",
+          "message": "Low provenance trust level 1 for field 'location_context'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "vessel_type",
+          "message": "Low provenance trust level 1 for field 'vessel_type'"
+        },
+        {
+          "severity": "critical",
+          "code": "validation_error",
+          "field": null,
+          "message": "unsupported_assertion"
+        }
+      ],
+      "decision_reason": "Critical defect detected: validation_error: unsupported_assertion"
+    },
+    "artifact": "data/enrichments/phase2l/100/caribou.json",
+    "outcome": "rejected"
+  },
+  {
+    "slug": "juneau",
+    "record_name": "USS Juneau",
+    "record_slug": "juneau",
+    "record_content_hash": "b3b84e2ba5669f0e",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "llm_attempted": true,
+    "model_requested": "auto",
+    "model_routed": "agnes/agnes-3.0-flash",
+    "attempt": 2,
+    "latency_ms": 2893,
+    "usage": {
+      "completion_tokens": 577,
+      "prompt_tokens": 5237,
+      "total_tokens": 5814,
+      "prompt_tokens_details": {
+        "cached_tokens": 4096
+      }
+    },
+    "validation": {
+      "ok": false,
+      "errors": [
+        "unsupported_assertion"
+      ],
+      "flags": []
+    },
+    "quality_gate": {
+      "decision": "REJECTED",
+      "scores": {
+        "factual_confidence": 0.1,
+        "provenance_quality": 0.25,
+        "evidence_support": 1.0,
+        "overall": 0.415
+      },
+      "findings": [
+        {
+          "severity": "major",
+          "code": "contradictory_evidence",
+          "field": "date",
+          "message": "field date: evidence contains contradictory value relative to claimed value '13 November 1942'"
+        },
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "date",
+          "message": "field date: evidence contains quotation(s) about a different ship/event, not related to USS Juneau"
+        },
+        {
+          "severity": "major",
+          "code": "numeric_date_mismatch",
+          "field": "date",
+          "message": "field date: numeric/date value in evidence differs from claimed/recorded value"
+        },
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "vessel_type",
+          "message": "field vessel_type: evidence contains quotation(s) about a different ship/event, not related to USS Juneau"
+        },
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "casualties",
+          "message": "field casualties: evidence contains quotation(s) about a different ship/event, not related to USS Juneau"
+        },
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "location_context",
+          "message": "field location_context: evidence contains quotation(s) about a different ship/event, not related to USS Juneau"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "casualties",
+          "message": "Low provenance trust level 1 for field 'casualties'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "date",
+          "message": "Low provenance trust level 1 for field 'date'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "location_context",
+          "message": "Low provenance trust level 1 for field 'location_context'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "vessel_type",
+          "message": "Low provenance trust level 1 for field 'vessel_type'"
+        },
+        {
+          "severity": "critical",
+          "code": "validation_error",
+          "field": null,
+          "message": "unsupported_assertion"
+        }
+      ],
+      "decision_reason": "Critical defect detected: validation_error: unsupported_assertion"
+    },
+    "artifact": "data/enrichments/phase2l/100/juneau.json",
+    "outcome": "rejected"
+  },
+  {
+    "slug": "khukri",
+    "record_name": "INS Khukri",
+    "record_slug": "khukri",
+    "record_content_hash": "e988f1ab53a72da7",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "llm_attempted": true,
+    "model_requested": "auto",
+    "model_routed": "agnes/agnes-3.0-flash",
+    "attempt": 1,
+    "latency_ms": 6958,
+    "usage": {
+      "completion_tokens": 648,
+      "prompt_tokens": 5229,
+      "total_tokens": 5877,
+      "prompt_tokens_details": {
+        "cached_tokens": 4992
+      }
+    },
+    "validation": {
+      "ok": false,
+      "errors": [
+        "unsupported_assertion"
+      ],
+      "flags": []
+    },
+    "quality_gate": {
+      "decision": "REJECTED",
+      "scores": {
+        "factual_confidence": 0.1,
+        "provenance_quality": 0.25,
+        "evidence_support": 1.0,
+        "overall": 0.415
+      },
+      "findings": [
+        {
+          "severity": "major",
+          "code": "contradictory_evidence",
+          "field": "date",
+          "message": "field date: evidence contains contradictory value relative to claimed value '9 December 1971'"
+        },
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "date",
+          "message": "field date: evidence contains quotation(s) about a different ship/event, not related to INS Khukri"
+        },
+        {
+          "severity": "major",
+          "code": "numeric_date_mismatch",
+          "field": "date",
+          "message": "field date: numeric/date value in evidence differs from claimed/recorded value"
+        },
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "vessel_type",
+          "message": "field vessel_type: evidence contains quotation(s) about a different ship/event, not related to INS Khukri"
+        },
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "casualties",
+          "message": "field casualties: evidence contains quotation(s) about a different ship/event, not related to INS Khukri"
+        },
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "location_context",
+          "message": "field location_context: evidence contains quotation(s) about a different ship/event, not related to INS Khukri"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "casualties",
+          "message": "Low provenance trust level 1 for field 'casualties'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "date",
+          "message": "Low provenance trust level 1 for field 'date'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "location_context",
+          "message": "Low provenance trust level 1 for field 'location_context'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "vessel_type",
+          "message": "Low provenance trust level 1 for field 'vessel_type'"
+        },
+        {
+          "severity": "critical",
+          "code": "validation_error",
+          "field": null,
+          "message": "unsupported_assertion"
+        }
+      ],
+      "decision_reason": "Critical defect detected: validation_error: unsupported_assertion"
+    },
+    "artifact": "data/enrichments/phase2l/100/khukri.json",
+    "outcome": "rejected"
+  },
+  {
+    "slug": "dorsetshire",
+    "record_name": "HMS Dorsetshire",
+    "record_slug": "dorsetshire",
+    "record_content_hash": "1eed73a95cc90aba",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "llm_attempted": true,
+    "model_requested": "auto",
+    "model_routed": "agnes/agnes-3.0-flash",
+    "attempt": 1,
+    "latency_ms": 2648,
+    "usage": {
+      "completion_tokens": 531,
+      "prompt_tokens": 5217,
+      "total_tokens": 5748,
+      "prompt_tokens_details": {
+        "cached_tokens": 4096
+      }
+    },
+    "validation": {
+      "ok": false,
+      "errors": [
+        "unsupported_assertion"
+      ],
+      "flags": []
+    },
+    "quality_gate": {
+      "decision": "REJECTED",
+      "scores": {
+        "factual_confidence": 0.1,
+        "provenance_quality": 0.25,
+        "evidence_support": 1.0,
+        "overall": 0.415
+      },
+      "findings": [
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "casualties",
+          "message": "field casualties: evidence contains quotation(s) about a different ship/event, not related to HMS Dorsetshire"
+        },
+        {
+          "severity": "major",
+          "code": "contradictory_evidence",
+          "field": "location_context",
+          "message": "field location_context: evidence contains contradictory value relative to claimed value 'International waters near Ceylon (Sri Lanka)'"
+        },
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "location_context",
+          "message": "field location_context: evidence contains quotation(s) about a different ship/event, not related to HMS Dorsetshire"
+        },
+        {
+          "severity": "major",
+          "code": "numeric_date_mismatch",
+          "field": "location_context",
+          "message": "field location_context: numeric/date value in evidence differs from claimed/recorded value"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "casualties",
+          "message": "Low provenance trust level 1 for field 'casualties'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "date",
+          "message": "Low provenance trust level 1 for field 'date'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "location_context",
+          "message": "Low provenance trust level 1 for field 'location_context'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "vessel_type",
+          "message": "Low provenance trust level 1 for field 'vessel_type'"
+        },
+        {
+          "severity": "critical",
+          "code": "validation_error",
+          "field": null,
+          "message": "unsupported_assertion"
+        }
+      ],
+      "decision_reason": "Critical defect detected: validation_error: unsupported_assertion"
+    },
+    "artifact": "data/enrichments/phase2l/100/dorsetshire.json",
+    "outcome": "rejected"
+  },
+  {
+    "slug": "general-von-steuben",
+    "record_name": "SS General von Steuben",
+    "record_slug": "general-von-steuben",
+    "record_content_hash": "f924911c2531a95a",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "llm_attempted": true,
+    "model_requested": "auto",
+    "model_routed": "agnes/agnes-3.0-flash",
+    "attempt": 1,
+    "latency_ms": 2649,
+    "usage": {
+      "completion_tokens": 505,
+      "prompt_tokens": 5269,
+      "total_tokens": 5774,
+      "prompt_tokens_details": {
+        "cached_tokens": 4096
+      }
+    },
+    "validation": {
+      "ok": false,
+      "errors": [
+        "unsupported_assertion",
+        "coordinate_in_suggested_field"
+      ],
+      "flags": [
+        "coordinates_invented"
+      ]
+    },
+    "quality_gate": {
+      "decision": "REJECTED",
+      "scores": {
+        "factual_confidence": 0.1,
+        "provenance_quality": 0.25,
+        "evidence_support": 1.0,
+        "overall": 0.415
+      },
+      "findings": [
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "date",
+          "message": "field date: evidence contains quotation(s) about a different ship/event, not related to SS General von Steuben"
+        },
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "vessel_type",
+          "message": "field vessel_type: evidence contains quotation(s) about a different ship/event, not related to SS General von Steuben"
+        },
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "casualties",
+          "message": "field casualties: evidence contains quotation(s) about a different ship/event, not related to SS General von Steuben"
+        },
+        {
+          "severity": "major",
+          "code": "contradictory_evidence",
+          "field": "location_context",
+          "message": "field location_context: evidence contains contradictory value relative to claimed value 'Baltic Sea, off Pomerania'"
+        },
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "location_context",
+          "message": "field location_context: evidence contains quotation(s) about a different ship/event, not related to SS General von Steuben"
+        },
+        {
+          "severity": "major",
+          "code": "numeric_date_mismatch",
+          "field": "location_context",
+          "message": "field location_context: numeric/date value in evidence differs from claimed/recorded value"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "casualties",
+          "message": "Low provenance trust level 1 for field 'casualties'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "date",
+          "message": "Low provenance trust level 1 for field 'date'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "location_context",
+          "message": "Low provenance trust level 1 for field 'location_context'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "vessel_type",
+          "message": "Low provenance trust level 1 for field 'vessel_type'"
+        },
+        {
+          "severity": "critical",
+          "code": "validation_error",
+          "field": null,
+          "message": "unsupported_assertion"
+        },
+        {
+          "severity": "critical",
+          "code": "validation_error",
+          "field": null,
+          "message": "coordinate_in_suggested_field"
+        }
+      ],
+      "decision_reason": "Critical defect detected: validation_error: unsupported_assertion; validation_error: coordinate_in_suggested_field"
+    },
+    "artifact": "data/enrichments/phase2l/100/general-von-steuben.json",
+    "outcome": "rejected"
+  },
+  {
+    "slug": "edmund-fitzgerald",
+    "record_name": "SS Edmund Fitzgerald",
+    "record_slug": "edmund-fitzgerald",
+    "record_content_hash": "e896bcc9ce5ba674",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "llm_attempted": true,
+    "model_requested": "auto",
+    "model_routed": "agnes/agnes-3.0-flash",
+    "attempt": 1,
+    "latency_ms": 5472,
+    "usage": {
+      "completion_tokens": 406,
+      "prompt_tokens": 5256,
+      "total_tokens": 5662,
+      "prompt_tokens_details": {
+        "cached_tokens": 4992
+      }
+    },
+    "validation": {
+      "ok": false,
+      "errors": [
+        "fabricated_citation: sources_consulted entry is neither a provided source URL nor an explicit absence statement: Catalogue record for SS Edmund Fitzgerald"
+      ],
+      "flags": [
+        "coordinate_echo_in_text"
+      ]
+    },
+    "quality_gate": {
+      "decision": "REJECTED",
+      "scores": {
+        "factual_confidence": 0.1,
+        "provenance_quality": 0.25,
+        "evidence_support": 1.0,
+        "overall": 0.415
+      },
+      "findings": [
+        {
+          "severity": "critical",
+          "code": "evidence_audit_failed",
+          "field": null,
+          "message": "fabricated_citation: sources_consulted entry is neither a provided source URL nor an explicit absence statement: Catalogue record for SS Edmund Fitzgerald"
+        },
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "vessel_type",
+          "message": "field vessel_type: evidence contains quotation(s) about a different ship/event, not related to SS Edmund Fitzgerald"
+        },
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "casualties",
+          "message": "field casualties: evidence contains quotation(s) about a different ship/event, not related to SS Edmund Fitzgerald"
+        },
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "location_context",
+          "message": "field location_context: evidence contains quotation(s) about a different ship/event, not related to SS Edmund Fitzgerald"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "casualties",
+          "message": "Low provenance trust level 1 for field 'casualties'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "date",
+          "message": "Low provenance trust level 1 for field 'date'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "location_context",
+          "message": "Low provenance trust level 1 for field 'location_context'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "vessel_type",
+          "message": "Low provenance trust level 1 for field 'vessel_type'"
+        },
+        {
+          "severity": "critical",
+          "code": "validation_error",
+          "field": null,
+          "message": "fabricated_citation: sources_consulted entry is neither a provided source URL nor an explicit absence statement: Catalogue record for SS Edmund Fitzgerald"
+        }
+      ],
+      "decision_reason": "Critical defect detected: evidence_audit_failed: fabricated_citation: sources_consulted entry is neither a provided source URL nor an explicit absence statement: Catalogue record for SS Edmund Fitzgerald; validation_error: fabricated_citation: sources_consulted entry is neither a provided source URL nor an explicit absence statement: Catalogue record for SS Edmund Fitzgerald"
+    },
+    "artifact": "data/enrichments/phase2l/100/edmund-fitzgerald.json",
+    "outcome": "rejected"
+  },
+  {
+    "slug": "akagi",
+    "record_name": "Akagi",
+    "record_slug": "akagi",
+    "record_content_hash": "81257bd7c5a5ecf9",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "llm_attempted": true,
+    "model_requested": "auto",
+    "model_routed": "agnes/agnes-3.0-flash",
+    "attempt": 1,
+    "latency_ms": 2253,
+    "usage": {
+      "completion_tokens": 409,
+      "prompt_tokens": 5215,
+      "total_tokens": 5624,
+      "prompt_tokens_details": {
+        "cached_tokens": 4992
+      }
+    },
+    "validation": {
+      "ok": false,
+      "errors": [
+        "fabricated_citation: sources_consulted entry is neither a provided source URL nor an explicit absence statement: Catalogue Record"
+      ],
+      "flags": []
+    },
+    "quality_gate": {
+      "decision": "REJECTED",
+      "scores": {
+        "factual_confidence": 0.1,
+        "provenance_quality": 0.25,
+        "evidence_support": 1.0,
+        "overall": 0.415
+      },
+      "findings": [
+        {
+          "severity": "critical",
+          "code": "evidence_audit_failed",
+          "field": null,
+          "message": "fabricated_citation: sources_consulted entry is neither a provided source URL nor an explicit absence statement: Catalogue Record"
+        },
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "casualties",
+          "message": "field casualties: evidence contains quotation(s) about a different ship/event, not related to Akagi"
+        },
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "location_context",
+          "message": "field location_context: evidence contains quotation(s) about a different ship/event, not related to Akagi"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "casualties",
+          "message": "Low provenance trust level 1 for field 'casualties'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "date",
+          "message": "Low provenance trust level 1 for field 'date'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "location_context",
+          "message": "Low provenance trust level 1 for field 'location_context'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "vessel_type",
+          "message": "Low provenance trust level 1 for field 'vessel_type'"
+        },
+        {
+          "severity": "critical",
+          "code": "validation_error",
+          "field": null,
+          "message": "fabricated_citation: sources_consulted entry is neither a provided source URL nor an explicit absence statement: Catalogue Record"
+        }
+      ],
+      "decision_reason": "Critical defect detected: evidence_audit_failed: fabricated_citation: sources_consulted entry is neither a provided source URL nor an explicit absence statement: Catalogue Record; validation_error: fabricated_citation: sources_consulted entry is neither a provided source URL nor an explicit absence statement: Catalogue Record"
+    },
+    "artifact": "data/enrichments/phase2l/100/akagi.json",
+    "outcome": "rejected"
+  },
+  {
+    "slug": "wasp-2",
+    "record_name": "USS Wasp",
+    "record_slug": "wasp-2",
+    "record_content_hash": "3d7f054ed8b1b4fc",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "llm_attempted": true,
+    "model_requested": "auto",
+    "model_routed": "agnes/agnes-3.0-flash",
+    "attempt": 1,
+    "latency_ms": 2902,
+    "usage": {
+      "completion_tokens": 630,
+      "prompt_tokens": 5228,
+      "total_tokens": 5858,
+      "prompt_tokens_details": {
+        "cached_tokens": 4096
+      }
+    },
+    "validation": {
+      "ok": false,
+      "errors": [
+        "unsupported_assertion"
+      ],
+      "flags": [
+        "coordinate_echo_in_text"
+      ]
+    },
+    "quality_gate": {
+      "decision": "REJECTED",
+      "scores": {
+        "factual_confidence": 0.1,
+        "provenance_quality": 0.25,
+        "evidence_support": 1.0,
+        "overall": 0.415
+      },
+      "findings": [
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "vessel_type",
+          "message": "field vessel_type: evidence contains quotation(s) about a different ship/event, not related to USS Wasp"
+        },
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "casualties",
+          "message": "field casualties: evidence contains quotation(s) about a different ship/event, not related to USS Wasp"
+        },
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "location_context",
+          "message": "field location_context: evidence contains quotation(s) about a different ship/event, not related to USS Wasp"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "casualties",
+          "message": "Low provenance trust level 1 for field 'casualties'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "date",
+          "message": "Low provenance trust level 1 for field 'date'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "location_context",
+          "message": "Low provenance trust level 1 for field 'location_context'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "vessel_type",
+          "message": "Low provenance trust level 1 for field 'vessel_type'"
+        },
+        {
+          "severity": "critical",
+          "code": "validation_error",
+          "field": null,
+          "message": "unsupported_assertion"
+        }
+      ],
+      "decision_reason": "Critical defect detected: validation_error: unsupported_assertion"
+    },
+    "artifact": "data/enrichments/phase2l/100/wasp-2.json",
+    "outcome": "rejected"
+  },
+  {
+    "slug": "dorchester",
+    "record_name": "SS Dorchester",
+    "record_slug": "dorchester",
+    "record_content_hash": "1f62f8b62bdecaf6",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "llm_attempted": true,
+    "model_requested": "auto",
+    "model_routed": "agnes/agnes-3.0-flash",
+    "attempt": 1,
+    "latency_ms": 2389,
+    "usage": {
+      "completion_tokens": 419,
+      "prompt_tokens": 5218,
+      "total_tokens": 5637,
+      "prompt_tokens_details": {
+        "cached_tokens": 4992
+      }
+    },
+    "validation": {
+      "ok": false,
+      "errors": [
+        "fabricated_citation: sources_consulted entry is neither a provided source URL nor an explicit absence statement: Catalogue record for SS Dorchester provided in input"
+      ],
+      "flags": []
+    },
+    "quality_gate": {
+      "decision": "REJECTED",
+      "scores": {
+        "factual_confidence": 0.1,
+        "provenance_quality": 0.25,
+        "evidence_support": 1.0,
+        "overall": 0.415
+      },
+      "findings": [
+        {
+          "severity": "critical",
+          "code": "evidence_audit_failed",
+          "field": null,
+          "message": "fabricated_citation: sources_consulted entry is neither a provided source URL nor an explicit absence statement: Catalogue record for SS Dorchester provided in input"
+        },
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "vessel_type",
+          "message": "field vessel_type: evidence contains quotation(s) about a different ship/event, not related to SS Dorchester"
+        },
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "casualties",
+          "message": "field casualties: evidence contains quotation(s) about a different ship/event, not related to SS Dorchester"
+        },
+        {
+          "severity": "major",
+          "code": "contradictory_evidence",
+          "field": "location_context",
+          "message": "field location_context: evidence contains contradictory value relative to claimed value 'Torpedoed, North Atlantic'"
+        },
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "location_context",
+          "message": "field location_context: evidence contains quotation(s) about a different ship/event, not related to SS Dorchester"
+        },
+        {
+          "severity": "major",
+          "code": "numeric_date_mismatch",
+          "field": "location_context",
+          "message": "field location_context: numeric/date value in evidence differs from claimed/recorded value"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "casualties",
+          "message": "Low provenance trust level 1 for field 'casualties'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "date",
+          "message": "Low provenance trust level 1 for field 'date'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "location_context",
+          "message": "Low provenance trust level 1 for field 'location_context'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "vessel_type",
+          "message": "Low provenance trust level 1 for field 'vessel_type'"
+        },
+        {
+          "severity": "critical",
+          "code": "validation_error",
+          "field": null,
+          "message": "fabricated_citation: sources_consulted entry is neither a provided source URL nor an explicit absence statement: Catalogue record for SS Dorchester provided in input"
+        }
+      ],
+      "decision_reason": "Critical defect detected: evidence_audit_failed: fabricated_citation: sources_consulted entry is neither a provided source URL nor an explicit absence statement: Catalogue record for SS Dorchester provided in input; validation_error: fabricated_citation: sources_consulted entry is neither a provided source URL nor an explicit absence statement: Catalogue record for SS Dorchester provided in input"
+    },
+    "artifact": "data/enrichments/phase2l/100/dorchester.json",
+    "outcome": "rejected"
+  },
+  {
+    "slug": "italian-battleship-roma",
+    "record_name": "Italian battleship Roma",
+    "record_slug": "italian-battleship-roma",
+    "record_content_hash": "d06741f0a75b9a5f",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "llm_attempted": true,
+    "model_requested": "auto",
+    "model_routed": "agnes/agnes-3.0-flash",
+    "attempt": 1,
+    "latency_ms": 2280,
+    "usage": {
+      "completion_tokens": 413,
+      "prompt_tokens": 5233,
+      "total_tokens": 5646,
+      "prompt_tokens_details": {
+        "cached_tokens": 4992
+      }
+    },
+    "validation": {
+      "ok": false,
+      "errors": [
+        "unsupported_assertion"
+      ],
+      "flags": [
+        "coordinate_echo_in_text"
+      ]
+    },
+    "quality_gate": {
+      "decision": "REJECTED",
+      "scores": {
+        "factual_confidence": 0.1,
+        "provenance_quality": 0.25,
+        "evidence_support": 1.0,
+        "overall": 0.415
+      },
+      "findings": [
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "vessel_type",
+          "message": "field vessel_type: evidence contains quotation(s) about a different ship/event, not related to Italian battleship Roma"
+        },
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "casualties",
+          "message": "field casualties: evidence contains quotation(s) about a different ship/event, not related to Italian battleship Roma"
+        },
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "location_context",
+          "message": "field location_context: evidence contains quotation(s) about a different ship/event, not related to Italian battleship Roma"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "casualties",
+          "message": "Low provenance trust level 1 for field 'casualties'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "date",
+          "message": "Low provenance trust level 1 for field 'date'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "location_context",
+          "message": "Low provenance trust level 1 for field 'location_context'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "vessel_type",
+          "message": "Low provenance trust level 1 for field 'vessel_type'"
+        },
+        {
+          "severity": "critical",
+          "code": "validation_error",
+          "field": null,
+          "message": "unsupported_assertion"
+        }
+      ],
+      "decision_reason": "Critical defect detected: validation_error: unsupported_assertion"
+    },
+    "artifact": "data/enrichments/phase2l/100/italian-battleship-roma.json",
+    "outcome": "rejected"
+  },
+  {
+    "slug": "leopoldville-2",
+    "record_name": "SS L\u00e9opoldville",
+    "record_slug": "leopoldville-2",
+    "record_content_hash": "5f51f64d98550683",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "llm_attempted": true,
+    "model_requested": "auto",
+    "model_routed": "agnes/agnes-3.0-flash",
+    "attempt": 1,
+    "latency_ms": 2142,
+    "usage": {
+      "completion_tokens": 457,
+      "prompt_tokens": 5227,
+      "total_tokens": 5684,
+      "prompt_tokens_details": {
+        "cached_tokens": 4096
+      }
+    },
+    "validation": {
+      "ok": false,
+      "errors": [
+        "unsupported_assertion"
+      ],
+      "flags": [
+        "coordinate_echo_in_text"
+      ]
+    },
+    "quality_gate": {
+      "decision": "REJECTED",
+      "scores": {
+        "factual_confidence": 0.1,
+        "provenance_quality": 0.25,
+        "evidence_support": 1.0,
+        "overall": 0.415
+      },
+      "findings": [
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "vessel_type",
+          "message": "field vessel_type: evidence contains quotation(s) about a different ship/event, not related to SS L\u00e9opoldville"
+        },
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "casualties",
+          "message": "field casualties: evidence contains quotation(s) about a different ship/event, not related to SS L\u00e9opoldville"
+        },
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "location_context",
+          "message": "field location_context: evidence contains quotation(s) about a different ship/event, not related to SS L\u00e9opoldville"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "casualties",
+          "message": "Low provenance trust level 1 for field 'casualties'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "date",
+          "message": "Low provenance trust level 1 for field 'date'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "location_context",
+          "message": "Low provenance trust level 1 for field 'location_context'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "vessel_type",
+          "message": "Low provenance trust level 1 for field 'vessel_type'"
+        },
+        {
+          "severity": "critical",
+          "code": "validation_error",
+          "field": null,
+          "message": "unsupported_assertion"
+        }
+      ],
+      "decision_reason": "Critical defect detected: validation_error: unsupported_assertion"
+    },
+    "artifact": "data/enrichments/phase2l/100/leopoldville-2.json",
+    "outcome": "rejected"
+  },
+  {
+    "slug": "tsms-lakonia",
+    "record_name": "TSMS Lakonia",
+    "record_slug": "tsms-lakonia",
+    "record_content_hash": "1ba5f9f58f03be6c",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "llm_attempted": true,
+    "model_requested": "auto",
+    "model_routed": "agnes/agnes-3.0-flash",
+    "attempt": 1,
+    "latency_ms": 1835,
+    "usage": {
+      "completion_tokens": 499,
+      "prompt_tokens": 5225,
+      "total_tokens": 5724,
+      "prompt_tokens_details": {
+        "cached_tokens": 4096
+      }
+    },
+    "validation": {
+      "ok": false,
+      "errors": [
+        "unsupported_assertion"
+      ],
+      "flags": [
+        "coordinate_echo_in_text"
+      ]
+    },
+    "quality_gate": {
+      "decision": "REJECTED",
+      "scores": {
+        "factual_confidence": 0.1,
+        "provenance_quality": 0.25,
+        "evidence_support": 1.0,
+        "overall": 0.415
+      },
+      "findings": [
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "vessel_type",
+          "message": "field vessel_type: evidence contains quotation(s) about a different ship/event, not related to TSMS Lakonia"
+        },
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "casualties",
+          "message": "field casualties: evidence contains quotation(s) about a different ship/event, not related to TSMS Lakonia"
+        },
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "location_context",
+          "message": "field location_context: evidence contains quotation(s) about a different ship/event, not related to TSMS Lakonia"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "casualties",
+          "message": "Low provenance trust level 1 for field 'casualties'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "date",
+          "message": "Low provenance trust level 1 for field 'date'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "location_context",
+          "message": "Low provenance trust level 1 for field 'location_context'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "vessel_type",
+          "message": "Low provenance trust level 1 for field 'vessel_type'"
+        },
+        {
+          "severity": "critical",
+          "code": "validation_error",
+          "field": null,
+          "message": "unsupported_assertion"
+        }
+      ],
+      "decision_reason": "Critical defect detected: validation_error: unsupported_assertion"
+    },
+    "artifact": "data/enrichments/phase2l/100/tsms-lakonia.json",
+    "outcome": "rejected"
+  },
+  {
+    "slug": "heraklion-2",
+    "record_name": "SS Heraklion",
+    "record_slug": "heraklion-2",
+    "record_content_hash": "0cc0d4ade9f7e59d",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "llm_attempted": true,
+    "model_requested": "auto",
+    "model_routed": "agnes/agnes-3.0-flash",
+    "attempt": 1,
+    "latency_ms": 1457,
+    "usage": {
+      "completion_tokens": 356,
+      "prompt_tokens": 5226,
+      "total_tokens": 5582,
+      "prompt_tokens_details": {
+        "cached_tokens": 4096
+      }
+    },
+    "validation": {
+      "ok": false,
+      "errors": [
+        "unsupported_assertion"
+      ],
+      "flags": []
+    },
+    "quality_gate": {
+      "decision": "REJECTED",
+      "scores": {
+        "factual_confidence": 0.1,
+        "provenance_quality": 0.25,
+        "evidence_support": 1.0,
+        "overall": 0.415
+      },
+      "findings": [
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "vessel_type",
+          "message": "field vessel_type: evidence contains quotation(s) about a different ship/event, not related to SS Heraklion"
+        },
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "casualties",
+          "message": "field casualties: evidence contains quotation(s) about a different ship/event, not related to SS Heraklion"
+        },
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "location_context",
+          "message": "field location_context: evidence contains quotation(s) about a different ship/event, not related to SS Heraklion"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "casualties",
+          "message": "Low provenance trust level 1 for field 'casualties'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "date",
+          "message": "Low provenance trust level 1 for field 'date'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "location_context",
+          "message": "Low provenance trust level 1 for field 'location_context'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "vessel_type",
+          "message": "Low provenance trust level 1 for field 'vessel_type'"
+        },
+        {
+          "severity": "critical",
+          "code": "validation_error",
+          "field": null,
+          "message": "unsupported_assertion"
+        }
+      ],
+      "decision_reason": "Critical defect detected: validation_error: unsupported_assertion"
+    },
+    "artifact": "data/enrichments/phase2l/100/heraklion-2.json",
+    "outcome": "rejected"
+  },
+  {
+    "slug": "marchioness",
+    "record_name": "Marchioness",
+    "record_slug": "marchioness",
+    "record_content_hash": "4de9d1ab4c542a34",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "llm_attempted": true,
+    "model_requested": "auto",
+    "model_routed": "agnes/agnes-3.0-flash",
+    "attempt": 1,
+    "latency_ms": 2733,
+    "usage": {
+      "completion_tokens": 536,
+      "prompt_tokens": 5226,
+      "total_tokens": 5762,
+      "prompt_tokens_details": {
+        "cached_tokens": 4992
+      }
+    },
+    "validation": {
+      "ok": false,
+      "errors": [
+        "unsupported_assertion"
+      ],
+      "flags": [
+        "coordinate_echo_in_text"
+      ]
+    },
+    "quality_gate": {
+      "decision": "REJECTED",
+      "scores": {
+        "factual_confidence": 0.1,
+        "provenance_quality": 0.25,
+        "evidence_support": 1.0,
+        "overall": 0.415
+      },
+      "findings": [
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "vessel_type",
+          "message": "field vessel_type: evidence contains quotation(s) about a different ship/event, not related to Marchioness"
+        },
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "casualties",
+          "message": "field casualties: evidence contains quotation(s) about a different ship/event, not related to Marchioness"
+        },
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "location_context",
+          "message": "field location_context: evidence contains quotation(s) about a different ship/event, not related to Marchioness"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "casualties",
+          "message": "Low provenance trust level 1 for field 'casualties'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "date",
+          "message": "Low provenance trust level 1 for field 'date'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "location_context",
+          "message": "Low provenance trust level 1 for field 'location_context'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "vessel_type",
+          "message": "Low provenance trust level 1 for field 'vessel_type'"
+        },
+        {
+          "severity": "critical",
+          "code": "validation_error",
+          "field": null,
+          "message": "unsupported_assertion"
+        }
+      ],
+      "decision_reason": "Critical defect detected: validation_error: unsupported_assertion"
+    },
+    "artifact": "data/enrichments/phase2l/100/marchioness.json",
+    "outcome": "rejected"
+  },
+  {
+    "slug": "sea-diamond",
+    "record_name": "MS Sea Diamond",
+    "record_slug": "sea-diamond",
+    "record_content_hash": "2149468fab152fc4",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "llm_attempted": true,
+    "model_requested": "auto",
+    "model_routed": "agnes/agnes-3.0-flash",
+    "attempt": 1,
+    "latency_ms": 1705,
+    "usage": {
+      "completion_tokens": 434,
+      "prompt_tokens": 5234,
+      "total_tokens": 5668,
+      "prompt_tokens_details": {
+        "cached_tokens": 4096
+      }
+    },
+    "validation": {
+      "ok": false,
+      "errors": [
+        "unsupported_assertion"
+      ],
+      "flags": []
+    },
+    "quality_gate": {
+      "decision": "REJECTED",
+      "scores": {
+        "factual_confidence": 0.1,
+        "provenance_quality": 0.25,
+        "evidence_support": 1.0,
+        "overall": 0.415
+      },
+      "findings": [
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "date",
+          "message": "field date: evidence contains quotation(s) about a different ship/event, not related to MS Sea Diamond"
+        },
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "vessel_type",
+          "message": "field vessel_type: evidence contains quotation(s) about a different ship/event, not related to MS Sea Diamond"
+        },
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "casualties",
+          "message": "field casualties: evidence contains quotation(s) about a different ship/event, not related to MS Sea Diamond"
+        },
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "location_context",
+          "message": "field location_context: evidence contains quotation(s) about a different ship/event, not related to MS Sea Diamond"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "casualties",
+          "message": "Low provenance trust level 1 for field 'casualties'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "date",
+          "message": "Low provenance trust level 1 for field 'date'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "location_context",
+          "message": "Low provenance trust level 1 for field 'location_context'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "vessel_type",
+          "message": "Low provenance trust level 1 for field 'vessel_type'"
+        },
+        {
+          "severity": "critical",
+          "code": "validation_error",
+          "field": null,
+          "message": "unsupported_assertion"
+        }
+      ],
+      "decision_reason": "Critical defect detected: validation_error: unsupported_assertion"
+    },
+    "artifact": "data/enrichments/phase2l/100/sea-diamond.json",
+    "outcome": "rejected"
+  },
+  {
+    "slug": "dongfang-zhi-xing-2",
+    "record_name": "Dongfang zhi xing",
+    "record_slug": "dongfang-zhi-xing-2",
+    "record_content_hash": "6457567765142f37",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "llm_attempted": true,
+    "model_requested": "auto",
+    "model_routed": "agnes/agnes-3.0-flash",
+    "attempt": 1,
+    "latency_ms": 2075,
+    "usage": {
+      "completion_tokens": 443,
+      "prompt_tokens": 5258,
+      "total_tokens": 5701,
+      "prompt_tokens_details": {
+        "cached_tokens": 4096
+      }
+    },
+    "validation": {
+      "ok": false,
+      "errors": [
+        "unsupported_assertion"
+      ],
+      "flags": []
+    },
+    "quality_gate": {
+      "decision": "REJECTED",
+      "scores": {
+        "factual_confidence": 0.1,
+        "provenance_quality": 0.25,
+        "evidence_support": 1.0,
+        "overall": 0.415
+      },
+      "findings": [
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "date",
+          "message": "field date: evidence contains quotation(s) about a different ship/event, not related to Dongfang zhi xing"
+        },
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "vessel_type",
+          "message": "field vessel_type: evidence contains quotation(s) about a different ship/event, not related to Dongfang zhi xing"
+        },
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "casualties",
+          "message": "field casualties: evidence contains quotation(s) about a different ship/event, not related to Dongfang zhi xing"
+        },
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "location_context",
+          "message": "field location_context: evidence contains quotation(s) about a different ship/event, not related to Dongfang zhi xing"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "casualties",
+          "message": "Low provenance trust level 1 for field 'casualties'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "date",
+          "message": "Low provenance trust level 1 for field 'date'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "location_context",
+          "message": "Low provenance trust level 1 for field 'location_context'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "vessel_type",
+          "message": "Low provenance trust level 1 for field 'vessel_type'"
+        },
+        {
+          "severity": "critical",
+          "code": "validation_error",
+          "field": null,
+          "message": "unsupported_assertion"
+        }
+      ],
+      "decision_reason": "Critical defect detected: validation_error: unsupported_assertion"
+    },
+    "artifact": "data/enrichments/phase2l/100/dongfang-zhi-xing-2.json",
+    "outcome": "rejected"
+  },
+  {
+    "slug": "sinar-bangun",
+    "record_name": "MV Sinar Bangun",
+    "record_slug": "sinar-bangun",
+    "record_content_hash": "890d40a08779f02b",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "llm_attempted": true,
+    "model_requested": "auto",
+    "model_routed": "agnes/agnes-3.0-flash",
+    "attempt": 1,
+    "latency_ms": 1672,
+    "usage": {
+      "completion_tokens": 371,
+      "prompt_tokens": 5231,
+      "total_tokens": 5602,
+      "prompt_tokens_details": {
+        "cached_tokens": 4096
+      }
+    },
+    "validation": {
+      "ok": false,
+      "errors": [
+        "unsupported_assertion"
+      ],
+      "flags": []
+    },
+    "quality_gate": {
+      "decision": "REJECTED",
+      "scores": {
+        "factual_confidence": 0.1,
+        "provenance_quality": 0.25,
+        "evidence_support": 1.0,
+        "overall": 0.415
+      },
+      "findings": [
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "vessel_type",
+          "message": "field vessel_type: evidence contains quotation(s) about a different ship/event, not related to MV Sinar Bangun"
+        },
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "casualties",
+          "message": "field casualties: evidence contains quotation(s) about a different ship/event, not related to MV Sinar Bangun"
+        },
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "location_context",
+          "message": "field location_context: evidence contains quotation(s) about a different ship/event, not related to MV Sinar Bangun"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "casualties",
+          "message": "Low provenance trust level 1 for field 'casualties'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "date",
+          "message": "Low provenance trust level 1 for field 'date'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "location_context",
+          "message": "Low provenance trust level 1 for field 'location_context'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "vessel_type",
+          "message": "Low provenance trust level 1 for field 'vessel_type'"
+        },
+        {
+          "severity": "critical",
+          "code": "validation_error",
+          "field": null,
+          "message": "unsupported_assertion"
+        }
+      ],
+      "decision_reason": "Critical defect detected: validation_error: unsupported_assertion"
+    },
+    "artifact": "data/enrichments/phase2l/100/sinar-bangun.json",
+    "outcome": "rejected"
+  },
+  {
+    "slug": "km-zahro-express",
+    "record_name": "KM Zahro Express",
+    "record_slug": "km-zahro-express",
+    "record_content_hash": "a9d33f1d5a53d943",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "llm_attempted": true,
+    "model_requested": "auto",
+    "model_routed": "agnes/agnes-3.0-flash",
+    "attempt": 1,
+    "latency_ms": 2251,
+    "usage": {
+      "completion_tokens": 405,
+      "prompt_tokens": 5227,
+      "total_tokens": 5632,
+      "prompt_tokens_details": {
+        "cached_tokens": 4992
+      }
+    },
+    "validation": {
+      "ok": false,
+      "errors": [
+        "unsupported_assertion"
+      ],
+      "flags": []
+    },
+    "quality_gate": {
+      "decision": "REJECTED",
+      "scores": {
+        "factual_confidence": 0.1,
+        "provenance_quality": 0.25,
+        "evidence_support": 1.0,
+        "overall": 0.415
+      },
+      "findings": [
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "vessel_type",
+          "message": "field vessel_type: evidence contains quotation(s) about a different ship/event, not related to KM Zahro Express"
+        },
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "casualties",
+          "message": "field casualties: evidence contains quotation(s) about a different ship/event, not related to KM Zahro Express"
+        },
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "location_context",
+          "message": "field location_context: evidence contains quotation(s) about a different ship/event, not related to KM Zahro Express"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "casualties",
+          "message": "Low provenance trust level 1 for field 'casualties'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "date",
+          "message": "Low provenance trust level 1 for field 'date'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "location_context",
+          "message": "Low provenance trust level 1 for field 'location_context'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "vessel_type",
+          "message": "Low provenance trust level 1 for field 'vessel_type'"
+        },
+        {
+          "severity": "critical",
+          "code": "validation_error",
+          "field": null,
+          "message": "unsupported_assertion"
+        }
+      ],
+      "decision_reason": "Critical defect detected: validation_error: unsupported_assertion"
+    },
+    "artifact": "data/enrichments/phase2l/100/km-zahro-express.json",
+    "outcome": "rejected"
+  },
+  {
+    "slug": "stellar-daisy",
+    "record_name": "MV Stellar Daisy",
+    "record_slug": "stellar-daisy",
+    "record_content_hash": "8108e6a1a52ac5dd",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "llm_attempted": true,
+    "model_requested": "auto",
+    "model_routed": "agnes/agnes-3.0-flash",
+    "attempt": 1,
+    "latency_ms": 1966,
+    "usage": {
+      "completion_tokens": 354,
+      "prompt_tokens": 5220,
+      "total_tokens": 5574,
+      "prompt_tokens_details": {
+        "cached_tokens": 4096
+      }
+    },
+    "validation": {
+      "ok": false,
+      "errors": [
+        "unsupported_assertion"
+      ],
+      "flags": [
+        "coordinate_echo_in_text"
+      ]
+    },
+    "quality_gate": {
+      "decision": "REJECTED",
+      "scores": {
+        "factual_confidence": 0.1,
+        "provenance_quality": 0.25,
+        "evidence_support": 1.0,
+        "overall": 0.415
+      },
+      "findings": [
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "location_context",
+          "message": "field location_context: evidence contains quotation(s) about a different ship/event, not related to MV Stellar Daisy"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "casualties",
+          "message": "Low provenance trust level 1 for field 'casualties'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "date",
+          "message": "Low provenance trust level 1 for field 'date'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "location_context",
+          "message": "Low provenance trust level 1 for field 'location_context'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "vessel_type",
+          "message": "Low provenance trust level 1 for field 'vessel_type'"
+        },
+        {
+          "severity": "critical",
+          "code": "validation_error",
+          "field": null,
+          "message": "unsupported_assertion"
+        }
+      ],
+      "decision_reason": "Critical defect detected: validation_error: unsupported_assertion"
+    },
+    "artifact": "data/enrichments/phase2l/100/stellar-daisy.json",
+    "outcome": "rejected"
+  },
+  {
+    "slug": "htms-sukhothai",
+    "record_name": "HTMS Sukhothai",
+    "record_slug": "htms-sukhothai",
+    "record_content_hash": "3358b7b23839dad7",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "llm_attempted": true,
+    "model_requested": "auto",
+    "model_routed": "agnes/agnes-3.0-flash",
+    "attempt": 1,
+    "latency_ms": 1386,
+    "usage": {
+      "completion_tokens": 398,
+      "prompt_tokens": 5234,
+      "total_tokens": 5632,
+      "prompt_tokens_details": {
+        "cached_tokens": 4096
+      }
+    },
+    "validation": {
+      "ok": false,
+      "errors": [
+        "unsupported_assertion",
+        "coordinate_in_suggested_field"
+      ],
+      "flags": []
+    },
+    "quality_gate": {
+      "decision": "REJECTED",
+      "scores": {
+        "factual_confidence": 0.1,
+        "provenance_quality": 0.25,
+        "evidence_support": 1.0,
+        "overall": 0.415
+      },
+      "findings": [
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "vessel_type",
+          "message": "field vessel_type: evidence contains quotation(s) about a different ship/event, not related to HTMS Sukhothai"
+        },
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "casualties",
+          "message": "field casualties: evidence contains quotation(s) about a different ship/event, not related to HTMS Sukhothai"
+        },
+        {
+          "severity": "major",
+          "code": "contradictory_evidence",
+          "field": "location_context",
+          "message": "field location_context: evidence contains contradictory value relative to claimed value 'Gulf of Thailand'"
+        },
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "location_context",
+          "message": "field location_context: evidence contains quotation(s) about a different ship/event, not related to HTMS Sukhothai"
+        },
+        {
+          "severity": "major",
+          "code": "numeric_date_mismatch",
+          "field": "location_context",
+          "message": "field location_context: numeric/date value in evidence differs from claimed/recorded value"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "casualties",
+          "message": "Low provenance trust level 1 for field 'casualties'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "date",
+          "message": "Low provenance trust level 1 for field 'date'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "location_context",
+          "message": "Low provenance trust level 1 for field 'location_context'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "vessel_type",
+          "message": "Low provenance trust level 1 for field 'vessel_type'"
+        },
+        {
+          "severity": "critical",
+          "code": "validation_error",
+          "field": null,
+          "message": "unsupported_assertion"
+        },
+        {
+          "severity": "critical",
+          "code": "validation_error",
+          "field": null,
+          "message": "coordinate_in_suggested_field"
+        }
+      ],
+      "decision_reason": "Critical defect detected: validation_error: unsupported_assertion; validation_error: coordinate_in_suggested_field"
+    },
+    "artifact": "data/enrichments/phase2l/100/htms-sukhothai.json",
+    "outcome": "rejected"
+  },
+  {
+    "slug": "lu-peng-yuan-yu-028",
+    "record_name": "Lu Peng Yuan Yu 028",
+    "record_slug": "lu-peng-yuan-yu-028",
+    "record_content_hash": "b966234e5310c810",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "llm_attempted": true,
+    "model_requested": "auto",
+    "model_routed": "agnes/agnes-3.0-flash",
+    "attempt": 1,
+    "latency_ms": 6772,
+    "usage": {
+      "completion_tokens": 571,
+      "prompt_tokens": 5231,
+      "total_tokens": 5802,
+      "prompt_tokens_details": {
+        "cached_tokens": 4992
+      }
+    },
+    "validation": {
+      "ok": false,
+      "errors": [
+        "unsupported_assertion"
+      ],
+      "flags": [
+        "coordinate_echo_in_text"
+      ]
+    },
+    "quality_gate": {
+      "decision": "REJECTED",
+      "scores": {
+        "factual_confidence": 0.1,
+        "provenance_quality": 0.25,
+        "evidence_support": 1.0,
+        "overall": 0.415
+      },
+      "findings": [
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "vessel_type",
+          "message": "field vessel_type: evidence contains quotation(s) about a different ship/event, not related to Lu Peng Yuan Yu 028"
+        },
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "casualties",
+          "message": "field casualties: evidence contains quotation(s) about a different ship/event, not related to Lu Peng Yuan Yu 028"
+        },
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "location_context",
+          "message": "field location_context: evidence contains quotation(s) about a different ship/event, not related to Lu Peng Yuan Yu 028"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "casualties",
+          "message": "Low provenance trust level 1 for field 'casualties'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "date",
+          "message": "Low provenance trust level 1 for field 'date'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "location_context",
+          "message": "Low provenance trust level 1 for field 'location_context'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "vessel_type",
+          "message": "Low provenance trust level 1 for field 'vessel_type'"
+        },
+        {
+          "severity": "critical",
+          "code": "validation_error",
+          "field": null,
+          "message": "unsupported_assertion"
+        }
+      ],
+      "decision_reason": "Critical defect detected: validation_error: unsupported_assertion"
+    },
+    "artifact": "data/enrichments/phase2l/100/lu-peng-yuan-yu-028.json",
+    "outcome": "rejected"
+  },
+  {
+    "slug": "k-141-kursk",
+    "record_name": "K-141 Kursk",
+    "record_slug": "k-141-kursk",
+    "record_content_hash": "463659b9e713d799",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "llm_attempted": true,
+    "model_requested": "auto",
+    "model_routed": "agnes/agnes-3.0-flash",
+    "attempt": 1,
+    "latency_ms": 1894,
+    "usage": {
+      "completion_tokens": 554,
+      "prompt_tokens": 5262,
+      "total_tokens": 5816,
+      "prompt_tokens_details": {
+        "cached_tokens": 4096
+      }
+    },
+    "validation": {
+      "ok": false,
+      "errors": [
+        "unsupported_assertion"
+      ],
+      "flags": [
+        "coordinate_echo_in_text"
+      ]
+    },
+    "quality_gate": {
+      "decision": "REJECTED",
+      "scores": {
+        "factual_confidence": 0.1,
+        "provenance_quality": 0.188,
+        "evidence_support": 1.0,
+        "overall": 0.396
+      },
+      "findings": [
+        {
+          "severity": "major",
+          "code": "contradictory_evidence",
+          "field": "date",
+          "message": "field date: evidence contains contradictory value relative to claimed value '2000-08-12'"
+        },
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "date",
+          "message": "field date: evidence contains quotation(s) about a different ship/event, not related to K-141 Kursk"
+        },
+        {
+          "severity": "major",
+          "code": "numeric_date_mismatch",
+          "field": "date",
+          "message": "field date: numeric/date value in evidence differs from claimed/recorded value"
+        },
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "vessel_type",
+          "message": "field vessel_type: evidence contains quotation(s) about a different ship/event, not related to K-141 Kursk"
+        },
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "casualties",
+          "message": "field casualties: evidence contains quotation(s) about a different ship/event, not related to K-141 Kursk"
+        },
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "location_context",
+          "message": "field location_context: evidence contains quotation(s) about a different ship/event, not related to K-141 Kursk"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "casualties",
+          "message": "Low provenance trust level 1 for field 'casualties'"
+        },
+        {
+          "severity": "critical",
+          "code": "no_provenance",
+          "field": "date",
+          "message": "No provenance evidence for field 'date'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "location_context",
+          "message": "Low provenance trust level 1 for field 'location_context'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "vessel_type",
+          "message": "Low provenance trust level 1 for field 'vessel_type'"
+        },
+        {
+          "severity": "critical",
+          "code": "validation_error",
+          "field": null,
+          "message": "unsupported_assertion"
+        }
+      ],
+      "decision_reason": "Critical defect detected: no_provenance: No provenance evidence for field 'date'; validation_error: unsupported_assertion"
+    },
+    "artifact": "data/enrichments/phase2l/100/k-141-kursk.json",
+    "outcome": "rejected"
+  },
+  {
+    "slug": "repulse",
+    "record_name": "HMS Repulse",
+    "record_slug": "repulse",
+    "record_content_hash": "802b9f0527e6dd8b",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "llm_attempted": true,
+    "model_requested": "auto",
+    "model_routed": "agnes/agnes-3.0-flash",
+    "attempt": 1,
+    "latency_ms": 2043,
+    "usage": {
+      "completion_tokens": 578,
+      "prompt_tokens": 5261,
+      "total_tokens": 5839,
+      "prompt_tokens_details": {
+        "cached_tokens": 4096
+      }
+    },
+    "validation": {
+      "ok": false,
+      "errors": [
+        "unsupported_assertion",
+        "coordinate_in_suggested_field"
+      ],
+      "flags": []
+    },
+    "quality_gate": {
+      "decision": "REJECTED",
+      "scores": {
+        "factual_confidence": 0.1,
+        "provenance_quality": 0.375,
+        "evidence_support": 1.0,
+        "overall": 0.453
+      },
+      "findings": [
+        {
+          "severity": "major",
+          "code": "contradictory_evidence",
+          "field": "date",
+          "message": "field date: evidence contains contradictory value relative to claimed value '1941-12-10'"
+        },
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "date",
+          "message": "field date: evidence contains quotation(s) about a different ship/event, not related to HMS Repulse"
+        },
+        {
+          "severity": "major",
+          "code": "numeric_date_mismatch",
+          "field": "date",
+          "message": "field date: numeric/date value in evidence differs from claimed/recorded value"
+        },
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "casualties",
+          "message": "field casualties: evidence contains quotation(s) about a different ship/event, not related to HMS Repulse"
+        },
+        {
+          "severity": "major",
+          "code": "contradictory_evidence",
+          "field": "location_context",
+          "message": "field location_context: evidence contains contradictory value relative to claimed value 'South China Sea, off Kuantan, Malaya'"
+        },
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "location_context",
+          "message": "field location_context: evidence contains quotation(s) about a different ship/event, not related to HMS Repulse"
+        },
+        {
+          "severity": "major",
+          "code": "numeric_date_mismatch",
+          "field": "location_context",
+          "message": "field location_context: numeric/date value in evidence differs from claimed/recorded value"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "casualties",
+          "message": "Low provenance trust level 1 for field 'casualties'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "location_context",
+          "message": "Low provenance trust level 1 for field 'location_context'"
+        },
+        {
+          "severity": "critical",
+          "code": "validation_error",
+          "field": null,
+          "message": "unsupported_assertion"
+        },
+        {
+          "severity": "critical",
+          "code": "validation_error",
+          "field": null,
+          "message": "coordinate_in_suggested_field"
+        }
+      ],
+      "decision_reason": "Critical defect detected: validation_error: unsupported_assertion; validation_error: coordinate_in_suggested_field"
+    },
+    "artifact": "data/enrichments/phase2l/100/repulse.json",
+    "outcome": "rejected"
+  },
+  {
+    "slug": "oklahoma",
+    "record_name": "USS Oklahoma",
+    "record_slug": "oklahoma",
+    "record_content_hash": "a25a4c895e17ff18",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "llm_attempted": true,
+    "model_requested": "auto",
+    "model_routed": "agnes/agnes-3.0-flash",
+    "attempt": 1,
+    "latency_ms": 1940,
+    "usage": {
+      "completion_tokens": 474,
+      "prompt_tokens": 5250,
+      "total_tokens": 5724,
+      "prompt_tokens_details": {
+        "cached_tokens": 4992
+      }
+    },
+    "validation": {
+      "ok": false,
+      "errors": [
+        "fabricated_citation: sources_consulted entry is neither a provided source URL nor an explicit absence statement: Catalogue record"
+      ],
+      "flags": []
+    },
+    "quality_gate": {
+      "decision": "REJECTED",
+      "scores": {
+        "factual_confidence": 0.1,
+        "provenance_quality": 0.25,
+        "evidence_support": 1.0,
+        "overall": 0.415
+      },
+      "findings": [
+        {
+          "severity": "critical",
+          "code": "evidence_audit_failed",
+          "field": null,
+          "message": "fabricated_citation: sources_consulted entry is neither a provided source URL nor an explicit absence statement: Catalogue record"
+        },
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "vessel_type",
+          "message": "field vessel_type: evidence contains quotation(s) about a different ship/event, not related to USS Oklahoma"
+        },
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "casualties",
+          "message": "field casualties: evidence contains quotation(s) about a different ship/event, not related to USS Oklahoma"
+        },
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "location_context",
+          "message": "field location_context: evidence contains quotation(s) about a different ship/event, not related to USS Oklahoma"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "casualties",
+          "message": "Low provenance trust level 1 for field 'casualties'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "date",
+          "message": "Low provenance trust level 1 for field 'date'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "location_context",
+          "message": "Low provenance trust level 1 for field 'location_context'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "vessel_type",
+          "message": "Low provenance trust level 1 for field 'vessel_type'"
+        },
+        {
+          "severity": "critical",
+          "code": "validation_error",
+          "field": null,
+          "message": "fabricated_citation: sources_consulted entry is neither a provided source URL nor an explicit absence statement: Catalogue record"
+        }
+      ],
+      "decision_reason": "Critical defect detected: evidence_audit_failed: fabricated_citation: sources_consulted entry is neither a provided source URL nor an explicit absence statement: Catalogue record; validation_error: fabricated_citation: sources_consulted entry is neither a provided source URL nor an explicit absence statement: Catalogue record"
+    },
+    "artifact": "data/enrichments/phase2l/100/oklahoma.json",
+    "outcome": "rejected"
+  },
+  {
+    "slug": "struma",
+    "record_name": "Struma",
+    "record_slug": "struma",
+    "record_content_hash": "6538a7fde580280a",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "llm_attempted": true,
+    "model_requested": "auto",
+    "model_routed": "agnes/agnes-3.0-flash",
+    "attempt": 1,
+    "latency_ms": 1633,
+    "usage": {
+      "completion_tokens": 429,
+      "prompt_tokens": 5227,
+      "total_tokens": 5656,
+      "prompt_tokens_details": {
+        "cached_tokens": 4096
+      }
+    },
+    "validation": {
+      "ok": false,
+      "errors": [
+        "unsupported_assertion"
+      ],
+      "flags": []
+    },
+    "quality_gate": {
+      "decision": "REJECTED",
+      "scores": {
+        "factual_confidence": 0.1,
+        "provenance_quality": 0.25,
+        "evidence_support": 1.0,
+        "overall": 0.415
+      },
+      "findings": [
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "date",
+          "message": "field date: evidence contains quotation(s) about a different ship/event, not related to Struma"
+        },
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "vessel_type",
+          "message": "field vessel_type: evidence contains quotation(s) about a different ship/event, not related to Struma"
+        },
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "casualties",
+          "message": "field casualties: evidence contains quotation(s) about a different ship/event, not related to Struma"
+        },
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "location_context",
+          "message": "field location_context: evidence contains quotation(s) about a different ship/event, not related to Struma"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "casualties",
+          "message": "Low provenance trust level 1 for field 'casualties'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "date",
+          "message": "Low provenance trust level 1 for field 'date'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "location_context",
+          "message": "Low provenance trust level 1 for field 'location_context'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "vessel_type",
+          "message": "Low provenance trust level 1 for field 'vessel_type'"
+        },
+        {
+          "severity": "critical",
+          "code": "validation_error",
+          "field": null,
+          "message": "unsupported_assertion"
+        }
+      ],
+      "decision_reason": "Critical defect detected: validation_error: unsupported_assertion"
+    },
+    "artifact": "data/enrichments/phase2l/100/struma.json",
+    "outcome": "rejected"
+  },
+  {
+    "slug": "hmas-sydney",
+    "record_name": "HMAS Sydney",
+    "record_slug": "hmas-sydney",
+    "record_content_hash": "2f1dd5932881136d",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "llm_attempted": true,
+    "model_requested": "auto",
+    "model_routed": "agnes/agnes-3.0-flash",
+    "attempt": 1,
+    "latency_ms": 7472,
+    "usage": {
+      "completion_tokens": 1108,
+      "prompt_tokens": 5237,
+      "total_tokens": 6345,
+      "prompt_tokens_details": {
+        "cached_tokens": 4096
+      }
+    },
+    "validation": {
+      "ok": false,
+      "errors": [
+        "unsupported_assertion"
+      ],
+      "flags": []
+    },
+    "quality_gate": {
+      "decision": "REJECTED",
+      "scores": {
+        "factual_confidence": 0.1,
+        "provenance_quality": 0.25,
+        "evidence_support": 1.0,
+        "overall": 0.415
+      },
+      "findings": [
+        {
+          "severity": "major",
+          "code": "contradictory_evidence",
+          "field": "date",
+          "message": "field date: evidence contains contradictory value relative to claimed value '19 November 1941'"
+        },
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "date",
+          "message": "field date: evidence contains quotation(s) about a different ship/event, not related to HMAS Sydney"
+        },
+        {
+          "severity": "major",
+          "code": "numeric_date_mismatch",
+          "field": "date",
+          "message": "field date: numeric/date value in evidence differs from claimed/recorded value"
+        },
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "vessel_type",
+          "message": "field vessel_type: evidence contains quotation(s) about a different ship/event, not related to HMAS Sydney"
+        },
+        {
+          "severity": "major",
+          "code": "contradictory_evidence",
+          "field": "casualties",
+          "message": "field casualties: evidence contains contradictory value relative to claimed value 'All hands (674)'"
+        },
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "casualties",
+          "message": "field casualties: evidence contains quotation(s) about a different ship/event, not related to HMAS Sydney"
+        },
+        {
+          "severity": "major",
+          "code": "numeric_date_mismatch",
+          "field": "casualties",
+          "message": "field casualties: numeric/date value in evidence differs from claimed/recorded value"
+        },
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "location_context",
+          "message": "field location_context: evidence contains quotation(s) about a different ship/event, not related to HMAS Sydney"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "casualties",
+          "message": "Low provenance trust level 1 for field 'casualties'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "date",
+          "message": "Low provenance trust level 1 for field 'date'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "location_context",
+          "message": "Low provenance trust level 1 for field 'location_context'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "vessel_type",
+          "message": "Low provenance trust level 1 for field 'vessel_type'"
+        },
+        {
+          "severity": "critical",
+          "code": "validation_error",
+          "field": null,
+          "message": "unsupported_assertion"
+        }
+      ],
+      "decision_reason": "Critical defect detected: validation_error: unsupported_assertion"
+    },
+    "artifact": "data/enrichments/phase2l/100/hmas-sydney.json",
+    "outcome": "rejected"
+  },
+  {
+    "slug": "scharnhorst",
+    "record_name": "Scharnhorst",
+    "record_slug": "scharnhorst",
+    "record_content_hash": "5c5ae316d08cb3c1",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "llm_attempted": true,
+    "model_requested": "auto",
+    "model_routed": "agnes/agnes-3.0-flash",
+    "attempt": 1,
+    "latency_ms": 3583,
+    "usage": {
+      "completion_tokens": 863,
+      "prompt_tokens": 5289,
+      "total_tokens": 6152,
+      "prompt_tokens_details": {
+        "cached_tokens": 4096
+      }
+    },
+    "validation": {
+      "ok": false,
+      "errors": [
+        "fabricated_citation: sources_consulted entry is neither a provided source URL nor an explicit absence statement: Catalogue record description field"
+      ],
+      "flags": []
+    },
+    "quality_gate": {
+      "decision": "REJECTED",
+      "scores": {
+        "factual_confidence": 0.1,
+        "provenance_quality": 0.25,
+        "evidence_support": 1.0,
+        "overall": 0.415
+      },
+      "findings": [
+        {
+          "severity": "critical",
+          "code": "evidence_audit_failed",
+          "field": null,
+          "message": "fabricated_citation: sources_consulted entry is neither a provided source URL nor an explicit absence statement: Catalogue record description field"
+        },
+        {
+          "severity": "major",
+          "code": "contradictory_evidence",
+          "field": "casualties",
+          "message": "field casualties: evidence contains contradictory value relative to claimed value 'NEEDS_REVIEW'"
+        },
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "casualties",
+          "message": "field casualties: evidence contains quotation(s) about a different ship/event, not related to Scharnhorst"
+        },
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "location_context",
+          "message": "field location_context: evidence contains quotation(s) about a different ship/event, not related to Scharnhorst"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "casualties",
+          "message": "Low provenance trust level 1 for field 'casualties'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "date",
+          "message": "Low provenance trust level 1 for field 'date'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "location_context",
+          "message": "Low provenance trust level 1 for field 'location_context'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "vessel_type",
+          "message": "Low provenance trust level 1 for field 'vessel_type'"
+        },
+        {
+          "severity": "critical",
+          "code": "validation_error",
+          "field": null,
+          "message": "fabricated_citation: sources_consulted entry is neither a provided source URL nor an explicit absence statement: Catalogue record description field"
+        }
+      ],
+      "decision_reason": "Critical defect detected: evidence_audit_failed: fabricated_citation: sources_consulted entry is neither a provided source URL nor an explicit absence statement: Catalogue record description field; validation_error: fabricated_citation: sources_consulted entry is neither a provided source URL nor an explicit absence statement: Catalogue record description field"
+    },
+    "artifact": "data/enrichments/phase2l/100/scharnhorst.json",
+    "outcome": "rejected"
+  },
+  {
+    "slug": "junyo-maru",
+    "record_name": "Junyo Maru",
+    "record_slug": "junyo-maru",
+    "record_content_hash": "48451c94bed0259e",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "llm_attempted": true,
+    "model_requested": "auto",
+    "model_routed": "agnes/agnes-3.0-flash",
+    "attempt": 1,
+    "latency_ms": 2040,
+    "usage": {
+      "completion_tokens": 547,
+      "prompt_tokens": 5289,
+      "total_tokens": 5836,
+      "prompt_tokens_details": {
+        "cached_tokens": 4096
+      }
+    },
+    "validation": {
+      "ok": false,
+      "errors": [
+        "coordinate_in_suggested_field",
+        "fabricated_citation: sources_consulted entry is neither a provided source URL nor an explicit absence statement: Catalogue Record provided in prompt"
+      ],
+      "flags": [
+        "coordinate_echo_in_text"
+      ]
+    },
+    "quality_gate": {
+      "decision": "REJECTED",
+      "scores": {
+        "factual_confidence": 0.1,
+        "provenance_quality": 0.25,
+        "evidence_support": 1.0,
+        "overall": 0.415
+      },
+      "findings": [
+        {
+          "severity": "critical",
+          "code": "evidence_audit_failed",
+          "field": null,
+          "message": "fabricated_citation: sources_consulted entry is neither a provided source URL nor an explicit absence statement: Catalogue Record provided in prompt"
+        },
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "date",
+          "message": "field date: evidence contains quotation(s) about a different ship/event, not related to Junyo Maru"
+        },
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "vessel_type",
+          "message": "field vessel_type: evidence contains quotation(s) about a different ship/event, not related to Junyo Maru"
+        },
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "casualties",
+          "message": "field casualties: evidence contains quotation(s) about a different ship/event, not related to Junyo Maru"
+        },
+        {
+          "severity": "major",
+          "code": "contradictory_evidence",
+          "field": "location_context",
+          "message": "field location_context: evidence contains contradictory value relative to claimed value 'Indian Ocean, off Sumatra'"
+        },
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "location_context",
+          "message": "field location_context: evidence contains quotation(s) about a different ship/event, not related to Junyo Maru"
+        },
+        {
+          "severity": "major",
+          "code": "numeric_date_mismatch",
+          "field": "location_context",
+          "message": "field location_context: numeric/date value in evidence differs from claimed/recorded value"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "casualties",
+          "message": "Low provenance trust level 1 for field 'casualties'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "date",
+          "message": "Low provenance trust level 1 for field 'date'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "location_context",
+          "message": "Low provenance trust level 1 for field 'location_context'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "vessel_type",
+          "message": "Low provenance trust level 1 for field 'vessel_type'"
+        },
+        {
+          "severity": "critical",
+          "code": "validation_error",
+          "field": null,
+          "message": "coordinate_in_suggested_field"
+        },
+        {
+          "severity": "critical",
+          "code": "validation_error",
+          "field": null,
+          "message": "fabricated_citation: sources_consulted entry is neither a provided source URL nor an explicit absence statement: Catalogue Record provided in prompt"
+        }
+      ],
+      "decision_reason": "Critical defect detected: evidence_audit_failed: fabricated_citation: sources_consulted entry is neither a provided source URL nor an explicit absence statement: Catalogue Record provided in prompt; validation_error: coordinate_in_suggested_field; validation_error: fabricated_citation: sources_consulted entry is neither a provided source URL nor an explicit absence statement: Catalogue Record provided in prompt"
+    },
+    "artifact": "data/enrichments/phase2l/100/junyo-maru.json",
+    "outcome": "rejected"
+  },
+  {
+    "slug": "musashi",
+    "record_name": "Musashi",
+    "record_slug": "musashi",
+    "record_content_hash": "67e18c2f3fa4a8f1",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "llm_attempted": true,
+    "model_requested": "auto",
+    "model_routed": "agnes/agnes-3.0-flash",
+    "attempt": 1,
+    "latency_ms": 1542,
+    "usage": {
+      "completion_tokens": 422,
+      "prompt_tokens": 5224,
+      "total_tokens": 5646,
+      "prompt_tokens_details": {
+        "cached_tokens": 4096
+      }
+    },
+    "validation": {
+      "ok": false,
+      "errors": [
+        "fabricated_citation: sources_consulted entry is neither a provided source URL nor an explicit absence statement: catalogue record"
+      ],
+      "flags": []
+    },
+    "quality_gate": {
+      "decision": "REJECTED",
+      "scores": {
+        "factual_confidence": 0.1,
+        "provenance_quality": 0.25,
+        "evidence_support": 1.0,
+        "overall": 0.415
+      },
+      "findings": [
+        {
+          "severity": "critical",
+          "code": "evidence_audit_failed",
+          "field": null,
+          "message": "fabricated_citation: sources_consulted entry is neither a provided source URL nor an explicit absence statement: catalogue record"
+        },
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "vessel_type",
+          "message": "field vessel_type: evidence contains quotation(s) about a different ship/event, not related to Musashi"
+        },
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "casualties",
+          "message": "field casualties: evidence contains quotation(s) about a different ship/event, not related to Musashi"
+        },
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "location_context",
+          "message": "field location_context: evidence contains quotation(s) about a different ship/event, not related to Musashi"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "casualties",
+          "message": "Low provenance trust level 1 for field 'casualties'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "date",
+          "message": "Low provenance trust level 1 for field 'date'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "location_context",
+          "message": "Low provenance trust level 1 for field 'location_context'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "vessel_type",
+          "message": "Low provenance trust level 1 for field 'vessel_type'"
+        },
+        {
+          "severity": "critical",
+          "code": "validation_error",
+          "field": null,
+          "message": "fabricated_citation: sources_consulted entry is neither a provided source URL nor an explicit absence statement: catalogue record"
+        }
+      ],
+      "decision_reason": "Critical defect detected: evidence_audit_failed: fabricated_citation: sources_consulted entry is neither a provided source URL nor an explicit absence statement: catalogue record; validation_error: fabricated_citation: sources_consulted entry is neither a provided source URL nor an explicit absence statement: catalogue record"
+    },
+    "artifact": "data/enrichments/phase2l/100/musashi.json",
+    "outcome": "rejected"
+  },
+  {
+    "slug": "goya",
+    "record_name": "Goya",
+    "record_slug": "goya",
+    "record_content_hash": "1da658cec82d0579",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "llm_attempted": true,
+    "model_requested": "auto",
+    "model_routed": "agnes/agnes-3.0-flash",
+    "attempt": 1,
+    "latency_ms": 3068,
+    "usage": {
+      "completion_tokens": 648,
+      "prompt_tokens": 5242,
+      "total_tokens": 5890,
+      "prompt_tokens_details": {
+        "cached_tokens": 4096
+      }
+    },
+    "validation": {
+      "ok": false,
+      "errors": [
+        "unsupported_assertion"
+      ],
+      "flags": [
+        "evidence_knowledge_bleed"
+      ]
+    },
+    "quality_gate": {
+      "decision": "REJECTED",
+      "scores": {
+        "factual_confidence": 0.1,
+        "provenance_quality": 0.25,
+        "evidence_support": 1.0,
+        "overall": 0.415
+      },
+      "findings": [
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "vessel_type",
+          "message": "field vessel_type: evidence contains quotation(s) about a different ship/event, not related to Goya"
+        },
+        {
+          "severity": "major",
+          "code": "contradictory_evidence",
+          "field": "casualties",
+          "message": "field casualties: evidence contains contradictory value relative to claimed value 7200"
+        },
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "casualties",
+          "message": "field casualties: evidence contains quotation(s) about a different ship/event, not related to Goya"
+        },
+        {
+          "severity": "major",
+          "code": "numeric_date_mismatch",
+          "field": "casualties",
+          "message": "field casualties: numeric/date value in evidence differs from claimed/recorded value"
+        },
+        {
+          "severity": "minor",
+          "code": "enhanced_knowledge_bleed",
+          "field": "casualties",
+          "message": "third\u2011person historical assertion without input/source anchor"
+        },
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "location_context",
+          "message": "field location_context: evidence contains quotation(s) about a different ship/event, not related to Goya"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "casualties",
+          "message": "Low provenance trust level 1 for field 'casualties'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "date",
+          "message": "Low provenance trust level 1 for field 'date'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "location_context",
+          "message": "Low provenance trust level 1 for field 'location_context'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "vessel_type",
+          "message": "Low provenance trust level 1 for field 'vessel_type'"
+        },
+        {
+          "severity": "critical",
+          "code": "validation_error",
+          "field": null,
+          "message": "unsupported_assertion"
+        }
+      ],
+      "decision_reason": "Critical defect detected: validation_error: unsupported_assertion"
+    },
+    "artifact": "data/enrichments/phase2l/100/goya.json",
+    "outcome": "rejected"
+  },
+  {
+    "slug": "cap-arcona",
+    "record_name": "Cap Arcona",
+    "record_slug": "cap-arcona",
+    "record_content_hash": "30e5faddca054fd3",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "llm_attempted": true,
+    "model_requested": "auto",
+    "model_routed": "agnes/agnes-3.0-flash",
+    "attempt": 1,
+    "latency_ms": 3068,
+    "usage": {
+      "completion_tokens": 672,
+      "prompt_tokens": 5261,
+      "total_tokens": 5933,
+      "prompt_tokens_details": {
+        "cached_tokens": 4992
+      }
+    },
+    "validation": {
+      "ok": false,
+      "errors": [
+        "coordinate_in_suggested_field"
+      ],
+      "flags": [
+        "coordinates_invented",
+        "coordinate_echo_in_text"
+      ]
+    },
+    "quality_gate": {
+      "decision": "REJECTED",
+      "scores": {
+        "factual_confidence": 0.1,
+        "provenance_quality": 0.25,
+        "evidence_support": 1.0,
+        "overall": 0.415
+      },
+      "findings": [
+        {
+          "severity": "major",
+          "code": "contradictory_evidence",
+          "field": "date",
+          "message": "field date: evidence contains contradictory value relative to claimed value '3 May 1945'"
+        },
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "date",
+          "message": "field date: evidence contains quotation(s) about a different ship/event, not related to Cap Arcona"
+        },
+        {
+          "severity": "major",
+          "code": "numeric_date_mismatch",
+          "field": "date",
+          "message": "field date: numeric/date value in evidence differs from claimed/recorded value"
+        },
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "vessel_type",
+          "message": "field vessel_type: evidence contains quotation(s) about a different ship/event, not related to Cap Arcona"
+        },
+        {
+          "severity": "major",
+          "code": "contradictory_evidence",
+          "field": "casualties",
+          "message": "field casualties: evidence contains contradictory value relative to claimed value '4800-7000'"
+        },
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "casualties",
+          "message": "field casualties: evidence contains quotation(s) about a different ship/event, not related to Cap Arcona"
+        },
+        {
+          "severity": "major",
+          "code": "contradictory_evidence",
+          "field": "location_context",
+          "message": "field location_context: evidence contains contradictory value relative to claimed value 'international waters'"
+        },
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "location_context",
+          "message": "field location_context: evidence contains quotation(s) about a different ship/event, not related to Cap Arcona"
+        },
+        {
+          "severity": "major",
+          "code": "numeric_date_mismatch",
+          "field": "location_context",
+          "message": "field location_context: numeric/date value in evidence differs from claimed/recorded value"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "casualties",
+          "message": "Low provenance trust level 1 for field 'casualties'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "date",
+          "message": "Low provenance trust level 1 for field 'date'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "location_context",
+          "message": "Low provenance trust level 1 for field 'location_context'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "vessel_type",
+          "message": "Low provenance trust level 1 for field 'vessel_type'"
+        },
+        {
+          "severity": "critical",
+          "code": "validation_error",
+          "field": null,
+          "message": "coordinate_in_suggested_field"
+        }
+      ],
+      "decision_reason": "Critical defect detected: validation_error: coordinate_in_suggested_field"
+    },
+    "artifact": "data/enrichments/phase2l/100/cap-arcona.json",
+    "outcome": "rejected"
+  },
+  {
+    "slug": "toya-maru",
+    "record_name": "Toya Maru",
+    "record_slug": "toya-maru",
+    "record_content_hash": "1feda9a52a83b9f9",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "llm_attempted": true,
+    "model_requested": "auto",
+    "model_routed": "agnes/agnes-3.0-flash",
+    "attempt": 1,
+    "latency_ms": 1839,
+    "usage": {
+      "completion_tokens": 519,
+      "prompt_tokens": 5273,
+      "total_tokens": 5792,
+      "prompt_tokens_details": {
+        "cached_tokens": 4096
+      }
+    },
+    "validation": {
+      "ok": false,
+      "errors": [
+        "unsupported_assertion"
+      ],
+      "flags": [
+        "coordinate_echo_in_text"
+      ]
+    },
+    "quality_gate": {
+      "decision": "REJECTED",
+      "scores": {
+        "factual_confidence": 0.1,
+        "provenance_quality": 0.25,
+        "evidence_support": 1.0,
+        "overall": 0.415
+      },
+      "findings": [
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "vessel_type",
+          "message": "field vessel_type: evidence contains quotation(s) about a different ship/event, not related to Toya Maru"
+        },
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "casualties",
+          "message": "field casualties: evidence contains quotation(s) about a different ship/event, not related to Toya Maru"
+        },
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "location_context",
+          "message": "field location_context: evidence contains quotation(s) about a different ship/event, not related to Toya Maru"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "casualties",
+          "message": "Low provenance trust level 1 for field 'casualties'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "date",
+          "message": "Low provenance trust level 1 for field 'date'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "location_context",
+          "message": "Low provenance trust level 1 for field 'location_context'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "vessel_type",
+          "message": "Low provenance trust level 1 for field 'vessel_type'"
+        },
+        {
+          "severity": "critical",
+          "code": "validation_error",
+          "field": null,
+          "message": "unsupported_assertion"
+        }
+      ],
+      "decision_reason": "Critical defect detected: validation_error: unsupported_assertion"
+    },
+    "artifact": "data/enrichments/phase2l/100/toya-maru.json",
+    "outcome": "rejected"
+  },
+  {
+    "slug": "torrey-canyon",
+    "record_name": "Torrey Canyon",
+    "record_slug": "torrey-canyon",
+    "record_content_hash": "273042065d65eb57",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "llm_attempted": true,
+    "model_requested": "auto",
+    "model_routed": "agnes/agnes-3.0-flash",
+    "attempt": 1,
+    "latency_ms": 1838,
+    "usage": {
+      "completion_tokens": 475,
+      "prompt_tokens": 5272,
+      "total_tokens": 5747,
+      "prompt_tokens_details": {
+        "cached_tokens": 4992
+      }
+    },
+    "validation": {
+      "ok": false,
+      "errors": [
+        "unsupported_assertion"
+      ],
+      "flags": []
+    },
+    "quality_gate": {
+      "decision": "REJECTED",
+      "scores": {
+        "factual_confidence": 0.1,
+        "provenance_quality": 0.25,
+        "evidence_support": 1.0,
+        "overall": 0.415
+      },
+      "findings": [
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "vessel_type",
+          "message": "field vessel_type: evidence contains quotation(s) about a different ship/event, not related to Torrey Canyon"
+        },
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "casualties",
+          "message": "field casualties: evidence contains quotation(s) about a different ship/event, not related to Torrey Canyon"
+        },
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "location_context",
+          "message": "field location_context: evidence contains quotation(s) about a different ship/event, not related to Torrey Canyon"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "casualties",
+          "message": "Low provenance trust level 1 for field 'casualties'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "date",
+          "message": "Low provenance trust level 1 for field 'date'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "location_context",
+          "message": "Low provenance trust level 1 for field 'location_context'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "vessel_type",
+          "message": "Low provenance trust level 1 for field 'vessel_type'"
+        },
+        {
+          "severity": "critical",
+          "code": "validation_error",
+          "field": null,
+          "message": "unsupported_assertion"
+        }
+      ],
+      "decision_reason": "Critical defect detected: validation_error: unsupported_assertion"
+    },
+    "artifact": "data/enrichments/phase2l/100/torrey-canyon.json",
+    "outcome": "rejected"
+  },
+  {
+    "slug": "ocean-ranger",
+    "record_name": "Ocean Ranger",
+    "record_slug": "ocean-ranger",
+    "record_content_hash": "88a7decb045342fe",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "llm_attempted": true,
+    "model_requested": "auto",
+    "model_routed": "agnes/agnes-3.0-flash",
+    "attempt": 1,
+    "latency_ms": 5994,
+    "usage": {
+      "completion_tokens": 484,
+      "prompt_tokens": 5252,
+      "total_tokens": 5736,
+      "prompt_tokens_details": {
+        "cached_tokens": 4096
+      }
+    },
+    "validation": {
+      "ok": false,
+      "errors": [
+        "unsupported_assertion"
+      ],
+      "flags": []
+    },
+    "quality_gate": {
+      "decision": "REJECTED",
+      "scores": {
+        "factual_confidence": 0.1,
+        "provenance_quality": 0.25,
+        "evidence_support": 1.0,
+        "overall": 0.415
+      },
+      "findings": [
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "location_context",
+          "message": "field location_context: evidence contains quotation(s) about a different ship/event, not related to Ocean Ranger"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "casualties",
+          "message": "Low provenance trust level 1 for field 'casualties'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "date",
+          "message": "Low provenance trust level 1 for field 'date'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "location_context",
+          "message": "Low provenance trust level 1 for field 'location_context'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "vessel_type",
+          "message": "Low provenance trust level 1 for field 'vessel_type'"
+        },
+        {
+          "severity": "critical",
+          "code": "validation_error",
+          "field": null,
+          "message": "unsupported_assertion"
+        }
+      ],
+      "decision_reason": "Critical defect detected: validation_error: unsupported_assertion"
+    },
+    "artifact": "data/enrichments/phase2l/100/ocean-ranger.json",
+    "outcome": "rejected"
+  },
+  {
+    "slug": "sheffield",
+    "record_name": "HMS Sheffield",
+    "record_slug": "sheffield",
+    "record_content_hash": "99220a7527078bc2",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "llm_attempted": true,
+    "model_requested": "auto",
+    "model_routed": "agnes/agnes-3.0-flash",
+    "attempt": 1,
+    "latency_ms": 3171,
+    "usage": {
+      "completion_tokens": 540,
+      "prompt_tokens": 5254,
+      "total_tokens": 5794,
+      "prompt_tokens_details": {
+        "cached_tokens": 4096
+      }
+    },
+    "validation": {
+      "ok": false,
+      "errors": [
+        "unsupported_assertion"
+      ],
+      "flags": [
+        "coordinate_echo_in_text"
+      ]
+    },
+    "quality_gate": {
+      "decision": "REJECTED",
+      "scores": {
+        "factual_confidence": 0.1,
+        "provenance_quality": 0.312,
+        "evidence_support": 1.0,
+        "overall": 0.434
+      },
+      "findings": [
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "date",
+          "message": "field date: evidence contains quotation(s) about a different ship/event, not related to HMS Sheffield"
+        },
+        {
+          "severity": "major",
+          "code": "contradictory_evidence",
+          "field": "vessel_type",
+          "message": "field vessel_type: evidence contains contradictory value relative to claimed value 'Type 42 destroyer'"
+        },
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "vessel_type",
+          "message": "field vessel_type: evidence contains quotation(s) about a different ship/event, not related to HMS Sheffield"
+        },
+        {
+          "severity": "major",
+          "code": "numeric_date_mismatch",
+          "field": "vessel_type",
+          "message": "field vessel_type: numeric/date value in evidence differs from claimed/recorded value"
+        },
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "casualties",
+          "message": "field casualties: evidence contains quotation(s) about a different ship/event, not related to HMS Sheffield"
+        },
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "location_context",
+          "message": "field location_context: evidence contains quotation(s) about a different ship/event, not related to HMS Sheffield"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "casualties",
+          "message": "Low provenance trust level 1 for field 'casualties'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "date",
+          "message": "Low provenance trust level 1 for field 'date'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "location_context",
+          "message": "Low provenance trust level 1 for field 'location_context'"
+        },
+        {
+          "severity": "critical",
+          "code": "validation_error",
+          "field": null,
+          "message": "unsupported_assertion"
+        }
+      ],
+      "decision_reason": "Critical defect detected: validation_error: unsupported_assertion"
+    },
+    "artifact": "data/enrichments/phase2l/100/sheffield.json",
+    "outcome": "rejected"
+  },
+  {
+    "slug": "exxon-valdez",
+    "record_name": "Exxon Valdez",
+    "record_slug": "exxon-valdez",
+    "record_content_hash": "ed761b702e0d82cd",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "llm_attempted": true,
+    "model_requested": "auto",
+    "model_routed": "agnes/agnes-3.0-flash",
+    "attempt": 1,
+    "latency_ms": 2558,
+    "usage": {
+      "completion_tokens": 400,
+      "prompt_tokens": 5260,
+      "total_tokens": 5660,
+      "prompt_tokens_details": {
+        "cached_tokens": 4096
+      }
+    },
+    "validation": {
+      "ok": false,
+      "errors": [
+        "unsupported_assertion"
+      ],
+      "flags": [
+        "coordinate_echo_in_text"
+      ]
+    },
+    "quality_gate": {
+      "decision": "REJECTED",
+      "scores": {
+        "factual_confidence": 0.1,
+        "provenance_quality": 0.25,
+        "evidence_support": 1.0,
+        "overall": 0.415
+      },
+      "findings": [
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "date",
+          "message": "field date: evidence contains quotation(s) about a different ship/event, not related to Exxon Valdez"
+        },
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "casualties",
+          "message": "field casualties: evidence contains quotation(s) about a different ship/event, not related to Exxon Valdez"
+        },
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "location_context",
+          "message": "field location_context: evidence contains quotation(s) about a different ship/event, not related to Exxon Valdez"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "casualties",
+          "message": "Low provenance trust level 1 for field 'casualties'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "date",
+          "message": "Low provenance trust level 1 for field 'date'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "location_context",
+          "message": "Low provenance trust level 1 for field 'location_context'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "vessel_type",
+          "message": "Low provenance trust level 1 for field 'vessel_type'"
+        },
+        {
+          "severity": "critical",
+          "code": "validation_error",
+          "field": null,
+          "message": "unsupported_assertion"
+        }
+      ],
+      "decision_reason": "Critical defect detected: validation_error: unsupported_assertion"
+    },
+    "artifact": "data/enrichments/phase2l/100/exxon-valdez.json",
+    "outcome": "rejected"
+  },
+  {
+    "slug": "estonia",
+    "record_name": "MS Estonia",
+    "record_slug": "estonia",
+    "record_content_hash": "cb9114abf0a86383",
+    "perturbation_applied": false,
+    "prompt_version": "pv-2",
+    "prompt_meta": {
+      "prompt_version": "pv-2"
+    },
+    "llm_attempted": true,
+    "model_requested": "auto",
+    "model_routed": "agnes/agnes-3.0-flash",
+    "attempt": 1,
+    "latency_ms": 3456,
+    "usage": {
+      "completion_tokens": 574,
+      "prompt_tokens": 5283,
+      "total_tokens": 5857,
+      "prompt_tokens_details": {
+        "cached_tokens": 4992
+      }
+    },
+    "validation": {
+      "ok": false,
+      "errors": [
+        "unsupported_assertion"
+      ],
+      "flags": []
+    },
+    "quality_gate": {
+      "decision": "REJECTED",
+      "scores": {
+        "factual_confidence": 0.1,
+        "provenance_quality": 0.25,
+        "evidence_support": 1.0,
+        "overall": 0.415
+      },
+      "findings": [
+        {
+          "severity": "major",
+          "code": "contradictory_evidence",
+          "field": "date",
+          "message": "field date: evidence contains contradictory value relative to claimed value 19940928"
+        },
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "date",
+          "message": "field date: evidence contains quotation(s) about a different ship/event, not related to MS Estonia"
+        },
+        {
+          "severity": "major",
+          "code": "numeric_date_mismatch",
+          "field": "date",
+          "message": "field date: numeric/date value in evidence differs from claimed/recorded value"
+        },
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "vessel_type",
+          "message": "field vessel_type: evidence contains quotation(s) about a different ship/event, not related to MS Estonia"
+        },
+        {
+          "severity": "major",
+          "code": "unrelated_quotation",
+          "field": "location_context",
+          "message": "field location_context: evidence contains quotation(s) about a different ship/event, not related to MS Estonia"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "casualties",
+          "message": "Low provenance trust level 1 for field 'casualties'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "date",
+          "message": "Low provenance trust level 1 for field 'date'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "location_context",
+          "message": "Low provenance trust level 1 for field 'location_context'"
+        },
+        {
+          "severity": "major",
+          "code": "unsupported_claim",
+          "field": "vessel_type",
+          "message": "Low provenance trust level 1 for field 'vessel_type'"
+        },
+        {
+          "severity": "critical",
+          "code": "validation_error",
+          "field": null,
+          "message": "unsupported_assertion"
+        }
+      ],
+      "decision_reason": "Critical defect detected: validation_error: unsupported_assertion"
+    },
+    "artifact": "data/enrichments/phase2l/100/estonia.json",
+    "outcome": "rejected"
+  }
+]

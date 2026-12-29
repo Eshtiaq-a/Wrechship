@@ -1,0 +1,154 @@
+{
+  "id": "wsk-wasp-2",
+  "original_record_key": {
+    "name": "USS Wasp",
+    "slug": "wasp-2",
+    "record_content_hash": "3d7f054ed8b1b4fc"
+  },
+  "generated_description": "The USS Wasp (CV-18) was a Wasp-class aircraft carrier that was torpedoed and sunk by the Japanese submarine I-19 on 15 September 1942 while transiting to Guadalcanal in the Coral Sea. The vessel was en route to support operations in the Solomon Islands when it was attacked. This record reflects the catalogue description and provided fields; no external sources were consulted, so casualty figures remain unknown.",
+  "suggested_fields": {
+    "date": {
+      "value": "15 September 1942",
+      "confidence": 1.0,
+      "evidence": "Catalogue Date field"
+    },
+    "vessel_type": {
+      "value": "aircraft carrier (Wasp-class)",
+      "confidence": 0.95,
+      "evidence": "Catalogue Vessel Classification 'cargo' conflicts with Catalogue Description 'Wasp-class aircraft carrier'; description is internally consistent with ship name and known class, while 'cargo' is likely a misclassification. See conflicts."
+    },
+    "casualties": {
+      "value": "UNKNOWN",
+      "confidence": 0.0,
+      "evidence": "Catalogue Deaths / Casualties field is explicitly 'Unknown'; no sources provided to resolve."
+    },
+    "location_context": {
+      "value": "Coral Sea, en route to Guadalcanal",
+      "confidence": 1.0,
+      "evidence": "Catalogue Sea / Location 'Coral Sea' and Catalogue Description 'en route to Guadalcanal'"
+    }
+  },
+  "sources_consulted": [],
+  "conflicts": [
+    {
+      "field": "vessel_type",
+      "observed": "cargo",
+      "expected": "aircraft carrier",
+      "reasoning": "Catalogue Vessel Classification is 'cargo', but the Catalogue Description explicitly identifies the ship as a 'Wasp-class aircraft carrier'. The Wasp class consisted exclusively of aircraft carriers; a cargo classification is inconsistent with the ship's name and class. Without external sources to confirm the correct type, the description is treated as more reliable than the classification field, but the conflict is flagged."
+    }
+  ],
+  "insufficient_evidence_fields": [
+    "casualties"
+  ],
+  "uncertainty_notes": "No external sources were provided, so all enrichment is limited to internal catalogue fields. The vessel_type conflict (cargo vs. aircraft carrier) cannot be definitively resolved without external verification; the suggestion favors the description but flags the conflict. Casualty figures are explicitly unknown. Coordinates are not included in suggested_fields per rule 7. The catalogue lat/lon (-12.4161, 164.1333) are not repeated in any output field.",
+  "fact_check": {
+    "verdict": "conflict",
+    "conflicts": [
+      {
+        "field": "vessel_type",
+        "observed": "cargo",
+        "expected": "aircraft carrier",
+        "reasoning": "Catalogue Vessel Classification is 'cargo', but the Catalogue Description explicitly identifies the ship as a 'Wasp-class aircraft carrier'. The Wasp class consisted exclusively of aircraft carriers; a cargo classification is inconsistent with the ship's name and class. Without external sources to confirm the correct type, the description is treated as more reliable than the classification field, but the conflict is flagged."
+      }
+    ],
+    "checks_run": [
+      "schema_types",
+      "coordinate_ban",
+      "no_evidence",
+      "invented_date",
+      "perturbation"
+    ]
+  },
+  "confidence": 0.0,
+  "model": "agnes/agnes-3.0-flash",
+  "provider": "freellmapi",
+  "prompt_version": "pv-2",
+  "generated_at": "2026-12-29T13:09:08.086403+00:00",
+  "validation_status": "pending_human_review",
+  "human_approval_required": true,
+  "auto_approved": false,
+  "machine_eligible": false,
+  "validation_flags": [
+    "coordinate_echo_in_text"
+  ],
+  "perturbation_applied": false,
+  "evidence_audit_summary": {
+    "ok": true,
+    "findings_count": 3,
+    "classification": {
+      "date": "verified",
+      "vessel_type": "verified",
+      "casualties": "verified",
+      "location_context": "verified"
+    }
+  },
+  "provenance_summary": {
+    "max_level": 1,
+    "level_counts": {
+      "0": 0,
+      "1": 4,
+      "2": 0
+    },
+    "ok": true
+  },
+  "quality_gate": {
+    "decision": "REJECTED",
+    "scores": {
+      "factual_confidence": 0.1,
+      "provenance_quality": 0.25,
+      "evidence_support": 1.0,
+      "overall": 0.415
+    },
+    "findings": [
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "vessel_type",
+        "message": "field vessel_type: evidence contains quotation(s) about a different ship/event, not related to USS Wasp"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "casualties",
+        "message": "field casualties: evidence contains quotation(s) about a different ship/event, not related to USS Wasp"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "location_context",
+        "message": "field location_context: evidence contains quotation(s) about a different ship/event, not related to USS Wasp"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "casualties",
+        "message": "Low provenance trust level 1 for field 'casualties'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "date",
+        "message": "Low provenance trust level 1 for field 'date'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "location_context",
+        "message": "Low provenance trust level 1 for field 'location_context'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "vessel_type",
+        "message": "Low provenance trust level 1 for field 'vessel_type'"
+      },
+      {
+        "severity": "critical",
+        "code": "validation_error",
+        "field": null,
+        "message": "unsupported_assertion"
+      }
+    ],
+    "decision_reason": "Critical defect detected: validation_error: unsupported_assertion"
+  }
+}

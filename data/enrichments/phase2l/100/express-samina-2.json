@@ -1,0 +1,120 @@
+{
+  "id": "wsk-express-samina-2",
+  "original_record_key": {
+    "name": "MS Express Samina",
+    "slug": "express-samina-2",
+    "record_content_hash": "92ba1bee1471742d"
+  },
+  "generated_description": "MS Express Samina was a passenger ferry that struck rocks and sank in Greece on September 26, 2000.",
+  "suggested_fields": {
+    "date": {
+      "value": "2000-09-26",
+      "confidence": 1.0,
+      "evidence": "Value matches the date field provided in the catalogue record."
+    },
+    "vessel_type": {
+      "value": "ferry",
+      "confidence": 1.0,
+      "evidence": "Value matches the vessel classification provided in the catalogue record."
+    },
+    "casualties": {
+      "value": "NEEDS_REVIEW",
+      "confidence": 0.5,
+      "evidence": "The catalogue record lists casualties as Unknown. Historical verification is required to establish the specific number of casualties."
+    },
+    "location_context": {
+      "value": "Struck rocks and sank, Greece",
+      "confidence": 1.0,
+      "evidence": "Value matches the sea / location field provided in the catalogue record."
+    }
+  },
+  "sources_consulted": [],
+  "conflicts": [],
+  "insufficient_evidence_fields": [
+    "casualties"
+  ],
+  "uncertainty_notes": "The catalogue lists casualties as Unknown. Since no external sources or references were provided, the casualties field is set to NEEDS_REVIEW to avoid generating unverified historical assertions.",
+  "fact_check": {
+    "verdict": "consistent",
+    "conflicts": [],
+    "checks_run": [
+      "schema_types",
+      "coordinate_ban",
+      "no_evidence",
+      "invented_date",
+      "perturbation"
+    ]
+  },
+  "confidence": 0.875,
+  "model": "google/gemini-robotics-er-2-preview",
+  "provider": "freellmapi",
+  "prompt_version": "pv-2",
+  "generated_at": "2026-12-29T13:10:53.391752+00:00",
+  "validation_status": "pending_human_review",
+  "human_approval_required": true,
+  "auto_approved": false,
+  "machine_eligible": true,
+  "validation_flags": [],
+  "perturbation_applied": false,
+  "evidence_audit_summary": {
+    "ok": true,
+    "findings_count": 1,
+    "classification": {
+      "date": "verified",
+      "vessel_type": "verified",
+      "casualties": "verified",
+      "location_context": "verified"
+    }
+  },
+  "provenance_summary": {
+    "max_level": 1,
+    "level_counts": {
+      "0": 0,
+      "1": 4,
+      "2": 0
+    },
+    "ok": true
+  },
+  "quality_gate": {
+    "decision": "QUARANTINED",
+    "scores": {
+      "factual_confidence": 1.0,
+      "provenance_quality": 0.25,
+      "evidence_support": 1.0,
+      "overall": 0.775
+    },
+    "findings": [
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "casualties",
+        "message": "field casualties: evidence contains quotation(s) about a different ship/event, not related to MS Express Samina"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "casualties",
+        "message": "Low provenance trust level 1 for field 'casualties'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "date",
+        "message": "Low provenance trust level 1 for field 'date'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "location_context",
+        "message": "Low provenance trust level 1 for field 'location_context'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "vessel_type",
+        "message": "Low provenance trust level 1 for field 'vessel_type'"
+      }
+    ],
+    "decision_reason": "Major defect detected: unrelated_quotation: field casualties: evidence contains quotation(s) about a different ship/event, not related to MS Express Samina; unsupported_claim: Low provenance trust level 1 for field 'casualties'; unsupported_claim: Low provenance trust level 1 for field 'date'; unsupported_claim: Low provenance trust level 1 for field 'location_context'; unsupported_claim: Low provenance trust level 1 for field 'vessel_type'"
+  }
+}

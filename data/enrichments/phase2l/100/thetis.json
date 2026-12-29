@@ -1,0 +1,132 @@
+{
+  "id": "wsk-thetis",
+  "original_record_key": {
+    "name": "HMS Thetis",
+    "slug": "thetis",
+    "record_content_hash": "c115c13ce2a8e78d"
+  },
+  "generated_description": "The newly built submarine HMS Thetis sank during sea trials in Liverpool Bay when a torpedo tube flooded, resulting in the deaths of 99 of the 103 crew members aboard. The vessel was subsequently salvaged and recommissioned as HMS Thunderbolt, before being lost again in 1943.",
+  "suggested_fields": {
+    "date": {
+      "value": "1939-06-01",
+      "confidence": 0.95,
+      "evidence": "Catalogue record date field; corroborated by Wikipedia source on HMS Thetis (N25)."
+    },
+    "vessel_type": {
+      "value": "submarine",
+      "confidence": 0.95,
+      "evidence": "Catalogue record vessel classification field; corroborated by Wikipedia source."
+    },
+    "casualties": {
+      "value": "99",
+      "confidence": 0.95,
+      "evidence": "Catalogue record deaths field; corroborated by Wikipedia source stating 99 of 103 died."
+    },
+    "location_context": {
+      "value": "Liverpool Bay, Irish Sea",
+      "confidence": 0.95,
+      "evidence": "Catalogue record sea field; corroborated by Wikipedia source."
+    }
+  },
+  "sources_consulted": [
+    "https://en.wikipedia.org/wiki/HMS_Thetis_(N25)"
+  ],
+  "conflicts": [],
+  "insufficient_evidence_fields": [],
+  "uncertainty_notes": "Coordinate precision is noted as 'approx' in the catalogue; no further refinement is provided in the source. All suggested fields align directly with the catalogue record and the provided source without discrepancy.",
+  "fact_check": {
+    "verdict": "consistent",
+    "conflicts": [],
+    "checks_run": [
+      "schema_types",
+      "coordinate_ban",
+      "no_evidence",
+      "invented_date",
+      "perturbation"
+    ]
+  },
+  "confidence": 0.95,
+  "model": "agnes/agnes-3.0-flash",
+  "provider": "freellmapi",
+  "prompt_version": "pv-2",
+  "generated_at": "2026-12-29T13:12:34.324254+00:00",
+  "validation_status": "pending_human_review",
+  "human_approval_required": true,
+  "auto_approved": false,
+  "machine_eligible": true,
+  "validation_flags": [],
+  "perturbation_applied": false,
+  "evidence_audit_summary": {
+    "ok": true,
+    "findings_count": 3,
+    "classification": {
+      "date": "verified",
+      "vessel_type": "verified",
+      "casualties": "verified",
+      "location_context": "verified"
+    }
+  },
+  "provenance_summary": {
+    "max_level": 1,
+    "level_counts": {
+      "0": 0,
+      "1": 4,
+      "2": 0
+    },
+    "ok": true
+  },
+  "quality_gate": {
+    "decision": "QUARANTINED",
+    "scores": {
+      "factual_confidence": 1.0,
+      "provenance_quality": 0.25,
+      "evidence_support": 1.0,
+      "overall": 0.775
+    },
+    "findings": [
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "date",
+        "message": "field date: evidence contains quotation(s) about a different ship/event, not related to HMS Thetis"
+      },
+      {
+        "severity": "major",
+        "code": "contradictory_evidence",
+        "field": "casualties",
+        "message": "field casualties: evidence contains contradictory value relative to claimed value '99'"
+      },
+      {
+        "severity": "major",
+        "code": "numeric_date_mismatch",
+        "field": "casualties",
+        "message": "field casualties: numeric/date value in evidence differs from claimed/recorded value"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "casualties",
+        "message": "Low provenance trust level 1 for field 'casualties'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "date",
+        "message": "Low provenance trust level 1 for field 'date'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "location_context",
+        "message": "Low provenance trust level 1 for field 'location_context'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "vessel_type",
+        "message": "Low provenance trust level 1 for field 'vessel_type'"
+      }
+    ],
+    "decision_reason": "Major defect detected: unrelated_quotation: field date: evidence contains quotation(s) about a different ship/event, not related to HMS Thetis; contradictory_evidence: field casualties: evidence contains contradictory value relative to claimed value '99'; numeric_date_mismatch: field casualties: numeric/date value in evidence differs from claimed/recorded value; unsupported_claim: Low provenance trust level 1 for field 'casualties'; unsupported_claim: Low provenance trust level 1 for field 'date'; unsupported_claim: Low provenance trust level 1 for field 'location_context'; unsupported_claim: Low provenance trust level 1 for field 'vessel_type'"
+  }
+}

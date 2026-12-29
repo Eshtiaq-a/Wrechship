@@ -1,0 +1,158 @@
+{
+  "id": "wsk-k-141-kursk",
+  "original_record_key": {
+    "name": "K-141 Kursk",
+    "slug": "k-141-kursk",
+    "record_content_hash": "463659b9e713d799"
+  },
+  "generated_description": "K-141 Kursk was a Russian Oscar II-class nuclear-powered cruise missile submarine that sank on 12 August 2000 in the Barents Sea. The incident occurred during a naval exercise, and an internal torpedo explosion led to the loss of the vessel. All 118 personnel aboard perished, with international rescue efforts reportedly delayed. Catalogue coordinates: 69.6666, 37.5833.",
+  "suggested_fields": {
+    "date": {
+      "value": "2000-08-12",
+      "confidence": 1.0,
+      "evidence": "Input catalogue field 'Date' is 2000-08-12. The provided source (https://en.wikipedia.org/wiki/Kursk_submarine_disaster) confirms the sinking date as 12 August 2000."
+    },
+    "vessel_type": {
+      "value": "nuclear-powered cruise missile submarine",
+      "confidence": 0.95,
+      "evidence": "Input catalogue field 'Vessel Classification' is 'submarine'. The catalogue description specifies 'Russian nuclear-powered cruise missile submarine'. The provided source identifies it as an Oscar II-class attack submarine."
+    },
+    "casualties": {
+      "value": "118",
+      "confidence": 1.0,
+      "evidence": "Input catalogue fields 'Deaths / Casualties' is 118. The catalogue description states 'All 118 personnel aboard perished'. The provided source confirms 118 fatalities."
+    },
+    "location_context": {
+      "value": "Barents Sea",
+      "confidence": 1.0,
+      "evidence": "Input catalogue field 'Sea / Location' is 'Barents Sea'. The provided source confirms the sinking location as the Barents Sea."
+    }
+  },
+  "sources_consulted": [
+    "https://en.wikipedia.org/wiki/Kursk_submarine_disaster"
+  ],
+  "conflicts": [],
+  "insufficient_evidence_fields": [],
+  "uncertainty_notes": "All suggested values align with the input catalogue record. The vessel_type suggestion expands on the generic 'submarine' classification by incorporating details from the catalogue description and the provided source. No new coordinates were generated; the coordinates in the description are verbatim echoes of the input catalogue values, explicitly labelled as such.",
+  "fact_check": {
+    "verdict": "insufficient",
+    "conflicts": [],
+    "checks_run": [
+      "schema_types",
+      "coordinate_ban",
+      "no_evidence",
+      "invented_date",
+      "perturbation"
+    ]
+  },
+  "confidence": 0.0,
+  "model": "agnes/agnes-3.0-flash",
+  "provider": "freellmapi",
+  "prompt_version": "pv-2",
+  "generated_at": "2026-12-29T13:12:26.694917+00:00",
+  "validation_status": "pending_human_review",
+  "human_approval_required": true,
+  "auto_approved": false,
+  "machine_eligible": false,
+  "validation_flags": [
+    "coordinate_echo_in_text"
+  ],
+  "perturbation_applied": false,
+  "evidence_audit_summary": {
+    "ok": true,
+    "findings_count": 6,
+    "classification": {
+      "date": "verified",
+      "vessel_type": "verified",
+      "casualties": "verified",
+      "location_context": "verified"
+    }
+  },
+  "provenance_summary": {
+    "max_level": 1,
+    "level_counts": {
+      "0": 1,
+      "1": 3,
+      "2": 0
+    },
+    "ok": true
+  },
+  "quality_gate": {
+    "decision": "REJECTED",
+    "scores": {
+      "factual_confidence": 0.1,
+      "provenance_quality": 0.188,
+      "evidence_support": 1.0,
+      "overall": 0.396
+    },
+    "findings": [
+      {
+        "severity": "major",
+        "code": "contradictory_evidence",
+        "field": "date",
+        "message": "field date: evidence contains contradictory value relative to claimed value '2000-08-12'"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "date",
+        "message": "field date: evidence contains quotation(s) about a different ship/event, not related to K-141 Kursk"
+      },
+      {
+        "severity": "major",
+        "code": "numeric_date_mismatch",
+        "field": "date",
+        "message": "field date: numeric/date value in evidence differs from claimed/recorded value"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "vessel_type",
+        "message": "field vessel_type: evidence contains quotation(s) about a different ship/event, not related to K-141 Kursk"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "casualties",
+        "message": "field casualties: evidence contains quotation(s) about a different ship/event, not related to K-141 Kursk"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "location_context",
+        "message": "field location_context: evidence contains quotation(s) about a different ship/event, not related to K-141 Kursk"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "casualties",
+        "message": "Low provenance trust level 1 for field 'casualties'"
+      },
+      {
+        "severity": "critical",
+        "code": "no_provenance",
+        "field": "date",
+        "message": "No provenance evidence for field 'date'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "location_context",
+        "message": "Low provenance trust level 1 for field 'location_context'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "vessel_type",
+        "message": "Low provenance trust level 1 for field 'vessel_type'"
+      },
+      {
+        "severity": "critical",
+        "code": "validation_error",
+        "field": null,
+        "message": "unsupported_assertion"
+      }
+    ],
+    "decision_reason": "Critical defect detected: no_provenance: No provenance evidence for field 'date'; validation_error: unsupported_assertion"
+  }
+}

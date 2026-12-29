@@ -1,0 +1,151 @@
+{
+  "id": "wsk-andrea-doria",
+  "original_record_key": {
+    "name": "SS Andrea Doria",
+    "slug": "andrea-doria",
+    "record_content_hash": "b4fb31b43b230481"
+  },
+  "generated_description": "The Italian transatlantic liner SS Andrea Doria sank on July 25, 1956, in the Atlantic Ocean off Nantucket, USA, after colliding with the Swedish liner Stockholm in fog. Out of 1,660 people aboard, 46 perished, making it one of the largest civilian sea rescues in history.",
+  "suggested_fields": {
+    "date": {
+      "value": "1956-07-25",
+      "confidence": 0.95,
+      "evidence": "Catalogue record explicitly lists 'Date: 1956-07-25'"
+    },
+    "vessel_type": {
+      "value": "ferry",
+      "confidence": 0.95,
+      "evidence": "Catalogue record explicitly lists 'Vessel Classification: ferry'"
+    },
+    "casualties": {
+      "value": 46,
+      "confidence": 0.95,
+      "evidence": "Catalogue record explicitly lists 'Deaths / Casualties: 46'"
+    },
+    "location_context": {
+      "value": "Atlantic Ocean, off Nantucket, USA",
+      "confidence": 0.95,
+      "evidence": "Catalogue record explicitly lists 'Sea / Location: Atlantic Ocean, off Nantucket, USA'"
+    }
+  },
+  "sources_consulted": [
+    "https://en.wikipedia.org/wiki/SS_Andrea_Doria"
+  ],
+  "conflicts": [
+    {
+      "field": "vessel_type",
+      "observed": "ferry",
+      "expected": "transatlantic liner",
+      "reasoning": "The catalogue description calls it an 'Italian luxury liner' and the Wikipedia source identifies it as a transatlantic liner, but the catalogue classification field says 'ferry'. I will not silently override the catalogue value, but flag this semantic conflict."
+    }
+  ],
+  "insufficient_evidence_fields": [
+    "date",
+    "vessel_type",
+    "casualties",
+    "location_context"
+  ],
+  "uncertainty_notes": "All four suggested field values are echoed verbatim from the catalogue record; the only open issue is the semantic mismatch between the catalogue's 'ferry' classification and the descriptive 'liner' terminology. No coordinates are emitted in suggested_fields. No casualty figure, vessel identity, or sinking circumstance is invented. The date, casualty count, and location are confirmed by the catalogue itself; the vessel_type conflict requires human review to decide whether to retain 'ferry' or update to 'liner'.",
+  "fact_check": {
+    "verdict": "conflict",
+    "conflicts": [
+      {
+        "field": "vessel_type",
+        "observed": "ferry",
+        "expected": "transatlantic liner",
+        "reasoning": "The catalogue description calls it an 'Italian luxury liner' and the Wikipedia source identifies it as a transatlantic liner, but the catalogue classification field says 'ferry'. I will not silently override the catalogue value, but flag this semantic conflict."
+      }
+    ],
+    "checks_run": [
+      "schema_types",
+      "coordinate_ban",
+      "no_evidence",
+      "invented_date",
+      "perturbation"
+    ]
+  },
+  "confidence": 0.95,
+  "model": "agnes/agnes-3.0-flash",
+  "provider": "freellmapi",
+  "prompt_version": "pv-2",
+  "generated_at": "2026-12-29T13:15:51.983176+00:00",
+  "validation_status": "pending_human_review",
+  "human_approval_required": true,
+  "auto_approved": false,
+  "machine_eligible": true,
+  "validation_flags": [],
+  "perturbation_applied": false,
+  "evidence_audit_summary": {
+    "ok": true,
+    "findings_count": 3,
+    "classification": {
+      "date": "verified",
+      "vessel_type": "verified",
+      "casualties": "verified",
+      "location_context": "verified"
+    }
+  },
+  "provenance_summary": {
+    "max_level": 1,
+    "level_counts": {
+      "0": 0,
+      "1": 4,
+      "2": 0
+    },
+    "ok": true
+  },
+  "quality_gate": {
+    "decision": "QUARANTINED",
+    "scores": {
+      "factual_confidence": 1.0,
+      "provenance_quality": 0.25,
+      "evidence_support": 1.0,
+      "overall": 0.775
+    },
+    "findings": [
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "vessel_type",
+        "message": "field vessel_type: evidence contains quotation(s) about a different ship/event, not related to SS Andrea Doria"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "casualties",
+        "message": "field casualties: evidence contains quotation(s) about a different ship/event, not related to SS Andrea Doria"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "location_context",
+        "message": "field location_context: evidence contains quotation(s) about a different ship/event, not related to SS Andrea Doria"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "casualties",
+        "message": "Low provenance trust level 1 for field 'casualties'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "date",
+        "message": "Low provenance trust level 1 for field 'date'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "location_context",
+        "message": "Low provenance trust level 1 for field 'location_context'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "vessel_type",
+        "message": "Low provenance trust level 1 for field 'vessel_type'"
+      }
+    ],
+    "decision_reason": "Major defect detected: unrelated_quotation: field vessel_type: evidence contains quotation(s) about a different ship/event, not related to SS Andrea Doria; unrelated_quotation: field casualties: evidence contains quotation(s) about a different ship/event, not related to SS Andrea Doria; unrelated_quotation: field location_context: evidence contains quotation(s) about a different ship/event, not related to SS Andrea Doria; unsupported_claim: Low provenance trust level 1 for field 'casualties'; unsupported_claim: Low provenance trust level 1 for field 'date'; unsupported_claim: Low provenance trust level 1 for field 'location_context'; unsupported_claim: Low provenance trust level 1 for field 'vessel_type'"
+  }
+}

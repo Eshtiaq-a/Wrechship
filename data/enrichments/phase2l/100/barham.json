@@ -1,0 +1,150 @@
+{
+  "id": "wsk-barham",
+  "original_record_key": {
+    "name": "HMS Barham",
+    "slug": "barham",
+    "record_content_hash": "35302ffb504cfad5"
+  },
+  "generated_description": "A Queen Elizabeth-class battleship that was torpedoed by the German submarine U-331 north of Sidi Barrani, Egypt.",
+  "suggested_fields": {
+    "date": {
+      "value": "25 November 1941",
+      "confidence": 0.95,
+      "evidence": "Catalogue record field: Date"
+    },
+    "vessel_type": {
+      "value": "UNKNOWN",
+      "confidence": 0.1,
+      "evidence": "Catalogue record field: Vessel Classification (cargo) contradicts Catalogue Description (battleship); no provided sources to resolve."
+    },
+    "casualties": {
+      "value": "UNKNOWN",
+      "confidence": 0.0,
+      "evidence": "Catalogue record field: Deaths / Casualties is explicitly Unknown; no provided sources."
+    },
+    "location_context": {
+      "value": "UNKNOWN",
+      "confidence": 0.0,
+      "evidence": "Catalogue record field: Sea / Location (international waters) is generic and lacks specific geographical context; no provided sources."
+    }
+  },
+  "sources_consulted": [
+    "None provided in input record"
+  ],
+  "conflicts": [
+    {
+      "field": "vessel_type",
+      "observed": "cargo",
+      "expected": "battleship",
+      "reasoning": "The Catalogue Description identifies the vessel as a 'Queen Elizabeth-class battleship', which directly contradicts the Vessel Classification field listed as 'cargo'. Without provided sources, this conflict cannot be resolved, leading to an UNKNOWN value for vessel_type."
+    }
+  ],
+  "insufficient_evidence_fields": [
+    "vessel_type",
+    "casualties",
+    "location_context"
+  ],
+  "uncertainty_notes": "The catalogue record contains a direct contradiction between the Vessel Classification ('cargo') and the Catalogue Description ('battleship'). No sources were provided to resolve this discrepancy, so the vessel_type is marked as UNKNOWN. The casualties and location_context fields are marked UNKNOWN as the catalogue explicitly lists them as Unknown and generic, respectively, and no external sources are available to enrich these fields.",
+  "fact_check": {
+    "verdict": "conflict",
+    "conflicts": [
+      {
+        "field": "vessel_type",
+        "observed": "cargo",
+        "expected": "battleship",
+        "reasoning": "The Catalogue Description identifies the vessel as a 'Queen Elizabeth-class battleship', which directly contradicts the Vessel Classification field listed as 'cargo'. Without provided sources, this conflict cannot be resolved, leading to an UNKNOWN value for vessel_type."
+      }
+    ],
+    "checks_run": [
+      "schema_types",
+      "coordinate_ban",
+      "no_evidence",
+      "invented_date",
+      "perturbation"
+    ]
+  },
+  "confidence": 0.2625,
+  "model": "agnes/agnes-3.0-flash",
+  "provider": "freellmapi",
+  "prompt_version": "pv-2",
+  "generated_at": "2026-12-29T13:15:06.927378+00:00",
+  "validation_status": "pending_human_review",
+  "human_approval_required": true,
+  "auto_approved": false,
+  "machine_eligible": true,
+  "validation_flags": [],
+  "perturbation_applied": false,
+  "evidence_audit_summary": {
+    "ok": true,
+    "findings_count": 3,
+    "classification": {
+      "date": "verified",
+      "vessel_type": "verified",
+      "casualties": "verified",
+      "location_context": "verified"
+    }
+  },
+  "provenance_summary": {
+    "max_level": 1,
+    "level_counts": {
+      "0": 0,
+      "1": 4,
+      "2": 0
+    },
+    "ok": true
+  },
+  "quality_gate": {
+    "decision": "QUARANTINED",
+    "scores": {
+      "factual_confidence": 1.0,
+      "provenance_quality": 0.25,
+      "evidence_support": 1.0,
+      "overall": 0.775
+    },
+    "findings": [
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "vessel_type",
+        "message": "field vessel_type: evidence contains quotation(s) about a different ship/event, not related to HMS Barham"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "casualties",
+        "message": "field casualties: evidence contains quotation(s) about a different ship/event, not related to HMS Barham"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "location_context",
+        "message": "field location_context: evidence contains quotation(s) about a different ship/event, not related to HMS Barham"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "casualties",
+        "message": "Low provenance trust level 1 for field 'casualties'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "date",
+        "message": "Low provenance trust level 1 for field 'date'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "location_context",
+        "message": "Low provenance trust level 1 for field 'location_context'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "vessel_type",
+        "message": "Low provenance trust level 1 for field 'vessel_type'"
+      }
+    ],
+    "decision_reason": "Major defect detected: unrelated_quotation: field vessel_type: evidence contains quotation(s) about a different ship/event, not related to HMS Barham; unrelated_quotation: field casualties: evidence contains quotation(s) about a different ship/event, not related to HMS Barham; unrelated_quotation: field location_context: evidence contains quotation(s) about a different ship/event, not related to HMS Barham; unsupported_claim: Low provenance trust level 1 for field 'casualties'; unsupported_claim: Low provenance trust level 1 for field 'date'; unsupported_claim: Low provenance trust level 1 for field 'location_context'; unsupported_claim: Low provenance trust level 1 for field 'vessel_type'"
+  }
+}

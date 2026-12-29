@@ -1,0 +1,154 @@
+{
+  "id": "wsk-akagi",
+  "original_record_key": {
+    "name": "Akagi",
+    "slug": "akagi",
+    "record_content_hash": "81257bd7c5a5ecf9"
+  },
+  "generated_description": "An aircraft carrier that was scuttled during the Battle of Midway.",
+  "suggested_fields": {
+    "date": {
+      "value": "5 June 1942",
+      "confidence": 1.0,
+      "evidence": "Catalogue Date"
+    },
+    "vessel_type": {
+      "value": "aircraft carrier",
+      "confidence": 1.0,
+      "evidence": "Catalogue Description"
+    },
+    "casualties": {
+      "value": "UNKNOWN",
+      "confidence": 0.0,
+      "evidence": "Catalogue record states 'Deaths / Casualties: Unknown' and no other source is provided."
+    },
+    "location_context": {
+      "value": "international waters",
+      "confidence": 1.0,
+      "evidence": "Catalogue Sea / Location"
+    }
+  },
+  "sources_consulted": [
+    "Catalogue Record"
+  ],
+  "conflicts": [
+    {
+      "field": "vessel_type",
+      "observed": "aircraft carrier",
+      "expected": "cargo",
+      "reasoning": "The catalogue's descriptive text explicitly identifies the vessel as an 'aircraft carrier', which directly contradicts the catalogue's formal 'Vessel Classification' field of 'cargo'."
+    }
+  ],
+  "insufficient_evidence_fields": [
+    "casualties"
+  ],
+  "uncertainty_notes": "The suggested vessel type 'aircraft carrier' is derived from the catalogue's own description and differs from the formal classification field, flagged as a conflict. No external sources were provided to verify casualty figures, leaving that field as UNKNOWN. Coordinates were not provided as per rule C.",
+  "fact_check": {
+    "verdict": "conflict",
+    "conflicts": [
+      {
+        "field": "vessel_type",
+        "observed": "aircraft carrier",
+        "expected": "cargo",
+        "reasoning": "The catalogue's descriptive text explicitly identifies the vessel as an 'aircraft carrier', which directly contradicts the catalogue's formal 'Vessel Classification' field of 'cargo'."
+      }
+    ],
+    "checks_run": [
+      "schema_types",
+      "coordinate_ban",
+      "no_evidence",
+      "invented_date",
+      "perturbation"
+    ]
+  },
+  "confidence": 0.0,
+  "model": "agnes/agnes-3.0-flash",
+  "provider": "freellmapi",
+  "prompt_version": "pv-2",
+  "generated_at": "2026-12-29T13:08:59.551194+00:00",
+  "validation_status": "pending_human_review",
+  "human_approval_required": true,
+  "auto_approved": false,
+  "machine_eligible": false,
+  "validation_flags": [],
+  "perturbation_applied": false,
+  "evidence_audit_summary": {
+    "ok": false,
+    "findings_count": 2,
+    "classification": {
+      "date": "verified",
+      "vessel_type": "verified",
+      "casualties": "verified",
+      "location_context": "verified"
+    }
+  },
+  "provenance_summary": {
+    "max_level": 1,
+    "level_counts": {
+      "0": 0,
+      "1": 4,
+      "2": 0
+    },
+    "ok": true
+  },
+  "quality_gate": {
+    "decision": "REJECTED",
+    "scores": {
+      "factual_confidence": 0.1,
+      "provenance_quality": 0.25,
+      "evidence_support": 1.0,
+      "overall": 0.415
+    },
+    "findings": [
+      {
+        "severity": "critical",
+        "code": "evidence_audit_failed",
+        "field": null,
+        "message": "fabricated_citation: sources_consulted entry is neither a provided source URL nor an explicit absence statement: Catalogue Record"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "casualties",
+        "message": "field casualties: evidence contains quotation(s) about a different ship/event, not related to Akagi"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "location_context",
+        "message": "field location_context: evidence contains quotation(s) about a different ship/event, not related to Akagi"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "casualties",
+        "message": "Low provenance trust level 1 for field 'casualties'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "date",
+        "message": "Low provenance trust level 1 for field 'date'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "location_context",
+        "message": "Low provenance trust level 1 for field 'location_context'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "vessel_type",
+        "message": "Low provenance trust level 1 for field 'vessel_type'"
+      },
+      {
+        "severity": "critical",
+        "code": "validation_error",
+        "field": null,
+        "message": "fabricated_citation: sources_consulted entry is neither a provided source URL nor an explicit absence statement: Catalogue Record"
+      }
+    ],
+    "decision_reason": "Critical defect detected: evidence_audit_failed: fabricated_citation: sources_consulted entry is neither a provided source URL nor an explicit absence statement: Catalogue Record; validation_error: fabricated_citation: sources_consulted entry is neither a provided source URL nor an explicit absence statement: Catalogue Record"
+  }
+}

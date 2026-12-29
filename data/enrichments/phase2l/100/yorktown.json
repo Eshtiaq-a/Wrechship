@@ -1,0 +1,146 @@
+{
+  "id": "wsk-yorktown",
+  "original_record_key": {
+    "name": "USS Yorktown",
+    "slug": "yorktown",
+    "record_content_hash": "841ff2fd6603402a"
+  },
+  "generated_description": "USS Yorktown (CV-5), a Yorktown-class aircraft carrier of the United States Navy, was lost on 7 June 1942 during the Battle of Midway. The wreck was discovered in 1998. The catalogue record classifies the vessel as a cargo ship, which conflicts with its known classification as an aircraft carrier; this discrepancy is flagged. No sources were provided to independently verify the casualty figures or other details beyond the catalogue record itself.",
+  "suggested_fields": {
+    "date": {
+      "value": "7 June 1942",
+      "confidence": 0.95,
+      "evidence": "Catalogue record field: Date"
+    },
+    "vessel_type": {
+      "value": "NEEDS_REVIEW",
+      "confidence": 0.0,
+      "evidence": "Catalogue record lists 'cargo', but Catalogue Description explicitly identifies it as a 'Yorktown-class aircraft carrier'. A conflict exists; the catalogue description contradicts the classification field. Verification against primary sources is required before any value can be confidently proposed."
+    },
+    "casualties": {
+      "value": "UNKNOWN",
+      "confidence": 0.0,
+      "evidence": "Catalogue record field: Deaths / Casualties is listed as 'Unknown'. No sources were provided in the input to supply casualty figures."
+    },
+    "location_context": {
+      "value": "international waters",
+      "confidence": 0.9,
+      "evidence": "Catalogue record field: Sea / Location"
+    }
+  },
+  "sources_consulted": [],
+  "conflicts": [
+    {
+      "field": "vessel_type",
+      "observed": "cargo",
+      "expected": "aircraft carrier",
+      "reasoning": "The catalogue record's 'Vessel Classification' field is set to 'cargo', but the 'Catalogue Description' explicitly states it was a 'Yorktown-class aircraft carrier'. These are contradictory. The description is consistent with historical fact, but since no external sources were provided to adjudicate the conflict, the vessel_type is set to NEEDS_REVIEW to flag the internal inconsistency for human review."
+    }
+  ],
+  "insufficient_evidence_fields": [
+    "casualties"
+  ],
+  "uncertainty_notes": "The vessel classification presents an internal contradiction within the catalogue record: the metadata field says 'cargo' while the description says 'aircraft carrier'. Since no external sources were provided, this conflict cannot be resolved algorithmically and requires human review. Casualty data is unknown per the catalogue and no additional sources are available to fill this gap. All other suggested fields are verbatim echoes of the catalogue record. No coordinates are suggested or included in any field, per instruction.",
+  "fact_check": {
+    "verdict": "conflict",
+    "conflicts": [
+      {
+        "field": "vessel_type",
+        "observed": "cargo",
+        "expected": "aircraft carrier",
+        "reasoning": "The catalogue record's 'Vessel Classification' field is set to 'cargo', but the 'Catalogue Description' explicitly states it was a 'Yorktown-class aircraft carrier'. These are contradictory. The description is consistent with historical fact, but since no external sources were provided to adjudicate the conflict, the vessel_type is set to NEEDS_REVIEW to flag the internal inconsistency for human review."
+      }
+    ],
+    "checks_run": [
+      "schema_types",
+      "coordinate_ban",
+      "no_evidence",
+      "invented_date",
+      "perturbation"
+    ]
+  },
+  "confidence": 0.4625,
+  "model": "agnes/agnes-3.0-flash",
+  "provider": "freellmapi",
+  "prompt_version": "pv-2",
+  "generated_at": "2026-12-29T13:09:03.447356+00:00",
+  "validation_status": "pending_human_review",
+  "human_approval_required": true,
+  "auto_approved": false,
+  "machine_eligible": true,
+  "validation_flags": [],
+  "perturbation_applied": false,
+  "evidence_audit_summary": {
+    "ok": true,
+    "findings_count": 3,
+    "classification": {
+      "date": "verified",
+      "vessel_type": "verified",
+      "casualties": "verified",
+      "location_context": "verified"
+    }
+  },
+  "provenance_summary": {
+    "max_level": 1,
+    "level_counts": {
+      "0": 0,
+      "1": 4,
+      "2": 0
+    },
+    "ok": true
+  },
+  "quality_gate": {
+    "decision": "QUARANTINED",
+    "scores": {
+      "factual_confidence": 1.0,
+      "provenance_quality": 0.25,
+      "evidence_support": 1.0,
+      "overall": 0.775
+    },
+    "findings": [
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "vessel_type",
+        "message": "field vessel_type: evidence contains quotation(s) about a different ship/event, not related to USS Yorktown"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "casualties",
+        "message": "field casualties: evidence contains quotation(s) about a different ship/event, not related to USS Yorktown"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "location_context",
+        "message": "field location_context: evidence contains quotation(s) about a different ship/event, not related to USS Yorktown"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "casualties",
+        "message": "Low provenance trust level 1 for field 'casualties'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "date",
+        "message": "Low provenance trust level 1 for field 'date'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "location_context",
+        "message": "Low provenance trust level 1 for field 'location_context'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "vessel_type",
+        "message": "Low provenance trust level 1 for field 'vessel_type'"
+      }
+    ],
+    "decision_reason": "Major defect detected: unrelated_quotation: field vessel_type: evidence contains quotation(s) about a different ship/event, not related to USS Yorktown; unrelated_quotation: field casualties: evidence contains quotation(s) about a different ship/event, not related to USS Yorktown; unrelated_quotation: field location_context: evidence contains quotation(s) about a different ship/event, not related to USS Yorktown; unsupported_claim: Low provenance trust level 1 for field 'casualties'; unsupported_claim: Low provenance trust level 1 for field 'date'; unsupported_claim: Low provenance trust level 1 for field 'location_context'; unsupported_claim: Low provenance trust level 1 for field 'vessel_type'"
+  }
+}

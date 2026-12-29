@@ -1,0 +1,154 @@
+{
+  "id": "wsk-tsms-lakonia",
+  "original_record_key": {
+    "name": "TSMS Lakonia",
+    "slug": "tsms-lakonia",
+    "record_content_hash": "1ba5f9f58f03be6c"
+  },
+  "generated_description": "TSMS Lakonia is catalogued as a cargo vessel. According to the catalogue record, it was involved in a fire and sinking incident in the Atlantic near Madeira on 12-29-1963. The catalogue also notes a coordinate of approx 35.6, -7.2. No casualty figures are provided.",
+  "suggested_fields": {
+    "date": {
+      "value": "1963-12-29",
+      "confidence": 1.0,
+      "evidence": "Catalogue record date field: 1963-12-29"
+    },
+    "vessel_type": {
+      "value": "cruise ship",
+      "confidence": 0.2,
+      "evidence": "Catalogue Description states: 'TSMS Lakonia was a cruise ship.' This conflicts with the catalogue Vessel Classification field which is 'cargo'. Without external sources, it is unclear which classification is correct."
+    },
+    "casualties": {
+      "value": "UNKNOWN",
+      "confidence": 0.0,
+      "evidence": "Catalogue Deaths / Casualties field is listed as 'Unknown'."
+    },
+    "location_context": {
+      "value": "Atlantic near Madeira",
+      "confidence": 1.0,
+      "evidence": "Catalogue Sea / Location field: 'Fire and sinking, Atlantic near Madeira'"
+    }
+  },
+  "sources_consulted": [],
+  "conflicts": [
+    {
+      "field": "vessel_type",
+      "observed": "cargo",
+      "expected": "cruise ship",
+      "reasoning": "The catalogue Vessel Classification field is 'cargo', but the Catalogue Description explicitly states 'TSMS Lakonia was a cruise ship.' No external sources are provided to resolve this contradiction."
+    }
+  ],
+  "insufficient_evidence_fields": [
+    "casualties"
+  ],
+  "uncertainty_notes": "Vessel type is highly uncertain due to a direct contradiction within the catalogue record (cargo vs. cruise ship) and a lack of external sources to verify. Casualty information is not provided.",
+  "fact_check": {
+    "verdict": "conflict",
+    "conflicts": [
+      {
+        "field": "vessel_type",
+        "observed": "cargo",
+        "expected": "cruise ship",
+        "reasoning": "The catalogue Vessel Classification field is 'cargo', but the Catalogue Description explicitly states 'TSMS Lakonia was a cruise ship.' No external sources are provided to resolve this contradiction."
+      }
+    ],
+    "checks_run": [
+      "schema_types",
+      "coordinate_ban",
+      "no_evidence",
+      "invented_date",
+      "perturbation"
+    ]
+  },
+  "confidence": 0.0,
+  "model": "agnes/agnes-3.0-flash",
+  "provider": "freellmapi",
+  "prompt_version": "pv-2",
+  "generated_at": "2026-12-29T13:09:32.530100+00:00",
+  "validation_status": "pending_human_review",
+  "human_approval_required": true,
+  "auto_approved": false,
+  "machine_eligible": false,
+  "validation_flags": [
+    "coordinate_echo_in_text"
+  ],
+  "perturbation_applied": false,
+  "evidence_audit_summary": {
+    "ok": true,
+    "findings_count": 3,
+    "classification": {
+      "date": "verified",
+      "vessel_type": "verified",
+      "casualties": "verified",
+      "location_context": "verified"
+    }
+  },
+  "provenance_summary": {
+    "max_level": 1,
+    "level_counts": {
+      "0": 0,
+      "1": 4,
+      "2": 0
+    },
+    "ok": true
+  },
+  "quality_gate": {
+    "decision": "REJECTED",
+    "scores": {
+      "factual_confidence": 0.1,
+      "provenance_quality": 0.25,
+      "evidence_support": 1.0,
+      "overall": 0.415
+    },
+    "findings": [
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "vessel_type",
+        "message": "field vessel_type: evidence contains quotation(s) about a different ship/event, not related to TSMS Lakonia"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "casualties",
+        "message": "field casualties: evidence contains quotation(s) about a different ship/event, not related to TSMS Lakonia"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "location_context",
+        "message": "field location_context: evidence contains quotation(s) about a different ship/event, not related to TSMS Lakonia"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "casualties",
+        "message": "Low provenance trust level 1 for field 'casualties'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "date",
+        "message": "Low provenance trust level 1 for field 'date'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "location_context",
+        "message": "Low provenance trust level 1 for field 'location_context'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "vessel_type",
+        "message": "Low provenance trust level 1 for field 'vessel_type'"
+      },
+      {
+        "severity": "critical",
+        "code": "validation_error",
+        "field": null,
+        "message": "unsupported_assertion"
+      }
+    ],
+    "decision_reason": "Critical defect detected: validation_error: unsupported_assertion"
+  }
+}

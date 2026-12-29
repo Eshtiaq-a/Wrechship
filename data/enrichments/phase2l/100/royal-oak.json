@@ -1,0 +1,134 @@
+{
+  "id": "wsk-royal-oak",
+  "original_record_key": {
+    "name": "HMS Royal Oak",
+    "slug": "royal-oak",
+    "record_content_hash": "5ee13524f64de19f"
+  },
+  "generated_description": "On 14 October 1939, the battleship HMS Royal Oak was sunk at its anchorage in Scapa Flow by torpedoes from the German submarine U-47, commanded by G\u00fcnther Prien. This event resulted in the loss of 835 lives and represented a significant early war loss for the Royal Navy. The sinking occurred at the specific coordinates 58.88, -2.99.",
+  "suggested_fields": {
+    "date": {
+      "value": "1939-10-14",
+      "confidence": 1.0,
+      "evidence": "Catalogue Record Date field: 1939-10-14"
+    },
+    "vessel_type": {
+      "value": "military",
+      "confidence": 1.0,
+      "evidence": "Catalogue Record Vessel Classification: military"
+    },
+    "casualties": {
+      "value": "835",
+      "confidence": 1.0,
+      "evidence": "Catalogue Record Deaths / Casualties: 835"
+    },
+    "location_context": {
+      "value": "Scapa Flow, Orkney Islands, Scotland",
+      "confidence": 1.0,
+      "evidence": "Catalogue Record Sea / Location: Scapa Flow, Orkney Islands, Scotland"
+    }
+  },
+  "sources_consulted": [
+    "https://en.wikipedia.org/wiki/HMS_Royal_Oak_(08)"
+  ],
+  "conflicts": [],
+  "insufficient_evidence_fields": [],
+  "uncertainty_notes": "All fields match the catalogue record exactly; no conflicts detected.",
+  "fact_check": {
+    "verdict": "insufficient",
+    "conflicts": [],
+    "checks_run": [
+      "schema_types",
+      "coordinate_ban",
+      "no_evidence",
+      "invented_date",
+      "perturbation"
+    ]
+  },
+  "confidence": 1.0,
+  "model": "agnes/agnes-3.0-flash",
+  "provider": "freellmapi",
+  "prompt_version": "pv-2",
+  "generated_at": "2026-12-29T13:06:28.243074+00:00",
+  "validation_status": "pending_human_review",
+  "human_approval_required": true,
+  "auto_approved": false,
+  "machine_eligible": true,
+  "validation_flags": [
+    "coordinate_echo_in_text"
+  ],
+  "perturbation_applied": false,
+  "evidence_audit_summary": {
+    "ok": true,
+    "findings_count": 3,
+    "classification": {
+      "date": "verified",
+      "vessel_type": "verified",
+      "casualties": "verified",
+      "location_context": "verified"
+    }
+  },
+  "provenance_summary": {
+    "max_level": 1,
+    "level_counts": {
+      "0": 0,
+      "1": 4,
+      "2": 0
+    },
+    "ok": true
+  },
+  "quality_gate": {
+    "decision": "QUARANTINED",
+    "scores": {
+      "factual_confidence": 1.0,
+      "provenance_quality": 0.25,
+      "evidence_support": 1.0,
+      "overall": 0.775
+    },
+    "findings": [
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "vessel_type",
+        "message": "field vessel_type: evidence contains quotation(s) about a different ship/event, not related to HMS Royal Oak"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "casualties",
+        "message": "field casualties: evidence contains quotation(s) about a different ship/event, not related to HMS Royal Oak"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "location_context",
+        "message": "field location_context: evidence contains quotation(s) about a different ship/event, not related to HMS Royal Oak"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "casualties",
+        "message": "Low provenance trust level 1 for field 'casualties'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "date",
+        "message": "Low provenance trust level 1 for field 'date'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "location_context",
+        "message": "Low provenance trust level 1 for field 'location_context'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "vessel_type",
+        "message": "Low provenance trust level 1 for field 'vessel_type'"
+      }
+    ],
+    "decision_reason": "Major defect detected: unrelated_quotation: field vessel_type: evidence contains quotation(s) about a different ship/event, not related to HMS Royal Oak; unrelated_quotation: field casualties: evidence contains quotation(s) about a different ship/event, not related to HMS Royal Oak; unrelated_quotation: field location_context: evidence contains quotation(s) about a different ship/event, not related to HMS Royal Oak; unsupported_claim: Low provenance trust level 1 for field 'casualties'; unsupported_claim: Low provenance trust level 1 for field 'date'; unsupported_claim: Low provenance trust level 1 for field 'location_context'; unsupported_claim: Low provenance trust level 1 for field 'vessel_type'"
+  }
+}

@@ -534,6 +534,20 @@ def process_slug(
         "findings": quality_result["findings"],
         "decision_reason": quality_result["decision_reason"],
     }
+    # K7-PL-06 fix (Phase 2L upgrade audit, D1): write_required_artifacts
+    # builds the consolidated provenance_report.json / evidence_audit.json
+    # from these results-entry keys — store them so the consolidated
+    # artifacts are populated instead of empty lists.
+    entry["provenance_summary"] = {
+        "max_level": provenance["summary"]["max_level"],
+        "level_counts": provenance["summary"]["level_counts"],
+        "ok": provenance["summary"]["ok"],
+    }
+    entry["evidence_audit_summary"] = {
+        "ok": evidence_audit["ok"],
+        "findings_count": len(evidence_audit.get("findings", [])),
+        "classification": evidence_audit.get("evidence_classification", {}),
+    }
 
     # K14-QF-02 (CRITICAL): automated eligibility is NEVER human approval.
     # Machine validation may make a record eligible, but the status must stay

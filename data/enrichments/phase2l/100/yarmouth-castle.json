@@ -1,0 +1,148 @@
+{
+  "id": "wsk-yarmouth-castle",
+  "original_record_key": {
+    "name": "SS Yarmouth Castle",
+    "slug": "yarmouth-castle",
+    "record_content_hash": "e693dc40001410cb"
+  },
+  "generated_description": "SS Yarmouth Castle, a passenger ship, sank following a fire off the coast of Florida on 1965-11-13, at catalogue coordinates approximately 26.17, -79.42. No casualty figures are recorded in the catalogue entry, and no external sources were provided for verification.",
+  "suggested_fields": {
+    "date": {
+      "value": "1965-11-13",
+      "confidence": 0.95,
+      "evidence": "Catalogue field: Date"
+    },
+    "vessel_type": {
+      "value": "passenger ship",
+      "confidence": 0.95,
+      "evidence": "Catalogue Description states 'SS Yarmouth Castle was a passenger ship'; catalogue classification is 'ferry'. 'Passenger ship' is more specific and directly attested in the description."
+    },
+    "casualties": {
+      "value": "UNKNOWN",
+      "confidence": 1.0,
+      "evidence": "Catalogue field: Deaths / Casualties is 'Unknown'; no sources provided."
+    },
+    "location_context": {
+      "value": "Fire and sinking, off Florida",
+      "confidence": 0.9,
+      "evidence": "Catalogue field: Sea / Location"
+    }
+  },
+  "sources_consulted": [],
+  "conflicts": [
+    {
+      "field": "vessel_type",
+      "observed": "ferry",
+      "expected": "passenger ship",
+      "reasoning": "Catalogue classification is 'ferry', but the catalogue description explicitly identifies the vessel as a 'passenger ship'. A ferry is a subset of passenger ship, but the description's wording is more specific and directly stated. This is a terminological inconsistency within the record, not a factual contradiction. Flagging for editor review to decide whether to unify the classification."
+    }
+  ],
+  "insufficient_evidence_fields": [
+    "casualties"
+  ],
+  "uncertainty_notes": "No external sources were provided in the input record; all values are drawn solely from the catalogue fields. The vessel_type conflict between 'ferry' (classification) and 'passenger ship' (description) is noted. Coordinate precision is marked 'approx' in the catalogue. Casualty figures are unknown and no evidence is available to resolve this.",
+  "fact_check": {
+    "verdict": "conflict",
+    "conflicts": [
+      {
+        "field": "vessel_type",
+        "observed": "ferry",
+        "expected": "passenger ship",
+        "reasoning": "Catalogue classification is 'ferry', but the catalogue description explicitly identifies the vessel as a 'passenger ship'. A ferry is a subset of passenger ship, but the description's wording is more specific and directly stated. This is a terminological inconsistency within the record, not a factual contradiction. Flagging for editor review to decide whether to unify the classification."
+      }
+    ],
+    "checks_run": [
+      "schema_types",
+      "coordinate_ban",
+      "no_evidence",
+      "invented_date",
+      "perturbation"
+    ]
+  },
+  "confidence": 0.95,
+  "model": "agnes/agnes-3.0-flash",
+  "provider": "freellmapi",
+  "prompt_version": "pv-2",
+  "generated_at": "2026-12-29T13:09:35.967115+00:00",
+  "validation_status": "pending_human_review",
+  "human_approval_required": true,
+  "auto_approved": false,
+  "machine_eligible": true,
+  "validation_flags": [
+    "coordinate_echo_in_text"
+  ],
+  "perturbation_applied": false,
+  "evidence_audit_summary": {
+    "ok": true,
+    "findings_count": 3,
+    "classification": {
+      "date": "verified",
+      "vessel_type": "verified",
+      "casualties": "verified",
+      "location_context": "verified"
+    }
+  },
+  "provenance_summary": {
+    "max_level": 1,
+    "level_counts": {
+      "0": 0,
+      "1": 4,
+      "2": 0
+    },
+    "ok": true
+  },
+  "quality_gate": {
+    "decision": "QUARANTINED",
+    "scores": {
+      "factual_confidence": 1.0,
+      "provenance_quality": 0.25,
+      "evidence_support": 1.0,
+      "overall": 0.775
+    },
+    "findings": [
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "vessel_type",
+        "message": "field vessel_type: evidence contains quotation(s) about a different ship/event, not related to SS Yarmouth Castle"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "casualties",
+        "message": "field casualties: evidence contains quotation(s) about a different ship/event, not related to SS Yarmouth Castle"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "location_context",
+        "message": "field location_context: evidence contains quotation(s) about a different ship/event, not related to SS Yarmouth Castle"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "casualties",
+        "message": "Low provenance trust level 1 for field 'casualties'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "date",
+        "message": "Low provenance trust level 1 for field 'date'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "location_context",
+        "message": "Low provenance trust level 1 for field 'location_context'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "vessel_type",
+        "message": "Low provenance trust level 1 for field 'vessel_type'"
+      }
+    ],
+    "decision_reason": "Major defect detected: unrelated_quotation: field vessel_type: evidence contains quotation(s) about a different ship/event, not related to SS Yarmouth Castle; unrelated_quotation: field casualties: evidence contains quotation(s) about a different ship/event, not related to SS Yarmouth Castle; unrelated_quotation: field location_context: evidence contains quotation(s) about a different ship/event, not related to SS Yarmouth Castle; unsupported_claim: Low provenance trust level 1 for field 'casualties'; unsupported_claim: Low provenance trust level 1 for field 'date'; unsupported_claim: Low provenance trust level 1 for field 'location_context'; unsupported_claim: Low provenance trust level 1 for field 'vessel_type'"
+  }
+}

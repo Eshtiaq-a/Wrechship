@@ -1,0 +1,140 @@
+{
+  "id": "wsk-princess-ashika",
+  "original_record_key": {
+    "name": "MV Princess Ashika",
+    "slug": "princess-ashika",
+    "record_content_hash": "d64e0e5d5d7fb1aa"
+  },
+  "generated_description": "The MV Princess Ashika was a passenger ferry that sank near Tonga on 5 August 2009. The catalogue lists the loss of life as unknown. No external sources were provided to verify casualty figures, vessel specifications, or additional circumstantial details. Coordinates given in the catalogue are approx: latitude -21.2, longitude -175.1.",
+  "suggested_fields": {
+    "date": {
+      "value": "2009-08-05",
+      "confidence": 0.95,
+      "evidence": "Input catalogue field 'Date': 2009-08-05"
+    },
+    "vessel_type": {
+      "value": "ferry",
+      "confidence": 0.95,
+      "evidence": "Input catalogue field 'Vessel Classification': ferry; catalogue description confirms 'passenger ferry'"
+    },
+    "casualties": {
+      "value": "UNKNOWN",
+      "confidence": 0.0,
+      "evidence": "Input catalogue field 'Deaths / Casualties': Unknown; no sources provided to supply figures"
+    },
+    "location_context": {
+      "value": "Sank near Tonga",
+      "confidence": 0.9,
+      "evidence": "Input catalogue fields 'Sea / Location': Sank near Tonga; 'Catalogue Description': Sank near Tonga"
+    }
+  },
+  "sources_consulted": [],
+  "conflicts": [],
+  "insufficient_evidence_fields": [
+    "casualties"
+  ],
+  "uncertainty_notes": "No external sources were provided in the input record. The casualty figure remains unknown because the catalogue explicitly lists it as unknown and no corroborating or contradictory evidence was supplied. All other suggested fields are verbatim echoes of the catalogue record; no independent verification was performed. Coordinates are not repeated in suggested_fields or evidence strings; the verbatim catalogue values (latitude -21.2, longitude -175.1) are referenced only as labelled catalogue values in the description field.",
+  "fact_check": {
+    "verdict": "insufficient",
+    "conflicts": [],
+    "checks_run": [
+      "schema_types",
+      "coordinate_ban",
+      "no_evidence",
+      "invented_date",
+      "perturbation"
+    ]
+  },
+  "confidence": 0.7,
+  "model": "agnes/agnes-3.0-flash",
+  "provider": "freellmapi",
+  "prompt_version": "pv-2",
+  "generated_at": "2026-12-29T13:11:55.178233+00:00",
+  "validation_status": "pending_human_review",
+  "human_approval_required": true,
+  "auto_approved": false,
+  "machine_eligible": true,
+  "validation_flags": [
+    "coordinate_echo_in_text"
+  ],
+  "perturbation_applied": false,
+  "evidence_audit_summary": {
+    "ok": true,
+    "findings_count": 4,
+    "classification": {
+      "date": "verified",
+      "vessel_type": "verified",
+      "casualties": "verified",
+      "location_context": "verified"
+    }
+  },
+  "provenance_summary": {
+    "max_level": 1,
+    "level_counts": {
+      "0": 0,
+      "1": 4,
+      "2": 0
+    },
+    "ok": true
+  },
+  "quality_gate": {
+    "decision": "QUARANTINED",
+    "scores": {
+      "factual_confidence": 1.0,
+      "provenance_quality": 0.25,
+      "evidence_support": 1.0,
+      "overall": 0.775
+    },
+    "findings": [
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "date",
+        "message": "field date: evidence contains quotation(s) about a different ship/event, not related to MV Princess Ashika"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "vessel_type",
+        "message": "field vessel_type: evidence contains quotation(s) about a different ship/event, not related to MV Princess Ashika"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "casualties",
+        "message": "field casualties: evidence contains quotation(s) about a different ship/event, not related to MV Princess Ashika"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "location_context",
+        "message": "field location_context: evidence contains quotation(s) about a different ship/event, not related to MV Princess Ashika"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "casualties",
+        "message": "Low provenance trust level 1 for field 'casualties'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "date",
+        "message": "Low provenance trust level 1 for field 'date'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "location_context",
+        "message": "Low provenance trust level 1 for field 'location_context'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "vessel_type",
+        "message": "Low provenance trust level 1 for field 'vessel_type'"
+      }
+    ],
+    "decision_reason": "Major defect detected: unrelated_quotation: field date: evidence contains quotation(s) about a different ship/event, not related to MV Princess Ashika; unrelated_quotation: field vessel_type: evidence contains quotation(s) about a different ship/event, not related to MV Princess Ashika; unrelated_quotation: field casualties: evidence contains quotation(s) about a different ship/event, not related to MV Princess Ashika; unrelated_quotation: field location_context: evidence contains quotation(s) about a different ship/event, not related to MV Princess Ashika; unsupported_claim: Low provenance trust level 1 for field 'casualties'; unsupported_claim: Low provenance trust level 1 for field 'date'; unsupported_claim: Low provenance trust level 1 for field 'location_context'; unsupported_claim: Low provenance trust level 1 for field 'vessel_type'"
+  }
+}

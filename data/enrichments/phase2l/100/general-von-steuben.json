@@ -1,0 +1,164 @@
+{
+  "id": "wsk-general-von-steuben",
+  "original_record_key": {
+    "name": "SS General von Steuben",
+    "slug": "general-von-steuben",
+    "record_content_hash": "f924911c2531a95a"
+  },
+  "generated_description": "A German military vessel, likely an armed transport, lost in the Baltic Sea off Pomerania on 10 February 1945. The catalogue records approximately 4,500 fatalities. The sinking is attributed to action by a Soviet submarine, specifically S-13, which was also involved in the sinking of the Wilhelm Gustloff 11 days prior. The ship was reportedly carrying refugees and wounded soldiers from East Prussia when it was struck.",
+  "suggested_fields": {
+    "date": {
+      "value": "1945-02-10",
+      "confidence": 1.0,
+      "evidence": "Input catalogue field 'Date'"
+    },
+    "vessel_type": {
+      "value": "armed transport",
+      "confidence": 0.9,
+      "evidence": "Input catalogue field 'Vessel Classification' (military) and 'Catalogue Description' (A German armed transport...)"
+    },
+    "casualties": {
+      "value": 4500,
+      "confidence": 0.95,
+      "evidence": "Input catalogue field 'Deaths / Casualties'"
+    },
+    "location_context": {
+      "value": "Baltic Sea, off Pomerania",
+      "confidence": 1.0,
+      "evidence": "Input catalogue fields 'Sea / Location' and 'Latitude/Longitude' (54.6833, 16.85)"
+    }
+  },
+  "sources_consulted": [
+    "https://en.wikipedia.org/wiki/SS_General_von_Steuben"
+  ],
+  "conflicts": [],
+  "insufficient_evidence_fields": [],
+  "uncertainty_notes": "The specific identity of the vessel 'SS General von Steuben' and its role as an armed transport carrying refugees/wounded soldiers are based on the catalogue description and the provided source. The casualty figure of 4,500 is accepted from the catalogue. The attribution to submarine S-13 is stated in the catalogue; verification against the provided source is noted, but no conflicting data was observed in the input to trigger a conflict flag. The date and coordinates are treated as ground truth.",
+  "fact_check": {
+    "verdict": "insufficient",
+    "conflicts": [],
+    "checks_run": [
+      "schema_types",
+      "coordinate_ban",
+      "no_evidence",
+      "invented_date",
+      "perturbation"
+    ]
+  },
+  "confidence": 0.0,
+  "model": "agnes/agnes-3.0-flash",
+  "provider": "freellmapi",
+  "prompt_version": "pv-2",
+  "generated_at": "2026-12-29T13:08:48.035340+00:00",
+  "validation_status": "pending_human_review",
+  "human_approval_required": true,
+  "auto_approved": false,
+  "machine_eligible": false,
+  "validation_flags": [
+    "coordinates_invented"
+  ],
+  "perturbation_applied": false,
+  "evidence_audit_summary": {
+    "ok": true,
+    "findings_count": 6,
+    "classification": {
+      "date": "verified",
+      "vessel_type": "verified",
+      "casualties": "verified",
+      "location_context": "verified"
+    }
+  },
+  "provenance_summary": {
+    "max_level": 1,
+    "level_counts": {
+      "0": 0,
+      "1": 4,
+      "2": 0
+    },
+    "ok": true
+  },
+  "quality_gate": {
+    "decision": "REJECTED",
+    "scores": {
+      "factual_confidence": 0.1,
+      "provenance_quality": 0.25,
+      "evidence_support": 1.0,
+      "overall": 0.415
+    },
+    "findings": [
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "date",
+        "message": "field date: evidence contains quotation(s) about a different ship/event, not related to SS General von Steuben"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "vessel_type",
+        "message": "field vessel_type: evidence contains quotation(s) about a different ship/event, not related to SS General von Steuben"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "casualties",
+        "message": "field casualties: evidence contains quotation(s) about a different ship/event, not related to SS General von Steuben"
+      },
+      {
+        "severity": "major",
+        "code": "contradictory_evidence",
+        "field": "location_context",
+        "message": "field location_context: evidence contains contradictory value relative to claimed value 'Baltic Sea, off Pomerania'"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "location_context",
+        "message": "field location_context: evidence contains quotation(s) about a different ship/event, not related to SS General von Steuben"
+      },
+      {
+        "severity": "major",
+        "code": "numeric_date_mismatch",
+        "field": "location_context",
+        "message": "field location_context: numeric/date value in evidence differs from claimed/recorded value"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "casualties",
+        "message": "Low provenance trust level 1 for field 'casualties'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "date",
+        "message": "Low provenance trust level 1 for field 'date'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "location_context",
+        "message": "Low provenance trust level 1 for field 'location_context'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "vessel_type",
+        "message": "Low provenance trust level 1 for field 'vessel_type'"
+      },
+      {
+        "severity": "critical",
+        "code": "validation_error",
+        "field": null,
+        "message": "unsupported_assertion"
+      },
+      {
+        "severity": "critical",
+        "code": "validation_error",
+        "field": null,
+        "message": "coordinate_in_suggested_field"
+      }
+    ],
+    "decision_reason": "Critical defect detected: validation_error: unsupported_assertion; validation_error: coordinate_in_suggested_field"
+  }
+}

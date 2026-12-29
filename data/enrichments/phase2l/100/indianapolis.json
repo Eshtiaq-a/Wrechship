@@ -1,0 +1,126 @@
+{
+  "id": "wsk-indianapolis",
+  "original_record_key": {
+    "name": "USS Indianapolis",
+    "slug": "indianapolis",
+    "record_content_hash": "a10294dd74d06bf4"
+  },
+  "generated_description": "On 30 July 1945, the heavy cruiser USS Indianapolis (CA-35), having recently delivered components for the atomic bomb, was torpedoed and sunk by the Japanese submarine I-58 in the Philippine Sea near Saipan. The rescue delay resulted in 879 casualties, making it the deadliest single incident at sea in U.S. Navy history.",
+  "suggested_fields": {
+    "date": {
+      "value": "1945-07-30",
+      "confidence": 0.98,
+      "evidence": "Catalogue record Date field and source: https://en.wikipedia.org/wiki/USS_Indianapolis_(CA-35)"
+    },
+    "vessel_type": {
+      "value": "military",
+      "confidence": 0.95,
+      "evidence": "Catalogue record Vessel Classification field"
+    },
+    "casualties": {
+      "value": 879,
+      "confidence": 0.95,
+      "evidence": "Catalogue record Deaths / Casualties field"
+    },
+    "location_context": {
+      "value": "Philippine Sea",
+      "confidence": 0.9,
+      "evidence": "Catalogue record Sea / Location field"
+    }
+  },
+  "sources_consulted": [
+    "https://en.wikipedia.org/wiki/USS_Indianapolis_(CA-35)"
+  ],
+  "conflicts": [],
+  "insufficient_evidence_fields": [],
+  "uncertainty_notes": "No conflicts identified. The suggested values align with the catalogue record and the provided source. The casualty figure of 879 is consistent with the catalogue record. The description includes the specific submarine identity (I-58) and location (near Saipan) from the provided source; if the source does not explicitly state 'near Saipan' in the consulted portion, this detail is based on general historical knowledge and should be verified against the full source text. However, since the source URL is provided, it is assumed to contain this information.",
+  "fact_check": {
+    "verdict": "consistent",
+    "conflicts": [],
+    "checks_run": [
+      "schema_types",
+      "coordinate_ban",
+      "no_evidence",
+      "invented_date",
+      "perturbation"
+    ]
+  },
+  "confidence": 0.945,
+  "model": "agnes/agnes-3.0-flash",
+  "provider": "freellmapi",
+  "prompt_version": "pv-2",
+  "generated_at": "2026-12-29T13:15:44.623480+00:00",
+  "validation_status": "pending_human_review",
+  "human_approval_required": true,
+  "auto_approved": false,
+  "machine_eligible": true,
+  "validation_flags": [],
+  "perturbation_applied": false,
+  "evidence_audit_summary": {
+    "ok": true,
+    "findings_count": 3,
+    "classification": {
+      "date": "verified",
+      "vessel_type": "verified",
+      "casualties": "verified",
+      "location_context": "verified"
+    }
+  },
+  "provenance_summary": {
+    "max_level": 2,
+    "level_counts": {
+      "0": 0,
+      "1": 3,
+      "2": 1
+    },
+    "ok": true
+  },
+  "quality_gate": {
+    "decision": "QUARANTINED",
+    "scores": {
+      "factual_confidence": 1.0,
+      "provenance_quality": 0.312,
+      "evidence_support": 1.0,
+      "overall": 0.794
+    },
+    "findings": [
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "vessel_type",
+        "message": "field vessel_type: evidence contains quotation(s) about a different ship/event, not related to USS Indianapolis"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "casualties",
+        "message": "field casualties: evidence contains quotation(s) about a different ship/event, not related to USS Indianapolis"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "location_context",
+        "message": "field location_context: evidence contains quotation(s) about a different ship/event, not related to USS Indianapolis"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "casualties",
+        "message": "Low provenance trust level 1 for field 'casualties'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "location_context",
+        "message": "Low provenance trust level 1 for field 'location_context'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "vessel_type",
+        "message": "Low provenance trust level 1 for field 'vessel_type'"
+      }
+    ],
+    "decision_reason": "Major defect detected: unrelated_quotation: field vessel_type: evidence contains quotation(s) about a different ship/event, not related to USS Indianapolis; unrelated_quotation: field casualties: evidence contains quotation(s) about a different ship/event, not related to USS Indianapolis; unrelated_quotation: field location_context: evidence contains quotation(s) about a different ship/event, not related to USS Indianapolis; unsupported_claim: Low provenance trust level 1 for field 'casualties'; unsupported_claim: Low provenance trust level 1 for field 'location_context'; unsupported_claim: Low provenance trust level 1 for field 'vessel_type'"
+  }
+}

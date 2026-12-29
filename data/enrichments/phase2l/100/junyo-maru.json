@@ -1,0 +1,172 @@
+{
+  "id": "wsk-junyo-maru",
+  "original_record_key": {
+    "name": "Junyo Maru",
+    "slug": "junyo-maru",
+    "record_content_hash": "48451c94bed0259e"
+  },
+  "generated_description": "A Japanese cargo vessel sunk on 18 September 1944 in the Indian Ocean off Sumatra. The Junyo Maru was torpedoed by the British destroyer HMS Tradewind, resulting in the deaths of 5,620 Allied prisoners of war and Javanese forced labourers. This event is recorded as one of the deadliest maritime disasters of World War II.",
+  "suggested_fields": {
+    "date": {
+      "value": "1944-09-18",
+      "confidence": 1.0,
+      "evidence": "Catalogue record field 'Date: 1944-09-18' and sources_consulted Wikipedia articles."
+    },
+    "vessel_type": {
+      "value": "cargo",
+      "confidence": 1.0,
+      "evidence": "Catalogue record field 'Vessel Classification: cargo' and Catalogue Description mentions 'Japanese cargo ship'."
+    },
+    "casualties": {
+      "value": "5620",
+      "confidence": 1.0,
+      "evidence": "Catalogue record field 'Deaths / Casualties: 5620'."
+    },
+    "location_context": {
+      "value": "Indian Ocean, off Sumatra",
+      "confidence": 1.0,
+      "evidence": "Catalogue record fields 'Sea / Location: Indian Ocean, off Sumatra', Latitude: -3.95, Longitude: 100.04."
+    }
+  },
+  "sources_consulted": [
+    "https://en.wikipedia.org/wiki/Jun%27y%C5%8D_Maru",
+    "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_World_War_II",
+    "Catalogue Record provided in prompt"
+  ],
+  "conflicts": [],
+  "insufficient_evidence_fields": [],
+  "uncertainty_notes": "All suggested values directly match the immutable ground truth provided in the catalogue record. The casualty figure of 5,620 is taken directly from the catalogue record; independent verification of this specific number is not attempted beyond the provided sources which align with the catalogue's general claim of it being a major disaster. The coordinates provided in the catalogue are -3.95, 100.04, which are consistent with the 'off Sumatra' location description.",
+  "fact_check": {
+    "verdict": "insufficient",
+    "conflicts": [],
+    "checks_run": [
+      "schema_types",
+      "coordinate_ban",
+      "no_evidence",
+      "invented_date",
+      "perturbation"
+    ]
+  },
+  "confidence": 0.0,
+  "model": "agnes/agnes-3.0-flash",
+  "provider": "freellmapi",
+  "prompt_version": "pv-2",
+  "generated_at": "2026-12-29T13:15:33.036690+00:00",
+  "validation_status": "pending_human_review",
+  "human_approval_required": true,
+  "auto_approved": false,
+  "machine_eligible": false,
+  "validation_flags": [
+    "coordinate_echo_in_text"
+  ],
+  "perturbation_applied": false,
+  "evidence_audit_summary": {
+    "ok": false,
+    "findings_count": 6,
+    "classification": {
+      "date": "verified",
+      "vessel_type": "verified",
+      "casualties": "verified",
+      "location_context": "verified"
+    }
+  },
+  "provenance_summary": {
+    "max_level": 1,
+    "level_counts": {
+      "0": 0,
+      "1": 4,
+      "2": 0
+    },
+    "ok": true
+  },
+  "quality_gate": {
+    "decision": "REJECTED",
+    "scores": {
+      "factual_confidence": 0.1,
+      "provenance_quality": 0.25,
+      "evidence_support": 1.0,
+      "overall": 0.415
+    },
+    "findings": [
+      {
+        "severity": "critical",
+        "code": "evidence_audit_failed",
+        "field": null,
+        "message": "fabricated_citation: sources_consulted entry is neither a provided source URL nor an explicit absence statement: Catalogue Record provided in prompt"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "date",
+        "message": "field date: evidence contains quotation(s) about a different ship/event, not related to Junyo Maru"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "vessel_type",
+        "message": "field vessel_type: evidence contains quotation(s) about a different ship/event, not related to Junyo Maru"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "casualties",
+        "message": "field casualties: evidence contains quotation(s) about a different ship/event, not related to Junyo Maru"
+      },
+      {
+        "severity": "major",
+        "code": "contradictory_evidence",
+        "field": "location_context",
+        "message": "field location_context: evidence contains contradictory value relative to claimed value 'Indian Ocean, off Sumatra'"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "location_context",
+        "message": "field location_context: evidence contains quotation(s) about a different ship/event, not related to Junyo Maru"
+      },
+      {
+        "severity": "major",
+        "code": "numeric_date_mismatch",
+        "field": "location_context",
+        "message": "field location_context: numeric/date value in evidence differs from claimed/recorded value"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "casualties",
+        "message": "Low provenance trust level 1 for field 'casualties'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "date",
+        "message": "Low provenance trust level 1 for field 'date'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "location_context",
+        "message": "Low provenance trust level 1 for field 'location_context'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "vessel_type",
+        "message": "Low provenance trust level 1 for field 'vessel_type'"
+      },
+      {
+        "severity": "critical",
+        "code": "validation_error",
+        "field": null,
+        "message": "coordinate_in_suggested_field"
+      },
+      {
+        "severity": "critical",
+        "code": "validation_error",
+        "field": null,
+        "message": "fabricated_citation: sources_consulted entry is neither a provided source URL nor an explicit absence statement: Catalogue Record provided in prompt"
+      }
+    ],
+    "decision_reason": "Critical defect detected: evidence_audit_failed: fabricated_citation: sources_consulted entry is neither a provided source URL nor an explicit absence statement: Catalogue Record provided in prompt; validation_error: coordinate_in_suggested_field; validation_error: fabricated_citation: sources_consulted entry is neither a provided source URL nor an explicit absence statement: Catalogue Record provided in prompt"
+  }
+}

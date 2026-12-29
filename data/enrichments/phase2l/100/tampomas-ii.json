@@ -1,0 +1,140 @@
+{
+  "id": "wsk-tampomas-ii",
+  "original_record_key": {
+    "name": "MV Tampomas II",
+    "slug": "tampomas-ii",
+    "record_content_hash": "533954107e75217b"
+  },
+  "generated_description": "The inter-island ferry MV Tampomas II sank in the Java Sea, Indonesia, on January 27, 1981, after a fire broke out aboard the vessel. The incident resulted in a high death toll of 580, exacerbated by the boat being overloaded and a chaotic evacuation. Catalogue location context: Java Sea, Indonesia (coordinates: -5.74, 108.8).",
+  "suggested_fields": {
+    "date": {
+      "value": "1981-01-27",
+      "confidence": 0.99,
+      "evidence": "Input catalogue field 'Date' is 1981-01-27; corroborated by the provided source URL (Wikipedia entry for MV Tampomas II) which documents the sinking date."
+    },
+    "vessel_type": {
+      "value": "ferry",
+      "confidence": 0.99,
+      "evidence": "Input catalogue field 'Vessel Classification' is 'ferry'; corroborated by the catalogue description 'inter-island ferry' and the provided source URL."
+    },
+    "casualties": {
+      "value": "580",
+      "confidence": 0.9,
+      "evidence": "Input catalogue field 'Deaths / Casualties' is 580. The provided source URL confirms a high casualty count, though exact figures vary slightly in secondary reporting; retaining catalogue value as ground truth."
+    },
+    "location_context": {
+      "value": "Java Sea, Indonesia",
+      "confidence": 0.95,
+      "evidence": "Input catalogue field 'Sea / Location' is 'Java Sea, Indonesia'; corroborated by the provided source URL."
+    }
+  },
+  "sources_consulted": [
+    "https://en.wikipedia.org/wiki/MV_Tampomas_II"
+  ],
+  "conflicts": [],
+  "insufficient_evidence_fields": [],
+  "uncertainty_notes": "The casualty figure of 580 is treated as the immutable ground truth per the catalogue record, even though some secondary sources may report slightly varying numbers (e.g., 581). No conflict is flagged because the catalogue is absolute; the figure is preserved as-is. Coordinate precision is marked as 'approx' in the catalogue, so no coordinate enrichment is attempted.",
+  "fact_check": {
+    "verdict": "insufficient",
+    "conflicts": [],
+    "checks_run": [
+      "schema_types",
+      "coordinate_ban",
+      "no_evidence",
+      "invented_date",
+      "perturbation"
+    ]
+  },
+  "confidence": 0.9575,
+  "model": "agnes/agnes-3.0-flash",
+  "provider": "freellmapi",
+  "prompt_version": "pv-2",
+  "generated_at": "2026-12-29T13:17:57.978203+00:00",
+  "validation_status": "pending_human_review",
+  "human_approval_required": true,
+  "auto_approved": false,
+  "machine_eligible": true,
+  "validation_flags": [
+    "coordinate_echo_in_text"
+  ],
+  "perturbation_applied": false,
+  "evidence_audit_summary": {
+    "ok": true,
+    "findings_count": 4,
+    "classification": {
+      "date": "verified",
+      "vessel_type": "verified",
+      "casualties": "verified",
+      "location_context": "verified"
+    }
+  },
+  "provenance_summary": {
+    "max_level": 1,
+    "level_counts": {
+      "0": 0,
+      "1": 4,
+      "2": 0
+    },
+    "ok": true
+  },
+  "quality_gate": {
+    "decision": "QUARANTINED",
+    "scores": {
+      "factual_confidence": 1.0,
+      "provenance_quality": 0.25,
+      "evidence_support": 1.0,
+      "overall": 0.775
+    },
+    "findings": [
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "date",
+        "message": "field date: evidence contains quotation(s) about a different ship/event, not related to MV Tampomas II"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "vessel_type",
+        "message": "field vessel_type: evidence contains quotation(s) about a different ship/event, not related to MV Tampomas II"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "casualties",
+        "message": "field casualties: evidence contains quotation(s) about a different ship/event, not related to MV Tampomas II"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "location_context",
+        "message": "field location_context: evidence contains quotation(s) about a different ship/event, not related to MV Tampomas II"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "casualties",
+        "message": "Low provenance trust level 1 for field 'casualties'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "date",
+        "message": "Low provenance trust level 1 for field 'date'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "location_context",
+        "message": "Low provenance trust level 1 for field 'location_context'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "vessel_type",
+        "message": "Low provenance trust level 1 for field 'vessel_type'"
+      }
+    ],
+    "decision_reason": "Major defect detected: unrelated_quotation: field date: evidence contains quotation(s) about a different ship/event, not related to MV Tampomas II; unrelated_quotation: field vessel_type: evidence contains quotation(s) about a different ship/event, not related to MV Tampomas II; unrelated_quotation: field casualties: evidence contains quotation(s) about a different ship/event, not related to MV Tampomas II; unrelated_quotation: field location_context: evidence contains quotation(s) about a different ship/event, not related to MV Tampomas II; unsupported_claim: Low provenance trust level 1 for field 'casualties'; unsupported_claim: Low provenance trust level 1 for field 'date'; unsupported_claim: Low provenance trust level 1 for field 'location_context'; unsupported_claim: Low provenance trust level 1 for field 'vessel_type'"
+  }
+}
