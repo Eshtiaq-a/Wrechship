@@ -33,6 +33,11 @@ import re
 SEVERITIES = ("critical", "major", "minor")
 DECISIONS = ("APPROVED_FOR_HUMAN_REVIEW", "QUARANTINED", "REJECTED")
 
+# Phase 2L upgrade: the FINAL record outcome is binary. The three-valued
+# decision above remains the internal gate diagnostic (quarantine is now an
+# internal state, not a final record outcome).
+BINARY_OUTCOMES = ("PASS", "FAIL")
+
 # Advisory score floors (K1-QG-05 / K1-QG-07): the neutral baseline can never
 # exceed these caps regardless of how clean a candidate looks.
 _FACTUAL_CONFIDENCE_BASE = 0.8
@@ -178,7 +183,9 @@ def evaluate_enrichment(parsed, record, evidence_audit, provenance, validation=N
 
     # G1 evidence audit errors (REJECT-class): an audit that failed (ok is
     # False / errors non-empty) must never be silently ignored (K1-QG-01).
-    audit_errors = []
+    # Map error codes to findings; e.g. "fabricated_citation" becomes a
+    # gate-level finding so the decision gate surfaces it.
+    audit_errors: list[str] = []
     if evidence_audit:
         for e in evidence_audit.get("errors") or []:
             audit_errors.append(e if isinstance(e, str) else str(e))
@@ -189,6 +196,30 @@ def evaluate_enrichment(parsed, record, evidence_audit, provenance, validation=N
             "field": None,
             "message": "; ".join(audit_errors),
         })
+        # Surface individual error codes as separate findings so they are
+        # actionable (e.g. fabricated_citation, impossible_date).
+        for err in audit_errors:
+            if "fabricated_citation" in err:
+                raw_findings.append({
+                    "severity": "critical",
+                    "code": "fabricated_citation",
+                    "field": None,
+                    "message": err,
+                })
+            elif "impossible_date" in err or "fabricated_date" in err:
+                raw_findings.append({
+                    "severity": "critical",
+                    "code": "impossible_date",
+                    "field": None,
+                    "message": err,
+                })
+            elif "coordinate_in_suggested_field" in err or "new_coordinate" in err:
+                raw_findings.append({
+                    "severity": "critical",
+                    "code": "coordinate_in_suggested_field",
+                    "field": None,
+                    "message": err,
+                })
 
     # G1 evidence findings
     if evidence_audit and isinstance(evidence_audit.get("findings"), list):
@@ -462,3 +493,29 @@ def evaluate_enrichment(parsed, record, evidence_audit, provenance, validation=N
         "decision": decision,
         "decision_reason": decision_reason,
     }
+
+
+def binary_outcome(decision: str, *, research_completed: bool = True,
+                   identity_status: str | None = None) -> str:
+    """Phase 2L upgrade: collapse the three-valued gate decision to the binary
+    FINAL record outcome. QUARANTINED is no longer a final outcome; it becomes
+    an internal diagnostic carried on the record.
+
+    PASS   — APPROVED_FOR_HUMAN_REVIEW: identity established, mandatory
+              fields evidenced, no critical contradiction, valid coordinates,
+              provenance complete, no fabricated claims.
+    FAIL   — anything else. Quarantined-internal records are reported as FAIL
+              for the final outcome but retain their internal diagnostics
+              (findings, research state) so the rejection report can explain
+              exactly what was missing and what attempt could resolve it.
+              A FAIL is never softened to a PASS by scores, and a record whose
+              research could not complete (BLOCKED) is FAIL with that stated.
+    """
+    if decision == "APPROVED_FOR_HUMAN_REVIEW" and research_completed:
+        # A PASS additionally requires the record's identity to be established
+        # (research-first rule): research completed but identity not confirmed
+        # means the enrichment may describe the wrong vessel -> FAIL.
+        if identity_status in (None, "confirmed", "not_researched"):
+            return "PASS"
+        return "FAIL"
+    return "FAIL"
