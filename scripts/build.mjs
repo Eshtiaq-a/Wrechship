@@ -6,7 +6,6 @@ import fs from 'fs';
 import path from 'path';
 import zlib from 'zlib';
 import { gzipSync, brotliCompressSync } from 'zlib';
-import { execFileSync } from 'child_process';
 
 const ROOT = path.dirname(import.meta.dirname);
 const OUT_DIR = path.join(ROOT, 'dist');
@@ -46,17 +45,20 @@ copyDir(path.join(ROOT, 'photos'), path.join(OUT_DIR, 'photos'));
 copyDir(path.join(ROOT, 'globe', 'features'), path.join(OUT_DIR, 'globe', 'features'));
 
 // Copy root HTML, JS, and XML files needed at root URLs
-// (Legacy *.html utility duplicates omitted so _redirects cleanly 301s them to /*/)
 const rootFiles = [
   'index.html',
   '404.html',
+  'about.html',
+  'attribution.html',
+  'contact.html',
+  'cookies.html',
+  'privacy.html',
   'googled1ce53816b48a1c1.html',
   'worker.js',
   'emodnet_data.js',
   'cookie-consent.js',
   'analytics.js',
   'favicon.png',
-  'favicon.ico',
   'pages.css',
   '_headers',
   '_redirects',
@@ -347,14 +349,6 @@ self.addEventListener('fetch', e => {
     `<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js');}</script>\n</body>`
   );
   fs.writeFileSync(path.join(OUT_DIR, 'index.html'), indexHtml);
-
-  // Generate shards (28 chunks + index.json) into dist/data/shards/ so SSR
-  // Cloudflare Pages Functions always have index.json after `npm run build`.
-  console.log('Generating wreck data shards...');
-  execFileSync('python3', [path.join(ROOT, 'scripts', 'generate_shards.py')], {
-    cwd: ROOT,
-    stdio: 'inherit',
-  });
 
   console.log('Build complete!');
   console.log(`Output: ${OUT_DIR}`);

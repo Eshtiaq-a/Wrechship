@@ -9,18 +9,20 @@
 /cookies.html /cookies/ 301
 /attribution.html /attribution/ 301
 
-# Legacy /wiki/ 404 discovered in GSC -> notable wrecks directory
-/wiki /wrecks/ 301
-/wiki/ /wrecks/ 301
-
-# Alias fallbacks (for static-only serving without Functions)
+# Alias fallbacks (if static-only serving is ever used without Functions)
 /wreck/dongfang-zhi-xing /wreck/dong-fang-zhi-xing/ 301
 /wreck/dongfang-zhi-xing/ /wreck/dong-fang-zhi-xing/ 301
 /wreck/doña-paz /wreck/dona-paz/ 301
 /wreck/doña-paz/ /wreck/dona-paz/ 301
+/wreck/do%C3%B1a-paz /wreck/dona-paz/ 301
+/wreck/do%C3%B1a-paz/ /wreck/dona-paz/ 301
 /wreck/kursk /wreck/k-141-kursk/ 301
 /wreck/kursk/ /wreck/k-141-kursk/ 301
 /wreck/kursk-k-141 /wreck/k-141-kursk/ 301
 /wreck/kursk-k-141/ /wreck/k-141-kursk/ 301
 /wreck/steuben /wreck/general-von-steuben/ 301
 /wreck/steuben/ /wreck/general-von-steuben/ 301
+
+# Block internal QA tooling
+/tests.html /404.html 404
+/validate_data.html /404.html 404
