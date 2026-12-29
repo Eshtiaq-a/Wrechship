@@ -46,20 +46,17 @@ copyDir(path.join(ROOT, 'photos'), path.join(OUT_DIR, 'photos'));
 copyDir(path.join(ROOT, 'globe', 'features'), path.join(OUT_DIR, 'globe', 'features'));
 
 // Copy root HTML, JS, and XML files needed at root URLs
+// (Legacy *.html utility duplicates omitted so _redirects cleanly 301s them to /*/)
 const rootFiles = [
   'index.html',
   '404.html',
-  'about.html',
-  'attribution.html',
-  'contact.html',
-  'cookies.html',
-  'privacy.html',
   'googled1ce53816b48a1c1.html',
   'worker.js',
   'emodnet_data.js',
   'cookie-consent.js',
   'analytics.js',
   'favicon.png',
+  'favicon.ico',
   'pages.css',
   '_headers',
   '_redirects',
