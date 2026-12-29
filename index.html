@@ -122,11 +122,68 @@ moments: cursor-spotlight (hero), counter-rolls (proof)
   .hero__c > .pill { display: none; }
 }
 .hero--centred {
-  min-height: clamp(480px, 70svh, 740px);
+  position: relative;
+  overflow: hidden;
+  min-height: clamp(720px, 94svh, 980px);
   display: flex;
-  align-items: center;
+  align-items: flex-start;
+  padding-top: clamp(44px, 6.2svh, 74px);
+  padding-bottom: clamp(220px, 34svh, 360px);
+  background: #070b14;
 }
-.hero--centred > .wrap { width: 100%; }
+.hero--centred > .wrap {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
+.hero__media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: #070b14 url("/assets/video/hero-shipwreck-poster.jpg") center 72% / cover no-repeat;
+}
+.hero__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 72%;
+  transform: scale(1.015);
+  will-change: transform, filter, opacity;
+  filter: contrast(1.05) saturate(1.06);
+}
+.hero__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    radial-gradient(ellipse 64% 46% at 50% 24%, rgba(6, 10, 18, 0.54) 0%, rgba(6, 10, 18, 0.14) 68%, rgba(6, 10, 18, 0.0) 100%),
+    linear-gradient(180deg, rgba(8, 9, 15, 0.72) 0%, rgba(8, 9, 15, 0.24) 24%, rgba(8, 12, 20, 0.06) 54%, rgba(8, 12, 20, 0.18) 82%, #0a0d14 100%);
+}
+.hero--centred .hero-text {
+  position: relative;
+  z-index: 2;
+  will-change: transform, opacity;
+}
+.hero--centred #hero-h {
+  text-shadow: 0 4px 28px rgba(4, 7, 14, 0.78), 0 1px 4px rgba(4, 7, 14, 0.65);
+}
+.hero--centred .hero__lead {
+  color: rgba(242, 245, 250, 0.94) !important;
+  text-shadow: 0 2px 16px rgba(4, 7, 14, 0.85);
+}
+.hero--centred .pill {
+  background: rgba(10, 14, 24, 0.68);
+  border-color: rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero__video { display: none; }
+}
 [data-explore-globe] {
   display: inline-flex;
   align-items: center;
@@ -245,7 +302,6 @@ header.nav .nav__actions .btn--primary:hover {
               <p class="t-label">Developers</p>
               <a href="#product">API<span>REST, sub-100ms, GeoJSON</span></a>
               <a href="#product">Exports<span>JSON, CSV, KML, GPX</span></a>
-              <a href="/api/">Docs<span>OpenAPI spec &amp; examples</span></a>
             </div>
             <a class="menu-card span-3 start-10" href="/about/">
               <div class="panel"><img class="frame__img" src="/assets/photos/maritime-researcher.jpg" alt="Researcher analyzing wreck data on screen" loading="lazy"></div>
@@ -266,8 +322,22 @@ header.nav .nav__actions .btn--primary:hover {
 </header>
 
 <main id="top">
-  <!-- HERO: centred with live globe in app-frame window -->
-  <section class="hero hero--centred" data-enter aria-labelledby="hero-h" data-moment="cursor-spotlight" data-moment-opts='{"radius": 0.4}'>
+  <!-- HERO: centred over photorealistic 3D shipwreck golden-hour video -->
+  <section class="hero hero--centred" data-enter aria-labelledby="hero-h">
+    <div class="hero__media" aria-hidden="true">
+      <video
+        class="hero__video"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="auto"
+        poster="/assets/video/hero-shipwreck-poster.jpg"
+      >
+        <source src="/assets/video/hero-shipwreck.mp4" type="video/mp4">
+      </video>
+      <div class="hero__scrim"></div>
+    </div>
     <div class="wrap"><div class="hero-text">
       <div class="hero__c">
         <a class="pill" href="#proof"><span>20,930 wrecks documented</span><span class="muted">1742–2024</span></a>
@@ -279,7 +349,7 @@ header.nav .nav__actions .btn--primary:hover {
   </section>
 
   <!-- PRODUCT SECTION -->
-  <section class="section g2 bg-topglow" id="product" aria-labelledby="product-h">
+  <section class="section g2 bg-topglow reveal-on-scroll" id="product" aria-labelledby="product-h">
     <div class="wrap">
       <div class="group">
         <div class="section-head">
@@ -435,8 +505,6 @@ header.nav .nav__actions .btn--primary:hover {
         <a href="/year/1912/" style="color: var(--p-accent);">1912 Disasters</a>
         <span aria-hidden="true" style="color: var(--p-muted);">&middot;</span>
         <a href="/year/1945/" style="color: var(--p-accent);">1945 Disasters</a>
-        <span aria-hidden="true" style="color: var(--p-muted);">&middot;</span>
-        <a href="/api/" style="color: var(--p-accent);">API Docs</a>
       </nav>
     </div>
   </section>
@@ -506,6 +574,79 @@ header.nav .nav__actions .btn--primary:hover {
 </footer>
 
 <script type="module" src="/assets/assets/system.js"></script>
+<script type="module" src="/assets/assets/lenis/lenis.min.js"></script>
+<script type="module">
+// Lenis smooth scroll - provides buttery-smooth scrolling
+const lenis = new Lenis({
+  duration: 1200,
+  easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+  direction: 'vertical',
+  gestureDirection: 'vertical',
+  smooth: true,
+  mouseMultiplier: 1,
+  smoothTouch: false,
+  limitTransform: true,
+});
+
+function raf(time) {
+  lenis.raf(time);
+  requestAnimationFrame(raf);
+}
+requestAnimationFrame(raf);
+
+// Smooth scroll for anchor links
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function (e) {
+    e.preventDefault();
+    const targetId = this.getAttribute('href').substring(1);
+    const targetElement = document.getElementById(targetId);
+    if (targetElement) {
+      lenis.scrollTo(targetElement, {
+        duration: 800,
+        easing: (t) => Math.min(1, 1 - Math.pow(2, -10 * t))
+      });
+    }
+  });
+});
+
+// Scroll-triggered reveals using Intersection Observer
+// Reveal elements with fade-in-up animation using design token timing
+document.addEventListener('DOMContentLoaded', function() {
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  
+  if (prefersReducedMotion) return;
+  
+  const revealElements = document.querySelectorAll('.reveal-on-scroll');
+  
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        // Stagger: each child with .delay-100, .delay-200, etc.
+        const children = el.children;
+        Array.from(children).forEach((child, index) => {
+          const delay = child.dataset.delay ? parseInt(child.dataset.delay) : 0;
+          setTimeout(() => {
+            child.style.opacity = '1';
+            child.style.transform = 'translateY(0)';
+          }, delay * 60); // 60ms stagger per child
+        });
+        // Remove from observer after revealing
+        revealObserver.unobserve(el);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+  
+  revealElements.forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(24px)';
+    el.style.transition = 'opacity 400ms cubic-bezier(0.22, 1, 0.36, 1), transform 400ms cubic-bezier(0.22, 1, 0.36, 1)';
+    el.style.willChange = 'opacity, transform';
+    revealObserver.observe(el);
+  });
+});
+</script>
+</script>
 <script type="module" src="/assets/assets/layout/layout.js"></script>
 <script type="module">
 // Zoom-in transition using design-taste-frontend motion tokens (--m-ease-enter) + dotted-globe effect
@@ -530,7 +671,9 @@ import fx from '/assets/assets/effects/fx.js';
     document.querySelectorAll('[data-globe-transition]').forEach(el => el.remove());
     const mainEl = document.querySelector('main');
     const navEl = document.querySelector('header.nav');
-    for (const el of [mainEl, navEl]) {
+    const heroVideo = document.querySelector('.hero__video');
+    const heroText = document.querySelector('.hero-text');
+    for (const el of [mainEl, navEl, heroVideo, heroText]) {
       if (!el) continue;
       el.style.transition = '';
       el.style.transform = '';
@@ -564,118 +707,75 @@ import fx from '/assets/assets/effects/fx.js';
       return;
     }
 
-    const EASE_OUT_EXPO = 'cubic-bezier(0.16, 1, 0.3, 1)';
-    const EASE_IN_OUT = 'cubic-bezier(0.65, 0, 0.35, 1)';
-
-    // 1. Gently dolly the landing page forward & dissolve
-    const mainEl = document.querySelector('main');
+    const EASE_CINEMA = 'cubic-bezier(0.22, 1, 0.36, 1)';
+    const heroVideo = document.querySelector('.hero__video');
+    const heroText = document.querySelector('.hero-text');
     const navEl = document.querySelector('header.nav');
-    if (mainEl) {
-      mainEl.style.transition = `transform 680ms ${EASE_OUT_EXPO}, opacity 520ms ease, filter 620ms ease`;
-      mainEl.style.transformOrigin = 'center 42%';
-      mainEl.style.willChange = 'transform, opacity, filter';
+
+    // 1. Lift & dissolve hero typography cleanly while pushing the 3D ocean camera forward
+    if (heroText) {
+      heroText.style.transition = `transform 360ms ${EASE_CINEMA}, opacity 300ms ease`;
+      heroText.style.willChange = 'transform, opacity';
+    }
+    if (heroVideo) {
+      heroVideo.style.transition = `transform 640ms ${EASE_CINEMA}, filter 540ms ease`;
+      heroVideo.style.transformOrigin = '50% 56%';
+      heroVideo.style.willChange = 'transform, filter';
     }
     if (navEl) {
-      navEl.style.transition = 'opacity 420ms ease';
+      navEl.style.transition = 'opacity 360ms ease';
     }
 
-    // 2. Deep-space atmospheric backdrop matching /globe/ (#05080f)
-    const backdrop = document.createElement('div');
-    backdrop.setAttribute('data-globe-transition', '1');
-    backdrop.style.cssText = `
+    // 2. Seamless atmospheric twilight-to-space curtain matching /globe/ (#05080f)
+    const curtain = document.createElement('div');
+    curtain.setAttribute('data-globe-transition', '1');
+    curtain.style.cssText = `
       position: fixed;
       inset: 0;
-      background: radial-gradient(circle at 50% 50%, #101b33 0%, #070b14 55%, #05080f 100%);
-      opacity: 0;
-      z-index: 99997;
-      pointer-events: none;
-      transition: opacity 560ms ${EASE_OUT_EXPO};
-    `;
-
-    // 3. Soft cobalt orbital halo + dotted-globe zooming smoothly toward viewer
-    const stageSize = Math.min(window.innerWidth, window.innerHeight) * 0.78;
-    const halo = document.createElement('div');
-    halo.setAttribute('data-globe-transition', '1');
-    halo.style.cssText = `
-      position: fixed;
-      left: 50%;
-      top: 50%;
-      width: ${stageSize * 1.18}px;
-      height: ${stageSize * 1.18}px;
-      margin-left: ${-(stageSize * 1.18) / 2}px;
-      margin-top: ${-(stageSize * 1.18) / 2}px;
-      border-radius: 50%;
-      border: 1px solid rgba(37, 72, 245, 0.35);
-      box-shadow: 0 0 80px rgba(37, 72, 245, 0.25), inset 0 0 60px rgba(90, 185, 252, 0.14);
+      background: radial-gradient(ellipse 85% 75% at 50% 48%, rgba(16, 30, 58, 0.58) 0%, #060a14 58%, #05080f 100%);
       opacity: 0;
       z-index: 99998;
       pointer-events: none;
-      transform: scale(0.32);
-      will-change: transform, opacity;
-      transition: transform 740ms ${EASE_IN_OUT}, opacity 380ms ease;
+      transition: opacity 480ms ${EASE_CINEMA};
     `;
 
-    const globeStage = document.createElement('div');
-    globeStage.setAttribute('data-globe-transition', '1');
-    globeStage.style.cssText = `
+    const deepVeil = document.createElement('div');
+    deepVeil.setAttribute('data-globe-transition', '1');
+    deepVeil.style.cssText = `
       position: fixed;
-      left: 50%;
-      top: 50%;
-      width: ${stageSize}px;
-      height: ${stageSize}px;
-      margin-left: ${-stageSize / 2}px;
-      margin-top: ${-stageSize / 2}px;
+      inset: 0;
+      background: #05080f;
+      opacity: 0;
       z-index: 99999;
       pointer-events: none;
-      border-radius: 50%;
-      overflow: hidden;
-      opacity: 0;
-      transform: scale(0.34);
-      will-change: transform, opacity;
-      transition: transform 760ms ${EASE_IN_OUT}, opacity 340ms ease;
+      transition: opacity 260ms ease;
     `;
 
-    try {
-      activeMounted = fx.mount(globeStage, 'dotted-globe', {
-        palette: { bg: '#05080f', surface: '#101828', ink: '#e9edf3', accent: '#3b66ff' },
-        params: { speed: 1.8, size: 1.0, spacing: 6, glow: 0.65, tilt: 16, calm: 0.2 }
-      });
-    } catch (_) {
-      activeMounted = null;
-      globeStage.innerHTML = `<svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="#3b66ff" stroke-width="0.5" style="display:block;"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2.5 9h19M2.5 15h19M12 2v20"/></svg>`;
+    document.body.appendChild(curtain);
+    document.body.appendChild(deepVeil);
+
+    // Force layout, then execute smooth synchronized camera dolly + atmospheric dissolve
+    curtain.offsetHeight;
+    if (heroText) {
+      heroText.style.opacity = '0';
+      heroText.style.transform = 'translateY(-14px) scale(0.985)';
     }
-
-    document.body.appendChild(backdrop);
-    document.body.appendChild(halo);
-    document.body.appendChild(globeStage);
-
-    // Force layout, then launch synchronized camera-zoom motion
-    backdrop.offsetHeight;
-    if (mainEl) {
-      mainEl.style.transform = 'scale(1.06)';
-      mainEl.style.opacity = '0';
-      mainEl.style.filter = 'blur(6px)';
+    if (heroVideo) {
+      heroVideo.style.transform = 'scale(1.18)';
+      heroVideo.style.filter = 'brightness(0.42) blur(4px)';
     }
-    if (navEl) navEl.style.opacity = '0.25';
-
-    backdrop.style.opacity = '1';
-    halo.style.opacity = '0.85';
-    halo.style.transform = 'scale(1.85)';
-    globeStage.style.opacity = '0.96';
-    globeStage.style.transform = 'scale(1.55)';
+    if (navEl) {
+      navEl.style.opacity = '0';
+    }
+    curtain.style.opacity = '1';
 
     pendingTimers.push(setTimeout(() => {
-      halo.style.opacity = '0';
-      globeStage.style.opacity = '0';
-    }, 520));
+      deepVeil.style.opacity = '1';
+    }, 300));
 
     pendingTimers.push(setTimeout(() => {
-      if (activeMounted && typeof activeMounted.destroy === 'function') {
-        try { activeMounted.destroy(); } catch (_) {}
-      }
-      activeMounted = null;
       window.location.href = targetUrl;
-    }, 740));
+    }, 560));
   }
 
   document.querySelectorAll('[data-explore-globe]').forEach(btn => {
