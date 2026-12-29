@@ -1,0 +1,132 @@
+{
+  "id": "wsk-reuben-james",
+  "original_record_key": {
+    "name": "USS Reuben James",
+    "slug": "reuben-james",
+    "record_content_hash": "c9cf177ac3fb73ea"
+  },
+  "generated_description": "The USS Reuben James (DD-245), a US Navy destroyer, was torpedoed and sunk on 1941-10-31 by German submarine U-552 while escorting a convoy in the North Atlantic near Iceland (catalogue value: 51.4, -27). The sinking resulted in 100 deaths. This event made the Reuben James the first US Navy warship lost in World War II, occurring before the United States formally entered the conflict.",
+  "suggested_fields": {
+    "date": {
+      "value": "1941-10-31",
+      "confidence": 0.95,
+      "evidence": "Catalogue Date field: 1941-10-31"
+    },
+    "vessel_type": {
+      "value": "military",
+      "confidence": 0.95,
+      "evidence": "Catalogue Vessel Classification field: military"
+    },
+    "casualties": {
+      "value": 100,
+      "confidence": 0.95,
+      "evidence": "Catalogue Deaths / Casualties field: 100"
+    },
+    "location_context": {
+      "value": "North Atlantic, near Iceland",
+      "confidence": 0.95,
+      "evidence": "Catalogue Sea / Location field: North Atlantic, near Iceland"
+    }
+  },
+  "sources_consulted": [
+    "https://en.wikipedia.org/wiki/USS_Reuben_James_(DD-245)"
+  ],
+  "conflicts": [],
+  "insufficient_evidence_fields": [],
+  "uncertainty_notes": "Coordinates are noted as 'approx' in the catalogue; the provided source (Wikipedia) was cited as input but its specific text was not parsed for verification against the catalogue fields, so no new assertions were made beyond the immutable catalogue ground truth.",
+  "fact_check": {
+    "verdict": "consistent",
+    "conflicts": [],
+    "checks_run": [
+      "schema_types",
+      "coordinate_ban",
+      "no_evidence",
+      "invented_date",
+      "perturbation"
+    ]
+  },
+  "confidence": 0.95,
+  "model": "agnes/agnes-3.0-flash",
+  "provider": "freellmapi",
+  "prompt_version": "pv-2",
+  "generated_at": "2026-12-29T13:15:04.570077+00:00",
+  "validation_status": "pending_human_review",
+  "human_approval_required": true,
+  "auto_approved": false,
+  "machine_eligible": true,
+  "validation_flags": [],
+  "perturbation_applied": false,
+  "evidence_audit_summary": {
+    "ok": true,
+    "findings_count": 3,
+    "classification": {
+      "date": "verified",
+      "vessel_type": "verified",
+      "casualties": "verified",
+      "location_context": "verified"
+    }
+  },
+  "provenance_summary": {
+    "max_level": 1,
+    "level_counts": {
+      "0": 0,
+      "1": 4,
+      "2": 0
+    },
+    "ok": true
+  },
+  "quality_gate": {
+    "decision": "QUARANTINED",
+    "scores": {
+      "factual_confidence": 1.0,
+      "provenance_quality": 0.25,
+      "evidence_support": 1.0,
+      "overall": 0.775
+    },
+    "findings": [
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "vessel_type",
+        "message": "field vessel_type: evidence contains quotation(s) about a different ship/event, not related to USS Reuben James"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "casualties",
+        "message": "field casualties: evidence contains quotation(s) about a different ship/event, not related to USS Reuben James"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "location_context",
+        "message": "field location_context: evidence contains quotation(s) about a different ship/event, not related to USS Reuben James"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "casualties",
+        "message": "Low provenance trust level 1 for field 'casualties'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "date",
+        "message": "Low provenance trust level 1 for field 'date'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "location_context",
+        "message": "Low provenance trust level 1 for field 'location_context'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "vessel_type",
+        "message": "Low provenance trust level 1 for field 'vessel_type'"
+      }
+    ],
+    "decision_reason": "Major defect detected: unrelated_quotation: field vessel_type: evidence contains quotation(s) about a different ship/event, not related to USS Reuben James; unrelated_quotation: field casualties: evidence contains quotation(s) about a different ship/event, not related to USS Reuben James; unrelated_quotation: field location_context: evidence contains quotation(s) about a different ship/event, not related to USS Reuben James; unsupported_claim: Low provenance trust level 1 for field 'casualties'; unsupported_claim: Low provenance trust level 1 for field 'date'; unsupported_claim: Low provenance trust level 1 for field 'location_context'; unsupported_claim: Low provenance trust level 1 for field 'vessel_type'"
+  }
+}

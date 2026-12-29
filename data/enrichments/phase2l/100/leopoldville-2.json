@@ -1,0 +1,140 @@
+{
+  "id": "wsk-leopoldville-2",
+  "original_record_key": {
+    "name": "SS L\u00e9opoldville",
+    "slug": "leopoldville-2",
+    "record_content_hash": "5f51f64d98550683"
+  },
+  "generated_description": "SS L\u00e9opoldville was a troopship (military classification). The catalogue record notes the incident as 'Torpedoed' in the English Channel, with an approximate location at catalogue values: 50.42, -0.95. The date of loss is recorded as 1944-12-24. Casualty figures are not provided in the input record.",
+  "suggested_fields": {
+    "date": {
+      "value": "1944-12-24",
+      "confidence": 0.95,
+      "evidence": "Catalogue record date field"
+    },
+    "vessel_type": {
+      "value": "Troopship",
+      "confidence": 0.9,
+      "evidence": "Catalogue description states 'was a troopship' and Vessel Classification is 'military'"
+    },
+    "casualties": {
+      "value": "UNKNOWN",
+      "confidence": 0.0,
+      "evidence": "Catalogue record explicitly states 'Unknown' for Deaths / Casualties"
+    },
+    "location_context": {
+      "value": "English Channel",
+      "confidence": 0.85,
+      "evidence": "Catalogue record lists Sea / Location as 'Torpedoed, English Channel'"
+    }
+  },
+  "sources_consulted": [],
+  "conflicts": [],
+  "insufficient_evidence_fields": [
+    "casualties"
+  ],
+  "uncertainty_notes": "No external sources were provided in the input record. All proposed fields are derived exclusively from the catalogue record's own data. The casualty field is marked UNKNOWN because the catalogue explicitly lists it as unknown. The vessel type is inferred from the descriptive text and classification; if 'troopship' is a functional description rather than a formal vessel class, this may require review, but it is directly supported by the input text. No coordinates are repeated as new data, only echoed with attribution in the description.",
+  "fact_check": {
+    "verdict": "insufficient",
+    "conflicts": [],
+    "checks_run": [
+      "schema_types",
+      "coordinate_ban",
+      "no_evidence",
+      "invented_date",
+      "perturbation"
+    ]
+  },
+  "confidence": 0.0,
+  "model": "agnes/agnes-3.0-flash",
+  "provider": "freellmapi",
+  "prompt_version": "pv-2",
+  "generated_at": "2026-12-29T13:09:30.690191+00:00",
+  "validation_status": "pending_human_review",
+  "human_approval_required": true,
+  "auto_approved": false,
+  "machine_eligible": false,
+  "validation_flags": [
+    "coordinate_echo_in_text"
+  ],
+  "perturbation_applied": false,
+  "evidence_audit_summary": {
+    "ok": true,
+    "findings_count": 3,
+    "classification": {
+      "date": "verified",
+      "vessel_type": "verified",
+      "casualties": "verified",
+      "location_context": "verified"
+    }
+  },
+  "provenance_summary": {
+    "max_level": 1,
+    "level_counts": {
+      "0": 0,
+      "1": 4,
+      "2": 0
+    },
+    "ok": true
+  },
+  "quality_gate": {
+    "decision": "REJECTED",
+    "scores": {
+      "factual_confidence": 0.1,
+      "provenance_quality": 0.25,
+      "evidence_support": 1.0,
+      "overall": 0.415
+    },
+    "findings": [
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "vessel_type",
+        "message": "field vessel_type: evidence contains quotation(s) about a different ship/event, not related to SS L\u00e9opoldville"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "casualties",
+        "message": "field casualties: evidence contains quotation(s) about a different ship/event, not related to SS L\u00e9opoldville"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "location_context",
+        "message": "field location_context: evidence contains quotation(s) about a different ship/event, not related to SS L\u00e9opoldville"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "casualties",
+        "message": "Low provenance trust level 1 for field 'casualties'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "date",
+        "message": "Low provenance trust level 1 for field 'date'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "location_context",
+        "message": "Low provenance trust level 1 for field 'location_context'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "vessel_type",
+        "message": "Low provenance trust level 1 for field 'vessel_type'"
+      },
+      {
+        "severity": "critical",
+        "code": "validation_error",
+        "field": null,
+        "message": "unsupported_assertion"
+      }
+    ],
+    "decision_reason": "Critical defect detected: validation_error: unsupported_assertion"
+  }
+}

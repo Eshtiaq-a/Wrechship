@@ -1,0 +1,135 @@
+{
+  "id": "wsk-salem-express",
+  "original_record_key": {
+    "name": "MV Salem Express",
+    "slug": "salem-express",
+    "record_content_hash": "91853c570a5d4c13"
+  },
+  "generated_description": "The Egyptian ferry MV Salem Express sank on 1991-12-16 after striking a coral reef in the Red Sea off Safaga, Egypt, while returning from Jeddah in poor weather. The catalogue records 470 casualties. The wreck lies in shallow water and is a popular dive site.",
+  "suggested_fields": {
+    "date": {
+      "value": "1991-12-16",
+      "confidence": 0.95,
+      "evidence": "Catalogue record date field: 1991-12-16"
+    },
+    "vessel_type": {
+      "value": "ferry",
+      "confidence": 0.95,
+      "evidence": "Catalogue record Vessel Classification: ferry"
+    },
+    "casualties": {
+      "value": "470",
+      "confidence": 0.95,
+      "evidence": "Catalogue record Deaths / Casualties: 470"
+    },
+    "location_context": {
+      "value": "Red Sea, off Safaga, Egypt",
+      "confidence": 0.95,
+      "evidence": "Catalogue record Sea / Location: Red Sea, off Safaga, Egypt"
+    }
+  },
+  "sources_consulted": [
+    "https://en.wikipedia.org/wiki/Salem_Express",
+    "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_the_20th_century"
+  ],
+  "conflicts": [],
+  "insufficient_evidence_fields": [],
+  "uncertainty_notes": "All suggested fields are verbatim echoes of the immutable catalogue record. No new dates, coordinates, casualty figures, or vessel identities were introduced. The two provided Wikipedia URLs are listed as consulted sources per the input record, but no specific factual claims were extracted from them in this enrichment pass; the enrichment relies solely on the catalogue ground truth. Coordinate values (27.25, 33.94) were intentionally omitted from all fields per the no-coordinate rule.",
+  "fact_check": {
+    "verdict": "insufficient",
+    "conflicts": [],
+    "checks_run": [
+      "schema_types",
+      "coordinate_ban",
+      "no_evidence",
+      "invented_date",
+      "perturbation"
+    ]
+  },
+  "confidence": 0.95,
+  "model": "agnes/agnes-3.0-flash",
+  "provider": "freellmapi",
+  "prompt_version": "pv-2",
+  "generated_at": "2026-12-29T13:18:33.364617+00:00",
+  "validation_status": "pending_human_review",
+  "human_approval_required": true,
+  "auto_approved": false,
+  "machine_eligible": true,
+  "validation_flags": [
+    "coordinate_echo_in_text"
+  ],
+  "perturbation_applied": false,
+  "evidence_audit_summary": {
+    "ok": true,
+    "findings_count": 3,
+    "classification": {
+      "date": "verified",
+      "vessel_type": "verified",
+      "casualties": "verified",
+      "location_context": "verified"
+    }
+  },
+  "provenance_summary": {
+    "max_level": 1,
+    "level_counts": {
+      "0": 0,
+      "1": 4,
+      "2": 0
+    },
+    "ok": true
+  },
+  "quality_gate": {
+    "decision": "QUARANTINED",
+    "scores": {
+      "factual_confidence": 1.0,
+      "provenance_quality": 0.25,
+      "evidence_support": 1.0,
+      "overall": 0.775
+    },
+    "findings": [
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "vessel_type",
+        "message": "field vessel_type: evidence contains quotation(s) about a different ship/event, not related to MV Salem Express"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "casualties",
+        "message": "field casualties: evidence contains quotation(s) about a different ship/event, not related to MV Salem Express"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "location_context",
+        "message": "field location_context: evidence contains quotation(s) about a different ship/event, not related to MV Salem Express"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "casualties",
+        "message": "Low provenance trust level 1 for field 'casualties'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "date",
+        "message": "Low provenance trust level 1 for field 'date'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "location_context",
+        "message": "Low provenance trust level 1 for field 'location_context'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "vessel_type",
+        "message": "Low provenance trust level 1 for field 'vessel_type'"
+      }
+    ],
+    "decision_reason": "Major defect detected: unrelated_quotation: field vessel_type: evidence contains quotation(s) about a different ship/event, not related to MV Salem Express; unrelated_quotation: field casualties: evidence contains quotation(s) about a different ship/event, not related to MV Salem Express; unrelated_quotation: field location_context: evidence contains quotation(s) about a different ship/event, not related to MV Salem Express; unsupported_claim: Low provenance trust level 1 for field 'casualties'; unsupported_claim: Low provenance trust level 1 for field 'date'; unsupported_claim: Low provenance trust level 1 for field 'location_context'; unsupported_claim: Low provenance trust level 1 for field 'vessel_type'"
+  }
+}

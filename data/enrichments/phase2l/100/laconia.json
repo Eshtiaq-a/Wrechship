@@ -1,0 +1,148 @@
+{
+  "id": "wsk-laconia",
+  "original_record_key": {
+    "name": "RMS Laconia",
+    "slug": "laconia",
+    "record_content_hash": "aab58a4d284c1caf"
+  },
+  "generated_description": "RMS Laconia was an armed passenger liner (catalogue class: ferry) that was torpedoed off West Africa on 1942-09-12. The record specifies an approximate location (lat -5.08, lon -11.63) and lists casualties as unknown.",
+  "suggested_fields": {
+    "date": {
+      "value": "1942-09-12",
+      "confidence": 1.0,
+      "evidence": "Catalogue field 'Date' states 1942-09-12."
+    },
+    "vessel_type": {
+      "value": "armed passenger liner",
+      "confidence": 0.9,
+      "evidence": "Catalogue 'Description' states 'armed passenger liner', but 'Vessel Classification' field is 'ferry'. Discrepancy noted."
+    },
+    "casualties": {
+      "value": "UNKNOWN",
+      "confidence": 1.0,
+      "evidence": "Catalogue field 'Deaths / Casualties' is explicitly marked as 'Unknown'. No external sources provided to fill this gap."
+    },
+    "location_context": {
+      "value": "Torpedoed, off West Africa",
+      "confidence": 1.0,
+      "evidence": "Catalogue field 'Sea / Location' states 'Torpedoed, off West Africa'."
+    }
+  },
+  "sources_consulted": [],
+  "conflicts": [
+    {
+      "field": "vessel_type",
+      "observed": "ferry",
+      "expected": "armed passenger liner",
+      "reasoning": "The Catalogue 'Vessel Classification' field records the vessel as a 'ferry', while the 'Catalogue Description' field describes it as an 'armed passenger liner'. Without provided external sources, the classification discrepancy cannot be resolved. The suggested value uses the descriptive text as it is more specific, but the conflict is flagged for human review."
+    }
+  ],
+  "insufficient_evidence_fields": [
+    "casualties"
+  ],
+  "uncertainty_notes": "No external sources were provided in the input. All fields rely strictly on the catalogue record. The vessel classification has an internal inconsistency ('ferry' vs 'armed passenger liner'). Casualty figures are unknown and cannot be inferred from the provided data.",
+  "fact_check": {
+    "verdict": "conflict",
+    "conflicts": [
+      {
+        "field": "vessel_type",
+        "observed": "ferry",
+        "expected": "armed passenger liner",
+        "reasoning": "The Catalogue 'Vessel Classification' field records the vessel as a 'ferry', while the 'Catalogue Description' field describes it as an 'armed passenger liner'. Without provided external sources, the classification discrepancy cannot be resolved. The suggested value uses the descriptive text as it is more specific, but the conflict is flagged for human review."
+      }
+    ],
+    "checks_run": [
+      "schema_types",
+      "coordinate_ban",
+      "no_evidence",
+      "invented_date",
+      "perturbation"
+    ]
+  },
+  "confidence": 0.975,
+  "model": "agnes/agnes-3.0-flash",
+  "provider": "freellmapi",
+  "prompt_version": "pv-2",
+  "generated_at": "2026-12-29T13:06:53.992715+00:00",
+  "validation_status": "pending_human_review",
+  "human_approval_required": true,
+  "auto_approved": false,
+  "machine_eligible": true,
+  "validation_flags": [
+    "coordinate_echo_in_text"
+  ],
+  "perturbation_applied": false,
+  "evidence_audit_summary": {
+    "ok": true,
+    "findings_count": 3,
+    "classification": {
+      "date": "verified",
+      "vessel_type": "verified",
+      "casualties": "verified",
+      "location_context": "verified"
+    }
+  },
+  "provenance_summary": {
+    "max_level": 1,
+    "level_counts": {
+      "0": 0,
+      "1": 4,
+      "2": 0
+    },
+    "ok": true
+  },
+  "quality_gate": {
+    "decision": "QUARANTINED",
+    "scores": {
+      "factual_confidence": 1.0,
+      "provenance_quality": 0.25,
+      "evidence_support": 1.0,
+      "overall": 0.775
+    },
+    "findings": [
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "vessel_type",
+        "message": "field vessel_type: evidence contains quotation(s) about a different ship/event, not related to RMS Laconia"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "casualties",
+        "message": "field casualties: evidence contains quotation(s) about a different ship/event, not related to RMS Laconia"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "location_context",
+        "message": "field location_context: evidence contains quotation(s) about a different ship/event, not related to RMS Laconia"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "casualties",
+        "message": "Low provenance trust level 1 for field 'casualties'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "date",
+        "message": "Low provenance trust level 1 for field 'date'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "location_context",
+        "message": "Low provenance trust level 1 for field 'location_context'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "vessel_type",
+        "message": "Low provenance trust level 1 for field 'vessel_type'"
+      }
+    ],
+    "decision_reason": "Major defect detected: unrelated_quotation: field vessel_type: evidence contains quotation(s) about a different ship/event, not related to RMS Laconia; unrelated_quotation: field casualties: evidence contains quotation(s) about a different ship/event, not related to RMS Laconia; unrelated_quotation: field location_context: evidence contains quotation(s) about a different ship/event, not related to RMS Laconia; unsupported_claim: Low provenance trust level 1 for field 'casualties'; unsupported_claim: Low provenance trust level 1 for field 'date'; unsupported_claim: Low provenance trust level 1 for field 'location_context'; unsupported_claim: Low provenance trust level 1 for field 'vessel_type'"
+  }
+}

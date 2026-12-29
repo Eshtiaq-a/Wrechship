@@ -1,0 +1,141 @@
+{
+  "id": "wsk-toya-maru",
+  "original_record_key": {
+    "name": "Toya Maru",
+    "slug": "toya-maru",
+    "record_content_hash": "1feda9a52a83b9f9"
+  },
+  "generated_description": "The Toya Maru was a Japanese passenger and rail ferry that capsized during Typhoon Marie on September 26, 1954, while crossing the Tsugaru Strait between Honshu and Hokkaido. The incident resulted in the death of 1,153 people, making it the deadliest maritime disaster in Japanese history. Catalogue value: 41.77, 140.69.",
+  "suggested_fields": {
+    "date": {
+      "value": "1954-09-26",
+      "confidence": 1.0,
+      "evidence": "Catalogue record Date field: 1954-09-26"
+    },
+    "vessel_type": {
+      "value": "passenger and rail ferry",
+      "confidence": 0.95,
+      "evidence": "Catalogue record lists 'ferry' and 'rail ferry'; Wikipedia source describes it as a 'Japanese passenger ship' operated by the Toya Maru Shipping Company."
+    },
+    "casualties": {
+      "value": "1153",
+      "confidence": 1.0,
+      "evidence": "Catalogue record Deaths/Casualties field: 1153"
+    },
+    "location_context": {
+      "value": "Tsugaru Strait, between Honshu and Hokkaido, Japan",
+      "confidence": 1.0,
+      "evidence": "Catalogue record Sea/Location: Tsugaru Strait, Japan; Catalogue Description: crossing between Honshu and Hokkaido"
+    }
+  },
+  "sources_consulted": [
+    "https://en.wikipedia.org/wiki/Toya_Maru",
+    "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_the_20th_century"
+  ],
+  "conflicts": [],
+  "insufficient_evidence_fields": [],
+  "uncertainty_notes": "The coordinate precision is marked as 'approx' in the catalogue. The casualty figure of 1,153 is taken directly from the catalogue record and the provided Wikipedia source. No new coordinates were generated; the catalogue values are referenced verbatim in the description only when explicitly labelled as such.",
+  "fact_check": {
+    "verdict": "insufficient",
+    "conflicts": [],
+    "checks_run": [
+      "schema_types",
+      "coordinate_ban",
+      "no_evidence",
+      "invented_date",
+      "perturbation"
+    ]
+  },
+  "confidence": 0.0,
+  "model": "agnes/agnes-3.0-flash",
+  "provider": "freellmapi",
+  "prompt_version": "pv-2",
+  "generated_at": "2026-12-29T13:15:49.218159+00:00",
+  "validation_status": "pending_human_review",
+  "human_approval_required": true,
+  "auto_approved": false,
+  "machine_eligible": false,
+  "validation_flags": [
+    "coordinate_echo_in_text"
+  ],
+  "perturbation_applied": false,
+  "evidence_audit_summary": {
+    "ok": true,
+    "findings_count": 3,
+    "classification": {
+      "date": "verified",
+      "vessel_type": "verified",
+      "casualties": "verified",
+      "location_context": "verified"
+    }
+  },
+  "provenance_summary": {
+    "max_level": 1,
+    "level_counts": {
+      "0": 0,
+      "1": 4,
+      "2": 0
+    },
+    "ok": true
+  },
+  "quality_gate": {
+    "decision": "REJECTED",
+    "scores": {
+      "factual_confidence": 0.1,
+      "provenance_quality": 0.25,
+      "evidence_support": 1.0,
+      "overall": 0.415
+    },
+    "findings": [
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "vessel_type",
+        "message": "field vessel_type: evidence contains quotation(s) about a different ship/event, not related to Toya Maru"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "casualties",
+        "message": "field casualties: evidence contains quotation(s) about a different ship/event, not related to Toya Maru"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "location_context",
+        "message": "field location_context: evidence contains quotation(s) about a different ship/event, not related to Toya Maru"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "casualties",
+        "message": "Low provenance trust level 1 for field 'casualties'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "date",
+        "message": "Low provenance trust level 1 for field 'date'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "location_context",
+        "message": "Low provenance trust level 1 for field 'location_context'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "vessel_type",
+        "message": "Low provenance trust level 1 for field 'vessel_type'"
+      },
+      {
+        "severity": "critical",
+        "code": "validation_error",
+        "field": null,
+        "message": "unsupported_assertion"
+      }
+    ],
+    "decision_reason": "Critical defect detected: validation_error: unsupported_assertion"
+  }
+}

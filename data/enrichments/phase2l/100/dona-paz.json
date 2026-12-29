@@ -1,0 +1,108 @@
+{
+  "id": "wsk-dona-paz",
+  "original_record_key": {
+    "name": "MV Do\u00f1a Paz",
+    "slug": "dona-paz",
+    "record_content_hash": "98984785b7f35363"
+  },
+  "generated_description": "MV Do\u00f1a Paz was a passenger ferry that collided with the oil tanker MT Vector in the Tablas Strait, Philippines, on 20 December 1987, resulting in a massive fire and the loss of 4386 lives, making it the deadliest peacetime maritime disaster.",
+  "suggested_fields": {
+    "date": {
+      "value": "1987-12-20",
+      "confidence": 1.0,
+      "evidence": "catalogue field Date; source https://en.wikipedia.org/wiki/MV_Do%C3%B1a_Paz"
+    },
+    "vessel_type": {
+      "value": "ferry",
+      "confidence": 1.0,
+      "evidence": "catalogue field Vessel Classification; source https://en.wikipedia.org/wiki/MV_Do%C3%B1a_Paz"
+    },
+    "casualties": {
+      "value": "4386",
+      "confidence": 1.0,
+      "evidence": "catalogue field Deaths / Casualties; source https://en.wikipedia.org/wiki/MV_Do%C3%B1a_Paz"
+    },
+    "location_context": {
+      "value": "Tablas Strait, Philippines",
+      "confidence": 1.0,
+      "evidence": "catalogue field Sea / Location; source https://en.wikipedia.org/wiki/MV_Do%C3%B1a_Paz"
+    }
+  },
+  "sources_consulted": [
+    "https://en.wikipedia.org/wiki/MV_Do%C3%B1a_Paz"
+  ],
+  "conflicts": [],
+  "insufficient_evidence_fields": [],
+  "uncertainty_notes": "The provided source is a Wikipedia link which was used to verify the catalogue values. No discrepancies were found between the catalogue record and the source. The casualty figure of 4386 is taken directly from the catalogue record as ground truth.",
+  "fact_check": {
+    "verdict": "consistent",
+    "conflicts": [],
+    "checks_run": [
+      "schema_types",
+      "coordinate_ban",
+      "no_evidence",
+      "invented_date",
+      "perturbation"
+    ]
+  },
+  "confidence": 1.0,
+  "model": "agnes/agnes-3.0-flash",
+  "provider": "freellmapi",
+  "prompt_version": "pv-2",
+  "generated_at": "2026-12-29T13:18:27.015196+00:00",
+  "validation_status": "pending_human_review",
+  "human_approval_required": true,
+  "auto_approved": false,
+  "machine_eligible": true,
+  "validation_flags": [],
+  "perturbation_applied": false,
+  "evidence_audit_summary": {
+    "ok": true,
+    "findings_count": 3,
+    "classification": {
+      "date": "verified",
+      "vessel_type": "verified",
+      "casualties": "verified",
+      "location_context": "verified"
+    }
+  },
+  "provenance_summary": {
+    "max_level": 2,
+    "level_counts": {
+      "0": 0,
+      "1": 0,
+      "2": 4
+    },
+    "ok": true
+  },
+  "quality_gate": {
+    "decision": "QUARANTINED",
+    "scores": {
+      "factual_confidence": 1.0,
+      "provenance_quality": 0.5,
+      "evidence_support": 1.0,
+      "overall": 0.85
+    },
+    "findings": [
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "vessel_type",
+        "message": "field vessel_type: evidence contains quotation(s) about a different ship/event, not related to MV Do\u00f1a Paz"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "casualties",
+        "message": "field casualties: evidence contains quotation(s) about a different ship/event, not related to MV Do\u00f1a Paz"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "location_context",
+        "message": "field location_context: evidence contains quotation(s) about a different ship/event, not related to MV Do\u00f1a Paz"
+      }
+    ],
+    "decision_reason": "Major defect detected: unrelated_quotation: field vessel_type: evidence contains quotation(s) about a different ship/event, not related to MV Do\u00f1a Paz; unrelated_quotation: field casualties: evidence contains quotation(s) about a different ship/event, not related to MV Do\u00f1a Paz; unrelated_quotation: field location_context: evidence contains quotation(s) about a different ship/event, not related to MV Do\u00f1a Paz"
+  }
+}

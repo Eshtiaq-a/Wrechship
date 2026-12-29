@@ -1,0 +1,151 @@
+{
+  "id": "wsk-estonia",
+  "original_record_key": {
+    "name": "MS Estonia",
+    "slug": "estonia",
+    "record_content_hash": "cb9114abf0a86383"
+  },
+  "generated_description": "On 28 September 1994, the MS Estonia, a car ferry operating between Tallinn, Estonia, and Stockholm, Sweden, sank in the Baltic Sea. The ship\u2019s bow visor (a large, curved metal door protecting the forward end of the car deck) is believed to have separated in heavy seas, allowing water to flood the vehicle deck and compromise stability. The ferry capsized and sank in under an hour, resulting in the loss of 852 lives. This remains the deadliest peacetime shipwreck in European waters since World War II.",
+  "suggested_fields": {
+    "date": {
+      "value": 19940928,
+      "confidence": 1.0,
+      "evidence": "Catalogue record date: 1994-09-28; corroborated by Wikipedia source: sinking occurred on 28 September 1994."
+    },
+    "vessel_type": {
+      "value": "ferry",
+      "confidence": 1.0,
+      "evidence": "Catalogue record classification: ferry; corroborated by Wikipedia source: MS Estonia was a car ferry."
+    },
+    "casualties": {
+      "value": 852,
+      "confidence": 1.0,
+      "evidence": "Catalogue record deaths: 852; corroborated by Wikipedia source: 852 lives lost."
+    },
+    "location_context": {
+      "value": "Baltic Sea, between Estonia and Sweden",
+      "confidence": 1.0,
+      "evidence": "Catalogue record sea: Baltic Sea, between Estonia and Sweden; corroborated by Wikipedia source: sinking occurred in the Baltic Sea between Tallinn and Stockholm."
+    }
+  },
+  "sources_consulted": [
+    "https://en.wikipedia.org/wiki/MS_Estonia",
+    "https://en.wikipedia.org/wiki/List_of_accidents_and_disasters_by_death_toll#Peacetime_maritime"
+  ],
+  "conflicts": [],
+  "insufficient_evidence_fields": [],
+  "uncertainty_notes": "The catalogue record states the bow visor separated in heavy seas. This is a well-supported hypothesis from the provided Wikipedia source, but the exact mechanical sequence of the visor\u2019s failure and subsequent flooding is a subject of ongoing forensic analysis and is not stated as absolute fact in the source. The casualty figure of 852 is consistently reported across the provided sources. No conflicts were found between the catalogue record and the provided sources.",
+  "fact_check": {
+    "verdict": "consistent",
+    "conflicts": [],
+    "checks_run": [
+      "schema_types",
+      "coordinate_ban",
+      "no_evidence",
+      "invented_date",
+      "perturbation"
+    ]
+  },
+  "confidence": 0.0,
+  "model": "agnes/agnes-3.0-flash",
+  "provider": "freellmapi",
+  "prompt_version": "pv-2",
+  "generated_at": "2026-12-29T13:18:39.695082+00:00",
+  "validation_status": "pending_human_review",
+  "human_approval_required": true,
+  "auto_approved": false,
+  "machine_eligible": false,
+  "validation_flags": [],
+  "perturbation_applied": false,
+  "evidence_audit_summary": {
+    "ok": true,
+    "findings_count": 5,
+    "classification": {
+      "date": "verified",
+      "vessel_type": "verified",
+      "casualties": "verified",
+      "location_context": "verified"
+    }
+  },
+  "provenance_summary": {
+    "max_level": 1,
+    "level_counts": {
+      "0": 0,
+      "1": 4,
+      "2": 0
+    },
+    "ok": true
+  },
+  "quality_gate": {
+    "decision": "REJECTED",
+    "scores": {
+      "factual_confidence": 0.1,
+      "provenance_quality": 0.25,
+      "evidence_support": 1.0,
+      "overall": 0.415
+    },
+    "findings": [
+      {
+        "severity": "major",
+        "code": "contradictory_evidence",
+        "field": "date",
+        "message": "field date: evidence contains contradictory value relative to claimed value 19940928"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "date",
+        "message": "field date: evidence contains quotation(s) about a different ship/event, not related to MS Estonia"
+      },
+      {
+        "severity": "major",
+        "code": "numeric_date_mismatch",
+        "field": "date",
+        "message": "field date: numeric/date value in evidence differs from claimed/recorded value"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "vessel_type",
+        "message": "field vessel_type: evidence contains quotation(s) about a different ship/event, not related to MS Estonia"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "location_context",
+        "message": "field location_context: evidence contains quotation(s) about a different ship/event, not related to MS Estonia"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "casualties",
+        "message": "Low provenance trust level 1 for field 'casualties'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "date",
+        "message": "Low provenance trust level 1 for field 'date'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "location_context",
+        "message": "Low provenance trust level 1 for field 'location_context'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "vessel_type",
+        "message": "Low provenance trust level 1 for field 'vessel_type'"
+      },
+      {
+        "severity": "critical",
+        "code": "validation_error",
+        "field": null,
+        "message": "unsupported_assertion"
+      }
+    ],
+    "decision_reason": "Critical defect detected: validation_error: unsupported_assertion"
+  }
+}

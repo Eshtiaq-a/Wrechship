@@ -1,0 +1,126 @@
+{
+  "id": "wsk-ocean-ranger",
+  "original_record_key": {
+    "name": "Ocean Ranger",
+    "slug": "ocean-ranger",
+    "record_content_hash": "88a7decb045342fe"
+  },
+  "generated_description": "Ocean Ranger was the world's largest semi-submersible oil drilling platform at the time of its loss. It capsized and sank in a severe winter storm on the Grand Banks off Newfoundland, Canada, on 15 February 1982, resulting in the deaths of all 84 workers aboard.",
+  "suggested_fields": {
+    "date": {
+      "value": "1982-02-15",
+      "confidence": 1.0,
+      "evidence": "Catalogue record date: 1982-02-15"
+    },
+    "vessel_type": {
+      "value": "semi-submersible oil drilling platform",
+      "confidence": 0.95,
+      "evidence": "Catalogue description: 'world's largest semi-submersible oil drilling platform'"
+    },
+    "casualties": {
+      "value": 84,
+      "confidence": 1.0,
+      "evidence": "Catalogue record deaths/casualties: 84; catalogue description: 'killing all 84 workers aboard'"
+    },
+    "location_context": {
+      "value": "Grand Banks, off Newfoundland, Canada",
+      "confidence": 1.0,
+      "evidence": "Catalogue record sea/location: 'Grand Banks, off Newfoundland, Canada'"
+    }
+  },
+  "sources_consulted": [
+    "https://en.wikipedia.org/wiki/Ocean_Ranger"
+  ],
+  "conflicts": [],
+  "insufficient_evidence_fields": [],
+  "uncertainty_notes": "Vessel classification in the catalogue is recorded as 'enviro', which likely refers to the environmental impact or type of pollution (oil spill) rather than the physical vessel type. The suggested 'vessel_type' field specifies 'semi-submersible oil drilling platform' based on the catalogue description and source, which is a physical description rather than the catalogue's environmental classification. No conflicts are flagged as the suggestion enriches rather than contradicts the catalogue's specific classification field, but the semantic difference between 'enviro' and the physical type is noted.",
+  "fact_check": {
+    "verdict": "consistent",
+    "conflicts": [],
+    "checks_run": [
+      "schema_types",
+      "coordinate_ban",
+      "no_evidence",
+      "invented_date",
+      "perturbation"
+    ]
+  },
+  "confidence": 0.0,
+  "model": "agnes/agnes-3.0-flash",
+  "provider": "freellmapi",
+  "prompt_version": "pv-2",
+  "generated_at": "2026-12-29T13:18:03.976607+00:00",
+  "validation_status": "pending_human_review",
+  "human_approval_required": true,
+  "auto_approved": false,
+  "machine_eligible": false,
+  "validation_flags": [],
+  "perturbation_applied": false,
+  "evidence_audit_summary": {
+    "ok": true,
+    "findings_count": 1,
+    "classification": {
+      "date": "verified",
+      "vessel_type": "verified",
+      "casualties": "verified",
+      "location_context": "verified"
+    }
+  },
+  "provenance_summary": {
+    "max_level": 1,
+    "level_counts": {
+      "0": 0,
+      "1": 4,
+      "2": 0
+    },
+    "ok": true
+  },
+  "quality_gate": {
+    "decision": "REJECTED",
+    "scores": {
+      "factual_confidence": 0.1,
+      "provenance_quality": 0.25,
+      "evidence_support": 1.0,
+      "overall": 0.415
+    },
+    "findings": [
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "location_context",
+        "message": "field location_context: evidence contains quotation(s) about a different ship/event, not related to Ocean Ranger"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "casualties",
+        "message": "Low provenance trust level 1 for field 'casualties'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "date",
+        "message": "Low provenance trust level 1 for field 'date'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "location_context",
+        "message": "Low provenance trust level 1 for field 'location_context'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "vessel_type",
+        "message": "Low provenance trust level 1 for field 'vessel_type'"
+      },
+      {
+        "severity": "critical",
+        "code": "validation_error",
+        "field": null,
+        "message": "unsupported_assertion"
+      }
+    ],
+    "decision_reason": "Critical defect detected: validation_error: unsupported_assertion"
+  }
+}

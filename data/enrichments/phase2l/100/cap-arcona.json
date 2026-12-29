@@ -1,0 +1,180 @@
+{
+  "id": "wsk-cap-arcona",
+  "original_record_key": {
+    "name": "Cap Arcona",
+    "slug": "cap-arcona",
+    "record_content_hash": "30e5faddca054fd3"
+  },
+  "generated_description": "On 3 May 1945, the German auxiliary hospital ship Cap Arcona, repurposed as a prisoner-of-war and internment camp vessel, was attacked by Royal Air Force Typhoon aircraft in international waters near the coast of Germany (catalogue coordinates: 54.065, 10.8408). The ship, carrying thousands of concentration camp inmates and POWs, sank, resulting in significant casualties. The provided source links to a broader list of maritime disasters in WWII but does not offer specific details beyond the catalogue record; therefore, this description relies solely on the catalogue data. The high casualty estimate (4800-7000) reflects the uncertainty in historical records regarding the exact number of prisoners on board.",
+  "suggested_fields": {
+    "date": {
+      "value": "3 May 1945",
+      "confidence": 1.0,
+      "evidence": "Catalogue field: Date = 3 May 1945"
+    },
+    "vessel_type": {
+      "value": "cargo",
+      "confidence": 0.9,
+      "evidence": "Catalogue field: Vessel Classification = cargo. Note: Catalogue description specifies it was a 'German prison ship', but classification field says 'cargo'. No source provided confirms it was originally a cargo ship or explicitly reclassified."
+    },
+    "casualties": {
+      "value": "4800-7000",
+      "confidence": 0.8,
+      "evidence": "Catalogue field: Deaths / Casualties = 4800-7000"
+    },
+    "location_context": {
+      "value": "international waters",
+      "confidence": 0.7,
+      "evidence": "Catalogue field: Sea / Location = international waters. Catalogue coordinates (54.065, 10.8408) are provided, but the text description says 'international waters'. This may be contradictory given the proximity to German coastline, but the source is not provided to verify jurisdiction. No coordinate output in this field per rules."
+    }
+  },
+  "sources_consulted": [
+    "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_World_War_II"
+  ],
+  "conflicts": [],
+  "insufficient_evidence_fields": [
+    "vessel_type",
+    "location_context"
+  ],
+  "uncertainty_notes": "The provided source is a general list and does not contain specific details to verify the vessel type, exact location jurisdiction, or casualty figures beyond what is in the catalogue. The catalogue classifies the vessel as 'cargo' but describes it as a 'prison ship'. The location is listed as 'international waters' with coordinates near the German coast; this jurisdictional claim is not verified by the provided source. Casualty figures are a range (4800-7000) as per the catalogue, reflecting historical uncertainty.",
+  "fact_check": {
+    "verdict": "insufficient",
+    "conflicts": [],
+    "checks_run": [
+      "schema_types",
+      "coordinate_ban",
+      "no_evidence",
+      "invented_date",
+      "perturbation"
+    ]
+  },
+  "confidence": 0.0,
+  "model": "agnes/agnes-3.0-flash",
+  "provider": "freellmapi",
+  "prompt_version": "pv-2",
+  "generated_at": "2026-12-29T13:15:42.870671+00:00",
+  "validation_status": "pending_human_review",
+  "human_approval_required": true,
+  "auto_approved": false,
+  "machine_eligible": false,
+  "validation_flags": [
+    "coordinates_invented",
+    "coordinate_echo_in_text"
+  ],
+  "perturbation_applied": false,
+  "evidence_audit_summary": {
+    "ok": true,
+    "findings_count": 9,
+    "classification": {
+      "date": "verified",
+      "vessel_type": "verified",
+      "casualties": "verified",
+      "location_context": "verified"
+    }
+  },
+  "provenance_summary": {
+    "max_level": 1,
+    "level_counts": {
+      "0": 0,
+      "1": 4,
+      "2": 0
+    },
+    "ok": true
+  },
+  "quality_gate": {
+    "decision": "REJECTED",
+    "scores": {
+      "factual_confidence": 0.1,
+      "provenance_quality": 0.25,
+      "evidence_support": 1.0,
+      "overall": 0.415
+    },
+    "findings": [
+      {
+        "severity": "major",
+        "code": "contradictory_evidence",
+        "field": "date",
+        "message": "field date: evidence contains contradictory value relative to claimed value '3 May 1945'"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "date",
+        "message": "field date: evidence contains quotation(s) about a different ship/event, not related to Cap Arcona"
+      },
+      {
+        "severity": "major",
+        "code": "numeric_date_mismatch",
+        "field": "date",
+        "message": "field date: numeric/date value in evidence differs from claimed/recorded value"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "vessel_type",
+        "message": "field vessel_type: evidence contains quotation(s) about a different ship/event, not related to Cap Arcona"
+      },
+      {
+        "severity": "major",
+        "code": "contradictory_evidence",
+        "field": "casualties",
+        "message": "field casualties: evidence contains contradictory value relative to claimed value '4800-7000'"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "casualties",
+        "message": "field casualties: evidence contains quotation(s) about a different ship/event, not related to Cap Arcona"
+      },
+      {
+        "severity": "major",
+        "code": "contradictory_evidence",
+        "field": "location_context",
+        "message": "field location_context: evidence contains contradictory value relative to claimed value 'international waters'"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "location_context",
+        "message": "field location_context: evidence contains quotation(s) about a different ship/event, not related to Cap Arcona"
+      },
+      {
+        "severity": "major",
+        "code": "numeric_date_mismatch",
+        "field": "location_context",
+        "message": "field location_context: numeric/date value in evidence differs from claimed/recorded value"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "casualties",
+        "message": "Low provenance trust level 1 for field 'casualties'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "date",
+        "message": "Low provenance trust level 1 for field 'date'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "location_context",
+        "message": "Low provenance trust level 1 for field 'location_context'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "vessel_type",
+        "message": "Low provenance trust level 1 for field 'vessel_type'"
+      },
+      {
+        "severity": "critical",
+        "code": "validation_error",
+        "field": null,
+        "message": "coordinate_in_suggested_field"
+      }
+    ],
+    "decision_reason": "Critical defect detected: validation_error: coordinate_in_suggested_field"
+  }
+}

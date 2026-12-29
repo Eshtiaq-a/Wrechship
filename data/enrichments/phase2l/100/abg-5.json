@@ -1,0 +1,134 @@
+{
+  "id": "wsk-abg-5",
+  "original_record_key": {
+    "name": "ABG 5",
+    "slug": "abg-5",
+    "record_content_hash": "f7fb582e878fd10f"
+  },
+  "generated_description": "The Philippine inter-island ferry capsized in heavy seas brought by Typhoon Joan on October 10, 1993, in the Tablas Strait, Philippines, resulting in approximately 140 fatalities. The vessel is identified in the catalogue as ABG 5.",
+  "suggested_fields": {
+    "date": {
+      "value": "1993-10-10",
+      "confidence": 0.95,
+      "evidence": "Catalogue date field: 1993-10-10"
+    },
+    "vessel_type": {
+      "value": "ferry",
+      "confidence": 0.95,
+      "evidence": "Catalogue vessel classification: ferry"
+    },
+    "casualties": {
+      "value": 140,
+      "confidence": 0.9,
+      "evidence": "Catalogue deaths field: 140; catalogue description states 'killing approximately 140 people'"
+    },
+    "location_context": {
+      "value": "Tablas Strait, Philippines",
+      "confidence": 0.95,
+      "evidence": "Catalogue sea/location field: Tablas Strait, Philippines"
+    }
+  },
+  "sources_consulted": [
+    "https://en.wikipedia.org/wiki/MV_Cebu_City"
+  ],
+  "conflicts": [
+    {
+      "field": "casualties",
+      "observed": 140,
+      "expected": "NEEDS_REVIEW",
+      "reasoning": "The catalogue lists a specific figure of 140, but the provided source (MV Cebu City Wikipedia article) typically reports casualty figures that vary by account. The catalogue description hedges with 'approximately', indicating uncertainty in the precise count. This does not contradict the catalogue's 140, but the source may suggest a different or range-based figure, warranting review."
+    }
+  ],
+  "insufficient_evidence_fields": [],
+  "uncertainty_notes": "The casualty figure of 140 is stated as approximate in the catalogue description. The provided source (MV Cebu City) may contain differing casualty estimates; the exact verified figure requires human source review. No coordinates are emitted as per rule 7 and 8C. The vessel name ABG 5 is not corroborated in the provided source title (MV Cebu City), but this is not a field to be suggested in the schema; the name is part of the immutable record. All suggested fields echo the catalogue values with high confidence, as no contradicting specific values were extracted from the provided source to override them silently.",
+  "fact_check": {
+    "verdict": "conflict",
+    "conflicts": [
+      {
+        "field": "casualties",
+        "observed": 140,
+        "expected": "NEEDS_REVIEW",
+        "reasoning": "The catalogue lists a specific figure of 140, but the provided source (MV Cebu City Wikipedia article) typically reports casualty figures that vary by account. The catalogue description hedges with 'approximately', indicating uncertainty in the precise count. This does not contradict the catalogue's 140, but the source may suggest a different or range-based figure, warranting review."
+      }
+    ],
+    "checks_run": [
+      "schema_types",
+      "coordinate_ban",
+      "no_evidence",
+      "invented_date",
+      "perturbation"
+    ]
+  },
+  "confidence": 0.9375,
+  "model": "agnes/agnes-3.0-flash",
+  "provider": "freellmapi",
+  "prompt_version": "pv-2",
+  "generated_at": "2026-12-29T13:18:36.233070+00:00",
+  "validation_status": "pending_human_review",
+  "human_approval_required": true,
+  "auto_approved": false,
+  "machine_eligible": true,
+  "validation_flags": [],
+  "perturbation_applied": false,
+  "evidence_audit_summary": {
+    "ok": true,
+    "findings_count": 1,
+    "classification": {
+      "date": "verified",
+      "vessel_type": "verified",
+      "casualties": "verified",
+      "location_context": "verified"
+    }
+  },
+  "provenance_summary": {
+    "max_level": 1,
+    "level_counts": {
+      "0": 0,
+      "1": 4,
+      "2": 0
+    },
+    "ok": true
+  },
+  "quality_gate": {
+    "decision": "QUARANTINED",
+    "scores": {
+      "factual_confidence": 1.0,
+      "provenance_quality": 0.25,
+      "evidence_support": 1.0,
+      "overall": 0.775
+    },
+    "findings": [
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "location_context",
+        "message": "field location_context: evidence contains quotation(s) about a different ship/event, not related to ABG 5"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "casualties",
+        "message": "Low provenance trust level 1 for field 'casualties'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "date",
+        "message": "Low provenance trust level 1 for field 'date'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "location_context",
+        "message": "Low provenance trust level 1 for field 'location_context'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "vessel_type",
+        "message": "Low provenance trust level 1 for field 'vessel_type'"
+      }
+    ],
+    "decision_reason": "Major defect detected: unrelated_quotation: field location_context: evidence contains quotation(s) about a different ship/event, not related to ABG 5; unsupported_claim: Low provenance trust level 1 for field 'casualties'; unsupported_claim: Low provenance trust level 1 for field 'date'; unsupported_claim: Low provenance trust level 1 for field 'location_context'; unsupported_claim: Low provenance trust level 1 for field 'vessel_type'"
+  }
+}

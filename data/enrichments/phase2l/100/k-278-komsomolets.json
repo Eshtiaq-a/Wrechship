@@ -1,0 +1,168 @@
+{
+  "id": "wsk-k-278-komsomolets",
+  "original_record_key": {
+    "name": "K-278 Komsomolets",
+    "slug": "k-278-komsomolets",
+    "record_content_hash": "1a612099fbbf74da"
+  },
+  "generated_description": "Soviet nuclear submarine K-278 Komsomolets (Kilo-class) that caught fire and sank with two nuclear weapons and two nuclear reactors still on board, as stated in the catalogue.",
+  "suggested_fields": {
+    "date": {
+      "value": "7 April 1989",
+      "confidence": 1.0,
+      "evidence": "Catalogue field Date: 7 April 1989"
+    },
+    "vessel_type": {
+      "value": "nuclear submarine",
+      "confidence": 1.0,
+      "evidence": "Catalogue Description: 'A Soviet nuclear submarine'"
+    },
+    "casualties": {
+      "value": "UNKNOWN",
+      "confidence": 0.0,
+      "evidence": "Catalogue field Deaths / Casualties: Unknown; no source provided"
+    },
+    "location_context": {
+      "value": "international waters",
+      "confidence": 1.0,
+      "evidence": "Catalogue field Sea / Location: international waters"
+    }
+  },
+  "sources_consulted": [
+    "No sources were provided in the input record."
+  ],
+  "conflicts": [
+    {
+      "field": "vessel_type",
+      "observed": "cargo",
+      "expected": "nuclear submarine",
+      "reasoning": "The catalogue field Vessel Classification reads 'cargo', which contradicts the catalogue Description that explicitly identifies the wreck as 'A Soviet nuclear submarine'."
+    }
+  ],
+  "insufficient_evidence_fields": [
+    "casualties"
+  ],
+  "uncertainty_notes": "Casualty figures are marked Unknown in the catalogue and no sources were provided; no external verification was attempted. The 'cargo' classification in the catalogue contradicts the description and is flagged as a conflict rather than silently overridden. Catalogue coordinates (73.7217, 13.2817) are not echoed per the no-coordinate rule unless explicitly labelled; they are omitted here. All enrichment is limited to information already present in the catalogue record.",
+  "fact_check": {
+    "verdict": "conflict",
+    "conflicts": [
+      {
+        "field": "vessel_type",
+        "observed": "cargo",
+        "expected": "nuclear submarine",
+        "reasoning": "The catalogue field Vessel Classification reads 'cargo', which contradicts the catalogue Description that explicitly identifies the wreck as 'A Soviet nuclear submarine'."
+      }
+    ],
+    "checks_run": [
+      "schema_types",
+      "coordinate_ban",
+      "no_evidence",
+      "invented_date",
+      "perturbation"
+    ]
+  },
+  "confidence": 0.75,
+  "model": "agnes/agnes-3.0-flash",
+  "provider": "freellmapi",
+  "prompt_version": "pv-2",
+  "generated_at": "2026-12-29T13:18:31.521822+00:00",
+  "validation_status": "pending_human_review",
+  "human_approval_required": true,
+  "auto_approved": false,
+  "machine_eligible": true,
+  "validation_flags": [
+    "coordinate_echo_in_text"
+  ],
+  "perturbation_applied": false,
+  "evidence_audit_summary": {
+    "ok": true,
+    "findings_count": 6,
+    "classification": {
+      "date": "verified",
+      "vessel_type": "verified",
+      "casualties": "verified",
+      "location_context": "verified"
+    }
+  },
+  "provenance_summary": {
+    "max_level": 1,
+    "level_counts": {
+      "0": 0,
+      "1": 4,
+      "2": 0
+    },
+    "ok": true
+  },
+  "quality_gate": {
+    "decision": "QUARANTINED",
+    "scores": {
+      "factual_confidence": 1.0,
+      "provenance_quality": 0.25,
+      "evidence_support": 1.0,
+      "overall": 0.775
+    },
+    "findings": [
+      {
+        "severity": "major",
+        "code": "contradictory_evidence",
+        "field": "date",
+        "message": "field date: evidence contains contradictory value relative to claimed value '7 April 1989'"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "date",
+        "message": "field date: evidence contains quotation(s) about a different ship/event, not related to K-278 Komsomolets"
+      },
+      {
+        "severity": "major",
+        "code": "numeric_date_mismatch",
+        "field": "date",
+        "message": "field date: numeric/date value in evidence differs from claimed/recorded value"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "vessel_type",
+        "message": "field vessel_type: evidence contains quotation(s) about a different ship/event, not related to K-278 Komsomolets"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "casualties",
+        "message": "field casualties: evidence contains quotation(s) about a different ship/event, not related to K-278 Komsomolets"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "location_context",
+        "message": "field location_context: evidence contains quotation(s) about a different ship/event, not related to K-278 Komsomolets"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "casualties",
+        "message": "Low provenance trust level 1 for field 'casualties'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "date",
+        "message": "Low provenance trust level 1 for field 'date'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "location_context",
+        "message": "Low provenance trust level 1 for field 'location_context'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "vessel_type",
+        "message": "Low provenance trust level 1 for field 'vessel_type'"
+      }
+    ],
+    "decision_reason": "Major defect detected: contradictory_evidence: field date: evidence contains contradictory value relative to claimed value '7 April 1989'; unrelated_quotation: field date: evidence contains quotation(s) about a different ship/event, not related to K-278 Komsomolets; numeric_date_mismatch: field date: numeric/date value in evidence differs from claimed/recorded value; unrelated_quotation: field vessel_type: evidence contains quotation(s) about a different ship/event, not related to K-278 Komsomolets; unrelated_quotation: field casualties: evidence contains quotation(s) about a different ship/event, not related to K-278 Komsomolets; unrelated_quotation: field location_context: evidence contains quotation(s) about a different ship/event, not related to K-278 Komsomolets; unsupported_claim: Low provenance trust level 1 for field 'casualties'; unsupported_claim: Low provenance trust level 1 for field 'date'; unsupported_claim: Low provenance trust level 1 for field 'location_context'; unsupported_claim: Low provenance trust level 1 for field 'vessel_type'"
+  }
+}

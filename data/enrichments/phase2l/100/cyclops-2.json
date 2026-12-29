@@ -1,0 +1,132 @@
+{
+  "id": "wsk-cyclops-2",
+  "original_record_key": {
+    "name": "SS Cyclops",
+    "slug": "cyclops-2",
+    "record_content_hash": "83dda475a83fe5b8"
+  },
+  "generated_description": "The SS Cyclops was a cargo vessel that sank on 1942-01-12 after being torpedoed off Cape Cod, USA. No casualty figures or additional details are available from the provided catalogue record or sources.",
+  "suggested_fields": {
+    "date": {
+      "value": "1942-01-12",
+      "confidence": 1.0,
+      "evidence": "Catalogue record field 'Date' lists 1942-01-12."
+    },
+    "vessel_type": {
+      "value": "cargo",
+      "confidence": 1.0,
+      "evidence": "Catalogue record field 'Vessel Classification' lists 'cargo'."
+    },
+    "casualties": {
+      "value": "UNKNOWN",
+      "confidence": 0.0,
+      "evidence": "Catalogue record field 'Deaths / Casualties' is explicitly listed as 'Unknown', and no sources were provided to verify this."
+    },
+    "location_context": {
+      "value": "Torpedoed, off Cape Cod, USA",
+      "confidence": 1.0,
+      "evidence": "Catalogue record field 'Sea / Location' lists 'Torpedoed, off Cape Cod, USA'."
+    }
+  },
+  "sources_consulted": [],
+  "conflicts": [],
+  "insufficient_evidence_fields": [
+    "casualties"
+  ],
+  "uncertainty_notes": "The casualty count is unknown because the catalogue record explicitly states it is unknown and no external sources were provided to verify or complete this field. All other fields reflect the provided catalogue data without modification.",
+  "fact_check": {
+    "verdict": "consistent",
+    "conflicts": [],
+    "checks_run": [
+      "schema_types",
+      "coordinate_ban",
+      "no_evidence",
+      "invented_date",
+      "perturbation"
+    ]
+  },
+  "confidence": 0.75,
+  "model": "agnes/agnes-3.0-flash",
+  "provider": "freellmapi",
+  "prompt_version": "pv-2",
+  "generated_at": "2026-12-29T13:08:54.907583+00:00",
+  "validation_status": "pending_human_review",
+  "human_approval_required": true,
+  "auto_approved": false,
+  "machine_eligible": true,
+  "validation_flags": [],
+  "perturbation_applied": false,
+  "evidence_audit_summary": {
+    "ok": true,
+    "findings_count": 3,
+    "classification": {
+      "date": "verified",
+      "vessel_type": "verified",
+      "casualties": "verified",
+      "location_context": "verified"
+    }
+  },
+  "provenance_summary": {
+    "max_level": 1,
+    "level_counts": {
+      "0": 0,
+      "1": 4,
+      "2": 0
+    },
+    "ok": true
+  },
+  "quality_gate": {
+    "decision": "QUARANTINED",
+    "scores": {
+      "factual_confidence": 1.0,
+      "provenance_quality": 0.25,
+      "evidence_support": 1.0,
+      "overall": 0.775
+    },
+    "findings": [
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "vessel_type",
+        "message": "field vessel_type: evidence contains quotation(s) about a different ship/event, not related to SS Cyclops"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "casualties",
+        "message": "field casualties: evidence contains quotation(s) about a different ship/event, not related to SS Cyclops"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "location_context",
+        "message": "field location_context: evidence contains quotation(s) about a different ship/event, not related to SS Cyclops"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "casualties",
+        "message": "Low provenance trust level 1 for field 'casualties'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "date",
+        "message": "Low provenance trust level 1 for field 'date'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "location_context",
+        "message": "Low provenance trust level 1 for field 'location_context'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "vessel_type",
+        "message": "Low provenance trust level 1 for field 'vessel_type'"
+      }
+    ],
+    "decision_reason": "Major defect detected: unrelated_quotation: field vessel_type: evidence contains quotation(s) about a different ship/event, not related to SS Cyclops; unrelated_quotation: field casualties: evidence contains quotation(s) about a different ship/event, not related to SS Cyclops; unrelated_quotation: field location_context: evidence contains quotation(s) about a different ship/event, not related to SS Cyclops; unsupported_claim: Low provenance trust level 1 for field 'casualties'; unsupported_claim: Low provenance trust level 1 for field 'date'; unsupported_claim: Low provenance trust level 1 for field 'location_context'; unsupported_claim: Low provenance trust level 1 for field 'vessel_type'"
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "id": "wsk-hood",
+  "original_record_key": {
+    "name": "HMS Hood",
+    "slug": "hood",
+    "record_content_hash": "b121e68beb3f2de3"
+  },
+  "generated_description": "HMS Hood, recorded as a cargo vessel lost on 4 November 1914 in international waters with unknown casualties; catalogue value: 50.5692, -2.4211; the description also notes it was a decommissioned Royal Sovereign-class battleship scuttled as a blockship in Portland Harbour.",
+  "suggested_fields": {
+    "date": {
+      "value": "4 November 1914",
+      "confidence": 0.99,
+      "evidence": "catalogue record date: 4 November 1914"
+    },
+    "vessel_type": {
+      "value": "cargo",
+      "confidence": 0.99,
+      "evidence": "catalogue record vessel classification: cargo"
+    },
+    "casualties": {
+      "value": "Unknown",
+      "confidence": 0.99,
+      "evidence": "catalogue record casualties: Unknown"
+    },
+    "location_context": {
+      "value": "international waters",
+      "confidence": 0.99,
+      "evidence": "catalogue record location: international waters"
+    }
+  },
+  "sources_consulted": [],
+  "conflicts": [],
+  "insufficient_evidence_fields": [],
+  "uncertainty_notes": "The catalogue record lists HMS Hood as a cargo vessel with unknown casualties and location in international waters, while the description describes it as a decommissioned Royal Sovereign-class battleship scuttled as a blockship in Portland Harbour, creating a contradiction between vessel type and location context. Casualties are explicitly unknown in the catalogue.",
+  "fact_check": {
+    "verdict": "insufficient",
+    "conflicts": [],
+    "checks_run": [
+      "schema_types",
+      "coordinate_ban",
+      "no_evidence",
+      "invented_date",
+      "perturbation"
+    ]
+  },
+  "confidence": 0.99,
+  "model": "openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+  "provider": "freellmapi",
+  "prompt_version": "pv-2",
+  "generated_at": "2026-12-29T13:15:00.576382+00:00",
+  "validation_status": "pending_human_review",
+  "human_approval_required": true,
+  "auto_approved": false,
+  "machine_eligible": true,
+  "validation_flags": [
+    "coordinate_echo_in_text"
+  ],
+  "perturbation_applied": false,
+  "evidence_audit_summary": {
+    "ok": true,
+    "findings_count": 2,
+    "classification": {
+      "date": "verified",
+      "vessel_type": "verified",
+      "casualties": "verified",
+      "location_context": "verified"
+    }
+  },
+  "provenance_summary": {
+    "max_level": 1,
+    "level_counts": {
+      "0": 0,
+      "1": 4,
+      "2": 0
+    },
+    "ok": true
+  },
+  "quality_gate": {
+    "decision": "QUARANTINED",
+    "scores": {
+      "factual_confidence": 1.0,
+      "provenance_quality": 0.25,
+      "evidence_support": 1.0,
+      "overall": 0.775
+    },
+    "findings": [
+      {
+        "severity": "major",
+        "code": "contradictory_evidence",
+        "field": "date",
+        "message": "field date: evidence contains contradictory value relative to claimed value '4 November 1914'"
+      },
+      {
+        "severity": "major",
+        "code": "numeric_date_mismatch",
+        "field": "date",
+        "message": "field date: numeric/date value in evidence differs from claimed/recorded value"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "casualties",
+        "message": "Low provenance trust level 1 for field 'casualties'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "date",
+        "message": "Low provenance trust level 1 for field 'date'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "location_context",
+        "message": "Low provenance trust level 1 for field 'location_context'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "vessel_type",
+        "message": "Low provenance trust level 1 for field 'vessel_type'"
+      }
+    ],
+    "decision_reason": "Major defect detected: contradictory_evidence: field date: evidence contains contradictory value relative to claimed value '4 November 1914'; numeric_date_mismatch: field date: numeric/date value in evidence differs from claimed/recorded value; unsupported_claim: Low provenance trust level 1 for field 'casualties'; unsupported_claim: Low provenance trust level 1 for field 'date'; unsupported_claim: Low provenance trust level 1 for field 'location_context'; unsupported_claim: Low provenance trust level 1 for field 'vessel_type'"
+  }
+}

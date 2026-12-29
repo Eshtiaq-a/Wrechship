@@ -1,0 +1,139 @@
+{
+  "id": "wsk-heraklion-2",
+  "original_record_key": {
+    "name": "SS Heraklion",
+    "slug": "heraklion-2",
+    "record_content_hash": "0cc0d4ade9f7e59d"
+  },
+  "generated_description": "SS Heraklion was a car/passenger ferry that foundered in the Aegean Sea on December 8, 1966. Casualty figures are unknown. No external sources were provided to verify or expand the incident details.",
+  "suggested_fields": {
+    "date": {
+      "value": "1966-12-08",
+      "confidence": 1.0,
+      "evidence": "Catalogue record field 'Date'."
+    },
+    "vessel_type": {
+      "value": "ferry",
+      "confidence": 1.0,
+      "evidence": "Catalogue record field 'Vessel Classification' and description 'car/passenger ferry'."
+    },
+    "casualties": {
+      "value": "UNKNOWN",
+      "confidence": 0.0,
+      "evidence": "Catalogue record field 'Deaths / Casualties' is explicitly 'Unknown'."
+    },
+    "location_context": {
+      "value": "Aegean Sea",
+      "confidence": 1.0,
+      "evidence": "Catalogue record field 'Sea / Location' indicates 'Foundered, Aegean Sea'."
+    }
+  },
+  "sources_consulted": [],
+  "conflicts": [],
+  "insufficient_evidence_fields": [
+    "casualties",
+    "incident_details"
+  ],
+  "uncertainty_notes": "No sources were provided with this record. The location context 'Aegean Sea' is derived directly from the catalogue's 'Sea / Location' field. The catalogue coordinates (35.5, 25) are not included in the suggested fields or description as per rules, but the general location is the Aegean Sea. Casualty data is explicitly marked as unknown in the catalogue and no external evidence is available to resolve this.",
+  "fact_check": {
+    "verdict": "consistent",
+    "conflicts": [],
+    "checks_run": [
+      "schema_types",
+      "coordinate_ban",
+      "no_evidence",
+      "invented_date",
+      "perturbation"
+    ]
+  },
+  "confidence": 0.0,
+  "model": "agnes/agnes-3.0-flash",
+  "provider": "freellmapi",
+  "prompt_version": "pv-2",
+  "generated_at": "2026-12-29T13:09:37.427760+00:00",
+  "validation_status": "pending_human_review",
+  "human_approval_required": true,
+  "auto_approved": false,
+  "machine_eligible": false,
+  "validation_flags": [],
+  "perturbation_applied": false,
+  "evidence_audit_summary": {
+    "ok": true,
+    "findings_count": 3,
+    "classification": {
+      "date": "verified",
+      "vessel_type": "verified",
+      "casualties": "verified",
+      "location_context": "verified"
+    }
+  },
+  "provenance_summary": {
+    "max_level": 1,
+    "level_counts": {
+      "0": 0,
+      "1": 4,
+      "2": 0
+    },
+    "ok": true
+  },
+  "quality_gate": {
+    "decision": "REJECTED",
+    "scores": {
+      "factual_confidence": 0.1,
+      "provenance_quality": 0.25,
+      "evidence_support": 1.0,
+      "overall": 0.415
+    },
+    "findings": [
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "vessel_type",
+        "message": "field vessel_type: evidence contains quotation(s) about a different ship/event, not related to SS Heraklion"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "casualties",
+        "message": "field casualties: evidence contains quotation(s) about a different ship/event, not related to SS Heraklion"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "location_context",
+        "message": "field location_context: evidence contains quotation(s) about a different ship/event, not related to SS Heraklion"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "casualties",
+        "message": "Low provenance trust level 1 for field 'casualties'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "date",
+        "message": "Low provenance trust level 1 for field 'date'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "location_context",
+        "message": "Low provenance trust level 1 for field 'location_context'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "vessel_type",
+        "message": "Low provenance trust level 1 for field 'vessel_type'"
+      },
+      {
+        "severity": "critical",
+        "code": "validation_error",
+        "field": null,
+        "message": "unsupported_assertion"
+      }
+    ],
+    "decision_reason": "Critical defect detected: validation_error: unsupported_assertion"
+  }
+}

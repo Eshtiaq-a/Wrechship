@@ -1,0 +1,155 @@
+{
+  "id": "wsk-unnamed-shipwreck-canmore-289539",
+  "original_record_key": {
+    "name": "Unnamed Shipwreck - Canmore 289539",
+    "slug": "unnamed-shipwreck-canmore-289539",
+    "record_content_hash": "dd33ac1c8a627b27"
+  },
+  "generated_description": "Shipwreck off the Scottish coast. Classified as cargo. Catalogue location is given as international waters.",
+  "suggested_fields": {
+    "date": {
+      "value": "UNKNOWN",
+      "confidence": 1.0,
+      "evidence": "Catalogue record states Date: Unknown. The provided source (Wikidata Q103924149) is a general entity and no specific date is provided in the input record or explicitly referenced from the source that would contradict or supplement the catalogue value."
+    },
+    "vessel_type": {
+      "value": "cargo",
+      "confidence": 0.9,
+      "evidence": "Catalogue record explicitly states Vessel Classification: cargo."
+    },
+    "casualties": {
+      "value": "UNKNOWN",
+      "confidence": 1.0,
+      "evidence": "Catalogue record states Deaths / Casualties: Unknown."
+    },
+    "location_context": {
+      "value": "international waters",
+      "confidence": 0.8,
+      "evidence": "Catalogue record explicitly states Sea / Location: international waters. Note: Catalogue Description mentions 'off the Scottish coast', which may be geographically inconsistent with 'international waters' depending on the specific maritime jurisdiction boundaries, but 'international waters' is the explicit catalogue field value."
+    }
+  },
+  "sources_consulted": [
+    "http://www.wikidata.org/entity/Q103924149"
+  ],
+  "conflicts": [
+    {
+      "field": "location_context",
+      "observed": "international waters",
+      "expected": "off the Scottish coast (from description)",
+      "reasoning": "The catalogue description says 'off the Scottish coast', but the specific 'Sea / Location' field says 'international waters'. While 'international waters' can refer to areas beyond national jurisdiction, 'off the Scottish coast' is a more specific geographic description. This is noted as a potential internal inconsistency in the catalogue data, but since 'international waters' is the explicit value in the location field, it is preserved in the suggestion with high confidence, flagging the discrepancy."
+    }
+  ],
+  "insufficient_evidence_fields": [
+    "date",
+    "casualties"
+  ],
+  "uncertainty_notes": "The date and casualty figures are explicitly marked as unknown in the catalogue. The location context presents a slight ambiguity between the descriptive phrase 'off the Scottish coast' and the classification 'international waters'. The suggestion preserves the explicit catalogue field value. The source provided is a general Wikidata entity link; without specific data from that source being provided in the input, it cannot be used to resolve the unknowns or confirm the specific identity of the vessel beyond what is already in the catalogue.",
+  "fact_check": {
+    "verdict": "conflict",
+    "conflicts": [
+      {
+        "field": "location_context",
+        "observed": "international waters",
+        "expected": "off the Scottish coast (from description)",
+        "reasoning": "The catalogue description says 'off the Scottish coast', but the specific 'Sea / Location' field says 'international waters'. While 'international waters' can refer to areas beyond national jurisdiction, 'off the Scottish coast' is a more specific geographic description. This is noted as a potential internal inconsistency in the catalogue data, but since 'international waters' is the explicit value in the location field, it is preserved in the suggestion with high confidence, flagging the discrepancy."
+      }
+    ],
+    "checks_run": [
+      "schema_types",
+      "coordinate_ban",
+      "no_evidence",
+      "invented_date",
+      "perturbation"
+    ]
+  },
+  "confidence": 0.925,
+  "model": "agnes/agnes-3.0-flash",
+  "provider": "freellmapi",
+  "prompt_version": "pv-2",
+  "generated_at": "2026-12-29T13:06:39.017281+00:00",
+  "validation_status": "pending_human_review",
+  "human_approval_required": true,
+  "auto_approved": false,
+  "machine_eligible": true,
+  "validation_flags": [],
+  "perturbation_applied": false,
+  "evidence_audit_summary": {
+    "ok": true,
+    "findings_count": 4,
+    "classification": {
+      "date": "verified",
+      "vessel_type": "verified",
+      "casualties": "verified",
+      "location_context": "verified"
+    }
+  },
+  "provenance_summary": {
+    "max_level": 1,
+    "level_counts": {
+      "0": 0,
+      "1": 4,
+      "2": 0
+    },
+    "ok": true
+  },
+  "quality_gate": {
+    "decision": "QUARANTINED",
+    "scores": {
+      "factual_confidence": 1.0,
+      "provenance_quality": 0.25,
+      "evidence_support": 1.0,
+      "overall": 0.775
+    },
+    "findings": [
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "date",
+        "message": "field date: evidence contains quotation(s) about a different ship/event, not related to Unnamed Shipwreck - Canmore 289539"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "vessel_type",
+        "message": "field vessel_type: evidence contains quotation(s) about a different ship/event, not related to Unnamed Shipwreck - Canmore 289539"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "casualties",
+        "message": "field casualties: evidence contains quotation(s) about a different ship/event, not related to Unnamed Shipwreck - Canmore 289539"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "location_context",
+        "message": "field location_context: evidence contains quotation(s) about a different ship/event, not related to Unnamed Shipwreck - Canmore 289539"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "casualties",
+        "message": "Low provenance trust level 1 for field 'casualties'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "date",
+        "message": "Low provenance trust level 1 for field 'date'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "location_context",
+        "message": "Low provenance trust level 1 for field 'location_context'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "vessel_type",
+        "message": "Low provenance trust level 1 for field 'vessel_type'"
+      }
+    ],
+    "decision_reason": "Major defect detected: unrelated_quotation: field date: evidence contains quotation(s) about a different ship/event, not related to Unnamed Shipwreck - Canmore 289539; unrelated_quotation: field vessel_type: evidence contains quotation(s) about a different ship/event, not related to Unnamed Shipwreck - Canmore 289539; unrelated_quotation: field casualties: evidence contains quotation(s) about a different ship/event, not related to Unnamed Shipwreck - Canmore 289539; unrelated_quotation: field location_context: evidence contains quotation(s) about a different ship/event, not related to Unnamed Shipwreck - Canmore 289539; unsupported_claim: Low provenance trust level 1 for field 'casualties'; unsupported_claim: Low provenance trust level 1 for field 'date'; unsupported_claim: Low provenance trust level 1 for field 'location_context'; unsupported_claim: Low provenance trust level 1 for field 'vessel_type'"
+  }
+}

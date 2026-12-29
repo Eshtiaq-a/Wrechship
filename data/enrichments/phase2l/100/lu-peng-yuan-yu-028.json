@@ -1,0 +1,155 @@
+{
+  "id": "wsk-lu-peng-yuan-yu-028",
+  "original_record_key": {
+    "name": "Lu Peng Yuan Yu 028",
+    "slug": "lu-peng-yuan-yu-028",
+    "record_content_hash": "b966234e5310c810"
+  },
+  "generated_description": "Lu Peng Yuan Yu 028 was a fishing vessel that capsized in the central Indian Ocean on 2023-05-16. The catalogue record identifies the location as the central Indian Ocean with approximate coordinates, but no casualty data or additional sources are provided.",
+  "suggested_fields": {
+    "date": {
+      "value": "2023-05-16",
+      "confidence": 0.95,
+      "evidence": "Catalogue Record Date field"
+    },
+    "vessel_type": {
+      "value": "fishing vessel",
+      "confidence": 0.8,
+      "evidence": "Catalogue Record Vessel Classification is 'cargo', but the Catalogue Description explicitly states 'was a fishing vessel', indicating a likely classification error or simplification. No external sources provided to verify."
+    },
+    "casualties": {
+      "value": "UNKNOWN",
+      "confidence": 0.0,
+      "evidence": "Catalogue Record 'Deaths / Casualties' is listed as 'Unknown'. No sources provided to confirm or refine this value."
+    },
+    "location_context": {
+      "value": "central Indian Ocean",
+      "confidence": 0.9,
+      "evidence": "Catalogue Record 'Sea / Location' states 'Capsized, central Indian Ocean'."
+    }
+  },
+  "sources_consulted": [],
+  "conflicts": [
+    {
+      "field": "vessel_type",
+      "observed": "cargo",
+      "expected": "fishing vessel",
+      "reasoning": "The catalogue's 'Vessel Classification' field lists 'cargo', but the 'Catalogue Description' explicitly states 'Lu Peng Yuan Yu 028 was a fishing vessel'. These are contradictory. Without external sources, it is unclear which is correct, but the description is more specific. The conflict is flagged for human review."
+    }
+  ],
+  "insufficient_evidence_fields": [
+    "casualties",
+    "vessel_type"
+  ],
+  "uncertainty_notes": "The vessel type conflict (cargo vs. fishing vessel) requires human review as no external sources are provided to resolve it. Casualties are unknown with no supporting data. The location is described as 'central Indian Ocean' with 'approx' coordinate precision, meaning the coordinates (-5.2, 52.2) should not be treated as precise. All suggested fields are derived solely from the provided catalogue record without external verification.",
+  "fact_check": {
+    "verdict": "conflict",
+    "conflicts": [
+      {
+        "field": "vessel_type",
+        "observed": "cargo",
+        "expected": "fishing vessel",
+        "reasoning": "The catalogue's 'Vessel Classification' field lists 'cargo', but the 'Catalogue Description' explicitly states 'Lu Peng Yuan Yu 028 was a fishing vessel'. These are contradictory. Without external sources, it is unclear which is correct, but the description is more specific. The conflict is flagged for human review."
+      }
+    ],
+    "checks_run": [
+      "schema_types",
+      "coordinate_ban",
+      "no_evidence",
+      "invented_date",
+      "perturbation"
+    ]
+  },
+  "confidence": 0.0,
+  "model": "agnes/agnes-3.0-flash",
+  "provider": "freellmapi",
+  "prompt_version": "pv-2",
+  "generated_at": "2026-12-29T13:12:19.168616+00:00",
+  "validation_status": "pending_human_review",
+  "human_approval_required": true,
+  "auto_approved": false,
+  "machine_eligible": false,
+  "validation_flags": [
+    "coordinate_echo_in_text"
+  ],
+  "perturbation_applied": false,
+  "evidence_audit_summary": {
+    "ok": true,
+    "findings_count": 3,
+    "classification": {
+      "date": "verified",
+      "vessel_type": "verified",
+      "casualties": "verified",
+      "location_context": "verified"
+    }
+  },
+  "provenance_summary": {
+    "max_level": 1,
+    "level_counts": {
+      "0": 0,
+      "1": 4,
+      "2": 0
+    },
+    "ok": true
+  },
+  "quality_gate": {
+    "decision": "REJECTED",
+    "scores": {
+      "factual_confidence": 0.1,
+      "provenance_quality": 0.25,
+      "evidence_support": 1.0,
+      "overall": 0.415
+    },
+    "findings": [
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "vessel_type",
+        "message": "field vessel_type: evidence contains quotation(s) about a different ship/event, not related to Lu Peng Yuan Yu 028"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "casualties",
+        "message": "field casualties: evidence contains quotation(s) about a different ship/event, not related to Lu Peng Yuan Yu 028"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "location_context",
+        "message": "field location_context: evidence contains quotation(s) about a different ship/event, not related to Lu Peng Yuan Yu 028"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "casualties",
+        "message": "Low provenance trust level 1 for field 'casualties'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "date",
+        "message": "Low provenance trust level 1 for field 'date'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "location_context",
+        "message": "Low provenance trust level 1 for field 'location_context'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "vessel_type",
+        "message": "Low provenance trust level 1 for field 'vessel_type'"
+      },
+      {
+        "severity": "critical",
+        "code": "validation_error",
+        "field": null,
+        "message": "unsupported_assertion"
+      }
+    ],
+    "decision_reason": "Critical defect detected: validation_error: unsupported_assertion"
+  }
+}

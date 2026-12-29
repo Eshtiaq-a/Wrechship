@@ -1,0 +1,158 @@
+{
+  "id": "wsk-lexington-2",
+  "original_record_key": {
+    "name": "USS Lexington",
+    "slug": "lexington-2",
+    "record_content_hash": "da39aaaa9ad7edb3"
+  },
+  "generated_description": "A Lexington-class aircraft carrier that was sunk at the Battle of the Coral Sea.",
+  "suggested_fields": {
+    "date": {
+      "value": "8 May 1942",
+      "confidence": 0.95,
+      "evidence": "Catalogue field: Date = 8 May 1942"
+    },
+    "vessel_type": {
+      "value": "aircraft carrier",
+      "confidence": 0.9,
+      "evidence": "Catalogue description explicitly states 'Lexington-class aircraft carrier'; conflicts with catalogued classification 'cargo'"
+    },
+    "casualties": {
+      "value": "UNKNOWN",
+      "confidence": 0.0,
+      "evidence": "Catalogue field: Deaths / Casualties = Unknown"
+    },
+    "location_context": {
+      "value": "Coral Sea",
+      "confidence": 0.95,
+      "evidence": "Catalogue field: Sea / Location = Coral Sea"
+    }
+  },
+  "sources_consulted": [],
+  "conflicts": [
+    {
+      "field": "vessel_type",
+      "observed": "cargo",
+      "expected": "aircraft carrier",
+      "reasoning": "The catalogue's own description identifies the vessel as a 'Lexington-class aircraft carrier,' which directly contradicts the mapped classification field 'cargo.' The description is treated as ground truth for the vessel type."
+    }
+  ],
+  "insufficient_evidence_fields": [
+    "casualties"
+  ],
+  "uncertainty_notes": "The catalogue description explicitly identifies the vessel as a 'Lexington-class aircraft carrier,' which conflicts with the provided classification 'cargo.' No sources were provided to independently verify casualty figures or sinking circumstances. The location is stated as Coral Sea without specific coordinates in the text, though the catalogue provides exact coordinates. Date is taken directly from the catalogue.",
+  "fact_check": {
+    "verdict": "conflict",
+    "conflicts": [
+      {
+        "field": "vessel_type",
+        "observed": "cargo",
+        "expected": "aircraft carrier",
+        "reasoning": "The catalogue's own description identifies the vessel as a 'Lexington-class aircraft carrier,' which directly contradicts the mapped classification field 'cargo.' The description is treated as ground truth for the vessel type."
+      }
+    ],
+    "checks_run": [
+      "schema_types",
+      "coordinate_ban",
+      "no_evidence",
+      "invented_date",
+      "perturbation"
+    ]
+  },
+  "confidence": 0.7,
+  "model": "agnes/agnes-3.0-flash",
+  "provider": "freellmapi",
+  "prompt_version": "pv-2",
+  "generated_at": "2026-12-29T13:08:57.293924+00:00",
+  "validation_status": "pending_human_review",
+  "human_approval_required": true,
+  "auto_approved": false,
+  "machine_eligible": true,
+  "validation_flags": [],
+  "perturbation_applied": false,
+  "evidence_audit_summary": {
+    "ok": true,
+    "findings_count": 5,
+    "classification": {
+      "date": "verified",
+      "vessel_type": "verified",
+      "casualties": "verified",
+      "location_context": "verified"
+    }
+  },
+  "provenance_summary": {
+    "max_level": 1,
+    "level_counts": {
+      "0": 0,
+      "1": 4,
+      "2": 0
+    },
+    "ok": true
+  },
+  "quality_gate": {
+    "decision": "QUARANTINED",
+    "scores": {
+      "factual_confidence": 1.0,
+      "provenance_quality": 0.25,
+      "evidence_support": 1.0,
+      "overall": 0.775
+    },
+    "findings": [
+      {
+        "severity": "major",
+        "code": "contradictory_evidence",
+        "field": "date",
+        "message": "field date: evidence contains contradictory value relative to claimed value '8 May 1942'"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "date",
+        "message": "field date: evidence contains quotation(s) about a different ship/event, not related to USS Lexington"
+      },
+      {
+        "severity": "major",
+        "code": "numeric_date_mismatch",
+        "field": "date",
+        "message": "field date: numeric/date value in evidence differs from claimed/recorded value"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "casualties",
+        "message": "field casualties: evidence contains quotation(s) about a different ship/event, not related to USS Lexington"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "location_context",
+        "message": "field location_context: evidence contains quotation(s) about a different ship/event, not related to USS Lexington"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "casualties",
+        "message": "Low provenance trust level 1 for field 'casualties'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "date",
+        "message": "Low provenance trust level 1 for field 'date'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "location_context",
+        "message": "Low provenance trust level 1 for field 'location_context'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "vessel_type",
+        "message": "Low provenance trust level 1 for field 'vessel_type'"
+      }
+    ],
+    "decision_reason": "Major defect detected: contradictory_evidence: field date: evidence contains contradictory value relative to claimed value '8 May 1942'; unrelated_quotation: field date: evidence contains quotation(s) about a different ship/event, not related to USS Lexington; numeric_date_mismatch: field date: numeric/date value in evidence differs from claimed/recorded value; unrelated_quotation: field casualties: evidence contains quotation(s) about a different ship/event, not related to USS Lexington; unrelated_quotation: field location_context: evidence contains quotation(s) about a different ship/event, not related to USS Lexington; unsupported_claim: Low provenance trust level 1 for field 'casualties'; unsupported_claim: Low provenance trust level 1 for field 'date'; unsupported_claim: Low provenance trust level 1 for field 'location_context'; unsupported_claim: Low provenance trust level 1 for field 'vessel_type'"
+  }
+}

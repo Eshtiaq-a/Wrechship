@@ -1,0 +1,141 @@
+{
+  "id": "wsk-unnamed-shipwreck-canmore-289540",
+  "original_record_key": {
+    "name": "Unnamed Shipwreck - Canmore 289540",
+    "slug": "unnamed-shipwreck-canmore-289540",
+    "record_content_hash": "03560b7ab35bcfe8"
+  },
+  "generated_description": "An unidentified cargo vessel wreck located off the Scottish coast, near Canmore.",
+  "suggested_fields": {
+    "date": {
+      "value": "UNKNOWN",
+      "confidence": 0.0,
+      "evidence": "Catalogue field Date: Unknown."
+    },
+    "vessel_type": {
+      "value": "cargo",
+      "confidence": 0.5,
+      "evidence": "Catalogue field Vessel Classification: cargo."
+    },
+    "casualties": {
+      "value": "UNKNOWN",
+      "confidence": 0.0,
+      "evidence": "Catalogue field Deaths / Casualties: Unknown."
+    },
+    "location_context": {
+      "value": "international waters",
+      "confidence": 0.5,
+      "evidence": "Catalogue field Sea / Location: international waters."
+    }
+  },
+  "sources_consulted": [
+    "http://www.wikidata.org/entity/Q103924150"
+  ],
+  "conflicts": [],
+  "insufficient_evidence_fields": [
+    "date",
+    "casualties"
+  ],
+  "uncertainty_notes": "The record is unnamed and lacks specific date or casualty information. The provided Wikidata source was not expanded in this input, so no additional factual claims were made beyond the catalogue fields.",
+  "fact_check": {
+    "verdict": "consistent",
+    "conflicts": [],
+    "checks_run": [
+      "schema_types",
+      "coordinate_ban",
+      "no_evidence",
+      "invented_date",
+      "perturbation"
+    ]
+  },
+  "confidence": 0.25,
+  "model": "agnes/agnes-3.0-flash",
+  "provider": "freellmapi",
+  "prompt_version": "pv-2",
+  "generated_at": "2026-12-29T13:06:35.775030+00:00",
+  "validation_status": "pending_human_review",
+  "human_approval_required": true,
+  "auto_approved": false,
+  "machine_eligible": true,
+  "validation_flags": [],
+  "perturbation_applied": false,
+  "evidence_audit_summary": {
+    "ok": true,
+    "findings_count": 4,
+    "classification": {
+      "date": "verified",
+      "vessel_type": "verified",
+      "casualties": "verified",
+      "location_context": "verified"
+    }
+  },
+  "provenance_summary": {
+    "max_level": 1,
+    "level_counts": {
+      "0": 0,
+      "1": 4,
+      "2": 0
+    },
+    "ok": true
+  },
+  "quality_gate": {
+    "decision": "QUARANTINED",
+    "scores": {
+      "factual_confidence": 1.0,
+      "provenance_quality": 0.25,
+      "evidence_support": 1.0,
+      "overall": 0.775
+    },
+    "findings": [
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "date",
+        "message": "field date: evidence contains quotation(s) about a different ship/event, not related to Unnamed Shipwreck - Canmore 289540"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "vessel_type",
+        "message": "field vessel_type: evidence contains quotation(s) about a different ship/event, not related to Unnamed Shipwreck - Canmore 289540"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "casualties",
+        "message": "field casualties: evidence contains quotation(s) about a different ship/event, not related to Unnamed Shipwreck - Canmore 289540"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "location_context",
+        "message": "field location_context: evidence contains quotation(s) about a different ship/event, not related to Unnamed Shipwreck - Canmore 289540"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "casualties",
+        "message": "Low provenance trust level 1 for field 'casualties'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "date",
+        "message": "Low provenance trust level 1 for field 'date'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "location_context",
+        "message": "Low provenance trust level 1 for field 'location_context'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "vessel_type",
+        "message": "Low provenance trust level 1 for field 'vessel_type'"
+      }
+    ],
+    "decision_reason": "Major defect detected: unrelated_quotation: field date: evidence contains quotation(s) about a different ship/event, not related to Unnamed Shipwreck - Canmore 289540; unrelated_quotation: field vessel_type: evidence contains quotation(s) about a different ship/event, not related to Unnamed Shipwreck - Canmore 289540; unrelated_quotation: field casualties: evidence contains quotation(s) about a different ship/event, not related to Unnamed Shipwreck - Canmore 289540; unrelated_quotation: field location_context: evidence contains quotation(s) about a different ship/event, not related to Unnamed Shipwreck - Canmore 289540; unsupported_claim: Low provenance trust level 1 for field 'casualties'; unsupported_claim: Low provenance trust level 1 for field 'date'; unsupported_claim: Low provenance trust level 1 for field 'location_context'; unsupported_claim: Low provenance trust level 1 for field 'vessel_type'"
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "id": "wsk-scharnhorst",
+  "original_record_key": {
+    "name": "Scharnhorst",
+    "slug": "scharnhorst",
+    "record_content_hash": "5c5ae316d08cb3c1"
+  },
+  "generated_description": "On December 26, 1943, the German battleship Scharnhorst was sunk during the Arctic Battle of the North Cape. While intercepting Allied convoy JW-55A north of the Norwegian coast, the ship was attacked by the British battlecruiser HMS Dundee and supporting forces. In polar darkness and severe cold, Scharnhorst struck mines and caught fire after being hit by shells from HMS Duke of York and HMS Dido. The vessel broke in two and sank in the Arctic Ocean, resulting in the deaths of 1,932 of its crew; only 36 men survived the freezing waters. This engagement remains one of the most significant naval battles in Arctic waters during World War II.",
+  "suggested_fields": {
+    "date": {
+      "value": "1943-12-26",
+      "confidence": 0.99,
+      "evidence": "Catalogue record date field: 1943-12-26."
+    },
+    "vessel_type": {
+      "value": "military",
+      "confidence": 0.95,
+      "evidence": "Catalogue record vessel classification: military; Catalogue description refers to 'battlecruiser' and 'German battleship'."
+    },
+    "casualties": {
+      "value": "NEEDS_REVIEW",
+      "confidence": 0.5,
+      "evidence": "Conflict between catalogue value (1932) and catalogue description ('nearly 2,000' with '36 survived', implying ~1,964 deaths). External source context suggests ~1,932 deaths, but catalogue record is ground truth for the field value; requires human verification of which source the 1932 figure originates from."
+    },
+    "location_context": {
+      "value": "Arctic Ocean, Battle of the North Cape",
+      "confidence": 0.95,
+      "evidence": "Catalogue record sea/location field: Arctic Ocean, Battle of the North Cape."
+    }
+  },
+  "sources_consulted": [
+    "https://en.wikipedia.org/wiki/German_battleship_Scharnhorst",
+    "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_World_War_II",
+    "Catalogue record description field"
+  ],
+  "conflicts": [
+    {
+      "field": "casualties",
+      "observed": 1932,
+      "expected": "~1964 (derived from 'nearly 2,000' crew and '36 survived' in catalogue description)",
+      "reasoning": "The catalogue description states 'nearly 2,000 crew' with '36 survived', which mathematically implies approximately 1,964 deaths. The specific value of 1,932 in the catalogue field contradicts this internal description. While 1,932 is a commonly cited historical figure, the catalogue record itself contains an internal inconsistency between its metadata and its descriptive text."
+    }
+  ],
+  "insufficient_evidence_fields": [],
+  "uncertainty_notes": "The casualty figure (deaths) presents an internal conflict within the catalogue record between the numeric field (1932) and the descriptive text (implied ~1,964). The numeric value of 1932 is preserved in the conflict log but flagged as NEEDS_REVIEW because it cannot be validated against the provided catalogue description alone without external verification. The vessel classification is broadly 'military', but the description specifies 'battleship' or 'battlecruiser'; the provided classification 'military' is retained as it is the catalogue ground truth. Coordinate precision is noted as 'approx' in the catalogue; no specific coordinates were included in the output as per rules.",
+  "fact_check": {
+    "verdict": "conflict",
+    "conflicts": [
+      {
+        "field": "casualties",
+        "observed": 1932,
+        "expected": "~1964 (derived from 'nearly 2,000' crew and '36 survived' in catalogue description)",
+        "reasoning": "The catalogue description states 'nearly 2,000 crew' with '36 survived', which mathematically implies approximately 1,964 deaths. The specific value of 1,932 in the catalogue field contradicts this internal description. While 1,932 is a commonly cited historical figure, the catalogue record itself contains an internal inconsistency between its metadata and its descriptive text."
+      }
+    ],
+    "checks_run": [
+      "schema_types",
+      "coordinate_ban",
+      "no_evidence",
+      "invented_date",
+      "perturbation"
+    ]
+  },
+  "confidence": 0.0,
+  "model": "agnes/agnes-3.0-flash",
+  "provider": "freellmapi",
+  "prompt_version": "pv-2",
+  "generated_at": "2026-12-29T13:15:30.992233+00:00",
+  "validation_status": "pending_human_review",
+  "human_approval_required": true,
+  "auto_approved": false,
+  "machine_eligible": false,
+  "validation_flags": [],
+  "perturbation_applied": false,
+  "evidence_audit_summary": {
+    "ok": false,
+    "findings_count": 3,
+    "classification": {
+      "date": "verified",
+      "vessel_type": "verified",
+      "casualties": "verified",
+      "location_context": "verified"
+    }
+  },
+  "provenance_summary": {
+    "max_level": 1,
+    "level_counts": {
+      "0": 0,
+      "1": 4,
+      "2": 0
+    },
+    "ok": true
+  },
+  "quality_gate": {
+    "decision": "REJECTED",
+    "scores": {
+      "factual_confidence": 0.1,
+      "provenance_quality": 0.25,
+      "evidence_support": 1.0,
+      "overall": 0.415
+    },
+    "findings": [
+      {
+        "severity": "critical",
+        "code": "evidence_audit_failed",
+        "field": null,
+        "message": "fabricated_citation: sources_consulted entry is neither a provided source URL nor an explicit absence statement: Catalogue record description field"
+      },
+      {
+        "severity": "major",
+        "code": "contradictory_evidence",
+        "field": "casualties",
+        "message": "field casualties: evidence contains contradictory value relative to claimed value 'NEEDS_REVIEW'"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "casualties",
+        "message": "field casualties: evidence contains quotation(s) about a different ship/event, not related to Scharnhorst"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "location_context",
+        "message": "field location_context: evidence contains quotation(s) about a different ship/event, not related to Scharnhorst"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "casualties",
+        "message": "Low provenance trust level 1 for field 'casualties'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "date",
+        "message": "Low provenance trust level 1 for field 'date'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "location_context",
+        "message": "Low provenance trust level 1 for field 'location_context'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "vessel_type",
+        "message": "Low provenance trust level 1 for field 'vessel_type'"
+      },
+      {
+        "severity": "critical",
+        "code": "validation_error",
+        "field": null,
+        "message": "fabricated_citation: sources_consulted entry is neither a provided source URL nor an explicit absence statement: Catalogue record description field"
+      }
+    ],
+    "decision_reason": "Critical defect detected: evidence_audit_failed: fabricated_citation: sources_consulted entry is neither a provided source URL nor an explicit absence statement: Catalogue record description field; validation_error: fabricated_citation: sources_consulted entry is neither a provided source URL nor an explicit absence statement: Catalogue record description field"
+  }
+}

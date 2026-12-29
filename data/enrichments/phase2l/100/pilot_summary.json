@@ -1,0 +1,44 @@
+{
+  "generated_at": "2026-12-29T13:18:39.727031+00:00",
+  "mode": "live",
+  "base_url": "http://127.0.0.1:31415/v1",
+  "model_requested": "auto",
+  "prompt_version": "pv-2",
+  "counts": {
+    "rejected": 40,
+    "quarantined": 60
+  },
+  "decisions_by_type": {
+    "REJECTED": 40,
+    "QUARANTINED": 60
+  },
+  "llm_attempts": 100,
+  "tokens": {
+    "prompt": 508273,
+    "completion": 58516,
+    "total": 568490
+  },
+  "routing": {
+    "agnes/agnes-3.0-flash": 96,
+    "google/gemini-robotics-er-2-preview": 1,
+    "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b": 2,
+    "openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": 1
+  },
+  "legacy_checkpoint_migrated": 0,
+  "exit_code": 0,
+  "artifacts": [
+    "data/enrichments/phase2l/100/REVIEW_SHEET.md",
+    "data/enrichments/phase2l/100/pilot_results.json",
+    "data/enrichments/phase2l/100/pilot_summary.json",
+    "data/enrichments/phase2l/100/pilot_execution.log",
+    "data/enrichments/phase2l/100/rejected_records.json",
+    "data/enrichments/phase2l/100/quarantined_records.json",
+    "data/enrichments/phase2l/100/provenance_report.json",
+    "data/enrichments/phase2l/100/evidence_audit.json",
+    "data/enrichments/phase2l/100/execution.log"
+  ],
+  "success_criteria": {
+    "target": ">=3 successfully enriched eligible records (if eligible)",
+    "gates": "pv-1 validator unchanged; no quality gate weakened; evidence audit + provenance + quality gate all run"
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "id": "wsk-mt-terra-nova",
+  "original_record_key": {
+    "name": "MT Terra Nova",
+    "slug": "mt-terra-nova",
+    "record_content_hash": "3e0bbf2269eeeea5"
+  },
+  "generated_description": "MT Terra Nova was a cargo vessel that sank off Limay, Philippines on 25 July 2024.",
+  "suggested_fields": {
+    "date": {
+      "value": "2024-07-25",
+      "confidence": 1.0,
+      "evidence": "Catalogue field: Date: 2024-07-25"
+    },
+    "vessel_type": {
+      "value": "cargo",
+      "confidence": 0.95,
+      "evidence": "Catalogue field: Vessel Classification: cargo; Catalogue Description mentions 'oil tanker' which is a sub-type of cargo"
+    },
+    "casualties": {
+      "value": "UNKNOWN",
+      "confidence": 0.0,
+      "evidence": "Catalogue field: Deaths / Casualties: Unknown; No sources provided"
+    },
+    "location_context": {
+      "value": "Sank off Limay, Philippines",
+      "confidence": 1.0,
+      "evidence": "Catalogue field: Sea / Location: Sank off Limay, Philippines"
+    }
+  },
+  "sources_consulted": [],
+  "conflicts": [],
+  "insufficient_evidence_fields": [
+    "casualties"
+  ],
+  "uncertainty_notes": "The catalogue description states 'oil tanker' while the classification field states 'cargo'. While 'cargo' is the broader correct category, the specific sub-type 'oil tanker' is noted in the description. No external sources were provided to verify the vessel's identity, specific incident details beyond the location, or casualty figures. Coordinates (Lat: 14.53, Lon: 120.6) are present in the input but excluded from output per rules.",
+  "fact_check": {
+    "verdict": "insufficient",
+    "conflicts": [],
+    "checks_run": [
+      "schema_types",
+      "coordinate_ban",
+      "no_evidence",
+      "invented_date",
+      "perturbation"
+    ]
+  },
+  "confidence": 0.7375,
+  "model": "agnes/agnes-3.0-flash",
+  "provider": "freellmapi",
+  "prompt_version": "pv-2",
+  "generated_at": "2026-12-29T13:12:24.793454+00:00",
+  "validation_status": "pending_human_review",
+  "human_approval_required": true,
+  "auto_approved": false,
+  "machine_eligible": true,
+  "validation_flags": [
+    "coordinate_echo_in_text"
+  ],
+  "perturbation_applied": false,
+  "evidence_audit_summary": {
+    "ok": true,
+    "findings_count": 3,
+    "classification": {
+      "date": "verified",
+      "vessel_type": "verified",
+      "casualties": "verified",
+      "location_context": "verified"
+    }
+  },
+  "provenance_summary": {
+    "max_level": 1,
+    "level_counts": {
+      "0": 0,
+      "1": 4,
+      "2": 0
+    },
+    "ok": true
+  },
+  "quality_gate": {
+    "decision": "QUARANTINED",
+    "scores": {
+      "factual_confidence": 1.0,
+      "provenance_quality": 0.25,
+      "evidence_support": 1.0,
+      "overall": 0.775
+    },
+    "findings": [
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "vessel_type",
+        "message": "field vessel_type: evidence contains quotation(s) about a different ship/event, not related to MT Terra Nova"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "casualties",
+        "message": "field casualties: evidence contains quotation(s) about a different ship/event, not related to MT Terra Nova"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "location_context",
+        "message": "field location_context: evidence contains quotation(s) about a different ship/event, not related to MT Terra Nova"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "casualties",
+        "message": "Low provenance trust level 1 for field 'casualties'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "date",
+        "message": "Low provenance trust level 1 for field 'date'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "location_context",
+        "message": "Low provenance trust level 1 for field 'location_context'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "vessel_type",
+        "message": "Low provenance trust level 1 for field 'vessel_type'"
+      }
+    ],
+    "decision_reason": "Major defect detected: unrelated_quotation: field vessel_type: evidence contains quotation(s) about a different ship/event, not related to MT Terra Nova; unrelated_quotation: field casualties: evidence contains quotation(s) about a different ship/event, not related to MT Terra Nova; unrelated_quotation: field location_context: evidence contains quotation(s) about a different ship/event, not related to MT Terra Nova; unsupported_claim: Low provenance trust level 1 for field 'casualties'; unsupported_claim: Low provenance trust level 1 for field 'date'; unsupported_claim: Low provenance trust level 1 for field 'location_context'; unsupported_claim: Low provenance trust level 1 for field 'vessel_type'"
+  }
+}

@@ -1,0 +1,164 @@
+{
+  "id": "wsk-princess-of-the-orient",
+  "original_record_key": {
+    "name": "MV Princess of the Orient",
+    "slug": "princess-of-the-orient",
+    "record_content_hash": "fe5a934255e0fdfb"
+  },
+  "generated_description": "MV Princess of the Orient was a passenger ferry. Incident: Sank during Typhoon Vicki, Philippines.",
+  "suggested_fields": {
+    "date": {
+      "value": "1998-09-18",
+      "confidence": 1.0,
+      "evidence": "Input catalogue record field 'Date': 1998-09-18."
+    },
+    "vessel_type": {
+      "value": "ferry",
+      "confidence": 1.0,
+      "evidence": "Input catalogue record field 'Vessel Classification': ferry."
+    },
+    "casualties": {
+      "value": "UNKNOWN",
+      "confidence": 0.0,
+      "evidence": "Input catalogue record field 'Deaths / Casualties': Unknown; no sources provided."
+    },
+    "location_context": {
+      "value": "Sank during Typhoon Vicki, Philippines",
+      "confidence": 0.5,
+      "evidence": "Input catalogue record field 'Sea / Location': Sank during Typhoon Vicki, Philippines. Note: Typhoon Vicki occurred in 1984, which conflicts with the catalogue date of 1998."
+    }
+  },
+  "sources_consulted": [],
+  "conflicts": [
+    {
+      "field": "location_context",
+      "observed": "Catalogue states 'Sank during Typhoon Vicki, Philippines' and Date is '1998-09-18'",
+      "expected": "Consistency between weather event name and date (Typhoon Vicki is historically associated with 1984)",
+      "reasoning": "The catalogue record asserts the sinking occurred during Typhoon Vicki on 1998-09-18. While the catalogue is ground truth for the *record*, there is a well-known historical discrepancy (Vicki is not a 1998 typhoon name in standard records). Since I cannot verify the correct typhoon name or date with provided sources (none provided), I flag this as a conflict requiring review, rather than silently correcting the date or the typhoon name."
+    }
+  ],
+  "insufficient_evidence_fields": [
+    "casualties"
+  ],
+  "uncertainty_notes": "The catalogue record links 'Typhoon Vicki' with the year 1998. Without external sources, this temporal inconsistency cannot be resolved. The casualty count is explicitly marked Unknown in the catalogue. No sources were provided to verify or enrich these fields. The coordinate precision is approximate per the catalogue metadata.",
+  "fact_check": {
+    "verdict": "conflict",
+    "conflicts": [
+      {
+        "field": "location_context",
+        "observed": "Catalogue states 'Sank during Typhoon Vicki, Philippines' and Date is '1998-09-18'",
+        "expected": "Consistency between weather event name and date (Typhoon Vicki is historically associated with 1984)",
+        "reasoning": "The catalogue record asserts the sinking occurred during Typhoon Vicki on 1998-09-18. While the catalogue is ground truth for the *record*, there is a well-known historical discrepancy (Vicki is not a 1998 typhoon name in standard records). Since I cannot verify the correct typhoon name or date with provided sources (none provided), I flag this as a conflict requiring review, rather than silently correcting the date or the typhoon name."
+      }
+    ],
+    "checks_run": [
+      "schema_types",
+      "coordinate_ban",
+      "no_evidence",
+      "invented_date",
+      "perturbation"
+    ]
+  },
+  "confidence": 0.625,
+  "model": "agnes/agnes-3.0-flash",
+  "provider": "freellmapi",
+  "prompt_version": "pv-2",
+  "generated_at": "2026-12-29T13:09:42.506139+00:00",
+  "validation_status": "pending_human_review",
+  "human_approval_required": true,
+  "auto_approved": false,
+  "machine_eligible": true,
+  "validation_flags": [],
+  "perturbation_applied": false,
+  "evidence_audit_summary": {
+    "ok": true,
+    "findings_count": 6,
+    "classification": {
+      "date": "verified",
+      "vessel_type": "verified",
+      "casualties": "verified",
+      "location_context": "verified"
+    }
+  },
+  "provenance_summary": {
+    "max_level": 1,
+    "level_counts": {
+      "0": 0,
+      "1": 4,
+      "2": 0
+    },
+    "ok": true
+  },
+  "quality_gate": {
+    "decision": "QUARANTINED",
+    "scores": {
+      "factual_confidence": 1.0,
+      "provenance_quality": 0.25,
+      "evidence_support": 1.0,
+      "overall": 0.775
+    },
+    "findings": [
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "date",
+        "message": "field date: evidence contains quotation(s) about a different ship/event, not related to MV Princess of the Orient"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "vessel_type",
+        "message": "field vessel_type: evidence contains quotation(s) about a different ship/event, not related to MV Princess of the Orient"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "casualties",
+        "message": "field casualties: evidence contains quotation(s) about a different ship/event, not related to MV Princess of the Orient"
+      },
+      {
+        "severity": "major",
+        "code": "contradictory_evidence",
+        "field": "location_context",
+        "message": "field location_context: evidence contains contradictory value relative to claimed value 'Sank during Typhoon Vicki, Philippines'"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "location_context",
+        "message": "field location_context: evidence contains quotation(s) about a different ship/event, not related to MV Princess of the Orient"
+      },
+      {
+        "severity": "major",
+        "code": "numeric_date_mismatch",
+        "field": "location_context",
+        "message": "field location_context: numeric/date value in evidence differs from claimed/recorded value"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "casualties",
+        "message": "Low provenance trust level 1 for field 'casualties'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "date",
+        "message": "Low provenance trust level 1 for field 'date'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "location_context",
+        "message": "Low provenance trust level 1 for field 'location_context'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "vessel_type",
+        "message": "Low provenance trust level 1 for field 'vessel_type'"
+      }
+    ],
+    "decision_reason": "Major defect detected: unrelated_quotation: field date: evidence contains quotation(s) about a different ship/event, not related to MV Princess of the Orient; unrelated_quotation: field vessel_type: evidence contains quotation(s) about a different ship/event, not related to MV Princess of the Orient; unrelated_quotation: field casualties: evidence contains quotation(s) about a different ship/event, not related to MV Princess of the Orient; contradictory_evidence: field location_context: evidence contains contradictory value relative to claimed value 'Sank during Typhoon Vicki, Philippines'; unrelated_quotation: field location_context: evidence contains quotation(s) about a different ship/event, not related to MV Princess of the Orient; numeric_date_mismatch: field location_context: numeric/date value in evidence differs from claimed/recorded value; unsupported_claim: Low provenance trust level 1 for field 'casualties'; unsupported_claim: Low provenance trust level 1 for field 'date'; unsupported_claim: Low provenance trust level 1 for field 'location_context'; unsupported_claim: Low provenance trust level 1 for field 'vessel_type'"
+  }
+}

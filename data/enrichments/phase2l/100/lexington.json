@@ -1,0 +1,143 @@
+{
+  "id": "wsk-lexington",
+  "original_record_key": {
+    "name": "Lexington",
+    "slug": "lexington",
+    "record_content_hash": "2f505b719a4b8928"
+  },
+  "generated_description": "Catalogue record describes the Lexington as a cargo shipwreck off the Scottish coast, with an unknown date and unknown casualties. The catalogue places it in international waters at approximately latitude 55.782655, longitude -6.619345. The only provided source is a Wikidata item (Q103778439); no further primary or secondary evidence was supplied in the input to enrich or verify the record.",
+  "suggested_fields": {
+    "date": {
+      "value": "UNKNOWN",
+      "confidence": 0.0,
+      "evidence": "Catalogue field 'Date' is 'Unknown' and no provided source supplies a date."
+    },
+    "vessel_type": {
+      "value": "cargo",
+      "confidence": 1.0,
+      "evidence": "Catalogue field 'Vessel Classification' is 'cargo'; this suggestion echoes the catalogue value without change."
+    },
+    "casualties": {
+      "value": "UNKNOWN",
+      "confidence": 0.0,
+      "evidence": "Catalogue field 'Deaths / Casualties' is 'Unknown' and no provided source supplies a figure."
+    },
+    "location_context": {
+      "value": "international waters",
+      "confidence": 1.0,
+      "evidence": "Catalogue field 'Sea / Location' is 'international waters'; this suggestion echoes the catalogue value without change."
+    }
+  },
+  "sources_consulted": [
+    "https://www.wikidata.org/wiki/Q103778439"
+  ],
+  "conflicts": [],
+  "insufficient_evidence_fields": [
+    "date",
+    "casualties"
+  ],
+  "uncertainty_notes": "No additional evidence beyond the catalogue record and the listed Wikidata URL was provided; therefore date and casualties remain UNKNOWN. The vessel type and location context mirror the catalogue and carry no new inference. Coordinate values are not emitted in any suggested field; they appear only in the catalogue echo within the description as catalogue values (catalogue value: 55.782655, -6.619345). No conflicts were detected because no suggested field overrides a mapped catalogue value.",
+  "fact_check": {
+    "verdict": "insufficient",
+    "conflicts": [],
+    "checks_run": [
+      "schema_types",
+      "coordinate_ban",
+      "no_evidence",
+      "invented_date",
+      "perturbation"
+    ]
+  },
+  "confidence": 0.5,
+  "model": "agnes/agnes-3.0-flash",
+  "provider": "freellmapi",
+  "prompt_version": "pv-2",
+  "generated_at": "2026-12-29T13:08:45.380468+00:00",
+  "validation_status": "pending_human_review",
+  "human_approval_required": true,
+  "auto_approved": false,
+  "machine_eligible": true,
+  "validation_flags": [
+    "coordinate_echo_in_text"
+  ],
+  "perturbation_applied": false,
+  "evidence_audit_summary": {
+    "ok": true,
+    "findings_count": 4,
+    "classification": {
+      "date": "verified",
+      "vessel_type": "verified",
+      "casualties": "verified",
+      "location_context": "verified"
+    }
+  },
+  "provenance_summary": {
+    "max_level": 1,
+    "level_counts": {
+      "0": 0,
+      "1": 4,
+      "2": 0
+    },
+    "ok": true
+  },
+  "quality_gate": {
+    "decision": "QUARANTINED",
+    "scores": {
+      "factual_confidence": 1.0,
+      "provenance_quality": 0.25,
+      "evidence_support": 1.0,
+      "overall": 0.775
+    },
+    "findings": [
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "date",
+        "message": "field date: evidence contains quotation(s) about a different ship/event, not related to Lexington"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "vessel_type",
+        "message": "field vessel_type: evidence contains quotation(s) about a different ship/event, not related to Lexington"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "casualties",
+        "message": "field casualties: evidence contains quotation(s) about a different ship/event, not related to Lexington"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "location_context",
+        "message": "field location_context: evidence contains quotation(s) about a different ship/event, not related to Lexington"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "casualties",
+        "message": "Low provenance trust level 1 for field 'casualties'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "date",
+        "message": "Low provenance trust level 1 for field 'date'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "location_context",
+        "message": "Low provenance trust level 1 for field 'location_context'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "vessel_type",
+        "message": "Low provenance trust level 1 for field 'vessel_type'"
+      }
+    ],
+    "decision_reason": "Major defect detected: unrelated_quotation: field date: evidence contains quotation(s) about a different ship/event, not related to Lexington; unrelated_quotation: field vessel_type: evidence contains quotation(s) about a different ship/event, not related to Lexington; unrelated_quotation: field casualties: evidence contains quotation(s) about a different ship/event, not related to Lexington; unrelated_quotation: field location_context: evidence contains quotation(s) about a different ship/event, not related to Lexington; unsupported_claim: Low provenance trust level 1 for field 'casualties'; unsupported_claim: Low provenance trust level 1 for field 'date'; unsupported_claim: Low provenance trust level 1 for field 'location_context'; unsupported_claim: Low provenance trust level 1 for field 'vessel_type'"
+  }
+}

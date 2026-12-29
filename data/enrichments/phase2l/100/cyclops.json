@@ -1,0 +1,164 @@
+{
+  "id": "wsk-cyclops",
+  "original_record_key": {
+    "name": "RMS Cyclops",
+    "slug": "cyclops",
+    "record_content_hash": "653bd1a5c90b4869"
+  },
+  "generated_description": "The retired 102-foot offshore supply vessel was intentionally sunk in 2023 as an artificial reef eight miles (13 km) south of East Pass, Destin, Florida. The catalogue record indicates the location is in international waters, but the description cites a specific distance and directional reference to a named locality on the Florida coast.",
+  "suggested_fields": {
+    "date": {
+      "value": 2023,
+      "confidence": 0.95,
+      "evidence": "Catalogue field 'Date' explicitly states 2023."
+    },
+    "vessel_type": {
+      "value": "offshore supply vessel",
+      "confidence": 0.85,
+      "evidence": "Catalogue description describes the vessel as a 'retired 102-foot (31 m) offshore supply vessel', which is more specific than the catalogue classification 'cargo'."
+    },
+    "casualties": {
+      "value": 0,
+      "confidence": 0.6,
+      "evidence": "Catalogue field 'Deaths / Casualties' is marked 'Unknown'. The description states it was 'sunk as an artificial reef', which implies an intentional, controlled operation with crew already ashore (retired). Inferring 0 casualties from context but marking confidence moderate due to lack of explicit confirmation of absence."
+    },
+    "location_context": {
+      "value": "international waters",
+      "confidence": 0.9,
+      "evidence": "Catalogue field 'Sea / Location' explicitly states 'international waters'."
+    }
+  },
+  "sources_consulted": [],
+  "conflicts": [
+    {
+      "field": "casualties",
+      "observed": "Unknown",
+      "expected": 0,
+      "reasoning": "Suggested value of 0 is inferred from the context that the vessel was retired and intentionally sunk as a reef, implying no crew on board. The catalogue record explicitly marks this field as Unknown. This is a difference between a suggested inference and the mapped catalogue field."
+    },
+    {
+      "field": "vessel_type",
+      "observed": "cargo",
+      "expected": "offshore supply vessel",
+      "reasoning": "Suggested value is more specific than the mapped catalogue field. 'Offshore supply vessel' is a subtype or specific function, whereas 'cargo' is a broader classification. The suggested value differs from the mapped field text."
+    }
+  ],
+  "insufficient_evidence_fields": [
+    "casualties"
+  ],
+  "uncertainty_notes": "The casualties field is marked as 'Unknown' in the catalogue. While the description implies a controlled sinking of a retired vessel with no casualties, this is an inference. It cannot be confirmed without additional sources explicitly stating casualty figures or confirming no crew were present. The location description ('eight miles south of East Pass') is geographically inconsistent with the 'international waters' classification, as it places the wreck in the Gulf of Mexico coastal waters. However, the 'Sea / Location' field is treated as ground truth.",
+  "fact_check": {
+    "verdict": "conflict",
+    "conflicts": [
+      {
+        "field": "casualties",
+        "observed": "Unknown",
+        "expected": 0,
+        "reasoning": "Suggested value of 0 is inferred from the context that the vessel was retired and intentionally sunk as a reef, implying no crew on board. The catalogue record explicitly marks this field as Unknown. This is a difference between a suggested inference and the mapped catalogue field."
+      },
+      {
+        "field": "vessel_type",
+        "observed": "cargo",
+        "expected": "offshore supply vessel",
+        "reasoning": "Suggested value is more specific than the mapped catalogue field. 'Offshore supply vessel' is a subtype or specific function, whereas 'cargo' is a broader classification. The suggested value differs from the mapped field text."
+      }
+    ],
+    "checks_run": [
+      "schema_types",
+      "coordinate_ban",
+      "no_evidence",
+      "invented_date",
+      "perturbation"
+    ]
+  },
+  "confidence": 0.825,
+  "model": "agnes/agnes-3.0-flash",
+  "provider": "freellmapi",
+  "prompt_version": "pv-2",
+  "generated_at": "2026-12-29T13:06:51.715951+00:00",
+  "validation_status": "pending_human_review",
+  "human_approval_required": true,
+  "auto_approved": false,
+  "machine_eligible": true,
+  "validation_flags": [],
+  "perturbation_applied": false,
+  "evidence_audit_summary": {
+    "ok": true,
+    "findings_count": 4,
+    "classification": {
+      "date": "verified",
+      "vessel_type": "verified",
+      "casualties": "verified",
+      "location_context": "verified"
+    }
+  },
+  "provenance_summary": {
+    "max_level": 1,
+    "level_counts": {
+      "0": 0,
+      "1": 4,
+      "2": 0
+    },
+    "ok": true
+  },
+  "quality_gate": {
+    "decision": "QUARANTINED",
+    "scores": {
+      "factual_confidence": 1.0,
+      "provenance_quality": 0.25,
+      "evidence_support": 1.0,
+      "overall": 0.775
+    },
+    "findings": [
+      {
+        "severity": "major",
+        "code": "contradictory_evidence",
+        "field": "vessel_type",
+        "message": "field vessel_type: evidence contains contradictory value relative to claimed value 'offshore supply vessel'"
+      },
+      {
+        "severity": "major",
+        "code": "numeric_date_mismatch",
+        "field": "vessel_type",
+        "message": "field vessel_type: numeric/date value in evidence differs from claimed/recorded value"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "casualties",
+        "message": "field casualties: evidence contains quotation(s) about a different ship/event, not related to RMS Cyclops"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "location_context",
+        "message": "field location_context: evidence contains quotation(s) about a different ship/event, not related to RMS Cyclops"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "casualties",
+        "message": "Low provenance trust level 1 for field 'casualties'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "date",
+        "message": "Low provenance trust level 1 for field 'date'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "location_context",
+        "message": "Low provenance trust level 1 for field 'location_context'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "vessel_type",
+        "message": "Low provenance trust level 1 for field 'vessel_type'"
+      }
+    ],
+    "decision_reason": "Major defect detected: contradictory_evidence: field vessel_type: evidence contains contradictory value relative to claimed value 'offshore supply vessel'; numeric_date_mismatch: field vessel_type: numeric/date value in evidence differs from claimed/recorded value; unrelated_quotation: field casualties: evidence contains quotation(s) about a different ship/event, not related to RMS Cyclops; unrelated_quotation: field location_context: evidence contains quotation(s) about a different ship/event, not related to RMS Cyclops; unsupported_claim: Low provenance trust level 1 for field 'casualties'; unsupported_claim: Low provenance trust level 1 for field 'date'; unsupported_claim: Low provenance trust level 1 for field 'location_context'; unsupported_claim: Low provenance trust level 1 for field 'vessel_type'"
+  }
+}

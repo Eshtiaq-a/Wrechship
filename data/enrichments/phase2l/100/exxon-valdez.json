@@ -1,0 +1,140 @@
+{
+  "id": "wsk-exxon-valdez",
+  "original_record_key": {
+    "name": "Exxon Valdez",
+    "slug": "exxon-valdez",
+    "record_content_hash": "ed761b702e0d82cd"
+  },
+  "generated_description": "On March 24, 1989, the Exxon Valdez grounded on Bligh Reef in Prince William Sound, Alaska, resulting in a massive crude oil spill of 11-38 million gallons that caused severe environmental damage to local ecosystems.",
+  "suggested_fields": {
+    "date": {
+      "value": "1989-03-24",
+      "confidence": 1.0,
+      "evidence": "Catalogue record field 'Date' and Wikipedia source"
+    },
+    "vessel_type": {
+      "value": "crude oil tanker",
+      "confidence": 0.95,
+      "evidence": "Wikipedia source identifies vessel as 'oil supertanker' and catalogue description mentions 'tanker'"
+    },
+    "casualties": {
+      "value": 0,
+      "confidence": 1.0,
+      "evidence": "Catalogue record field 'Deaths / Casualties'"
+    },
+    "location_context": {
+      "value": "Bligh Reef, Prince William Sound, Alaska, USA",
+      "confidence": 1.0,
+      "evidence": "Catalogue description and Wikipedia source specify 'Bligh Reef' in Prince William Sound"
+    }
+  },
+  "sources_consulted": [
+    "https://en.wikipedia.org/wiki/Exxon_Valdez_oil_spill"
+  ],
+  "conflicts": [],
+  "insufficient_evidence_fields": [],
+  "uncertainty_notes": "The catalogue record provides exact coordinates (60.84, -146.88). The spill volume range (11-38 million gallons) reflects historical reporting discrepancies but is preserved as stated in the catalogue.",
+  "fact_check": {
+    "verdict": "insufficient",
+    "conflicts": [],
+    "checks_run": [
+      "schema_types",
+      "coordinate_ban",
+      "no_evidence",
+      "invented_date",
+      "perturbation"
+    ]
+  },
+  "confidence": 0.0,
+  "model": "agnes/agnes-3.0-flash",
+  "provider": "freellmapi",
+  "prompt_version": "pv-2",
+  "generated_at": "2026-12-29T13:18:29.577830+00:00",
+  "validation_status": "pending_human_review",
+  "human_approval_required": true,
+  "auto_approved": false,
+  "machine_eligible": false,
+  "validation_flags": [
+    "coordinate_echo_in_text"
+  ],
+  "perturbation_applied": false,
+  "evidence_audit_summary": {
+    "ok": true,
+    "findings_count": 3,
+    "classification": {
+      "date": "verified",
+      "vessel_type": "verified",
+      "casualties": "verified",
+      "location_context": "verified"
+    }
+  },
+  "provenance_summary": {
+    "max_level": 1,
+    "level_counts": {
+      "0": 0,
+      "1": 4,
+      "2": 0
+    },
+    "ok": true
+  },
+  "quality_gate": {
+    "decision": "REJECTED",
+    "scores": {
+      "factual_confidence": 0.1,
+      "provenance_quality": 0.25,
+      "evidence_support": 1.0,
+      "overall": 0.415
+    },
+    "findings": [
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "date",
+        "message": "field date: evidence contains quotation(s) about a different ship/event, not related to Exxon Valdez"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "casualties",
+        "message": "field casualties: evidence contains quotation(s) about a different ship/event, not related to Exxon Valdez"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "location_context",
+        "message": "field location_context: evidence contains quotation(s) about a different ship/event, not related to Exxon Valdez"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "casualties",
+        "message": "Low provenance trust level 1 for field 'casualties'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "date",
+        "message": "Low provenance trust level 1 for field 'date'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "location_context",
+        "message": "Low provenance trust level 1 for field 'location_context'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "vessel_type",
+        "message": "Low provenance trust level 1 for field 'vessel_type'"
+      },
+      {
+        "severity": "critical",
+        "code": "validation_error",
+        "field": null,
+        "message": "unsupported_assertion"
+      }
+    ],
+    "decision_reason": "Critical defect detected: validation_error: unsupported_assertion"
+  }
+}

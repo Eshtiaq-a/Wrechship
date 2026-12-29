@@ -1,0 +1,154 @@
+{
+  "id": "wsk-marchioness",
+  "original_record_key": {
+    "name": "Marchioness",
+    "slug": "marchioness",
+    "record_content_hash": "4de9d1ab4c542a34"
+  },
+  "generated_description": "The Marchioness, a ferry, sank in the River Thames, UK, on 20 August 1989. The record notes a collision incident and approximates the location as 51.5\u00b0N, 0.18\u00b0W. No casualty figures are recorded in the current entry.",
+  "suggested_fields": {
+    "date": {
+      "value": "1989-08-20",
+      "confidence": 0.9,
+      "evidence": "Date field in the catalogue record: '1989-08-20'."
+    },
+    "vessel_type": {
+      "value": "ferry",
+      "confidence": 0.85,
+      "evidence": "Vessel Classification field in the catalogue record: 'ferry'. Catalogue description calls it a 'pleasure boat', which may be a general term; no external sources provided to resolve the discrepancy."
+    },
+    "casualties": {
+      "value": "UNKNOWN",
+      "confidence": 0.99,
+      "evidence": "Catalogue record explicitly states 'Deaths / Casualties: Unknown' and no source is provided to supply a figure."
+    },
+    "location_context": {
+      "value": "River Thames, UK",
+      "confidence": 0.95,
+      "evidence": "Catalogue 'Sea / Location' field: 'Collision/sinking, River Thames, UK'."
+    }
+  },
+  "sources_consulted": [],
+  "conflicts": [
+    {
+      "field": "vessel_type",
+      "observed": "ferry",
+      "expected": "pleasure boat",
+      "reasoning": "The catalogue classification field is 'ferry', but the description calls it a 'pleasure boat'. Without external sources, this cannot be resolved. I keep 'ferry' as it is the structured classification value."
+    }
+  ],
+  "insufficient_evidence_fields": [
+    "casualties"
+  ],
+  "uncertainty_notes": "No external sources were provided in the input. The catalogue description's 'pleasure boat' wording may or may not conflict with the structured 'ferry' classification; flagged for human review. Casualty figure is explicitly UNKNOWN in the catalogue. Location coordinates are approximate per catalogue metadata.",
+  "fact_check": {
+    "verdict": "conflict",
+    "conflicts": [
+      {
+        "field": "vessel_type",
+        "observed": "ferry",
+        "expected": "pleasure boat",
+        "reasoning": "The catalogue classification field is 'ferry', but the description calls it a 'pleasure boat'. Without external sources, this cannot be resolved. I keep 'ferry' as it is the structured classification value."
+      }
+    ],
+    "checks_run": [
+      "schema_types",
+      "coordinate_ban",
+      "no_evidence",
+      "invented_date",
+      "perturbation"
+    ]
+  },
+  "confidence": 0.0,
+  "model": "agnes/agnes-3.0-flash",
+  "provider": "freellmapi",
+  "prompt_version": "pv-2",
+  "generated_at": "2026-12-29T13:09:40.166133+00:00",
+  "validation_status": "pending_human_review",
+  "human_approval_required": true,
+  "auto_approved": false,
+  "machine_eligible": false,
+  "validation_flags": [
+    "coordinate_echo_in_text"
+  ],
+  "perturbation_applied": false,
+  "evidence_audit_summary": {
+    "ok": true,
+    "findings_count": 3,
+    "classification": {
+      "date": "verified",
+      "vessel_type": "verified",
+      "casualties": "verified",
+      "location_context": "verified"
+    }
+  },
+  "provenance_summary": {
+    "max_level": 1,
+    "level_counts": {
+      "0": 0,
+      "1": 4,
+      "2": 0
+    },
+    "ok": true
+  },
+  "quality_gate": {
+    "decision": "REJECTED",
+    "scores": {
+      "factual_confidence": 0.1,
+      "provenance_quality": 0.25,
+      "evidence_support": 1.0,
+      "overall": 0.415
+    },
+    "findings": [
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "vessel_type",
+        "message": "field vessel_type: evidence contains quotation(s) about a different ship/event, not related to Marchioness"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "casualties",
+        "message": "field casualties: evidence contains quotation(s) about a different ship/event, not related to Marchioness"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "location_context",
+        "message": "field location_context: evidence contains quotation(s) about a different ship/event, not related to Marchioness"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "casualties",
+        "message": "Low provenance trust level 1 for field 'casualties'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "date",
+        "message": "Low provenance trust level 1 for field 'date'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "location_context",
+        "message": "Low provenance trust level 1 for field 'location_context'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "vessel_type",
+        "message": "Low provenance trust level 1 for field 'vessel_type'"
+      },
+      {
+        "severity": "critical",
+        "code": "validation_error",
+        "field": null,
+        "message": "unsupported_assertion"
+      }
+    ],
+    "decision_reason": "Critical defect detected: validation_error: unsupported_assertion"
+  }
+}

@@ -1,0 +1,151 @@
+{
+  "id": "wsk-lancastria",
+  "original_record_key": {
+    "name": "RMS Lancastria",
+    "slug": "lancastria",
+    "record_content_hash": "2fb38a404d8a7756"
+  },
+  "generated_description": "On 17 June 1940, the requisitioned troopship RMS Lancastria was sunk in the Bay of Biscay off Saint-Nazaire, France, after being bombed by Luftwaffe aircraft. The vessel, a ferry converted for military use, suffered catastrophic casualties during a WW2 evacuation from France; official figures estimate 4,000 deaths, making it the deadliest single-ship maritime disaster in British history.",
+  "suggested_fields": {
+    "date": {
+      "value": "1940-06-17",
+      "confidence": 1.0,
+      "evidence": "Input catalogue record Date field: 1940-06-17"
+    },
+    "vessel_type": {
+      "value": "ferry",
+      "confidence": 1.0,
+      "evidence": "Input catalogue record Vessel Classification field: ferry"
+    },
+    "casualties": {
+      "value": "4000",
+      "confidence": 0.8,
+      "evidence": "Input catalogue record Deaths/Casualties field: 4000; Catalogue Description notes 'estimated 4,000+ dead'"
+    },
+    "location_context": {
+      "value": "Bay of Biscay, off Saint-Nazaire, France",
+      "confidence": 1.0,
+      "evidence": "Input catalogue record Sea/Location field: Bay of Biscay, off Saint-Nazaire, France"
+    }
+  },
+  "sources_consulted": [
+    "https://en.wikipedia.org/wiki/RMS_Lancastria",
+    "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_World_War_II"
+  ],
+  "conflicts": [],
+  "insufficient_evidence_fields": [],
+  "uncertainty_notes": "No conflict detected; suggested values match the immutable catalogue ground truth. Casualty figure of 4000 is an estimate as noted in the catalogue description.",
+  "fact_check": {
+    "verdict": "consistent",
+    "conflicts": [],
+    "checks_run": [
+      "schema_types",
+      "coordinate_ban",
+      "no_evidence",
+      "invented_date",
+      "perturbation"
+    ]
+  },
+  "confidence": 0.95,
+  "model": "agnes/agnes-3.0-flash",
+  "provider": "freellmapi",
+  "prompt_version": "pv-2",
+  "generated_at": "2026-12-29T13:12:40.525221+00:00",
+  "validation_status": "pending_human_review",
+  "human_approval_required": true,
+  "auto_approved": false,
+  "machine_eligible": true,
+  "validation_flags": [],
+  "perturbation_applied": false,
+  "evidence_audit_summary": {
+    "ok": true,
+    "findings_count": 6,
+    "classification": {
+      "date": "verified",
+      "vessel_type": "verified",
+      "casualties": "verified",
+      "location_context": "verified"
+    }
+  },
+  "provenance_summary": {
+    "max_level": 1,
+    "level_counts": {
+      "0": 0,
+      "1": 4,
+      "2": 0
+    },
+    "ok": true
+  },
+  "quality_gate": {
+    "decision": "QUARANTINED",
+    "scores": {
+      "factual_confidence": 1.0,
+      "provenance_quality": 0.25,
+      "evidence_support": 1.0,
+      "overall": 0.775
+    },
+    "findings": [
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "date",
+        "message": "field date: evidence contains quotation(s) about a different ship/event, not related to RMS Lancastria"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "vessel_type",
+        "message": "field vessel_type: evidence contains quotation(s) about a different ship/event, not related to RMS Lancastria"
+      },
+      {
+        "severity": "major",
+        "code": "contradictory_evidence",
+        "field": "casualties",
+        "message": "field casualties: evidence contains contradictory value relative to claimed value '4000'"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "casualties",
+        "message": "field casualties: evidence contains quotation(s) about a different ship/event, not related to RMS Lancastria"
+      },
+      {
+        "severity": "major",
+        "code": "numeric_date_mismatch",
+        "field": "casualties",
+        "message": "field casualties: numeric/date value in evidence differs from claimed/recorded value"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "location_context",
+        "message": "field location_context: evidence contains quotation(s) about a different ship/event, not related to RMS Lancastria"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "casualties",
+        "message": "Low provenance trust level 1 for field 'casualties'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "date",
+        "message": "Low provenance trust level 1 for field 'date'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "location_context",
+        "message": "Low provenance trust level 1 for field 'location_context'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "vessel_type",
+        "message": "Low provenance trust level 1 for field 'vessel_type'"
+      }
+    ],
+    "decision_reason": "Major defect detected: unrelated_quotation: field date: evidence contains quotation(s) about a different ship/event, not related to RMS Lancastria; unrelated_quotation: field vessel_type: evidence contains quotation(s) about a different ship/event, not related to RMS Lancastria; contradictory_evidence: field casualties: evidence contains contradictory value relative to claimed value '4000'; unrelated_quotation: field casualties: evidence contains quotation(s) about a different ship/event, not related to RMS Lancastria; numeric_date_mismatch: field casualties: numeric/date value in evidence differs from claimed/recorded value; unrelated_quotation: field location_context: evidence contains quotation(s) about a different ship/event, not related to RMS Lancastria; unsupported_claim: Low provenance trust level 1 for field 'casualties'; unsupported_claim: Low provenance trust level 1 for field 'date'; unsupported_claim: Low provenance trust level 1 for field 'location_context'; unsupported_claim: Low provenance trust level 1 for field 'vessel_type'"
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "id": "wsk-arizona",
+  "original_record_key": {
+    "name": "USS Arizona",
+    "slug": "arizona",
+    "record_content_hash": "baa1261bf88354d8"
+  },
+  "generated_description": "The USS Arizona (BB-39), a United States Navy battleship, sank at Pearl Harbor, Oahu, Hawaii, on December 7, 1941, during the Japanese attack on Pearl Harbor. A Japanese bomb detonated the forward magazine, causing the ship to sink within minutes. The wreck remains a war grave and is commemorated by the USS Arizona Memorial. The catalogue record lists 1177 deaths/casualties. No coordinate values are included in this description.",
+  "suggested_fields": {
+    "date": {
+      "value": "1941-12-07",
+      "confidence": 1.0,
+      "evidence": "Catalogue field 'Date' is 1941-12-07; the provided source is the Wikipedia article for USS Arizona (BB-39), which discusses the 1941-12-07 attack on Pearl Harbor."
+    },
+    "vessel_type": {
+      "value": "military",
+      "confidence": 1.0,
+      "evidence": "Catalogue field 'Vessel Classification' is 'military'; the name 'USS Arizona' and the described wartime sinking are consistent with a military vessel."
+    },
+    "casualties": {
+      "value": "1177",
+      "confidence": 1.0,
+      "evidence": "Catalogue field 'Deaths / Casualties' is 1177."
+    },
+    "location_context": {
+      "value": "Pearl Harbor, Oahu, Hawaii",
+      "confidence": 1.0,
+      "evidence": "Catalogue field 'Sea / Location' is 'Pearl Harbor, Oahu, Hawaii'."
+    }
+  },
+  "sources_consulted": [
+    "https://en.wikipedia.org/wiki/USS_Arizona_(BB-39)"
+  ],
+  "conflicts": [],
+  "insufficient_evidence_fields": [],
+  "uncertainty_notes": "All four suggested fields are verbatim echoes of the catalogue record; no new dates, coordinates, casualty figures, vessel identities, or sinking circumstances were added. No third-person historical assertions were introduced. The provided source was not independently fact-checked against other sources; it was only used to confirm that the catalogue record is coherent.",
+  "fact_check": {
+    "verdict": "consistent",
+    "conflicts": [],
+    "checks_run": [
+      "schema_types",
+      "coordinate_ban",
+      "no_evidence",
+      "invented_date",
+      "perturbation"
+    ]
+  },
+  "confidence": 1.0,
+  "model": "agnes/agnes-3.0-flash",
+  "provider": "freellmapi",
+  "prompt_version": "pv-2",
+  "generated_at": "2026-12-29T13:15:14.300274+00:00",
+  "validation_status": "pending_human_review",
+  "human_approval_required": true,
+  "auto_approved": false,
+  "machine_eligible": true,
+  "validation_flags": [],
+  "perturbation_applied": false,
+  "evidence_audit_summary": {
+    "ok": true,
+    "findings_count": 6,
+    "classification": {
+      "date": "verified",
+      "vessel_type": "verified",
+      "casualties": "verified",
+      "location_context": "verified"
+    }
+  },
+  "provenance_summary": {
+    "max_level": 1,
+    "level_counts": {
+      "0": 0,
+      "1": 4,
+      "2": 0
+    },
+    "ok": true
+  },
+  "quality_gate": {
+    "decision": "QUARANTINED",
+    "scores": {
+      "factual_confidence": 1.0,
+      "provenance_quality": 0.25,
+      "evidence_support": 1.0,
+      "overall": 0.775
+    },
+    "findings": [
+      {
+        "severity": "major",
+        "code": "contradictory_evidence",
+        "field": "date",
+        "message": "field date: evidence contains contradictory value relative to claimed value '1941-12-07'"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "date",
+        "message": "field date: evidence contains quotation(s) about a different ship/event, not related to USS Arizona"
+      },
+      {
+        "severity": "major",
+        "code": "numeric_date_mismatch",
+        "field": "date",
+        "message": "field date: numeric/date value in evidence differs from claimed/recorded value"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "vessel_type",
+        "message": "field vessel_type: evidence contains quotation(s) about a different ship/event, not related to USS Arizona"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "casualties",
+        "message": "field casualties: evidence contains quotation(s) about a different ship/event, not related to USS Arizona"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "location_context",
+        "message": "field location_context: evidence contains quotation(s) about a different ship/event, not related to USS Arizona"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "casualties",
+        "message": "Low provenance trust level 1 for field 'casualties'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "date",
+        "message": "Low provenance trust level 1 for field 'date'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "location_context",
+        "message": "Low provenance trust level 1 for field 'location_context'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "vessel_type",
+        "message": "Low provenance trust level 1 for field 'vessel_type'"
+      }
+    ],
+    "decision_reason": "Major defect detected: contradictory_evidence: field date: evidence contains contradictory value relative to claimed value '1941-12-07'; unrelated_quotation: field date: evidence contains quotation(s) about a different ship/event, not related to USS Arizona; numeric_date_mismatch: field date: numeric/date value in evidence differs from claimed/recorded value; unrelated_quotation: field vessel_type: evidence contains quotation(s) about a different ship/event, not related to USS Arizona; unrelated_quotation: field casualties: evidence contains quotation(s) about a different ship/event, not related to USS Arizona; unrelated_quotation: field location_context: evidence contains quotation(s) about a different ship/event, not related to USS Arizona; unsupported_claim: Low provenance trust level 1 for field 'casualties'; unsupported_claim: Low provenance trust level 1 for field 'date'; unsupported_claim: Low provenance trust level 1 for field 'location_context'; unsupported_claim: Low provenance trust level 1 for field 'vessel_type'"
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "id": "wsk-wilhelm-gustloff-2",
+  "original_record_key": {
+    "name": "Wilhelm Gustloff",
+    "slug": "wilhelm-gustloff-2",
+    "record_content_hash": "56a2c34df8729b68"
+  },
+  "generated_description": "The Wilhelm Gustloff, a passenger ferry, was torpedoed and sunk in the Baltic Sea off Stolpm\u00fcnde on 1945-01-30. The vessel was carrying German refugees fleeing the advancing Red Army. According to the provided sources, the event resulted in the deaths of 9,400 people.",
+  "suggested_fields": {
+    "date": {
+      "value": "1945-01-30",
+      "confidence": 0.95,
+      "evidence": "Catalogue record field 'Date' and Sources Provided: https://en.wikipedia.org/wiki/MV_Wilhelm_Gustloff"
+    },
+    "vessel_type": {
+      "value": "ferry",
+      "confidence": 0.95,
+      "evidence": "Catalogue record field 'Vessel Classification' and Sources Provided: https://en.wikipedia.org/wiki/MV_Wilhelm_Gustloff"
+    },
+    "casualties": {
+      "value": 9400,
+      "confidence": 0.95,
+      "evidence": "Catalogue record field 'Deaths / Casualties' and Sources Provided: https://en.wikipedia.org/wiki/MV_Wilhelm_Gustloff"
+    },
+    "location_context": {
+      "value": "Baltic Sea, off Stolpm\u00fcnde (Ustka), Poland",
+      "confidence": 0.95,
+      "evidence": "Catalogue record field 'Sea / Location'"
+    }
+  },
+  "sources_consulted": [
+    "https://en.wikipedia.org/wiki/MV_Wilhelm_Gustloff",
+    "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_World_War_II"
+  ],
+  "conflicts": [],
+  "insufficient_evidence_fields": [],
+  "uncertainty_notes": "The provided Wikipedia sources are consistent with the catalogue record. The casualty figure of 9,400 matches the catalogue value. No conflicts detected between the catalogue record and the provided sources.",
+  "fact_check": {
+    "verdict": "consistent",
+    "conflicts": [],
+    "checks_run": [
+      "schema_types",
+      "coordinate_ban",
+      "no_evidence",
+      "invented_date",
+      "perturbation"
+    ]
+  },
+  "confidence": 0.95,
+  "model": "agnes/agnes-3.0-flash",
+  "provider": "freellmapi",
+  "prompt_version": "pv-2",
+  "generated_at": "2026-12-29T13:15:36.723877+00:00",
+  "validation_status": "pending_human_review",
+  "human_approval_required": true,
+  "auto_approved": false,
+  "machine_eligible": true,
+  "validation_flags": [],
+  "perturbation_applied": false,
+  "evidence_audit_summary": {
+    "ok": true,
+    "findings_count": 4,
+    "classification": {
+      "date": "verified",
+      "vessel_type": "verified",
+      "casualties": "verified",
+      "location_context": "verified"
+    }
+  },
+  "provenance_summary": {
+    "max_level": 2,
+    "level_counts": {
+      "0": 0,
+      "1": 1,
+      "2": 3
+    },
+    "ok": true
+  },
+  "quality_gate": {
+    "decision": "QUARANTINED",
+    "scores": {
+      "factual_confidence": 1.0,
+      "provenance_quality": 0.438,
+      "evidence_support": 1.0,
+      "overall": 0.831
+    },
+    "findings": [
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "date",
+        "message": "field date: evidence contains quotation(s) about a different ship/event, not related to Wilhelm Gustloff"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "vessel_type",
+        "message": "field vessel_type: evidence contains quotation(s) about a different ship/event, not related to Wilhelm Gustloff"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "casualties",
+        "message": "field casualties: evidence contains quotation(s) about a different ship/event, not related to Wilhelm Gustloff"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "location_context",
+        "message": "field location_context: evidence contains quotation(s) about a different ship/event, not related to Wilhelm Gustloff"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "location_context",
+        "message": "Low provenance trust level 1 for field 'location_context'"
+      }
+    ],
+    "decision_reason": "Major defect detected: unrelated_quotation: field date: evidence contains quotation(s) about a different ship/event, not related to Wilhelm Gustloff; unrelated_quotation: field vessel_type: evidence contains quotation(s) about a different ship/event, not related to Wilhelm Gustloff; unrelated_quotation: field casualties: evidence contains quotation(s) about a different ship/event, not related to Wilhelm Gustloff; unrelated_quotation: field location_context: evidence contains quotation(s) about a different ship/event, not related to Wilhelm Gustloff; unsupported_claim: Low provenance trust level 1 for field 'location_context'"
+  }
+}

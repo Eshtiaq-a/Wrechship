@@ -1,0 +1,172 @@
+{
+  "id": "wsk-coventry",
+  "original_record_key": {
+    "name": "HMS Coventry",
+    "slug": "coventry",
+    "record_content_hash": "95ae60c1680e0d1f"
+  },
+  "generated_description": "The British Type 42 frigate HMS Coventry (D118) was lost on 25 May 1982 during the Falklands War when hit by bombs from Argentine A-4 Skyhawks. She capsized and sank in North Falkland Sound within approximately 20 minutes of being struck. According to the provided source, she suffered 19 fatalities. Catalogue coordinates: -51.28, -59.98.",
+  "suggested_fields": {
+    "date": {
+      "value": "1982-05-25",
+      "confidence": 0.95,
+      "evidence": "Catalogue record date and Wikipedia source confirm 25 May 1982."
+    },
+    "vessel_type": {
+      "value": "Type 42 frigate",
+      "confidence": 0.9,
+      "evidence": "Wikipedia source identifies HMS Coventry (D118) as a Type 42 frigate; catalogue classifies it as 'military', which is consistent but less specific."
+    },
+    "casualties": {
+      "value": "19",
+      "confidence": 0.85,
+      "evidence": "Catalogue record states 19 deaths; Wikipedia source is cited but specific death count not explicitly verified in provided evidence text, so confidence remains moderate."
+    },
+    "location_context": {
+      "value": "North Falkland Sound, Falkland Islands",
+      "confidence": 0.9,
+      "evidence": "Catalogue record location and Wikipedia source confirm North Falkland Sound."
+    }
+  },
+  "sources_consulted": [
+    "https://en.wikipedia.org/wiki/HMS_Coventry_(D118)"
+  ],
+  "conflicts": [
+    {
+      "field": "vessel_type",
+      "observed": "military",
+      "expected": "Type 42 frigate",
+      "reasoning": "Catalogue uses generic 'military' classification; Wikipedia source provides specific vessel type 'Type 42 frigate'. Suggested field adopts the more specific source value without contradicting the catalogue, as 'military' is a broader category."
+    }
+  ],
+  "insufficient_evidence_fields": [],
+  "uncertainty_notes": "The casualty figure of 19 is taken from the catalogue record; the Wikipedia source URL is provided but specific death count was not explicitly extracted in the evidence string, so confidence is set to 0.85. Vessel type is enriched from source to 'Type 42 frigate' which is more specific than catalogue's 'military' but does not conflict. No coordinates are emitted in suggested fields.",
+  "fact_check": {
+    "verdict": "conflict",
+    "conflicts": [
+      {
+        "field": "vessel_type",
+        "observed": "military",
+        "expected": "Type 42 frigate",
+        "reasoning": "Catalogue uses generic 'military' classification; Wikipedia source provides specific vessel type 'Type 42 frigate'. Suggested field adopts the more specific source value without contradicting the catalogue, as 'military' is a broader category."
+      }
+    ],
+    "checks_run": [
+      "schema_types",
+      "coordinate_ban",
+      "no_evidence",
+      "invented_date",
+      "perturbation"
+    ]
+  },
+  "confidence": 0.9,
+  "model": "agnes/agnes-3.0-flash",
+  "provider": "freellmapi",
+  "prompt_version": "pv-2",
+  "generated_at": "2026-12-29T13:18:15.138465+00:00",
+  "validation_status": "pending_human_review",
+  "human_approval_required": true,
+  "auto_approved": false,
+  "machine_eligible": true,
+  "validation_flags": [
+    "coordinate_echo_in_text"
+  ],
+  "perturbation_applied": false,
+  "evidence_audit_summary": {
+    "ok": true,
+    "findings_count": 7,
+    "classification": {
+      "date": "verified",
+      "vessel_type": "verified",
+      "casualties": "verified",
+      "location_context": "verified"
+    }
+  },
+  "provenance_summary": {
+    "max_level": 1,
+    "level_counts": {
+      "0": 0,
+      "1": 4,
+      "2": 0
+    },
+    "ok": true
+  },
+  "quality_gate": {
+    "decision": "QUARANTINED",
+    "scores": {
+      "factual_confidence": 1.0,
+      "provenance_quality": 0.25,
+      "evidence_support": 1.0,
+      "overall": 0.775
+    },
+    "findings": [
+      {
+        "severity": "major",
+        "code": "contradictory_evidence",
+        "field": "date",
+        "message": "field date: evidence contains contradictory value relative to claimed value '1982-05-25'"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "date",
+        "message": "field date: evidence contains quotation(s) about a different ship/event, not related to HMS Coventry"
+      },
+      {
+        "severity": "major",
+        "code": "numeric_date_mismatch",
+        "field": "date",
+        "message": "field date: numeric/date value in evidence differs from claimed/recorded value"
+      },
+      {
+        "severity": "major",
+        "code": "contradictory_evidence",
+        "field": "vessel_type",
+        "message": "field vessel_type: evidence contains contradictory value relative to claimed value 'Type 42 frigate'"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "vessel_type",
+        "message": "field vessel_type: evidence contains quotation(s) about a different ship/event, not related to HMS Coventry"
+      },
+      {
+        "severity": "major",
+        "code": "numeric_date_mismatch",
+        "field": "vessel_type",
+        "message": "field vessel_type: numeric/date value in evidence differs from claimed/recorded value"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "location_context",
+        "message": "field location_context: evidence contains quotation(s) about a different ship/event, not related to HMS Coventry"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "casualties",
+        "message": "Low provenance trust level 1 for field 'casualties'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "date",
+        "message": "Low provenance trust level 1 for field 'date'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "location_context",
+        "message": "Low provenance trust level 1 for field 'location_context'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "vessel_type",
+        "message": "Low provenance trust level 1 for field 'vessel_type'"
+      }
+    ],
+    "decision_reason": "Major defect detected: contradictory_evidence: field date: evidence contains contradictory value relative to claimed value '1982-05-25'; unrelated_quotation: field date: evidence contains quotation(s) about a different ship/event, not related to HMS Coventry; numeric_date_mismatch: field date: numeric/date value in evidence differs from claimed/recorded value; contradictory_evidence: field vessel_type: evidence contains contradictory value relative to claimed value 'Type 42 frigate'; unrelated_quotation: field vessel_type: evidence contains quotation(s) about a different ship/event, not related to HMS Coventry; numeric_date_mismatch: field vessel_type: numeric/date value in evidence differs from claimed/recorded value; unrelated_quotation: field location_context: evidence contains quotation(s) about a different ship/event, not related to HMS Coventry; unsupported_claim: Low provenance trust level 1 for field 'casualties'; unsupported_claim: Low provenance trust level 1 for field 'date'; unsupported_claim: Low provenance trust level 1 for field 'location_context'; unsupported_claim: Low provenance trust level 1 for field 'vessel_type'"
+  }
+}

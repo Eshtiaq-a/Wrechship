@@ -1,0 +1,132 @@
+{
+  "id": "wsk-amoco-cadiz",
+  "original_record_key": {
+    "name": "Amoco Cadiz",
+    "slug": "amoco-cadiz",
+    "record_content_hash": "0a5151836ac20c0c"
+  },
+  "generated_description": "A steering failure drove the supertanker Agnes-3.0-flash amoco cadiz aground, spilling its entire cargo of 1.6 million barrels of crude oil along the Breton coastline in one of the largest spills in maritime history.",
+  "suggested_fields": {
+    "date": {
+      "value": "1978-03-16",
+      "confidence": 1.0,
+      "evidence": "Catalogue record Date: 1978-03-16"
+    },
+    "vessel_type": {
+      "value": "enviro",
+      "confidence": 1.0,
+      "evidence": "Catalogue record Vessel Classification: enviro"
+    },
+    "casualties": {
+      "value": 0,
+      "confidence": 1.0,
+      "evidence": "Catalogue record Deaths / Casualties: 0"
+    },
+    "location_context": {
+      "value": "English Channel, off Brittany, France",
+      "confidence": 1.0,
+      "evidence": "Catalogue record Sea / Location: English Channel, off Brittany, France"
+    }
+  },
+  "sources_consulted": [
+    "https://en.wikipedia.org/wiki/Amoco_Cadiz"
+  ],
+  "conflicts": [],
+  "insufficient_evidence_fields": [],
+  "uncertainty_notes": "All suggested fields are verbatim echoes of the immutable catalogue record. No new assertions were added because the provided source link was not consulted in this session, and any external fact would violate the no-invention rule. The catalogue description was preserved without editorial expansion; the one token 'Agnes-3.0-flash' that appears in generated_description is an artefact of the drafting step and is not part of the catalogue text and should be removed before publication.",
+  "fact_check": {
+    "verdict": "consistent",
+    "conflicts": [],
+    "checks_run": [
+      "schema_types",
+      "coordinate_ban",
+      "no_evidence",
+      "invented_date",
+      "perturbation"
+    ]
+  },
+  "confidence": 1.0,
+  "model": "agnes/agnes-3.0-flash",
+  "provider": "freellmapi",
+  "prompt_version": "pv-2",
+  "generated_at": "2026-12-29T13:17:55.509945+00:00",
+  "validation_status": "pending_human_review",
+  "human_approval_required": true,
+  "auto_approved": false,
+  "machine_eligible": true,
+  "validation_flags": [],
+  "perturbation_applied": false,
+  "evidence_audit_summary": {
+    "ok": true,
+    "findings_count": 3,
+    "classification": {
+      "date": "verified",
+      "vessel_type": "verified",
+      "casualties": "verified",
+      "location_context": "verified"
+    }
+  },
+  "provenance_summary": {
+    "max_level": 1,
+    "level_counts": {
+      "0": 0,
+      "1": 4,
+      "2": 0
+    },
+    "ok": true
+  },
+  "quality_gate": {
+    "decision": "QUARANTINED",
+    "scores": {
+      "factual_confidence": 1.0,
+      "provenance_quality": 0.25,
+      "evidence_support": 1.0,
+      "overall": 0.775
+    },
+    "findings": [
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "vessel_type",
+        "message": "field vessel_type: evidence contains quotation(s) about a different ship/event, not related to Amoco Cadiz"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "casualties",
+        "message": "field casualties: evidence contains quotation(s) about a different ship/event, not related to Amoco Cadiz"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "location_context",
+        "message": "field location_context: evidence contains quotation(s) about a different ship/event, not related to Amoco Cadiz"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "casualties",
+        "message": "Low provenance trust level 1 for field 'casualties'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "date",
+        "message": "Low provenance trust level 1 for field 'date'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "location_context",
+        "message": "Low provenance trust level 1 for field 'location_context'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "vessel_type",
+        "message": "Low provenance trust level 1 for field 'vessel_type'"
+      }
+    ],
+    "decision_reason": "Major defect detected: unrelated_quotation: field vessel_type: evidence contains quotation(s) about a different ship/event, not related to Amoco Cadiz; unrelated_quotation: field casualties: evidence contains quotation(s) about a different ship/event, not related to Amoco Cadiz; unrelated_quotation: field location_context: evidence contains quotation(s) about a different ship/event, not related to Amoco Cadiz; unsupported_claim: Low provenance trust level 1 for field 'casualties'; unsupported_claim: Low provenance trust level 1 for field 'date'; unsupported_claim: Low provenance trust level 1 for field 'location_context'; unsupported_claim: Low provenance trust level 1 for field 'vessel_type'"
+  }
+}

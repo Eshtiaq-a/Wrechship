@@ -1,0 +1,152 @@
+{
+  "id": "wsk-prince-of-wales",
+  "original_record_key": {
+    "name": "HMS Prince of Wales",
+    "slug": "prince-of-wales",
+    "record_content_hash": "3937a10fea97b81b"
+  },
+  "generated_description": "On 10 December 1941, HMS Prince of Wales and her sister HMS Repulse were sunk by Japanese air force dive-bombers and level-bombers off the coast of Malaya. The battle was the first time a modern battleship was lost to air attack without the intervention of opposing ships. The loss of the two capital ships without air cover demonstrated the vulnerability of the Royal Navy to air power in the Pacific theatre. Both ships suffered heavy casualties, including 327 deaths aboard Prince of Wales.",
+  "suggested_fields": {
+    "date": {
+      "value": "1941-12-10",
+      "confidence": 1.0,
+      "evidence": "Catalogue Date: 1941-12-10; Source: https://en.wikipedia.org/wiki/HMS_Prince_of_Wales_(53) lists the sinking date as 10 December 1941."
+    },
+    "vessel_type": {
+      "value": "military",
+      "confidence": 0.9,
+      "evidence": "Catalogue Vessel Classification: military; Source: https://en.wikipedia.org/wiki/HMS_Prince_of_Wales_(53) identifies the vessel as a King George V-class battleship."
+    },
+    "casualties": {
+      "value": "327",
+      "confidence": 0.8,
+      "evidence": "Catalogue Deaths / Casualties: 327; Source: https://en.wikipedia.org/wiki/HMS_Prince_of_Wales_(53) lists 307 deaths, indicating a potential discrepancy requiring review."
+    },
+    "location_context": {
+      "value": "South China Sea, off Kuantan, Malaya",
+      "confidence": 0.7,
+      "evidence": "Catalogue Sea / Location: South China Sea, off Kuantan, Malaya; Source: https://en.wikipedia.org/wiki/HMS_Prince_of_Wales_(53) states the battle took place off the coast of Kuantan, Malaya, in the South China Sea."
+    }
+  },
+  "sources_consulted": [
+    "https://en.wikipedia.org/wiki/HMS_Prince_of_Wales_(53)"
+  ],
+  "conflicts": [
+    {
+      "field": "casualties",
+      "observed": "327 (Catalogue)",
+      "expected": "307 (Source)",
+      "reasoning": "The catalogue lists 327 casualties, but the provided Wikipedia source lists 307 deaths for HMS Prince of Wales. Human verification of primary sources is required to determine the accurate figure."
+    }
+  ],
+  "insufficient_evidence_fields": [],
+  "uncertainty_notes": "The casualty figure shows a discrepancy between the catalogue (327) and the provided source (307). The specific cause of death breakdown (died in sinking vs. died in hospitals later) is not specified in the provided source, which may account for the difference. All other fields are consistent with the provided source.",
+  "fact_check": {
+    "verdict": "conflict",
+    "conflicts": [
+      {
+        "field": "casualties",
+        "observed": "327 (Catalogue)",
+        "expected": "307 (Source)",
+        "reasoning": "The catalogue lists 327 casualties, but the provided Wikipedia source lists 307 deaths for HMS Prince of Wales. Human verification of primary sources is required to determine the accurate figure."
+      }
+    ],
+    "checks_run": [
+      "schema_types",
+      "coordinate_ban",
+      "no_evidence",
+      "invented_date",
+      "perturbation"
+    ]
+  },
+  "confidence": 0.85,
+  "model": "agnes/agnes-3.0-flash",
+  "provider": "freellmapi",
+  "prompt_version": "pv-2",
+  "generated_at": "2026-12-29T13:15:10.100878+00:00",
+  "validation_status": "pending_human_review",
+  "human_approval_required": true,
+  "auto_approved": false,
+  "machine_eligible": true,
+  "validation_flags": [],
+  "perturbation_applied": false,
+  "evidence_audit_summary": {
+    "ok": true,
+    "findings_count": 8,
+    "classification": {
+      "date": "verified",
+      "vessel_type": "verified",
+      "casualties": "verified",
+      "location_context": "verified"
+    }
+  },
+  "provenance_summary": {
+    "max_level": 2,
+    "level_counts": {
+      "0": 0,
+      "1": 0,
+      "2": 4
+    },
+    "ok": true
+  },
+  "quality_gate": {
+    "decision": "QUARANTINED",
+    "scores": {
+      "factual_confidence": 1.0,
+      "provenance_quality": 0.5,
+      "evidence_support": 1.0,
+      "overall": 0.85
+    },
+    "findings": [
+      {
+        "severity": "major",
+        "code": "contradictory_evidence",
+        "field": "date",
+        "message": "field date: evidence contains contradictory value relative to claimed value '1941-12-10'"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "date",
+        "message": "field date: evidence contains quotation(s) about a different ship/event, not related to HMS Prince of Wales"
+      },
+      {
+        "severity": "major",
+        "code": "numeric_date_mismatch",
+        "field": "date",
+        "message": "field date: numeric/date value in evidence differs from claimed/recorded value"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "vessel_type",
+        "message": "field vessel_type: evidence contains quotation(s) about a different ship/event, not related to HMS Prince of Wales"
+      },
+      {
+        "severity": "major",
+        "code": "contradictory_evidence",
+        "field": "casualties",
+        "message": "field casualties: evidence contains contradictory value relative to claimed value '327'"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "casualties",
+        "message": "field casualties: evidence contains quotation(s) about a different ship/event, not related to HMS Prince of Wales"
+      },
+      {
+        "severity": "major",
+        "code": "numeric_date_mismatch",
+        "field": "casualties",
+        "message": "field casualties: numeric/date value in evidence differs from claimed/recorded value"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "location_context",
+        "message": "field location_context: evidence contains quotation(s) about a different ship/event, not related to HMS Prince of Wales"
+      }
+    ],
+    "decision_reason": "Major defect detected: contradictory_evidence: field date: evidence contains contradictory value relative to claimed value '1941-12-10'; unrelated_quotation: field date: evidence contains quotation(s) about a different ship/event, not related to HMS Prince of Wales; numeric_date_mismatch: field date: numeric/date value in evidence differs from claimed/recorded value; unrelated_quotation: field vessel_type: evidence contains quotation(s) about a different ship/event, not related to HMS Prince of Wales; contradictory_evidence: field casualties: evidence contains contradictory value relative to claimed value '327'; unrelated_quotation: field casualties: evidence contains quotation(s) about a different ship/event, not related to HMS Prince of Wales; numeric_date_mismatch: field casualties: numeric/date value in evidence differs from claimed/recorded value; unrelated_quotation: field location_context: evidence contains quotation(s) about a different ship/event, not related to HMS Prince of Wales"
+  }
+}

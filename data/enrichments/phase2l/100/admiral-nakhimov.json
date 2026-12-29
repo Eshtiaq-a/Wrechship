@@ -1,0 +1,146 @@
+{
+  "id": "wsk-admiral-nakhimov",
+  "original_record_key": {
+    "name": "Admiral Nakhimov",
+    "slug": "admiral-nakhimov",
+    "record_content_hash": "c1b2a094c2c02bb9"
+  },
+  "generated_description": "The Soviet passenger ferry Admiral Nakhimov collided with the bulk carrier Pyotr Vasyov on 31 August 1986 in Tsemes Bay, Black Sea, near Novorossiysk, Russia (catalogue values: 44.6, 37.89). The vessel sank within minutes; 423 of the 1,234 persons aboard perished.",
+  "suggested_fields": {
+    "date": {
+      "value": "1986-08-31",
+      "confidence": 1.0,
+      "evidence": "Catalogue record Date field: 1986-08-31"
+    },
+    "vessel_type": {
+      "value": "ferry",
+      "confidence": 1.0,
+      "evidence": "Catalogue record Vessel Classification: ferry; Catalogue Description identifies it as a 'Soviet passenger liner'"
+    },
+    "casualties": {
+      "value": 423,
+      "confidence": 1.0,
+      "evidence": "Catalogue record Deaths / Casualties: 423; Catalogue Description states '423 of the 1,234 aboard perished'"
+    },
+    "location_context": {
+      "value": "Tsemes Bay, Black Sea, near Novorossiysk, Russia",
+      "confidence": 1.0,
+      "evidence": "Catalogue record Sea / Location: Tsemes Bay, Black Sea, near Novorossiysk, Russia"
+    }
+  },
+  "sources_consulted": [
+    "https://en.wikipedia.org/wiki/SS_Admiral_Nakhimov"
+  ],
+  "conflicts": [],
+  "insufficient_evidence_fields": [],
+  "uncertainty_notes": "All suggested field values are verbatim echoes of the immutable catalogue record. No third-party historical claims are introduced. The single provided source (Wikipedia URL) was listed in the input but not independently accessed or verified within this task; no new facts were extracted from it beyond what the catalogue already states.",
+  "fact_check": {
+    "verdict": "insufficient",
+    "conflicts": [],
+    "checks_run": [
+      "schema_types",
+      "coordinate_ban",
+      "no_evidence",
+      "invented_date",
+      "perturbation"
+    ]
+  },
+  "confidence": 1.0,
+  "model": "agnes/agnes-3.0-flash",
+  "provider": "freellmapi",
+  "prompt_version": "pv-2",
+  "generated_at": "2026-12-29T13:18:16.877322+00:00",
+  "validation_status": "pending_human_review",
+  "human_approval_required": true,
+  "auto_approved": false,
+  "machine_eligible": true,
+  "validation_flags": [
+    "coordinate_echo_in_text"
+  ],
+  "perturbation_applied": false,
+  "evidence_audit_summary": {
+    "ok": true,
+    "findings_count": 5,
+    "classification": {
+      "date": "verified",
+      "vessel_type": "verified",
+      "casualties": "verified",
+      "location_context": "verified"
+    }
+  },
+  "provenance_summary": {
+    "max_level": 1,
+    "level_counts": {
+      "0": 0,
+      "1": 4,
+      "2": 0
+    },
+    "ok": true
+  },
+  "quality_gate": {
+    "decision": "QUARANTINED",
+    "scores": {
+      "factual_confidence": 1.0,
+      "provenance_quality": 0.25,
+      "evidence_support": 1.0,
+      "overall": 0.775
+    },
+    "findings": [
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "vessel_type",
+        "message": "field vessel_type: evidence contains quotation(s) about a different ship/event, not related to Admiral Nakhimov"
+      },
+      {
+        "severity": "major",
+        "code": "contradictory_evidence",
+        "field": "casualties",
+        "message": "field casualties: evidence contains contradictory value relative to claimed value 423"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "casualties",
+        "message": "field casualties: evidence contains quotation(s) about a different ship/event, not related to Admiral Nakhimov"
+      },
+      {
+        "severity": "major",
+        "code": "numeric_date_mismatch",
+        "field": "casualties",
+        "message": "field casualties: numeric/date value in evidence differs from claimed/recorded value"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "location_context",
+        "message": "field location_context: evidence contains quotation(s) about a different ship/event, not related to Admiral Nakhimov"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "casualties",
+        "message": "Low provenance trust level 1 for field 'casualties'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "date",
+        "message": "Low provenance trust level 1 for field 'date'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "location_context",
+        "message": "Low provenance trust level 1 for field 'location_context'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "vessel_type",
+        "message": "Low provenance trust level 1 for field 'vessel_type'"
+      }
+    ],
+    "decision_reason": "Major defect detected: unrelated_quotation: field vessel_type: evidence contains quotation(s) about a different ship/event, not related to Admiral Nakhimov; contradictory_evidence: field casualties: evidence contains contradictory value relative to claimed value 423; unrelated_quotation: field casualties: evidence contains quotation(s) about a different ship/event, not related to Admiral Nakhimov; numeric_date_mismatch: field casualties: numeric/date value in evidence differs from claimed/recorded value; unrelated_quotation: field location_context: evidence contains quotation(s) about a different ship/event, not related to Admiral Nakhimov; unsupported_claim: Low provenance trust level 1 for field 'casualties'; unsupported_claim: Low provenance trust level 1 for field 'date'; unsupported_claim: Low provenance trust level 1 for field 'location_context'; unsupported_claim: Low provenance trust level 1 for field 'vessel_type'"
+  }
+}

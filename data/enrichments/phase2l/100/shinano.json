@@ -1,0 +1,188 @@
+{
+  "id": "wsk-shinano",
+  "original_record_key": {
+    "name": "Shinano",
+    "slug": "shinano",
+    "record_content_hash": "5ea37a2fa619a7ee"
+  },
+  "generated_description": "The Shinano was a Yamato-class battleship that was converted into an aircraft carrier. On 29 November 1944, the ship was sunk in the Philippine Sea by torpedoes from the U.S. Navy submarine USS Archer-Fish, reportedly about 200 km (120 mi) southeast of Shingu, Japan. The provided record does not state casualty figures.",
+  "suggested_fields": {
+    "date": {
+      "value": "29 November 1944",
+      "confidence": 1.0,
+      "evidence": "Catalogue record field Date: 29 November 1944; no conflicting evidence provided."
+    },
+    "vessel_type": {
+      "value": "aircraft carrier",
+      "confidence": 0.9,
+      "evidence": "Catalogue Description states: 'A Yamato-class battleship, later converted into an aircraft carrier'."
+    },
+    "casualties": {
+      "value": "UNKNOWN",
+      "confidence": 0.0,
+      "evidence": "Catalogue record field Deaths / Casualties: Unknown; no other casualty data provided in the input."
+    },
+    "location_context": {
+      "value": "Philippine Sea; about 200 km (120 mi) southeast of Shingu, Japan",
+      "confidence": 0.8,
+      "evidence": "Catalogue record fields Sea / Location: Philippine Sea; Catalogue Description specifies '200 kilometres (120 mi) southeast of Shingn, Japan' (spelled Shingu in the description's likely intent, but echoed as 'Shingn' in the source text)."
+    }
+  },
+  "sources_consulted": [],
+  "conflicts": [
+    {
+      "field": "vessel_type",
+      "observed": "cargo",
+      "expected": "aircraft carrier",
+      "reasoning": "The catalogue's Vessel Classification field lists 'cargo', but the Catalogue Description explicitly states the ship was 'a Yamato-class battleship, later converted into an aircraft carrier.' The description is more specific and historically accurate regarding the ship's role at the time of sinking; 'cargo' appears to be an error or a mismatched classification."
+    },
+    {
+      "field": "location_context",
+      "observed": "Philippine Sea",
+      "expected": "Philippine Sea (or potentially Japanese home waters, depending on interpretation of 'southeast of Shingu')",
+      "reasoning": "The catalogue lists the sea as 'Philippine Sea', but the description places the sinking '200 km southeast of Shingu, Japan'. Geographically, 200 km southeast of Shingu (in Japan) is in the Kii Channel or the Pacific Ocean off southern Japan, not the Philippine Sea, which is far to the south. This is a significant geographical contradiction between the Sea field and the Description field."
+    }
+  ],
+  "insufficient_evidence_fields": [
+    "casualties"
+  ],
+  "uncertainty_notes": "There is a major conflict between the catalogue's 'Sea / Location' field (Philippine Sea) and the 'Description' field (200 km southeast of Shingu, Japan). Shingu, Japan is on the Kii Peninsula in Japanese home waters, not in the Philippine Sea. The description likely contains an error regarding the location name or the sea area, or the catalogue sea field is incorrect. No sources were provided to resolve this. The casualty figure is explicitly unknown in the record. The vessel type 'cargo' in the classification field contradicts the description 'aircraft carrier', suggesting a data entry error in the classification field.",
+  "fact_check": {
+    "verdict": "conflict",
+    "conflicts": [
+      {
+        "field": "vessel_type",
+        "observed": "cargo",
+        "expected": "aircraft carrier",
+        "reasoning": "The catalogue's Vessel Classification field lists 'cargo', but the Catalogue Description explicitly states the ship was 'a Yamato-class battleship, later converted into an aircraft carrier.' The description is more specific and historically accurate regarding the ship's role at the time of sinking; 'cargo' appears to be an error or a mismatched classification."
+      },
+      {
+        "field": "location_context",
+        "observed": "Philippine Sea",
+        "expected": "Philippine Sea (or potentially Japanese home waters, depending on interpretation of 'southeast of Shingu')",
+        "reasoning": "The catalogue lists the sea as 'Philippine Sea', but the description places the sinking '200 km southeast of Shingu, Japan'. Geographically, 200 km southeast of Shingu (in Japan) is in the Kii Channel or the Pacific Ocean off southern Japan, not the Philippine Sea, which is far to the south. This is a significant geographical contradiction between the Sea field and the Description field."
+      }
+    ],
+    "checks_run": [
+      "schema_types",
+      "coordinate_ban",
+      "no_evidence",
+      "invented_date",
+      "perturbation"
+    ]
+  },
+  "confidence": 0.675,
+  "model": "agnes/agnes-3.0-flash",
+  "provider": "freellmapi",
+  "prompt_version": "pv-2",
+  "generated_at": "2026-12-29T13:09:28.542413+00:00",
+  "validation_status": "pending_human_review",
+  "human_approval_required": true,
+  "auto_approved": false,
+  "machine_eligible": true,
+  "validation_flags": [],
+  "perturbation_applied": false,
+  "evidence_audit_summary": {
+    "ok": true,
+    "findings_count": 8,
+    "classification": {
+      "date": "verified",
+      "vessel_type": "verified",
+      "casualties": "verified",
+      "location_context": "verified"
+    }
+  },
+  "provenance_summary": {
+    "max_level": 1,
+    "level_counts": {
+      "0": 0,
+      "1": 4,
+      "2": 0
+    },
+    "ok": true
+  },
+  "quality_gate": {
+    "decision": "QUARANTINED",
+    "scores": {
+      "factual_confidence": 1.0,
+      "provenance_quality": 0.25,
+      "evidence_support": 1.0,
+      "overall": 0.775
+    },
+    "findings": [
+      {
+        "severity": "major",
+        "code": "contradictory_evidence",
+        "field": "date",
+        "message": "field date: evidence contains contradictory value relative to claimed value '29 November 1944'"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "date",
+        "message": "field date: evidence contains quotation(s) about a different ship/event, not related to Shinano"
+      },
+      {
+        "severity": "major",
+        "code": "numeric_date_mismatch",
+        "field": "date",
+        "message": "field date: numeric/date value in evidence differs from claimed/recorded value"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "vessel_type",
+        "message": "field vessel_type: evidence contains quotation(s) about a different ship/event, not related to Shinano"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "casualties",
+        "message": "field casualties: evidence contains quotation(s) about a different ship/event, not related to Shinano"
+      },
+      {
+        "severity": "major",
+        "code": "contradictory_evidence",
+        "field": "location_context",
+        "message": "field location_context: evidence contains contradictory value relative to claimed value 'Philippine Sea; about 200 km (120 mi) southeast of Shingu, Japan'"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "location_context",
+        "message": "field location_context: evidence contains quotation(s) about a different ship/event, not related to Shinano"
+      },
+      {
+        "severity": "major",
+        "code": "numeric_date_mismatch",
+        "field": "location_context",
+        "message": "field location_context: numeric/date value in evidence differs from claimed/recorded value"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "casualties",
+        "message": "Low provenance trust level 1 for field 'casualties'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "date",
+        "message": "Low provenance trust level 1 for field 'date'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "location_context",
+        "message": "Low provenance trust level 1 for field 'location_context'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "vessel_type",
+        "message": "Low provenance trust level 1 for field 'vessel_type'"
+      }
+    ],
+    "decision_reason": "Major defect detected: contradictory_evidence: field date: evidence contains contradictory value relative to claimed value '29 November 1944'; unrelated_quotation: field date: evidence contains quotation(s) about a different ship/event, not related to Shinano; numeric_date_mismatch: field date: numeric/date value in evidence differs from claimed/recorded value; unrelated_quotation: field vessel_type: evidence contains quotation(s) about a different ship/event, not related to Shinano; unrelated_quotation: field casualties: evidence contains quotation(s) about a different ship/event, not related to Shinano; contradictory_evidence: field location_context: evidence contains contradictory value relative to claimed value 'Philippine Sea; about 200 km (120 mi) southeast of Shingu, Japan'; unrelated_quotation: field location_context: evidence contains quotation(s) about a different ship/event, not related to Shinano; numeric_date_mismatch: field location_context: numeric/date value in evidence differs from claimed/recorded value; unsupported_claim: Low provenance trust level 1 for field 'casualties'; unsupported_claim: Low provenance trust level 1 for field 'date'; unsupported_claim: Low provenance trust level 1 for field 'location_context'; unsupported_claim: Low provenance trust level 1 for field 'vessel_type'"
+  }
+}

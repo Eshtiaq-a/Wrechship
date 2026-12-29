@@ -1,0 +1,158 @@
+{
+  "id": "wsk-dorchester",
+  "original_record_key": {
+    "name": "SS Dorchester",
+    "slug": "dorchester",
+    "record_content_hash": "1f62f8b62bdecaf6"
+  },
+  "generated_description": "SS Dorchester was a troopship (military) torpedoed in the North Atlantic on 1943-02-03. Casualty figures are not recorded in the catalogue.",
+  "suggested_fields": {
+    "date": {
+      "value": "1943-02-03",
+      "confidence": 1.0,
+      "evidence": "Catalogue field 'Date' is 1943-02-03; no conflict detected."
+    },
+    "vessel_type": {
+      "value": "military",
+      "confidence": 1.0,
+      "evidence": "Catalogue field 'Vessel Classification' is military; catalogue description identifies it as a troopship."
+    },
+    "casualties": {
+      "value": "UNKNOWN",
+      "confidence": 0.0,
+      "evidence": "Catalogue field 'Deaths / Casualties' is explicitly 'Unknown'; no other sources provided."
+    },
+    "location_context": {
+      "value": "Torpedoed, North Atlantic",
+      "confidence": 1.0,
+      "evidence": "Catalogue fields 'Sea / Location' and description state 'Torpedoed, North Atlantic'; catalogue coordinates are approx 59, -41."
+    }
+  },
+  "sources_consulted": [
+    "Catalogue record for SS Dorchester provided in input"
+  ],
+  "conflicts": [],
+  "insufficient_evidence_fields": [
+    "casualties"
+  ],
+  "uncertainty_notes": "No external sources were provided; all fields rely solely on the catalogue record. Casualty figures are explicitly unknown. Coordinates (catalogue value: 59, -41) are noted as approximate. No conflicting evidence was identified.",
+  "fact_check": {
+    "verdict": "consistent",
+    "conflicts": [],
+    "checks_run": [
+      "schema_types",
+      "coordinate_ban",
+      "no_evidence",
+      "invented_date",
+      "perturbation"
+    ]
+  },
+  "confidence": 0.0,
+  "model": "agnes/agnes-3.0-flash",
+  "provider": "freellmapi",
+  "prompt_version": "pv-2",
+  "generated_at": "2026-12-29T13:09:11.693197+00:00",
+  "validation_status": "pending_human_review",
+  "human_approval_required": true,
+  "auto_approved": false,
+  "machine_eligible": false,
+  "validation_flags": [],
+  "perturbation_applied": false,
+  "evidence_audit_summary": {
+    "ok": false,
+    "findings_count": 5,
+    "classification": {
+      "date": "verified",
+      "vessel_type": "verified",
+      "casualties": "verified",
+      "location_context": "verified"
+    }
+  },
+  "provenance_summary": {
+    "max_level": 1,
+    "level_counts": {
+      "0": 0,
+      "1": 4,
+      "2": 0
+    },
+    "ok": true
+  },
+  "quality_gate": {
+    "decision": "REJECTED",
+    "scores": {
+      "factual_confidence": 0.1,
+      "provenance_quality": 0.25,
+      "evidence_support": 1.0,
+      "overall": 0.415
+    },
+    "findings": [
+      {
+        "severity": "critical",
+        "code": "evidence_audit_failed",
+        "field": null,
+        "message": "fabricated_citation: sources_consulted entry is neither a provided source URL nor an explicit absence statement: Catalogue record for SS Dorchester provided in input"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "vessel_type",
+        "message": "field vessel_type: evidence contains quotation(s) about a different ship/event, not related to SS Dorchester"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "casualties",
+        "message": "field casualties: evidence contains quotation(s) about a different ship/event, not related to SS Dorchester"
+      },
+      {
+        "severity": "major",
+        "code": "contradictory_evidence",
+        "field": "location_context",
+        "message": "field location_context: evidence contains contradictory value relative to claimed value 'Torpedoed, North Atlantic'"
+      },
+      {
+        "severity": "major",
+        "code": "unrelated_quotation",
+        "field": "location_context",
+        "message": "field location_context: evidence contains quotation(s) about a different ship/event, not related to SS Dorchester"
+      },
+      {
+        "severity": "major",
+        "code": "numeric_date_mismatch",
+        "field": "location_context",
+        "message": "field location_context: numeric/date value in evidence differs from claimed/recorded value"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "casualties",
+        "message": "Low provenance trust level 1 for field 'casualties'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "date",
+        "message": "Low provenance trust level 1 for field 'date'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "location_context",
+        "message": "Low provenance trust level 1 for field 'location_context'"
+      },
+      {
+        "severity": "major",
+        "code": "unsupported_claim",
+        "field": "vessel_type",
+        "message": "Low provenance trust level 1 for field 'vessel_type'"
+      },
+      {
+        "severity": "critical",
+        "code": "validation_error",
+        "field": null,
+        "message": "fabricated_citation: sources_consulted entry is neither a provided source URL nor an explicit absence statement: Catalogue record for SS Dorchester provided in input"
+      }
+    ],
+    "decision_reason": "Critical defect detected: evidence_audit_failed: fabricated_citation: sources_consulted entry is neither a provided source URL nor an explicit absence statement: Catalogue record for SS Dorchester provided in input; validation_error: fabricated_citation: sources_consulted entry is neither a provided source URL nor an explicit absence statement: Catalogue record for SS Dorchester provided in input"
+  }
+}
