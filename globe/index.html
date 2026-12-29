@@ -1606,7 +1606,6 @@ type: funnel (Funnel Display / Funnel Sans + DM Mono)
                 <p class="t-label">Developers</p>
                 <a href="/#product">API<span>REST, sub-100ms, GeoJSON</span></a>
                 <a href="/#product">Exports<span>JSON, CSV, KML, GPX</span></a>
-                <a href="/api/">Docs<span>OpenAPI spec &amp; examples</span></a>
               </div>
               <a class="menu-card span-3 start-10" href="/about/">
                 <div class="panel"><img class="frame__img" src="/assets/photos/maritime-researcher.jpg" alt="Researcher analyzing wreck data on screen" loading="lazy"></div>
@@ -1819,6 +1818,41 @@ type: funnel (Funnel Display / Funnel Sans + DM Mono)
 
   <!-- Homepage UI scripts -->
   <script type="module" src="/assets/assets/system.js"></script>
+<script type="module" src="/assets/assets/lenis/lenis.min.js"></script>
+<script type="module">
+// Lenis smooth scroll - provides buttery-smooth scrolling
+const lenis = new Lenis({
+  duration: 1200,
+  easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+  direction: 'vertical',
+  gestureDirection: 'vertical',
+  smooth: true,
+  mouseMultiplier: 1,
+  smoothTouch: false,
+  limitTransform: true,
+});
+
+function raf(time) {
+  lenis.raf(time);
+  requestAnimationFrame(raf);
+}
+requestAnimationFrame(raf);
+
+// Smooth scroll for anchor links
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function (e) {
+    e.preventDefault();
+    const targetId = this.getAttribute('href').substring(1);
+    const targetElement = document.getElementById(targetId);
+    if (targetElement) {
+      lenis.scrollTo(targetElement, {
+        duration: 800,
+        easing: (t) => Math.min(1, 1 - Math.pow(2, -10 * t))
+      });
+    }
+  });
+});
+</script>
   <script type="module" src="/assets/assets/layout/layout.js"></script>
 
   <!-- Original Curated + EMODnet Data Catalogues -->
