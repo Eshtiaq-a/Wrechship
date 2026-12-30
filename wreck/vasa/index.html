@@ -11,7 +11,7 @@
 <meta property="og:url" content="https://www.wreckship.me/wreck/vasa/">
 <meta property="og:title" content="Vasa Shipwreck: Location &amp; History | Wreckship">
 <meta property="og:description" content="Vasa shipwreck in international waters: coordinates 59.3278°N, 18.0911°E, primary sources, and interactive 3D map.">
-<meta property="og:image" content="https://upload.wikimedia.org/wikipedia/commons/4/43/17th_century_salvaging.jpg?utm_source=en.wikipedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail_unscaled">
+<meta property="og:image" content="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/The_Vasa_from_the_Bow.jpg/960px-The_Vasa_from_the_Bow.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Vasa shipwreck historical record">
@@ -20,7 +20,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Vasa Shipwreck: Location &amp; History | Wreckship">
 <meta name="twitter:description" content="Vasa shipwreck in international waters: coordinates 59.3278°N, 18.0911°E, primary sources, and interactive 3D map.">
-<meta name="twitter:image" content="https://upload.wikimedia.org/wikipedia/commons/4/43/17th_century_salvaging.jpg?utm_source=en.wikipedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail_unscaled">
+<meta name="twitter:image" content="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/The_Vasa_from_the_Bow.jpg/960px-The_Vasa_from_the_Bow.jpg">
 <meta name="twitter:image:alt" content="Vasa shipwreck">
 
 <!-- Schema.org JSON-LD -->
@@ -34,12 +34,14 @@
       "name": "Vasa",
       "description": "A Swedish warship that capsized at Stockholm, Sweden, less than 1 nautical mile (1.9 km) into its maiden voyage. The wreck was raised in 1961, and now rests in the Vasa Museum.",
       "url": "https://www.wreckship.me/wreck/vasa/",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
       "isPartOf": {
         "@id": "https://www.wreckship.me/#site"
       },
       "primaryImageOfPage": {
         "@type": "ImageObject",
-        "url": "https://upload.wikimedia.org/wikipedia/commons/4/43/17th_century_salvaging.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/The_Vasa_from_the_Bow.jpg/960px-The_Vasa_from_the_Bow.jpg"
       },
       "mainEntity": {
         "@type": "Place",
@@ -127,13 +129,25 @@
   --wreck-color-rgb: 227, 178, 60;
 }
 body { background: #070b14; color: var(--p-ink); overflow-x: hidden; }
-main > section, main > .section, footer.footer, footer.closing {
+main > :is(section, .section), footer.footer, footer.closing {
+  position: relative !important;
+  display: block !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+main > :is(section, .section) > :is(.wrap, .container),
+footer.footer > .wrap,
+footer.closing > .wrap {
+  position: relative !important;
+  display: block !important;
   height: auto !important;
   min-height: 0 !important;
 }
 main > section.section {
-  padding-top: clamp(44px, 5.5vw, 72px);
-  padding-bottom: clamp(44px, 5.5vw, 72px);
+  padding-top: clamp(44px, 5.5vw, 72px) !important;
+  padding-bottom: clamp(44px, 5.5vw, 72px) !important;
 }
 [data-placeholder] {
   outline: none !important;
@@ -308,7 +322,13 @@ header.nav .nav__actions .btn--primary:hover { filter: brightness(1.1); }
   background-size: 32px 32px;
 }
 .ws-chart-panel__radar, .ws-chart-panel__readout, .ws-chart-panel__cta { position: relative; z-index: 1; }
-.ws-chart-panel__readout { display: flex; flex-direction: column; gap: 4px; }
+.ws-chart-panel__readout { display: flex; flex-direction: column; align-items: center; gap: 5px; }
+.ws-chart-panel__nophoto {
+  font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.06em; text-transform: uppercase;
+  color: #cbd5e1; background: rgba(7, 11, 20, 0.78);
+  border: 1px solid rgba(148, 163, 184, 0.28); padding: 3px 10px; border-radius: 999px;
+  margin-bottom: 4px;
+}
 .ws-chart-panel__tag { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--wreck-color); }
 .ws-chart-panel__coords { font-family: var(--font-mono); font-size: 20px; font-weight: 500; color: #ffffff; }
 .ws-chart-panel__sea { font-size: 13.5px; color: #94a3b8; }
@@ -527,13 +547,13 @@ footer.footer .footer__col h4 { margin-top: 0; }
         <div>
           <figure class="ws-hero-photo">
         <div class="ws-hero-photo__frame">
-          <img src="https://upload.wikimedia.org/wikipedia/commons/4/43/17th_century_salvaging.jpg?utm_source=en.wikipedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail_unscaled" alt="Vasa — historical archival photograph" loading="eager" fetchpriority="high" referrerpolicy="no-referrer" onerror="this.closest('.ws-hero-photo').outerHTML=document.getElementById('ws-chart-fallback').innerHTML;">
+          <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/The_Vasa_from_the_Bow.jpg/960px-The_Vasa_from_the_Bow.jpg" alt="Vasa — historical archival photograph" loading="eager" fetchpriority="high" referrerpolicy="no-referrer" onerror="this.closest('.ws-hero-photo').outerHTML=document.getElementById('ws-chart-fallback').innerHTML;">
           <div class="ws-hero-photo__vignette" aria-hidden="true"></div>
           <span class="ws-hero-photo__badge">Archival Photograph</span>
         </div>
         <figcaption class="ws-hero-photo__cap">
-          <span class="ws-hero-photo__cap-text">An illustration of salvaging techniques in the early 18th century from a treatise on salvaging by Triewald published in 1734</span>
-          <span class="ws-hero-photo__credit">Credit: Peter Isotalo &middot; <a href="https://commons.wikimedia.org/wiki/File:17th_century_salvaging.jpg" target="_blank" rel="noopener noreferrer">Public domain &nearr;</a></span>
+          <span class="ws-hero-photo__cap-text">Historical archival photograph of Vasa.</span>
+          <span class="ws-hero-photo__credit">Credit: Wikimedia Commons / Historical Archive &middot; <a href="https://en.wikipedia.org/wiki/Vasa_(ship)" target="_blank" rel="noopener noreferrer">Public Domain / CC &nearr;</a></span>
         </figcaption>
       </figure>
       <template id="ws-chart-fallback">
@@ -551,6 +571,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           </svg>
         </div>
         <div class="ws-chart-panel__readout">
+          <span class="ws-chart-panel__nophoto">No archival photo available</span>
           <span class="ws-chart-panel__tag">Cargo/Merchant &middot; Unknown</span>
           <span class="ws-chart-panel__coords">59.3278°N, 18.0911°E</span>
           <span class="ws-chart-panel__sea">international waters</span>
