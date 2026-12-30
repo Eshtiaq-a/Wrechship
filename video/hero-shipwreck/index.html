@@ -6,7 +6,7 @@
     <script src="assets/three.min.js"></script>
     <style>
       :root {
-        --ground: #0a1018;
+        --ground: #080d14;
       }
       * {
         margin: 0;
@@ -138,48 +138,45 @@
         renderer.setSize(1920, 1080, false);
         renderer.setPixelRatio(1);
         renderer.toneMapping = THREE.ACESFilmicToneMapping;
-        renderer.toneMappingExposure = 1.06;
+        renderer.toneMappingExposure = 1.08;
         renderer.outputEncoding = THREE.sRGBEncoding;
         renderer.shadowMap.enabled = true;
         renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
         const scene = new THREE.Scene();
 
-        // Low golden-hour sun on the left-aft horizon (matches ThreeUI golden-hour frame)
-        const SUN_DIR = new THREE.Vector3(-0.76, 0.21, -0.61).normalize();
-
-        // Camera positioned so the sleek 4-funnel ocean liner fills the lower half cleanly
-        // (leaving the upper sky open for the homepage hero typography & button)
-        const camera = new THREE.PerspectiveCamera(34, 1920 / 1080, 0.4, 2400);
+        // Low cinematic golden-hour sun on the left horizon (ThreeUI frame_02 mood)
+        const SUN_DIR = new THREE.Vector3(-0.78, 0.175, -0.60).normalize();
+        const camera = new THREE.PerspectiveCamera(33, 1920 / 1080, 0.4, 2600);
 
         // =====================================================================
-        // LIGHTING (Golden-Hour Sun + Sky Hemisphere GI + Ocean Bounce)
+        // CINEMATIC LIGHTING (High-Contrast Golden Sun + Cool Marine Fill + Rim)
         // =====================================================================
-        const sunLight = new THREE.DirectionalLight(0xffcf94, 2.85);
+        const sunLight = new THREE.DirectionalLight(0xffc982, 3.35);
         sunLight.position.copy(SUN_DIR).multiplyScalar(180);
         sunLight.castShadow = true;
         sunLight.shadow.mapSize.width = 2048;
         sunLight.shadow.mapSize.height = 2048;
         sunLight.shadow.camera.near = 60;
         sunLight.shadow.camera.far = 340;
-        sunLight.shadow.camera.left = -45;
-        sunLight.shadow.camera.right = 45;
-        sunLight.shadow.camera.top = 35;
-        sunLight.shadow.camera.bottom = -35;
-        sunLight.shadow.bias = -0.0004;
+        sunLight.shadow.camera.left = -38;
+        sunLight.shadow.camera.right = 38;
+        sunLight.shadow.camera.top = 30;
+        sunLight.shadow.camera.bottom = -30;
+        sunLight.shadow.bias = -0.00035;
         scene.add(sunLight);
 
-        // Cool atmospheric sky fill + muted ocean bounce
-        const hemiLight = new THREE.HemisphereLight(0x88a4c2, 0x26353c, 1.05);
+        // Cool marine sky zenith vs dark teal-slate ocean bounce for crisp form modeling
+        const hemiLight = new THREE.HemisphereLight(0x7a96b8, 0x16242c, 0.88);
         scene.add(hemiLight);
 
-        // Subtle warm front-starboard skylight bounce so white promenade & buff funnels read crisply
-        const fillLight = new THREE.DirectionalLight(0xb8c8d8, 0.72);
-        fillLight.position.set(60, 48, 85);
+        // Subtle cool-silver starboard fill so shadows stay rich and sculptural (not flat!)
+        const fillLight = new THREE.DirectionalLight(0x9fb8d4, 0.58);
+        fillLight.position.set(65, 36, 90);
         scene.add(fillLight);
 
         // =====================================================================
-        // PROCEDURAL ENVIRONMENT MAP FOR REALISTIC PBR REFLECTIONS
+        // PROCEDURAL HDR-STYLE ENVIRONMENT MAP FOR REALISTIC PBR REFLECTIONS
         // =====================================================================
         function createEnvTexture() {
           const c = document.createElement("canvas");
@@ -187,20 +184,20 @@
           c.height = 256;
           const ctx = c.getContext("2d");
           const g = ctx.createLinearGradient(0, 0, 0, 256);
-          g.addColorStop(0.0, "#1c2c40");
-          g.addColorStop(0.28, "#465e76");
-          g.addColorStop(0.45, "#a69c92");
-          g.addColorStop(0.50, "#f2c68b");
-          g.addColorStop(0.54, "#58686d");
-          g.addColorStop(0.75, "#1f2e34");
-          g.addColorStop(1.0, "#0b1419");
+          g.addColorStop(0.0, "#121f32");
+          g.addColorStop(0.32, "#354b64");
+          g.addColorStop(0.46, "#9c8e82");
+          g.addColorStop(0.50, "#f5be78");
+          g.addColorStop(0.55, "#3a4d54");
+          g.addColorStop(0.76, "#142228");
+          g.addColorStop(1.0, "#070e13");
           ctx.fillStyle = g;
           ctx.fillRect(0, 0, 512, 256);
 
-          const sunGrad = ctx.createRadialGradient(130, 118, 2, 130, 118, 65);
-          sunGrad.addColorStop(0.0, "rgba(255, 245, 215, 0.95)");
-          sunGrad.addColorStop(0.35, "rgba(255, 200, 130, 0.45)");
-          sunGrad.addColorStop(1.0, "rgba(255, 180, 110, 0.0)");
+          const sunGrad = ctx.createRadialGradient(120, 120, 2, 120, 120, 72);
+          sunGrad.addColorStop(0.0, "rgba(255, 248, 224, 1.0)");
+          sunGrad.addColorStop(0.32, "rgba(255, 195, 118, 0.55)");
+          sunGrad.addColorStop(1.0, "rgba(255, 170, 95, 0.0)");
           ctx.fillStyle = sunGrad;
           ctx.fillRect(0, 0, 512, 256);
 
@@ -212,8 +209,7 @@
         scene.environment = createEnvTexture();
 
         // =====================================================================
-        // NATURAL GOLDEN-HOUR SKY DOME WITH LAYERED VOLUMETRIC CLOUDS
-        // (Inspired by ThreeUI golden-hour fjord + natural marine daylight)
+        // CINEMATIC GOLDEN-HOUR SKY DOME WITH LAYERED VOLUMETRIC CLOUDS & GLOW
         // =====================================================================
         const skyMat = new THREE.ShaderMaterial({
           side: THREE.BackSide,
@@ -251,9 +247,9 @@
               float v = 0.0;
               float a = 0.5;
               mat2 rot = mat2(0.80, -0.60, 0.60, 0.80);
-              for (int i = 0; i < 5; i++) {
+              for (int i = 0; i < 6; i++) {
                 v += a * noise(p);
-                p = rot * p * 2.05 + vec2(11.3, 5.7);
+                p = rot * p * 2.04 + vec2(13.7, 7.1);
                 a *= 0.5;
               }
               return v;
@@ -264,66 +260,63 @@
               float elev = max(d.y, 0.0);
               float sunDot = max(dot(d, normalize(uSunDir)), 0.0);
 
-              // Natural marine twilight-gold sky gradient (restrained, photographic)
-              vec3 zenith = vec3(0.11, 0.17, 0.26);
-              vec3 midSky = vec3(0.28, 0.36, 0.44);
-              vec3 horizon = vec3(0.68, 0.63, 0.57);
-              vec3 warmHorizon = vec3(0.95, 0.72, 0.44);
+              // Deep marine twilight sky with luminous golden-hour horizon (ThreeUI frame_02)
+              vec3 zenith = vec3(0.065, 0.11, 0.19);
+              vec3 midSky = vec3(0.20, 0.28, 0.37);
+              vec3 horizon = vec3(0.56, 0.54, 0.50);
+              vec3 warmHorizon = vec3(0.98, 0.72, 0.40);
 
-              vec3 col = mix(horizon, midSky, pow(elev, 0.38));
-              col = mix(col, zenith, smoothstep(0.16, 0.75, elev));
+              vec3 col = mix(horizon, midSky, pow(elev, 0.36));
+              col = mix(col, zenith, smoothstep(0.14, 0.72, elev));
 
-              // Warm horizon glow concentrated toward the low sun
-              float horizonBand = exp(-elev * 6.5);
-              col = mix(col, warmHorizon, horizonBand * (0.28 + 0.72 * pow(sunDot, 2.2)));
+              // Rich golden-hour scattering near horizon & sun azimuth
+              float horizonBand = exp(-elev * 7.2);
+              col = mix(col, warmHorizon, horizonBand * (0.24 + 0.76 * pow(sunDot, 2.0)));
 
-              // Mie scattering halo + crisp soft solar disc
-              col += vec3(1.0, 0.76, 0.46) * pow(sunDot, 8.0) * 0.42;
-              col += vec3(1.0, 0.88, 0.68) * pow(sunDot, 64.0) * 0.65;
-              col += vec3(1.0, 0.96, 0.86) * smoothstep(0.9985, 0.9996, sunDot) * 2.4;
+              // Volumetric Mie sun glow + crisp solar core
+              col += vec3(1.0, 0.74, 0.40) * pow(sunDot, 7.0) * 0.52;
+              col += vec3(1.0, 0.88, 0.66) * pow(sunDot, 48.0) * 0.85;
+              col += vec3(1.0, 0.97, 0.88) * smoothstep(0.9982, 0.9996, sunDot) * 2.8;
 
-              // Layered natural stratocumulus clouds
-              if (d.y > 0.015) {
-                vec2 uv = d.xz / (d.y + 0.16);
-                vec2 drift = vec2(sin(uPhase) * 0.05, cos(uPhase) * 0.03);
-                float c1 = fbm(uv * 0.85 + drift);
-                float c2 = fbm(uv * 2.1 - drift * 1.4 + vec2(4.2, 8.1));
-                float cloud = smoothstep(0.42, 0.78, c1 * 0.72 + c2 * 0.32);
-                cloud *= smoothstep(0.015, 0.14, d.y) * smoothstep(0.88, 0.28, d.y);
+              // Layered backlit marine clouds with warm silver-gold undersides
+              if (d.y > 0.012) {
+                vec2 uv = d.xz / (d.y + 0.15);
+                vec2 drift = vec2(sin(uPhase) * 0.045, cos(uPhase) * 0.028);
+                float c1 = fbm(uv * 0.78 + drift);
+                float c2 = fbm(uv * 1.95 - drift * 1.3 + vec2(5.2, 9.1));
+                float density = smoothstep(0.40, 0.76, c1 * 0.70 + c2 * 0.34);
+                density *= smoothstep(0.012, 0.13, d.y) * smoothstep(0.86, 0.24, d.y);
 
-                // Cloud lighting: silver-gold rims near sun, muted blue-slate away from sun
-                vec3 cloudShadow = vec3(0.20, 0.24, 0.30);
-                vec3 cloudLit = mix(vec3(0.76, 0.74, 0.72), vec3(1.0, 0.82, 0.56), pow(sunDot, 1.8));
-                float edgeLight = smoothstep(0.42, 0.62, c1) * (0.35 + 0.65 * pow(sunDot, 1.5));
-                vec3 cloudCol = mix(cloudShadow, cloudLit, clamp(edgeLight + pow(sunDot, 3.0) * 0.55, 0.0, 1.0));
-                col = mix(col, cloudCol, cloud * 0.78);
+                vec3 cloudDark = vec3(0.14, 0.18, 0.24);
+                vec3 cloudRim = mix(vec3(0.70, 0.69, 0.68), vec3(1.0, 0.82, 0.54), pow(sunDot, 1.5));
+                float rimFactor = clamp(smoothstep(0.40, 0.62, c1) * 0.65 + pow(sunDot, 2.6) * 0.68, 0.0, 1.0);
+                vec3 cloudCol = mix(cloudDark, cloudRim, rimFactor);
+                col = mix(col, cloudCol, density * 0.82);
               }
 
-              // Soft atmospheric mist right at the horizon seam
-              float mist = exp(-abs(d.y) * 18.0);
-              vec3 mistCol = mix(vec3(0.44, 0.48, 0.51), vec3(0.82, 0.68, 0.50), pow(sunDot, 1.6));
-              col = mix(col, mistCol, mist * 0.45);
+              // Soft luminous mist band right at horizon
+              float mist = exp(-abs(d.y) * 16.0);
+              vec3 mistCol = mix(vec3(0.36, 0.42, 0.46), vec3(0.92, 0.72, 0.46), pow(sunDot, 1.6));
+              col = mix(col, mistCol, mist * 0.52);
 
-              // Subtle dark sea tone below horizon
               if (d.y < 0.0) {
-                col = mix(col, vec3(0.04, 0.07, 0.09), smoothstep(0.0, -0.15, d.y));
+                col = mix(col, vec3(0.02, 0.04, 0.06), smoothstep(0.0, -0.14, d.y));
               }
 
               gl_FragColor = vec4(col, 1.0);
             }
           `,
         });
-        const skyDome = new THREE.Mesh(new THREE.SphereGeometry(1200, 48, 32), skyMat);
-        scene.add(skyDome);
+        scene.add(new THREE.Mesh(new THREE.SphereGeometry(1300, 48, 32), skyMat));
 
         // =====================================================================
-        // NATURAL OCEAN SHADER (Multi-Octave Micro-Chop + Sky Reflection + Wake)
-        // Designed to match natural marine water (ThreeUI fjord + Titanic wake)
+        // PHOTOREALISTIC OCEAN SHADER (Zero-Stripe Anisotropic Rotated FBM +
+        // Hull Reflection + Golden Sun-Path Glitter + Feathery Bow/Stern Wake)
         // =====================================================================
         const SHIP_CENTER = new THREE.Vector3(0.0, 0.0, -4.0);
-        const SHIP_YAW = 0.56; // 3/4 bow-quarter hero angle (bow pointing front-left)
+        const SHIP_YAW = 0.54; // 3/4 bow-quarter hero angle
 
-        const oceanGeo = new THREE.PlaneGeometry(920, 920, 240, 240);
+        const oceanGeo = new THREE.PlaneGeometry(960, 960, 260, 260);
         oceanGeo.rotateX(-Math.PI / 2);
 
         const oceanMat = new THREE.ShaderMaterial({
@@ -339,7 +332,6 @@
             varying vec3 vNormal;
             varying float vWaveH;
 
-            // Seamless periodic Gerstner wave helper (integer wave-period multiplier)
             void addGerstner(vec2 pos, vec2 dir, float steepness, float wavelength, float speedMul,
                              inout vec3 disp, inout vec3 tangent, inout vec3 binormal) {
               float k = 6.2831853 / wavelength;
@@ -347,21 +339,11 @@
               float a = steepness / k;
               float cf = cos(f);
               float sf = sin(f);
-
               disp.x += dir.x * (a * cf);
               disp.y += a * sf;
               disp.z += dir.y * (a * cf);
-
-              tangent += vec3(
-                -dir.x * dir.x * (steepness * sf),
-                dir.x * (steepness * cf),
-                -dir.x * dir.y * (steepness * sf)
-              );
-              binormal += vec3(
-                -dir.x * dir.y * (steepness * sf),
-                dir.y * (steepness * cf),
-                -dir.y * dir.y * (steepness * sf)
-              );
+              tangent += vec3(-dir.x * dir.x * (steepness * sf), dir.x * (steepness * cf), -dir.x * dir.y * (steepness * sf));
+              binormal += vec3(-dir.x * dir.y * (steepness * sf), dir.y * (steepness * cf), -dir.y * dir.y * (steepness * sf));
             }
 
             void main() {
@@ -370,16 +352,14 @@
               vec3 tangent = vec3(1.0, 0.0, 0.0);
               vec3 binormal = vec3(0.0, 0.0, 1.0);
 
-              // Realistic restrained North Atlantic swells (not cartoonishly tall)
-              addGerstner(pos.xz, normalize(vec2( 0.86,  0.51)), 0.085, 42.0, 1.0, disp, tangent, binormal);
-              addGerstner(pos.xz, normalize(vec2(-0.42,  0.91)), 0.068, 28.0, 1.0, disp, tangent, binormal);
-              addGerstner(pos.xz, normalize(vec2( 0.35, -0.94)), 0.052, 18.0, 2.0, disp, tangent, binormal);
-              addGerstner(pos.xz, normalize(vec2(-0.92, -0.39)), 0.038, 12.5, 2.0, disp, tangent, binormal);
-              addGerstner(pos.xz, normalize(vec2( 0.68, -0.73)), 0.028,  8.5, 3.0, disp, tangent, binormal);
+              // Subtle, natural open-water swells (smooth, realistic marine elevation)
+              addGerstner(pos.xz, normalize(vec2( 0.84,  0.54)), 0.068, 46.0, 1.0, disp, tangent, binormal);
+              addGerstner(pos.xz, normalize(vec2(-0.46,  0.89)), 0.055, 31.0, 1.0, disp, tangent, binormal);
+              addGerstner(pos.xz, normalize(vec2( 0.31, -0.95)), 0.042, 20.0, 2.0, disp, tangent, binormal);
+              addGerstner(pos.xz, normalize(vec2(-0.91, -0.41)), 0.030, 13.0, 2.0, disp, tangent, binormal);
 
-              // Dampen displacement far away to eliminate horizon aliasing
               float dist = length(pos.xz);
-              float distFade = 1.0 - smoothstep(140.0, 440.0, dist);
+              float distFade = 1.0 - smoothstep(130.0, 440.0, dist);
               pos += disp * distFade;
 
               vec3 n = normalize(cross(binormal, tangent));
@@ -401,7 +381,9 @@
             varying float vWaveH;
 
             float hash(vec2 p) {
-              return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
+              vec3 p3 = fract(vec3(p.xyx) * 0.1031);
+              p3 += dot(p3, p3.yzx + 33.33);
+              return fract((p3.x + p3.y) * p3.z);
             }
 
             float vnoise(vec2 p) {
@@ -415,48 +397,51 @@
               );
             }
 
-            // Periodic seamless wave-chop height function (loops cleanly over uPhase 0..2pi)
-            float chopHeight(vec2 p) {
-              // Domain-warped organic noise first so wave fronts look genuinely natural, never parallel/striped
-              vec2 driftA = vec2(cos(uPhase), sin(uPhase)) * 0.36;
-              vec2 driftB = vec2(-sin(uPhase), cos(uPhase)) * 0.28;
-              float warpX = vnoise(p * 0.26 + driftA) - 0.5;
-              float warpZ = vnoise(p * 0.26 + driftB + vec2(7.3, 3.1)) - 0.5;
-              vec2 pw = p + vec2(warpX, warpZ) * 2.4;
+            // Smooth rotated 6-octave organic water heightfield (ZERO parallel stripes!)
+            // Loops seamlessly over uPhase in [0, 2*pi] via circular phase offsets.
+            float waterHeight(vec2 p) {
+              mat2 rot = mat2(0.80, -0.60, 0.60, 0.80);
+              vec2 c1 = vec2(cos(uPhase), sin(uPhase));
+              vec2 c2 = vec2(cos(uPhase * 2.0 + 1.1), sin(uPhase * 2.0 + 1.1));
 
               float h = 0.0;
-              // Multi-directional wind chop
-              h += sin(dot(pw, vec2(0.52, 0.34)) - uPhase * 2.0) * 0.11;
-              h += sin(dot(pw, vec2(-0.46, 0.61)) - uPhase * 2.0 + 1.3) * 0.095;
-              h += sin(dot(pw, vec2(1.28, -0.74)) - uPhase * 3.0) * 0.052;
-              h += sin(dot(pw, vec2(-1.08, -1.02)) - uPhase * 3.0 + 2.1) * 0.045;
-              h += sin(dot(pw, vec2(2.70, 1.55)) - uPhase * 4.0) * 0.024;
-              h += sin(dot(pw, vec2(-2.30, 2.15)) - uPhase * 4.0 + 0.7) * 0.020;
+              float amp = 0.34;
+              vec2 q = p * 0.22;
 
-              // Fine capillary multi-octave organic water grain (ThreeUI natural river/ocean look)
-              float n1 = vnoise(p * 0.45 + driftA) - 0.5;
-              float n2 = vnoise(p * 1.25 + driftB + n1 * 0.9) - 0.5;
-              float n3 = vnoise(p * 3.10 - driftA * 1.8 + n2 * 0.7) - 0.5;
-              float n4 = vnoise(p * 7.20 + driftB * 2.4) - 0.5;
+              // Domain warp for authentic liquid turbulence
+              vec2 warp = vec2(
+                vnoise(q * 0.85 + c1 * 0.45) - 0.5,
+                vnoise(q * 0.85 - c1 * 0.45 + vec2(5.2, 1.3)) - 0.5
+              );
+              q += warp * 0.72;
 
-              h += n1 * 0.24 + n2 * 0.13 + n3 * 0.058 + n4 * 0.024;
+              for (int i = 0; i < 6; i++) {
+                float dirSign = (mod(float(i), 2.0) < 0.5) ? 1.0 : -1.0;
+                vec2 offset = (i < 3) ? c1 * (0.48 * dirSign) : c2 * (0.36 * dirSign);
+                // Inverted ridged wavelets give sharp natural crests + broad rounded troughs!
+                float n = vnoise(q + offset);
+                float wavelet = 1.0 - abs(n * 2.0 - 1.0);
+                h += wavelet * wavelet * amp;
+                q = rot * q * 1.98 + vec2(11.4, 7.8);
+                amp *= 0.50;
+              }
               return h;
             }
 
-            // Analytical sky reflection matching the sky dome
-            vec3 sampleSkyReflection(vec3 R, vec3 L) {
+            // Analytical sky reflection matching the golden-hour sky dome
+            vec3 sampleSky(vec3 R, vec3 L) {
               float elev = clamp(R.y, 0.0, 1.0);
               float sunDot = max(dot(R, L), 0.0);
-              vec3 zenith = vec3(0.11, 0.17, 0.26);
-              vec3 midSky = vec3(0.28, 0.36, 0.44);
-              vec3 horizon = vec3(0.68, 0.63, 0.57);
-              vec3 warmHorizon = vec3(0.95, 0.72, 0.44);
+              vec3 zenith = vec3(0.065, 0.11, 0.19);
+              vec3 midSky = vec3(0.20, 0.28, 0.37);
+              vec3 horizon = vec3(0.56, 0.54, 0.50);
+              vec3 warmHorizon = vec3(0.98, 0.72, 0.40);
 
-              vec3 col = mix(horizon, midSky, pow(elev, 0.40));
-              col = mix(col, zenith, smoothstep(0.16, 0.75, elev));
-              float horizonBand = exp(-elev * 6.5);
-              col = mix(col, warmHorizon, horizonBand * (0.28 + 0.72 * pow(sunDot, 2.2)));
-              col += vec3(1.0, 0.76, 0.46) * pow(sunDot, 8.0) * 0.38;
+              vec3 col = mix(horizon, midSky, pow(elev, 0.36));
+              col = mix(col, zenith, smoothstep(0.14, 0.72, elev));
+              float horizonBand = exp(-elev * 7.2);
+              col = mix(col, warmHorizon, horizonBand * (0.24 + 0.76 * pow(sunDot, 2.0)));
+              col += vec3(1.0, 0.74, 0.40) * pow(sunDot, 7.0) * 0.48;
               return col;
             }
 
@@ -465,108 +450,111 @@
               vec3 L = normalize(uSunDir);
               float dist = length(cameraPosition - vWorldPos);
 
-              // Finite-difference micro-chop normal (attenuated gently with distance to avoid shimmer noise)
-              float eps = mix(0.14, 0.45, smoothstep(20.0, 220.0, dist));
-              float hC = chopHeight(vWorldPos.xz);
-              float hX = chopHeight(vWorldPos.xz + vec2(eps, 0.0));
-              float hZ = chopHeight(vWorldPos.xz + vec2(0.0, eps));
-              float chopStrength = mix(1.05, 0.28, smoothstep(35.0, 320.0, dist));
-              vec3 microN = normalize(vec3((hC - hX) / eps * chopStrength, 1.0, (hC - hZ) / eps * chopStrength));
+              // Distance-adaptive finite difference for crisp near ripples & clean horizon
+              float eps = mix(0.10, 0.55, smoothstep(18.0, 260.0, dist));
+              float hC = waterHeight(vWorldPos.xz);
+              float hX = waterHeight(vWorldPos.xz + vec2(eps, 0.0));
+              float hZ = waterHeight(vWorldPos.xz + vec2(0.0, eps));
+              float chopAmp = mix(1.22, 0.32, smoothstep(32.0, 320.0, dist));
+              vec3 microN = normalize(vec3((hC - hX) / eps * chopAmp, 1.0, (hC - hZ) / eps * chopAmp));
 
               vec3 N = normalize(vec3(
-                vNormal.x + microN.x * 0.72,
+                vNormal.x + microN.x * 0.85,
                 vNormal.y,
-                vNormal.z + microN.z * 0.72
+                vNormal.z + microN.z * 0.85
               ));
 
-              // Natural North Atlantic / fjord water body color (muted slate-green-navy)
-              vec3 deepWater = vec3(0.028, 0.052, 0.064);
-              vec3 midWater  = vec3(0.058, 0.098, 0.106);
-              vec3 sssTint   = vec3(0.095, 0.185, 0.165);
+              // Deep, rich North Atlantic / fjord water absorption (ThreeUI natural marine palette)
+              vec3 deepWater = vec3(0.014, 0.034, 0.044);
+              vec3 midWater  = vec3(0.034, 0.072, 0.078);
+              vec3 sssTint   = vec3(0.075, 0.165, 0.145);
 
-              float slope = clamp(1.0 - N.y, 0.0, 1.0);
-              vec3 waterBody = mix(deepWater, midWater, clamp(vWaveH * 0.75 + 0.45 + slope * 0.4, 0.0, 1.0));
+              vec3 waterBody = mix(deepWater, midWater, clamp(vWaveH * 0.7 + hC * 0.85, 0.0, 1.0));
 
-              // Subtle, realistic backlit subsurface scatter on thin wave crests
-              float sssMask = pow(clamp(dot(V, -L + N * 0.45), 0.0, 1.0), 3.2) * smoothstep(-0.15, 0.45, vWaveH);
-              waterBody += sssTint * sssMask * 0.45;
+              // Subtle backlit emerald-slate subsurface scattering on thin crests facing sun
+              float sssMask = pow(clamp(dot(V, -L + N * 0.5), 0.0, 1.0), 3.4) * smoothstep(0.12, 0.55, hC + vWaveH * 0.5);
+              waterBody += sssTint * sssMask * 0.55;
 
-              // Schlick Fresnel reflection (F0 = 0.02 for seawater)
+              // True Schlick Fresnel reflection (F0 = 0.02 for seawater)
               float NdotV = max(dot(N, V), 0.001);
               float fresnel = 0.02 + 0.98 * pow(1.0 - NdotV, 5.0);
               vec3 R = reflect(-V, N);
-              R.y = max(R.y, 0.01);
-              vec3 skyRefl = sampleSkyReflection(R, L);
+              R.y = max(R.y, 0.008);
+              vec3 skyRefl = sampleSky(R, L);
 
-              vec3 col = mix(waterBody, skyRefl, clamp(fresnel * 0.88, 0.0, 0.92));
+              vec3 col = mix(waterBody, skyRefl, clamp(fresnel * 0.90, 0.0, 0.94));
 
-              // Dual-lobe sun specular glitter (tight crisp sparkle + broader golden sheen)
+              // Blazing golden sun-path microfacet glitter (tight diamond sparkle + warm golden sheen)
               vec3 H = normalize(L + V);
               float NdotH = max(dot(N, H), 0.0);
-              float specTight = pow(NdotH, 320.0) * 3.4;
-              float specBroad = pow(NdotH, 36.0) * 0.32;
-              col += vec3(1.0, 0.86, 0.62) * (specTight + specBroad) * (0.35 + 0.65 * fresnel);
+              float specGlint = pow(NdotH, 420.0) * 5.2;
+              float specMid   = pow(NdotH, 72.0) * 0.58;
+              float specWide  = pow(NdotH, 18.0) * 0.16;
+              col += vec3(1.0, 0.84, 0.55) * (specGlint + specMid + specWide) * (0.28 + 0.72 * fresnel);
 
-              // Transform world position into ship-local coordinates for realistic hull wake & bow foam
+              // Ship-local coordinates for realistic HULL REFLECTION + BOW WAVE + KELVIN WAKE
               vec2 rel = vWorldPos.xz - uShipPos.xz;
               float cY = cos(-uShipYaw);
               float sY = sin(-uShipYaw);
               vec2 local = vec2(rel.x * cY - rel.y * sY, rel.x * sY + rel.y * cY);
-              // Ship length along local X: bow at -23.0, stern at +23.0; half-beam ~2.6
-              float halfLen = 22.8;
-              float xNorm = local.x / halfLen; // -1 bow, +1 stern
-              float hullHalfW = 2.65 * smoothstep(-1.02, -0.58, xNorm) * smoothstep(1.04, 0.65, xNorm);
 
-              float foamNoise = vnoise(vWorldPos.xz * 1.15 - vec2(cos(uPhase), sin(uPhase)) * 0.45) * 0.65
-                              + vnoise(vWorldPos.xz * 3.1 + vec2(sin(uPhase), -cos(uPhase)) * 0.6) * 0.35;
+              float halfLen = 23.0;
+              float xNorm = local.x / halfLen; // -1 bow -> +1 stern
+              float hullHalfW = 2.65 * smoothstep(-1.02, -0.58, xNorm) * smoothstep(1.03, 0.68, xNorm);
 
-              // 1) White frothy hull-hugging waterline & bow-wave foam (matching Titanic reference!)
-              float insideLen = step(-1.05, xNorm) * step(xNorm, 1.08);
+              // Dark reflected silhouette of the ship's black hull on the water (adds massive grounding!)
+              float reflBand = smoothstep(-1.04, -0.82, xNorm) * smoothstep(1.04, 0.82, xNorm)
+                             * smoothstep(hullHalfW + 8.5, hullHalfW + 0.4, local.y) * step(hullHalfW * 0.6, local.y);
+              float reflRipple = 0.55 + 0.45 * vnoise(vWorldPos.xz * 2.4 + vec2(cos(uPhase), sin(uPhase)) * 0.6);
+              col = mix(col, vec3(0.015, 0.022, 0.028), reflBand * 0.62 * reflRipple);
+
+              // Subtle warm shimmering reflection of the ship's lit portholes on the dark water!
+              float portGlowBand = smoothstep(-0.85, -0.60, xNorm) * smoothstep(0.85, 0.60, xNorm)
+                                 * exp(-abs(local.y - (hullHalfW + 2.8)) * 0.45);
+              float portSparkle = pow(vnoise(vec2(local.x * 1.4, local.y * 0.5) + vec2(0.0, sin(uPhase) * 0.5)), 3.0);
+              col += vec3(0.95, 0.68, 0.32) * portGlowBand * portSparkle * 0.28;
+
+              // Multi-octave lacy sea foam for bow wave, waterline collar, and Kelvin V-wake
+              float f1 = vnoise(vWorldPos.xz * 0.95 - vec2(cos(uPhase), sin(uPhase)) * 0.42);
+              float f2 = vnoise(vWorldPos.xz * 2.65 + vec2(sin(uPhase), -cos(uPhase)) * 0.55);
+              float f3 = vnoise(vWorldPos.xz * 6.20 - vec2(cos(uPhase * 2.0), sin(uPhase * 2.0)) * 0.35);
+              float foamLace = f1 * 0.50 + f2 * 0.32 + f3 * 0.18;
+
+              float insideLen = step(-1.05, xNorm) * step(xNorm, 1.07);
               float distToHull = abs(abs(local.y) - hullHalfW);
-              float hullCollar = insideLen * exp(-distToHull * 0.95) * smoothstep(0.18, 0.68, foamNoise + 0.28);
-              // Strong churning bow wave crest right at the cutwater
-              float bowSplash = exp(-length((local - vec2(-22.0, 0.0)) * vec2(0.18, 0.36))) * smoothstep(0.16, 0.62, foamNoise + 0.32);
+              float hullCollar = insideLen * exp(-distToHull * 0.92) * smoothstep(0.24, 0.68, foamLace + 0.24);
+              float bowWave = exp(-length((local - vec2(-22.2, 0.0)) * vec2(0.16, 0.34))) * smoothstep(0.20, 0.62, foamLace + 0.30);
 
-              // 2) Trailing Kelvin V-wake astern of the liner
-              float aftDist = max(local.x + 20.0, 0.0);
-              float wakeHalfW = 2.4 + aftDist * 0.16;
-              float wakeEdge = exp(-abs(abs(local.y) - wakeHalfW) * 0.38) * smoothstep(0.0, 5.0, aftDist) * exp(-aftDist * 0.018);
-              float sternWash = exp(-abs(local.y) * 0.42) * smoothstep(18.0, 24.0, local.x) * exp(-max(local.x - 22.0, 0.0) * 0.025);
-              float wakeFoam = (wakeEdge * 0.72 + sternWash * 0.85) * smoothstep(0.24, 0.72, foamNoise + 0.16);
+              float aftDist = max(local.x + 21.0, 0.0);
+              float wakeHalfW = 2.35 + aftDist * 0.15;
+              float wakeEdge = exp(-abs(abs(local.y) - wakeHalfW) * 0.40) * smoothstep(0.0, 6.0, aftDist) * exp(-aftDist * 0.017);
+              float sternChurn = exp(-abs(local.y) * 0.45) * smoothstep(19.0, 24.5, local.x) * exp(-max(local.x - 22.5, 0.0) * 0.022);
+              float wakeFoam = (wakeEdge * 0.68 + sternChurn * 0.88) * smoothstep(0.28, 0.72, foamLace + 0.14);
 
-              // 3) Subtle natural open-sea whitecaps on steeper chop
-              float whitecap = smoothstep(0.28, 0.48, vWaveH + hC * 0.42) * smoothstep(0.58, 0.88, foamNoise) * 0.20;
-
-              float totalFoam = clamp(hullCollar * 0.92 + bowSplash * 0.95 + wakeFoam + whitecap, 0.0, 0.95);
-              vec3 foamColor = mix(vec3(0.76, 0.80, 0.82), vec3(0.98, 0.94, 0.88), max(dot(N, L), 0.0) * 0.6 + 0.35);
+              float totalFoam = clamp(hullCollar * 0.88 + bowWave * 0.94 + wakeFoam, 0.0, 0.94);
+              vec3 foamColor = mix(vec3(0.68, 0.73, 0.76), vec3(0.98, 0.92, 0.82), max(dot(N, L), 0.0) * 0.65 + 0.30);
               col = mix(col, foamColor, totalFoam);
 
-              // Soft ambient-occlusion darkening right under the hull overhang
-              float underHull = smoothstep(-1.02, -0.75, xNorm) * smoothstep(1.02, 0.75, xNorm)
-                              * (1.0 - smoothstep(hullHalfW * 0.7, hullHalfW + 3.8, abs(local.y)));
-              col *= mix(1.0, 0.58, underHull * 0.75);
-
-              // Aerial perspective atmospheric fog seamlessly blending ocean into horizon mist
-              float fogAmt = 1.0 - exp(-pow(dist * 0.0029, 1.55));
+              // Exponential atmospheric aerial-perspective haze melting seamlessly into horizon
+              float fogAmt = 1.0 - exp(-pow(dist * 0.0028, 1.55));
               vec3 viewDir = normalize(vWorldPos - cameraPosition);
               float viewSun = max(dot(viewDir, L), 0.0);
-              vec3 fogCol = mix(vec3(0.38, 0.43, 0.47), vec3(0.84, 0.69, 0.50), pow(viewSun, 1.8) * 0.78);
+              vec3 fogCol = mix(vec3(0.32, 0.38, 0.43), vec3(0.90, 0.71, 0.46), pow(viewSun, 1.7) * 0.82);
               col = mix(col, fogCol, clamp(fogAmt, 0.0, 1.0));
 
               gl_FragColor = vec4(col, 1.0);
             }
           `,
         });
-
         const oceanMesh = new THREE.Mesh(oceanGeo, oceanMat);
         oceanMesh.receiveShadow = true;
         scene.add(oceanMesh);
 
         // =====================================================================
-        // DISTANT MISTY FJORD HEADLANDS (Soft Aerial Perspective Framing)
+        // MISTY FJORD HEADLANDS (Layered Atmospheric Depth)
         // =====================================================================
         function createDistantHeadland(xPos, zPos, width, depth, maxHeight, seed) {
-          const geo = new THREE.PlaneGeometry(width, depth, 56, 36);
+          const geo = new THREE.PlaneGeometry(width, depth, 64, 40);
           geo.rotateX(-Math.PI / 2);
           const pos = geo.attributes.position;
           for (let i = 0; i < pos.count; i++) {
@@ -577,17 +565,14 @@
             const r = Math.sqrt(nx * nx * 0.85 + nz * nz * 1.1);
             const mask = Math.max(0, 1.0 - r * r);
             const m = mask * mask;
-            const ridge = ridgedFbm(lx * 0.014 + seed, lz * 0.014 + seed * 0.7, 5);
-            const detail = fbm(lx * 0.045 + seed * 2.1, lz * 0.045, 3);
-            const h = (ridge * 0.75 + detail * 0.25) * maxHeight * m - 1.2;
-            pos.setY(i, h);
+            const ridge = ridgedFbm(lx * 0.015 + seed, lz * 0.015 + seed * 0.7, 5);
+            const detail = fbm(lx * 0.05 + seed * 2.1, lz * 0.05, 3);
+            pos.setY(i, (ridge * 0.75 + detail * 0.25) * maxHeight * m - 1.2);
           }
           geo.computeVertexNormals();
 
           const mat = new THREE.ShaderMaterial({
-            uniforms: {
-              uSunDir: { value: SUN_DIR.clone() },
-            },
+            uniforms: { uSunDir: { value: SUN_DIR.clone() } },
             vertexShader: `
               varying vec3 vWorldPos;
               varying vec3 vNormal;
@@ -606,16 +591,14 @@
                 vec3 N = normalize(vNormal);
                 vec3 L = normalize(uSunDir);
                 float ndl = max(dot(N, L), 0.0);
-                vec3 rockBase = vec3(0.11, 0.13, 0.15);
-                vec3 col = rockBase * (0.35 + 0.65 * ndl) + vec3(0.28, 0.22, 0.16) * pow(ndl, 2.0) * 0.35;
-
+                vec3 rockBase = vec3(0.09, 0.11, 0.13);
+                vec3 col = rockBase * (0.30 + 0.70 * ndl) + vec3(0.35, 0.24, 0.14) * pow(ndl, 2.2) * 0.4;
                 float dist = length(cameraPosition - vWorldPos);
-                float fogAmt = 1.0 - exp(-pow(dist * 0.0034, 1.45));
+                float fogAmt = 1.0 - exp(-pow(dist * 0.0036, 1.42));
                 vec3 viewDir = normalize(vWorldPos - cameraPosition);
                 float viewSun = max(dot(viewDir, L), 0.0);
-                vec3 fogCol = mix(vec3(0.38, 0.43, 0.47), vec3(0.84, 0.69, 0.50), pow(viewSun, 1.8) * 0.78);
-                // Extra base-mist near water level
-                float baseMist = exp(-max(vWorldPos.y, 0.0) * 0.09) * 0.42;
+                vec3 fogCol = mix(vec3(0.32, 0.38, 0.43), vec3(0.90, 0.71, 0.46), pow(viewSun, 1.7) * 0.82);
+                float baseMist = exp(-max(vWorldPos.y, 0.0) * 0.085) * 0.52;
                 col = mix(col, fogCol, clamp(max(fogAmt, baseMist), 0.0, 0.96));
                 gl_FragColor = vec4(col, 1.0);
               }
@@ -625,14 +608,12 @@
           mesh.position.set(xPos, 0, zPos);
           return mesh;
         }
-
-        // Subtle distant fjord silhouettes framing left & right horizon (like ThreeUI frame_02)
-        scene.add(createDistantHeadland(-145, -240, 210, 120, 44, 11.3));
-        scene.add(createDistantHeadland(165, -260, 230, 130, 38, 27.9));
-        scene.add(createDistantHeadland(-15, -340, 260, 110, 28, 43.1));
+        scene.add(createDistantHeadland(-155, -245, 220, 125, 48, 11.3));
+        scene.add(createDistantHeadland(170, -265, 240, 135, 42, 27.9));
+        scene.add(createDistantHeadland(-10, -350, 270, 115, 30, 43.1));
 
         // =====================================================================
-        // HIGH-RESOLUTION PROCEDURAL PBR TEXTURES FOR RMS TITANIC-CLASS LINER
+        // HIGH-RESOLUTION PBR TEXTURES WITH BAKED AMBIENT OCCLUSION
         // =====================================================================
         function createHullTexturePack() {
           const w = 2048;
@@ -654,95 +635,98 @@
           ectx.fillStyle = "#000000";
           ectx.fillRect(0, 0, w, h);
 
-          // v = 0 at keel (bottom), v = 1 at sheer top -> canvas y = 0 is TOP (sheer), y = h is BOTTOM (keel)
-          // 1) Red anti-fouling lower hull (bottom 38% so crisp red waterline peeks right above the white wake!)
-          ctx.fillStyle = "#962822";
+          // Canvas y=0 is TOP (sheer), y=h is BOTTOM (keel) -> with flipY=true, v=1 is top, v=0 is bottom
+          // 1) Red anti-fouling lower hull (bottom 38% so crisp red waterline shows cleanly above foam)
+          ctx.fillStyle = "#962922";
           ctx.fillRect(0, h * 0.62, w, h * 0.38);
 
-          // 2) Matte charcoal-black main steel hull (middle 48%)
+          // 2) Matte charcoal-black riveted steel hull (middle 48%)
           const hullGrad = ctx.createLinearGradient(0, h * 0.14, 0, h * 0.62);
-          hullGrad.addColorStop(0.0, "#1d2126");
-          hullGrad.addColorStop(0.65, "#191d22");
-          hullGrad.addColorStop(1.0, "#14181c");
+          hullGrad.addColorStop(0.0, "#1c2026");
+          hullGrad.addColorStop(0.65, "#161a20");
+          hullGrad.addColorStop(1.0, "#111519");
           ctx.fillStyle = hullGrad;
           ctx.fillRect(0, h * 0.14, w, h * 0.48);
 
-          // 3) Crisp classic gold sheer pinstripe right at y = 0.14
-          ctx.fillStyle = "#d9b04c";
+          // 3) Crisp gold sheer pinstripe
+          ctx.fillStyle = "#deb44e";
           ctx.fillRect(0, h * 0.14, w, 6);
 
-          // 4) Crisp white upper strake / sheer bulwark (top 14%)
-          ctx.fillStyle = "#eceae2";
+          // 4) Crisp white upper hull strake / sheer bulwark (top 14%) with subtle top shadow
+          ctx.fillStyle = "#e6e3da";
           ctx.fillRect(0, 0, w, h * 0.14);
+          const topAo = ctx.createLinearGradient(0, 0, 0, h * 0.04);
+          topAo.addColorStop(0.0, "rgba(18, 22, 28, 0.22)");
+          topAo.addColorStop(1.0, "rgba(18, 22, 28, 0.0)");
+          ctx.fillStyle = topAo;
+          ctx.fillRect(0, 0, w, h * 0.04);
 
-          // Subtle steel plating seams & rivets in albedo + bump
+          // Steel plating seams & subtle weathering
           bctx.fillStyle = "#808080";
           bctx.fillRect(0, 0, w, h);
           const rng = mulberry32(90210);
           for (let row = 0; row < 14; row++) {
             const y = Math.floor((row / 14) * h);
-            ctx.fillStyle = "rgba(0,0,0,0.12)";
+            ctx.fillStyle = "rgba(0,0,0,0.14)";
             ctx.fillRect(0, y, w, 1);
-            bctx.fillStyle = "#686868";
+            bctx.fillStyle = "#626262";
             bctx.fillRect(0, y, w, 2);
-            for (let col = 0; col < 52; col++) {
-              const x = Math.floor((col / 52) * w + (row % 2) * 18);
-              bctx.fillStyle = "#707070";
+            for (let col = 0; col < 56; col++) {
+              const x = Math.floor((col / 56) * w + (row % 2) * 16);
+              bctx.fillStyle = "#6d6d6d";
               bctx.fillRect(x, y, 1, Math.floor(h / 14));
-              const shade = (rng() - 0.5) * 10;
-              ctx.fillStyle = shade > 0 ? `rgba(255,255,255,${shade / 350})` : `rgba(0,0,0,${-shade / 280})`;
-              ctx.fillRect(x, y, Math.floor(w / 52), Math.floor(h / 14));
+              const shade = (rng() - 0.5) * 12;
+              ctx.fillStyle = shade > 0 ? `rgba(255,255,255,${shade / 360})` : `rgba(0,0,0,${-shade / 260})`;
+              ctx.fillRect(x, y, Math.floor(w / 56), Math.floor(h / 14));
             }
           }
 
-          // Subtle waterline salt & mineral streak near red/black boundary
-          const saltGrad = ctx.createLinearGradient(0, h * 0.65, 0, h * 0.74);
-          saltGrad.addColorStop(0.0, "rgba(180,190,195,0.0)");
-          saltGrad.addColorStop(0.5, "rgba(180,190,195,0.12)");
-          saltGrad.addColorStop(1.0, "rgba(180,190,195,0.0)");
+          // Subtle salt & waterline mineral band
+          const saltGrad = ctx.createLinearGradient(0, h * 0.58, 0, h * 0.66);
+          saltGrad.addColorStop(0.0, "rgba(195,205,210,0.0)");
+          saltGrad.addColorStop(0.5, "rgba(195,205,210,0.16)");
+          saltGrad.addColorStop(1.0, "rgba(195,205,210,0.0)");
           ctx.fillStyle = saltGrad;
-          ctx.fillRect(0, h * 0.65, w, h * 0.09);
+          ctx.fillRect(0, h * 0.58, w, h * 0.08);
 
-          // Crisp tiny Titanic-style porthole rows along the hull (C, D, E decks + white upper strake)
+          // Crisp porthole rows (brass rim + dark glass / subtle warm interior glow)
           const portholeRows = [
-            { y: h * 0.08, r: 4.0, step: 22, start: 0.14, end: 0.88, litChance: 0.42 },
-            { y: h * 0.22, r: 4.2, step: 24, start: 0.10, end: 0.90, litChance: 0.38 },
-            { y: h * 0.32, r: 4.0, step: 26, start: 0.12, end: 0.88, litChance: 0.30 },
-            { y: h * 0.43, r: 3.6, step: 30, start: 0.16, end: 0.84, litChance: 0.22 },
+            { y: h * 0.075, r: 3.8, step: 20, start: 0.12, end: 0.90, litChance: 0.36 },
+            { y: h * 0.215, r: 4.0, step: 22, start: 0.09, end: 0.91, litChance: 0.34 },
+            { y: h * 0.315, r: 3.8, step: 24, start: 0.11, end: 0.89, litChance: 0.26 },
+            { y: h * 0.420, r: 3.4, step: 28, start: 0.15, end: 0.85, litChance: 0.18 },
           ];
           for (const pr of portholeRows) {
             for (let x = w * pr.start; x < w * pr.end; x += pr.step) {
-              if (rng() < 0.08) continue; // occasional natural spacing gap
-              // Brass/dark rim
+              if (rng() < 0.08) continue;
               ctx.beginPath();
               ctx.arc(x, pr.y, pr.r + 1.2, 0, TWO_PI);
-              ctx.fillStyle = "#3a3832";
+              ctx.fillStyle = "#3c3932";
               ctx.fill();
-              // Dark glass interior
+
               ctx.beginPath();
               ctx.arc(x, pr.y, pr.r, 0, TWO_PI);
               const isLit = rng() < pr.litChance;
-              ctx.fillStyle = isLit ? "#f2c67a" : "#0b1118";
+              ctx.fillStyle = isLit ? "#edc175" : "#0a0f16";
               ctx.fill();
 
               bctx.beginPath();
               bctx.arc(x, pr.y, pr.r, 0, TWO_PI);
-              bctx.fillStyle = "#202020";
+              bctx.fillStyle = "#1c1c1c";
               bctx.fill();
 
               if (isLit) {
                 ectx.beginPath();
-                ectx.arc(x, pr.y, pr.r * 0.92, 0, TWO_PI);
-                ectx.fillStyle = "#ffcb77";
+                ectx.arc(x, pr.y, pr.r * 0.9, 0, TWO_PI);
+                ectx.fillStyle = "#ffc76b";
                 ectx.fill();
               }
             }
           }
 
-          // Subtle gold lettering near the bow ("WRECKSHIP" / liner mark)
-          ctx.fillStyle = "rgba(222, 188, 102, 0.85)";
+          ctx.fillStyle = "rgba(228, 194, 108, 0.90)";
           ctx.font = "bold 15px Georgia, serif";
-          ctx.fillText("R.M.S. TITANIC", w * 0.045, h * 0.205);
+          ctx.fillText("R.M.S. TITANIC", w * 0.042, h * 0.205);
 
           const map = new THREE.CanvasTexture(albedoC);
           map.encoding = THREE.sRGBEncoding;
@@ -768,34 +752,39 @@
           ectx.fillStyle = "#000000";
           ectx.fillRect(0, 0, w, h);
 
-          // Crisp cream-white painted steel superstructure
-          ctx.fillStyle = "#efede5";
+          // Painted steel superstructure with baked top-overhang AO shadow & bottom deck contact AO!
+          const bg = ctx.createLinearGradient(0, 0, 0, h);
+          bg.addColorStop(0.0, "#b9b7af");  // dark overhang shadow under upper deck cornice
+          bg.addColorStop(0.16, "#e8e5dc");
+          bg.addColorStop(0.84, "#e6e3da");
+          bg.addColorStop(1.0, "#c2bfb7");  // deck contact AO
+          ctx.fillStyle = bg;
           ctx.fillRect(0, 0, w, h);
 
-          // Subtle panel seams & top/bottom shadow trim
-          ctx.fillStyle = "rgba(28, 34, 42, 0.14)";
-          ctx.fillRect(0, 0, w, 12);
-          ctx.fillRect(0, h - 10, w, 10);
-
           const rng = mulberry32(44112);
-          // Closely spaced, finely proportioned Titanic promenade windows (NOT giant chunky squares)
-          const winW = 18;
-          const winH = 92;
+          const winW = 16;
+          const winH = 98;
           const gap = 14;
-          const topY = 58;
-          for (let x = 28; x < w - 28; x += winW + gap) {
-            // Subtle mullion frame shadow
-            ctx.fillStyle = "#c8c5bc";
-            ctx.fillRect(x - 2, topY - 2, winW + 4, winH + 4);
-            const lit = rng() < 0.45;
-            ctx.fillStyle = lit ? "#e6bc78" : "#151d26";
+          const topY = 54;
+          for (let x = 24; x < w - 24; x += winW + gap) {
+            // Recessed shadow frame
+            ctx.fillStyle = "#9c9a92";
+            ctx.fillRect(x - 2, topY - 3, winW + 4, winH + 6);
+            const lit = rng() < 0.36;
+            ctx.fillStyle = lit ? "#d9ae68" : "#111821";
             ctx.fillRect(x, topY, winW, winH);
-            // Thin horizontal sash bar
-            ctx.fillStyle = "#e6e3da";
-            ctx.fillRect(x, topY + winH * 0.52, winW, 3);
+            // Glass specular gradient
+            const gl = ctx.createLinearGradient(x, topY, x + winW, topY + winH);
+            gl.addColorStop(0.0, "rgba(180, 205, 225, 0.16)");
+            gl.addColorStop(1.0, "rgba(0, 0, 0, 0.25)");
+            ctx.fillStyle = gl;
+            ctx.fillRect(x, topY, winW, winH);
+            // Fine horizontal muntin bar
+            ctx.fillStyle = "#dedbd2";
+            ctx.fillRect(x, topY + winH * 0.50, winW, 3);
 
             if (lit) {
-              ectx.fillStyle = "#ffc972";
+              ectx.fillStyle = "#ffbe62";
               ectx.fillRect(x + 1, topY + 1, winW - 2, winH - 2);
             }
           }
@@ -813,20 +802,20 @@
           c.width = 512;
           c.height = 512;
           const ctx = c.getContext("2d");
-          ctx.fillStyle = "#c9ab7e";
+          ctx.fillStyle = "#bfa074";
           ctx.fillRect(0, 0, 512, 512);
           const rng = mulberry32(77331);
           for (let y = 0; y < 512; y += 8) {
-            const tone = 185 + Math.floor((rng() - 0.5) * 26);
+            const tone = 175 + Math.floor((rng() - 0.5) * 24);
             ctx.fillStyle = `rgb(${tone + 14}, ${tone - 8}, ${tone - 42})`;
             ctx.fillRect(0, y, 512, 7);
-            ctx.fillStyle = "rgba(38, 28, 18, 0.35)";
+            ctx.fillStyle = "rgba(32, 22, 14, 0.38)";
             ctx.fillRect(0, y + 7, 512, 1);
           }
           const tex = new THREE.CanvasTexture(c);
           tex.wrapS = THREE.RepeatWrapping;
           tex.wrapT = THREE.RepeatWrapping;
-          tex.repeat.set(10, 3);
+          tex.repeat.set(12, 3);
           tex.encoding = THREE.sRGBEncoding;
           return tex;
         }
@@ -836,22 +825,26 @@
           c.width = 512;
           c.height = 512;
           const ctx = c.getContext("2d");
-          // Iconic White Star buff/ochre yellow (#eab647) with crisp matte black top band (top 24%)
-          ctx.fillStyle = "#e3ae42";
-          ctx.fillRect(0, 0, 512, 512);
-          ctx.fillStyle = "#16191e";
+          // White Star buff/ochre yellow with matte black top band & baked soot/rivet seams
+          const fg = ctx.createLinearGradient(0, 126, 0, 512);
+          fg.addColorStop(0.0, "#dda538");
+          fg.addColorStop(0.85, "#d89f34");
+          fg.addColorStop(1.0, "#9e7224"); // base contact AO
+          ctx.fillStyle = fg;
+          ctx.fillRect(0, 126, 512, 386);
+
+          ctx.fillStyle = "#14171c";
           ctx.fillRect(0, 0, 512, 126);
 
-          // Subtle horizontal steel casing rings & soot weathering at top edge
-          for (let y = 140; y < 512; y += 44) {
-            ctx.fillStyle = "rgba(40, 28, 12, 0.14)";
+          for (let y = 148; y < 512; y += 42) {
+            ctx.fillStyle = "rgba(30, 20, 8, 0.18)";
             ctx.fillRect(0, y, 512, 3);
           }
-          const soot = ctx.createLinearGradient(0, 126, 0, 195);
-          soot.addColorStop(0.0, "rgba(18, 18, 20, 0.34)");
-          soot.addColorStop(1.0, "rgba(18, 18, 20, 0.0)");
+          const soot = ctx.createLinearGradient(0, 126, 0, 205);
+          soot.addColorStop(0.0, "rgba(15, 15, 18, 0.40)");
+          soot.addColorStop(1.0, "rgba(15, 15, 18, 0.0)");
           ctx.fillStyle = soot;
-          ctx.fillRect(0, 126, 512, 69);
+          ctx.fillRect(0, 126, 512, 79);
 
           const tex = new THREE.CanvasTexture(c);
           tex.encoding = THREE.sRGBEncoding;
@@ -860,53 +853,47 @@
         }
 
         // =====================================================================
-        // MUSEUM-PRECISION RMS TITANIC-CLASS 4-FUNNEL OCEAN LINER
-        // Length = 46.0 (x: -23.0 bow -> +23.0 stern), Beam = 5.2 (z: -2.6 -> +2.6)
+        // SOLID, CLOSED, ARCHITECTURAL RMS TITANIC-CLASS 4-FUNNEL LINER
+        // Zero hollow gaps anywhere: double-sided closed hull + counter stern +
+        // steel side bulwarks + full bow/stern structures + 3D deck overhangs
         // =====================================================================
         const shipGroup = new THREE.Group();
         const L = 46.0;
         const HALF_L = L * 0.5;
-        const MAX_HALF_B = 2.62;
-        const KEEL_Y = -2.1;
+        const MAX_HALF_B = 2.66;
+        const KEEL_Y = -2.2;
         const SHEER_BASE_Y = 2.65;
 
         function hullHalfBeam(u, v) {
-          // u: 0 (bow, x = -23) -> 1 (stern, x = +23)
-          // v: 0 (keel) -> 1 (sheer top)
           let longitudinal;
           if (u < 0.24) {
-            // Razor-sharp clipper/ocean-liner bow entry
-            const t = u / 0.24;
-            longitudinal = Math.pow(t, 0.72);
+            longitudinal = Math.pow(u / 0.24, 0.72);
           } else if (u > 0.78) {
-            // Graceful counter stern taper
             const t = (1.0 - u) / 0.22;
-            longitudinal = Math.pow(Math.max(t, 0.0), 0.62);
+            // Graceful counter stern that keeps a solid rounded stern end (never pinches to a hollow slit)
+            longitudinal = Math.max(0.14 * Math.pow(v, 0.6), Math.pow(Math.max(t, 0.0), 0.58));
           } else {
             longitudinal = 1.0;
           }
-          // Vertical bilge turn: flat-ish sides with smooth turn-of-bilge near keel
           const bilge = Math.pow(Math.sin(Math.min(v * 1.15, 1.0) * Math.PI * 0.5), 0.42);
-          // Slight flare at bow sheer
-          const bowFlare = u < 0.16 ? (1.0 - u / 0.16) * v * v * 0.22 : 0.0;
-          return MAX_HALF_B * longitudinal * bilge + bowFlare * (u > 0.01 ? 1.0 : 0.0);
+          const bowFlare = u < 0.16 ? (1.0 - u / 0.16) * v * v * 0.20 : 0.0;
+          return MAX_HALF_B * longitudinal * bilge + bowFlare * (u > 0.008 ? 1.0 : 0.0);
         }
 
         function hullSheerY(u) {
-          // Authentic Titanic sheer: gentle rise toward forecastle bow & stern poop
-          const bowRise = Math.pow(Math.max(0, 1.0 - u * 4.0), 1.8) * 0.82;
-          const sternRise = Math.pow(Math.max(0, (u - 0.78) * 4.55), 1.8) * 0.48;
+          const bowRise = Math.pow(Math.max(0, 1.0 - u * 4.0), 1.8) * 0.80;
+          const sternRise = Math.pow(Math.max(0, (u - 0.76) * 4.16), 1.8) * 0.52;
           return SHEER_BASE_Y + bowRise + sternRise;
         }
 
-        function buildLoftedHull() {
+        function buildSolidClosedHull() {
           const segU = 96;
           const segV = 26;
           const positions = [];
           const uvs = [];
           const indices = [];
 
-          // Build starboard (+z) and port (-z) sides smoothly
+          // Port & Starboard lofted hull plating
           for (let side = 0; side < 2; side++) {
             const sign = side === 0 ? 1 : -1;
             const baseIdx = positions.length / 3;
@@ -914,34 +901,49 @@
               const u = iu / segU;
               const x = -HALF_L + u * L;
               const topY = hullSheerY(u);
-              // Slight bow rake at the very stem
-              const stemRake = u < 0.03 ? (1.0 - u / 0.03) * 0.35 : 0.0;
+              const stemRake = u < 0.03 ? (1.0 - u / 0.03) * 0.32 : 0.0;
+              // Graceful counter-stern overhang aft
+              const sternRake = u > 0.92 ? ((u - 0.92) / 0.08) * 0.55 : 0.0;
 
               for (let iv = 0; iv <= segV; iv++) {
                 const v = iv / segV;
                 const y = KEEL_Y + v * (topY - KEEL_Y);
                 const z = sign * hullHalfBeam(u, v);
-                const xAdj = x - stemRake * v;
+                const xAdj = x - stemRake * v + sternRake * v;
                 positions.push(xAdj, y, z);
-                // UV: u runs 0..1 bow->stern, v runs 0 (keel) -> 1 (sheer top).
-                // CanvasTexture has flipY=true, so v=0 samples canvas bottom (red anti-fouling) and v=1 samples canvas top (white upper strake)!
                 uvs.push(u, v);
               }
             }
-
             for (let iu = 0; iu < segU; iu++) {
               for (let iv = 0; iv < segV; iv++) {
                 const a = baseIdx + iu * (segV + 1) + iv;
                 const b = baseIdx + (iu + 1) * (segV + 1) + iv;
                 const c = baseIdx + (iu + 1) * (segV + 1) + (iv + 1);
                 const d = baseIdx + iu * (segV + 1) + (iv + 1);
-                if (side === 0) {
-                  indices.push(a, b, c, a, c, d);
-                } else {
-                  indices.push(a, c, b, a, d, c);
-                }
+                if (side === 0) indices.push(a, b, c, a, c, d);
+                else indices.push(a, c, b, a, d, c);
               }
             }
+          }
+
+          // SOLID COUNTER-STERN TRANSOM CAP (closes the aft/right end completely so it is NEVER hollow!)
+          const sternBase = positions.length / 3;
+          const uStern = 1.0;
+          const topYStern = hullSheerY(uStern);
+          for (let iv = 0; iv <= segV; iv++) {
+            const v = iv / segV;
+            const y = KEEL_Y + v * (topYStern - KEEL_Y);
+            const hb = hullHalfBeam(uStern, v);
+            const xAdj = HALF_L + 0.55 * v;
+            positions.push(xAdj, y, -hb, xAdj, y, hb);
+            uvs.push(0.99, v, 0.99, v);
+          }
+          for (let iv = 0; iv < segV; iv++) {
+            const a = sternBase + iv * 2;
+            const b = a + 1;
+            const c = a + 3;
+            const d = a + 2;
+            indices.push(a, c, b, a, d, c);
           }
 
           const geo = new THREE.BufferGeometry();
@@ -952,15 +954,16 @@
           return geo;
         }
 
+        // Solid contoured deck flush edge-to-edge with the hull sheer (zero gaps!)
         function buildContouredDeck(uStart, uEnd, yOffset, shrink) {
-          const segU = 48;
+          const segU = 64;
           const positions = [];
           const uvs = [];
           const indices = [];
           for (let iu = 0; iu <= segU; iu++) {
             const t = iu / segU;
             const u = uStart + t * (uEnd - uStart);
-            const x = -HALF_L + u * L;
+            const x = -HALF_L + u * L + (u > 0.92 ? ((u - 0.92) / 0.08) * 0.55 : 0.0);
             const y = hullSheerY(u) + yOffset;
             const hb = Math.max(0.02, hullHalfBeam(u, 1.0) - shrink);
             positions.push(x, y, -hb, x, y, hb);
@@ -981,6 +984,36 @@
           return geo;
         }
 
+        // Solid steel perimeter bulwark wall along the entire hull sheer (closes bow & stern gunwales!)
+        function buildSheerBulwark(uStart, uEnd, height) {
+          const segU = 48;
+          const positions = [];
+          const indices = [];
+          for (const sign of [-1, 1]) {
+            const base = positions.length / 3;
+            for (let iu = 0; iu <= segU; iu++) {
+              const u = uStart + (iu / segU) * (uEnd - uStart);
+              const x = -HALF_L + u * L + (u > 0.92 ? ((u - 0.92) / 0.08) * 0.55 : 0.0);
+              const y0 = hullSheerY(u) - 0.06;
+              const y1 = y0 + height;
+              const z = sign * (hullHalfBeam(u, 1.0) - 0.02);
+              positions.push(x, y0, z, x, y1, z);
+            }
+            for (let iu = 0; iu < segU; iu++) {
+              const a = base + iu * 2;
+              const b = a + 1;
+              const c = a + 3;
+              const d = a + 2;
+              indices.push(a, b, c, a, c, d);
+            }
+          }
+          const geo = new THREE.BufferGeometry();
+          geo.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
+          geo.setIndex(indices);
+          geo.computeVertexNormals();
+          return geo;
+        }
+
         const hullTex = createHullTexturePack();
         const promTex = createPromenadeTexturePack();
         const teakTex = createTeakDeckTexture();
@@ -989,291 +1022,370 @@
         const hullMat = new THREE.MeshStandardMaterial({
           map: hullTex.map,
           bumpMap: hullTex.bumpMap,
-          bumpScale: 0.04,
-          emissive: new THREE.Color(0xffb85c),
+          bumpScale: 0.05,
+          emissive: new THREE.Color(0xffb454),
           emissiveMap: hullTex.emissiveMap,
           emissiveIntensity: 1.15,
-          roughness: 0.58,
-          metalness: 0.22,
+          roughness: 0.56,
+          metalness: 0.26,
+          side: THREE.DoubleSide, // Never hollow from any angle!
         });
 
         const whitePaintMat = new THREE.MeshStandardMaterial({
-          color: 0xefede5,
-          roughness: 0.48,
-          metalness: 0.06,
+          color: 0xe6e3da,
+          roughness: 0.50,
+          metalness: 0.08,
+          side: THREE.DoubleSide,
+        });
+
+        const corniceMat = new THREE.MeshStandardMaterial({
+          color: 0xd0cdc4,
+          roughness: 0.55,
+          metalness: 0.10,
         });
 
         const promenadeMat = new THREE.MeshStandardMaterial({
           map: promTex.map,
-          emissive: new THREE.Color(0xffb85c),
+          emissive: new THREE.Color(0xffb858),
           emissiveMap: promTex.emissiveMap,
-          emissiveIntensity: 0.42,
+          emissiveIntensity: 0.45,
           roughness: 0.46,
-          metalness: 0.08,
+          metalness: 0.10,
         });
 
         const teakMat = new THREE.MeshStandardMaterial({
           map: teakTex,
-          roughness: 0.78,
+          roughness: 0.76,
           metalness: 0.04,
+          side: THREE.DoubleSide,
         });
 
         const darkMetalMat = new THREE.MeshStandardMaterial({
-          color: 0x1a1e24,
-          roughness: 0.45,
-          metalness: 0.55,
+          color: 0x181c22,
+          roughness: 0.44,
+          metalness: 0.58,
         });
 
         const mastWoodMat = new THREE.MeshStandardMaterial({
-          color: 0x6f553b,
-          roughness: 0.65,
+          color: 0x73563a,
+          roughness: 0.62,
           metalness: 0.08,
         });
 
         const brassMat = new THREE.MeshStandardMaterial({
-          color: 0xc9a24c,
-          roughness: 0.32,
-          metalness: 0.78,
+          color: 0xcba24a,
+          roughness: 0.30,
+          metalness: 0.80,
         });
 
         const funnelMat = new THREE.MeshStandardMaterial({
           map: funnelTex,
           roughness: 0.46,
-          metalness: 0.14,
+          metalness: 0.16,
         });
 
-        // 1) Main lofted hull
-        const hullMesh = new THREE.Mesh(buildLoftedHull(), hullMat);
+        // 1) Solid Closed Hull + Flush Full-Length Teak Deck + Perimeter Steel Bulwarks
+        const hullMesh = new THREE.Mesh(buildSolidClosedHull(), hullMat);
         hullMesh.castShadow = true;
         hullMesh.receiveShadow = true;
         shipGroup.add(hullMesh);
 
-        // 2) Full teak main deck flush inside hull sheer (zero gap at bow or stern!)
-        const mainDeck = new THREE.Mesh(buildContouredDeck(0.005, 0.995, -0.04, 0.05), teakMat);
+        const mainDeck = new THREE.Mesh(buildContouredDeck(0.002, 0.998, -0.02, 0.0), teakMat);
         mainDeck.receiveShadow = true;
         shipGroup.add(mainDeck);
 
-        // Forecastle breakwater & forward deck details (flush on teak forecastle deck)
-        const fcWall = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.34, 3.65), whitePaintMat);
-        fcWall.position.set(-15.4, SHEER_BASE_Y + 0.16, 0);
-        shipGroup.add(fcWall);
+        // Continuous white steel sheer bulwark wrapping bow forecastle, well decks & stern poop!
+        const fullBulwark = new THREE.Mesh(buildSheerBulwark(0.005, 0.995, 0.34), whitePaintMat);
+        fullBulwark.castShadow = true;
+        shipGroup.add(fullBulwark);
 
-        // Forecastle details: white cargo hatch coaming, capstans, bow anchors
-        const bowHatch = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.34, 1.75), whitePaintMat);
-        bowHatch.position.set(-18.0, SHEER_BASE_Y + 0.34, 0);
-        shipGroup.add(bowHatch);
-        const bowHatchTop = new THREE.Mesh(new THREE.BoxGeometry(1.9, 0.08, 1.55), darkMetalMat);
-        bowHatchTop.position.set(-18.0, SHEER_BASE_Y + 0.54, 0);
-        shipGroup.add(bowHatchTop);
+        // 2) BOW / FORECASTLE ARCHITECTURE (Solid & Detailed)
+        const fcBreakwater = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.38, 3.8), whitePaintMat);
+        fcBreakwater.position.set(-15.5, SHEER_BASE_Y + 0.18, 0);
+        shipGroup.add(fcBreakwater);
 
-        // Anchor hawsepipes & bower anchors on both sides of bow
+        // Cargo hatches #1 (forecastle) & #2 (forward well deck)
+        for (const hx of [-18.2, -13.6]) {
+          const hatch = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.36, 1.85), whitePaintMat);
+          hatch.position.set(hx, SHEER_BASE_Y + 0.28, 0);
+          hatch.castShadow = true;
+          shipGroup.add(hatch);
+          const tarp = new THREE.Mesh(new THREE.BoxGeometry(1.9, 0.09, 1.65), darkMetalMat);
+          tarp.position.set(hx, SHEER_BASE_Y + 0.49, 0);
+          shipGroup.add(tarp);
+        }
+
+        // Bow anchor crane + windlasses + anchor chains + bower anchors
+        const bowCranePost = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.10, 1.45, 8), whitePaintMat);
+        bowCranePost.position.set(-20.4, SHEER_BASE_Y + 0.85, 0);
+        shipGroup.add(bowCranePost);
+        const bowCraneArm = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.06, 1.6, 6), whitePaintMat);
+        bowCraneArm.position.set(-21.1, SHEER_BASE_Y + 1.48, 0);
+        bowCraneArm.rotation.z = 0.85;
+        shipGroup.add(bowCraneArm);
+
         for (const side of [-1, 1]) {
-          const anchor = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.72, 0.18), darkMetalMat);
-          anchor.position.set(-20.9, SHEER_BASE_Y - 0.35, side * 0.62);
+          const anchor = new THREE.Mesh(new THREE.BoxGeometry(0.58, 0.76, 0.20), darkMetalMat);
+          anchor.position.set(-20.8, SHEER_BASE_Y - 0.32, side * 0.66);
           anchor.rotation.z = 0.25;
           shipGroup.add(anchor);
 
-          // Forecastle capstans
-          const capstan = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.22, 0.34, 12), darkMetalMat);
-          capstan.position.set(-19.8, SHEER_BASE_Y + 0.48, side * 0.55);
+          const capstan = new THREE.Mesh(new THREE.CylinderGeometry(0.20, 0.24, 0.38, 12), darkMetalMat);
+          capstan.position.set(-19.8, SHEER_BASE_Y + 0.48, side * 0.58);
           shipGroup.add(capstan);
+
+          // Dark anchor chain lines on forecastle deck
+          const chain = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.06, 0.10), darkMetalMat);
+          chain.position.set(-21.1, SHEER_BASE_Y + 0.48, side * 0.36);
+          shipGroup.add(chain);
         }
 
-        // Aft poop breakwater & bollards
-        const poopWall = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.32, 3.6), whitePaintMat);
-        poopWall.position.set(15.8, SHEER_BASE_Y + 0.16, 0);
-        shipGroup.add(poopWall);
-
-        // 3) Multi-Tier White Superstructure (B-Deck, A-Deck Promenade, Boat Deck)
-        // B-Deck (Saloon/Promenade lower tier)
-        const bDeckLen = 25.4;
+        // 3) MULTI-TIER WHITE SUPERSTRUCTURE WITH REAL 3D DECK OVERHANG CORNICES
+        // B-Deck (Saloon / Enclosed Promenade) + protruding 3D overhang deck slab
         const bDeck = new THREE.Mesh(
-          new THREE.BoxGeometry(bDeckLen, 0.95, 4.78),
+          new THREE.BoxGeometry(26.4, 0.96, 4.78),
           [whitePaintMat, whitePaintMat, teakMat, whitePaintMat, promenadeMat, promenadeMat]
         );
-        bDeck.position.set(0.2, SHEER_BASE_Y + 0.46, 0);
+        bDeck.position.set(0.5, SHEER_BASE_Y + 0.46, 0);
         bDeck.castShadow = true;
         bDeck.receiveShadow = true;
         shipGroup.add(bDeck);
 
-        // A-Deck Promenade (slightly narrower, long crisp windowed superstructure)
-        const aDeckLen = 23.6;
+        const bDeckCornice = new THREE.Mesh(new THREE.BoxGeometry(26.7, 0.10, 4.96), corniceMat);
+        bDeckCornice.position.set(0.5, SHEER_BASE_Y + 0.96, 0);
+        bDeckCornice.castShadow = true;
+        shipGroup.add(bDeckCornice);
+
+        // A-Deck Promenade + protruding 3D overhang cornice
         const aDeck = new THREE.Mesh(
-          new THREE.BoxGeometry(aDeckLen, 0.92, 4.56),
+          new THREE.BoxGeometry(24.6, 0.92, 4.54),
           [whitePaintMat, whitePaintMat, teakMat, whitePaintMat, promenadeMat, promenadeMat]
         );
-        aDeck.position.set(0.3, SHEER_BASE_Y + 1.38, 0);
+        aDeck.position.set(0.4, SHEER_BASE_Y + 1.44, 0);
         aDeck.castShadow = true;
         aDeck.receiveShadow = true;
         shipGroup.add(aDeck);
 
-        // Boat Deck (teak deck slab + central deckhouses + navigating bridge)
-        const boatDeckSlab = new THREE.Mesh(new THREE.BoxGeometry(23.8, 0.14, 4.68), teakMat);
-        boatDeckSlab.position.set(0.3, SHEER_BASE_Y + 1.88, 0);
+        // Boat Deck overhang slab (casts crisp shadow over A-Deck promenade!)
+        const boatDeckSlab = new THREE.Mesh(new THREE.BoxGeometry(25.0, 0.14, 4.76), teakMat);
+        boatDeckSlab.position.set(0.4, SHEER_BASE_Y + 1.94, 0);
+        boatDeckSlab.castShadow = true;
         boatDeckSlab.receiveShadow = true;
         shipGroup.add(boatDeckSlab);
 
-        // Boat Deck perimeter white railing rails
+        // Boat Deck perimeter white railing
         for (const side of [-1, 1]) {
-          const rail = new THREE.Mesh(new THREE.BoxGeometry(23.6, 0.22, 0.05), whitePaintMat);
-          rail.position.set(0.3, SHEER_BASE_Y + 2.04, side * 2.30);
+          const rail = new THREE.Mesh(new THREE.BoxGeometry(24.8, 0.22, 0.06), whitePaintMat);
+          rail.position.set(0.4, SHEER_BASE_Y + 2.12, side * 2.34);
           shipGroup.add(rail);
         }
 
-        // Navigating Bridge & Bridge Wings (authentic Titanic forward bridge overhang)
+        // 4) FULL AFT / STERN STRUCTURE (Fixes the hollow right side completely!)
+        // Aft Poop Deckhouse / 3rd-Class Entrance House + Aft Well-Deck Hatch + Aft Docking Bridge!
+        const aftEntranceHouse = new THREE.Mesh(
+          new THREE.BoxGeometry(4.2, 0.88, 3.7),
+          [whitePaintMat, whitePaintMat, teakMat, whitePaintMat, promenadeMat, promenadeMat]
+        );
+        aftEntranceHouse.position.set(17.6, SHEER_BASE_Y + 0.56, 0);
+        aftEntranceHouse.castShadow = true;
+        aftEntranceHouse.receiveShadow = true;
+        shipGroup.add(aftEntranceHouse);
+
+        const aftHouseRoof = new THREE.Mesh(new THREE.BoxGeometry(4.4, 0.10, 3.88), corniceMat);
+        aftHouseRoof.position.set(17.6, SHEER_BASE_Y + 1.02, 0);
+        shipGroup.add(aftHouseRoof);
+
+        // Aft Docking Bridge spanning the poop deck (iconic Titanic stern silhouette!)
+        const dockingBridge = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.42, 4.1), whitePaintMat);
+        dockingBridge.position.set(18.6, SHEER_BASE_Y + 1.48, 0);
+        dockingBridge.castShadow = true;
+        shipGroup.add(dockingBridge);
+        for (const side of [-1, 1]) {
+          const dPillar = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.07, 0.58, 8), whitePaintMat);
+          dPillar.position.set(18.6, SHEER_BASE_Y + 1.15, side * 1.65);
+          shipGroup.add(dPillar);
+        }
+
+        // Aft well-deck cargo hatch #5 + stern capstans + stern ensign staff
+        const aftHatch = new THREE.Mesh(new THREE.BoxGeometry(1.9, 0.34, 1.75), whitePaintMat);
+        aftHatch.position.set(14.5, SHEER_BASE_Y + 0.24, 0);
+        shipGroup.add(aftHatch);
+        const aftTarp = new THREE.Mesh(new THREE.BoxGeometry(1.72, 0.08, 1.56), darkMetalMat);
+        aftTarp.position.set(14.5, SHEER_BASE_Y + 0.44, 0);
+        shipGroup.add(aftTarp);
+
+        // Stern ensign staff at the very aft counter
+        const sternStaff = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.045, 2.8, 8), mastWoodMat);
+        sternStaff.position.set(22.6, SHEER_BASE_Y + 1.65, 0);
+        sternStaff.rotation.z = -0.22;
+        shipGroup.add(sternStaff);
+
+        // 5) NAVIGATING BRIDGE, OFFICER'S QUARTERS, FUNNEL FIDDLEYS & VENTILATOR COWLS
         const bridgeHouse = new THREE.Mesh(
-          new THREE.BoxGeometry(2.6, 0.78, 3.6),
+          new THREE.BoxGeometry(2.8, 0.80, 3.65),
           [promenadeMat, promenadeMat, teakMat, whitePaintMat, promenadeMat, promenadeMat]
         );
-        bridgeHouse.position.set(-10.1, SHEER_BASE_Y + 2.32, 0);
+        bridgeHouse.position.set(-10.3, SHEER_BASE_Y + 2.38, 0);
         bridgeHouse.castShadow = true;
         shipGroup.add(bridgeHouse);
 
-        // Protruding port & starboard bridge wings
-        const bridgeWings = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.44, 5.55), whitePaintMat);
-        bridgeWings.position.set(-10.95, SHEER_BASE_Y + 2.18, 0);
+        // Protruding port & starboard bridge wings with enclosed side cabs
+        const bridgeWings = new THREE.Mesh(new THREE.BoxGeometry(1.05, 0.46, 5.75), whitePaintMat);
+        bridgeWings.position.set(-11.2, SHEER_BASE_Y + 2.24, 0);
         bridgeWings.castShadow = true;
         shipGroup.add(bridgeWings);
 
-        // Wheelhouse on top of bridge
-        const wheelhouse = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.56, 1.55), whitePaintMat);
-        wheelhouse.position.set(-10.65, SHEER_BASE_Y + 2.86, 0);
+        const wheelhouse = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.58, 1.65), whitePaintMat);
+        wheelhouse.position.set(-10.85, SHEER_BASE_Y + 2.94, 0);
         shipGroup.add(wheelhouse);
 
-        // Central Boat Deck deckhouses (Officer's quarters, Grand Staircase houses, Marconi room)
+        // Central Boat Deck deckhouses & raised funnel base fiddleys
         const deckHouseSpecs = [
-          { x: -6.4, len: 4.2, w: 2.9, h: 0.74 },
-          { x: -1.1, len: 4.4, w: 2.9, h: 0.74 },
-          { x: 4.3, len: 4.4, w: 2.9, h: 0.74 },
-          { x: 9.4, len: 3.6, w: 2.7, h: 0.68 },
+          { x: -6.5, len: 4.4, w: 3.05, h: 0.78 },
+          { x: -1.2, len: 4.5, w: 3.05, h: 0.78 },
+          { x: 4.1, len: 4.5, w: 3.05, h: 0.78 },
+          { x: 9.4, len: 4.2, w: 2.95, h: 0.74 },
         ];
         for (const dh of deckHouseSpecs) {
           const m = new THREE.Mesh(
             new THREE.BoxGeometry(dh.len, dh.h, dh.w),
             [whitePaintMat, whitePaintMat, teakMat, whitePaintMat, promenadeMat, promenadeMat]
           );
-          m.position.set(dh.x, SHEER_BASE_Y + 1.95 + dh.h * 0.5, 0);
+          m.position.set(dh.x, SHEER_BASE_Y + 2.0 + dh.h * 0.5, 0);
           m.castShadow = true;
           m.receiveShadow = true;
           shipGroup.add(m);
+
+          const roof = new THREE.Mesh(new THREE.BoxGeometry(dh.len + 0.16, 0.08, dh.w + 0.16), corniceMat);
+          roof.position.set(dh.x, SHEER_BASE_Y + 2.0 + dh.h + 0.04, 0);
+          shipGroup.add(roof);
         }
 
-        // Grand Staircase glass dome skylights (between Funnels 1-2 and 3-4)
-        const domeGeo = new THREE.SphereGeometry(0.55, 16, 10, 0, TWO_PI, 0, Math.PI * 0.5);
+        // Grand Staircase glass domes & Boat Deck ventilator cowls
+        const domeGeo = new THREE.SphereGeometry(0.56, 16, 10, 0, TWO_PI, 0, Math.PI * 0.5);
         const domeMat = new THREE.MeshStandardMaterial({
-          color: 0xd8e2e6,
-          emissive: 0xffc66e,
-          emissiveIntensity: 0.55,
-          roughness: 0.2,
+          color: 0xd6e0e6,
+          emissive: 0xffc266,
+          emissiveIntensity: 0.45,
+          roughness: 0.22,
           metalness: 0.35,
         });
-        for (const dx of [-3.6, 6.9]) {
+        for (const dx of [-3.7, 6.8]) {
           const dome = new THREE.Mesh(domeGeo, domeMat);
           dome.scale.set(1.3, 0.55, 0.95);
-          dome.position.set(dx, SHEER_BASE_Y + 2.68, 0);
+          dome.position.set(dx, SHEER_BASE_Y + 2.78, 0);
           shipGroup.add(dome);
         }
 
-        // 4) 4 ICONIC RAKED ELLIPTICAL FUNNELS (Titanic-accurate buff ochre + black top!)
-        const FUNNEL_RAKE = -0.135; // ~7.7 degrees raked aft (matches Titanic reference!)
-        const funnelXs = [-6.6, -1.3, 4.0, 9.2];
-        const funnelTopPositions = [];
+        // Authentic deck ventilator cowls flanking the funnels
+        const ventMat = new THREE.MeshStandardMaterial({ color: 0xe6e3da, roughness: 0.48 });
+        for (const vx of [-8.4, -3.9, 1.5, 6.7, 11.4]) {
+          for (const side of [-1, 1]) {
+            const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.11, 0.65, 8), ventMat);
+            stem.position.set(vx, SHEER_BASE_Y + 2.95, side * 1.15);
+            shipGroup.add(stem);
+            const cowl = new THREE.Mesh(new THREE.SphereGeometry(0.16, 10, 8), ventMat);
+            cowl.position.set(vx - 0.05, SHEER_BASE_Y + 3.28, side * 1.15);
+            shipGroup.add(cowl);
+          }
+        }
 
-        const funnelGeo = new THREE.CylinderGeometry(0.86, 0.94, 5.15, 28, 1, false);
-        funnelGeo.scale(1.18, 1.0, 0.86); // authentic slightly elliptical cross-section!
+        // 6) 4 ICONIC RAKED ELLIPTICAL FUNNELS WITH STEAM PIPES, RINGS & STAYS
+        const FUNNEL_RAKE = -0.135;
+        const funnelXs = [-6.5, -1.2, 4.1, 9.4];
+        const funnelTopPositions = [];
+        const funnelGeo = new THREE.CylinderGeometry(0.88, 0.96, 5.25, 32, 1, false);
+        funnelGeo.scale(1.18, 1.0, 0.86);
 
         for (let fi = 0; fi < funnelXs.length; fi++) {
           const fx = funnelXs[fi];
           const fGroup = new THREE.Group();
-          fGroup.position.set(fx, SHEER_BASE_Y + 2.45, 0);
+          fGroup.position.set(fx, SHEER_BASE_Y + 2.55, 0);
           fGroup.rotation.z = FUNNEL_RAKE;
 
           const fMesh = new THREE.Mesh(funnelGeo, funnelMat);
-          fMesh.position.y = 2.55;
+          fMesh.position.y = 2.60;
           fMesh.castShadow = true;
           fMesh.receiveShadow = true;
           fGroup.add(fMesh);
 
-          // Dark recessed funnel mouth rim
-          const rimGeo = new THREE.CylinderGeometry(0.82, 0.82, 0.16, 24);
+          const rimGeo = new THREE.CylinderGeometry(0.84, 0.84, 0.18, 28);
           rimGeo.scale(1.18, 1.0, 0.86);
           const rim = new THREE.Mesh(rimGeo, darkMetalMat);
-          rim.position.y = 5.10;
+          rim.position.y = 5.20;
           fGroup.add(rim);
 
-          // External black steam whistle / exhaust pipe on forward face of each funnel
-          const pipe = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 4.65, 8), darkMetalMat);
-          pipe.position.set(-1.05, 2.35, 0);
-          fGroup.add(pipe);
+          // Forward steam whistle pipe + aft escape pipe + brass whistle
+          const pipeF = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 4.75, 8), darkMetalMat);
+          pipeF.position.set(-1.08, 2.40, 0);
+          fGroup.add(pipeF);
+          const pipeA = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 4.65, 8), darkMetalMat);
+          pipeA.position.set(1.08, 2.35, 0);
+          fGroup.add(pipeA);
 
-          // Brass whistle bell near top of steam pipe
-          const whistle = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.06, 0.24, 10), brassMat);
-          whistle.position.set(-1.05, 4.25, 0);
+          const whistle = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.06, 0.25, 10), brassMat);
+          whistle.position.set(-1.08, 4.35, 0);
           fGroup.add(whistle);
 
-          // Diagonal funnel stay guy-wires anchored down to the Boat Deck
-          const stayMat = new THREE.LineBasicMaterial({ color: 0x20252c, transparent: true, opacity: 0.55 });
+          // Funnel stay guy-wires
+          const stayMat = new THREE.LineBasicMaterial({ color: 0x1c222a, transparent: true, opacity: 0.55 });
           for (const side of [-1, 1]) {
             for (const dirX of [-1.4, 1.4]) {
               const pts = [
-                new THREE.Vector3(dirX * 0.45, 4.15, side * 0.72),
-                new THREE.Vector3(dirX * 1.35, 0.05, side * 2.18),
+                new THREE.Vector3(dirX * 0.46, 4.25, side * 0.74),
+                new THREE.Vector3(dirX * 1.42, 0.05, side * 2.24),
               ];
-              const lGeo = new THREE.BufferGeometry().setFromPoints(pts);
-              fGroup.add(new THREE.Line(lGeo, stayMat));
+              fGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), stayMat));
             }
           }
 
           shipGroup.add(fGroup);
-          // Store approximate world-local top of funnel for smoke emitters
-          funnelTopPositions.push(new THREE.Vector3(fx + 0.85, SHEER_BASE_Y + 7.52, 0));
+          funnelTopPositions.push(new THREE.Vector3(fx + 0.75, SHEER_BASE_Y + 7.75, 0));
         }
 
-        // 5) 16 CRISP WHITE LIFEBOATS (8 per side on Welin quadrant davits!)
-        const lifeboatXs = [-8.6, -7.1, -5.6, -4.1, 5.2, 6.7, 8.2, 9.7];
-        const boatGeo = new THREE.SphereGeometry(0.28, 12, 8);
-        boatGeo.scale(2.15, 0.72, 0.92);
-        const canvasMat = new THREE.MeshStandardMaterial({ color: 0xdcd7c9, roughness: 0.85 });
+        // 7) 16 SCULPTED WHITE LIFEBOATS ON WELIN QUADRANT DAVITS
+        const lifeboatXs = [-8.7, -7.2, -5.7, -4.2, 5.4, 6.9, 8.4, 9.9];
+        const boatGeo = new THREE.SphereGeometry(0.29, 14, 10);
+        boatGeo.scale(2.18, 0.74, 0.92);
+        const canvasMat = new THREE.MeshStandardMaterial({ color: 0xd8d2c2, roughness: 0.85 });
 
         for (const side of [-1, 1]) {
           for (const bx of lifeboatXs) {
             const boat = new THREE.Mesh(boatGeo, whitePaintMat);
-            boat.position.set(bx, SHEER_BASE_Y + 2.28, side * 2.10);
+            boat.position.set(bx, SHEER_BASE_Y + 2.34, side * 2.12);
             boat.castShadow = true;
             shipGroup.add(boat);
 
-            // Canvas cover ridge along top of lifeboat
-            const cover = new THREE.Mesh(new THREE.BoxGeometry(1.08, 0.08, 0.34), canvasMat);
-            cover.position.set(bx, SHEER_BASE_Y + 2.42, side * 2.10);
+            const cover = new THREE.Mesh(new THREE.BoxGeometry(1.12, 0.08, 0.36), canvasMat);
+            cover.position.set(bx, SHEER_BASE_Y + 2.48, side * 2.12);
             shipGroup.add(cover);
 
-            // Pair of slender Welin davit arms
-            for (const dx of [-0.54, 0.54]) {
-              const davit = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.032, 0.55, 6), whitePaintMat);
-              davit.position.set(bx + dx, SHEER_BASE_Y + 2.15, side * 2.22);
+            for (const dx of [-0.55, 0.55]) {
+              const davit = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.035, 0.58, 6), whitePaintMat);
+              davit.position.set(bx + dx, SHEER_BASE_Y + 2.22, side * 2.24);
               davit.rotation.x = side * 0.22;
               shipGroup.add(davit);
             }
           }
         }
 
-        // 6) DECK CARGO CRANES (Forward & Aft Well Decks)
-        for (const cx of [-13.6, 14.5]) {
+        // 8) ELECTRIC CARGO CRANES (Forward & Aft Well Decks + Poop Deck)
+        for (const cx of [-13.8, 13.8, 16.0]) {
           for (const side of [-1, 1]) {
-            const post = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.12, 1.85, 8), whitePaintMat);
-            post.position.set(cx, SHEER_BASE_Y + 0.92, side * 1.45);
+            const post = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.12, 1.9, 8), whitePaintMat);
+            post.position.set(cx, SHEER_BASE_Y + 0.96, side * 1.55);
             shipGroup.add(post);
-            const jib = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.065, 2.2, 6), whitePaintMat);
-            jib.position.set(cx + (cx < 0 ? -0.65 : 0.65), SHEER_BASE_Y + 1.95, side * 1.45);
+            const jib = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.065, 2.25, 6), whitePaintMat);
+            jib.position.set(cx + (cx < 0 ? -0.65 : 0.65), SHEER_BASE_Y + 2.0, side * 1.55);
             jib.rotation.z = cx < 0 ? 0.65 : -0.65;
             shipGroup.add(jib);
           }
         }
 
-        // 7) TWIN SLENDER RAKED MASTS, CROW'S NEST & MARCONI AERIAL RIGGING
+        // 9) TWIN SLENDER RAKED MASTS, CROW'S NEST & MARCONI WIRELESS RIGGING
         const mastSpecs = [
           { x: -14.8, h: 12.6, hasCrowsNest: true },
-          { x: 14.6, h: 12.2, hasCrowsNest: false },
+          { x: 15.2, h: 12.2, hasCrowsNest: false },
         ];
         const mastTops = [];
         for (const ms of mastSpecs) {
@@ -1281,7 +1393,6 @@
           mGroup.position.set(ms.x, SHEER_BASE_Y + 0.2, 0);
           mGroup.rotation.z = FUNNEL_RAKE;
 
-          // Lower white steel mast + upper varnished wood topmast
           const lower = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.21, ms.h * 0.62, 12), mastWoodMat);
           lower.position.y = ms.h * 0.31;
           lower.castShadow = true;
@@ -1292,18 +1403,15 @@
           upper.castShadow = true;
           mGroup.add(upper);
 
-          // Cross-yard / spreader
           const yard = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 2.6, 8), mastWoodMat);
           yard.rotation.x = Math.PI * 0.5;
           yard.position.y = ms.h * 0.66;
           mGroup.add(yard);
 
           if (ms.hasCrowsNest) {
-            // Iconic white Crow's Nest on the foremast!
-            const nest = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.28, 0.56, 12), whitePaintMat);
+            const nest = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.29, 0.58, 12), whitePaintMat);
             nest.position.set(-0.22, ms.h * 0.48, 0);
             mGroup.add(nest);
-            // Forward derrick boom
             const boom = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.06, 4.2, 8), mastWoodMat);
             boom.position.set(-1.35, 2.35, 0);
             boom.rotation.z = 0.72;
@@ -1311,13 +1419,14 @@
           }
 
           shipGroup.add(mGroup);
-          const topWorldX = ms.x - Math.sin(FUNNEL_RAKE) * ms.h;
-          const topWorldY = SHEER_BASE_Y + 0.2 + Math.cos(FUNNEL_RAKE) * ms.h;
-          mastTops.push(new THREE.Vector3(topWorldX, topWorldY, 0));
+          mastTops.push(new THREE.Vector3(
+            ms.x - Math.sin(FUNNEL_RAKE) * ms.h,
+            SHEER_BASE_Y + 0.2 + Math.cos(FUNNEL_RAKE) * ms.h,
+            0
+          ));
         }
 
-        // Crisp Marconi wireless catenary wires between foremast & mainmast + stays
-        const wireMat = new THREE.LineBasicMaterial({ color: 0x1b2026, transparent: true, opacity: 0.68 });
+        const wireMat = new THREE.LineBasicMaterial({ color: 0x161b22, transparent: true, opacity: 0.72 });
         function addCatenaryWire(p0, p1, sag) {
           const pts = [];
           for (let i = 0; i <= 18; i++) {
@@ -1329,37 +1438,25 @@
           shipGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), wireMat));
         }
 
-        // Twin Marconi aerial wires between mastheads (iconic silhouette from the Titanic reference!)
-        addCatenaryWire(
-          mastTops[0].clone().add(new THREE.Vector3(0, -0.35, -0.32)),
-          mastTops[1].clone().add(new THREE.Vector3(0, -0.35, -0.32)),
-          1.15
-        );
-        addCatenaryWire(
-          mastTops[0].clone().add(new THREE.Vector3(0, -0.35, 0.32)),
-          mastTops[1].clone().add(new THREE.Vector3(0, -0.35, 0.32)),
-          1.15
-        );
-        // Forestay from foremast to bow stem + aft backstay to stern
-        addCatenaryWire(mastTops[0].clone().add(new THREE.Vector3(0, -0.8, 0)), new THREE.Vector3(-22.8, SHEER_BASE_Y + 0.85, 0), 0.15);
+        addCatenaryWire(mastTops[0].clone().add(new THREE.Vector3(0, -0.35, -0.34)), mastTops[1].clone().add(new THREE.Vector3(0, -0.35, -0.34)), 1.15);
+        addCatenaryWire(mastTops[0].clone().add(new THREE.Vector3(0, -0.35, 0.34)), mastTops[1].clone().add(new THREE.Vector3(0, -0.35, 0.34)), 1.15);
+        addCatenaryWire(mastTops[0].clone().add(new THREE.Vector3(0, -0.8, 0)), new THREE.Vector3(-22.8, SHEER_BASE_Y + 0.85, 0), 0.14);
         addCatenaryWire(mastTops[0].clone().add(new THREE.Vector3(0, -3.5, 0)), new THREE.Vector3(-21.2, SHEER_BASE_Y + 0.85, 0), 0.08);
-        addCatenaryWire(mastTops[1].clone().add(new THREE.Vector3(0, -0.8, 0)), new THREE.Vector3(22.4, SHEER_BASE_Y + 0.72, 0), 0.15);
+        addCatenaryWire(mastTops[1].clone().add(new THREE.Vector3(0, -0.8, 0)), new THREE.Vector3(22.6, SHEER_BASE_Y + 0.80, 0), 0.14);
 
-        // Diagonal mast shrouds to port/starboard hull edges
         for (const side of [-1, 1]) {
-          addCatenaryWire(mastTops[0].clone().add(new THREE.Vector3(0, -3.6, 0)), new THREE.Vector3(-15.8, SHEER_BASE_Y + 0.4, side * 2.1), 0.02);
-          addCatenaryWire(mastTops[0].clone().add(new THREE.Vector3(0, -3.6, 0)), new THREE.Vector3(-14.2, SHEER_BASE_Y + 0.4, side * 2.2), 0.02);
-          addCatenaryWire(mastTops[1].clone().add(new THREE.Vector3(0, -3.6, 0)), new THREE.Vector3(14.0, SHEER_BASE_Y + 0.4, side * 2.2), 0.02);
-          addCatenaryWire(mastTops[1].clone().add(new THREE.Vector3(0, -3.6, 0)), new THREE.Vector3(15.6, SHEER_BASE_Y + 0.4, side * 2.0), 0.02);
+          addCatenaryWire(mastTops[0].clone().add(new THREE.Vector3(0, -3.6, 0)), new THREE.Vector3(-15.8, SHEER_BASE_Y + 0.4, side * 2.15), 0.02);
+          addCatenaryWire(mastTops[0].clone().add(new THREE.Vector3(0, -3.6, 0)), new THREE.Vector3(-14.2, SHEER_BASE_Y + 0.4, side * 2.25), 0.02);
+          addCatenaryWire(mastTops[1].clone().add(new THREE.Vector3(0, -3.6, 0)), new THREE.Vector3(14.5, SHEER_BASE_Y + 0.4, side * 2.25), 0.02);
+          addCatenaryWire(mastTops[1].clone().add(new THREE.Vector3(0, -3.6, 0)), new THREE.Vector3(16.2, SHEER_BASE_Y + 0.4, side * 2.05), 0.02);
         }
 
-        // Position ship in the ocean at majestic 3/4 bow-quarter angle
         shipGroup.position.copy(SHIP_CENTER);
         shipGroup.rotation.y = SHIP_YAW;
         scene.add(shipGroup);
 
         // =====================================================================
-        // REALISTIC COAL SMOKE PLUMES (Funnels 1, 2, 3 — #4 is authentic dummy!)
+        // REALISTIC COAL SMOKE PLUMES (Funnels 1–3; Funnel 4 is dummy/vent)
         // =====================================================================
         function createSoftPuffTexture() {
           const c = document.createElement("canvas");
@@ -1367,9 +1464,9 @@
           c.height = 128;
           const ctx = c.getContext("2d");
           const g = ctx.createRadialGradient(64, 64, 6, 64, 64, 62);
-          g.addColorStop(0.0, "rgba(215, 205, 195, 0.42)");
-          g.addColorStop(0.45, "rgba(145, 138, 134, 0.18)");
-          g.addColorStop(1.0, "rgba(80, 82, 86, 0.0)");
+          g.addColorStop(0.0, "rgba(215, 200, 185, 0.38)");
+          g.addColorStop(0.45, "rgba(135, 130, 128, 0.16)");
+          g.addColorStop(1.0, "rgba(70, 72, 78, 0.0)");
           ctx.fillStyle = g;
           ctx.fillRect(0, 0, 128, 128);
           return new THREE.CanvasTexture(c);
@@ -1383,9 +1480,9 @@
           for (let i = 0; i < 16; i++) {
             const mat = new THREE.SpriteMaterial({
               map: puffTex,
-              color: new THREE.Color(0x5a5654),
+              color: new THREE.Color(0x524e4c),
               transparent: true,
-              opacity: 0.28,
+              opacity: 0.25,
               depthWrite: false,
             });
             const sp = new THREE.Sprite(mat);
@@ -1394,9 +1491,9 @@
               sprite: sp,
               origin: funnelTopPositions[fi],
               offset: i / 16,
-              driftZ: (smokeRng() - 0.5) * 1.4,
-              driftY: 1.6 + smokeRng() * 1.8,
-              baseScale: 1.2 + smokeRng() * 0.7,
+              driftZ: (smokeRng() - 0.5) * 1.3,
+              driftY: 1.5 + smokeRng() * 1.7,
+              baseScale: 1.15 + smokeRng() * 0.65,
             });
           }
         }
@@ -1411,51 +1508,44 @@
           skyMat.uniforms.uPhase.value = phase;
           oceanMat.uniforms.uPhase.value = phase;
 
-          // Subtle, realistic heavy-liner buoyancy & gentle bow-down listing motion
-          const heave = Math.sin(phase) * 0.24 + Math.cos(phase * 2.0 + 0.5) * 0.08;
-          const pitch = -0.028 + Math.sin(phase - 0.6) * 0.014; // slight bow-down trim
-          const roll = 0.068 + Math.cos(phase + 0.4) * 0.018;   // dignified slight starboard list
+          const heave = Math.sin(phase) * 0.20 + Math.cos(phase * 2.0 + 0.5) * 0.07;
+          const pitch = -0.022 + Math.sin(phase - 0.6) * 0.012;
+          const roll = 0.058 + Math.cos(phase + 0.4) * 0.015;
 
-          shipGroup.position.set(SHIP_CENTER.x, -0.35 + heave, SHIP_CENTER.z);
+          shipGroup.position.set(SHIP_CENTER.x, -0.32 + heave, SHIP_CENTER.z);
           shipGroup.rotation.set(roll, SHIP_YAW, pitch);
 
-          // Update seamless looping coal smoke plumes drifting aft in the wind
           for (let i = 0; i < smokePuffs.length; i++) {
             const p = smokePuffs[i];
             const life = (p.offset + normT / DURATION) % 1.0;
-            const s = p.baseScale + life * 4.4;
+            const s = p.baseScale + life * 4.2;
             p.sprite.position.set(
               p.origin.x + life * 13.5,
-              p.origin.y + Math.pow(life, 0.72) * p.driftY + Math.sin(phase + life * 4.0) * 0.22,
-              p.origin.z + life * (2.6 + p.driftZ)
+              p.origin.y + Math.pow(life, 0.72) * p.driftY + Math.sin(phase + life * 4.0) * 0.20,
+              p.origin.z + life * (2.5 + p.driftZ)
             );
-            p.sprite.scale.set(s, s * 0.72, 1);
+            p.sprite.scale.set(s, s * 0.70, 1);
             const fadeIn = Math.min(life * 5.0, 1.0);
             const fadeOut = Math.pow(1.0 - life, 1.4);
-            p.sprite.material.opacity = fadeIn * fadeOut * 0.34;
+            p.sprite.material.opacity = fadeIn * fadeOut * 0.30;
           }
 
-          // Slow, stately cinematic camera drift keeping the Titanic cleanly in the LOWER HALF
-          // so the homepage hero text (top half) never blocks the ship or its 4 funnels!
-          const camX = -8.5 + Math.sin(phase) * 1.1;
-          const camY = 10.6 + Math.cos(phase) * 0.25;
-          const camZ = 45.5 + Math.cos(phase) * 0.7;
+          // Stately cinematic drift keeping the entire liner cleanly below the hero typography
+          const camX = -8.2 + Math.sin(phase) * 1.1;
+          const camY = 10.4 + Math.cos(phase) * 0.24;
+          const camZ = 45.0 + Math.cos(phase) * 0.65;
           camera.position.set(camX, camY, camZ);
-          camera.lookAt(-0.5, 9.6, -4.5);
+          camera.lookAt(0.0, 9.5, -4.5);
 
           renderer.render(scene, camera);
         }
 
-        // Initial render at t = 0
         updateScene(0);
 
-        // Register HyperFrames timeline contract (strictly deterministic, paused)
         window.__timelines = window.__timelines || {};
         window.__timelines["main"] = {
           duration: () => DURATION,
-          seek: (timeSec) => {
-            updateScene(timeSec);
-          },
+          seek: (timeSec) => { updateScene(timeSec); },
           pause: () => {},
           play: () => {},
         };
