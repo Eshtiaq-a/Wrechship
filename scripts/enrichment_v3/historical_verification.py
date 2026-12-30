@@ -151,7 +151,7 @@ def extract_all_dates_from_passage(passage: str) -> list[dict[str, Any]]:
         # Also extract same-sentence year-inherited day/month dates (e.g. "On 22 December 1963 she caught fire and on 29 December she sank")
         sent_years = re.findall(r"\b(1[5-9]\d{2}|20[0-2]\d)\b", sent)
         if sent_years:
-            inh_year = int(sent_years[0])
+            inh_year = int(sent_years[-1])
             for m in re.finditer(r"\b(\d{1,2})\s+([A-Za-z]+)\b(?!\s+(?:1[5-9]\d{2}|20[0-2]\d))", sent):
                 mo = MONTH_MAP.get(m.group(2).lower())
                 da = int(m.group(1))
