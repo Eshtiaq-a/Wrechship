@@ -40,8 +40,8 @@ function copyDir(src, dest, excludeDirs = new Set()) {
 
 // Copy static assets preserving exact repo paths (/assets/assets/..., /assets/icons/..., etc.)
 copyDir(path.join(ROOT, 'assets'), path.join(OUT_DIR, 'assets'));
-// Exclude internal pipeline/quality artifacts (e.g., 22 MiB quality/records.json) from deployed dist/
-copyDir(path.join(ROOT, 'data'), path.join(OUT_DIR, 'data'), new Set(['quality', 'enrichments', 'incoming']));
+// Exclude internal pipeline/quality/cache artifacts from deployed dist/
+copyDir(path.join(ROOT, 'data'), path.join(OUT_DIR, 'data'), new Set(['quality', 'enrichments', 'incoming', 'research_cache', 'raw', 'processed']));
 copyDir(path.join(ROOT, 'photos'), path.join(OUT_DIR, 'photos'));
 copyDir(path.join(ROOT, 'globe', 'features'), path.join(OUT_DIR, 'globe', 'features'));
 
@@ -79,8 +79,8 @@ if (fs.existsSync(path.join(ROOT, 'wreck'))) {
   copyDir(path.join(ROOT, 'wreck'), path.join(OUT_DIR, 'wreck'));
 }
 
-// Copy other directories/pages
-for (const page of ['about', 'year', 'category', 'api', 'explore', 'wrecks', 'attribution', 'contribute', 'compare', 'contact', 'newsletter', 'privacy', 'cookies', 'docs', 'embeds', 'library', 'near-me', 'samples']) {
+// Copy other directories/pages (internal docs/ excluded from deployed dist/)
+for (const page of ['about', 'year', 'category', 'api', 'explore', 'wrecks', 'attribution', 'contribute', 'compare', 'contact', 'newsletter', 'privacy', 'cookies', 'embeds', 'library', 'near-me', 'samples']) {
   const src = path.join(ROOT, page);
   const dest = path.join(OUT_DIR, page);
   if (fs.existsSync(src)) {

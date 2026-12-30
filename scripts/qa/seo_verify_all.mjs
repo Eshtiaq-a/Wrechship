@@ -12,7 +12,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '../..');
 const DIST = path.join(ROOT, 'dist');
 const SITE = 'https://www.wreckship.me';
-const EXPECTED_CATALOGUE_SHA = '7e771d68acb1c10734a0628d1248b5286c4e61a2e5b0850df14ad340b357184b';
+const EXPECTED_CATALOGUE_SHA = 'a079589c6a285ec460bb38b7b6104ada9cb6dc9cda1d35d800b26fc15a8719eb';
 
 let passed = 0;
 let failed = 0;
@@ -351,6 +351,8 @@ async function main() {
   }
 
   console.log('\n=== 7. MIDDLEWARE: PAGES.DEV NOINDEX GUARD ===');
+  check('dist/data/research_cache excluded from deploy', !fs.existsSync(path.join(DIST, 'data', 'research_cache')));
+  check('dist/docs internal audit docs excluded from deploy', !fs.existsSync(path.join(DIST, 'docs')));
   const mwMod = await import(path.join(ROOT, 'functions/_middleware.js'));
   const mwTests = [
     {
