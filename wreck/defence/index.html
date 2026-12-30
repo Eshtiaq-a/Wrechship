@@ -11,7 +11,7 @@
 <meta property="og:url" content="https://www.wreckship.me/wreck/defence/">
 <meta property="og:title" content="HMS Defence Shipwreck: Location &amp; History | Wreckship">
 <meta property="og:description" content="HMS Defence shipwreck in of Europe: 903 casualties, coordinates 56.3583°N, 8.1000°E, primary sources, and interactive 3D map.">
-<meta property="og:image" content="https://upload.wikimedia.org/wikipedia/commons/6/64/Lastcruise.jpg?utm_source=en.wikipedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail_unscaled">
+<meta property="og:image" content="https://www.wreckship.me/assets/social/wrecks/defence.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="HMS Defence shipwreck historical record">
@@ -20,7 +20,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="HMS Defence Shipwreck: Location &amp; History | Wreckship">
 <meta name="twitter:description" content="HMS Defence shipwreck in of Europe: 903 casualties, coordinates 56.3583°N, 8.1000°E, primary sources, and interactive 3D map.">
-<meta name="twitter:image" content="https://upload.wikimedia.org/wikipedia/commons/6/64/Lastcruise.jpg?utm_source=en.wikipedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail_unscaled">
+<meta name="twitter:image" content="https://www.wreckship.me/assets/social/wrecks/defence.png">
 <meta name="twitter:image:alt" content="HMS Defence shipwreck">
 
 <!-- Schema.org JSON-LD -->
@@ -34,12 +34,14 @@
       "name": "HMS Defence",
       "description": "A 74-gun third-rate ship of the line that stranded off Thorsminde in heavy storm, together with HMS St George.",
       "url": "https://www.wreckship.me/wreck/defence/",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
       "isPartOf": {
         "@id": "https://www.wreckship.me/#site"
       },
       "primaryImageOfPage": {
         "@type": "ImageObject",
-        "url": "https://upload.wikimedia.org/wikipedia/commons/6/64/Lastcruise.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+        "url": "https://www.wreckship.me/assets/social/wrecks/defence.png"
       },
       "mainEntity": {
         "@type": "Place",
@@ -127,13 +129,25 @@
   --wreck-color-rgb: 227, 178, 60;
 }
 body { background: #070b14; color: var(--p-ink); overflow-x: hidden; }
-main > section, main > .section, footer.footer, footer.closing {
+main > :is(section, .section), footer.footer, footer.closing {
+  position: relative !important;
+  display: block !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+main > :is(section, .section) > :is(.wrap, .container),
+footer.footer > .wrap,
+footer.closing > .wrap {
+  position: relative !important;
+  display: block !important;
   height: auto !important;
   min-height: 0 !important;
 }
 main > section.section {
-  padding-top: clamp(44px, 5.5vw, 72px);
-  padding-bottom: clamp(44px, 5.5vw, 72px);
+  padding-top: clamp(44px, 5.5vw, 72px) !important;
+  padding-bottom: clamp(44px, 5.5vw, 72px) !important;
 }
 [data-placeholder] {
   outline: none !important;
@@ -308,7 +322,13 @@ header.nav .nav__actions .btn--primary:hover { filter: brightness(1.1); }
   background-size: 32px 32px;
 }
 .ws-chart-panel__radar, .ws-chart-panel__readout, .ws-chart-panel__cta { position: relative; z-index: 1; }
-.ws-chart-panel__readout { display: flex; flex-direction: column; gap: 4px; }
+.ws-chart-panel__readout { display: flex; flex-direction: column; align-items: center; gap: 5px; }
+.ws-chart-panel__nophoto {
+  font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.06em; text-transform: uppercase;
+  color: #cbd5e1; background: rgba(7, 11, 20, 0.78);
+  border: 1px solid rgba(148, 163, 184, 0.28); padding: 3px 10px; border-radius: 999px;
+  margin-bottom: 4px;
+}
 .ws-chart-panel__tag { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--wreck-color); }
 .ws-chart-panel__coords { font-family: var(--font-mono); font-size: 20px; font-weight: 500; color: #ffffff; }
 .ws-chart-panel__sea { font-size: 13.5px; color: #94a3b8; }
@@ -525,18 +545,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           </div>
         </div>
         <div>
-          <figure class="ws-hero-photo">
-        <div class="ws-hero-photo__frame">
-          <img src="https://upload.wikimedia.org/wikipedia/commons/6/64/Lastcruise.jpg?utm_source=en.wikipedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail_unscaled" alt="HMS Defence — historical archival photograph" loading="eager" fetchpriority="high" referrerpolicy="no-referrer" onerror="this.closest('.ws-hero-photo').outerHTML=document.getElementById('ws-chart-fallback').innerHTML;">
-          <div class="ws-hero-photo__vignette" aria-hidden="true"></div>
-          <span class="ws-hero-photo__badge">Archival Photograph</span>
-        </div>
-        <figcaption class="ws-hero-photo__cap">
-          <span class="ws-hero-photo__cap-text">Die letzte Fahrtroute der HMS St. George und HMS Defence</span>
-          <span class="ws-hero-photo__credit">Credit: McKarri &middot; <a href="https://commons.wikimedia.org/wiki/File:Lastcruise.jpg" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0 &nearr;</a></span>
-        </figcaption>
-      </figure>
-      <template id="ws-chart-fallback">
+          
       <div class="ws-chart-panel" style="--cat-c: var(--wreck-color);">
         <div class="ws-chart-panel__grid" aria-hidden="true"></div>
         <div class="ws-chart-panel__radar" aria-hidden="true">
@@ -551,12 +560,13 @@ footer.footer .footer__col h4 { margin-top: 0; }
           </svg>
         </div>
         <div class="ws-chart-panel__readout">
+          <span class="ws-chart-panel__nophoto">No archival photo available</span>
           <span class="ws-chart-panel__tag">Cargo/Merchant &middot; Unknown</span>
           <span class="ws-chart-panel__coords">56.3583°N, 8.1000°E</span>
           <span class="ws-chart-panel__sea">of Europe</span>
         </div>
         <a class="ws-chart-panel__cta" href="/globe/?wreck=defence">Inspect location on 3D globe &rarr;</a>
-      </div></template>
+      </div>
         </div>
       </div>
     </div>
