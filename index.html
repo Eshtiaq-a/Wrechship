@@ -308,6 +308,275 @@ header.nav .nav__actions .btn--primary:hover {
 .footer .closing__links .footer__col h4 {
   margin-top: 0;
 }
+
+/* Interactive Wreck Graph workbench */
+.wg-card {
+  background: linear-gradient(180deg, rgba(14, 22, 38, 0.94) 0%, rgba(10, 15, 28, 0.96) 100%);
+  border: 1px solid rgba(90, 185, 252, 0.16);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
+}
+.wg-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+.wg-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(6, 11, 22, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.wg-tab {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: #9ca6b8;
+  font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 7px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 160ms ease, color 160ms ease;
+}
+.wg-tab:hover { color: #ffffff; }
+.wg-tab.is-active {
+  background: #2548f5;
+  color: #ffffff;
+  box-shadow: 0 2px 10px rgba(37, 72, 245, 0.35);
+}
+.wg-summary {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: #8f9bb0;
+  letter-spacing: 0.02em;
+}
+.wg-controls {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+@media (max-width: 900px) {
+  .wg-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 540px) {
+  .wg-controls { grid-template-columns: 1fr; }
+}
+.wg-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.wg-field label {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #8895aa;
+}
+.wg-field input,
+.wg-field select {
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 10px;
+  background: rgba(6, 11, 22, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #eef2f8;
+  font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  font-size: 13.5px;
+  outline: none;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+.wg-field input:focus,
+.wg-field select:focus {
+  border-color: #5ab9fc;
+  box-shadow: 0 0 0 3px rgba(90, 185, 252, 0.18);
+}
+.wg-reset {
+  align-self: end;
+  height: 38px;
+  padding: 0 14px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #cbd5e1;
+  font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 150ms ease, color 150ms ease;
+}
+.wg-reset:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+.wg-chart-wrap {
+  position: relative;
+  min-height: 250px;
+  padding: 8px 4px 2px;
+  border-radius: 12px;
+  background: rgba(6, 11, 22, 0.58);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+.wg-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.wg-bar-g { cursor: pointer; outline: none; }
+.wg-bar-g .wg-bar {
+  transition: fill-opacity 150ms ease, filter 150ms ease;
+}
+.wg-bar-g:hover .wg-bar,
+.wg-bar-g:focus-visible .wg-bar,
+.wg-bar-g.is-selected .wg-bar {
+  fill-opacity: 1;
+  filter: brightness(1.18) drop-shadow(0 0 8px rgba(90, 185, 252, 0.45));
+}
+.wg-tooltip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 10;
+  pointer-events: none;
+  opacity: 0;
+  background: rgba(10, 18, 34, 0.96);
+  border: 1px solid rgba(90, 185, 252, 0.35);
+  border-radius: 10px;
+  padding: 8px 12px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 12px;
+  color: #e9edf3;
+  transition: opacity 120ms ease;
+}
+.wg-tooltip.is-show { opacity: 1; }
+.wg-tooltip strong { font-weight: 600; color: #ffffff; }
+.wg-tooltip span { color: #94a3b8; font-size: 11px; }
+.wg-empty {
+  min-height: 220px;
+  display: grid;
+  place-items: center;
+  color: #8f9bb0;
+  font-size: 14px;
+}
+.wg-dropdown-wrap {
+  position: relative;
+  margin-top: 16px;
+}
+.wg-drop-btn {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: rgba(18, 30, 54, 0.9);
+  border: 1px solid rgba(90, 185, 252, 0.32);
+  color: #f1f5f9;
+  font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+  transition: background 160ms ease, border-color 160ms ease;
+}
+.wg-drop-btn:hover {
+  background: rgba(24, 40, 72, 0.96);
+  border-color: rgba(90, 185, 252, 0.58);
+}
+.wg-drop-menu {
+  margin-top: 8px;
+  border-radius: 12px;
+  background: rgba(9, 15, 28, 0.98);
+  border: 1px solid rgba(90, 185, 252, 0.24);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+}
+.wg-drop-search {
+  width: 100%;
+  height: 40px;
+  padding: 0 14px;
+  border: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(6, 11, 22, 0.9);
+  color: #f1f5f9;
+  font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  font-size: 13.5px;
+  outline: none;
+}
+.wg-drop-list {
+  list-style: none;
+  margin: 0;
+  padding: 6px;
+  max-height: 300px;
+  overflow-y: auto;
+}
+.wg-drop-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  text-decoration: none;
+  color: #e9edf3;
+  transition: background 130ms ease;
+}
+.wg-drop-link:hover {
+  background: rgba(90, 185, 252, 0.12);
+}
+.wg-dot {
+  width: 8px;
+  height: 8px;
+  transform: rotate(45deg);
+  flex: none;
+}
+.wg-drop-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+.wg-drop-name {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.wg-drop-meta {
+  font-size: 11.5px;
+  color: #8f9bb0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.wg-drop-go {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #5ab9fc;
+  flex: none;
+}
+.wg-drop-empty,
+.wg-drop-more {
+  padding: 12px;
+  text-align: center;
+  font-size: 12.5px;
+  color: #8f9bb0;
+}
 </style>
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script src="/assets/assets/backgrounds/backgrounds.js"></script>
@@ -342,6 +611,7 @@ header.nav .nav__actions .btn--primary:hover {
           </div>
         </div>
       </div>
+      <div class="nav__item"><a class="nav__link" href="#wreck-graph">Wreck Graph</a></div>
       <div class="nav__item"><a class="nav__link" href="#proof">Data</a></div>
       <div class="nav__item"><a class="nav__link" href="/about/">About</a></div>
     </nav>
@@ -472,6 +742,80 @@ header.nav .nav__actions .btn--primary:hover {
           <p>Rotate, zoom, and filter in real time. Color-coded by vessel type. Click any wreck for details, sources, and related incidents. Works on desktop and mobile.</p>
           <div class="panel"><img class="frame__img" src="/assets/photos/globe-closeup.jpg" alt="Close-up of interactive globe showing wreck clusters in Southeast Asia" loading="lazy"></div>
         </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE WRECK GRAPH SECTION -->
+  <section class="section" id="wreck-graph" aria-labelledby="wreck-graph-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="wreck-graph-h">Wreck Graph. <span class="muted">Explore 20,930 disasters by year, place, era, or category.</span></h2>
+      </div>
+      <div class="wg-card" id="wreckGraphApp" data-no-smooth>
+        <div class="wg-top">
+          <div class="wg-tabs" role="tablist" aria-label="Wreck graph grouping">
+            <button type="button" class="wg-tab is-active" role="tab" aria-selected="true" data-wg-mode="year">By Year</button>
+            <button type="button" class="wg-tab" role="tab" aria-selected="false" data-wg-mode="category">By Category</button>
+            <button type="button" class="wg-tab" role="tab" aria-selected="false" data-wg-mode="place">By Place / Sea</button>
+            <button type="button" class="wg-tab" role="tab" aria-selected="false" data-wg-mode="era">By Era / Time</button>
+          </div>
+          <span class="wg-summary" id="wgSummary">Loading shipwreck catalogue…</span>
+        </div>
+
+        <div class="wg-controls">
+          <div class="wg-field">
+            <label for="wgYearInput">Year or Range</label>
+            <input id="wgYearInput" type="text" placeholder="e.g. 1912 or 1939-1945" autocomplete="off">
+          </div>
+          <div class="wg-field">
+            <label for="wgPlaceInput">Place / Sea</label>
+            <input id="wgPlaceInput" type="text" list="wgPlaceList" placeholder="e.g. North Atlantic, Baltic" autocomplete="off">
+            <datalist id="wgPlaceList"></datalist>
+          </div>
+          <div class="wg-field">
+            <label for="wgCatSelect">Category</label>
+            <select id="wgCatSelect">
+              <option value="all">All Categories</option>
+              <option value="military">Military</option>
+              <option value="ferry">Passenger / Ferry</option>
+              <option value="submarine">Submarine</option>
+              <option value="cargo">Cargo / Merchant</option>
+              <option value="enviro">Environmental</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="wg-field">
+            <label for="wgEraSelect">Time / Era</label>
+            <select id="wgEraSelect">
+              <option value="all">All Time (1742–2024)</option>
+              <option value="pre1850">Pre-1850</option>
+              <option value="1850-1899">1850–1899</option>
+              <option value="1900-1918">1900–1918 (WWI)</option>
+              <option value="1919-1938">1919–1938</option>
+              <option value="1939-1945">1939–1945 (WWII)</option>
+              <option value="1946-1999">1946–1999</option>
+              <option value="2000-now">2000–Present</option>
+            </select>
+          </div>
+          <button type="button" class="wg-reset" id="wgResetBtn">Reset</button>
+        </div>
+
+        <div class="wg-chart-wrap">
+          <div id="wgChartWrap"></div>
+          <div class="wg-tooltip" id="wgTooltip" aria-hidden="true"></div>
+        </div>
+
+        <div class="wg-dropdown-wrap">
+          <button type="button" class="wg-drop-btn" id="wgDropdownBtn" aria-expanded="false" aria-controls="wgDropdownMenu">
+            <span id="wgDropdownBtnText">Browse matching wrecks on dropdown</span>
+            <span aria-hidden="true">▾</span>
+          </button>
+          <div class="wg-drop-menu" id="wgDropdownMenu" hidden>
+            <input type="search" class="wg-drop-search" id="wgDropdownSearch" placeholder="Filter vessels in this dropdown by name or sea…" autocomplete="off">
+            <ul class="wg-drop-list" id="wgDropdownList" role="listbox" aria-label="Matching shipwrecks"></ul>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -936,10 +1280,15 @@ import fx from '/assets/assets/effects/fx.js';
     }, 640));
   }
 
+  window.wreckshipZoomToGlobe = function (event, url) {
+    triggerZoomTransition.call({ href: url }, event);
+  };
+
   document.querySelectorAll('[data-explore-globe]').forEach(btn => {
     btn.addEventListener('click', triggerZoomTransition);
   });
 })();
 </script>
+<script defer src="/assets/wreck-graph.js"></script>
 </body>
 </html>
