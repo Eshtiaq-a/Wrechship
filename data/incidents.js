@@ -117,7 +117,9 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "A County-class heavy cruiser that was sunk by Japanese dive bombers in the Easter Sunday Raid.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/HMS_Dorsetshire_(40)"
+  ]
  },
  {
   name: "USS Lexington",
@@ -129,7 +131,9 @@ const INCIDENTS = [
   sea: "Coral Sea",
   precision: "exact",
   desc: "A Lexington-class aircraft carrier that was sunk at the Battle of the Coral Sea.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/USS_Lexington_(CV-2)"
+  ]
  },
  {
   name: "Akagi",
@@ -141,7 +145,10 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "An aircraft carrier that was scuttled during the Battle of Midway.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/Japanese_aircraft_carrier_Akagi",
+   "https://www.wikidata.org/wiki/Q320967"
+  ]
  },
  {
   name: "USS Yorktown",
@@ -153,7 +160,9 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "A Yorktown-class aircraft carrier that was sunk at the Battle of Midway. The wreck was discovered in 1998.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/USS_Yorktown_(CV-5)"
+  ]
  },
  {
   name: "HMS Eagle",
@@ -165,7 +174,9 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "An aircraft carrier that was torpedoed by U-73 about 70 nautical miles (130 km) south of Cape Salinas, Majorca.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/HMS_Eagle_(R05)"
+  ]
  },
  {
   name: "RMS Laconia",
@@ -187,7 +198,7 @@ const INCIDENTS = [
   lat: -12.4161,
   lon: 164.1333,
   cls: "cargo",
-  deaths: "Unknown",
+  deaths: 46,
   sea: "Coral Sea",
   precision: "exact",
   desc: "A Wasp-class aircraft carrier that was torpedoed by I-19 en route to Guadalcanal.",
@@ -429,7 +440,9 @@ const INCIDENTS = [
   sea: "Sank after iceberg collision, Antarctic waters",
   precision: "approx",
   desc: "MV Explorer was a expedition cruise ship. Incident: Sank after iceberg collision, Antarctic waters.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/Explorer_of_the_Seas"
+  ]
  },
  {
   name: "MV Princess Ashika",
@@ -456,7 +469,11 @@ const INCIDENTS = [
   sea: "Grounded/broke up, Bay of Plenty, New Zealand",
   precision: "approx",
   desc: "Rena was a container ship. Incident: Grounded/broke up, Bay of Plenty, New Zealand.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/MV_Rena",
+   "https://doi.org/10.1080/00288330.2015.1133665",
+   "https://doi.org/10.1016/j.ecolind.2017.03.055"
+  ]
  },
  {
   name: "Dongfang zhi xing",
@@ -754,7 +771,10 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "A Queen Elizabeth-class battleship that was torpedoed by the German submarine U-331 north of Sidi Barrani, Egypt.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/HMS_Barham_(04)",
+   "https://www.wikidata.org/wiki/Q598079"
+  ]
  },
  {
   name: "HMS Prince of Wales",
@@ -806,7 +826,7 @@ const INCIDENTS = [
   lat: 24.967,
   lon: -150.1,
   cls: "cargo",
-  deaths: "Unknown",
+  deaths: 429,
   sea: "international waters",
   precision: "exact",
   desc: "The hulk of a Nevada-class battleship which sank while under tow 500 nautical miles (930 km; 580 mi) northeast of Hawaii. (See also 7 December 1941.)",
@@ -1320,7 +1340,8 @@ const INCIDENTS = [
   precision: "exact",
   desc: "A faulty torpedo exploded during exercises, triggering a catastrophic secondary explosion. All 118 aboard died. The slow international rescue response caused lasting controversy.",
   src: [
-   "https://en.wikipedia.org/wiki/Kursk_submarine_disaster"
+   "https://en.wikipedia.org/wiki/Kursk_submarine_disaster",
+   "https://www.wikidata.org/wiki/Q1136114"
   ]
  },
  {
@@ -1544,7 +1565,9 @@ const INCIDENTS = [
   desc: "Explosions, likely from torpedo warheads, sank the Indian Navy submarine at her berth, killing all 18 crew aboard in India's worst submarine disaster.",
   src: [
    "https://en.wikipedia.org/wiki/INS_Sindhurakshak_(S63)",
-   "https://en.wikipedia.org/wiki/List_of_Indian_Naval_accidents"
+   "https://en.wikipedia.org/wiki/List_of_Indian_Naval_accidents",
+   "https://en.wikipedia.org/wiki/INS_Sindhurakshak",
+   "https://www.wikidata.org/wiki/Q5972691"
   ]
  },
  {
@@ -1649,7 +1672,8 @@ const INCIDENTS = [
   precision: "approx",
   desc: "The Iranian oil tanker collided with the bulk carrier CF Crystal and burned for over a week before sinking, killing all 32 crew. 136,000 tonnes of condensate were lost.",
   src: [
-   "https://en.wikipedia.org/wiki/Sanchi_oil_tanker_collision"
+   "https://en.wikipedia.org/wiki/Sanchi_oil_tanker_collision",
+   "https://www.wikidata.org/wiki/Q47345655"
   ]
  },
  {
@@ -1770,7 +1794,10 @@ const INCIDENTS = [
   precision: "exact",
   desc: "The container ship carrying nitric acid and plastic pellets caught fire and eventually sank, causing Sri Lanka's worst marine environmental disaster.",
   src: [
-   "https://en.wikipedia.org/wiki/MV_X-Press_Pearl"
+   "https://en.wikipedia.org/wiki/MV_X-Press_Pearl",
+   "https://en.wikipedia.org/wiki/X-Press_Pearl",
+   "https://www.wikidata.org/wiki/Q107002557",
+   "https://openalex.org/W7145531532"
   ]
  },
  {
@@ -1933,7 +1960,8 @@ const INCIDENTS = [
   precision: "approx",
   desc: "The Italian luxury liner suffered a propeller shaft failure that breached her hull while en route to Buenos Aires. 314 of the 1,252 aboard died in a chaotic evacuation.",
   src: [
-   "https://en.wikipedia.org/wiki/SS_Principessa_Mafalda"
+   "https://en.wikipedia.org/wiki/SS_Principessa_Mafalda",
+   "https://www.wikidata.org/wiki/Q185966"
   ]
  },
  {
@@ -1947,7 +1975,8 @@ const INCIDENTS = [
   precision: "approx",
   desc: "The very large ore carrier broke apart and sank in the South Atlantic while carrying 260,000 tonnes of iron ore from Brazil to China. Only 2 of the 24 crew survived.",
   src: [
-   "https://en.wikipedia.org/wiki/MV_Stellar_Daisy"
+   "https://en.wikipedia.org/wiki/MV_Stellar_Daisy",
+   "https://doi.org/10.22999/hraj..467.201708.002"
   ]
  },
  {
@@ -2004,7 +2033,8 @@ const INCIDENTS = [
   precision: "approx",
   desc: "The largest ship ever built was struck by Iraqi Exocet missiles and set ablaze during the Iran-Iraq War. Although declared a total constructive loss, she was later salvaged and repaired.",
   src: [
-   "https://en.wikipedia.org/wiki/Seawise_Giant"
+   "https://en.wikipedia.org/wiki/Seawise_Giant",
+   "https://www.wikidata.org/wiki/Q2554"
   ]
  },
  {
@@ -2048,7 +2078,9 @@ const INCIDENTS = [
   precision: "approx",
   desc: "List of shipwrecks of Africa",
   src: [
-   "https://en.wikipedia.org/wiki/List_of_shipwrecks_of_Africa"
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_of_Africa",
+   "https://en.wikipedia.org/wiki/HMT_Gulland",
+   "https://www.wikidata.org/wiki/Q5635066"
   ]
  },
  {
@@ -2115,7 +2147,7 @@ const INCIDENTS = [
  },
  {
   name: "SMS Königsberg (1905)",
-  date: "Unknown",
+  date: "1914-09-20",
   lat: -7.86833333,
   lon: 39.24,
   cls: "cargo",
@@ -2199,9 +2231,10 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "Africa",
   precision: "approx",
-  desc: "List of shipwrecks of Africa",
+  desc: "Serapis is a name given to an unconventional, early United States ensign flown from the captured British frigate Serapis. At the September 23, 1779 Battle of Flamborough Head, U.S. Navy Captain John Paul Jones captured the Serapis, but his own ship, the Bonhomme Richard, sank, and her ensign had been blown from the mast into the sea during the battle.",
   src: [
-   "https://en.wikipedia.org/wiki/List_of_shipwrecks_of_Africa"
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_of_Africa",
+   "https://en.wikipedia.org/wiki/Serapis_flag"
   ]
  },
  {
@@ -2251,16 +2284,17 @@ const INCIDENTS = [
  },
  {
   name: "HMS Ibis (U99)",
-  date: "Unknown",
+  date: "1942-11-10",
   lat: 37,
   lon: 3,
   cls: "cargo",
   deaths: "Unknown",
   sea: "Africa",
   precision: "approx",
-  desc: "List of shipwrecks of Africa",
+  desc: "HMS Ibis, pennant number U99, was a Black Swan-class sloop of the Royal Navy, named after the Ibis. Ibis was sunk by an airborne torpedo from an Italian aircraft in the Western Mediterranean, north of Algiers, French Algeria, on 10 November 1942.",
   src: [
-   "https://en.wikipedia.org/wiki/List_of_shipwrecks_of_Africa"
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_of_Africa",
+   "https://en.wikipedia.org/wiki/HMS_Ibis"
   ]
  },
  {
@@ -2310,16 +2344,18 @@ const INCIDENTS = [
  },
  {
   name: "HMS Samphire (K128)",
-  date: "Unknown",
+  date: "1941-12-21",
   lat: 36.93333333,
   lon: 5.66666667,
   cls: "cargo",
   deaths: "Unknown",
   sea: "Africa",
   precision: "approx",
-  desc: "List of shipwrecks of Africa",
+  desc: "HMS Samphire was a Flower-class corvette that served in the Royal Navy. On 21 December 1941, she successfully released depth charges with the British sloop Deptford resulting in the sinking of the German submarine U-567 in the North Atlantic northeast of the Azores.",
   src: [
-   "https://en.wikipedia.org/wiki/List_of_shipwrecks_of_Africa"
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_of_Africa",
+   "https://en.wikipedia.org/wiki/HMS_Samphire",
+   "https://www.wikidata.org/wiki/Q5634191"
   ]
  },
  {
@@ -2354,7 +2390,7 @@ const INCIDENTS = [
  },
  {
   name: "HMS Salvia (K97)",
-  date: "Unknown",
+  date: "1941-12-23",
   lat: 31.46,
   lon: 28,
   cls: "cargo",
@@ -2640,21 +2676,23 @@ const INCIDENTS = [
  },
  {
   name: "HMS Hostile (H55)",
-  date: "Unknown",
+  date: "1940-08-23",
   lat: 36.8833,
   lon: 11.3167,
   cls: "cargo",
   deaths: "Unknown",
   sea: "Africa",
   precision: "approx",
-  desc: "List of shipwrecks of Africa",
+  desc: "HMS Hostile (H55) was an H-class destroyer built for the Royal Navy in the 1930s. She was then scuttled by HMS Hero.",
   src: [
-   "https://en.wikipedia.org/wiki/List_of_shipwrecks_of_Africa"
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_of_Africa",
+   "https://en.wikipedia.org/wiki/HMS_Hostile",
+   "https://www.wikidata.org/wiki/Q1564835"
   ]
  },
  {
   name: "Mahdia shipwreck",
-  date: "Unknown",
+  date: "1907",
   lat: 35.53194444,
   lon: 8.7875,
   cls: "cargo",
@@ -2674,7 +2712,7 @@ const INCIDENTS = [
   lat: 36.83333333,
   lon: 11.16666667,
   cls: "cargo",
-  deaths: "Unknown",
+  deaths: 1,
   sea: "Africa",
   precision: "approx",
   desc: "List of shipwrecks of Africa",
@@ -2832,7 +2870,9 @@ const INCIDENTS = [
   precision: "approx",
   desc: "List of shipwrecks of Africa",
   src: [
-   "https://en.wikipedia.org/wiki/List_of_shipwrecks_of_Africa"
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_of_Africa",
+   "https://openalex.org/W7220766923",
+   "https://doi.org/10.5281/zenodo.18056863"
   ]
  },
  {
@@ -2890,7 +2930,8 @@ const INCIDENTS = [
   precision: "approx",
   desc: "List of shipwrecks of Africa",
   src: [
-   "https://en.wikipedia.org/wiki/List_of_shipwrecks_of_Africa"
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_of_Africa",
+   "https://openalex.org/W3046175642"
   ]
  },
  {
@@ -2940,16 +2981,18 @@ const INCIDENTS = [
  },
  {
   name: "HMS Birkenhead (1852)",
-  date: "Unknown",
+  date: "1852-02-26",
   lat: -34.645,
   lon: 19.28583333,
   cls: "cargo",
   deaths: "Unknown",
   sea: "Africa",
   precision: "approx",
-  desc: "List of shipwrecks of Africa",
+  desc: "HMS Birkenhead, also referred to as HM Troopship Birkenhead or Steam Frigate Birkenhead, was one of the first iron-hulled ships built for the Royal Navy. There were insufficient serviceable lifeboats for all the passengers, and the soldiers famously stood in ranks on board, allowing the women and children to board the boats safely and escape the sinking.",
   src: [
-   "https://en.wikipedia.org/wiki/List_of_shipwrecks_of_Africa"
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_of_Africa",
+   "https://en.wikipedia.org/wiki/HMS_Birkenhead_(1845)",
+   "https://www.wikidata.org/wiki/Q475704"
   ]
  },
  {
@@ -3080,9 +3123,11 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "Africa",
   precision: "approx",
-  desc: "List of shipwrecks of Africa",
+  desc: "SAS President Kruger was the first of three President-class Type 12 frigates built in the United Kingdom for the South African Navy (SAN) during the 1960s. She sank on 18 February 1982 with the loss of 16 lives after colliding with her replenishment oiler, SAS Tafelberg, in the South Atlantic.",
   src: [
-   "https://en.wikipedia.org/wiki/List_of_shipwrecks_of_Africa"
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_of_Africa",
+   "https://en.wikipedia.org/wiki/SAS_President_Kruger",
+   "https://www.wikidata.org/wiki/Q7388812"
   ]
  },
  {
@@ -3188,16 +3233,18 @@ const INCIDENTS = [
   precision: "approx",
   desc: "List of shipwrecks of Africa",
   src: [
-   "https://en.wikipedia.org/wiki/List_of_shipwrecks_of_Africa"
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_of_Africa",
+   "https://en.wikipedia.org/wiki/USS_Medusa_(AR-1)",
+   "https://www.wikidata.org/wiki/Q7871685"
   ]
  },
  {
   name: "Johanna (East Indiaman)",
-  date: "Unknown",
+  date: "1682-02-24",
   lat: -34.78277778,
   lon: 19.67944444,
   cls: "cargo",
-  deaths: "Unknown",
+  deaths: 104,
   sea: "Africa",
   precision: "approx",
   desc: "Johanna (or Joanna) was an East Indiaman for the British East India Company (EIC), possibly named for the island of Anjouan, then known as Johanna. 1671 and 1681, On her sixth voyage she became the first Indiaman lost on the South African coast when she wrecked on 8 June 1682.",
@@ -3373,7 +3420,9 @@ const INCIDENTS = [
   precision: "exact",
   desc: "A Drake-class armoured cruiser sunk by the Imperial German Navy armoured cruiser SMS Scharnhorst near Coronel, Chile, in the Battle of Coronel.",
   src: [
-   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_World_War_I"
+   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_World_War_I",
+   "https://en.wikipedia.org/wiki/HMS_Good_Hope_(1901)",
+   "https://www.wikidata.org/wiki/Q1032039"
   ]
  },
  {
@@ -3452,7 +3501,10 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "A Deutschland-class cruiser, nicknamed a \"pocket battleship\" by the British, scuttled off Montevideo, Uruguay.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/German_cruiser_Admiral_Graf_Spee",
+   "https://www.wikidata.org/wiki/Q154115"
+  ]
  },
  {
   name: "HMS Agamemnon",
@@ -3657,8 +3709,10 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "of Asia",
   precision: "approx",
-  desc: "A Kagerō-class destroyer that was sunk by US aircraft east of Amoy.",
-  src: []
+  desc: "Amatsukaze (天津風; \"Heavenly Wind\") was a Kagerō-class destroyer of the Imperial Japanese Navy. Amatsukaze then took part in patrol duties in the Java Sea, where she sank or helped to sink the submarines HNLMS K-10 and USS Perch.",
+  src: [
+   "https://en.wikipedia.org/wiki/Japanese_destroyer_Amatsukaze_(1939)"
+  ]
  },
  {
   name: "SMS Cormoran",
@@ -3682,7 +3736,10 @@ const INCIDENTS = [
   sea: "of Asia",
   precision: "approx",
   desc: "A pre-dreadnought battleship that was scuttled after taking damage in the Battle of Weihaiwei.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/Chinese_ironclad_Dingyuan",
+   "https://www.wikidata.org/wiki/Q427345"
+  ]
  },
  {
   name: "Dongfang zhi Xing",
@@ -3823,7 +3880,9 @@ const INCIDENTS = [
   sea: "of Asia",
   precision: "approx",
   desc: "A ferry that collided with another ferry off Lamma Island, killing 39 of the 127 on board.[6]",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/2012_Lamma_Island_ferry_collision"
+  ]
  },
  {
   name: "Amagiri",
@@ -3950,7 +4009,9 @@ const INCIDENTS = [
   sea: "Java Sea",
   precision: "exact",
   desc: "A Northampton-class cruiser sunk by Japanese warships off Bantam Bay, Java, in the Battle of Sunda Strait.",
-  src: []
+  src: [
+   "https://www.wikidata.org/wiki/Q1890816"
+  ]
  },
  {
   name: "Admiral Ushakov",
@@ -4019,7 +4080,9 @@ const INCIDENTS = [
   sea: "Philippine Sea",
   precision: "exact",
   desc: "A Chitose-class aircraft carrier sunk in the Battle of Leyte Gulf.",
-  src: []
+  src: [
+   "https://www.wikidata.org/wiki/Q27983111"
+  ]
  },
  {
   name: "USS Emmons",
@@ -4862,8 +4925,11 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "Greenland Sea",
   precision: "exact",
-  desc: "A Type VIIC U-boat that was sunk by HMS Milne northeast of Jan Mayen Island.",
-  src: []
+  desc: "German submarine U-289 was a Type VIIC U-boat of Nazi Germany's Kriegsmarine during World War II. She was sunk by a British destroyer on 31 May 1944.",
+  src: [
+   "https://en.wikipedia.org/wiki/German_submarine_U-289",
+   "https://www.wikidata.org/wiki/Q4051990"
+  ]
  },
  {
   name: "U-408",
@@ -4905,7 +4971,9 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "A cruise ship that hit an iceberg in the Bransfield Strait.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/Explorer_of_the_Seas"
+  ]
  },
  {
   name: "San Telmo",
@@ -4960,7 +5028,9 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "An Asashio-class destroyer that was sunk in the Battle of the Bismarck Sea.",
-  src: []
+  src: [
+   "https://www.wikidata.org/wiki/Q2991428"
+  ]
  },
  {
   name: "USS Argonaut",
@@ -5043,7 +5113,9 @@ const INCIDENTS = [
   sea: "Bismarck Sea",
   precision: "exact",
   desc: "A J1 type submarine sunk by the United States Navy destroyer USS Saufley 50 nautical miles (93 km; 58 mi) west northwest of New Hanover Island.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/Japanese_submarine_I-2"
+  ]
  },
  {
   name: "I-4",
@@ -5523,7 +5595,9 @@ const INCIDENTS = [
   sea: "Yellow Sea",
   precision: "exact",
   desc: "An Akatsuki-class destroyer that sank after striking a mine off Dalniy southeast of Tieshan, China.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/Japanese_destroyer_Akatsuki_(1901)"
+  ]
  },
  {
   name: "USS Astoria",
@@ -5605,7 +5679,10 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "A Fletcher-class destroyer sunk by Imperial Japanese Navy dive bomber aircraft in Ironbottom Sound 2 nautical miles (3.7 km; 2.3 mi) east of Savo Island in the Solomon Islands.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/USS_De_Haven_(DD-469)",
+   "https://www.wikidata.org/wiki/Q2469142"
+  ]
  },
  {
   name: "Fubuki",
@@ -5702,8 +5779,10 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "of Europe",
   precision: "approx",
-  desc: "A G-class destroyer that was torpedoed by U-62 off Nieuwpoort.",
-  src: []
+  desc: "HMS Grafton (H89) was a G-class destroyer built for the Royal Navy during the mid-1930s. She evacuated British troops from the Dunkirk bridgehead in May, but was sunk by a German submarine after she stopped to rescue survivors from another British destroyer.",
+  src: [
+   "https://en.wikipedia.org/wiki/HMS_Grafton_(H89)"
+  ]
  },
  {
   name: "Herald of Free Enterprise",
@@ -5744,8 +5823,11 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "of Europe",
   precision: "approx",
-  desc: "A German submarine mined in the First Battle of the Atlantic.",
-  src: []
+  desc: "SM U-11 was one of 329 submarines which served in the Imperial German Navy during World War I. The boat was sunk in December 1914 after hitting a naval mine off the coast of Belgium. U-11 was built at Kaiserliche Werft Danzig between 1908 and 1910.",
+  src: [
+   "https://en.wikipedia.org/wiki/SM_U-11_(Germany)",
+   "https://www.wikidata.org/wiki/Q474800"
+  ]
  },
  {
   name: "UB-10",
@@ -5924,7 +6006,9 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "A Derfflinger-class battlecruiser sunk in the Battle of Jutland.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/SMS_L%C3%BCtzow"
+  ]
  },
  {
   name: "Hugo Zeye",
@@ -6186,8 +6270,11 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "of Europe",
   precision: "approx",
-  desc: "An H-class destroyer that was sunk by German dive bombers off Crete.",
-  src: []
+  desc: "HMS Hereward, named after Hereward the Wake, was a H-class destroyer built for the Royal Navy in the mid-1930s. She sank an Italian submarine in December before sinking the Italian torpedo boat Vega the following month.",
+  src: [
+   "https://en.wikipedia.org/wiki/HMS_Hereward_(H93)",
+   "https://www.wikidata.org/wiki/Q1564805"
+  ]
  },
  {
   name: "HMS Hurworth",
@@ -6350,8 +6437,11 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "of Europe",
   precision: "approx",
-  desc: "A passenger sailing vessel that sank off the coast of Kilkee, County Clare.",
-  src: []
+  desc: "The Edmond was a chartered passenger sailing vessel that sank off the coast of Kilkee, County Clare on 19 November 1850. It was built in 1833 in Granville, Nova Scotia, a small community near Annapolis Royal, a town that became famous for wooden shipbuilding during the 1800s.",
+  src: [
+   "https://en.wikipedia.org/wiki/Edmond_(1833)",
+   "https://www.wikidata.org/wiki/Q5338826"
+  ]
  },
  {
   name: "RMS Empress of Britain",
@@ -6392,7 +6482,9 @@ const INCIDENTS = [
   sea: "of Europe",
   precision: "approx",
   desc: "A very broken-up steamer that sank after colliding with the cliffs in fog on the eastern side of Cape Clear Island, County Cork.[5]",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/Illyrian_Wars"
+  ]
  },
  {
   name: "Dia",
@@ -6779,8 +6871,11 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "of Europe",
   precision: "approx",
-  desc: "A Type UC I U-boat that was torpedoed by HMS E54.",
-  src: []
+  desc: "SM UC-10 was a German Type UC I minelayer submarine or U-boat in the German Imperial Navy (German: Kaiserliche Marine) during World War I. The U-boat was ordered on 14 November 1914 and was launched on 15 July 1915. Mines laid by UC-10 in her 30 patrols were credited with sinking 18 ships.",
+  src: [
+   "https://en.wikipedia.org/wiki/SM_UC-10",
+   "https://www.wikidata.org/wiki/Q7391664"
+  ]
  },
  {
   name: "Atheltemplar",
@@ -7337,8 +7432,10 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "of Europe",
   precision: "approx",
-  desc: "A Soviet S-class submarine that was torpedoed by Vesihiisi off Stockholm.",
-  src: []
+  desc: "S-7 was an S-class submarine (Series IX-bis) of the Soviet Navy. S-7 scored victories, but was sunk in action.",
+  src: [
+   "https://en.wikipedia.org/wiki/Soviet_submarine_S-7"
+  ]
  },
  {
   name: "Som",
@@ -7458,8 +7555,10 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "An ocean liner that caught fire and sank near Mukalla, Yemen.",
-  src: []
+  desc: "Georges Philippar was an ocean liner of the French Messageries Maritimes line that was built in 1930. On her maiden voyage in 1932 she caught fire and sank in the Gulf of Aden with the loss of 52 lives.",
+  src: [
+   "https://en.wikipedia.org/wiki/MS_Georges_Philippar"
+  ]
  },
  {
   name: "John A. Poor",
@@ -7969,7 +8068,9 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The world's first purpose-built aircraft carrier, sunk by Imperial Japanese Navy aircraft about 39 nautical miles (72 km; 45 mi) northwest of Batticaloa, Ceylon.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/HMS_Hermes_(95)"
+  ]
  },
  {
   name: "Indus",
@@ -8110,8 +8211,10 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "A Russian hospital ship that was torpedoed by U-33 off Rize Province, Turkey.",
-  src: []
+  desc: "The Kingdom of Portugal had been allied with England since 1373, and thus the Republic of Portugal was an ally of the United Kingdom. In total, from 1916 to 1918, about 91 Portuguese ships were sunk and five damaged by German U-boats, causing at least 170 casualties.",
+  src: [
+   "https://en.wikipedia.org/wiki/Portugal_during_World_War_I"
+  ]
  },
  {
   name: "USCGC Acacia",
@@ -8337,7 +8440,10 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "A Gato-class submarine that was sunk north of Panama.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/USS_Dorado_(SS-248)",
+   "https://www.wikidata.org/wiki/Q6142334"
+  ]
  },
  {
   name: "Empire Amethyst",
