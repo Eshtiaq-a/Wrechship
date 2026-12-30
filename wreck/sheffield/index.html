@@ -11,7 +11,7 @@
 <meta property="og:url" content="https://www.wreckship.me/wreck/sheffield/">
 <meta property="og:title" content="HMS Sheffield (1982) Shipwreck: Location &amp; History | Wreckship">
 <meta property="og:description" content="HMS Sheffield shipwreck (1982) in international waters: coordinates 53.0670°S, 56.9330°W, primary sources, and interactive 3D map.">
-<meta property="og:image" content="https://upload.wikimedia.org/wikipedia/commons/1/19/Super_Etendard_ARA_204.jpg?utm_source=en.wikipedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail_unscaled">
+<meta property="og:image" content="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/HMS_Sheffield_%2826516375747%29.jpg/960px-HMS_Sheffield_%2826516375747%29.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="HMS Sheffield shipwreck historical record">
@@ -22,7 +22,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="HMS Sheffield (1982) Shipwreck: Location &amp; History | Wreckship">
 <meta name="twitter:description" content="HMS Sheffield shipwreck (1982) in international waters: coordinates 53.0670°S, 56.9330°W, primary sources, and interactive 3D map.">
-<meta name="twitter:image" content="https://upload.wikimedia.org/wikipedia/commons/1/19/Super_Etendard_ARA_204.jpg?utm_source=en.wikipedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail_unscaled">
+<meta name="twitter:image" content="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/HMS_Sheffield_%2826516375747%29.jpg/960px-HMS_Sheffield_%2826516375747%29.jpg">
 <meta name="twitter:image:alt" content="HMS Sheffield shipwreck">
 
 <!-- Schema.org JSON-LD -->
@@ -36,12 +36,14 @@
       "name": "HMS Sheffield",
       "description": "Type 42 destroyer. Was badly damaged by an Argentine air-launched missile on 4 May 1982 during the Falklands War; foundered six days later while under tow.",
       "url": "https://www.wreckship.me/wreck/sheffield/",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
       "isPartOf": {
         "@id": "https://www.wreckship.me/#site"
       },
       "primaryImageOfPage": {
         "@type": "ImageObject",
-        "url": "https://upload.wikimedia.org/wikipedia/commons/1/19/Super_Etendard_ARA_204.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/HMS_Sheffield_%2826516375747%29.jpg/960px-HMS_Sheffield_%2826516375747%29.jpg"
       },
       "mainEntity": {
         "@type": "Place",
@@ -129,13 +131,25 @@
   --wreck-color-rgb: 227, 178, 60;
 }
 body { background: #070b14; color: var(--p-ink); overflow-x: hidden; }
-main > section, main > .section, footer.footer, footer.closing {
+main > :is(section, .section), footer.footer, footer.closing {
+  position: relative !important;
+  display: block !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+main > :is(section, .section) > :is(.wrap, .container),
+footer.footer > .wrap,
+footer.closing > .wrap {
+  position: relative !important;
+  display: block !important;
   height: auto !important;
   min-height: 0 !important;
 }
 main > section.section {
-  padding-top: clamp(44px, 5.5vw, 72px);
-  padding-bottom: clamp(44px, 5.5vw, 72px);
+  padding-top: clamp(44px, 5.5vw, 72px) !important;
+  padding-bottom: clamp(44px, 5.5vw, 72px) !important;
 }
 [data-placeholder] {
   outline: none !important;
@@ -310,7 +324,13 @@ header.nav .nav__actions .btn--primary:hover { filter: brightness(1.1); }
   background-size: 32px 32px;
 }
 .ws-chart-panel__radar, .ws-chart-panel__readout, .ws-chart-panel__cta { position: relative; z-index: 1; }
-.ws-chart-panel__readout { display: flex; flex-direction: column; gap: 4px; }
+.ws-chart-panel__readout { display: flex; flex-direction: column; align-items: center; gap: 5px; }
+.ws-chart-panel__nophoto {
+  font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.06em; text-transform: uppercase;
+  color: #cbd5e1; background: rgba(7, 11, 20, 0.78);
+  border: 1px solid rgba(148, 163, 184, 0.28); padding: 3px 10px; border-radius: 999px;
+  margin-bottom: 4px;
+}
 .ws-chart-panel__tag { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--wreck-color); }
 .ws-chart-panel__coords { font-family: var(--font-mono); font-size: 20px; font-weight: 500; color: #ffffff; }
 .ws-chart-panel__sea { font-size: 13.5px; color: #94a3b8; }
@@ -529,13 +549,13 @@ footer.footer .footer__col h4 { margin-top: 0; }
         <div>
           <figure class="ws-hero-photo">
         <div class="ws-hero-photo__frame">
-          <img src="https://upload.wikimedia.org/wikipedia/commons/1/19/Super_Etendard_ARA_204.jpg?utm_source=en.wikipedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail_unscaled" alt="HMS Sheffield — historical archival photograph" loading="eager" fetchpriority="high" referrerpolicy="no-referrer" onerror="this.closest('.ws-hero-photo').outerHTML=document.getElementById('ws-chart-fallback').innerHTML;">
+          <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/HMS_Sheffield_%2826516375747%29.jpg/960px-HMS_Sheffield_%2826516375747%29.jpg" alt="HMS Sheffield — historical archival photograph" loading="eager" fetchpriority="high" referrerpolicy="no-referrer" onerror="this.closest('.ws-hero-photo').outerHTML=document.getElementById('ws-chart-fallback').innerHTML;">
           <div class="ws-hero-photo__vignette" aria-hidden="true"></div>
           <span class="ws-hero-photo__badge">Archival Photograph</span>
         </div>
         <figcaption class="ws-hero-photo__cap">
-          <span class="ws-hero-photo__cap-text">Argentine Navy Super Etendard (notice Atlantic Conveyor killmark)</span>
-          <span class="ws-hero-photo__credit">Credit: Martin Otero &middot; <a href="https://commons.wikimedia.org/wiki/File:Super_Etendard_ARA_204.jpg" target="_blank" rel="noopener noreferrer">CC BY 2.5 &nearr;</a></span>
+          <span class="ws-hero-photo__cap-text">Historical archival photograph of HMS Sheffield.</span>
+          <span class="ws-hero-photo__credit">Credit: Wikimedia Commons / Historical Archive &middot; <a href="https://en.wikipedia.org/wiki/HMS_Sheffield_(D80)" target="_blank" rel="noopener noreferrer">Public Domain / CC &nearr;</a></span>
         </figcaption>
       </figure>
       <template id="ws-chart-fallback">
@@ -553,6 +573,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           </svg>
         </div>
         <div class="ws-chart-panel__readout">
+          <span class="ws-chart-panel__nophoto">No archival photo available</span>
           <span class="ws-chart-panel__tag">Cargo/Merchant &middot; 1982</span>
           <span class="ws-chart-panel__coords">53.0670°S, 56.9330°W</span>
           <span class="ws-chart-panel__sea">international waters</span>
