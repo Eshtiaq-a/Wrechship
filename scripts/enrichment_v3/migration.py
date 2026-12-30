@@ -39,15 +39,26 @@ def sha256_file(path: Path) -> str:
 
 
 def parse_incidents_js(path: Path) -> tuple[str, list[dict[str, Any]], str]:
-    """Parse data/incidents.js preserving header prefix & footer suffix."""
+    """Parse data/incidents.js (supporting unquoted JS object keys) preserving prefix & suffix."""
     raw = path.read_text(encoding="utf-8")
     m = re.search(r"(const\s+INCIDENTS\s*=\s*)(\[[\s\S]*\])(\s*;?\s*)$", raw)
     if not m:
         raise ValueError(f"Unable to locate INCIDENTS array in {path}")
     prefix = raw[: m.start(2)]
-    records = json.loads(m.group(2))
+    body = m.group(2)
     suffix = m.group(3)
+    try:
+        records = json.loads(body)
+    except json.JSONDecodeError:
+        json_body = re.sub(r'(?m)^(\s*)([A-Za-z_][A-Za-z0-9_]*):(\s)', r'\1"\2":\3', body)
+        records = json.loads(json_body)
     return prefix, records, suffix
+
+
+def format_incidents_js_array(records: list[dict[str, Any]]) -> str:
+    """Serialize records in the repository's canonical incidents.js style (unquoted keys)."""
+    dumped = json.dumps(records, indent=1, ensure_ascii=False)
+    return re.sub(r'(?m)^(\s*)"([A-Za-z_][A-Za-z0-9_]*)":(\s)', r"\1\2:\3", dumped)
 
 
 def plan_migration(
@@ -170,7 +181,7 @@ def apply_migration(
         for field, diff in item["changes"].items():
             rec[field] = diff["after"]
 
-    new_content = prefix + json.dumps(catalogue, indent=1, ensure_ascii=False) + suffix
+    new_content = prefix + format_incidents_js_array(catalogue) + suffix
     tmp = incidents_path.with_suffix(f".tmp.{os.getpid()}")
     tmp.write_text(new_content, encoding="utf-8")
     os.replace(tmp, incidents_path)

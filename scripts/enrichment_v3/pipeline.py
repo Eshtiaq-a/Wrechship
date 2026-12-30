@@ -42,6 +42,7 @@ from .evidence_auditor import audit_evidence_independently
 from .geo_intelligence import GeographicIntelligenceAgent
 from .historical_verification import verify_historical_facts
 from .llm_gateway import GroundedLLMGateway
+from .migration import parse_incidents_js
 from .research_agent import MaritimeResearchAgent, build_grounded_description
 from .source_retrieval import SourceRetrievalAgent
 
@@ -52,11 +53,7 @@ ENRICHMENTS_V3_DIR = ROOT / "data" / "enrichments" / "v3"
 
 def load_catalogue_records(incidents_path: Path = INCIDENTS_JS) -> list[dict[str, Any]]:
     """Read-only loader for data/incidents.js (never mutates the catalogue)."""
-    raw = incidents_path.read_text(encoding="utf-8")
-    m = re.search(r"const\s+INCIDENTS\s*=\s*(\[[\s\S]*\])\s*;?\s*$", raw)
-    if not m:
-        raise ValueError(f"Could not parse INCIDENTS array from {incidents_path}")
-    records = json.loads(m.group(1))
+    _, records, _ = parse_incidents_js(incidents_path)
     for r in records:
         if "slug" not in r:
             r["slug"] = slugify_name(r.get("name", ""))
