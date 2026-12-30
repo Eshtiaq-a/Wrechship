@@ -1006,28 +1006,54 @@ header.nav .nav__actions .btn--primary:hover {
     }, { passive: true });
   }
 
-  // Interactive cursor-tilt ship banking response on hero (desktop fine pointer)
+  // Interactive second-order spring-mass-buoyancy banking physics on hero (desktop fine pointer)
   const heroSection = document.querySelector('.hero--centred');
   const heroVideoEl = document.querySelector('.hero__video');
   if (heroSection && heroVideoEl && !coarse) {
     let targetNx = 0, targetNy = 0;
-    let curNx = 0, curNy = 0;
+    let posNx = 0, posNy = 0;
+    let velNx = 0, velNy = 0;
+    let lastTs = 0;
     let tiltRaf = 0;
 
-    function tickTilt() {
-      curNx += (targetNx - curNx) * 0.075;
-      curNy += (targetNy - curNy) * 0.075;
-      const rotY = (curNx * 3.4).toFixed(3);
-      const rotZ = (curNx * -1.35).toFixed(3);
-      const rotX = (curNy * -1.4).toFixed(3);
-      const tx = (curNx * -20).toFixed(2);
-      const ty = (curNy * -8).toFixed(2);
+    // Tuned heavy-vessel hydrodynamic spring parameters (omega = natural freq, zeta = damping ratio)
+    const OMEGA = 4.4;
+    const ZETA = 0.64; // slight authentic heavy-hull inertial overshoot & buoyancy recovery
+
+    function tickTilt(ts) {
+      if (!lastTs) lastTs = ts;
+      const dt = Math.min(0.033, Math.max(0.004, (ts - lastTs) / 1000));
+      lastTs = ts;
+
+      // Second-order damped harmonic oscillator: a = w^2 * (target - pos) - 2 * zeta * w * vel
+      const accX = OMEGA * OMEGA * (targetNx - posNx) - 2 * ZETA * OMEGA * velNx;
+      const accY = OMEGA * OMEGA * (targetNy - posNy) - 2 * ZETA * OMEGA * velNy;
+      velNx += accX * dt;
+      velNy += accY * dt;
+      posNx += velNx * dt;
+      posNy += velNy * dt;
+
+      // Coupled roll-bank torque proportional to lateral angular velocity + displacement
+      const bankMomentum = velNx * -0.42;
+      const rotY = (posNx * 3.8).toFixed(3);
+      const rotZ = (posNx * -1.65 + bankMomentum).toFixed(3);
+      const rotX = (posNy * -1.55).toFixed(3);
+      const tx = (posNx * -22).toFixed(2);
+      const ty = (posNy * -9).toFixed(2);
+
       if (!heroVideoEl.dataset.transitioning) {
-        heroVideoEl.style.transform = `perspective(1200px) translate3d(${tx}px, ${ty}px, 0) rotateY(${rotY}deg) rotateX(${rotX}deg) rotateZ(${rotZ}deg) scale(1.075)`;
+        heroVideoEl.style.transform = `perspective(1200px) translate3d(${tx}px, ${ty}px, 0) rotateY(${rotY}deg) rotateX(${rotX}deg) rotateZ(${rotZ}deg) scale(1.08)`;
       }
-      if (Math.abs(targetNx - curNx) + Math.abs(targetNy - curNy) > 0.001) {
+
+      const energy = Math.abs(targetNx - posNx) + Math.abs(targetNy - posNy) + Math.abs(velNx) * 0.25 + Math.abs(velNy) * 0.25;
+      if (energy > 0.0012) {
         tiltRaf = requestAnimationFrame(tickTilt);
       } else {
+        posNx = targetNx;
+        posNy = targetNy;
+        velNx = 0;
+        velNy = 0;
+        lastTs = 0;
         tiltRaf = 0;
       }
     }
@@ -1036,13 +1062,19 @@ header.nav .nav__actions .btn--primary:hover {
       const r = heroSection.getBoundingClientRect();
       targetNx = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width) * 2 - 1));
       targetNy = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height) * 2 - 1));
-      if (!tiltRaf) tiltRaf = requestAnimationFrame(tickTilt);
+      if (!tiltRaf) {
+        lastTs = 0;
+        tiltRaf = requestAnimationFrame(tickTilt);
+      }
     }, { passive: true });
 
     heroSection.addEventListener('pointerleave', function () {
       targetNx = 0;
       targetNy = 0;
-      if (!tiltRaf) tiltRaf = requestAnimationFrame(tickTilt);
+      if (!tiltRaf) {
+        lastTs = 0;
+        tiltRaf = requestAnimationFrame(tickTilt);
+      }
     }, { passive: true });
   }
 
