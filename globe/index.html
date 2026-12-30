@@ -129,13 +129,13 @@ type: funnel (Funnel Display / Funnel Sans + DM Mono)
       --other: #6b9080;
     }
 
-    /* Keep header above globe HUD — Driftmap-inspired obsidian & royal-cobalt pill theme */
+    /* Deep ocean navy navbar matching the site theme */
     header.nav {
       z-index: 60;
-      background: rgba(8, 9, 15, 0.94);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      background: linear-gradient(180deg, rgba(10, 18, 34, 0.92) 0%, rgba(11, 20, 38, 0.86) 100%);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(90, 185, 252, 0.14);
       font-family: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
     }
 
@@ -1018,14 +1018,17 @@ type: funnel (Funnel Display / Funnel Sans + DM Mono)
     #detail .badge {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
       font-family: var(--font-mono);
-      font-size: 10px;
+      font-size: 10.5px;
+      font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: .1em;
-      padding: 4px 10px;
-      border-radius: var(--r-sm);
+      letter-spacing: .09em;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(10, 18, 34, 0.92) !important;
       border: 1px solid currentColor;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
       margin-bottom: 12px;
     }
 
@@ -1172,15 +1175,15 @@ type: funnel (Funnel Display / Funnel Sans + DM Mono)
 
     #hint {
       position: absolute;
-      bottom: 80px;
+      bottom: 4px;
       left: calc(172px + 50%);
       transform: translateX(-50%);
       z-index: 15;
       font-family: var(--font-mono);
-      font-size: 11px;
+      font-size: 10.5px;
       color: var(--text-dim);
-      opacity: 0.72;
-      letter-spacing: .03em;
+      opacity: 0.65;
+      letter-spacing: .025em;
       pointer-events: none;
       text-align: center;
       white-space: nowrap;
@@ -2653,23 +2656,26 @@ type: funnel (Funnel Display / Funnel Sans + DM Mono)
       }
 
       function makeTargetTexture() {
-        const c = document.createElement('canvas'); c.width = 256; c.height = 256;
+        const c = document.createElement('canvas'); c.width = 128; c.height = 128;
         const ctx = c.getContext('2d');
-        ctx.strokeStyle = '#ffffff';
 
+        // Soft subtle radial glow
+        const g = ctx.createRadialGradient(64, 64, 14, 64, 64, 58);
+        g.addColorStop(0, 'rgba(255,255,255,0.28)');
+        g.addColorStop(0.55, 'rgba(255,255,255,0.08)');
+        g.addColorStop(1, 'rgba(255,255,255,0)');
+        ctx.fillStyle = g;
+        ctx.beginPath(); ctx.arc(64, 64, 58, 0, Math.PI * 2); ctx.fill();
+
+        // Sleek, crisp precision halo ring (compact & refined)
+        ctx.strokeStyle = 'rgba(255,255,255,0.92)';
         ctx.lineWidth = 4;
-        ctx.setLineDash([15, 10]);
-        ctx.beginPath(); ctx.arc(128, 128, 100, 0, Math.PI * 2); ctx.stroke();
+        ctx.beginPath(); ctx.arc(64, 64, 40, 0, Math.PI * 2); ctx.stroke();
 
-        ctx.setLineDash([]);
+        // Delicate outer accent ring
+        ctx.strokeStyle = 'rgba(255,255,255,0.38)';
         ctx.lineWidth = 2;
-        ctx.beginPath(); ctx.arc(128, 128, 80, 0, Math.PI * 2); ctx.stroke();
-
-        ctx.lineWidth = 4;
-        ctx.beginPath(); ctx.moveTo(128, 0); ctx.lineTo(128, 50); ctx.stroke();
-        ctx.beginPath(); ctx.moveTo(128, 206); ctx.lineTo(128, 256); ctx.stroke();
-        ctx.beginPath(); ctx.moveTo(0, 128); ctx.lineTo(50, 128); ctx.stroke();
-        ctx.beginPath(); ctx.moveTo(206, 128); ctx.lineTo(256, 128); ctx.stroke();
+        ctx.beginPath(); ctx.arc(64, 64, 52, 0, Math.PI * 2); ctx.stroke();
 
         return new THREE.CanvasTexture(c);
       }
@@ -2690,23 +2696,30 @@ type: funnel (Funnel Display / Funnel Sans + DM Mono)
         camera.position.z = shouldCinematicZoom ? 25.5 : 13;
 
         if (shouldCinematicZoom) {
+          // Seamless dark-space dissolve veil matching landing page #060b16
+          const veil = document.createElement('div');
+          veil.style.cssText = 'position:fixed;inset:0;background:#060b16;z-index:9999;pointer-events:none;opacity:1;transition:opacity 640ms cubic-bezier(0.22, 1, 0.36, 1);';
+          document.body.appendChild(veil);
+          requestAnimationFrame(() => { veil.style.opacity = '0'; });
+          setTimeout(() => veil.remove(), 720);
+
           const sb = document.getElementById('sidebar');
           const hudEls = [sb, document.getElementById('legend'), document.getElementById('controls'), document.getElementById('timelineBottom')].filter(Boolean);
           hudEls.forEach((el) => {
             el.style.opacity = '0';
-            el.style.transition = 'opacity 680ms cubic-bezier(0.16, 1, 0.3, 1)';
+            el.style.transition = 'opacity 720ms cubic-bezier(0.16, 1, 0.3, 1)';
           });
           const startTime = performance.now();
-          const duration = 1050;
+          const duration = 1250;
           const startZ = 25.5;
           const endZ = 13;
           const stepEntrance = (now) => {
             const t = Math.min(1, (now - startTime) / duration);
-            // Smooth ease-out-quartic descent from space into Earth orbit
-            const ease = 1 - Math.pow(1 - t, 4);
+            // Smooth ease-out-quintic descent from space into Earth orbit
+            const ease = 1 - Math.pow(1 - t, 5);
             camera.position.z = startZ + (endZ - startZ) * ease;
             if (typeof updateMarkerSizes === 'function') updateMarkerSizes();
-            if (t > 0.35) {
+            if (t > 0.30) {
               hudEls.forEach((el) => { el.style.opacity = '1'; });
             }
             if (t < 1) {
@@ -3316,20 +3329,12 @@ type: funnel (Funnel Display / Funnel Sans + DM Mono)
         pulseTime += 0.03;
 
         if (targetSprite && targetSprite.visible) {
-          targetSprite.material.rotation -= 0.02;
-          const ts = 0.45 + 0.05 * Math.sin(pulseTime * 3);
+          targetSprite.material.rotation -= 0.008;
+          const ts = 0.22 + 0.025 * Math.sin(pulseTime * 2.4);
           targetSprite.scale.set(ts, ts, 1);
         }
 
-        if (selectedIncident && hoverSprite) {
-          if (!hoverSprite.visible || hoverSprite.userData.incident !== selectedIncident) {
-            hoverSprite.visible = true;
-            hoverSprite.userData.incident = selectedIncident;
-            hoverSprite.position.copy(latLonToVector3(selectedIncident.lat, selectedIncident.lon, RADIUS * 1.009));
-          }
-          const s = 0.55 * (1 + 0.2 * Math.sin(pulseTime * 2));
-          hoverSprite.scale.set(s, s, 1);
-        } else if (hoverSprite && !hoveredSprite) {
+        if (hoverSprite && !hoveredSprite) {
           hoverSprite.visible = false;
         }
         renderer.render(scene, camera);
@@ -3571,6 +3576,44 @@ type: funnel (Funnel Display / Funnel Sans + DM Mono)
         window.activeFilters = activeFilters;
         window.passesFilter = passesFilter;
         window.selectIncident = selectIncident;
+        window.flyToRegion = function (lat, lon, targetZoom = 10.2) {
+          if (!globeGroup || !camera) return;
+          stopAutoRotate();
+          if (typeof closeDetail === 'function') closeDetail();
+          let targetY = -(lon + 90) * (Math.PI / 180);
+          const targetX = lat * (Math.PI / 180);
+          let dy = (targetY - globeGroup.rotation.y) % (Math.PI * 2);
+          if (dy > Math.PI) dy -= Math.PI * 2;
+          if (dy < -Math.PI) dy += Math.PI * 2;
+          targetY = globeGroup.rotation.y + dy;
+          animateRotation(targetX, targetY, targetZoom);
+        };
+        window.highlightNearMeMarkers = function (wreckNamesSet) {
+          markerObjects.forEach(points => {
+            const list = points.userData.list;
+            const posAttr = points.geometry.attributes.position;
+            let visibleCount = 0;
+            for (let i = 0; i < list.length; i++) {
+              const inc = list[i];
+              const keep = passesFilter(inc) && (!wreckNamesSet || wreckNamesSet.has(inc.name));
+              if (keep) {
+                const disp = displayLatLon(inc);
+                const pos = latLonToVector3(disp.lat, disp.lon, RADIUS * 1.008);
+                posAttr.array[i * 3] = pos.x;
+                posAttr.array[i * 3 + 1] = pos.y;
+                posAttr.array[i * 3 + 2] = pos.z;
+                visibleCount++;
+              } else {
+                posAttr.array[i * 3] = 0;
+                posAttr.array[i * 3 + 1] = 0;
+                posAttr.array[i * 3 + 2] = 0;
+              }
+            }
+            posAttr.needsUpdate = true;
+            points.visible = visibleCount > 0;
+          });
+          updateMarkerSizes();
+        };
         window.refreshUI = refreshUI;
         window.syncChips = syncChips;
         window.updateYearUI = updateYearUI;
