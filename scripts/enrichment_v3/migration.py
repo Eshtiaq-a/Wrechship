@@ -97,15 +97,18 @@ def plan_migration(
             continue
         seen_batch_slugs.add(slug)
 
-        indices = by_slug.get(slug, [])
-        if len(indices) == 0:
-            skipped.append({"slug": slug, "reason": "slug_not_found_in_catalogue"})
-            continue
-        if len(indices) > 1:
-            collisions.append({"slug": slug, "reason": f"identity_collision_multiple_catalogue_rows:{indices}"})
-            continue
-
-        idx = indices[0]
+        cat_idx = entry.get("catalogue_index")
+        if isinstance(cat_idx, int) and 0 <= cat_idx < len(catalogue) and slugify_name(catalogue[cat_idx].get("name", "")) == slugify_name(entry.get("before_values", {}).get("name", "") or catalogue[cat_idx].get("name", "")):
+            idx = cat_idx
+        else:
+            indices = by_slug.get(slug, [])
+            if len(indices) == 0:
+                skipped.append({"slug": slug, "reason": "slug_not_found_in_catalogue"})
+                continue
+            if len(indices) > 1:
+                collisions.append({"slug": slug, "reason": f"identity_collision_multiple_catalogue_rows:{indices}"})
+                continue
+            idx = indices[0]
         orig = catalogue[idx]
         after = entry.get("after_values") or {}
         prov = entry.get("field_provenance") or {}

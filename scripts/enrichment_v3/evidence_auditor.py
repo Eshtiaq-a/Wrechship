@@ -91,7 +91,7 @@ def audit_evidence_independently(
             # Nominatim geocode URL is ONLY valid for coordinates AND ONLY when actually produced by A4
             if (
                 field_name == "coordinates"
-                and geo_result.get("derivation") == "nominatim_free_geocoder"
+                and str(geo_result.get("derivation", "")).startswith("nominatim_geocode:")
                 and geo_result.get("source_url") == src_url
             ):
                 continue

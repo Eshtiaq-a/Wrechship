@@ -67,7 +67,7 @@ def evaluate_autonomous_decision(
     if audit_result.get("has_fabrication"):
         fab_msgs = [
             f["message"] for f in audit_result.get("audit_findings", [])
-            if f.get("code") in ("FABRICATED_CITATION", "UNRETRIEVED_SOURCE_CLAIM", "FABRICATED_COORDINATE")
+            if f.get("code") in ("FABRICATED_CITATION", "UNRETRIEVED_SOURCE_CLAIM", "FABRICATED_COORDINATE", "UNGROUNDED_CLAIM")
         ]
         failure_diag = FailureDiagnostics(
             failure_category="FABRICATION",
@@ -155,6 +155,7 @@ def evaluate_autonomous_decision(
     return {
         "schema_version": SCHEMA_VERSION,
         "slug": slug,
+        "catalogue_index": record.get("catalogue_index"),
         "outcome": outcome,
         "research_status": res_status,
         "identity_status": id_status,
