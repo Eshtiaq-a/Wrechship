@@ -46,8 +46,16 @@ def normalize_text(raw: str) -> str:
 
 
 def strip_vessel_prefix(name: str) -> str:
-    tokens = normalize_text(name).split()
-    while tokens and tokens[0].rstrip(".") in {p.rstrip(".") for p in VESSEL_PREFIXES}:
+    # Collapse dotted/slashed naval prefixes like "H.M.S.", "R.M.S.", "M/V" before tokenizing
+    collapsed = re.sub(
+        r"^\s*(?:h\.m\.s\.|r\.m\.s\.|u\.s\.s\.|s\.s\.|m\.v\.|m\.s\.|m/v|s/s|m/s)\s+",
+        "",
+        str(name or "").strip(),
+        flags=re.I,
+    )
+    tokens = normalize_text(collapsed).split()
+    plain_prefixes = {p.replace(".", "").replace("/", "") for p in VESSEL_PREFIXES}
+    while tokens and tokens[0] in plain_prefixes:
         tokens.pop(0)
     return " ".join(tokens)
 

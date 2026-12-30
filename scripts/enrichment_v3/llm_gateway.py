@@ -70,13 +70,13 @@ class GroundedLLMGateway:
 
         usable = [
             s for s in matched_sources
-            if s.ok and s.source_tier <= 3 and not s.is_circular_mirror and s.extracted_passage
+            if s.ok and s.source_tier <= 3 and not s.is_circular_mirror and s.passage
         ]
         if not usable:
             return None, None
 
         evidence_payload = [
-            {"url": s.url, "title": s.title, "passage": s.extracted_passage[:600]}
+            {"url": s.url, "title": s.title, "passage": s.passage[:600]}
             for s in usable[:3]
         ]
         digest = hashlib.sha256(
