@@ -24,7 +24,8 @@ from pathlib import Path
 from typing import Any, Optional
 
 from .cache_and_limits import atomic_write_json
-from .contracts import slugify_name, validate_v3_record_contract
+from .contracts import canonicalize_source_url, slugify_name, validate_v3_record_contract
+from .geo_intelligence import is_valid_coord
 
 ROOT = Path(__file__).resolve().parents[2]
 INCIDENTS_JS = ROOT / "data" / "incidents.js"
@@ -116,17 +117,29 @@ def plan_migration(
                 }
 
         # Coordinates only updated when original was missing/invalid and precision is verified
-        if "coordinates" in prov and prov["coordinates"].get("precision") in ("EXACT_WRECK_SITE", "VERIFIED_NEARBY"):
-            if after.get("lat") is not None and after.get("lon") is not None:
+        if (
+            not is_valid_coord(orig.get("lat"), orig.get("lon"))
+            and "coordinates" in prov
+            and prov["coordinates"].get("precision") in ("EXACT_WRECK_SITE", "VERIFIED_NEARBY")
+        ):
+            if is_valid_coord(after.get("lat"), after.get("lon")):
                 field_diffs["lat"] = {"before": orig.get("lat"), "after": after["lat"], "provenance": prov["coordinates"]}
                 field_diffs["lon"] = {"before": orig.get("lon"), "after": after["lon"], "provenance": prov["coordinates"]}
 
-        # Additive source URL merge (never destroys original source URLs!)
+        # Additive source URL merge (never destroys original source URLs; deduplicates canonicalized Wikidata URLs)
         orig_src = orig.get("src") or []
         if isinstance(orig_src, str):
             orig_src = [orig_src]
         after_src = after.get("src") or []
-        merged_src = list(dict.fromkeys([u for u in orig_src if u] + [u for u in after_src if u]))
+        canon_seen = {canonicalize_source_url(u) for u in orig_src if u}
+        merged_src = [u for u in orig_src if u]
+        for u in after_src:
+            if not u:
+                continue
+            cu = canonicalize_source_url(u)
+            if cu not in canon_seen:
+                canon_seen.add(cu)
+                merged_src.append(cu)
         if merged_src != orig_src:
             field_diffs["src"] = {
                 "before": orig_src,
@@ -184,6 +197,14 @@ def apply_migration(
     new_content = prefix + format_incidents_js_array(catalogue) + suffix
     tmp = incidents_path.with_suffix(f".tmp.{os.getpid()}")
     tmp.write_text(new_content, encoding="utf-8")
+    # Post-write integrity validation before atomic swap (M3)
+    try:
+        _, parsed_back, _ = parse_incidents_js(tmp)
+        if len(parsed_back) != len(catalogue):
+            raise RuntimeError(f"Post-write record count mismatch: {len(parsed_back)} != {len(catalogue)}")
+    except Exception:
+        tmp.unlink(missing_ok=True)
+        raise
     os.replace(tmp, incidents_path)
 
     after_sha = sha256_file(incidents_path)

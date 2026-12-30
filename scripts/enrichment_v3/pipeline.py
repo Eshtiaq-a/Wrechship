@@ -34,6 +34,7 @@ from .cache_and_limits import (
 )
 from .contracts import (
     RetrievedSource,
+    canonicalize_source_url,
     slugify_name,
     validate_v3_record_contract,
 )
@@ -52,11 +53,18 @@ ENRICHMENTS_V3_DIR = ROOT / "data" / "enrichments" / "v3"
 
 
 def load_catalogue_records(incidents_path: Path = INCIDENTS_JS) -> list[dict[str, Any]]:
-    """Read-only loader for data/incidents.js (never mutates the catalogue)."""
+    """Read-only loader for data/incidents.js (never mutates the catalogue).
+
+    Preserves catalogue_index and disambiguates duplicate slugs so zero records are dropped.
+    """
     _, records, _ = parse_incidents_js(incidents_path)
-    for r in records:
-        if "slug" not in r:
-            r["slug"] = slugify_name(r.get("name", ""))
+    seen: dict[str, int] = {}
+    for idx, r in enumerate(records):
+        r["catalogue_index"] = idx
+        base = slugify_name(r.get("slug") or r.get("name") or "")
+        count = seen.get(base, 0)
+        seen[base] = count + 1
+        r["slug"] = base if count == 0 else f"{base}-{idx}"
     return records
 
 
@@ -157,7 +165,8 @@ class AutonomousEnrichmentPipeline:
         # Grounded description enrichment (deterministic first; optional FreeLLMAPI synthesis only if enabled)
         new_desc, desc_url = build_grounded_description(record, matched_sources)
         desc_derivation = "retrieved_passage_summary"
-        if not new_desc and self.llm.enabled:
+        orig_desc_len = len(str(before_values["desc"] or "").strip())
+        if self.llm.enabled and (not new_desc or (new_desc == before_values["desc"] and orig_desc_len < 80)):
             llm_desc, llm_url = self.llm.synthesize_grounded_summary(record, matched_sources)
             if llm_desc and llm_url:
                 new_desc, desc_url = llm_desc, llm_url
@@ -184,14 +193,18 @@ class AutonomousEnrichmentPipeline:
                     "derivation": geo_res["derivation"],
                 }
 
-        # Merge verified non-circular Tier 1-3 source URLs into after_values.src
+        # Merge verified non-circular Tier 1-3 source URLs into after_values.src (canonicalized to avoid duplicates)
         orig_src = before_values["src"] or []
         if isinstance(orig_src, str):
             orig_src = [orig_src]
-        merged_urls = list(dict.fromkeys(
-            [u for u in orig_src if isinstance(u, str) and u.strip()]
-            + [s.url for s in matched_sources if s.ok and s.source_tier <= 3 and not s.is_circular_mirror]
-        ))
+        canon_existing = {canonicalize_source_url(u) for u in orig_src if isinstance(u, str) and u.strip()}
+        merged_urls = [u for u in orig_src if isinstance(u, str) and u.strip()]
+        for s in matched_sources:
+            if s.ok and s.source_tier <= 3 and not s.is_circular_mirror:
+                cu = canonicalize_source_url(s.url)
+                if cu not in canon_existing:
+                    canon_existing.add(cu)
+                    merged_urls.append(cu)
         if merged_urls != orig_src:
             after_values["src"] = merged_urls
 
@@ -327,6 +340,12 @@ def main(argv: Optional[list[str]] = None) -> int:
     parser.add_argument("--use-llm", action="store_true", help="Enable optional FreeLLMAPI grounded synthesis (127.0.0.1:31415)")
     args = parser.parse_args(argv)
 
+    if not re.fullmatch(r"[A-Za-z0-9._-]+", args.run_id) or ".." in args.run_id:
+        parser.error(f"Invalid --run-id '{args.run_id}': only [A-Za-z0-9._-] without '..' allowed.")
+    run_dir = (ENRICHMENTS_V3_DIR / args.run_id).resolve()
+    if not run_dir.is_relative_to(ENRICHMENTS_V3_DIR.resolve()):
+        parser.error("Invalid --run-id: path escapes data/enrichments/v3/")
+
     catalogue = load_catalogue_records()
     if args.slugs:
         wanted = {slugify_name(s) for s in args.slugs}
@@ -337,7 +356,7 @@ def main(argv: Optional[list[str]] = None) -> int:
     pipe = AutonomousEnrichmentPipeline(offline=args.offline, use_llm=args.use_llm)
     summary = pipe.run_batch(
         selected,
-        ENRICHMENTS_V3_DIR / args.run_id,
+        run_dir,
         max_workers=args.workers,
         retry_failed=args.retry_failed,
     )

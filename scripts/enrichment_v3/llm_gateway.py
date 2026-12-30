@@ -17,6 +17,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import threading
 from typing import Any, Optional
 
 from .cache_and_limits import DiskCache
@@ -42,6 +43,7 @@ class GroundedLLMGateway:
         self.enabled = enabled
         self.calls = 0
         self.tokens = 0
+        self._counter_lock = threading.Lock()
         self._client: Any = None
 
     def _get_client(self) -> Any:
@@ -115,12 +117,13 @@ class GroundedLLMGateway:
         except Exception:
             return None, None
 
-        self.calls += 1
-        total_tokens = getattr(res, "total_tokens", None)
-        if isinstance(total_tokens, int):
-            self.tokens += total_tokens
-        else:
-            self.tokens += max(1, len(getattr(res, "content", "")) // 4)
+        with self._counter_lock:
+            self.calls += 1
+            total_tokens = getattr(res, "total_tokens", None)
+            if isinstance(total_tokens, int):
+                self.tokens += total_tokens
+            else:
+                self.tokens += max(1, len(getattr(res, "content", "")) // 4)
 
         summary = " ".join(str(getattr(res, "content", "")).split()).strip()
         if len(summary) < 40 or len(summary) > 650:
