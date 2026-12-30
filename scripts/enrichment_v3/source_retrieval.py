@@ -1,0 +1,421 @@
+#!/usr/bin/env python3
+"""
+A2 (Source Retrieval Agent) — Real External HTTP Retrieval & Source Quality Engine.
+
+Retrieves original source content from $0 public endpoints:
+  - Wikipedia Search + REST Summary + Full Intro Extracts
+  - Wikidata Entity Search + Structured Claims (P571, P575, P585, P625, P1120, P31, P17)
+  - Direct verification of existing catalogue source URLs (HEAD/GET + text extraction)
+
+Strict invariants:
+  - Never fabricates source text or pretends an unreachable URL succeeded.
+  - Classifies every source into Tier 1..4 via contracts.classify_source_tier().
+  - Detects duplicate URLs and circular Wikipedia mirrors (domain + high n-gram overlap).
+"""
+
+from __future__ import annotations
+
+import html
+import json
+import re
+import ssl
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from datetime import datetime, timezone
+from typing import Any, Optional
+
+from .cache_and_limits import DiskCache, HostRateLimiter
+from .contracts import RetrievedSource, classify_source_tier
+
+USER_AGENT = "WreckshipIntelligence/3.0 (https://www.wreckship.me; $0 maritime archive research)"
+
+WIKIPEDIA_API = "https://en.wikipedia.org/w/api.php"
+WIKIPEDIA_REST = "https://en.wikipedia.org/api/rest_v1/page/summary/{title}"
+WIKIDATA_API = "https://www.wikidata.org/w/api.php"
+
+
+def _utcnow_iso() -> str:
+    return datetime.now(timezone.utc).isoformat()
+
+
+def _ssl_context() -> ssl.SSLContext:
+    try:
+        import certifi
+        return ssl.create_default_context(cafile=certifi.where())
+    except ImportError:
+        return ssl.create_default_context()
+
+
+def _strip_html(raw_html: str, max_chars: int = 2400) -> str:
+    text = re.sub(r"<(script|style|noscript)[^>]*>.*?</\1>", " ", raw_html, flags=re.I | re.S)
+    text = re.sub(r"<[^>]+>", " ", text)
+    text = html.unescape(text)
+    text = re.sub(r"\s+", " ", text).strip()
+    return text[:max_chars]
+
+
+def _word_shingles(text: str, k: int = 5) -> set[str]:
+    words = re.findall(r"[a-z0-9]+", text.lower())
+    if len(words) < k:
+        return set(words)
+    return {" ".join(words[i : i + k]) for i in range(len(words) - k + 1)}
+
+
+def text_overlap_ratio(a: str, b: str) -> float:
+    sa = _word_shingles(a)
+    sb = _word_shingles(b)
+    if not sa or not sb:
+        return 0.0
+    inter = len(sa & sb)
+    return inter / min(len(sa), len(sb))
+
+
+class SourceRetrievalAgent:
+    """A2: Retrieves, caches, extracts, and deduplicates external evidence."""
+
+    def __init__(
+        self,
+        cache: Optional[DiskCache] = None,
+        limiter: Optional[HostRateLimiter] = None,
+        offline: bool = False,
+    ) -> None:
+        self.cache = cache or DiskCache()
+        self.limiter = limiter or HostRateLimiter()
+        self.offline = offline
+        self.http_requests = 0
+        self._ctx = _ssl_context()
+
+    def _http_get(
+        self,
+        url: str,
+        *,
+        expect_json: bool = True,
+        timeout_s: int = 14,
+        retries: int = 2,
+    ) -> dict[str, Any]:
+        cached = self.cache.get("http", url)
+        if cached is not None:
+            return cached
+
+        if self.offline:
+            return {
+                "ok": False,
+                "url": url,
+                "status": None,
+                "data": None,
+                "error": "offline_mode",
+                "retrieved_at": _utcnow_iso(),
+            }
+
+        host = urllib.parse.urlsplit(url).netloc
+        last_err = "unknown_error"
+        last_status = None
+        for attempt in range(1, retries + 1):
+            self.limiter.wait(host)
+            self.http_requests += 1
+            req = urllib.request.Request(
+                url,
+                headers={
+                    "User-Agent": USER_AGENT,
+                    "Accept": "application/json" if expect_json else "text/html,application/xhtml+xml,*/*;q=0.8",
+                },
+            )
+            try:
+                with urllib.request.urlopen(req, timeout=timeout_s, context=self._ctx) as resp:
+                    status = getattr(resp, "status", 200)
+                    raw = resp.read(250_000).decode("utf-8", errors="replace")
+                    data = json.loads(raw) if expect_json else raw
+                    env = {
+                        "ok": True,
+                        "url": resp.geturl() or url,
+                        "status": status,
+                        "data": data,
+                        "error": None,
+                        "retrieved_at": _utcnow_iso(),
+                    }
+                    self.cache.set("http", url, env)
+                    return env
+            except urllib.error.HTTPError as e:
+                last_status = e.code
+                last_err = f"http_{e.code}"
+                if e.code in (404, 410, 403, 400):
+                    break
+            except urllib.error.URLError as e:
+                last_err = f"url_error:{type(e.reason).__name__}"
+            except TimeoutError:
+                last_err = "timeout"
+            except json.JSONDecodeError:
+                last_err = "invalid_json"
+                break
+            except Exception as e:
+                last_err = f"error:{type(e).__name__}"
+            if attempt < retries:
+                time.sleep(0.8 * attempt)
+
+        env = {
+            "ok": False,
+            "url": url,
+            "status": last_status,
+            "data": None,
+            "error": last_err,
+            "retrieved_at": _utcnow_iso(),
+        }
+        if last_status in (404, 410):
+            self.cache.set("http", url, env)
+        return env
+
+    def search_wikipedia(self, query: str, limit: int = 4) -> list[str]:
+        """Return candidate Wikipedia page titles for a query."""
+        params = urllib.parse.urlencode({
+            "action": "query",
+            "list": "search",
+            "srsearch": query,
+            "srlimit": str(limit),
+            "format": "json",
+            "utf8": "1",
+        })
+        env = self._http_get(f"{WIKIPEDIA_API}?{params}", expect_json=True)
+        if not env.get("ok") or not isinstance(env.get("data"), dict):
+            return []
+        hits = env["data"].get("query", {}).get("search", [])
+        return [h.get("title", "") for h in hits if h.get("title")]
+
+    def fetch_wikipedia_page(self, title: str) -> RetrievedSource:
+        """Fetch Wikipedia REST summary + MediaWiki intro extract for a page title."""
+        encoded = urllib.parse.quote(title.replace(" ", "_"), safe="")
+        rest_url = WIKIPEDIA_REST.format(title=encoded)
+        env = self._http_get(rest_url, expect_json=True)
+        canonical_url = f"https://en.wikipedia.org/wiki/{encoded}"
+        tier, stype, is_mirror = classify_source_tier(canonical_url)
+
+        if not env.get("ok") or not isinstance(env.get("data"), dict):
+            return RetrievedSource(
+                url=canonical_url,
+                title=title,
+                source_tier=tier,
+                source_type=stype,
+                retrieved_at=env.get("retrieved_at", _utcnow_iso()),
+                http_status=env.get("status"),
+                ok=False,
+                error=env.get("error") or "wikipedia_fetch_failed",
+            )
+
+        data = env["data"]
+        page_url = data.get("content_urls", {}).get("desktop", {}).get("page") or canonical_url
+        extract = str(data.get("extract") or "").strip()
+        desc = str(data.get("description") or "").strip()
+        coords = data.get("coordinates")
+        structured: dict[str, Any] = {}
+        if desc:
+            structured["short_description"] = desc
+        if isinstance(coords, dict) and "lat" in coords and "lon" in coords:
+            structured["lat"] = float(coords["lat"])
+            structured["lon"] = float(coords["lon"])
+        if data.get("wikibase_item"):
+            structured["wikidata_qid"] = data["wikibase_item"]
+
+        # Pull richer plain-text intro if REST summary is short
+        if len(extract) < 420:
+            qparams = urllib.parse.urlencode({
+                "action": "query",
+                "prop": "extracts",
+                "exintro": "1",
+                "explaintext": "1",
+                "titles": title,
+                "format": "json",
+                "utf8": "1",
+            })
+            ext_env = self._http_get(f"{WIKIPEDIA_API}?{qparams}", expect_json=True)
+            if ext_env.get("ok") and isinstance(ext_env.get("data"), dict):
+                pages = ext_env["data"].get("query", {}).get("pages", {})
+                for p in pages.values():
+                    full_intro = str(p.get("extract") or "").strip()
+                    if len(full_intro) > len(extract):
+                        extract = full_intro[:2600]
+
+        return RetrievedSource(
+            url=page_url,
+            title=str(data.get("title") or title),
+            source_tier=tier,
+            source_type="wikipedia",
+            retrieved_at=env.get("retrieved_at", _utcnow_iso()),
+            http_status=env.get("status", 200),
+            ok=bool(extract),
+            passage=extract[:2600],
+            is_circular_mirror=is_mirror,
+            structured_facts=structured,
+        )
+
+    def fetch_wikidata_entity(self, qid: str) -> RetrievedSource:
+        """Fetch structured claims from Wikidata for a QID (P571/P575/P585/P625/P1120/P31)."""
+        url = f"https://www.wikidata.org/wiki/Special:EntityData/{urllib.parse.quote(qid)}.json"
+        env = self._http_get(url, expect_json=True)
+        entity_url = f"https://www.wikidata.org/wiki/{qid}"
+        if not env.get("ok") or not isinstance(env.get("data"), dict):
+            return RetrievedSource(
+                url=entity_url,
+                title=qid,
+                source_tier=3,
+                source_type="wikidata",
+                retrieved_at=env.get("retrieved_at", _utcnow_iso()),
+                http_status=env.get("status"),
+                ok=False,
+                error=env.get("error") or "wikidata_fetch_failed",
+            )
+
+        ent = env["data"].get("entities", {}).get(qid, {})
+        label = ent.get("labels", {}).get("en", {}).get("value") or qid
+        desc = ent.get("descriptions", {}).get("en", {}).get("value") or ""
+        claims = ent.get("claims", {})
+        facts: dict[str, Any] = {"wikidata_qid": qid, "label": label, "description": desc}
+
+        def _time_val(prop: str) -> Optional[str]:
+            arr = claims.get(prop, [])
+            for item in arr:
+                dv = item.get("mainsnak", {}).get("datavalue", {}).get("value", {})
+                t = dv.get("time")
+                if isinstance(t, str):
+                    m = re.match(r"^[+-]?(\d{4})-(\d{2})-(\d{2})", t)
+                    if m:
+                        y, mo, da = m.group(1), m.group(2), m.group(3)
+                        return y if mo == "00" else (f"{y}-{mo}" if da == "00" else f"{y}-{mo}-{da}")
+            return None
+
+        for prop, key in (("P575", "sinking_date"), ("P585", "point_in_time"), ("P571", "launch_date")):
+            val = _time_val(prop)
+            if val:
+                facts[key] = val
+
+        # P625 coordinate location
+        for item in claims.get("P625", []):
+            dv = item.get("mainsnak", {}).get("datavalue", {}).get("value", {})
+            if isinstance(dv, dict) and "latitude" in dv and "longitude" in dv:
+                facts["lat"] = float(dv["latitude"])
+                facts["lon"] = float(dv["longitude"])
+                break
+
+        # P1120 number of deaths
+        for item in claims.get("P1120", []):
+            dv = item.get("mainsnak", {}).get("datavalue", {}).get("value", {})
+            amt = dv.get("amount") if isinstance(dv, dict) else None
+            if amt is not None:
+                try:
+                    facts["deaths"] = int(abs(float(str(amt).lstrip("+"))))
+                    break
+                except ValueError:
+                    pass
+
+        passage_parts = [f"{label}: {desc}" if desc else label]
+        if facts.get("sinking_date") or facts.get("point_in_time"):
+            passage_parts.append(f"Date: {facts.get('sinking_date') or facts.get('point_in_time')}")
+        if "deaths" in facts:
+            passage_parts.append(f"Deaths: {facts['deaths']}")
+        if "lat" in facts and "lon" in facts:
+            passage_parts.append(f"Coordinates: {facts['lat']:.4f}, {facts['lon']:.4f}")
+
+        return RetrievedSource(
+            url=entity_url,
+            title=label,
+            source_tier=3,
+            source_type="wikidata",
+            retrieved_at=env.get("retrieved_at", _utcnow_iso()),
+            http_status=env.get("status", 200),
+            ok=True,
+            passage=" | ".join(passage_parts),
+            structured_facts=facts,
+        )
+
+    def search_wikidata(self, query: str, limit: int = 3) -> list[str]:
+        """Search Wikidata for matching QIDs."""
+        params = urllib.parse.urlencode({
+            "action": "wbsearchentities",
+            "search": query,
+            "language": "en",
+            "limit": str(limit),
+            "format": "json",
+        })
+        env = self._http_get(f"{WIKIDATA_API}?{params}", expect_json=True)
+        if not env.get("ok") or not isinstance(env.get("data"), dict):
+            return []
+        return [h.get("id", "") for h in env["data"].get("search", []) if h.get("id")]
+
+    def fetch_direct_url(self, url: str) -> RetrievedSource:
+        """Verify and extract passage from an existing catalogue or archive URL."""
+        tier, stype, is_mirror = classify_source_tier(url)
+        if stype == "invalid":
+            return RetrievedSource(
+                url=str(url),
+                title="Invalid URL",
+                source_tier=4,
+                source_type="invalid",
+                retrieved_at=_utcnow_iso(),
+                http_status=None,
+                ok=False,
+                error="invalid_url",
+            )
+
+        # If it's a Wikipedia URL, use the structured Wikipedia API directly for clean extraction
+        parsed = urllib.parse.urlsplit(url)
+        if "wikipedia.org" in parsed.netloc.lower() and "/wiki/" in parsed.path:
+            title = urllib.parse.unquote(parsed.path.split("/wiki/", 1)[1]).replace("_", " ")
+            return self.fetch_wikipedia_page(title)
+
+        # If it's a Wikidata QID URL, use structured EntityData
+        m_wd = re.search(r"wikidata\.org/(?:wiki|entity)/(Q\d+)", url, re.I)
+        if m_wd:
+            return self.fetch_wikidata_entity(m_wd.group(1).upper())
+
+        env = self._http_get(url, expect_json=False, timeout_s=12, retries=1)
+        if not env.get("ok"):
+            return RetrievedSource(
+                url=url,
+                title=parsed.netloc,
+                source_tier=tier,
+                source_type=stype,
+                retrieved_at=env.get("retrieved_at", _utcnow_iso()),
+                http_status=env.get("status"),
+                ok=False,
+                is_circular_mirror=is_mirror,
+                error=env.get("error") or "fetch_failed",
+            )
+
+        raw = str(env.get("data") or "")
+        title_m = re.search(r"<title[^>]*>(.*?)</title>", raw, flags=re.I | re.S)
+        title = html.unescape(re.sub(r"\s+", " ", title_m.group(1))).strip() if title_m else parsed.netloc
+        passage = _strip_html(raw, max_chars=2400)
+        return RetrievedSource(
+            url=env.get("url") or url,
+            title=title[:180],
+            source_tier=tier,
+            source_type=stype,
+            retrieved_at=env.get("retrieved_at", _utcnow_iso()),
+            http_status=env.get("status", 200),
+            ok=bool(passage),
+            passage=passage,
+            is_circular_mirror=is_mirror,
+        )
+
+    def deduplicate_and_detect_circular(self, sources: list[RetrievedSource]) -> list[RetrievedSource]:
+        """Mark exact URL duplicates and circular Wikipedia mirrors (>85% text overlap)."""
+        seen_urls: dict[str, str] = {}
+        wiki_passages: list[tuple[str, str]] = [
+            (s.url, s.passage) for s in sources if s.ok and s.source_type == "wikipedia" and len(s.passage) > 120
+        ]
+
+        out: list[RetrievedSource] = []
+        for s in sources:
+            norm_url = s.url.rstrip("/").lower()
+            if norm_url in seen_urls:
+                continue
+            seen_urls[norm_url] = s.url
+
+            if s.ok and s.source_type != "wikipedia" and s.source_type != "wikidata" and len(s.passage) > 120:
+                for w_url, w_text in wiki_passages:
+                    if text_overlap_ratio(s.passage, w_text) >= 0.85:
+                        s.is_circular_mirror = True
+                        s.is_duplicate_of = w_url
+                        break
+            out.append(s)
+        return out
