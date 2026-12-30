@@ -171,6 +171,8 @@ function generateSchemaOrg(wreck, slug, categoryColor, base, imageUrl) {
     name,
     description: desc,
     url: canonicalUrl,
+    inLanguage: 'en',
+    isAccessibleForFree: true,
     isPartOf: { '@id': `${base}/#site` },
     primaryImageOfPage: {
       '@type': 'ImageObject',
@@ -702,6 +704,7 @@ async function renderWreckPage(wreck, slug, requestUrl, env) {
           </svg>
         </div>
         <div class="ws-chart-panel__readout">
+          <span class="ws-chart-panel__nophoto">No archival photo available</span>
           <span class="ws-chart-panel__tag">${escHtml(categoryLabel)} &middot; ${escHtml(String(year))}</span>
           <span class="ws-chart-panel__coords">${latFmt}°${latDir}, ${lonFmt}°${lonDir}</span>
           <span class="ws-chart-panel__sea">${escHtml(sea)}</span>
@@ -787,13 +790,25 @@ ${schemaJson}
   --wreck-color-rgb: ${categoryColorRgb};
 }
 body { background: #070b14; color: var(--p-ink); overflow-x: hidden; }
-main > section, main > .section, footer.footer, footer.closing {
+main > :is(section, .section), footer.footer, footer.closing {
+  position: relative !important;
+  display: block !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+main > :is(section, .section) > :is(.wrap, .container),
+footer.footer > .wrap,
+footer.closing > .wrap {
+  position: relative !important;
+  display: block !important;
   height: auto !important;
   min-height: 0 !important;
 }
 main > section.section {
-  padding-top: clamp(44px, 5.5vw, 72px);
-  padding-bottom: clamp(44px, 5.5vw, 72px);
+  padding-top: clamp(44px, 5.5vw, 72px) !important;
+  padding-bottom: clamp(44px, 5.5vw, 72px) !important;
 }
 [data-placeholder] {
   outline: none !important;
@@ -968,7 +983,13 @@ header.nav .nav__actions .btn--primary:hover { filter: brightness(1.1); }
   background-size: 32px 32px;
 }
 .ws-chart-panel__radar, .ws-chart-panel__readout, .ws-chart-panel__cta { position: relative; z-index: 1; }
-.ws-chart-panel__readout { display: flex; flex-direction: column; gap: 4px; }
+.ws-chart-panel__readout { display: flex; flex-direction: column; align-items: center; gap: 5px; }
+.ws-chart-panel__nophoto {
+  font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.06em; text-transform: uppercase;
+  color: #cbd5e1; background: rgba(7, 11, 20, 0.78);
+  border: 1px solid rgba(148, 163, 184, 0.28); padding: 3px 10px; border-radius: 999px;
+  margin-bottom: 4px;
+}
 .ws-chart-panel__tag { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--wreck-color); }
 .ws-chart-panel__coords { font-family: var(--font-mono); font-size: 20px; font-weight: 500; color: #ffffff; }
 .ws-chart-panel__sea { font-size: 13.5px; color: #94a3b8; }
