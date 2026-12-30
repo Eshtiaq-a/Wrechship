@@ -53,7 +53,7 @@ async function testWreckRenderer() {
   const checks = [
     { name: 'Title tag', test: titanicHtml.includes('<title>RMS Titanic (1912) Shipwreck: Location &amp; History | Wreckship</title>') },
     { name: 'Canonical URL', test: titanicHtml.includes('<link rel="canonical" href="https://www.wreckship.me/wreck/titanic/">') },
-    { name: 'Schema.org Event JSON-LD', test: titanicHtml.includes('"@type": "Event"') && titanicHtml.includes('"name": "RMS Titanic"') },
+    { name: 'Schema.org WebPage + Place JSON-LD (no Event)', test: titanicHtml.includes('"@type": "WebPage"') && titanicHtml.includes('"@type": "Place"') && !titanicHtml.includes('"@type": "Event"') && titanicHtml.includes('"name": "RMS Titanic"') },
     { name: 'Schema.org BreadcrumbList JSON-LD', test: titanicHtml.includes('"@type": "BreadcrumbList"') },
     { name: 'GeoCoordinates', test: titanicHtml.includes('"@type": "GeoCoordinates"') && titanicHtml.includes('"latitude": 41.7255') && titanicHtml.includes('"longitude": -49.9469') },
     { name: 'OG tags', test: titanicHtml.includes('og:title') && titanicHtml.includes('og:description') && titanicHtml.includes('og:image') },

@@ -242,16 +242,17 @@ async function main() {
     sampleTitles.add(title);
     const blocks = extractJsonLd(html);
     const graph = blocks[0]?.['@graph'] || [];
+    const hasWebPagePlace = graph.some((n) => n['@type'] === 'WebPage' && n.mainEntity && n.mainEntity['@type'] === 'Place');
     const hasEvent = graph.some((n) => n['@type'] === 'Event');
     const hasBreadcrumb = graph.some((n) => n['@type'] === 'BreadcrumbList');
     if (html.includes('Unknown-01-01')) sampleBadDate++;
     if (html.includes('wrechship.pages.dev')) samplePagesDevLeak++;
     if (html.includes('Latest news &amp; updates') || html.includes('Special:EntityData/')) sampleSynthetic++;
-    if (res.status === 200 && canon === `${SITE}/wreck/${slug}/` && hasEvent && hasBreadcrumb) {
+    if (res.status === 200 && canon === `${SITE}/wreck/${slug}/` && hasWebPagePlace && !hasEvent && hasBreadcrumb) {
       sampleOk++;
     }
   }
-  check('50 representative SSR records pass 200 + canonical + Event + BreadcrumbList', sampleOk === 50, `${sampleOk}/50`);
+  check('50 representative SSR records pass 200 + canonical + WebPage/Place (no Event) + BreadcrumbList', sampleOk === 50, `${sampleOk}/50`);
   check('50 SSR records have zero Unknown-01-01 dates', sampleBadDate === 0, `${sampleBadDate} bad`);
   check('50 SSR records have zero wrechship.pages.dev leaks', samplePagesDevLeak === 0, `${samplePagesDevLeak} leaks`);
   check('50 SSR records have zero synthetic news or bogus Wikidata links', sampleSynthetic === 0, `${sampleSynthetic} synthetic`);
