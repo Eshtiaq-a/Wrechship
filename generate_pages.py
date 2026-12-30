@@ -386,7 +386,7 @@ def render_wreck_page(wreck: Dict, all_wrecks: List[Dict]) -> str:
   <link rel="preconnect" href="https://threejs.org">
   
   <!-- Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;600;700;800&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&family=Inter:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
   
   <!-- Styles -->
   <link rel="stylesheet" href="/pages.css">
@@ -886,7 +886,7 @@ def generate_year_pages(wrecks: List[Dict]):
   <meta name="twitter:description" content="Browse {len(year_wrecks)} shipwrecks that occurred in {year}.">
   
   <link rel="icon" href="/favicon.png">
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&family=Inter:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/pages.css">
 </head>
 <body>
@@ -985,7 +985,7 @@ def generate_category_pages(wrecks: List[Dict]):
   <meta name="twitter:description" content="Browse {len(cat_wrecks)} {category_label.lower()} shipwrecks.">
   
   <link rel="icon" href="/favicon.png">
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&family=Inter:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/pages.css">
 </head>
 <body>
