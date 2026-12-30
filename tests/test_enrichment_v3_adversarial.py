@@ -483,3 +483,103 @@ class TestAdversarialAttacksMustFail:
         res = _pipe(tmp_path).enrich_record(rec, injected_sources=[src])
         assert res["outcome"] == "FAIL"
         assert res["failure_diagnostics"]["failure_category"] == "CONTRADICTION"
+
+    def test_d2_d3_antarctic_bay_and_10388km_offset_rejected(self, tmp_path: Path) -> None:
+        rec = {"name": "MT Terra Nova", "date": "2024-07-25", "cls": "enviro", "lat": 14.53, "lon": 120.61}
+        bay = _src(
+            "https://en.wikipedia.org/wiki/Terra_Nova_Bay",
+            "Terra Nova Bay",
+            "Terra Nova Bay is a bay of the Ross Sea in Antarctica named after the ship Terra Nova.",
+            facts={"instance_of": "Q39594", "lat": -74.83, "lon": 164.5},
+        )
+        res = _pipe(tmp_path).enrich_record(rec, injected_sources=[bay])
+        assert res["outcome"] == "FAIL"
+
+    def test_d2_set_index_ship_disambiguation_and_song_rejected(self) -> None:
+        from scripts.enrichment_v3.vessel_identity import assess_source_identity
+        juneau = {"name": "USS Juneau", "date": "1942-11-13", "cls": "military"}
+        set_idx = _src(
+            "https://en.wikipedia.org/wiki/USS_Juneau",
+            "USS Juneau",
+            "Three ships of the United States Navy have been named USS Juneau, after the city of Juneau, Alaska.",
+        )
+        assert assess_source_identity(juneau, set_idx)["status"] == "MISMATCH"
+
+        fitz = {"name": "SS Edmund Fitzgerald", "date": "1975-11-10", "cls": "cargo"}
+        song = _src(
+            "https://en.wikipedia.org/wiki/The_Wreck_of_the_Edmund_Fitzgerald",
+            "The Wreck of the Edmund Fitzgerald",
+            "The Wreck of the Edmund Fitzgerald is a 1976 hit song written by Gordon Lightfoot.",
+            facts={"instance_of": "Q7366"},
+        )
+        assert assess_source_identity(fitz, song)["status"] == "MISMATCH"
+
+    def test_d4_partial_confirmed_bodies_does_not_overwrite_missing_toll(self, tmp_path: Path) -> None:
+        rec = {"name": "MV Sinar Bangun", "date": "2018-06-18", "deaths": "Unknown", "cls": "ferry", "lat": 2.79, "lon": 98.71}
+        src = _src(
+            "https://en.wikipedia.org/wiki/Sinking_of_MV_Sinar_Bangun",
+            "Sinking of MV Sinar Bangun",
+            "MV Sinar Bangun was a passenger ferry that sank in Lake Toba on 18 June 2018. 3 bodies were confirmed recovered while 164 passengers remain missing and presumed dead.",
+            facts={"date": "2018-06-18", "deaths": 3},
+        )
+        res = _pipe(tmp_path).enrich_record(rec, injected_sources=[src])
+        assert res["outcome"] == "PASS"
+        assert res["after_values"]["deaths"] == "Unknown"
+
+    def test_d5_abbreviation_safe_desc_and_incident_preservation(self) -> None:
+        from scripts.enrichment_v3.research_agent import build_grounded_description
+        rec = {"name": "SS Caribou", "desc": "SS Caribou was a ferry. Incident: Torpedoed, Gulf of St. Lawrence."}
+        src = _src(
+            "https://en.wikipedia.org/wiki/SS_Caribou",
+            "SS Caribou",
+            "SS Caribou was a Newfoundland passenger ferry built in 1925. During the Battle of the St. Lawrence on 14 October 1942 she was torpedoed and sunk by U-69.",
+        )
+        desc, _ = build_grounded_description(rec, [src])
+        assert not desc.endswith("St.")
+        assert "torpedoed" in desc.lower()
+
+        # Pure build trivia must NOT erase an existing incident description
+        rec2 = {"name": "SS Cyclops", "desc": "SS Cyclops was a cargo ship. Incident: Torpedoed, 1942."}
+        trivia = _src(
+            "https://en.wikipedia.org/wiki/SS_Cyclops",
+            "SS Cyclops",
+            "SS Cyclops was a British cargo steamship built in Glasgow in 1906. She was operated by Alfred Holt and Company.",
+        )
+        desc2, url2 = build_grounded_description(rec2, [trivia])
+        assert desc2 == rec2["desc"] and url2 is None
+
+    def test_d8_d9_precision_month_mismatch_and_wikimedia_non_consensus(self) -> None:
+        from scripts.enrichment_v3.historical_verification import parse_historical_date, reconcile_dates
+        # ISO YYYY-MM must parse as month precision
+        assert parse_historical_date("1912-04")["precision"] == "month"
+        # April 1912 vs 1912-08-20 is a month contradiction, NOT precision refinement!
+        rec = reconcile_dates("1912-04", [(parse_historical_date("1912-08-20"), "https://en.wikipedia.org/wiki/Test")])
+        assert rec["contradiction"] is True
+        # Wikipedia + Wikidata share 'wikimedia' family and must NOT self-trigger CORROBORATED_CORRECTION
+        rec2 = reconcile_dates(
+            "2016-06-18",
+            [
+                (parse_historical_date("2018-06-18"), "https://en.wikipedia.org/wiki/Sinking_of_MV_Sinar_Bangun"),
+                (parse_historical_date("2018-06-18"), "https://www.wikidata.org/wiki/Q55109076"),
+            ],
+        )
+        assert rec2["status"] == "MATERIAL_CONTRADICTION"
+        assert rec2["contradiction"] is True
+
+    def test_d10_rollback_refuses_to_clobber_newer_migration(self, tmp_path: Path) -> None:
+        from scripts.enrichment_v3.migration import apply_migration, plan_migration, rollback_migration
+        from scripts.enrichment_v3.cache_and_limits import atomic_write_json
+        fake_inc = tmp_path / "incidents.js"
+        fake_inc.write_text('const INCIDENTS = [\n { name: "RMS Titanic", date: "1912", cls: "ferry", lat: 41.72, lon: -49.94 }\n];\n', encoding="utf-8")
+        src = _src("https://en.wikipedia.org/wiki/Titanic", "Titanic", "RMS Titanic was an ocean liner that sank on 15 April 1912.", facts={"date": "1912-04-15"})
+        enriched = _pipe(tmp_path).enrich_record({"name": "RMS Titanic", "date": "1912", "cls": "ferry", "lat": 41.72, "lon": -49.94, "catalogue_index": 0}, injected_sources=[src])
+        p = tmp_path / "passed.json"
+        atomic_write_json(p, [enriched])
+        plan = plan_migration(p, incidents_path=fake_inc)
+        bdir = tmp_path / "backups"
+        apply_migration(plan, backup_dir=bdir, incidents_path=fake_inc)
+        manifest_file = next(bdir.glob("rollback_manifest.*.json"))
+        # Simulate a newer migration mutating incidents.js after this manifest
+        fake_inc.write_text(fake_inc.read_text(encoding="utf-8") + "// newer batch\n", encoding="utf-8")
+        with pytest.raises(RuntimeError, match="Refusing rollback"):
+            rollback_migration(manifest_file)
