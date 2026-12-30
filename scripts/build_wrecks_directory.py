@@ -121,6 +121,7 @@ def build_card(w: dict) -> str:
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">{escape(str(year) if year else 'ARCHIVE')}</span>
             <span class="nw-fallback__coords">{escape(coords)}</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>"""
 
@@ -133,6 +134,7 @@ def build_card(w: dict) -> str:
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">{escape(str(year) if year else 'ARCHIVE')}</span>
             <span class="nw-fallback__coords">{escape(coords)}</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -316,7 +318,19 @@ body {{
   font-family: var(--font-text);
   overflow-x: hidden;
 }}
-main > section, main > .section, footer.footer, footer.closing {{
+main > :is(section, .section), footer.footer, footer.closing {{
+  position: relative !important;
+  display: block !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow: visible !important;
+}}
+main > :is(section, .section) > :is(.wrap, .container),
+footer.footer > .wrap,
+footer.closing > .wrap {{
+  position: relative !important;
+  display: block !important;
   height: auto !important;
   min-height: 0 !important;
 }}
@@ -583,6 +597,12 @@ header.nav .nav__actions .btn--primary:hover {{ filter: brightness(1.1); }}
 }}
 .nw-fallback__coords {{
   font-family: var(--font-mono); font-size: 11px; color: #8fa0bc;
+}}
+.nw-fallback__nophoto {{
+  margin-top: 6px; display: inline-block;
+  font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.05em; text-transform: uppercase;
+  color: #94a3b8; background: rgba(7, 11, 20, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.24); padding: 2px 8px; border-radius: 999px;
 }}
 
 .nw-rank {{
