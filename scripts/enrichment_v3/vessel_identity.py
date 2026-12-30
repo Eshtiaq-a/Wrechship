@@ -34,6 +34,15 @@ DISQUALIFIED_WIKIDATA_P31 = frozenset({
     "Q482994",     # album
     "Q7725634",    # literary work
     "Q101352",     # family name
+    "Q3305213",    # painting (e.g. The Raft of the Medusa)
+    "Q515",        # city (e.g. Bukoba)
+    "Q3957",       # town (e.g. Arniston)
+    "Q532",        # village
+    "Q486972",     # human settlement
+    "Q4830453",    # business / cruise line
+    "Q783794",     # company
+    "Q178561",     # battle
+    "Q188055",     # siege (e.g. Siege of Zeila)
 })
 
 VESSEL_PREFIXES = (
@@ -180,10 +189,12 @@ def assess_source_identity(
         if disq in title_low or (disq == "disambiguation" and "may refer to:" in passage_low):
             return {"match_score": 0.05, "status": "MISMATCH", "reasons": [f"non_maritime_page:{disq}"]}
 
-    # Disqualify Wikipedia ship/vessel/warship set-index disambiguation pages
+    # Disqualify Wikipedia ship/vessel/warship set-index disambiguation pages, paintings, cities, companies, sieges
     lead_260 = passage_low[:260]
-    if re.search(r"\b(?:(?:ships?|vessels?|warships?|submarines?|steamers?|boats?)\s+(?:of\s+[^.]{0,40}\s+)?have been named|following ships|may refer to:|is a song\b|folk song|ballad by|is a bay of|ship class)\b", lead_260):
+    if re.search(r"\b(?:(?:ships?|vessels?|warships?|submarines?|steamers?|boats?)\s+(?:of\s+[^.]{0,40}\s+)?(?:have been named|have borne the name)|following ships|may refer to|is a song\b|folk song|ballad by|is a bay of|ship class|oil painting|painting by|cruise line|is a (?:city|town|village|municipality)|was an? (?:american|british|french|german) (?:author|writer|stewardess|nurse))\b", lead_260):
         return {"match_score": 0.06, "status": "MISMATCH", "reasons": ["set_index_or_non_vessel_lead"]}
+    if title_low.startswith(("siege of ", "the raft of ")):
+        return {"match_score": 0.05, "status": "MISMATCH", "reasons": ["non_vessel_title_prefix"]}
 
     # Disqualify human biographies & disqualified Wikidata P31 classes
     if re.search(r"\b(?:was an? (?:italian|american|british|french|german|spanish|genoese)\s+(?:admiral|statesman|condottiero|passenger|survivor|politician|officer|captain)|survivor of the sinking|born\b[^.]{0,60}\bdied\b)\b", lead_260):

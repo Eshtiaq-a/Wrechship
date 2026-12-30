@@ -626,3 +626,36 @@ class TestAdversarialAttacksMustFail:
             "At least three warships of Japan have been named Arashio: Japanese destroyer Arashio (1937)...",
         )
         assert assess_source_identity(arashio, set_idx)["status"] == "MISMATCH"
+
+    def test_four_systemic_extractor_fixes(self) -> None:
+        from scripts.enrichment_v3.historical_verification import (
+            extract_all_casualties_from_passage,
+            extract_all_dates_from_passage,
+            reconcile_dates,
+        )
+        from scripts.enrichment_v3.research_agent import _split_sentences_safe
+        from scripts.enrichment_v3.vessel_identity import assess_source_identity
+
+        # 1. Wounded, survivors, comparison ship, and month-day numbers excluded from deaths
+        assert 366 not in extract_all_casualties_from_passage("193 crew were killed and 366 wounded in the attack.")
+        assert 104 not in extract_all_casualties_from_passage("104 passengers survived while 10 died.")
+        assert 423 not in extract_all_casualties_from_passage("It was Russia's deadliest maritime disaster since Admiral Nakhimov killed 423 people in 1986. 122 people died on Bulgaria.")
+        assert 25 not in extract_all_casualties_from_passage("Lost on March 25, 1907 with 13 lives lost.")
+
+        # 2. Strict loss-only date recovery excludes launch/discovery/hijacking dates & preserves ancient eras
+        assert extract_all_dates_from_passage("The Mahdia shipwreck was discovered in June 1907.", strict_loss_only=True) == []
+        assert extract_all_dates_from_passage("MS Achille Lauro was hijacked on 7 October 1985.", strict_loss_only=True) == []
+        era_rec = reconcile_dates("Late 7th century BC", [({"year": 2007, "month": None, "day": None, "precision": "year", "iso": "2007"}, "https://en.wikipedia.org/wiki/Test")])
+        assert era_rec["resolved_date"] == "Late 7th century BC"
+
+        # 3. Single-letter middle initials never split mid-name
+        sents = _split_sentences_safe("USS Hugh L. Scott was a transport ship sunk in 1942. She was torpedoed off Morocco.")
+        assert sents[0].startswith("USS Hugh L. Scott was")
+
+        # 4. Paintings, cities, cruise lines, and "have borne the name" set-index pages rejected
+        medusa = {"name": "Medusa", "date": "1816", "cls": "military"}
+        painting = _src("https://en.wikipedia.org/wiki/The_Raft_of_the_Medusa", "The Raft of the Medusa", "The Raft of the Medusa is an oil painting by Théodore Géricault depicting the 1816 wreck.", facts={"instance_of": "Q3305213"})
+        assert assess_source_identity(medusa, painting)["status"] == "MISMATCH"
+        amagiri = {"name": "Amagiri", "date": "1944-04-23", "cls": "military"}
+        borne = _src("https://en.wikipedia.org/wiki/Japanese_destroyer_Amagiri", "Amagiri", "Two warships of Japan have borne the name Amagiri: Japanese destroyer Amagiri (1930)...")
+        assert assess_source_identity(amagiri, borne)["status"] == "MISMATCH"

@@ -290,12 +290,13 @@ class MaritimeResearchAgent:
 
 
 def _split_sentences_safe(text: str) -> list[str]:
-    """Abbreviation-safe sentence splitter (strips MediaWiki == headers == and protects St., Mt., U.S., SS.)."""
+    """Abbreviation-safe sentence splitter (strips MediaWiki == headers ==, IPA, and protects St., Mt., U.S., and middle initials)."""
     clean = re.sub(r"={2,}\s*[^=\n]{1,80}\s*={2,}", " ", str(text or ""))
     clean = re.sub(r"[\xa0\r\n\t]+", " ", clean)
     clean = re.sub(r"\s+", " ", clean).strip()
-    # Protect common abbreviations before splitting
+    # Protect common abbreviations AND single-letter middle initials (e.g. "USS Hugh L. Scott", "USS George F. Elliott")
     protected = re.sub(r"\b(St|Mt|Dr|Mr|Mrs|Ms|Gen|Adm|Capt|Lt|Cmdr|Jr|Sr|No|Vol|U\.S|H\.M\.S|R\.M\.S|U\.S\.S|S\.S)\.", r"\1<DOT>", clean)
+    protected = re.sub(r"\b([A-Z])\.(?=\s+[A-Z])", r"\1<DOT>", protected)
     parts = re.split(r"(?<=[.!?])\s+(?=[A-Z0-9\"'])", protected)
     return [p.replace("<DOT>", ".").strip() for p in parts if p.strip()]
 
@@ -319,7 +320,7 @@ def build_grounded_description(
             continue
         if not (s.ok and s.source_tier <= 3 and not s.is_circular_mirror and len(s.passage) >= 80):
             continue
-        if re.search(r"\b(?:(?:ships?|vessels?|warships?|submarines?|steamers?|boats?)\s+(?:of\s+[^.]{0,40}\s+)?have been named|following ships|may refer to:)\b", s.passage[:260], re.I):
+        if re.search(r"\b(?:(?:ships?|vessels?|warships?|submarines?|steamers?|boats?)\s+(?:of\s+[^.]{0,40}\s+)?(?:have been named|have borne the name)|following ships|may refer to|oil painting|painting by|cruise line|was an? (?:american|british) author)\b", s.passage[:260], re.I):
             continue
         best_src = s
         break

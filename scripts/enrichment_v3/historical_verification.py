@@ -61,8 +61,12 @@ MONTH_MAP = {
 def parse_historical_date(raw: Any) -> Optional[dict[str, Any]]:
     """Parse ISO, month-year, natural English, or year-only dates with explicit precision."""
     s = str(raw or "").strip()
-    if not s or s.lower() in ("unknown", "n/a", "none", "null"):
+    if not s or s.lower() in ("unknown", "n/a", "none", "null", "-"):
         return None
+
+    # Preserve ancient/historical era strings (e.g. "Late 7th century BC", "1st century AD", "1940s")
+    if re.search(r"\b(?:bc|bce|ad|ce|century|dynasty|bronze age)\b|\b1[5-9]\d0s\b|\b20[0-2]0s\b", s, re.I):
+        return {"year": None, "month": None, "day": None, "precision": "era", "iso": s}
 
     # YYYY-MM-DD (validate real calendar date)
     m = re.search(r"\b(1[5-9]\d{2}|20[0-2]\d)-(\d{1,2})-(\d{1,2})\b", s)
@@ -127,25 +131,40 @@ def parse_casualty_count(raw: Any) -> Optional[int]:
         return None
 
 
-def extract_all_dates_from_passage(passage: str) -> list[dict[str, Any]]:
-    """Extract all historical dates from a passage, prioritizing sinking/incident dates over launch dates."""
+def extract_all_dates_from_passage(passage: str, *, strict_loss_only: bool = False) -> list[dict[str, Any]]:
+    """Extract historical dates from a passage, prioritizing sinking/loss dates over launch/career/discovery dates.
+
+    When strict_loss_only=True (used when recovering a missing/Unknown catalogue date), ONLY dates from
+    explicit loss/sinking sentences without discovery/build/launch/hijacking cues are returned.
+    """
     text = str(passage or "")
-    incident_cue = re.compile(
-        r"\b(sank|sunk|sinking|torpedoed|foundered|capsized|collided|struck|wrecked|lost|disaster|destroyed|scuttled|bombed)\b",
+    loss_cue = re.compile(
+        r"\b(sank|sunk|sinking|torpedoed|foundered|capsized|grounded|ran aground|wrecked|scuttled|bombed|mined|destroyed|lost at sea|collided and sank|went down|broke in two)\b",
         re.I,
     )
-    launch_cue = re.compile(r"\b(launched|laid down|built|completed|christened|commissioned)\b", re.I)
+    non_loss_cue = re.compile(
+        r"\b(launched|laid down|built in|completed|christened|commissioned|entered service|transferred to|discovered|found in|excavated|raised in|recovered in|salvaged|hijacked|seized|patrol|voyage)\b",
+        re.I,
+    )
 
     candidates: list[tuple[int, dict[str, Any]]] = []
     seen_iso: set[str] = set()
-    # Scan sentence by sentence so launch dates don't shadow sinking dates
     for sent in re.split(r"(?<=[.!?])\s+", text):
-        priority = 1
-        if incident_cue.search(sent):
+        has_loss = bool(loss_cue.search(sent))
+        has_non_loss = bool(non_loss_cue.search(sent))
+        if strict_loss_only:
+            if not has_loss or has_non_loss:
+                continue
             priority = 3
-        elif launch_cue.search(sent):
-            priority = 0
-        # Find all date matches within the sentence
+        else:
+            if has_loss and not has_non_loss:
+                priority = 3
+            elif has_loss:
+                priority = 2
+            elif has_non_loss:
+                priority = 0
+            else:
+                priority = 1
         for pat in (
             r"\b(1[5-9]\d{2}|20[0-2]\d)-(\d{1,2})-(\d{1,2})\b",
             r"\b\d{1,2}\s+[A-Za-z]+\s+(?:1[5-9]\d{2}|20[0-2]\d)\b",
@@ -154,10 +173,9 @@ def extract_all_dates_from_passage(passage: str) -> list[dict[str, Any]]:
         ):
             for m in re.finditer(pat, sent):
                 pd = parse_historical_date(m.group(0))
-                if pd and pd["iso"] not in seen_iso:
+                if pd and pd.get("year") is not None and pd["iso"] not in seen_iso:
                     seen_iso.add(pd["iso"])
                     candidates.append((priority, pd))
-        # Also extract same-sentence year-inherited day/month dates (e.g. "On 22 December 1963 she caught fire and on 29 December she sank")
         sent_years = re.findall(r"\b(1[5-9]\d{2}|20[0-2]\d)\b", sent)
         if sent_years:
             inh_year = int(sent_years[-1])
@@ -169,24 +187,47 @@ def extract_all_dates_from_passage(passage: str) -> list[dict[str, Any]]:
                     if iso not in seen_iso:
                         seen_iso.add(iso)
                         candidates.append((priority, {"year": inh_year, "month": mo, "day": da, "precision": "day", "iso": iso}))
-    if not candidates:
+    if not candidates and not strict_loss_only:
         fallback = parse_historical_date(text)
-        if fallback:
+        if fallback and fallback.get("year") is not None:
             return [fallback]
     candidates.sort(key=lambda pair: (pair[0], {"day": 3, "month": 2, "year": 1}.get(pair[1]["precision"], 0)), reverse=True)
     return [pd for _, pd in candidates]
 
 
-def extract_all_casualties_from_passage(passage: str) -> list[int]:
-    """Extract all documented casualty/death figures from retrieved passage text, excluding survivors."""
+def extract_all_casualties_from_passage(passage: str, *, target_year: Optional[int] = None) -> list[int]:
+    """Extract documented death tolls from retrieved passage text, excluding wounded, survivors, comparison ships, and dates."""
     text = str(passage or "")
-    # Mask survivor clauses so "only 64 survived" is never misread as 64 deaths
+    # Split into sentences and skip comparison-ship sentences (e.g. "worst since Admiral Nakhimov (423)")
+    kept_sents: list[str] = []
+    for sent in re.split(r"(?<=[.!?])\s+", text):
+        if re.search(r"\b(?:worst|deadliest|second only to|since the sinking of|compared to|surpassing)\b", sent, re.I):
+            continue
+        # If target_year is known and sentence explicitly names a DIFFERENT year (e.g. 1941 Pearl Harbor on 1947 tow), skip it
+        if target_year is not None:
+            s_years = [int(y) for y in re.findall(r"\b(1[5-9]\d{2}|20[0-2]\d)\b", sent)]
+            if s_years and all(abs(y - target_year) > 1 for y in s_years):
+                continue
+        kept_sents.append(sent)
+    filtered = " ".join(kept_sents)
+
+    # Mask survivor/rescued AND wounded/injured clauses so they are never misread as deaths
     masked = re.sub(
-        r"\b(?:only\s+)?\d[\d,]*\s+(?:people|passengers|crew|sailors|men|persons|souls)?\s*(?:survived|survivors|were rescued|rescued)\b",
+        r"\b(?:only\s+)?\d[\d,]*\s+(?:people|passengers|crew(?:\s+members)?|sailors|men|persons|souls|others|aboard)?\s*(?:were\s+)?(?:survived|survivors|saved|rescued|picked up|wounded|injured|hurt|hospitalized)\b",
         " ",
-        text,
+        filtered,
         flags=re.I,
     )
+    masked = re.sub(
+        r"\b(?:and\s+|with\s+)?(?:wounded|injured|survivors?|rescued|saved)\s*(?:[:of]+)?\s*\d[\d,]*\b",
+        " ",
+        masked,
+        flags=re.I,
+    )
+    # Mask calendar month-day phrases (e.g. "March 25" or "25 March") so day numbers aren't parsed as deaths
+    month_pat = "|".join(MONTH_MAP.keys())
+    masked = re.sub(rf"\b(?:(?:{month_pat})\s+\d{{1,2}}|\d{{1,2}}\s+(?:{month_pat}))\b", " ", masked, flags=re.I)
+
     patterns = (
         r"(?:killing|killed|lives lost|lost (?:their )?(?:lives|men|crew|passengers|souls|sailors|hands)|died|deaths|fatalities|perished|death toll(?:\s+of)?)[^.\n]{0,45}?\b(?:approximately|about|over|around|more than|estimated|nearly|at least|between|~)?\s*(\d{1,3}(?:,\d{3})+|\d{1,5})(?:\s*(?:to|and|[-–—])\s*(\d{1,3}(?:,\d{3})+|\d{1,5}))?\b",
         r"\b(?:approximately|about|over|around|more than|estimated|nearly|at least|between)?\s*(\d{1,3}(?:,\d{3})+|\d{1,5})(?:\s*(?:to|and|[-–—])\s*(\d{1,3}(?:,\d{3})+|\d{1,5}))?\s+(?:people|passengers|crew|sailors|men|lives|persons|souls)\s+(?:died|perished|were killed|lost their lives|drowned)",
@@ -200,7 +241,6 @@ def extract_all_casualties_from_passage(passage: str) -> list[int]:
                     continue
                 try:
                     val = int(grp.replace(",", ""))
-                    # Guard against calendar years (1800-2035) mis-parsed as casualties (e.g. "lost in 2013" -> 2013)
                     if 1800 <= val <= 2035 and "," not in grp:
                         span_start = max(0, m.start() - 12)
                         ctx = masked[span_start : m.end() + 18].lower()
@@ -227,6 +267,15 @@ def reconcile_dates(
 ) -> dict[str, Any]:
     """Reconcile catalogue date against external retrieved dates."""
     orig = parse_historical_date(orig_raw)
+    # Never overwrite a valid ancient/historical era (e.g. "Late 7th century BC", "1940s") with a modern discovery year!
+    if orig and orig.get("precision") == "era":
+        return {
+            "status": "PRESERVED",
+            "resolved_date": orig["iso"],
+            "contradiction": False,
+            "note": f"Preserved historical/ancient era '{orig['iso']}'.",
+            "source_url": None,
+        }
     if not ext_dates:
         return {
             "status": "PRESERVED" if orig else "UNRESOLVED",
@@ -553,23 +602,38 @@ def verify_historical_facts(
     ext_deaths: list[tuple[int, str]] = []
     passages: list[str] = []
 
+    orig_parsed = parse_historical_date(record.get("date"))
+    orig_missing = orig_parsed is None
+    target_year = orig_parsed.get("year") if orig_parsed else None
+
     for s in matched_sources:
         if not s.ok or s.source_tier > 3:
             continue
         passages.append(s.passage)
         sf = s.structured_facts or {}
-        for dk in ("sinking_date", "point_in_time", "date"):
-            if sf.get(dk):
-                pd = parse_historical_date(sf[dk])
-                if pd:
-                    ext_dates.append((pd, s.url))
-        # Parse all dates from passage text with sinking-context priority
-        for pd_text in extract_all_dates_from_passage(s.passage):
-            ext_dates.append((pd_text, s.url))
+        # Never treat OpenAlex academic paper publication_year as a shipwreck date
+        if s.source_type != "academic_institution":
+            for dk in ("sinking_date", "point_in_time", "date"):
+                if sf.get(dk):
+                    pd = parse_historical_date(sf[dk])
+                    if pd and pd.get("year") is not None:
+                        ext_dates.append((pd, s.url))
+            # When recovering a missing date, require strict_loss_only=True so build/launch/discovery dates are never chosen!
+            for pd_text in extract_all_dates_from_passage(s.passage, strict_loss_only=orig_missing):
+                ext_dates.append((pd_text, s.url))
 
         if isinstance(sf.get("deaths"), int):
-            ext_deaths.append((sf["deaths"], s.url))
-        for c_text in extract_all_casualties_from_passage(s.passage):
+            # Only trust Wikidata P1120 if no year clash with the target incident
+            wd_yr = None
+            for dk in ("sinking_date", "point_in_time"):
+                if sf.get(dk):
+                    p = parse_historical_date(sf[dk])
+                    if p and p.get("year"):
+                        wd_yr = p["year"]
+                        break
+            if target_year is None or wd_yr is None or abs(wd_yr - target_year) <= 1:
+                ext_deaths.append((sf["deaths"], s.url))
+        for c_text in extract_all_casualties_from_passage(s.passage, target_year=target_year):
             ext_deaths.append((c_text, s.url))
 
     # Guard against partial confirmed-bodies undercounts (e.g. "3 confirmed dead and 164 missing" or "39 crew missing")
