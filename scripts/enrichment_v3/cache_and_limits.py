@@ -49,14 +49,16 @@ class HostRateLimiter:
         self._last_ts: dict[str, float] = {}
 
     def wait(self, host: str) -> None:
-        interval = self.HOST_INTERVALS.get(host.lower(), self.default_interval)
+        key = host.lower()
+        interval = self.HOST_INTERVALS.get(key, self.default_interval)
         with self._lock:
             now = time.monotonic()
-            last = self._last_ts.get(host, 0.0)
-            wait_s = interval - (now - last)
-            if wait_s > 0:
-                time.sleep(wait_s)
-            self._last_ts[host] = time.monotonic()
+            next_allowed = self._last_ts.get(key, 0.0) + interval
+            slot = max(now, next_allowed)
+            self._last_ts[key] = slot
+            wait_s = slot - now
+        if wait_s > 0:
+            time.sleep(wait_s)
 
 
 class DiskCache:
@@ -146,6 +148,7 @@ class RunTelemetry:
     cache_hits: int = 0
     cache_misses: int = 0
     llm_calls: int = 0
+    llm_tokens: int = 0
     prompt_tokens: int = 0
     completion_tokens: int = 0
     monetary_cost_usd: float = 0.0

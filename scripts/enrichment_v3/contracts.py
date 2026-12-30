@@ -79,17 +79,33 @@ TIER3_DOMAINS = (
 CIRCULAR_MIRROR_DOMAINS = (
     "wikiwand.com", "alchetron.com", "dbpedia.org", "revolvy.com",
     "everything2.com", "academic.com", "wand.com", "wikimili.com",
-    "infogalactic.com", "handwiki.org", "kiddle.co", "dbpedia.org",
+    "infogalactic.com", "handwiki.org", "kiddle.co",
 )
 
 
+def canonicalize_source_url(url: str) -> str:
+    """Normalize equivalent URL forms (e.g., Wikidata entity URI -> https://www.wikidata.org/wiki/Q...)."""
+    s = str(url or "").strip()
+    m = re.match(r"^https?://(?:www\.)?wikidata\.org/(?:entity|wiki)/(Q\d+)/?$", s, flags=re.I)
+    if m:
+        return f"https://www.wikidata.org/wiki/{m.group(1).upper()}"
+    return s
+
+
+def _host_matches_domain(host: str, domain: str) -> bool:
+    return host == domain or host.endswith("." + domain)
+
+
 def classify_source_tier(url: str) -> tuple[int, str, bool]:
-    """Classify a source URL into (tier: 1..4, source_type: str, is_mirror: bool)."""
+    """Classify a source URL into (tier: 1..4, source_type: str, is_mirror: bool).
+
+    Uses strict right-anchored host/TLD matching to prevent domain spoofing.
+    """
     if not url or not isinstance(url, str):
         return (4, "invalid", False)
     try:
         parsed = urllib.parse.urlsplit(url.strip())
-        host = parsed.netloc.lower()
+        host = (parsed.hostname or "").lower()
         if host.startswith("www."):
             host = host[4:]
     except Exception:
@@ -99,23 +115,23 @@ def classify_source_tier(url: str) -> tuple[int, str, bool]:
         return (4, "invalid", False)
 
     for mirror in CIRCULAR_MIRROR_DOMAINS:
-        if host == mirror or host.endswith("." + mirror):
+        if _host_matches_domain(host, mirror):
             return (4, "circular_mirror", True)
 
-    if host.endswith(".gov") or host.endswith(".mil") or ".gov." in host:
+    if re.search(r"\.(?:gov|mil)(?:\.[a-z]{2})?$", host):
         return (1, "government_or_military_record", False)
     for d in TIER1_DOMAINS:
-        if host == d or host.endswith("." + d) or d in host:
+        if _host_matches_domain(host, d):
             return (1, "official_archive_or_museum", False)
 
-    if host.endswith(".edu") or host.endswith(".ac.uk") or ".edu." in host:
+    if re.search(r"\.(?:edu|ac)(?:\.[a-z]{2})?$", host):
         return (2, "academic_institution", False)
     for d in TIER2_DOMAINS:
-        if host == d or host.endswith("." + d) or d in host:
+        if _host_matches_domain(host, d):
             return (2, "maritime_history_database", False)
 
     for d in TIER3_DOMAINS:
-        if host == d or host.endswith("." + d):
+        if _host_matches_domain(host, d):
             stype = "wikidata" if "wikidata" in host else ("wikipedia" if "wikipedia" in host else "maritime_reference")
             return (3, stype, False)
 

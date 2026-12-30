@@ -16,9 +16,12 @@ Strict invariants:
 from __future__ import annotations
 
 import html
+import ipaddress
 import json
 import re
+import socket
 import ssl
+import threading
 import time
 import urllib.error
 import urllib.parse
@@ -27,7 +30,7 @@ from datetime import datetime, timezone
 from typing import Any, Optional
 
 from .cache_and_limits import DiskCache, HostRateLimiter
-from .contracts import RetrievedSource, classify_source_tier
+from .contracts import RetrievedSource, canonicalize_source_url, classify_source_tier
 
 USER_AGENT = "WreckshipIntelligence/3.0 (https://www.wreckship.me; $0 maritime archive research)"
 
@@ -46,6 +49,49 @@ def _ssl_context() -> ssl.SSLContext:
         return ssl.create_default_context(cafile=certifi.where())
     except ImportError:
         return ssl.create_default_context()
+
+
+def is_safe_public_url(url: str) -> tuple[bool, str]:
+    """Block SSRF targets: non-HTTP(S) schemes, localhost, loopback, RFC1918, link-local, metadata IPs."""
+    try:
+        parsed = urllib.parse.urlsplit(str(url or "").strip())
+    except Exception:
+        return False, "invalid_url"
+    if parsed.scheme not in ("http", "https"):
+        return False, f"disallowed_scheme:{parsed.scheme}"
+    host = (parsed.hostname or "").strip().lower()
+    if not host or host in ("localhost", "localhost.localdomain") or host.endswith(".local") or host.endswith(".internal"):
+        return False, f"blocked_host:{host}"
+    try:
+        ip_obj = ipaddress.ip_address(host)
+        if ip_obj.is_private or ip_obj.is_loopback or ip_obj.is_link_local or ip_obj.is_multicast or ip_obj.is_reserved or ip_obj.is_unspecified:
+            return False, f"blocked_ip:{ip_obj}"
+        return True, "ok"
+    except ValueError:
+        pass
+    try:
+        infos = socket.getaddrinfo(host, parsed.port or (443 if parsed.scheme == "https" else 80), type=socket.SOCK_STREAM)
+    except OSError:
+        return False, "dns_resolution_failed"
+    for _, _, _, _, sockaddr in infos:
+        ip_str = sockaddr[0]
+        try:
+            ip_obj = ipaddress.ip_address(ip_str)
+        except ValueError:
+            return False, f"invalid_resolved_ip:{ip_str}"
+        if ip_obj.is_private or ip_obj.is_loopback or ip_obj.is_link_local or ip_obj.is_multicast or ip_obj.is_reserved or ip_obj.is_unspecified:
+            return False, f"blocked_resolved_ip:{ip_obj}"
+    return True, "ok"
+
+
+class _SafeRedirectHandler(urllib.request.HTTPRedirectHandler):
+    """Re-validates every HTTP redirect target against SSRF rules before connecting."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        safe, reason = is_safe_public_url(newurl)
+        if not safe:
+            raise urllib.error.URLError(f"ssrf_redirect_blocked:{reason}")
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 
 def _strip_html(raw_html: str, max_chars: int = 2400) -> str:
@@ -85,7 +131,12 @@ class SourceRetrievalAgent:
         self.limiter = limiter or HostRateLimiter()
         self.offline = offline
         self.http_requests = 0
+        self._counter_lock = threading.Lock()
         self._ctx = _ssl_context()
+        self._opener = urllib.request.build_opener(
+            _SafeRedirectHandler(),
+            urllib.request.HTTPSHandler(context=self._ctx),
+        )
 
     def _http_get(
         self,
@@ -109,12 +160,24 @@ class SourceRetrievalAgent:
                 "retrieved_at": _utcnow_iso(),
             }
 
+        safe, reason = is_safe_public_url(url)
+        if not safe:
+            return {
+                "ok": False,
+                "url": url,
+                "status": None,
+                "data": None,
+                "error": f"ssrf_blocked:{reason}",
+                "retrieved_at": _utcnow_iso(),
+            }
+
         host = urllib.parse.urlsplit(url).netloc
         last_err = "unknown_error"
         last_status = None
         for attempt in range(1, retries + 1):
             self.limiter.wait(host)
-            self.http_requests += 1
+            with self._counter_lock:
+                self.http_requests += 1
             req = urllib.request.Request(
                 url,
                 headers={
@@ -123,7 +186,7 @@ class SourceRetrievalAgent:
                 },
             )
             try:
-                with urllib.request.urlopen(req, timeout=timeout_s, context=self._ctx) as resp:
+                with self._opener.open(req, timeout=timeout_s) as resp:
                     status = getattr(resp, "status", 200)
                     raw = resp.read(250_000).decode("utf-8", errors="replace")
                     data = json.loads(raw) if expect_json else raw
@@ -406,6 +469,7 @@ class SourceRetrievalAgent:
 
         out: list[RetrievedSource] = []
         for s in sources:
+            s.url = canonicalize_source_url(s.url)
             norm_url = s.url.rstrip("/").lower()
             if norm_url in seen_urls:
                 continue
