@@ -360,6 +360,22 @@ export async function onRequestGet({ params, env, request }) {
   const lookup = index.slugs[lookupSlug];
 
   if (!lookup) {
+    // Prefix-stripped 301 redirect (e.g. /wreck/mv-sinar-bangun/ -> 301 /wreck/sinar-bangun/)
+    const stripped = slug.replace(/^(?:rms|ss|hms|mv|ms|uss|ijn|sms|hmhs|hmas|hmcs|hmnzs|tsms|km|mt|htms|ins|rfa|usns|uscgc|fv|sv|ps|ts)-/, '');
+    if (stripped && stripped !== slug) {
+      const targetSlug = (index.aliases && index.aliases[stripped]) || (index.slugs[stripped] ? stripped : null);
+      if (targetSlug && index.slugs[targetSlug]) {
+        return new Response(null, {
+          status: 301,
+          headers: {
+            location: `${CANONICAL_BASE}/wreck/${targetSlug}/`,
+            'cache-control': 'public, max-age=86400',
+            'x-rendered-by': 'wreckship-function',
+            ...securityHeaders(),
+          },
+        });
+      }
+    }
     return notFoundResponse(request);
   }
 
