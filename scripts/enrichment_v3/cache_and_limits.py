@@ -155,7 +155,7 @@ class RunTelemetry:
     started_at: float = field(default_factory=time.monotonic)
 
     def snapshot(self) -> dict[str, Any]:
-        elapsed = round(max(0.001, time.monotonic() - self.started_at), 2)
+        elapsed = max(0.001, round(time.monotonic() - self.started_at, 3))
         d = asdict(self)
         d["elapsed_seconds"] = elapsed
         d["records_per_minute"] = round((self.records_total / elapsed) * 60.0, 2) if self.records_total else 0.0

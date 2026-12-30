@@ -52,7 +52,11 @@ def parse_incidents_js(path: Path) -> tuple[str, list[dict[str, Any]], str]:
         records = json.loads(body)
     except json.JSONDecodeError:
         json_body = re.sub(r'(?m)^(\s*)([A-Za-z_][A-Za-z0-9_]*):(\s)', r'\1"\2":\3', body)
-        records = json.loads(json_body)
+        try:
+            records = json.loads(json_body)
+        except json.JSONDecodeError:
+            json_body = re.sub(r'([{,]\s*)([A-Za-z_][A-Za-z0-9_]*)(\s*:)', r'\1"\2"\3', body)
+            records = json.loads(json_body)
     return prefix, records, suffix
 
 

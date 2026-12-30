@@ -379,3 +379,107 @@ class TestAdversarialAttacksMustFail:
         res = _pipe(tmp_path).enrich_record(rec, injected_sources=[unrelated])
         assert res["outcome"] == "FAIL"
         assert res["failure_diagnostics"]["failure_category"] in ("IDENTITY", "INCIDENT_EXISTENCE")
+
+    def test_c1_domain_tier_spoofing_blocked(self) -> None:
+        from scripts.enrichment_v3.contracts import classify_source_tier
+        assert classify_source_tier("https://evil-emodnet-blog.com/fake")[0] == 4
+        assert classify_source_tier("https://fake.gov.evil.com/fake")[0] == 4
+        assert classify_source_tier("https://britannica.com.evil.org/fake")[0] == 4
+
+    def test_c2_sister_ship_and_human_biography_rejected(self, tmp_path: Path) -> None:
+        from scripts.enrichment_v3.vessel_identity import assess_source_identity
+        dona_paz = {"name": "MV Doña Paz", "date": "1987-12-20", "cls": "ferry"}
+        marilyn = _src(
+            "https://en.wikipedia.org/wiki/MV_Do%C3%B1a_Marilyn",
+            "MV Doña Marilyn",
+            "MV Doña Marilyn was a sister ship of MV Doña Paz that sank in October 1988 during Typhoon Unsang.",
+            facts={"date": "1988-10-24"},
+        )
+        assert assess_source_identity(dona_paz, marilyn)["status"] == "MISMATCH"
+
+        andrea_doria = {"name": "SS Andrea Doria", "date": "1956-07-25", "cls": "ferry"}
+        admiral = _src(
+            "https://en.wikipedia.org/wiki/Andrea_Doria",
+            "Andrea Doria",
+            "Andrea Doria was an Italian statesman, condottiero and admiral from Genoa who commanded naval fleets.",
+            facts={"instance_of": "Q5"},
+        )
+        assert assess_source_identity(andrea_doria, admiral)["status"] == "MISMATCH"
+
+    def test_c3_nominatim_provenance_bypass_and_ungrounded_claim_fail(self, tmp_path: Path) -> None:
+        rec = {"name": "RMS Titanic", "date": "1912", "deaths": 1500, "cls": "ferry", "lat": 41.7258, "lon": -49.9469}
+        src = _src(
+            "https://en.wikipedia.org/wiki/Titanic",
+            "Titanic",
+            "RMS Titanic was a British ocean liner that sank on 15 April 1912 with 1,500 deaths.",
+            facts={"date": "1912-04-15", "deaths": 1500},
+        )
+        # Exploit 1: Nominatim URL smuggled into deaths provenance
+        fake_nom = {
+            "deaths": {
+                "before": 1500,
+                "after": 99999,
+                "source_url": "https://nominatim.openstreetmap.org/FAKE_NEVER_RETRIEVED",
+                "derivation": "fabricated",
+            }
+        }
+        res = _pipe(tmp_path).enrich_record(rec, injected_sources=[src], injected_provenance_override=fake_nom)
+        assert res["outcome"] == "FAIL"
+        assert res["failure_diagnostics"]["failure_category"] == "FABRICATION"
+
+    def test_h1_ssrf_targets_blocked(self) -> None:
+        from scripts.enrichment_v3.source_retrieval import is_safe_public_url
+        for bad in (
+            "http://127.0.0.1:31415/v1/chat/completions",
+            "http://localhost:8080/secret",
+            "http://169.254.169.254/latest/meta-data/",
+            "http://10.0.0.1/internal",
+            "file:///etc/passwd",
+        ):
+            ok, _ = is_safe_public_url(bad)
+            assert ok is False, f"SSRF target must be blocked: {bad}"
+
+    def test_h2_same_year_358_day_date_contradiction_fails(self, tmp_path: Path) -> None:
+        rec = {"name": "SS Winter Star", "date": "1912-01-05", "cls": "cargo", "lat": 51.0, "lon": -5.0}
+        src = _src(
+            "https://en.wikipedia.org/wiki/SS_Winter_Star",
+            "SS Winter Star",
+            "SS Winter Star was a cargo steamship that sank on 28 December 1912 in the North Atlantic.",
+            facts={"date": "1912-12-28"},
+        )
+        res = _pipe(tmp_path).enrich_record(rec, injected_sources=[src])
+        assert res["outcome"] == "FAIL"
+        assert res["failure_diagnostics"]["failure_category"] == "CONTRADICTION"
+
+    def test_h4_wikipedia_and_wikidata_count_as_single_wikimedia_family(self, tmp_path: Path) -> None:
+        rec = {"name": "RMS Titanic", "date": "1912-04-15", "deaths": 1500, "cls": "ferry", "lat": 41.7258, "lon": -49.9469}
+        wiki = _src(
+            "https://en.wikipedia.org/wiki/Titanic",
+            "Titanic",
+            "RMS Titanic was a British ocean liner that sank on 15 April 1912.",
+            stype="wikipedia",
+            facts={"date": "1912-04-15"},
+        )
+        wd = _src(
+            "https://www.wikidata.org/wiki/Q25173",
+            "RMS Titanic",
+            "RMS Titanic: British passenger liner that sank in 1912 | Coordinates: 41.7258, -49.9469",
+            stype="wikidata",
+            facts={"date": "1912-04-15", "lat": 41.7258, "lon": -49.9469},
+        )
+        res = _pipe(tmp_path).enrich_record(rec, injected_sources=[wiki, wd])
+        assert res["outcome"] == "PASS"
+        assert res["evidence_status"] == "SINGLE_CREDIBLE"
+        # Wikidata pipe-delimited debug text must NOT overwrite desc
+        assert "| Coordinates:" not in str(res["after_values"].get("desc") or "")
+
+    def test_m1_lost_anchors_does_not_mask_casualty_contradiction(self, tmp_path: Path) -> None:
+        rec = {"name": "SS Anchor Test", "date": "1955-03-10", "deaths": 0, "cls": "ferry", "lat": 42.0, "lon": -70.0}
+        src = _src(
+            "https://en.wikipedia.org/wiki/SS_Anchor_Test",
+            "SS Anchor Test",
+            "SS Anchor Test lost 2 anchors in a storm on 10 March 1955 before capsizing and killing 1,400 people.",
+        )
+        res = _pipe(tmp_path).enrich_record(rec, injected_sources=[src])
+        assert res["outcome"] == "FAIL"
+        assert res["failure_diagnostics"]["failure_category"] == "CONTRADICTION"

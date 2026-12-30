@@ -25,7 +25,7 @@ VESSEL_PREFIXES = (
 
 MARITIME_KEYWORDS = (
     "ship", "vessel", "shipwreck", "wreck", "sank", "sunk", "sinking", "sunk by",
-    "torpedoed", "foundered", "capsized", "grounded", "ran aground", "collision",
+    "torpedoed", "foundered", "capsized", "capsizing", "grounded", "ran aground", "collision",
     "maritime", "ocean liner", "steamship", "ferry", "submarine", "destroyer",
     "battleship", "cruiser", "freighter", "tanker", "schooner", "brig", "frigate",
     "corvette", "trawler", "passenger", "cargo", "naval", "nautical", "voyage",

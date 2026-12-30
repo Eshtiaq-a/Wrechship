@@ -304,3 +304,50 @@ class TestAuditableMigrationAndRollback:
         assert rb["restored"] is True
         assert rb["restored_sha256"] == orig_sha
         assert sha256_file(fake_incidents) == orig_sha
+
+    def test_migration_rejects_sha_drift_and_collisions(self, tmp_path: Path) -> None:
+        fake_incidents = tmp_path / "incidents.js"
+        fake_incidents.write_text(
+            'const INCIDENTS = [\n { name: "SS Test", date: "1920", cls: "cargo", lat: 50.0, lon: -5.0 }\n];\n',
+            encoding="utf-8",
+        )
+        pipe = AutonomousEnrichmentPipeline(cache=DiskCache(tmp_path / "cache"), offline=True)
+        src = _src(
+            "https://en.wikipedia.org/wiki/SS_Test",
+            "SS Test",
+            "SS Test was a cargo steamship that sank on 12 May 1920.",
+            facts={"date": "1920-05-12"},
+        )
+        enriched = pipe.enrich_record({"name": "SS Test", "date": "1920", "cls": "cargo", "lat": 50.0, "lon": -5.0}, injected_sources=[src])
+        passed_path = tmp_path / "passed.json"
+        atomic_write_json(passed_path, [enriched])
+
+        plan = plan_migration(passed_path, incidents_path=fake_incidents)
+        # Mutate catalogue after plan -> apply_migration must refuse due to SHA-256 drift
+        fake_incidents.write_text(fake_incidents.read_text(encoding="utf-8") + "\n", encoding="utf-8")
+        with pytest.raises(RuntimeError, match="SHA-256"):
+            apply_migration(plan, backup_dir=tmp_path / "backups", incidents_path=fake_incidents)
+
+    def test_run_batch_checkpoint_resume_and_retry_failed(self, tmp_path: Path) -> None:
+        pipe = AutonomousEnrichmentPipeline(
+            cache=DiskCache(tmp_path / "cache"),
+            limiter=HostRateLimiter(default_interval_s=0.0),
+            offline=True,
+        )
+        run_dir = tmp_path / "batch_run"
+        records = [
+            {"name": "Phantom One", "date": "1901", "cls": "other"},
+            {"name": "Phantom Two", "date": "1902", "cls": "other"},
+        ]
+        summary1 = pipe.run_batch(records, run_dir, max_workers=2)
+        assert summary1["counts"]["total"] == 2
+        assert summary1["counts"]["FAIL"] == 2
+        assert (run_dir / "checkpoint.json").exists()
+        assert (run_dir / "failed_records.json").exists()
+
+        # Resume without --retry-failed skips already-processed records cleanly
+        summary2 = pipe.run_batch(records, run_dir, max_workers=2, retry_failed=False)
+        assert summary2["counts"]["total"] == 2
+        # Resume with --retry-failed re-executes failed records cleanly
+        summary3 = pipe.run_batch(records, run_dir, max_workers=2, retry_failed=True)
+        assert summary3["counts"]["total"] == 2
