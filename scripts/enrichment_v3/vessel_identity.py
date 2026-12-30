@@ -205,12 +205,20 @@ def assess_source_identity(
     if any(q in DISQUALIFIED_WIKIDATA_P31 for q in p31_all):
         return {"match_score": 0.05, "status": "MISMATCH", "reasons": [f"disqualified_wikidata_p31:{p31_all}"]}
 
-    # Geo-consistency guard: reject sources > 1,000 km away from valid catalogue coordinates (eliminates Terra Nova Bay 10,388km, HMS Hood 1941 2,259km, Admiral Nakhimov battlecruiser 2,224km)
+    # Geo-consistency guard: reject sources > 1,000 km away UNLESS hemisphere sign-flip explains it (e.g. KM Zahro Express +6.05 vs -6.05)
     rec_lat, rec_lon = record.get("lat"), record.get("lon")
     src_lat, src_lon = source.structured_facts.get("lat"), source.structured_facts.get("lon")
+    geo_close = False
     if is_valid_coord(rec_lat, rec_lon) and is_valid_coord(src_lat, src_lon):
-        if haversine_km(float(rec_lat), float(rec_lon), float(src_lat), float(src_lon)) > 1000.0:
-            return {"match_score": 0.12, "status": "MISMATCH", "reasons": ["extreme_geo_offset_gt_1000km"]}
+        dist = haversine_km(float(rec_lat), float(rec_lon), float(src_lat), float(src_lon))
+        geo_close = dist <= 120.0
+        if dist > 1000.0:
+            flip_lat = haversine_km(float(rec_lat), float(rec_lon), -float(src_lat), float(src_lon))
+            flip_lon = haversine_km(float(rec_lat), float(rec_lon), float(src_lat), -float(src_lon))
+            if min(flip_lat, flip_lon) <= 100.0:
+                reasons.append("source_coord_hemisphere_sign_flip")
+            else:
+                return {"match_score": 0.12, "status": "MISMATCH", "reasons": ["extreme_geo_offset_gt_1000km"]}
 
     # Reject obvious vessel-type clash (e.g. passenger ferry record matched to a nuclear battlecruiser)
     rec_cls = str(record.get("cls") or "").lower()
@@ -227,31 +235,54 @@ def assess_source_identity(
     # 3. Vessel name / alias match — require distinctive vessel tokens in title (or lead-sentence rename/collision match)
     title_base = strip_vessel_prefix(source.title)
     title_tokens = [t for t in re.split(r"[\s-]+", title_base) if len(t) >= 2 and t not in GENERIC_NAME_STOPWORDS]
-    # Handle slash-separated dual-vessel collisions (e.g. "HMHS Melbourne / HMAS Voyager")
-    name_parts = [strip_vessel_prefix(p.strip()) for p in name.split("/") if p.strip()]
+    # Handle slash-separated collisions ("HMHS Melbourne / HMAS Voyager") AND parenthetical aliases ("Sanchi (MT Sanchi)", "Seawise Giant (Knock Nevis)", "HMS Hostile (H55)")
+    raw_candidates = [p.strip() for p in name.split("/") if p.strip()]
+    expanded_parts: list[str] = []
+    for p in (raw_candidates or [name]):
+        no_par = re.sub(r"\s*\([^)]*\)\s*", " ", p).strip()
+        if no_par:
+            expanded_parts.append(strip_vessel_prefix(no_par))
+        for m_par in re.finditer(r"\(([^)]+)\)", p):
+            inner = strip_vessel_prefix(m_par.group(1).strip())
+            if inner and not inner.isdigit() and not re.fullmatch(r"[a-z]{1,3}-?\d+", inner):
+                expanded_parts.append(inner)
+    name_parts = list(dict.fromkeys(p for p in expanded_parts if p))
+
     best_part_tokens = []
     for part in (name_parts or [base_name]):
-        # Keep submarine/U-boat designations (u-852, k-278, s-4, i-52) mandatory; only strip parenthetical hull codes like "(K-141)"
-        if re.search(r"\b(?:u|k|s|i)-\d+\b", part):
+        # Distinguish hull-only submarines ("u-852", "u-88", "i-2", "s-7") from named submarines with hull codes ("k-141 kursk")
+        hull_match = re.search(r"\b(?:u|k|s|i|ub|uc)-\d+\b", part)
+        non_hull_words = [
+            t for t in re.split(r"[\s-]+", re.sub(r"\b(?:u|k|s|i|ub|uc)-\d+\b", " ", part))
+            if len(t) >= 3 and not t.isdigit() and t not in GENERIC_NAME_STOPWORDS and t != "submarine"
+        ]
+        if hull_match and not non_hull_words:
+            # Hull-only submarine: exact hull designation MUST be in title (blocks U-852 -> U-864!)
             toks = [t for t in re.split(r"\s+", part) if len(t) >= 2 and t not in GENERIC_NAME_STOPWORDS]
+            best_part_tokens.append((part, toks, None))
+        elif hull_match and non_hull_words:
+            # Named submarine with hull code (e.g. "K-141 Kursk"): name in title + hull code in title or lead
+            best_part_tokens.append((part, non_hull_words, hull_match.group(0)))
         else:
-            part_no_hull = re.sub(r"\b[a-z]{1,2}-\d+\b", " ", part)
+            part_no_hull = re.sub(r"\b[a-z]{1,3}-\d+\b", " ", part)
             toks = [t for t in re.split(r"[\s-]+", part_no_hull) if len(t) >= 2 and t not in GENERIC_NAME_STOPWORDS]
-        if toks:
-            best_part_tokens.append((part, toks))
+            if toks:
+                best_part_tokens.append((part, toks, None))
     if not best_part_tokens:
-        best_part_tokens = [(base_name, [t for t in base_tokens if t not in GENERIC_NAME_STOPWORDS] or base_tokens)]
+        best_part_tokens = [(base_name, [t for t in base_tokens if t not in GENERIC_NAME_STOPWORDS] or base_tokens, None)]
 
-    lead_norm = normalize_text(source.passage[:320])
+    lead_norm = normalize_text(source.passage[:420])
+    lead_nospace = re.sub(r"[\s-]+", "", lead_norm)
+    is_event_title = bool(re.search(r"\b(?:oil spill|disaster|sinking|capsizing|explosion|collision|shipwreck)\b", title_norm))
+
     title_matched_part = False
-    for part_str, mtoks in best_part_tokens:
-        # Check if all distinctive tokens of this vessel part appear in title (or primary token in title & secondary in lead)
+    for part_str, mtoks, req_hull in best_part_tokens:
         missing_in_title = [t for t in mtoks if t not in title_tokens and t not in title_norm]
         if not missing_in_title:
-            title_matched_part = True
-            break
+            if req_hull is None or req_hull in title_norm or req_hull in lead_norm:
+                title_matched_part = True
+                break
         # Allow trailing numeric vessel registration code (e.g. "028" in "Lu Peng Yuan Yu 028") to appear in lead sentence
-        # NEVER treat submarine/U-boat numbers (e.g. u-852 vs u-864) as optional!
         non_num_missing = [t for t in missing_in_title if not t.isdigit()]
         num_missing = [t for t in missing_in_title if t.isdigit()]
         if (
@@ -264,6 +295,12 @@ def assess_source_identity(
         ):
             title_matched_part = True
             reasons.append("title_name_plus_lead_hull_number")
+            break
+        # Event-titled disaster article fallback (e.g. "2024 Manila Bay oil spill" -> "MT Terranova" in lead + geo_close)
+        part_nospace = re.sub(r"[\s-]+", "", part_str)
+        if is_event_title and len(part_nospace) >= 6 and part_nospace in lead_nospace and (geo_close or not is_valid_coord(rec_lat, rec_lon)):
+            title_matched_part = True
+            reasons.append("event_title_lead_vessel_match")
             break
         # Renamed vessel case (e.g. "USS Sailfish (SS-192), originally USS Squalus")
         if part_str and len(part_str) >= 5 and re.search(rf"\b(?:originally|formerly|also known as|ex-|renamed)\b[^.]*\b{re.escape(part_str)}\b", lead_norm):

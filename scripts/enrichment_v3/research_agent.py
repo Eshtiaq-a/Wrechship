@@ -236,12 +236,33 @@ class MaritimeResearchAgent:
         seen_wiki = {s.title.lower() for s in sources if s.source_type == "wikipedia"}
         seen_urls = {s.url.lower() for s in sources}
 
-        # Extra targeted Wikipedia & free web search queries (2-3 independent references)
+        # Step 11A: Deep-body Wikipedia expansion on already-fetched candidate titles whose intro lacked sinking date/year
+        for s in list(sources):
+            if s.source_type == "wikipedia" and s.ok and len(s.passage) < 4000:
+                deep_txt = self.retriever.fetch_wikipedia_deep(s.title)
+                if deep_txt and len(deep_txt) > len(s.passage):
+                    s.passage = deep_txt
+            # Also fetch 1-2 Tier 1-2 external citations from verified Wikipedia page for independent 2-publisher corroboration
+            if s.source_type == "wikipedia" and s.ok:
+                for ext_url in self.retriever.fetch_wikipedia_extlinks(s.title, limit=2):
+                    if ext_url.lower() not in seen_urls:
+                        seen_urls.add(ext_url.lower())
+                        sources.append(self.retriever.fetch_direct_url(ext_url))
+
+        # Step 11B: Naval-designation & disaster-event escalation queries
         extra_queries = [
             f'"{base}" shipwreck {year}'.strip(),
             f"{base} sinking disaster",
             f"{base} ship {year} sunk".strip(),
         ]
+        if re.fullmatch(r"u-\d+", base, re.I):
+            extra_queries.insert(0, f"German submarine {base.upper()}")
+        elif re.fullmatch(r"i-\d+", base, re.I):
+            extra_queries.insert(0, f"Japanese submarine {base.upper()}")
+        elif re.fullmatch(r"s-\d+", base, re.I):
+            extra_queries.insert(0, f"Soviet submarine {base.upper()}")
+        elif re.fullmatch(r"uc-\d+|ub-\d+", base, re.I):
+            extra_queries.insert(0, f"SM {base.upper()}")
         for q in extra_queries:
             if q in queries_run:
                 continue

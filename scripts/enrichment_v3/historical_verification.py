@@ -147,15 +147,19 @@ def extract_all_dates_from_passage(passage: str, *, strict_loss_only: bool = Fal
         re.I,
     )
     active_sink_other = re.compile(
-        r"\b(?:she|it)\s+(?:sank|torpedoed|destroyed|sunk)\s+(?:the\s+)?(?:hms|uss|ss|mv|sms|u-\d+|german|british|american|japanese|merchant|cargo|submarine)\b",
+        r"\b(?:(?:she|it)\s+(?:sank|torpedoed|destroyed|sunk)|helped\s+(?:to\s+)?sink|aircraft\s+(?:sank|helped\s+sink)|submarine\s+sank\s+the\s+oiler)\s+(?:the\s+)?(?:hms|uss|ss|mv|sms|u-\d+|german|british|american|japanese|italian|merchant|cargo|submarine|oiler|cruiser)?",
         re.I,
     )
 
     candidates: list[tuple[int, dict[str, Any]]] = []
     seen_iso: set[str] = set()
+    context_year: Optional[int] = None
     for sent in re.split(r"(?<=[.!?])\s+", text):
         has_loss = bool(loss_cue.search(sent)) and not bool(active_sink_other.search(sent))
         has_non_loss = bool(non_loss_cue.search(sent))
+        sent_years = re.findall(r"\b(1[5-9]\d{2}|20[0-2]\d)\b", sent)
+        if sent_years:
+            context_year = int(sent_years[-1])
         if strict_loss_only:
             if not has_loss or has_non_loss:
                 continue
@@ -166,9 +170,11 @@ def extract_all_dates_from_passage(passage: str, *, strict_loss_only: bool = Fal
             elif has_loss:
                 priority = 2
             elif has_non_loss:
-                priority = 0
+                # Never emit pure launch/build/commission dates as sinking contradictions!
+                continue
             else:
                 priority = 1
+        is_loss_flag = priority >= 2
         for pat in (
             r"\b(1[5-9]\d{2}|20[0-2]\d)-(\d{1,2})-(\d{1,2})\b",
             r"\b\d{1,2}\s+[A-Za-z]+\s+(?:1[5-9]\d{2}|20[0-2]\d)\b",
@@ -179,18 +185,34 @@ def extract_all_dates_from_passage(passage: str, *, strict_loss_only: bool = Fal
                 pd = parse_historical_date(m.group(0))
                 if pd and pd.get("year") is not None and pd["iso"] not in seen_iso:
                     seen_iso.add(pd["iso"])
+                    pd["is_loss"] = is_loss_flag
                     candidates.append((priority, pd))
-        sent_years = re.findall(r"\b(1[5-9]\d{2}|20[0-2]\d)\b", sent)
-        if sent_years:
-            inh_year = int(sent_years[-1])
-            for m in re.finditer(r"\b(\d{1,2})\s+([A-Za-z]+)\b(?!\s+(?:1[5-9]\d{2}|20[0-2]\d))", sent):
-                mo = MONTH_MAP.get(m.group(2).lower())
-                da = int(m.group(1))
-                if mo and 1 <= da <= 31:
-                    iso = f"{inh_year:04d}-{mo:02d}-{da:02d}"
-                    if iso not in seen_iso:
-                        seen_iso.add(iso)
-                        candidates.append((priority, {"year": inh_year, "month": mo, "day": da, "precision": "day", "iso": iso}))
+        # Cross-sentence year inheritance for yearless day+month ("On 5 April", "evening of 8 May") & anaphoric month ("that November")
+        inh_year = int(sent_years[-1]) if sent_years else context_year
+        if inh_year is not None:
+            for pat_dm in (
+                r"\b(\d{1,2})\s+([A-Za-z]+)\b(?!\s+(?:1[5-9]\d{2}|20[0-2]\d))",
+                r"\b([A-Za-z]+)\s+(\d{1,2})\b(?!,?\s+(?:1[5-9]\d{2}|20[0-2]\d))",
+            ):
+                for m in re.finditer(pat_dm, sent):
+                    g1, g2 = m.group(1), m.group(2)
+                    if g1.isdigit():
+                        da, mo = int(g1), MONTH_MAP.get(g2.lower())
+                    else:
+                        mo, da = MONTH_MAP.get(g1.lower()), int(g2)
+                    if mo and 1 <= da <= 31:
+                        iso = f"{inh_year:04d}-{mo:02d}-{da:02d}"
+                        if iso not in seen_iso:
+                            seen_iso.add(iso)
+                            candidates.append((priority, {"year": inh_year, "month": mo, "day": da, "precision": "day", "iso": iso, "is_loss": is_loss_flag}))
+            if is_loss_flag:
+                for m in re.finditer(r"\b(?:in|that|during|of)\s+(january|february|march|april|may|june|july|august|september|october|november|december)\b", sent, re.I):
+                    mo = MONTH_MAP.get(m.group(1).lower())
+                    if mo:
+                        iso = f"{inh_year:04d}-{mo:02d}"
+                        if iso not in seen_iso:
+                            seen_iso.add(iso)
+                            candidates.append((priority, {"year": inh_year, "month": mo, "day": None, "precision": "month", "iso": iso, "is_loss": True}))
     if not candidates and not strict_loss_only:
         fallback = parse_historical_date(text)
         if fallback and fallback.get("year") is not None:
@@ -239,6 +261,7 @@ def extract_all_casualties_from_passage(passage: str, *, target_year: Optional[i
     masked = re.sub(rf"\b(?:(?:{month_pat})\s+\d{{1,2}}|\d{{1,2}}\s+(?:{month_pat}))\b", " ", masked, flags=re.I)
 
     patterns = (
+        r"\b(?:approximately|about|over|around|more than|estimated|nearly|at least|between)?\s*(\d{1,3}(?:,\d{3})+|\d{1,5})(?:\s*(?:to|and|[-–—])\s*(\d{1,3}(?:,\d{3})+|\d{1,5}))?\s+(?:fatalities|deaths|dead|killed|perished|lives lost)\b",
         r"(?:killing|killed|lives lost|lost (?:their )?(?:lives|men|crew|passengers|souls|sailors|hands)|died|deaths|fatalities|perished|death toll(?:\s+of)?)[^.\n]{0,45}?\b(?:approximately|about|over|around|more than|estimated|nearly|at least|between|~)?\s*(\d{1,3}(?:,\d{3})+|\d{1,5})(?:\s*(?:to|and|[-–—])\s*(\d{1,3}(?:,\d{3})+|\d{1,5}))?\b",
         r"\b(?:approximately|about|over|around|more than|estimated|nearly|at least|between)?\s*(\d{1,3}(?:,\d{3})+|\d{1,5})(?:\s*(?:to|and|[-–—])\s*(\d{1,3}(?:,\d{3})+|\d{1,5}))?\s+(?:people|passengers|crew|sailors|men|lives|persons|souls)\s+(?:died|perished|were killed|lost their lives|drowned)",
     )
@@ -301,20 +324,23 @@ def reconcile_dates(
     if orig:
         same_year = [pair for pair in ext_dates if pair[0]["year"] == orig["year"]]
         if same_year:
-            def _same_year_key(pair: tuple[dict[str, Any], str]) -> tuple[int, int]:
+            def _same_year_key(pair: tuple[dict[str, Any], str]) -> tuple[int, int, int]:
                 ext = pair[0]
+                is_loss = 1 if ext.get("is_loss") else 0
                 pr = prec_rank.get(ext["precision"], 0)
                 if orig["precision"] == "day" and ext["precision"] == "day":
                     try:
                         d1 = date(orig["year"], orig["month"], orig["day"])
                         d2 = date(ext["year"], ext["month"], ext["day"])
-                        return (pr, -abs((d1 - d2).days))
+                        return (is_loss, pr, -abs((d1 - d2).days))
                     except ValueError:
                         pass
-                return (pr, 0)
+                if orig.get("month") is not None and ext.get("month") is not None:
+                    return (is_loss, pr, -abs(orig["month"] - ext["month"]))
+                return (is_loss, pr, 0)
             best_ext, best_url = max(same_year, key=_same_year_key)
         else:
-            best_ext, best_url = max(ext_dates, key=lambda pair: prec_rank.get(pair[0]["precision"], 0))
+            best_ext, best_url = max(ext_dates, key=lambda pair: (1 if pair[0].get("is_loss") else 0, prec_rank.get(pair[0]["precision"], 0)))
     else:
         best_ext, best_url = max(ext_dates, key=lambda pair: prec_rank.get(pair[0]["precision"], 0))
 
@@ -629,6 +655,8 @@ def verify_historical_facts(
                 if sf.get(dk):
                     pd = parse_historical_date(sf[dk])
                     if pd and pd.get("year") is not None:
+                        if dk == "sinking_date":
+                            pd["is_loss"] = True
                         ext_dates.append((pd, s.url))
             # When recovering a missing date, require strict_loss_only=True so build/launch/discovery dates are never chosen!
             for pd_text in extract_all_dates_from_passage(s.passage, strict_loss_only=orig_missing):

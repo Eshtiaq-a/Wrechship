@@ -312,13 +312,13 @@ class SourceRetrievalAgent:
                 for p in pages.values():
                     full_intro = str(p.get("extract") or "").strip()
                     if len(full_intro) > len(extract):
-                        extract = full_intro[:3200]
+                        extract = full_intro[:6000]
             # If the intro is still very short (<350 chars, e.g. MV Tricolor where sinking is in section 2), pull opening body text
             if len(extract) < 350:
                 bparams = urllib.parse.urlencode({
                     "action": "query",
                     "prop": "extracts",
-                    "exchars": "2400",
+                    "exchars": "3200",
                     "explaintext": "1",
                     "titles": title,
                     "format": "json",
@@ -330,7 +330,7 @@ class SourceRetrievalAgent:
                     for p in pages.values():
                         body_txt = str(p.get("extract") or "").strip()
                         if len(body_txt) > len(extract):
-                            extract = body_txt[:3200]
+                            extract = body_txt[:6000]
 
         return RetrievedSource(
             url=page_url,
@@ -340,10 +340,64 @@ class SourceRetrievalAgent:
             retrieved_at=env.get("retrieved_at", _utcnow_iso()),
             http_status=env.get("status", 200),
             ok=bool(extract),
-            passage=extract[:3200],
+            passage=extract[:6000],
             is_circular_mirror=is_mirror,
             structured_facts=structured,
         )
+
+    def fetch_wikipedia_deep(self, title: str) -> Optional[str]:
+        """Deep-retry escalation: fetch opening 8,000 chars of Wikipedia body text when intro omits sinking date."""
+        bparams = urllib.parse.urlencode({
+            "action": "query",
+            "prop": "extracts",
+            "exchars": "8000",
+            "explaintext": "1",
+            "titles": title,
+            "format": "json",
+            "utf8": "1",
+        })
+        body_env = self._http_get(f"{WIKIPEDIA_API}?{bparams}", expect_json=True)
+        if not body_env.get("ok") or not isinstance(body_env.get("data"), dict):
+            return None
+        for p in body_env["data"].get("query", {}).get("pages", {}).values():
+            txt = str(p.get("extract") or "").strip()
+            if txt:
+                return txt[:8000]
+        return None
+
+    def fetch_wikipedia_extlinks(self, title: str, limit: int = 2) -> list[str]:
+        """$0 Deep-retry escalation: pull Tier 1-2 non-Wikimedia external links cited on a verified Wikipedia page."""
+        if self.offline:
+            return []
+        params = urllib.parse.urlencode({
+            "action": "query",
+            "prop": "extlinks",
+            "ellimit": "40",
+            "titles": title,
+            "format": "json",
+            "utf8": "1",
+        })
+        env = self._http_get(f"{WIKIPEDIA_API}?{params}", expect_json=True)
+        if not env.get("ok") or not isinstance(env.get("data"), dict):
+            return []
+        urls: list[str] = []
+        seen: set[str] = set()
+        for p in env["data"].get("query", {}).get("pages", {}).values():
+            for link in p.get("extlinks", []):
+                href = str(link.get("url") or link.get("*") or "").strip()
+                if not href.startswith(("http://", "https://")):
+                    continue
+                if "wreckship.me" in href.lower() or "web.archive.org" in href.lower():
+                    continue
+                tier, stype, is_mirror = classify_source_tier(href)
+                if is_mirror or tier > 2 or stype in ("wikipedia", "wikidata"):
+                    continue
+                if href not in seen:
+                    seen.add(href)
+                    urls.append(href)
+                if len(urls) >= limit:
+                    return urls
+        return urls
 
     def search_openalex_maritime(self, vessel_name: str, year: str = "", limit: int = 2) -> list[RetrievedSource]:
         """$0 Tier 2 academic corroboration via OpenAlex free no-key JSON API."""
@@ -433,19 +487,43 @@ class SourceRetrievalAgent:
             facts["instance_of"] = p31_ids[0]
             facts["instance_of_all"] = p31_ids
 
-        def _time_val(prop: str) -> Optional[str]:
-            arr = claims.get(prop, [])
-            for item in arr:
-                dv = item.get("mainsnak", {}).get("datavalue", {}).get("value", {})
-                t = dv.get("time")
-                if isinstance(t, str):
-                    m = re.match(r"^[+-]?(\d{4})-(\d{2})-(\d{2})", t)
-                    if m:
-                        y, mo, da = m.group(1), m.group(2), m.group(3)
-                        return y if mo == "00" else (f"{y}-{mo}" if da == "00" else f"{y}-{mo}-{da}")
+        def _parse_wd_time(t: Any) -> Optional[str]:
+            if isinstance(t, str):
+                m = re.match(r"^[+-]?(\d{4})-(\d{2})-(\d{2})", t)
+                if m:
+                    y, mo, da = m.group(1), m.group(2), m.group(3)
+                    return y if mo == "00" else (f"{y}-{mo}" if da == "00" else f"{y}-{mo}-{da}")
             return None
 
-        for prop, key in (("P575", "sinking_date"), ("P585", "point_in_time"), ("P571", "launch_date")):
+        def _time_val(prop: str) -> Optional[str]:
+            for item in claims.get(prop, []):
+                dv = item.get("mainsnak", {}).get("datavalue", {}).get("value", {})
+                val = _parse_wd_time(dv.get("time") if isinstance(dv, dict) else None)
+                if val:
+                    return val
+            return None
+
+        # P793 (significant event -> shipwreck/sinking/scuttling) with qualifier P585 holds exact sinking dates!
+        loss_event_qids = {"Q906512", "Q21480300", "Q21188154", "Q20203299", "Q13406554"}
+        for item in claims.get("P793", []):
+            ev_id = item.get("mainsnak", {}).get("datavalue", {}).get("value", {}).get("id")
+            if ev_id in loss_event_qids:
+                for q_item in item.get("qualifiers", {}).get("P585", []):
+                    val = _parse_wd_time(q_item.get("datavalue", {}).get("value", {}).get("time"))
+                    if val:
+                        facts["sinking_date"] = val
+                        break
+            if facts.get("sinking_date"):
+                break
+
+        # P576 (dissolved/demolished/destroyed) is the standard Wikidata fallback for shipwrecks (Q852190)
+        if not facts.get("sinking_date") and "Q852190" in p31_ids:
+            p576_val = _time_val("P576")
+            if p576_val:
+                facts["sinking_date"] = p576_val
+
+        # P575 is "time of discovery or invention" (NOT sinking date!); P585 is point_in_time; P571 is launch_date
+        for prop, key in (("P585", "point_in_time"), ("P575", "discovery_date"), ("P571", "launch_date")):
             val = _time_val(prop)
             if val:
                 facts[key] = val
