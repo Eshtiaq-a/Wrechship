@@ -111,6 +111,9 @@ export function initNearMe() {
     }
     nearMeActive = false;
     btn.classList.remove('active');
+    if (typeof window.highlightNearMeMarkers === 'function') {
+      window.highlightNearMeMarkers(null);
+    }
   }
 
   function showNearMePanel(wrecks, locInfo, radiusLabel) {
@@ -195,9 +198,15 @@ export function initNearMe() {
     nearMeActive = true;
     btn.innerHTML = '<span class="sw" style="background:#2548f5"></span>Near Me';
 
-    // Smoothly fly the 3D globe toward the closest wreck in the user's region
-    if (results.length > 0 && typeof selectIncident === 'function') {
-      selectIncident(results[0], true);
+    // Highlight ALL nearby wrecks together on the 3D globe and fly to the user's region
+    // WITHOUT opening the right-side detail drawer!
+    if (results.length > 0) {
+      if (typeof window.highlightNearMeMarkers === 'function') {
+        window.highlightNearMeMarkers(new Set(results.map((w) => w.name)));
+      }
+      if (typeof window.flyToRegion === 'function') {
+        window.flyToRegion(locInfo.lat, locInfo.lon, 10.0);
+      }
     }
   }
 
