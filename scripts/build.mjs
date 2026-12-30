@@ -42,6 +42,12 @@ function copyDir(src, dest, excludeDirs = new Set()) {
 copyDir(path.join(ROOT, 'assets'), path.join(OUT_DIR, 'assets'));
 // Exclude internal pipeline/quality/cache artifacts from deployed dist/
 copyDir(path.join(ROOT, 'data'), path.join(OUT_DIR, 'data'), new Set(['quality', 'enrichments', 'incoming', 'research_cache', 'raw', 'processed']));
+// Mirror notable_histories.json inside dist/data/shards/ so Cloudflare Pages SSR + QA mock ASSETS both read it
+const notableHistoriesSrc = path.join(ROOT, 'data', 'notable_histories.json');
+if (fs.existsSync(notableHistoriesSrc)) {
+  fs.mkdirSync(path.join(OUT_DIR, 'data', 'shards'), { recursive: true });
+  fs.copyFileSync(notableHistoriesSrc, path.join(OUT_DIR, 'data', 'shards', 'notable_histories.json'));
+}
 copyDir(path.join(ROOT, 'photos'), path.join(OUT_DIR, 'photos'));
 copyDir(path.join(ROOT, 'globe', 'features'), path.join(OUT_DIR, 'globe', 'features'));
 
