@@ -180,9 +180,9 @@ def assess_source_identity(
         if disq in title_low or (disq == "disambiguation" and "may refer to:" in passage_low):
             return {"match_score": 0.05, "status": "MISMATCH", "reasons": [f"non_maritime_page:{disq}"]}
 
-    # Disqualify Wikipedia ship set-index disambiguation pages ("Three ships of the United States Navy have been named...")
+    # Disqualify Wikipedia ship/vessel/warship set-index disambiguation pages
     lead_260 = passage_low[:260]
-    if re.search(r"\b(?:ships?\s+(?:of\s+the\s+[^.]{0,40}\s+)?have been named|following ships|may refer to:|is a song\b|folk song|ballad by|is a bay of|ship class)\b", lead_260):
+    if re.search(r"\b(?:(?:ships?|vessels?|warships?|submarines?|steamers?|boats?)\s+(?:of\s+[^.]{0,40}\s+)?have been named|following ships|may refer to:|is a song\b|folk song|ballad by|is a bay of|ship class)\b", lead_260):
         return {"match_score": 0.06, "status": "MISMATCH", "reasons": ["set_index_or_non_vessel_lead"]}
 
     # Disqualify human biographies & disqualified Wikidata P31 classes

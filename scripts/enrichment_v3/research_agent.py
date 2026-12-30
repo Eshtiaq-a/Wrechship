@@ -319,7 +319,7 @@ def build_grounded_description(
             continue
         if not (s.ok and s.source_tier <= 3 and not s.is_circular_mirror and len(s.passage) >= 80):
             continue
-        if re.search(r"\b(?:ships?\s+(?:of\s+the\s+[^.]{0,40}\s+)?have been named|following ships|may refer to:)\b", s.passage[:260], re.I):
+        if re.search(r"\b(?:(?:ships?|vessels?|warships?|submarines?|steamers?|boats?)\s+(?:of\s+[^.]{0,40}\s+)?have been named|following ships|may refer to:)\b", s.passage[:260], re.I):
             continue
         best_src = s
         break

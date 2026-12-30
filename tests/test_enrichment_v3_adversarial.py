@@ -613,3 +613,16 @@ class TestAdversarialAttacksMustFail:
         desc, _ = build_grounded_description(kab, [kab_src])
         assert "==" not in desc
         assert "sank" in desc.lower()
+
+    def test_p1_year_not_parsed_as_deaths_and_vessel_warship_set_index_rejected(self) -> None:
+        from scripts.enrichment_v3.historical_verification import extract_all_casualties_from_passage
+        from scripts.enrichment_v3.vessel_identity import assess_source_identity
+
+        assert 2013 not in extract_all_casualties_from_passage("The schooner Beatrice was lost in 2013 during a gale.")
+        arashio = {"name": "Arashio", "date": "1943-03-03", "cls": "military"}
+        set_idx = _src(
+            "https://en.wikipedia.org/wiki/Japanese_destroyer_Arashio",
+            "Arashio",
+            "At least three warships of Japan have been named Arashio: Japanese destroyer Arashio (1937)...",
+        )
+        assert assess_source_identity(arashio, set_idx)["status"] == "MISMATCH"

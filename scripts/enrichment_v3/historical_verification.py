@@ -200,6 +200,12 @@ def extract_all_casualties_from_passage(passage: str) -> list[int]:
                     continue
                 try:
                     val = int(grp.replace(",", ""))
+                    # Guard against calendar years (1800-2035) mis-parsed as casualties (e.g. "lost in 2013" -> 2013)
+                    if 1800 <= val <= 2035 and "," not in grp:
+                        span_start = max(0, m.start() - 12)
+                        ctx = masked[span_start : m.end() + 18].lower()
+                        if re.search(rf"\b(?:in|on|since|by|from|around|circa|year)\s+{val}\b", ctx):
+                            continue
                     if 0 <= val <= 20000 and val not in seen:
                         seen.add(val)
                         found.append(val)
