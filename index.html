@@ -272,6 +272,40 @@ header.nav .nav__actions .btn--primary:hover {
   transform: translateY(-1px);
   box-shadow: 0 6px 20px rgba(37, 72, 245, 0.42);
 }
+
+/* Scroll-scrubbed kinetic headline ("One platform for maritime disaster data.") */
+.scroll-headline {
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+}
+.scroll-headline .sw-word {
+  display: inline-block;
+  margin-right: 0.24em;
+  opacity: var(--sw-o, 0.16);
+  transform: translate3d(0, var(--sw-y, 18px), 0);
+  filter: blur(var(--sw-b, 2px));
+  color: var(--p-ink);
+  will-change: opacity, transform, filter;
+  transition: opacity 140ms linear, transform 180ms cubic-bezier(0.22, 1, 0.36, 1), filter 160ms linear;
+}
+.scroll-headline .sw-word.is-accent {
+  color: color-mix(in oklab, var(--p-ink) calc(100% - var(--sw-a, 0%) * 1), var(--p-accent));
+}
+@media (prefers-reduced-motion: reduce) {
+  .scroll-headline .sw-word {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}
+
+/* Align all 4 footer columns on a single crisp horizontal baseline */
+.footer .closing__links > .grid {
+  align-items: start;
+}
+.footer .closing__links .footer__col h4 {
+  margin-top: 0;
+}
 </style>
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script src="/assets/assets/backgrounds/backgrounds.js"></script>
@@ -297,11 +331,6 @@ header.nav .nav__actions .btn--primary:hover {
               <a href="/globe/">Globe<span>Interactive 3D map of all wrecks</span></a>
               <a href="/wrecks/">Notable Wrecks<span>Curated directory of major disasters</span></a>
               <a href="/explore/">Collections<span>Wartime themes &amp; vessel categories</span></a>
-            </div>
-            <div class="menu-col span-3">
-              <p class="t-label">Developers</p>
-              <a href="#product">API<span>REST, sub-100ms, GeoJSON</span></a>
-              <a href="#product">Exports<span>JSON, CSV, KML, GPX</span></a>
             </div>
             <a class="menu-card span-3 start-10" href="/about/">
               <div class="panel"><img class="frame__img" src="/assets/photos/maritime-researcher.jpg" alt="Researcher analyzing wreck data on screen" loading="lazy"></div>
@@ -349,11 +378,11 @@ header.nav .nav__actions .btn--primary:hover {
   </section>
 
   <!-- PRODUCT SECTION -->
-  <section class="section g2 bg-topglow reveal-on-scroll" id="product" aria-labelledby="product-h">
+  <section class="section g2 bg-topglow" id="product" aria-labelledby="product-h">
     <div class="wrap">
       <div class="group">
         <div class="section-head">
-          <h2 id="product-h">Product. <span class="muted">One platform for maritime disaster data.</span></h2>
+          <h2 id="product-h" class="scroll-headline" data-scroll-words>One platform for maritime disaster data.</h2>
         </div>
         <div class="grid">
           <!-- Card 1: Search & Explore -->
@@ -562,8 +591,8 @@ header.nav .nav__actions .btn--primary:hover {
     </div>
     <div class="closing__links">
       <div class="grid">
-        <div class="span-6 stack-5"><a class="footer__mark" href="/"><span class="mark" data-mark="initial" aria-hidden="true"></span>Wreckship</a></div>
-        <div class="span-3 start-7 footer__col"><h4>Product</h4><ul><li><a href="/globe/">Globe</a></li><li><a href="#product">Search</a></li><li><a href="#product">API</a></li><li><a href="#product">Exports</a></li></ul></div>
+        <div class="span-3 stack-5"><a class="footer__mark" href="/"><span class="mark" data-mark="initial" aria-hidden="true"></span>Wreckship</a></div>
+        <div class="span-3 footer__col"><h4>Product</h4><ul><li><a href="/globe/">Globe</a></li><li><a href="#product">Search</a></li><li><a href="/wrecks/">Notable wrecks</a></li><li><a href="/explore/">Collections</a></li></ul></div>
         <div class="span-3 footer__col"><h4>Data</h4><ul><li><a href="/wrecks/">All wrecks</a></li><li><a href="/year/1912/">By year</a></li><li><a href="/category/military/">By category</a></li><li><a href="/attribution/">Sources</a></li><li><a href="/contribute/">Contribute</a></li></ul></div>
         <div class="span-3 footer__col"><h4>Company</h4><ul><li><a href="/about/">About</a></li><li><a href="/newsletter/">Newsletter</a></li><li><a href="/compare/">Compare</a></li><li><a href="/contact/">Contact</a></li><li><a href="https://github.com/Eshtiaq-a/Wrechship">GitHub</a></li></ul></div>
       </div>
@@ -629,6 +658,65 @@ header.nav .nav__actions .btn--primary:hover {
     window.addEventListener('scroll', function () {
       if (!rafId) currentY = targetY = window.scrollY;
     }, { passive: true });
+  }
+
+  // Scroll-scrubbed word-by-word illumination for "One platform for maritime disaster data."
+  const scrollHeadlines = document.querySelectorAll('[data-scroll-words]');
+  const headlineEntries = [];
+  scrollHeadlines.forEach(h => {
+    const raw = (h.textContent || '').trim();
+    if (!raw) return;
+    h.setAttribute('aria-label', raw);
+    const words = raw.split(/\s+/);
+    h.textContent = '';
+    const spans = words.map((word, i) => {
+      const span = document.createElement('span');
+      span.className = 'sw-word' + (i >= words.length - 3 ? ' is-accent' : '');
+      span.setAttribute('aria-hidden', 'true');
+      span.textContent = word;
+      h.appendChild(span);
+      return span;
+    });
+    headlineEntries.push({ el: h, spans });
+  });
+
+  function updateScrollHeadlines() {
+    const vh = window.innerHeight || 900;
+    for (const item of headlineEntries) {
+      const rect = item.el.getBoundingClientRect();
+      // Progress 0 when heading enters bottom 92% of viewport, 1 when it reaches upper 34%
+      const rawP = (vh * 0.92 - rect.top) / (vh * 0.58);
+      const progress = Math.max(0, Math.min(1, rawP));
+      const count = item.spans.length;
+      for (let i = 0; i < count; i++) {
+        const start = (i / count) * 0.72;
+        const end = start + 0.34;
+        const local = Math.max(0, Math.min(1, (progress - start) / (end - start)));
+        // Smooth ease-out curve per word
+        const eased = 1 - Math.pow(1 - local, 3);
+        const s = item.spans[i];
+        s.style.setProperty('--sw-o', (0.16 + 0.84 * eased).toFixed(3));
+        s.style.setProperty('--sw-y', ((1 - eased) * 18).toFixed(2) + 'px');
+        s.style.setProperty('--sw-b', ((1 - eased) * 2.2).toFixed(2) + 'px');
+        if (i >= count - 3) {
+          s.style.setProperty('--sw-a', (eased * 100).toFixed(1) + '%');
+        }
+      }
+    }
+  }
+
+  if (headlineEntries.length) {
+    let headRaf = 0;
+    const scheduleHeadlines = () => {
+      if (headRaf) return;
+      headRaf = requestAnimationFrame(() => {
+        headRaf = 0;
+        updateScrollHeadlines();
+      });
+    };
+    updateScrollHeadlines();
+    window.addEventListener('scroll', scheduleHeadlines, { passive: true });
+    window.addEventListener('resize', scheduleHeadlines, { passive: true });
   }
 
   // Scroll-triggered reveals with 60ms stagger using ease-out-expo curve
