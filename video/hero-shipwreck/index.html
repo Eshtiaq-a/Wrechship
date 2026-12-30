@@ -352,11 +352,11 @@
               vec3 tangent = vec3(1.0, 0.0, 0.0);
               vec3 binormal = vec3(0.0, 0.0, 1.0);
 
-              // Subtle, natural open-water swells (smooth, realistic marine elevation)
-              addGerstner(pos.xz, normalize(vec2( 0.84,  0.54)), 0.068, 46.0, 1.0, disp, tangent, binormal);
-              addGerstner(pos.xz, normalize(vec2(-0.46,  0.89)), 0.055, 31.0, 1.0, disp, tangent, binormal);
-              addGerstner(pos.xz, normalize(vec2( 0.31, -0.95)), 0.042, 20.0, 2.0, disp, tangent, binormal);
-              addGerstner(pos.xz, normalize(vec2(-0.91, -0.41)), 0.030, 13.0, 2.0, disp, tangent, binormal);
+              // Dramatic North Atlantic shipwreck swells (larger rolling waves with realistic crests)
+              addGerstner(pos.xz, normalize(vec2( 0.84,  0.54)), 0.138, 42.0, 1.0, disp, tangent, binormal);
+              addGerstner(pos.xz, normalize(vec2(-0.46,  0.89)), 0.108, 28.0, 1.0, disp, tangent, binormal);
+              addGerstner(pos.xz, normalize(vec2( 0.31, -0.95)), 0.082, 18.5, 2.0, disp, tangent, binormal);
+              addGerstner(pos.xz, normalize(vec2(-0.91, -0.41)), 0.058, 12.0, 2.0, disp, tangent, binormal);
 
               float dist = length(pos.xz);
               float distFade = 1.0 - smoothstep(130.0, 440.0, dist);
@@ -531,7 +531,10 @@
               float sternChurn = exp(-abs(local.y) * 0.45) * smoothstep(19.0, 24.5, local.x) * exp(-max(local.x - 22.5, 0.0) * 0.022);
               float wakeFoam = (wakeEdge * 0.68 + sternChurn * 0.88) * smoothstep(0.28, 0.72, foamLace + 0.14);
 
-              float totalFoam = clamp(hullCollar * 0.88 + bowWave * 0.94 + wakeFoam, 0.0, 0.94);
+              // Natural breaking whitecaps on larger wave crests
+              float whitecap = smoothstep(0.42, 0.88, vWaveH + hC * 0.45) * smoothstep(0.46, 0.78, foamLace) * 0.52;
+
+              float totalFoam = clamp(hullCollar * 0.88 + bowWave * 0.94 + wakeFoam + whitecap, 0.0, 0.95);
               vec3 foamColor = mix(vec3(0.68, 0.73, 0.76), vec3(0.98, 0.92, 0.82), max(dot(N, L), 0.0) * 0.65 + 0.30);
               col = mix(col, foamColor, totalFoam);
 
@@ -611,6 +614,91 @@
         scene.add(createDistantHeadland(-155, -245, 220, 125, 48, 11.3));
         scene.add(createDistantHeadland(170, -265, 240, 135, 42, 27.9));
         scene.add(createDistantHeadland(-10, -350, 270, 115, 30, 43.1));
+
+        // =====================================================================
+        // DISTANT NORTH ATLANTIC ICEBERGS (Sculpted Jagged Crags & Natural Ice)
+        // =====================================================================
+        function createIceberg(xPos, zPos, scaleX, scaleY, scaleZ, seed) {
+          const geo = new THREE.IcosahedronGeometry(1.0, 5);
+          const pos = geo.attributes.position;
+          for (let i = 0; i < pos.count; i++) {
+            let vx = pos.getX(i);
+            let vy = pos.getY(i);
+            let vz = pos.getZ(i);
+            // Wide stable base below waterline, sharp jagged glacial peaks above
+            const r2 = Math.sqrt(vx * vx + vz * vz);
+            const crag1 = ridgedFbm(vx * 2.2 + seed, vz * 2.2 + seed * 1.4, 5);
+            const crag2 = ridgedFbm(vx * 5.0 - seed * 0.6, vy * 3.5 + vz * 4.8, 3);
+            if (vy < 0.0) {
+              vy = vy * 0.38;
+            } else {
+              // Steep jagged glacier ridges & asymmetric pinnacle spires
+              const peakMask = Math.pow(Math.max(0, 1.0 - r2 * 0.72), 1.35);
+              vy = vy * (0.28 + crag1 * 0.92) * (0.55 + peakMask * 0.95) + crag2 * 0.14 * vy;
+            }
+            const radial = 0.68 + crag1 * 0.38 + crag2 * 0.14;
+            pos.setXYZ(i, vx * scaleX * radial, vy * scaleY, vz * scaleZ * radial);
+          }
+          geo.computeVertexNormals();
+
+          const mat = new THREE.ShaderMaterial({
+            uniforms: { uSunDir: { value: SUN_DIR.clone() } },
+            vertexShader: `
+              varying vec3 vWorldPos;
+              varying vec3 vNormal;
+              void main() {
+                vNormal = normalize(mat3(modelMatrix) * normal);
+                vec4 wp = modelMatrix * vec4(position, 1.0);
+                vWorldPos = wp.xyz;
+                gl_Position = projectionMatrix * viewMatrix * wp;
+              }
+            `,
+            fragmentShader: `
+              uniform vec3 uSunDir;
+              varying vec3 vWorldPos;
+              varying vec3 vNormal;
+              void main() {
+                vec3 N = normalize(vNormal);
+                vec3 L = normalize(uSunDir);
+                vec3 V = normalize(cameraPosition - vWorldPos);
+                float ndl = max(dot(N, L), 0.0);
+
+                // Photorealistic twilight North Atlantic glacier ice (NO cartoon cyan!)
+                vec3 shadowIce = vec3(0.20, 0.27, 0.34);
+                vec3 midIce    = vec3(0.46, 0.53, 0.58);
+                vec3 sunlitSnow = vec3(0.95, 0.87, 0.76);
+
+                float lightMix = smoothstep(0.02, 0.82, ndl * 0.92 + max(N.y, 0.0) * 0.28);
+                vec3 col = mix(shadowIce, midIce, smoothstep(0.0, 0.45, lightMix));
+                col = mix(col, sunlitSnow, smoothstep(0.35, 0.95, lightMix));
+
+                // Subtle deep-glacial blue tint only right along the wet waterline
+                float wetBase = exp(-max(vWorldPos.y, 0.0) * 0.38);
+                col = mix(col, vec3(0.22, 0.36, 0.44), wetBase * 0.45);
+
+                // Crisp atmospheric aerial-perspective haze blending into the golden-hour mist
+                float dist = length(cameraPosition - vWorldPos);
+                float fogAmt = 1.0 - exp(-pow(dist * 0.0034, 1.48));
+                vec3 viewDir = normalize(vWorldPos - cameraPosition);
+                float viewSun = max(dot(viewDir, L), 0.0);
+                vec3 fogCol = mix(vec3(0.32, 0.38, 0.43), vec3(0.90, 0.71, 0.46), pow(viewSun, 1.7) * 0.82);
+                col = mix(col, fogCol, clamp(fogAmt, 0.0, 0.88));
+                gl_FragColor = vec4(col, 1.0);
+              }
+            `,
+          });
+
+          const mesh = new THREE.Mesh(geo, mat);
+          mesh.position.set(xPos, -0.45, zPos);
+          mesh.rotation.y = seed * 0.7;
+          return mesh;
+        }
+
+        // 3 natural distant North Atlantic icebergs (scaled & placed at authentic horizon distance)
+        const iceberg1 = createIceberg(-72, -130, 14.5, 11.0, 11.0, 4.2);
+        const iceberg2 = createIceberg(68, -148, 16.0, 10.5, 12.0, 13.7);
+        const iceberg3 = createIceberg(-125, -185, 20.0, 13.5, 14.0, 29.4);
+        scene.add(iceberg1, iceberg2, iceberg3);
 
         // =====================================================================
         // HIGH-RESOLUTION PBR TEXTURES WITH BAKED AMBIENT OCCLUSION
@@ -1508,12 +1596,17 @@
           skyMat.uniforms.uPhase.value = phase;
           oceanMat.uniforms.uPhase.value = phase;
 
-          const heave = Math.sin(phase) * 0.20 + Math.cos(phase * 2.0 + 0.5) * 0.07;
-          const pitch = -0.022 + Math.sin(phase - 0.6) * 0.012;
-          const roll = 0.058 + Math.cos(phase + 0.4) * 0.015;
+          const heave = Math.sin(phase) * 0.42 + Math.cos(phase * 2.0 + 0.5) * 0.14;
+          const pitch = -0.026 + Math.sin(phase - 0.6) * 0.024;
+          const roll = 0.062 + Math.cos(phase + 0.4) * 0.028;
 
-          shipGroup.position.set(SHIP_CENTER.x, -0.32 + heave, SHIP_CENTER.z);
+          shipGroup.position.set(SHIP_CENTER.x, -0.28 + heave, SHIP_CENTER.z);
           shipGroup.rotation.set(roll, SHIP_YAW, pitch);
+
+          // Gentle buoyancy bobbing on the distant icebergs
+          iceberg1.position.y = -0.4 + Math.sin(phase + 0.8) * 0.24;
+          iceberg2.position.y = -0.4 + Math.cos(phase + 1.9) * 0.20;
+          iceberg3.position.y = -0.4 + Math.sin(phase + 3.1) * 0.18;
 
           for (let i = 0; i < smokePuffs.length; i++) {
             const p = smokePuffs[i];
