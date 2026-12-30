@@ -20,7 +20,8 @@ from .contracts import RetrievedSource
 VESSEL_PREFIXES = (
     "rms", "ss", "hms", "mv", "ms", "uss", "ijn", "sms", "hmhs", "hmas",
     "hmcs", "hmnzs", "rfa", "usns", "uscgc", "sv", "fv", "mt", "rv", "tv",
-    "ps", "ts", "tts", "tss", "m/v", "s/s", "m/s", "h.m.s.", "r.m.s.", "u.s.s.",
+    "ps", "ts", "tts", "tss", "tsms", "km", "st", "m/v", "s/s", "m/s",
+    "h.m.s.", "r.m.s.", "u.s.s.",
 )
 
 MARITIME_KEYWORDS = (
@@ -48,6 +49,8 @@ GENERIC_NAME_STOPWORDS = frozenset({
 def normalize_text(raw: str) -> str:
     s = unicodedata.normalize("NFKD", str(raw or ""))
     s = "".join(ch for ch in s if not unicodedata.combining(ch))
+    # Strip apostrophes without breaking words (e.g. "Jun'yō Maru" -> "junyo maru")
+    s = s.replace("'", "").replace("\u2019", "").replace("\u2018", "")
     return re.sub(r"[^a-z0-9\s-]", " ", s.lower()).strip()
 
 
@@ -169,28 +172,51 @@ def assess_source_identity(
 
     score = 0.25  # maritime context baseline
 
-    # 3. Vessel name / alias match — require distinctive vessel tokens in title (prevents sister-ship contamination like Doña Marilyn -> Doña Paz)
+    # 3. Vessel name / alias match — require distinctive vessel tokens in title (or lead-sentence rename/collision match)
     title_base = strip_vessel_prefix(source.title)
-    title_tokens = [t for t in title_base.split() if len(t) >= 2 and t not in GENERIC_NAME_STOPWORDS]
-    distinctive_tokens = [t for t in base_tokens if t not in GENERIC_NAME_STOPWORDS]
-    match_tokens = distinctive_tokens if distinctive_tokens else base_tokens
+    title_tokens = [t for t in re.split(r"[\s-]+", title_base) if len(t) >= 2 and t not in GENERIC_NAME_STOPWORDS]
+    # Handle slash-separated dual-vessel collisions (e.g. "HMHS Melbourne / HMAS Voyager")
+    name_parts = [strip_vessel_prefix(p.strip()) for p in name.split("/") if p.strip()]
+    best_part_tokens = []
+    for part in (name_parts or [base_name]):
+        # Strip parenthetical hull codes like "(K-141)" when checking title tokens
+        part_no_hull = re.sub(r"\b[a-z]{1,2}-\d+\b", " ", part)
+        toks = [t for t in re.split(r"[\s-]+", part_no_hull) if len(t) >= 2 and t not in GENERIC_NAME_STOPWORDS]
+        if toks:
+            best_part_tokens.append((part, toks))
+    if not best_part_tokens:
+        best_part_tokens = [(base_name, [t for t in base_tokens if t not in GENERIC_NAME_STOPWORDS] or base_tokens)]
 
-    # Reject a differently named vessel (e.g. title "dona marilyn" vs target "dona paz")
-    if match_tokens and title_tokens:
-        title_missing = [t for t in match_tokens if t not in title_tokens and t not in title_norm]
-        if title_missing:
-            return {"match_score": 0.18, "status": "MISMATCH", "reasons": [f"different_vessel_title:missing={title_missing}"]}
+    lead_norm = normalize_text(source.passage[:320])
+    title_matched_part = False
+    for part_str, mtoks in best_part_tokens:
+        # Check if all distinctive tokens of this vessel part appear in title (or primary token in title & secondary in lead)
+        missing_in_title = [t for t in mtoks if t not in title_tokens and t not in title_norm]
+        if not missing_in_title:
+            title_matched_part = True
+            break
+        # Allow trailing numeric vessel registration code (e.g. "028" in "Lu Peng Yuan Yu 028") to appear in lead sentence
+        non_num_missing = [t for t in missing_in_title if not t.isdigit()]
+        num_missing = [t for t in missing_in_title if t.isdigit()]
+        if not non_num_missing and num_missing and len(mtoks) >= 3 and all(n in lead_norm for n in num_missing):
+            title_matched_part = True
+            reasons.append("title_name_plus_lead_hull_number")
+            break
+        # Renamed vessel case (e.g. "USS Sailfish (SS-192), originally USS Squalus")
+        if part_str and len(part_str) >= 5 and re.search(rf"\b(?:originally|formerly|also known as|ex-|renamed)\b[^.]*\b{re.escape(part_str)}\b", lead_norm):
+            title_matched_part = True
+            reasons.append("lead_renamed_vessel_match")
+            break
+
+    if not title_matched_part:
+        return {"match_score": 0.18, "status": "MISMATCH", "reasons": [f"different_vessel_title:{title_base}"]}
 
     if base_name and (base_name == title_base or base_name in title_norm):
         score += 0.42
         reasons.append("title_name_match")
-    elif match_tokens:
-        title_hit_ratio = sum(1 for t in match_tokens if re.search(rf"\b{re.escape(t)}\b", title_norm)) / len(match_tokens)
-        if title_hit_ratio >= 0.85:
-            score += 0.40
-            reasons.append("title_tokens_match")
-        else:
-            return {"match_score": 0.15, "status": "MISMATCH", "reasons": ["vessel_name_absent_from_title"]}
+    else:
+        score += 0.40
+        reasons.append("title_tokens_match")
 
     # 4. Incident year compatibility (distinguishes different vessels with same name or different incidents!)
     rec_date_str = str(record.get("date") or "")
@@ -208,20 +234,13 @@ def assess_source_identity(
         elif min_diff <= 1 and not rec_has_exact_date:
             score += 0.18
             reasons.append(f"adjacent_year_match:{target_y}")
-        elif min_diff <= 1:
-            # Exact-date record with a different year is weak (only plausible across Dec 31 / Jan 1)
-            if "-12-31" in rec_date_str or "-01-01" in rec_date_str:
-                score += 0.12
-                reasons.append(f"year_boundary_match:{target_y}")
-            else:
-                score -= 0.20
-                reasons.append(f"exact_date_year_diff:record={target_y},source={src_years[:3]}")
-        elif min_diff <= 3:
-            score += 0.05
+        elif min_diff <= 2:
+            # Allow +/- 2 year catalogue error so multi-source consensus in A5 can correct it (e.g. MV Sinar Bangun 2016 vs 2018)
+            score += 0.04
             reasons.append(f"near_year_variance:{min_diff}y")
         else:
-            # Strong signal of a different ship with the same name!
-            score -= 0.38
+            # Strong signal of a different ship with the same name (e.g. USS Lexington CV-16 1943 vs CV-2 1942)!
+            score = min(score - 0.45, 0.28)
             reasons.append(f"year_mismatch:record={target_y},source={src_years[:3]}")
     elif maritime_hits >= 3:
         score += 0.10

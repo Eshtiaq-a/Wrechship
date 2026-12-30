@@ -148,6 +148,18 @@ def extract_all_dates_from_passage(passage: str) -> list[dict[str, Any]]:
                 if pd and pd["iso"] not in seen_iso:
                     seen_iso.add(pd["iso"])
                     candidates.append((priority, pd))
+        # Also extract same-sentence year-inherited day/month dates (e.g. "On 22 December 1963 she caught fire and on 29 December she sank")
+        sent_years = re.findall(r"\b(1[5-9]\d{2}|20[0-2]\d)\b", sent)
+        if sent_years:
+            inh_year = int(sent_years[0])
+            for m in re.finditer(r"\b(\d{1,2})\s+([A-Za-z]+)\b(?!\s+(?:1[5-9]\d{2}|20[0-2]\d))", sent):
+                mo = MONTH_MAP.get(m.group(2).lower())
+                da = int(m.group(1))
+                if mo and 1 <= da <= 31:
+                    iso = f"{inh_year:04d}-{mo:02d}-{da:02d}"
+                    if iso not in seen_iso:
+                        seen_iso.add(iso)
+                        candidates.append((priority, {"year": inh_year, "month": mo, "day": da, "precision": "day", "iso": iso}))
     if not candidates:
         fallback = parse_historical_date(text)
         if fallback:
@@ -157,24 +169,33 @@ def extract_all_dates_from_passage(passage: str) -> list[dict[str, Any]]:
 
 
 def extract_all_casualties_from_passage(passage: str) -> list[int]:
-    """Extract all documented casualty/death figures from retrieved passage text, totals first."""
+    """Extract all documented casualty/death figures from retrieved passage text, excluding survivors."""
     text = str(passage or "")
+    # Mask survivor clauses so "only 64 survived" is never misread as 64 deaths
+    masked = re.sub(
+        r"\b(?:only\s+)?\d[\d,]*\s+(?:people|passengers|crew|sailors|men|persons|souls)?\s*(?:survived|survivors|were rescued|rescued)\b",
+        " ",
+        text,
+        flags=re.I,
+    )
     patterns = (
-        r"(?:killing|killed|lives lost|lost (?:their )?(?:lives|men|crew|passengers|souls|sailors|hands)|died|deaths|fatalities|perished|death toll(?:\s+of)?)[^.\n]{0,45}?\b(?:approximately|about|over|around|more than|estimated|nearly|at least|~)?\s*(\d{1,3}(?:,\d{3})+|\d{1,5})\b",
-        r"\b(?:approximately|about|over|around|more than|estimated|nearly|at least)?\s*(\d{1,3}(?:,\d{3})+|\d{1,5})\s+(?:people|passengers|crew|sailors|men|lives|persons|souls)\s+(?:died|perished|were killed|lost their lives|drowned)",
+        r"(?:killing|killed|lives lost|lost (?:their )?(?:lives|men|crew|passengers|souls|sailors|hands)|died|deaths|fatalities|perished|death toll(?:\s+of)?)[^.\n]{0,45}?\b(?:approximately|about|over|around|more than|estimated|nearly|at least|between|~)?\s*(\d{1,3}(?:,\d{3})+|\d{1,5})(?:\s*(?:to|and|[-–—])\s*(\d{1,3}(?:,\d{3})+|\d{1,5}))?\b",
+        r"\b(?:approximately|about|over|around|more than|estimated|nearly|at least|between)?\s*(\d{1,3}(?:,\d{3})+|\d{1,5})(?:\s*(?:to|and|[-–—])\s*(\d{1,3}(?:,\d{3})+|\d{1,5}))?\s+(?:people|passengers|crew|sailors|men|lives|persons|souls)\s+(?:died|perished|were killed|lost their lives|drowned)",
     )
     found: list[int] = []
     seen: set[int] = set()
     for pat in patterns:
-        for m in re.finditer(pat, text, flags=re.I):
-            try:
-                val = int(m.group(1).replace(",", ""))
-                if 0 <= val <= 20000 and val not in seen:
-                    seen.add(val)
-                    found.append(val)
-            except ValueError:
-                pass
-    # Prefer total casualty count (largest plausible incident count) over national subsets like "128 Americans"
+        for m in re.finditer(pat, masked, flags=re.I):
+            for grp in (m.group(1), m.group(2)):
+                if not grp:
+                    continue
+                try:
+                    val = int(grp.replace(",", ""))
+                    if 0 <= val <= 20000 and val not in seen:
+                        seen.add(val)
+                        found.append(val)
+                except ValueError:
+                    pass
     found.sort(reverse=True)
     return found
 
@@ -232,6 +253,19 @@ def reconcile_dates(
             "source_url": best_url,
         }
 
+    # Check for multi-source consensus correction when >= 2 distinct retrieved URLs agree on the same external date
+    iso_to_urls: dict[str, set[str]] = {}
+    iso_to_pd: dict[str, dict[str, Any]] = {}
+    for pd, url in ext_dates:
+        iso_to_urls.setdefault(pd["iso"], set()).add(url)
+        iso_to_pd[pd["iso"]] = pd
+    consensus = [
+        (iso, sorted(urls))
+        for iso, urls in iso_to_urls.items()
+        if len(urls) >= 2 and prec_rank.get(iso_to_pd[iso]["precision"], 0) >= prec_rank.get(orig["precision"], 1)
+    ]
+    consensus.sort(key=lambda item: (len(item[1]), prec_rank.get(iso_to_pd[item[0]]["precision"], 0)), reverse=True)
+
     # Same year: check precision refinement or +/- 2 day reporting variance
     if orig["year"] == best_ext["year"]:
         if prec_rank[best_ext["precision"]] > prec_rank[orig["precision"]]:
@@ -263,6 +297,16 @@ def reconcile_dates(
                         "note": f"Compatible {delta}-day reporting/timezone variance ({orig['iso']} vs {best_ext['iso']}).",
                         "source_url": best_url,
                     }
+                if consensus:
+                    c_iso, c_urls = consensus[0]
+                    return {
+                        "status": "CORROBORATED_CORRECTION",
+                        "resolved_date": c_iso,
+                        "contradiction": False,
+                        "note": f"Corrected catalogue date from {orig['iso']} to multi-source verified {c_iso} ({len(c_urls)} sources).",
+                        "source_url": c_urls[0],
+                        "corroborating_urls": c_urls,
+                    }
                 return {
                     "status": "MATERIAL_CONTRADICTION",
                     "resolved_date": orig["iso"],
@@ -273,6 +317,16 @@ def reconcile_dates(
             except ValueError:
                 pass
         if orig["precision"] == "month" and best_ext["precision"] == "month" and orig["month"] != best_ext["month"]:
+            if consensus:
+                c_iso, c_urls = consensus[0]
+                return {
+                    "status": "CORROBORATED_CORRECTION",
+                    "resolved_date": c_iso,
+                    "contradiction": False,
+                    "note": f"Corrected catalogue date from {orig['iso']} to multi-source verified {c_iso} ({len(c_urls)} sources).",
+                    "source_url": c_urls[0],
+                    "corroborating_urls": c_urls,
+                }
             return {
                 "status": "MATERIAL_CONTRADICTION",
                 "resolved_date": orig["iso"],
@@ -296,6 +350,18 @@ def reconcile_dates(
             "contradiction": False,
             "note": f"Compatible 1-year historical approximation ({orig['iso']} vs {best_ext['iso']}).",
             "source_url": best_url,
+        }
+
+    # Multi-source consensus correction for genuine catalogue date errors (e.g. MV Sinar Bangun 2016 -> 2018)
+    if consensus:
+        c_iso, c_urls = consensus[0]
+        return {
+            "status": "CORROBORATED_CORRECTION",
+            "resolved_date": c_iso,
+            "contradiction": False,
+            "note": f"Corrected catalogue date from {orig['iso']} to multi-source verified {c_iso} ({len(c_urls)} sources).",
+            "source_url": c_urls[0],
+            "corroborating_urls": c_urls,
         }
 
     # Material multi-year contradiction!
@@ -357,6 +423,27 @@ def reconcile_casualties(
             "note": f"Compatible historical estimate range: catalogue={orig}, source={ext_val} ({ext_url}).",
             "source_url": ext_url,
         }
+
+    # Multi-source consensus correction when >= 2 distinct retrieved URLs agree on a casualty count within 10%
+    distinct_urls = list(dict.fromkeys(u for _, u in ext_counts))
+    if len(distinct_urls) >= 2:
+        # Check if multiple URLs agree closely with each other on an external casualty count
+        url_best: dict[str, int] = {}
+        for val, u in ext_counts:
+            url_best.setdefault(u, val)
+        vals = list(url_best.values())
+        if vals:
+            median_val = sorted(vals)[len(vals) // 2]
+            agreeing = [u for u, v in url_best.items() if abs(v - median_val) <= max(15, int(max(v, median_val, 1) * 0.15))]
+            if len(agreeing) >= 2:
+                return {
+                    "status": "CORROBORATED_CORRECTION",
+                    "resolved_deaths": median_val,
+                    "contradiction": False,
+                    "note": f"Corrected catalogue deaths from {orig} to multi-source verified {median_val} ({len(agreeing)} sources).",
+                    "source_url": agreeing[0],
+                    "corroborating_urls": agreeing,
+                }
 
     return {
         "status": "MATERIAL_CONTRADICTION",

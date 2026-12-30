@@ -279,8 +279,8 @@ class SourceRetrievalAgent:
         if data.get("wikibase_item"):
             structured["wikidata_qid"] = data["wikibase_item"]
 
-        # Pull richer plain-text intro if REST summary is short
-        if len(extract) < 420:
+        # Pull richer plain-text intro if REST summary is concise (<1200 chars) so sinking dates & full casualty details are captured
+        if len(extract) < 1200:
             qparams = urllib.parse.urlencode({
                 "action": "query",
                 "prop": "extracts",
@@ -296,7 +296,25 @@ class SourceRetrievalAgent:
                 for p in pages.values():
                     full_intro = str(p.get("extract") or "").strip()
                     if len(full_intro) > len(extract):
-                        extract = full_intro[:2600]
+                        extract = full_intro[:3200]
+            # If the intro is still very short (<350 chars, e.g. MV Tricolor where sinking is in section 2), pull opening body text
+            if len(extract) < 350:
+                bparams = urllib.parse.urlencode({
+                    "action": "query",
+                    "prop": "extracts",
+                    "exchars": "2400",
+                    "explaintext": "1",
+                    "titles": title,
+                    "format": "json",
+                    "utf8": "1",
+                })
+                body_env = self._http_get(f"{WIKIPEDIA_API}?{bparams}", expect_json=True)
+                if body_env.get("ok") and isinstance(body_env.get("data"), dict):
+                    pages = body_env["data"].get("query", {}).get("pages", {})
+                    for p in pages.values():
+                        body_txt = str(p.get("extract") or "").strip()
+                        if len(body_txt) > len(extract):
+                            extract = body_txt[:3200]
 
         return RetrievedSource(
             url=page_url,
@@ -306,10 +324,44 @@ class SourceRetrievalAgent:
             retrieved_at=env.get("retrieved_at", _utcnow_iso()),
             http_status=env.get("status", 200),
             ok=bool(extract),
-            passage=extract[:2600],
+            passage=extract[:3200],
             is_circular_mirror=is_mirror,
             structured_facts=structured,
         )
+
+    def search_web_free(self, query: str, limit: int = 4) -> list[str]:
+        """$0 independent web search via DuckDuckGo HTML endpoint to gather 2-3 external references."""
+        if self.offline:
+            return []
+        params = urllib.parse.urlencode({"q": query})
+        url = f"https://html.duckduckgo.com/html/?{params}"
+        env = self._http_get(url, expect_json=False, timeout_s=12, retries=1)
+        if not env.get("ok") or not env.get("data"):
+            return []
+        raw_html = str(env["data"])
+        urls: list[str] = []
+        seen: set[str] = set()
+        for m in re.finditer(r'href="([^"]+)"', raw_html):
+            href = html.unescape(m.group(1))
+            if "uddg=" in href:
+                qs = urllib.parse.parse_qs(urllib.parse.urlsplit(href).query)
+                if qs.get("uddg"):
+                    href = qs["uddg"][0]
+            if not href.startswith(("http://", "https://")):
+                continue
+            tier, _, is_mirror = classify_source_tier(href)
+            if is_mirror or "duckduckgo.com" in href.lower():
+                continue
+            canon = canonicalize_source_url(href)
+            if canon in seen:
+                continue
+            # Prefer Tier 1-3 maritime/encyclopedic/government URLs first
+            if tier <= 3:
+                seen.add(canon)
+                urls.append(canon)
+            if len(urls) >= limit:
+                break
+        return urls
 
     def fetch_wikidata_entity(self, qid: str) -> RetrievedSource:
         """Fetch structured claims from Wikidata for a QID (P571/P575/P585/P625/P1120/P31)."""

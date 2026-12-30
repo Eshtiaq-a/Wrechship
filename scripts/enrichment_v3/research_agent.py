@@ -24,7 +24,7 @@ from .contracts import RetrievedSource
 from .geo_intelligence import is_valid_coord
 from .historical_verification import parse_historical_date, parse_casualty_count
 from .source_retrieval import SourceRetrievalAgent
-from .vessel_identity import generate_vessel_aliases, resolve_vessel_identity
+from .vessel_identity import generate_vessel_aliases, resolve_vessel_identity, strip_vessel_prefix
 
 
 def diagnose_record_gaps(record: dict[str, Any]) -> list[str]:
@@ -211,6 +211,77 @@ class MaritimeResearchAgent:
         return {
             "gaps_identified": gaps,
             "research_plan": plan,
+            "queries_executed": queries_run,
+            "research_attempts": attempts,
+            "sources": sources,
+            "identity": identity,
+            "research_status": r_status,
+        }
+
+    def expand_research_for_contradiction(
+        self,
+        record: dict[str, Any],
+        prior_result: dict[str, Any],
+    ) -> dict[str, Any]:
+        """Step 11 Feedback Loop: When A3/A5/A6 finds a contradiction or weak match, search the web
+        more broadly for 2-3 independent references about the exact shipwreck to establish consensus."""
+        name = str(record.get("name") or "").strip()
+        base = strip_vessel_prefix(name) or name
+        m_y = re.search(r"\b(1[5-9]\d{2}|20[0-2]\d)\b", str(record.get("date") or ""))
+        year = m_y.group(1) if m_y else ""
+
+        sources = list(prior_result.get("sources", []))
+        queries_run = list(prior_result.get("queries_executed", []))
+        attempts = int(prior_result.get("research_attempts", 1))
+        seen_wiki = {s.title.lower() for s in sources if s.source_type == "wikipedia"}
+        seen_urls = {s.url.lower() for s in sources}
+
+        # Extra targeted Wikipedia & free web search queries (2-3 independent references)
+        extra_queries = [
+            f'"{base}" shipwreck {year}'.strip(),
+            f"{base} sinking disaster",
+            f"{base} ship {year} sunk".strip(),
+        ]
+        for q in extra_queries:
+            if q in queries_run:
+                continue
+            attempts += 1
+            queries_run.append(q)
+            # 1. Wikipedia deep search
+            for title in self.retriever.search_wikipedia(q, limit=3):
+                if title.lower() in seen_wiki:
+                    continue
+                seen_wiki.add(title.lower())
+                src = self.retriever.fetch_wikipedia_page(title)
+                sources.append(src)
+                qid = src.structured_facts.get("wikidata_qid")
+                if qid:
+                    wd = self.retriever.fetch_wikidata_entity(qid)
+                    sources.append(wd)
+            # 2. Free web search for 2-3 non-Wikimedia Tier 1-3 references (Britannica, NOAA, archives, etc.)
+            for web_url in self.retriever.search_web_free(q, limit=3):
+                if web_url.lower() in seen_urls:
+                    continue
+                seen_urls.add(web_url.lower())
+                sources.append(self.retriever.fetch_direct_url(web_url))
+
+            sources = self.retriever.deduplicate_and_detect_circular(sources)
+            identity = resolve_vessel_identity(record, sources)
+            credible = [s for s in identity["matched_sources"] if s.ok and s.source_tier <= 3 and not s.is_circular_mirror]
+            if len(credible) >= 2 and identity["identity_status"] == "VERIFIED":
+                break
+
+        sources = self.retriever.deduplicate_and_detect_circular(sources)
+        identity = resolve_vessel_identity(record, sources)
+        credible_matched = [
+            s for s in identity["matched_sources"]
+            if s.ok and s.source_tier <= 3 and not s.is_circular_mirror
+        ]
+        r_status = "RESOLVED" if (identity["identity_status"] == "VERIFIED" and credible_matched) else (
+            "PARTIAL" if credible_matched else ("EXHAUSTED" if sources else "NOT_FOUND")
+        )
+        return {
+            **prior_result,
             "queries_executed": queries_run,
             "research_attempts": attempts,
             "sources": sources,

@@ -109,9 +109,22 @@ class AutonomousEnrichmentPipeline:
             "src": record.get("src"),
         }
 
-        # STEPS 1-7 & 11: Multi-iteration research (A1 + A2 + A3)
+        # STEPS 1-7: Multi-iteration research (A1 + A2 + A3)
         research_res = self.researcher.research_record(record, injected_sources=injected_sources)
         matched_sources: list[RetrievedSource] = research_res["identity"]["matched_sources"]
+
+        # STEP 9 (pre-check): Historical verification & reconciliation (A5)
+        hist_res = verify_historical_facts(record, matched_sources)
+
+        # STEP 11: Iterative Feedback Loop — if identity is unresolved/weak OR a material contradiction
+        # occurred on a live run, search the internet more broadly for 2-3 independent references and re-verify!
+        if injected_sources is None and not self.retriever.offline and (
+            research_res["identity"]["identity_status"] in ("UNRESOLVED", "AMBIGUOUS", "MISMATCH")
+            or hist_res.get("material_contradictions")
+        ):
+            research_res = self.researcher.expand_research_for_contradiction(record, research_res)
+            matched_sources = research_res["identity"]["matched_sources"]
+            hist_res = verify_historical_facts(record, matched_sources)
 
         # STEP 8: Geographic intelligence & precision classification (A4)
         geo_res = self.geo.assess_geography(
@@ -121,32 +134,31 @@ class AutonomousEnrichmentPipeline:
             proposed_lon=proposed_lon,
         )
 
-        # STEP 9: Historical verification & reconciliation (A5)
-        hist_res = verify_historical_facts(record, matched_sources)
-
         # Assemble grounded after_values + per-field provenance
         after_values = dict(before_values)
         field_provenance: dict[str, Any] = {}
 
-        # Date upgrade / reconciliation
+        # Date upgrade / multi-source consensus correction
         date_rec = hist_res["date_reconciliation"]
-        if date_rec.get("resolved_date") and date_rec["status"] in ("RECOVERED", "PRECISION_REFINEMENT"):
+        if date_rec.get("resolved_date") and date_rec["status"] in ("RECOVERED", "PRECISION_REFINEMENT", "CORROBORATED_CORRECTION"):
             after_values["date"] = date_rec["resolved_date"]
             field_provenance["date"] = {
                 "before": before_values["date"],
                 "after": after_values["date"],
                 "source_url": date_rec.get("source_url"),
+                "corroborating_urls": date_rec.get("corroborating_urls", []),
                 "derivation": date_rec["status"],
             }
 
-        # Casualty recovery (only if previously missing/unknown)
+        # Casualty recovery or multi-source consensus correction
         cas_rec = hist_res["casualty_reconciliation"]
-        if cas_rec["status"] == "RECOVERED" and cas_rec.get("resolved_deaths") is not None:
+        if cas_rec["status"] in ("RECOVERED", "CORROBORATED_CORRECTION") and cas_rec.get("resolved_deaths") is not None:
             after_values["deaths"] = cas_rec["resolved_deaths"]
             field_provenance["deaths"] = {
                 "before": before_values["deaths"],
                 "after": after_values["deaths"],
                 "source_url": cas_rec.get("source_url"),
+                "corroborating_urls": cas_rec.get("corroborating_urls", []),
                 "derivation": cas_rec["status"],
             }
 
