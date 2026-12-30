@@ -175,6 +175,16 @@
         fillLight.position.set(65, 36, 90);
         scene.add(fillLight);
 
+        // Low-angle golden-hour rim light for crisp specular edge separation on wet steel & spray
+        const rimLight = new THREE.DirectionalLight(0xffb463, 1.15);
+        rimLight.position.set(-140, 14, -110);
+        scene.add(rimLight);
+
+        // Subtle warm tungsten promenade/bridge bounce light (warm interior vs cool marine twilight)
+        const deckGlowLight = new THREE.PointLight(0xffb866, 1.45, 24, 1.8);
+        deckGlowLight.position.set(-2.5, 6.2, -1.8);
+        scene.add(deckGlowLight);
+
         // =====================================================================
         // PROCEDURAL HDR-STYLE ENVIRONMENT MAP FOR REALISTIC PBR REFLECTIONS
         // =====================================================================
@@ -325,6 +335,7 @@
             uSunDir: { value: SUN_DIR.clone() },
             uShipPos: { value: SHIP_CENTER.clone() },
             uShipYaw: { value: SHIP_YAW },
+            uBowPlunge: { value: 0.0 },
           },
           vertexShader: `
             uniform float uPhase;
@@ -375,6 +386,7 @@
             uniform vec3 uSunDir;
             uniform vec3 uShipPos;
             uniform float uShipYaw;
+            uniform float uBowPlunge;
 
             varying vec3 vWorldPos;
             varying vec3 vNormal;
@@ -522,8 +534,9 @@
 
               float insideLen = step(-1.05, xNorm) * step(xNorm, 1.07);
               float distToHull = abs(abs(local.y) - hullHalfW);
-              float hullCollar = insideLen * exp(-distToHull * 0.92) * smoothstep(0.24, 0.68, foamLace + 0.24);
-              float bowWave = exp(-length((local - vec2(-22.2, 0.0)) * vec2(0.16, 0.34))) * smoothstep(0.20, 0.62, foamLace + 0.30);
+              float hullCollar = insideLen * exp(-distToHull * 0.92) * smoothstep(0.24, 0.68, foamLace + 0.24 + uBowPlunge * 0.10);
+              float bowSurge = 1.0 + uBowPlunge * 0.55;
+              float bowWave = exp(-length((local - vec2(-22.2, 0.0)) * vec2(0.15, 0.31))) * smoothstep(0.18, 0.60, foamLace + 0.30 + uBowPlunge * 0.16) * bowSurge;
 
               float aftDist = max(local.x + 21.0, 0.0);
               float wakeHalfW = 2.35 + aftDist * 0.15;
@@ -532,9 +545,9 @@
               float wakeFoam = (wakeEdge * 0.68 + sternChurn * 0.88) * smoothstep(0.28, 0.72, foamLace + 0.14);
 
               // Natural breaking whitecaps on larger wave crests
-              float whitecap = smoothstep(0.42, 0.88, vWaveH + hC * 0.45) * smoothstep(0.46, 0.78, foamLace) * 0.52;
+              float whitecap = smoothstep(0.38, 0.84, vWaveH + hC * 0.45) * smoothstep(0.44, 0.76, foamLace) * 0.58;
 
-              float totalFoam = clamp(hullCollar * 0.88 + bowWave * 0.94 + wakeFoam + whitecap, 0.0, 0.95);
+              float totalFoam = clamp(hullCollar * 0.90 + bowWave * 0.96 + wakeFoam + whitecap, 0.0, 0.96);
               vec3 foamColor = mix(vec3(0.68, 0.73, 0.76), vec3(0.98, 0.92, 0.82), max(dot(N, L), 0.0) * 0.65 + 0.30);
               col = mix(col, foamColor, totalFoam);
 
@@ -675,6 +688,14 @@
                 // Subtle deep-glacial blue tint only right along the wet waterline
                 float wetBase = exp(-max(vWorldPos.y, 0.0) * 0.38);
                 col = mix(col, vec3(0.22, 0.36, 0.44), wetBase * 0.45);
+
+                // Subtle glacial subsurface scattering on backlit thin ice ridges
+                float iceSSS = pow(clamp(dot(V, -L + N * 0.42), 0.0, 1.0), 3.0) * smoothstep(0.0, 5.5, vWorldPos.y);
+                col += vec3(0.22, 0.48, 0.56) * iceSSS * 0.38;
+
+                // Subtle sea-foam wash collar right at the iceberg waterline
+                float washCollar = exp(-abs(vWorldPos.y - 0.15) * 2.4) * 0.42;
+                col = mix(col, vec3(0.84, 0.88, 0.90), washCollar);
 
                 // Crisp atmospheric aerial-perspective haze blending into the golden-hour mist
                 float dist = length(cameraPosition - vWorldPos);
@@ -1568,7 +1589,7 @@
           for (let i = 0; i < 16; i++) {
             const mat = new THREE.SpriteMaterial({
               map: puffTex,
-              color: new THREE.Color(0x524e4c),
+              color: new THREE.Color(0x5e5752),
               transparent: true,
               opacity: 0.25,
               depthWrite: false,
@@ -1587,7 +1608,150 @@
         }
 
         // =====================================================================
-        // DETERMINISTIC TIMELINE SEEK (Seamless 10s Loop)
+        // 3D BOW-IMPACT SEA SPRAY & WIND-BLOWN OCEAN SPINDRIFT VFX
+        // =====================================================================
+        function createSeaSprayTexture() {
+          const c = document.createElement("canvas");
+          c.width = 128;
+          c.height = 128;
+          const ctx = c.getContext("2d");
+          const g = ctx.createRadialGradient(64, 64, 4, 64, 64, 62);
+          g.addColorStop(0.0, "rgba(255, 246, 232, 0.72)");
+          g.addColorStop(0.35, "rgba(225, 235, 240, 0.36)");
+          g.addColorStop(0.72, "rgba(180, 200, 212, 0.10)");
+          g.addColorStop(1.0, "rgba(150, 175, 192, 0.0)");
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 0, 128, 128);
+
+          // Add subtle frothy micro-droplet speckles inside the mist puff
+          const r = mulberry32(77331);
+          for (let i = 0; i < 22; i++) {
+            const ang = r() * TWO_PI;
+            const rad = Math.pow(r(), 0.75) * 40;
+            const px = 64 + Math.cos(ang) * rad;
+            const py = 64 + Math.sin(ang) * rad;
+            const sz = 1.0 + r() * 1.8;
+            ctx.fillStyle = `rgba(255, 250, 240, ${(0.16 + r() * 0.24).toFixed(2)})`;
+            ctx.beginPath();
+            ctx.arc(px, py, sz, 0, TWO_PI);
+            ctx.fill();
+          }
+          return new THREE.CanvasTexture(c);
+        }
+
+        const sprayTex = createSeaSprayTexture();
+        const bowSprayParticles = [];
+        const sprayRng = mulberry32(88421);
+
+        for (let i = 0; i < 72; i++) {
+          const isSunlit = sprayRng() > 0.35;
+          const mat = new THREE.SpriteMaterial({
+            map: sprayTex,
+            color: new THREE.Color(isSunlit ? 0xf5e2c8 : 0xc8d8e2),
+            transparent: true,
+            opacity: 0.0,
+            depthWrite: false,
+          });
+          const sp = new THREE.Sprite(mat);
+          shipGroup.add(sp);
+          const side = (i % 2 === 0 ? 1 : -1);
+          const bowT = sprayRng(); // 0 at stem -> 1 aft along bow flare
+          bowSprayParticles.push({
+            sprite: sp,
+            side,
+            offset: i / 72,
+            cycles: 2 + Math.floor(sprayRng() * 2), // integer cycles per 10s for seamless loop!
+            originX: -22.9 + bowT * 4.6,
+            originY: -0.05 + bowT * 0.25,
+            originZ: side * (0.95 + bowT * 1.85),
+            vx: 2.0 + sprayRng() * 3.4,          // swept aft by relative wind
+            vy: 2.9 + sprayRng() * 3.6,          // crisp upward cutwater splash
+            vz: side * (2.6 + sprayRng() * 2.8), // flared outward clear of hull nameplate
+            baseScale: 0.95 + sprayRng() * 1.35,
+            maxOpacity: 0.22 + sprayRng() * 0.18,
+          });
+        }
+
+        // Low-lying wind-blown spindrift mist skimming over North Atlantic wave crests
+        const spindriftParticles = [];
+        const driftRng = mulberry32(41907);
+        for (let i = 0; i < 56; i++) {
+          const mat = new THREE.SpriteMaterial({
+            map: sprayTex,
+            color: new THREE.Color(driftRng() > 0.45 ? 0xf0d6b2 : 0xb8ccd8),
+            transparent: true,
+            opacity: 0.0,
+            depthWrite: false,
+          });
+          const sp = new THREE.Sprite(mat);
+          scene.add(sp);
+          spindriftParticles.push({
+            sprite: sp,
+            offset: i / 56,
+            baseX: -48 + driftRng() * 96,
+            baseZ: -45 + driftRng() * 72,
+            driftX: 8.5 + driftRng() * 7.0,
+            driftZ: 3.0 + driftRng() * 4.5,
+            heightOffset: 0.55 + driftRng() * 1.35,
+            scale: 2.2 + driftRng() * 3.2,
+            maxOpacity: 0.09 + driftRng() * 0.09,
+          });
+        }
+
+        // =====================================================================
+        // EXACT CPU MIRROR OF GPU GERSTNER OCEAN FOR 4-POINT BUOYANCY PHYSICS
+        // =====================================================================
+        const GERSTNER_WAVES = [
+          { dx:  0.84, dz:  0.54, steep: 0.138, wl: 42.0, speed: 1.0 },
+          { dx: -0.46, dz:  0.89, steep: 0.108, wl: 28.0, speed: 1.0 },
+          { dx:  0.31, dz: -0.95, steep: 0.082, wl: 18.5, speed: 2.0 },
+          { dx: -0.91, dz: -0.41, steep: 0.058, wl: 12.0, speed: 2.0 },
+        ].map((w) => {
+          const len = Math.hypot(w.dx, w.dz);
+          return {
+            dx: w.dx / len,
+            dz: w.dz / len,
+            steep: w.steep,
+            k: TWO_PI / w.wl,
+            a: w.steep / (TWO_PI / w.wl),
+            speed: w.speed,
+          };
+        });
+
+        function smoothstepJS(edge0, edge1, x) {
+          const t = Math.max(0, Math.min(1, (x - edge0) / (edge1 - edge0)));
+          return t * t * (3 - 2 * t);
+        }
+
+        function sampleGerstnerOcean(wx, wz, phase) {
+          let y = 0;
+          let ox = 0;
+          let oz = 0;
+          for (let i = 0; i < GERSTNER_WAVES.length; i++) {
+            const w = GERSTNER_WAVES[i];
+            const f = w.k * (w.dx * wx + w.dz * wz) - phase * w.speed;
+            const sf = Math.sin(f);
+            const cf = Math.cos(f);
+            y += w.a * sf;
+            ox += w.dx * (w.a * cf);
+            oz += w.dz * (w.a * cf);
+          }
+          const dist = Math.hypot(wx, wz);
+          const fade = 1.0 - smoothstepJS(130.0, 440.0, dist);
+          return { y: y * fade, ox: ox * fade, oz: oz * fade };
+        }
+
+        const COS_YAW = Math.cos(SHIP_YAW);
+        const SIN_YAW = Math.sin(SHIP_YAW);
+        function shipLocalToWorldXZ(lx, lz) {
+          return {
+            x: SHIP_CENTER.x + lx * COS_YAW + lz * SIN_YAW,
+            z: SHIP_CENTER.z - lx * SIN_YAW + lz * COS_YAW,
+          };
+        }
+
+        // =====================================================================
+        // DETERMINISTIC TIMELINE SEEK (Seamless 10s Loop + True Buoyancy)
         // =====================================================================
         function updateScene(t) {
           const normT = ((t % DURATION) + DURATION) % DURATION;
@@ -1596,18 +1760,65 @@
           skyMat.uniforms.uPhase.value = phase;
           oceanMat.uniforms.uPhase.value = phase;
 
-          const heave = Math.sin(phase) * 0.42 + Math.cos(phase * 2.0 + 0.5) * 0.14;
-          const pitch = -0.026 + Math.sin(phase - 0.6) * 0.024;
-          const roll = 0.062 + Math.cos(phase + 0.4) * 0.028;
+          // 5-point hydrodynamic Gerstner wave sampling across the 46m scaled hull
+          const pBow   = shipLocalToWorldXZ(-17.5,  0.0);
+          const pStern = shipLocalToWorldXZ( 17.5,  0.0);
+          const pPort  = shipLocalToWorldXZ(  0.0, -2.8);
+          const pStbd  = shipLocalToWorldXZ(  0.0,  2.8);
+          const pMid   = shipLocalToWorldXZ(  0.0,  0.0);
 
-          shipGroup.position.set(SHIP_CENTER.x, -0.28 + heave, SHIP_CENTER.z);
+          const wBow   = sampleGerstnerOcean(pBow.x, pBow.z, phase);
+          const wStern = sampleGerstnerOcean(pStern.x, pStern.z, phase);
+          const wPort  = sampleGerstnerOcean(pPort.x, pPort.z, phase);
+          const wStbd  = sampleGerstnerOcean(pStbd.x, pStbd.z, phase);
+          const wMid   = sampleGerstnerOcean(pMid.x, pMid.z, phase);
+
+          // Heavy-displacement spatial integration (authentic 46,000-ton liner inertia)
+          const heave = (wBow.y * 0.22 + wStern.y * 0.22 + wPort.y * 0.18 + wStbd.y * 0.18 + wMid.y * 0.20) * 0.80;
+          const wavePitch = Math.atan2(wBow.y - wStern.y, 35.0);
+          const waveRoll  = Math.atan2(wPort.y - wStbd.y, 5.6);
+
+          // Seated deep draft with dramatic list & bow trim combined with true wave-coupled pitch & roll
+          const pitch = -0.018 - wavePitch * 0.62;
+          const roll  =  0.048 + waveRoll * 0.34;
+
+          // Subtle horizontal orbital surge/sway from the Gerstner wave field
+          const surgeX = wMid.ox * 0.22;
+          const surgeZ = wMid.oz * 0.22;
+
+          shipGroup.position.set(SHIP_CENTER.x + surgeX, -0.52 + heave, SHIP_CENTER.z + surgeZ);
           shipGroup.rotation.set(roll, SHIP_YAW, pitch);
+          oceanMat.uniforms.uShipPos.value.set(SHIP_CENTER.x + surgeX, 0.0, SHIP_CENTER.z + surgeZ);
 
-          // Gentle buoyancy bobbing on the distant icebergs
-          iceberg1.position.y = -0.4 + Math.sin(phase + 0.8) * 0.24;
-          iceberg2.position.y = -0.4 + Math.cos(phase + 1.9) * 0.20;
-          iceberg3.position.y = -0.4 + Math.sin(phase + 3.1) * 0.18;
+          // Physical bow plunge depth drives dynamic bow-wave foam & sea-spray bursts!
+          const bowWorldY = (-0.52 + heave) + Math.sin(-pitch) * 17.5;
+          const bowPlunge = Math.max(0.0, Math.min(1.5, (wBow.y - bowWorldY + 0.55) * 0.85));
+          oceanMat.uniforms.uBowPlunge.value = bowPlunge;
 
+          // Keep warm promenade deck bounce light attached to the rolling superstructure
+          deckGlowLight.position.set(
+            SHIP_CENTER.x + surgeX - 2.2,
+            6.1 + heave,
+            SHIP_CENTER.z + surgeZ + 1.8
+          );
+
+          // Coupled 3-point Gerstner buoyancy (heave + gentle pitch/roll) on distant icebergs
+          const bergSpecs = [
+            { mesh: iceberg1, bx: -72, bz: -130, span: 12.0, damp: 0.42 },
+            { mesh: iceberg2, bx:  68, bz: -148, span: 13.0, damp: 0.38 },
+            { mesh: iceberg3, bx: -125, bz: -185, span: 16.0, damp: 0.32 },
+          ];
+          for (let bi = 0; bi < bergSpecs.length; bi++) {
+            const b = bergSpecs[bi];
+            const bc = sampleGerstnerOcean(b.bx, b.bz, phase);
+            const bf = sampleGerstnerOcean(b.bx + b.span, b.bz, phase);
+            const bs = sampleGerstnerOcean(b.bx, b.bz + b.span, phase);
+            b.mesh.position.y = -0.45 + bc.y * b.damp;
+            b.mesh.rotation.z = Math.atan2(bf.y - bc.y, b.span) * b.damp * 0.55;
+            b.mesh.rotation.x = Math.atan2(bs.y - bc.y, b.span) * b.damp * 0.55;
+          }
+
+          // Coal smoke plumes (Funnels 1–3) with crosswind shear and buoyancy rise
           for (let i = 0; i < smokePuffs.length; i++) {
             const p = smokePuffs[i];
             const life = (p.offset + normT / DURATION) % 1.0;
@@ -1621,6 +1832,39 @@
             const fadeIn = Math.min(life * 5.0, 1.0);
             const fadeOut = Math.pow(1.0 - life, 1.4);
             p.sprite.material.opacity = fadeIn * fadeOut * 0.30;
+          }
+
+          // 3D Ballistic Bow-Impact Sea Spray (gravity arc + aerodynamic drag + bow-plunge surge)
+          const sprayBoost = 0.65 + bowPlunge * 0.75;
+          for (let i = 0; i < bowSprayParticles.length; i++) {
+            const p = bowSprayParticles[i];
+            const life = (p.offset + (normT / DURATION) * p.cycles) % 1.0;
+            const age = life * 1.45; // seconds in air
+            const drag = 1.0 - 0.28 * life;
+            const px = p.originX + p.vx * age * drag;
+            const py = p.originY + (p.vy * sprayBoost) * age - 3.65 * age * age;
+            const pz = p.originZ + p.vz * age * drag;
+            p.sprite.position.set(px, Math.max(-0.4, py), pz);
+            const sc = p.baseScale * (0.45 + life * 2.35) * (0.85 + bowPlunge * 0.28);
+            p.sprite.scale.set(sc, sc * 0.86, 1);
+            const fadeIn = Math.min(life * 7.5, 1.0);
+            const fadeOut = Math.pow(1.0 - life, 1.55);
+            const aboveWater = py > -0.25 ? 1.0 : 0.0;
+            p.sprite.material.opacity = fadeIn * fadeOut * p.maxOpacity * sprayBoost * aboveWater;
+          }
+
+          // Low-lying wind-blown spindrift skimming over wave crests
+          for (let i = 0; i < spindriftParticles.length; i++) {
+            const d = spindriftParticles[i];
+            const life = (d.offset + normT / DURATION) % 1.0;
+            const wx = d.baseX + (life - 0.5) * d.driftX;
+            const wz = d.baseZ + (life - 0.5) * d.driftZ;
+            const wSample = sampleGerstnerOcean(wx, wz, phase);
+            d.sprite.position.set(wx, wSample.y + d.heightOffset + Math.sin(life * Math.PI) * 0.45, wz);
+            const sc = d.scale * (0.75 + life * 0.65);
+            d.sprite.scale.set(sc * 1.35, sc * 0.58, 1);
+            const env = Math.sin(life * Math.PI);
+            d.sprite.material.opacity = env * env * d.maxOpacity;
           }
 
           // Stately cinematic drift keeping the entire liner cleanly below the hero typography
