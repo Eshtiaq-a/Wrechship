@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/lostendro/#webpage",
   "name": "LOSTENDRO",
   "description": "Vessel Type: Fishing boat, trawler. Area: France. Circumstances: Sank on 03/01/1976 following a collision with an unknown boat",
-  "startDate": "1976",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/lostendro/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/lostendro/#wreck",
+    "name": "LOSTENDRO",
+    "description": "Vessel Type: Fishing boat, trawler. Area: France. Circumstances: Sank on 03/01/1976 following a collision with an unknown boat",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 48.24901125,
       "longitude": -5.50141751
     }
-  },
-  "url": "https://www.wreckship.me/wreck/lostendro/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

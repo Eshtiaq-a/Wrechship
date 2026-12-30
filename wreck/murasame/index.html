@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/murasame/#webpage",
   "name": "Murasame",
   "description": "A Shiratsuyu-class destroyer sunk in Blackett Strait in the Solomon Islands by U.S. light cruisers and destroyers in the Battle of Blackett Strait.",
-  "startDate": "5 March 1943",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/murasame/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/murasame/#wreck",
+    "name": "Murasame",
+    "description": "A Shiratsuyu-class destroyer sunk in Blackett Strait in the Solomon Islands by U.S. light cruisers and destroyers in the Battle of Blackett Strait.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": -8.05,
       "longitude": 157.217
     }
-  },
-  "url": "https://www.wreckship.me/wreck/murasame/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

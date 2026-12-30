@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/sky-seal/#webpage",
   "name": "Sky Seal",
-  "description": "The research vessel foundered in the Atlantic Ocean (18\u00b030\u2032N 65\u00b045\u2032W / 18.500\u00b0N 65.750\u00b0W / 18.500; -65.750). Her crew were rescued.",
-  "startDate": "1996",
-  "location": {
+  "description": "The research vessel foundered in the Atlantic Ocean (18°30′N 65°45′W / 18.500°N 65.750°W / 18.500; -65.750). Her crew were rescued.",
+  "url": "https://www.wreckship.me/wreck/sky-seal/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/sky-seal/#wreck",
+    "name": "Sky Seal",
+    "description": "The research vessel foundered in the Atlantic Ocean (18°30′N 65°45′W / 18.500°N 65.750°W / 18.500; -65.750). Her crew were rescued.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 18.5,
       "longitude": -65.75
     }
-  },
-  "url": "https://www.wreckship.me/wreck/sky-seal/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

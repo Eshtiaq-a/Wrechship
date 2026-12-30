@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/svetlana/#webpage",
   "name": "Svetlana",
   "description": "A protected cruiser sunk by Imperial Japanese Navy warships southwest of Ulleungdo during the Battle of Tsushima.",
-  "startDate": "28 May 1905",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/svetlana/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "Sea of Japan",
+    "@id": "https://www.wreckship.me/wreck/svetlana/#wreck",
+    "name": "Svetlana",
+    "description": "A protected cruiser sunk by Imperial Japanese Navy warships southwest of Ulleungdo during the Battle of Tsushima.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "Sea of Japan"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 37.1,
       "longitude": 129.833
     }
-  },
-  "url": "https://www.wreckship.me/wreck/svetlana/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

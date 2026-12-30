@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/donegal/#webpage",
   "name": "Donegal",
   "description": "A hospital ship that was torpedoed by UC-21.",
-  "startDate": "17 April 1917",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/donegal/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/donegal/#wreck",
+    "name": "Donegal",
+    "description": "A hospital ship that was torpedoed by UC-21.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 50.26,
       "longitude": -1
     }
-  },
-  "url": "https://www.wreckship.me/wreck/donegal/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

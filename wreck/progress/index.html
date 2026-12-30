@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/progress/#webpage",
   "name": "Progress",
-  "description": "The fishing vessel foundered in the North Sea (57\u00b000\u2032N 0\u00b031\u2032E / 57.000\u00b0N 0.517\u00b0E / 57.000; 0.517). Her crew were rescued.",
-  "startDate": "2000",
-  "location": {
+  "description": "The fishing vessel foundered in the North Sea (57°00′N 0°31′E / 57.000°N 0.517°E / 57.000; 0.517). Her crew were rescued.",
+  "url": "https://www.wreckship.me/wreck/progress/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/progress/#wreck",
+    "name": "Progress",
+    "description": "The fishing vessel foundered in the North Sea (57°00′N 0°31′E / 57.000°N 0.517°E / 57.000; 0.517). Her crew were rescued.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 57,
       "longitude": 0.517
     }
-  },
-  "url": "https://www.wreckship.me/wreck/progress/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

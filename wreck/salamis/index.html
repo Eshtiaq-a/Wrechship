@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/salamis/#webpage",
   "name": "SALAMIS",
   "description": "Vessel Type: Cargo door. Area: France. Circumstances: Was torpedoed on 02/24/1917 by a German submarine",
-  "startDate": "1917",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/salamis/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/salamis/#wreck",
+    "name": "SALAMIS",
+    "description": "Vessel Type: Cargo door. Area: France. Circumstances: Was torpedoed on 02/24/1917 by a German submarine",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 47.52162761,
       "longitude": -3.87842439
     }
-  },
-  "url": "https://www.wreckship.me/wreck/salamis/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

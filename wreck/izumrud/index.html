@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/izumrud/#webpage",
   "name": "Izumrud",
   "description": "A Izumrud-class protected cruiser wrecked in Vladimir Bay on the coast of Primorsky Krai, Russia.",
-  "startDate": "29 May 1905",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/izumrud/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "Sea of Japan",
+    "@id": "https://www.wreckship.me/wreck/izumrud/#wreck",
+    "name": "Izumrud",
+    "description": "A Izumrud-class protected cruiser wrecked in Vladimir Bay on the coast of Primorsky Krai, Russia.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "Sea of Japan"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 43.9,
       "longitude": 135.5
     }
-  },
-  "url": "https://www.wreckship.me/wreck/izumrud/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

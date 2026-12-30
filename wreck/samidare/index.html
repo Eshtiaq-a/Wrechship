@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/samidare/#webpage",
   "name": "Samidare",
   "description": "A Japanese Shiratsuyu-class destroyer that was torpedoed by USS Batfish after running aground on Velasco Reef.",
-  "startDate": "25 August 1944",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/samidare/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "of Oceania",
+    "@id": "https://www.wreckship.me/wreck/samidare/#wreck",
+    "name": "Samidare",
+    "description": "A Japanese Shiratsuyu-class destroyer that was torpedoed by USS Batfish after running aground on Velasco Reef.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "of Oceania"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 8.1667,
       "longitude": 134.6333
     }
-  },
-  "url": "https://www.wreckship.me/wreck/samidare/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

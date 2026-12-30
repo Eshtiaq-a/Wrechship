@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/hms-aboukir/#webpage",
   "name": "HMS Aboukir",
   "description": "A Cressy-class armored cruiser torpedoed by the Imperial German Navy submarine U-9 in the Broad Fourteens in the action of 22 September 1914.",
-  "startDate": "22 September 1914",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/hms-aboukir/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/hms-aboukir/#wreck",
+    "name": "HMS Aboukir",
+    "description": "A Cressy-class armored cruiser torpedoed by the Imperial German Navy submarine U-9 in the Broad Fourteens in the action of 22 September 1914.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 53,
       "longitude": 3.75
     }
-  },
-  "url": "https://www.wreckship.me/wreck/hms-aboukir/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

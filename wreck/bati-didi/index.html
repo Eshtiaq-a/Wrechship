@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/bati-didi/#webpage",
   "name": "BATI DIDI",
   "description": "Vessel Type: Yacht. Area: France. Circumstances: Sank on 09/02/1971",
-  "startDate": "1971",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/bati-didi/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/bati-didi/#wreck",
+    "name": "BATI DIDI",
+    "description": "Vessel Type: Yacht. Area: France. Circumstances: Sank on 09/02/1971",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 42.66567333,
       "longitude": 8.66563333
     }
-  },
-  "url": "https://www.wreckship.me/wreck/bati-didi/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

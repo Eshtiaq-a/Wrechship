@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/hmas-pioneer/#webpage",
   "name": "HMAS Pioneer",
   "description": "A decommissioned Pelorus-class protected cruiser scuttled off Sydney Heads, Australia, 4 kilometres (2.2 nmi; 2.5 mi) east of Vaucluse, New South Wales.",
-  "startDate": "18 February 1931",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/hmas-pioneer/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "Tasman Sea",
+    "@id": "https://www.wreckship.me/wreck/hmas-pioneer/#wreck",
+    "name": "HMAS Pioneer",
+    "description": "A decommissioned Pelorus-class protected cruiser scuttled off Sydney Heads, Australia, 4 kilometres (2.2 nmi; 2.5 mi) east of Vaucluse, New South Wales.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "Tasman Sea"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": -33.8642,
       "longitude": 151.3307
     }
-  },
-  "url": "https://www.wreckship.me/wreck/hmas-pioneer/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

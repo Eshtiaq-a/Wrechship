@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/miyuki/#webpage",
   "name": "Miyuki",
   "description": "A Fubuki-class destroyer that collided with Inazuma in the Korea Strait.",
-  "startDate": "29 June 1934",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/miyuki/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "East China Sea",
+    "@id": "https://www.wreckship.me/wreck/miyuki/#wreck",
+    "name": "Miyuki",
+    "description": "A Fubuki-class destroyer that collided with Inazuma in the Korea Strait.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "East China Sea"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 33,
       "longitude": 125.5
     }
-  },
-  "url": "https://www.wreckship.me/wreck/miyuki/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

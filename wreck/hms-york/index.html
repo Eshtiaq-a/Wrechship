@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/hms-york/#webpage",
   "name": "HMS York",
   "description": "A York-class heavy cruiser beached in Suda Bay on the coast of Crete after sustaining damage in an attack by Italian MT explosive motorboats.",
-  "startDate": "26 March 1941",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/hms-york/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/hms-york/#wreck",
+    "name": "HMS York",
+    "description": "A York-class heavy cruiser beached in Suda Bay on the coast of Crete after sustaining damage in an attack by Italian MT explosive motorboats.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 35.4833,
       "longitude": 24.1381
     }
-  },
-  "url": "https://www.wreckship.me/wreck/hms-york/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

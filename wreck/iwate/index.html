@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/iwate/#webpage",
   "name": "Iwate",
   "description": "A training ship that sank at Kure, Japan, due to damage inflicted by United States Navy aircraft the previous day during the July 1945 bombing of Kure.",
-  "startDate": "25 July 1945",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/iwate/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "Seto Inland Sea",
+    "@id": "https://www.wreckship.me/wreck/iwate/#wreck",
+    "name": "Iwate",
+    "description": "A training ship that sank at Kure, Japan, due to damage inflicted by United States Navy aircraft the previous day during the July 1945 bombing of Kure.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "Seto Inland Sea"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 34.233,
       "longitude": 132.5
     }
-  },
-  "url": "https://www.wreckship.me/wreck/iwate/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

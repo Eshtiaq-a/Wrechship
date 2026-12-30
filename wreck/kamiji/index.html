@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/kamiji/#webpage",
   "name": "Kamiji",
-  "description": "The ro-ro ship foundered in the Pacific Ocean (34\u00b002\u2032N 134\u00b028\u2032E / 34.033\u00b0N 134.467\u00b0E / 34.033; 134.467).",
-  "startDate": "1998",
-  "location": {
+  "description": "The ro-ro ship foundered in the Pacific Ocean (34°02′N 134°28′E / 34.033°N 134.467°E / 34.033; 134.467).",
+  "url": "https://www.wreckship.me/wreck/kamiji/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/kamiji/#wreck",
+    "name": "Kamiji",
+    "description": "The ro-ro ship foundered in the Pacific Ocean (34°02′N 134°28′E / 34.033°N 134.467°E / 34.033; 134.467).",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 34.033,
       "longitude": 134.467
     }
-  },
-  "url": "https://www.wreckship.me/wreck/kamiji/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

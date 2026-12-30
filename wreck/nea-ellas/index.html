@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/nea-ellas/#webpage",
   "name": "Nea Ellas",
-  "description": "The cargo ship ran aground on the Brazilian coast (5\u00b011\u2032S 35\u00b010\u2032W / 5.183\u00b0S 35.167\u00b0W / -5.183; -35.167). She was refloated on 28 September.",
-  "startDate": "1920",
-  "location": {
+  "description": "The cargo ship ran aground on the Brazilian coast (5°11′S 35°10′W / 5.183°S 35.167°W / -5.183; -35.167). She was refloated on 28 September.",
+  "url": "https://www.wreckship.me/wreck/nea-ellas/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/nea-ellas/#wreck",
+    "name": "Nea Ellas",
+    "description": "The cargo ship ran aground on the Brazilian coast (5°11′S 35°10′W / 5.183°S 35.167°W / -5.183; -35.167). She was refloated on 28 September.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": -5.183,
       "longitude": -35.167
     }
-  },
-  "url": "https://www.wreckship.me/wreck/nea-ellas/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

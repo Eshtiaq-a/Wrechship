@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/hokusei-maru/#webpage",
   "name": "Hokusei Maru",
   "description": "A commercial fishing vessel sunk by the U.S. Navy submarine USS Wahoo west of the Kuril Islands.",
-  "startDate": "21 September 1943",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/hokusei-maru/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "Sea of Okhotsk",
+    "@id": "https://www.wreckship.me/wreck/hokusei-maru/#wreck",
+    "name": "Hokusei Maru",
+    "description": "A commercial fishing vessel sunk by the U.S. Navy submarine USS Wahoo west of the Kuril Islands.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "Sea of Okhotsk"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 45.567,
       "longitude": 145.767
     }
-  },
-  "url": "https://www.wreckship.me/wreck/hokusei-maru/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/hms-ariel/#webpage",
   "name": "HMS Ariel",
   "description": "An Acheron-class destroyer that struck a mine east of Heligoland, Germany.",
-  "startDate": "2 August 1918",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/hms-ariel/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/hms-ariel/#wreck",
+    "name": "HMS Ariel",
+    "description": "An Acheron-class destroyer that struck a mine east of Heligoland, Germany.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 54.167,
       "longitude": 8.067
     }
-  },
-  "url": "https://www.wreckship.me/wreck/hms-ariel/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

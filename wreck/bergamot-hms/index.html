@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/bergamot-hms/#webpage",
   "name": "Bergamot (HMS)",
   "description": "Vessel Type: Sloop. Area: Ireland.",
-  "startDate": "1917",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/bergamot-hms/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "Ireland",
+    "@id": "https://www.wreckship.me/wreck/bergamot-hms/#wreck",
+    "name": "Bergamot (HMS)",
+    "description": "Vessel Type: Sloop. Area: Ireland.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "Ireland"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 55.21667,
       "longitude": -10.28333
     }
-  },
-  "url": "https://www.wreckship.me/wreck/bergamot-hms/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

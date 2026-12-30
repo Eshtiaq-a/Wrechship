@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/corse/#webpage",
   "name": "CORSE",
   "description": "Vessel Type: Escort. Area: France. Circumstances: Was sunk on 06/22/1976 for exercise",
-  "startDate": "1976",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/corse/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/corse/#wreck",
+    "name": "CORSE",
+    "description": "Vessel Type: Escort. Area: France. Circumstances: Was sunk on 06/22/1976 for exercise",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 46.92230461,
       "longitude": -5.88472442
     }
-  },
-  "url": "https://www.wreckship.me/wreck/corse/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

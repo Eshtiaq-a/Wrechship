@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/nano/#webpage",
   "name": "NANO",
   "description": "Vessel Type: Motorboat. Area: France. Circumstances: Sank on 08/13/2006",
-  "startDate": "2006",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/nano/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/nano/#wreck",
+    "name": "NANO",
+    "description": "Vessel Type: Motorboat. Area: France. Circumstances: Sank on 08/13/2006",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 47.18150591,
       "longitude": -2.45703228
     }
-  },
-  "url": "https://www.wreckship.me/wreck/nano/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

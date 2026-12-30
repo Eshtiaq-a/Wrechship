@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/hms-sahib/#webpage",
   "name": "HMS Sahib",
   "description": "An S-class submarine that was attacked by Climene and scuttled southwest of Tunis, Tunisia.",
-  "startDate": "24 April 1943",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/hms-sahib/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/hms-sahib/#wreck",
+    "name": "HMS Sahib",
+    "description": "An S-class submarine that was attacked by Climene and scuttled southwest of Tunis, Tunisia.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 37.483,
       "longitude": 10.767
     }
-  },
-  "url": "https://www.wreckship.me/wreck/hms-sahib/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

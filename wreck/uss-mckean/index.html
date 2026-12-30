@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/uss-mckean/#webpage",
   "name": "USS McKean",
   "description": "A Wickes-class destroyer sunk by Japanese aircraft off Bougainville.",
-  "startDate": "17 November 1943",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/uss-mckean/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "Solomon Sea",
+    "@id": "https://www.wreckship.me/wreck/uss-mckean/#wreck",
+    "name": "USS McKean",
+    "description": "A Wickes-class destroyer sunk by Japanese aircraft off Bougainville.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "Solomon Sea"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": -6.517,
       "longitude": 154.867
     }
-  },
-  "url": "https://www.wreckship.me/wreck/uss-mckean/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/adonis/#webpage",
   "name": "ADONIS",
   "description": "Vessel Type: Fishing boat, trawler. Area: France. Circumstances: Was submerged on 03/24/1997 as part of a fishing trip plan",
-  "startDate": "1997",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/adonis/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/adonis/#wreck",
+    "name": "ADONIS",
+    "description": "Vessel Type: Fishing boat, trawler. Area: France. Circumstances: Was submerged on 03/24/1997 as part of a fishing trip plan",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 47.63668818,
       "longitude": -3.5403727
     }
-  },
-  "url": "https://www.wreckship.me/wreck/adonis/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

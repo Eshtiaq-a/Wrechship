@@ -38,22 +38,35 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/ryusei-maru/#webpage",
   "name": "Ryusei Maru",
   "description": "Part of convoy; sunk by USS Rasher",
-  "startDate": "1944-02-25",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/ryusei-maru/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "Off Bali",
+    "@id": "https://www.wreckship.me/wreck/ryusei-maru/#wreck",
+    "name": "Ryusei Maru",
+    "description": "Part of convoy; sunk by USS Rasher",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "Off Bali"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": -8.5,
       "longitude": 115
     }
   },
-  "url": "https://www.wreckship.me/wreck/ryusei-maru/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  "datePublished": "1944-02-25"
 }
 </script>
 

@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/marie-jeanine/#webpage",
   "name": "MARIE JEANINE",
   "description": "Vessel Type: Fishing boat, trawler. Area: France. Circumstances: Sank on 12/17/1991",
-  "startDate": "1991",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/marie-jeanine/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/marie-jeanine/#wreck",
+    "name": "MARIE JEANINE",
+    "description": "Vessel Type: Fishing boat, trawler. Area: France. Circumstances: Sank on 12/17/1991",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 43.68472342,
       "longitude": -1.63460817
     }
-  },
-  "url": "https://www.wreckship.me/wreck/marie-jeanine/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

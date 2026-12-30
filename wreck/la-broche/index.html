@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/la-broche/#webpage",
   "name": "LA BROCHE",
   "description": "Vessel Type: Fishing boat, trawler. Area: France. Circumstances: Sank on 05/08/2006 following a fire in the engine compartment",
-  "startDate": "2006",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/la-broche/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/la-broche/#wreck",
+    "name": "LA BROCHE",
+    "description": "Vessel Type: Fishing boat, trawler. Area: France. Circumstances: Sank on 05/08/2006 following a fire in the engine compartment",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 46.69497848,
       "longitude": -2.07686038
     }
-  },
-  "url": "https://www.wreckship.me/wreck/la-broche/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

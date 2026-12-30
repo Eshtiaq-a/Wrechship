@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/le-petit-prince/#webpage",
   "name": "LE PETIT PRINCE",
   "description": "Vessel Type: Fishing boat, trawler. Area: France. Circumstances: Sank on 13/10/1974 following a collision with the Mar De Irlanda",
-  "startDate": "1974",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/le-petit-prince/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/le-petit-prince/#wreck",
+    "name": "LE PETIT PRINCE",
+    "description": "Vessel Type: Fishing boat, trawler. Area: France. Circumstances: Sank on 13/10/1974 following a collision with the Mar De Irlanda",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 45.98312492,
       "longitude": -1.68299341
     }
-  },
-  "url": "https://www.wreckship.me/wreck/le-petit-prince/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

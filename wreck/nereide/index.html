@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/nereide/#webpage",
   "name": "Nereide",
-  "description": "A Nautilus-class submarine that was torpedoed by U-5 near Palagru\u017ea in the Adriatic Sea.",
-  "startDate": "5 August 1915",
-  "location": {
+  "description": "A Nautilus-class submarine that was torpedoed by U-5 near Palagruža in the Adriatic Sea.",
+  "url": "https://www.wreckship.me/wreck/nereide/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/nereide/#wreck",
+    "name": "Nereide",
+    "description": "A Nautilus-class submarine that was torpedoed by U-5 near Palagruža in the Adriatic Sea.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 42.383,
       "longitude": 16.267
     }
-  },
-  "url": "https://www.wreckship.me/wreck/nereide/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

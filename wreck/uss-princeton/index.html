@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/uss-princeton/#webpage",
   "name": "USS Princeton",
   "description": "An Independence-class aircraft carrier that was sunk in the Battle of Leyte Gulf.",
-  "startDate": "24 October 1944",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/uss-princeton/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "Philippine Sea",
+    "@id": "https://www.wreckship.me/wreck/uss-princeton/#wreck",
+    "name": "USS Princeton",
+    "description": "An Independence-class aircraft carrier that was sunk in the Battle of Leyte Gulf.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "Philippine Sea"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 15.35,
       "longitude": 123.517
     }
-  },
-  "url": "https://www.wreckship.me/wreck/uss-princeton/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

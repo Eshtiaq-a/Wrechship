@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/devastation/#webpage",
   "name": "DEVASTATION",
   "description": "Vessel Type: n/a. Area: France. Circumstances: Stranded voluntarily on May 7, 1922 for recovery of various metals",
-  "startDate": "1922",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/devastation/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/devastation/#wreck",
+    "name": "DEVASTATION",
+    "description": "Vessel Type: n/a. Area: France. Circumstances: Stranded voluntarily on May 7, 1922 for recovery of various metals",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 47.70601853,
       "longitude": -3.37882189
     }
-  },
-  "url": "https://www.wreckship.me/wreck/devastation/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

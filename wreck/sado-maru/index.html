@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/sado-maru/#webpage",
   "name": "Sado Maru",
   "description": "A transport ship that was torpedoed by the American submarine USS Thresher.",
-  "startDate": "10 April 1942",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/sado-maru/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/sado-maru/#wreck",
+    "name": "Sado Maru",
+    "description": "A transport ship that was torpedoed by the American submarine USS Thresher.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 34.983,
       "longitude": 139.483
     }
-  },
-  "url": "https://www.wreckship.me/wreck/sado-maru/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

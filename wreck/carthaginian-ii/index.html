@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/carthaginian-ii/#webpage",
   "name": "Carthaginian II",
   "description": "A sailing boat that was sunk as an artificial reef.",
-  "startDate": "December 2005",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/carthaginian-ii/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "of Oceania",
+    "@id": "https://www.wreckship.me/wreck/carthaginian-ii/#wreck",
+    "name": "Carthaginian II",
+    "description": "A sailing boat that was sunk as an artificial reef.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "of Oceania"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 20.8627,
       "longitude": -156.6752
     }
-  },
-  "url": "https://www.wreckship.me/wreck/carthaginian-ii/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

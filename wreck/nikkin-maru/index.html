@@ -38,22 +38,35 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/nikkin-maru/#webpage",
   "name": "Nikkin Maru",
   "description": "Torpedoed by USS Tang en route Korea to Japan; likely no survivors",
-  "startDate": "1944-06-30",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/nikkin-maru/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/wrecks/nikkin-maru.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "Yellow Sea",
+    "@id": "https://www.wreckship.me/wreck/nikkin-maru/#wreck",
+    "name": "Nikkin Maru",
+    "description": "Torpedoed by USS Tang en route Korea to Japan; likely no survivors",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "Yellow Sea"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 34,
       "longitude": 125
     }
   },
-  "url": "https://www.wreckship.me/wreck/nikkin-maru/",
-  "image": "https://www.wreckship.me/assets/social/wrecks/nikkin-maru.png",
-  "additionalType": "MaritimeDisaster"
+  "datePublished": "1944-06-30"
 }
 </script>
 

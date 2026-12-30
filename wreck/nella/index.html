@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/nella/#webpage",
   "name": "NELLA",
   "description": "Vessel Type: Raft, barge. Area: France. Circumstances: Was sunk on 04/07/1998 voluntarily by the French Navy",
-  "startDate": "1998",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/nella/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/nella/#wreck",
+    "name": "NELLA",
+    "description": "Vessel Type: Raft, barge. Area: France. Circumstances: Was sunk on 04/07/1998 voluntarily by the French Navy",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 43.44400222,
       "longitude": 7.08392042
     }
-  },
-  "url": "https://www.wreckship.me/wreck/nella/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

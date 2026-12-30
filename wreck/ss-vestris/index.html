@@ -38,22 +38,35 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/ss-vestris/#webpage",
   "name": "SS Vestris",
   "description": "The British passenger liner listed heavily in a storm and capsized. Of the 325 aboard, 110 died, many because lifeboats could not be launched from the elevated side. The disaster led to major reforms in ship stability requirements.",
-  "startDate": "1928-11-12",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/ss-vestris/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "Atlantic Ocean, off Virginia, USA",
+    "@id": "https://www.wreckship.me/wreck/ss-vestris/#wreck",
+    "name": "SS Vestris",
+    "description": "The British passenger liner listed heavily in a storm and capsized. Of the 325 aboard, 110 died, many because lifeboats could not be launched from the elevated side. The disaster led to major reforms in ship stability requirements.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "Atlantic Ocean, off Virginia, USA"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 37.25,
       "longitude": -70.75
     }
   },
-  "url": "https://www.wreckship.me/wreck/ss-vestris/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  "datePublished": "1928-11-12"
 }
 </script>
 

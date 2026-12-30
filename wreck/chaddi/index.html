@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/chaddi/#webpage",
   "name": "CHADDI",
   "description": "Vessel Type: Coal cargo ship. Area: France. Circumstances: Sank in 1915",
-  "startDate": "1915",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/chaddi/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/chaddi/#wreck",
+    "name": "CHADDI",
+    "description": "Vessel Type: Coal cargo ship. Area: France. Circumstances: Sank in 1915",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 46.46830734,
       "longitude": -1.93759969
     }
-  },
-  "url": "https://www.wreckship.me/wreck/chaddi/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

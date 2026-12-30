@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/gallacier/#webpage",
   "name": "Gallacier",
-  "description": "The cargo ship foundered in the Atlantic Ocean (36\u00b022\u2032N 7\u00b008\u2032W / 36.367\u00b0N 7.133\u00b0W / 36.367; -7.133 (SS Gallacier)).",
-  "startDate": "1920",
-  "location": {
+  "description": "The cargo ship foundered in the Atlantic Ocean (36°22′N 7°08′W / 36.367°N 7.133°W / 36.367; -7.133 (SS Gallacier)).",
+  "url": "https://www.wreckship.me/wreck/gallacier/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/gallacier/#wreck",
+    "name": "Gallacier",
+    "description": "The cargo ship foundered in the Atlantic Ocean (36°22′N 7°08′W / 36.367°N 7.133°W / 36.367; -7.133 (SS Gallacier)).",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 36.367,
       "longitude": -7.133
     }
-  },
-  "url": "https://www.wreckship.me/wreck/gallacier/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

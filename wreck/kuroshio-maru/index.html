@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/kuroshio-maru/#webpage",
   "name": "Kuroshio Maru",
   "description": "A tanker that was sunk as a target off Aur Island.",
-  "startDate": "March 1960",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/kuroshio-maru/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "of Asia",
+    "@id": "https://www.wreckship.me/wreck/kuroshio-maru/#wreck",
+    "name": "Kuroshio Maru",
+    "description": "A tanker that was sunk as a target off Aur Island.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "of Asia"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 2.55,
       "longitude": 104.6667
     }
-  },
-  "url": "https://www.wreckship.me/wreck/kuroshio-maru/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

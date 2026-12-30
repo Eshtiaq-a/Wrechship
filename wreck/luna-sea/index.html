@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/luna-sea/#webpage",
   "name": "LUNA SEA",
   "description": "Vessel Type: Sailing ship. Area: France. Circumstances: 1st det. : The sailboat sank on 07/09/21 at 12:00 (local time)",
-  "startDate": "2021",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/luna-sea/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/luna-sea/#wreck",
+    "name": "LUNA SEA",
+    "description": "Vessel Type: Sailing ship. Area: France. Circumstances: 1st det. : The sailboat sank on 07/09/21 at 12:00 (local time)",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 16.23416617,
       "longitude": -61.92966465
     }
-  },
-  "url": "https://www.wreckship.me/wreck/luna-sea/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

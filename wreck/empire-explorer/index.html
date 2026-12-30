@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/empire-explorer/#webpage",
   "name": "Empire Explorer",
   "description": "A cargo ship that was torpedoed by U-575 northwest of Tobago.",
-  "startDate": "9 July 1942",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/empire-explorer/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/empire-explorer/#wreck",
+    "name": "Empire Explorer",
+    "description": "A cargo ship that was torpedoed by U-575 northwest of Tobago.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 11.667,
       "longitude": -60.917
     }
-  },
-  "url": "https://www.wreckship.me/wreck/empire-explorer/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

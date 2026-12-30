@@ -38,22 +38,35 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/rms-lusitania/#webpage",
   "name": "RMS Lusitania",
   "description": "The British ocean liner was torpedoed by German submarine U-20 during WWI, killing 1,198 including 128 Americans. The sinking turned public opinion against Germany and helped draw the US into the war.",
-  "startDate": "1915-05-07",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/rms-lusitania/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "Celtic Sea, off Old Head of Kinsale, Ireland",
+    "@id": "https://www.wreckship.me/wreck/rms-lusitania/#wreck",
+    "name": "RMS Lusitania",
+    "description": "The British ocean liner was torpedoed by German submarine U-20 during WWI, killing 1,198 including 128 Americans. The sinking turned public opinion against Germany and helped draw the US into the war.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "Celtic Sea, off Old Head of Kinsale, Ireland"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 51.4,
       "longitude": -8.55
     }
   },
-  "url": "https://www.wreckship.me/wreck/rms-lusitania/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  "datePublished": "1915-05-07"
 }
 </script>
 

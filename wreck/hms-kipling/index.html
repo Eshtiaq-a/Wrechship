@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/hms-kipling/#webpage",
   "name": "HMS Kipling",
   "description": "A K-class destroyer that was sunk by German bombers northwest of Mersa Matruh, Egypt.",
-  "startDate": "12 May 1942",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/hms-kipling/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/hms-kipling/#wreck",
+    "name": "HMS Kipling",
+    "description": "A K-class destroyer that was sunk by German bombers northwest of Mersa Matruh, Egypt.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 32.39,
       "longitude": 26.19
     }
-  },
-  "url": "https://www.wreckship.me/wreck/hms-kipling/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

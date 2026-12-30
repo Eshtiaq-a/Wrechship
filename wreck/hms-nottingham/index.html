@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/hms-nottingham/#webpage",
   "name": "HMS Nottingham",
   "description": "A Town-class light cruiser that was torpedoed by the Imperial German Navy submarine U-52 about 120 nautical miles (220 km; 140 mi) southeast of the Firth of Forth, Scotland, during the Action of 19 August 1916.",
-  "startDate": "19 August 1916",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/hms-nottingham/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/hms-nottingham/#wreck",
+    "name": "HMS Nottingham",
+    "description": "A Town-class light cruiser that was torpedoed by the Imperial German Navy submarine U-52 about 120 nautical miles (220 km; 140 mi) southeast of the Firth of Forth, Scotland, during the Action of 19 August 1916.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 55.4817,
       "longitude": 0.1917
     }
-  },
-  "url": "https://www.wreckship.me/wreck/hms-nottingham/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

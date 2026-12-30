@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/u58/#webpage",
   "name": "U58",
   "description": "Vessel Type: Submarine. Area: Ireland.",
-  "startDate": "1917",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/u58/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "Ireland",
+    "@id": "https://www.wreckship.me/wreck/u58/#wreck",
+    "name": "U58",
+    "description": "Vessel Type: Submarine. Area: Ireland.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "Ireland"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 51.60564,
       "longitude": -8.16487
     }
-  },
-  "url": "https://www.wreckship.me/wreck/u58/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

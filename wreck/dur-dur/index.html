@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/dur-dur/#webpage",
   "name": "DUR DUR",
   "description": "Vessel Type: Fishing boat, trawler. Area: France. Circumstances: Was rammed on 03/02/1992 by a Turkish freighter",
-  "startDate": "1992",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/dur-dur/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/dur-dur/#wreck",
+    "name": "DUR DUR",
+    "description": "Vessel Type: Fishing boat, trawler. Area: France. Circumstances: Was rammed on 03/02/1992 by a Turkish freighter",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 43.21485607,
       "longitude": 4.82438912
     }
-  },
-  "url": "https://www.wreckship.me/wreck/dur-dur/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

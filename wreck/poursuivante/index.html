@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/poursuivante/#webpage",
   "name": "POURSUIVANTE",
   "description": "Vessel Type: Torpedo boat. Area: France. Circumstances: Sank in 1946 during her towing to Italy where she was to be demolished",
-  "startDate": "1946",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/poursuivante/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/poursuivante/#wreck",
+    "name": "POURSUIVANTE",
+    "description": "Vessel Type: Torpedo boat. Area: France. Circumstances: Sank in 1946 during her towing to Italy where she was to be demolished",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 43.18324592,
       "longitude": 6.6792284
     }
-  },
-  "url": "https://www.wreckship.me/wreck/poursuivante/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

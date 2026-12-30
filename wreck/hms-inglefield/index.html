@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/hms-inglefield/#webpage",
   "name": "HMS Inglefield",
   "description": "An I-class destroyer that was sunk by a German bomber aircraft off Nettuno.",
-  "startDate": "25 February 1944",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/hms-inglefield/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "of Europe",
+    "@id": "https://www.wreckship.me/wreck/hms-inglefield/#wreck",
+    "name": "HMS Inglefield",
+    "description": "An I-class destroyer that was sunk by a German bomber aircraft off Nettuno.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "of Europe"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 41.4333,
       "longitude": 12.6333
     }
-  },
-  "url": "https://www.wreckship.me/wreck/hms-inglefield/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

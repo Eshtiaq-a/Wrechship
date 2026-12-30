@@ -38,22 +38,35 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/arisan-maru/#webpage",
   "name": "Arisan Maru",
   "description": "Transporting 1781 US/Allied POWs; torpedoed by US submarine; 9 POWs survived",
-  "startDate": "1944-10-24",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/arisan-maru/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/wrecks/arisan-maru.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "South China Sea",
+    "@id": "https://www.wreckship.me/wreck/arisan-maru/#wreck",
+    "name": "Arisan Maru",
+    "description": "Transporting 1781 US/Allied POWs; torpedoed by US submarine; 9 POWs survived",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "South China Sea"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 20,
       "longitude": 120
     }
   },
-  "url": "https://www.wreckship.me/wreck/arisan-maru/",
-  "image": "https://www.wreckship.me/assets/social/wrecks/arisan-maru.png",
-  "additionalType": "MaritimeDisaster"
+  "datePublished": "1944-10-24"
 }
 </script>
 

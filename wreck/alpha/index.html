@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/alpha/#webpage",
   "name": "ALPHA",
   "description": "Vessel Type: Cargo door. Area: France. Circumstances: Was bombed on 07/15/1940 by plane",
-  "startDate": "1940",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/alpha/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/alpha/#wreck",
+    "name": "ALPHA",
+    "description": "Vessel Type: Cargo door. Area: France. Circumstances: Was bombed on 07/15/1940 by plane",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 48.64899825,
       "longitude": -7.20146601
     }
-  },
-  "url": "https://www.wreckship.me/wreck/alpha/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

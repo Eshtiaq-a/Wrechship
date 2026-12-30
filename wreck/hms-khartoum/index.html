@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/hms-khartoum/#webpage",
   "name": "HMS Khartoum",
   "description": "A K-class destroyer that caught fire and sank off Perim.",
-  "startDate": "23 June 1940",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/hms-khartoum/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "of Asia",
+    "@id": "https://www.wreckship.me/wreck/hms-khartoum/#wreck",
+    "name": "HMS Khartoum",
+    "description": "A K-class destroyer that caught fire and sank off Perim.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "of Asia"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 12.6333,
       "longitude": 43.4
     }
-  },
-  "url": "https://www.wreckship.me/wreck/hms-khartoum/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

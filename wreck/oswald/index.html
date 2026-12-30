@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/oswald/#webpage",
   "name": "OSWALD",
   "description": "Vessel Type: Yacht. Area: France. Circumstances: Burned on 23/08/1975 during a trip between L'aberwrac'h and Jersey",
-  "startDate": "1975",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/oswald/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/oswald/#wreck",
+    "name": "OSWALD",
+    "description": "Vessel Type: Yacht. Area: France. Circumstances: Burned on 23/08/1975 during a trip between L'aberwrac'h and Jersey",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 48.86570933,
       "longitude": -3.98473992
     }
-  },
-  "url": "https://www.wreckship.me/wreck/oswald/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

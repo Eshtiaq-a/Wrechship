@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/brighton/#webpage",
   "name": "BRIGHTON",
   "description": "Vessel Type: Steamboat. Area: France. Circumstances: Sank on 06/01/1940",
-  "startDate": "1940",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/brighton/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/brighton/#wreck",
+    "name": "BRIGHTON",
+    "description": "Vessel Type: Steamboat. Area: France. Circumstances: Sank on 06/01/1940",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 51.05122526,
       "longitude": 2.17638588
     }
-  },
-  "url": "https://www.wreckship.me/wreck/brighton/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

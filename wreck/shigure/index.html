@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/shigure/#webpage",
   "name": "Shigure",
   "description": "A Shiratsuyu-class destroyer that was torpedoed by USS Blackfin 160 nautical miles (300 km; 180 mi) east of Kota Baru, British Malaya.",
-  "startDate": "24 January 1945",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/shigure/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "South China Sea",
+    "@id": "https://www.wreckship.me/wreck/shigure/#wreck",
+    "name": "Shigure",
+    "description": "A Shiratsuyu-class destroyer that was torpedoed by USS Blackfin 160 nautical miles (300 km; 180 mi) east of Kota Baru, British Malaya.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "South China Sea"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 6,
       "longitude": 103.8
     }
-  },
-  "url": "https://www.wreckship.me/wreck/shigure/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

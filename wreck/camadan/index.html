@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/camadan/#webpage",
   "name": "Camadan",
   "description": "A Turkish cargo ship that took on water and sank off Malta due to bad weather.",
-  "startDate": "12 March 2002",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/camadan/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "of Europe",
+    "@id": "https://www.wreckship.me/wreck/camadan/#wreck",
+    "name": "Camadan",
+    "description": "A Turkish cargo ship that took on water and sank off Malta due to bad weather.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "of Europe"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 35.51,
       "longitude": 14.53
     }
-  },
-  "url": "https://www.wreckship.me/wreck/camadan/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

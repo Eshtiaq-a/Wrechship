@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/herald-of-free-enterprise/#webpage",
   "name": "Herald of Free Enterprise",
   "description": "A RORO ferry that capsized four minutes out from Zeebrugge, resulting in 193 deaths.",
-  "startDate": "6 March 1987",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/herald-of-free-enterprise/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/wrecks/herald-of-free-enterprise.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "of Europe",
+    "@id": "https://www.wreckship.me/wreck/herald-of-free-enterprise/#wreck",
+    "name": "Herald of Free Enterprise",
+    "description": "A RORO ferry that capsized four minutes out from Zeebrugge, resulting in 193 deaths.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "of Europe"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 51.3746,
       "longitude": 3.1906
     }
-  },
-  "url": "https://www.wreckship.me/wreck/herald-of-free-enterprise/",
-  "image": "https://www.wreckship.me/assets/social/wrecks/herald-of-free-enterprise.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

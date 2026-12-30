@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/som/#webpage",
   "name": "Som",
-  "description": "A Som-class submarine that sank in a collision in the Sea of \u00c5land.",
-  "startDate": "10 May 1916",
-  "location": {
+  "description": "A Som-class submarine that sank in a collision in the Sea of Åland.",
+  "url": "https://www.wreckship.me/wreck/som/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "of Europe",
+    "@id": "https://www.wreckship.me/wreck/som/#wreck",
+    "name": "Som",
+    "description": "A Som-class submarine that sank in a collision in the Sea of Åland.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "of Europe"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 60,
       "longitude": 18.9333
     }
-  },
-  "url": "https://www.wreckship.me/wreck/som/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

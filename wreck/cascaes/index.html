@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/cascaes/#webpage",
   "name": "CASCAES",
   "description": "Vessel Type: Steamboat. Area: France. Circumstances: Captured and sunk by a submarine on 12/17/1916",
-  "startDate": "1916",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/cascaes/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/cascaes/#wreck",
+    "name": "CASCAES",
+    "description": "Vessel Type: Steamboat. Area: France. Circumstances: Captured and sunk by a submarine on 12/17/1916",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 45.84434922,
       "longitude": -1.4403172
     }
-  },
-  "url": "https://www.wreckship.me/wreck/cascaes/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

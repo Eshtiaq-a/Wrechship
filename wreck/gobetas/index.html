@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/gobetas/#webpage",
   "name": "GOBETAS",
   "description": "Vessel Type: Steamboat. Area: France. Circumstances: Sank on 11/02/1918 following a collision",
-  "startDate": "1918",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/gobetas/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/gobetas/#wreck",
+    "name": "GOBETAS",
+    "description": "Vessel Type: Steamboat. Area: France. Circumstances: Sank on 11/02/1918 following a collision",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 48.34324172,
       "longitude": -4.5206076
     }
-  },
-  "url": "https://www.wreckship.me/wreck/gobetas/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

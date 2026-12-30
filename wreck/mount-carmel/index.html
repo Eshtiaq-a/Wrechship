@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/mount-carmel/#webpage",
   "name": "MOUNT CARMEL",
   "description": "Vessel Type: Sailing ship. Area: France. Circumstances: Sank on 08/22/1918 after hitting a wreck",
-  "startDate": "1918",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/mount-carmel/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/mount-carmel/#wreck",
+    "name": "MOUNT CARMEL",
+    "description": "Vessel Type: Sailing ship. Area: France. Circumstances: Sank on 08/22/1918 after hitting a wreck",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 49.14237571,
       "longitude": -4.49031245
     }
-  },
-  "url": "https://www.wreckship.me/wreck/mount-carmel/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/hms-hermione/#webpage",
   "name": "HMS Hermione",
   "description": "A Dido-class light cruiser that was torpedoed by the German submarine U-205 north of Sallum, Egypt.",
-  "startDate": "16 June 1942",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/hms-hermione/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/hms-hermione/#wreck",
+    "name": "HMS Hermione",
+    "description": "A Dido-class light cruiser that was torpedoed by the German submarine U-205 north of Sallum, Egypt.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 33.333,
       "longitude": 26
     }
-  },
-  "url": "https://www.wreckship.me/wreck/hms-hermione/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

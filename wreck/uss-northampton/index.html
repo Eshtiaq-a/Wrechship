@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/uss-northampton/#webpage",
   "name": "USS Northampton",
   "description": "A Northampton-class heavy cruiser sunk by Japanese warships in Ironbottom Sound south southeast of Savo Island in the Battle of Tassafaronga.",
-  "startDate": "1 December 1942",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/uss-northampton/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/uss-northampton/#wreck",
+    "name": "USS Northampton",
+    "description": "A Northampton-class heavy cruiser sunk by Japanese warships in Ironbottom Sound south southeast of Savo Island in the Battle of Tassafaronga.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": -9.2,
       "longitude": 159.833
     }
-  },
-  "url": "https://www.wreckship.me/wreck/uss-northampton/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/hms-exmouth/#webpage",
   "name": "HMS Exmouth",
   "description": "An E-class destroyer that was torpedoed by U-22 in the Moray Firth.",
-  "startDate": "21 January 1940",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/hms-exmouth/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/hms-exmouth/#wreck",
+    "name": "HMS Exmouth",
+    "description": "An E-class destroyer that was torpedoed by U-22 in the Moray Firth.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 58.3,
       "longitude": -2.417
     }
-  },
-  "url": "https://www.wreckship.me/wreck/hms-exmouth/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

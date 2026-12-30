@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/petite-julie/#webpage",
   "name": "PETITE JULIE",
   "description": "Vessel Type: Fishing boat, trawler. Area: France. Circumstances: Sank on 04/18/1988 on purpose",
-  "startDate": "1988",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/petite-julie/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/petite-julie/#wreck",
+    "name": "PETITE JULIE",
+    "description": "Vessel Type: Fishing boat, trawler. Area: France. Circumstances: Sank on 04/18/1988 on purpose",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 49.39657698,
       "longitude": 0.11032055
     }
-  },
-  "url": "https://www.wreckship.me/wreck/petite-julie/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/californian/#webpage",
   "name": "CALIFORNIAN",
   "description": "Vessel Type: Steamboat. Area: France. Circumstances: Was hit by a mine on 06/22/1918",
-  "startDate": "1918",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/californian/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/californian/#wreck",
+    "name": "CALIFORNIAN",
+    "description": "Vessel Type: Steamboat. Area: France. Circumstances: Was hit by a mine on 06/22/1918",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 46.24896625,
       "longitude": -2.21802109
     }
-  },
-  "url": "https://www.wreckship.me/wreck/californian/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

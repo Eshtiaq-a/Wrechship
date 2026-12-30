@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/hey-daroma/#webpage",
   "name": "Hey Daroma",
-  "description": "The passenger/cargo ship was wrecked on a reef in the Gulf of Aqaba (28\u00b005\u2032N 34\u00b027\u2032E / 28.083\u00b0N 34.450\u00b0E / 28.083; 34.450), a total loss.",
-  "startDate": "1970",
-  "location": {
+  "description": "The passenger/cargo ship was wrecked on a reef in the Gulf of Aqaba (28°05′N 34°27′E / 28.083°N 34.450°E / 28.083; 34.450), a total loss.",
+  "url": "https://www.wreckship.me/wreck/hey-daroma/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/hey-daroma/#wreck",
+    "name": "Hey Daroma",
+    "description": "The passenger/cargo ship was wrecked on a reef in the Gulf of Aqaba (28°05′N 34°27′E / 28.083°N 34.450°E / 28.083; 34.450), a total loss.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 28.083,
       "longitude": 34.45
     }
-  },
-  "url": "https://www.wreckship.me/wreck/hey-daroma/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

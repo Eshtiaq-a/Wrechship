@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/ro-100/#webpage",
   "name": "Ro-100",
   "description": "A Ro-100-class submarine sunk by a mine in the Bougainville Strait 2 nautical miles (3.7 km; 2.3 mi) west of Oema Island in the Solomon Islands.",
-  "startDate": "25 November 1943",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/ro-100/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/ro-100/#wreck",
+    "name": "Ro-100",
+    "description": "A Ro-100-class submarine sunk by a mine in the Bougainville Strait 2 nautical miles (3.7 km; 2.3 mi) west of Oema Island in the Solomon Islands.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": -6.833,
       "longitude": 155.967
     }
-  },
-  "url": "https://www.wreckship.me/wreck/ro-100/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

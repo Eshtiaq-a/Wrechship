@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/hedwig/#webpage",
   "name": "Hedwig",
-  "description": "The cargo ship ran aground on a coral reef off Pratas Island (approximately 20\u00b0N 116\u00b0E / 20\u00b0N 116\u00b0E / 20; 116) and was wrecked.",
-  "startDate": "1930",
-  "location": {
+  "description": "The cargo ship ran aground on a coral reef off Pratas Island (approximately 20°N 116°E / 20°N 116°E / 20; 116) and was wrecked.",
+  "url": "https://www.wreckship.me/wreck/hedwig/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/hedwig/#wreck",
+    "name": "Hedwig",
+    "description": "The cargo ship ran aground on a coral reef off Pratas Island (approximately 20°N 116°E / 20°N 116°E / 20; 116) and was wrecked.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 20,
       "longitude": 116
     }
-  },
-  "url": "https://www.wreckship.me/wreck/hedwig/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

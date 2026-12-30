@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/la-tantine/#webpage",
   "name": "LA TANTINE",
   "description": "Vessel Type: Crane barge. Area: France. Circumstances: Sank around 1960",
-  "startDate": "1960",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/la-tantine/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/la-tantine/#wreck",
+    "name": "LA TANTINE",
+    "description": "Vessel Type: Crane barge. Area: France. Circumstances: Sank around 1960",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 43.0206151,
       "longitude": 6.35862179
     }
-  },
-  "url": "https://www.wreckship.me/wreck/la-tantine/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

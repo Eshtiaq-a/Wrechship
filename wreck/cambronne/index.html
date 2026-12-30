@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/cambronne/#webpage",
   "name": "CAMBRONNE",
   "description": "Vessel Type: Fishing boat, trawler. Area: France. Circumstances: Sank on 01/22/2000, probably following an eighth note (unconfirmed)",
-  "startDate": "2000",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/cambronne/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/cambronne/#wreck",
+    "name": "CAMBRONNE",
+    "description": "Vessel Type: Fishing boat, trawler. Area: France. Circumstances: Sank on 01/22/2000, probably following an eighth note (unconfirmed)",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 50.04577023,
       "longitude": 0.37531188
     }
-  },
-  "url": "https://www.wreckship.me/wreck/cambronne/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

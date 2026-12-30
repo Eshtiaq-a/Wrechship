@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/uss-perch/#webpage",
   "name": "USS Perch",
   "description": "A Porpoise-class submarine scuttled northwest of Surabaya, Java, after Japanese warships damaged the vessel.",
-  "startDate": "3 March 1942",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/uss-perch/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "Java Sea",
+    "@id": "https://www.wreckship.me/wreck/uss-perch/#wreck",
+    "name": "USS Perch",
+    "description": "A Porpoise-class submarine scuttled northwest of Surabaya, Java, after Japanese warships damaged the vessel.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "Java Sea"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": -6.5,
       "longitude": 113.833
     }
-  },
-  "url": "https://www.wreckship.me/wreck/uss-perch/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

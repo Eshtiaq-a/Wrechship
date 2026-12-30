@@ -38,22 +38,35 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/rigel/#webpage",
   "name": "Rigel",
   "description": "Bombed by Fairey Barracuda bombers; mostly Soviet/Polish/Serbian POWs",
-  "startDate": "1944-11-00",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/rigel/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/wrecks/rigel.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "Off Norway",
+    "@id": "https://www.wreckship.me/wreck/rigel/#wreck",
+    "name": "Rigel",
+    "description": "Bombed by Fairey Barracuda bombers; mostly Soviet/Polish/Serbian POWs",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "Off Norway"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 67.3,
       "longitude": 14.6
     }
   },
-  "url": "https://www.wreckship.me/wreck/rigel/",
-  "image": "https://www.wreckship.me/assets/social/wrecks/rigel.png",
-  "additionalType": "MaritimeDisaster"
+  "datePublished": "1944-11-00"
 }
 </script>
 

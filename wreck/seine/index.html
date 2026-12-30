@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/seine/#webpage",
   "name": "SEINE",
   "description": "Vessel Type: Carrier. Area: France. Circumstances: The Seine sank on 12/21/1932 following a waterway",
-  "startDate": "1932",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/seine/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/seine/#wreck",
+    "name": "SEINE",
+    "description": "Vessel Type: Carrier. Area: France. Circumstances: The Seine sank on 12/21/1932 following a waterway",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 45.69561348,
       "longitude": -1.91632458
     }
-  },
-  "url": "https://www.wreckship.me/wreck/seine/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

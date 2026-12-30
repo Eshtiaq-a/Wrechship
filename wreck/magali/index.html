@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/magali/#webpage",
   "name": "MAGALI",
   "description": "Vessel Type: Fishing boat, trawler. Area: France. Circumstances: Sank on 11/07/1997",
-  "startDate": "1997",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/magali/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/magali/#wreck",
+    "name": "MAGALI",
+    "description": "Vessel Type: Fishing boat, trawler. Area: France. Circumstances: Sank on 11/07/1997",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 47.24284121,
       "longitude": -2.25721129
     }
-  },
-  "url": "https://www.wreckship.me/wreck/magali/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/tamaya/#webpage",
   "name": "TAMAYA",
   "description": "Vessel Type: Old merchant ship. Area: France. Circumstances: Sank at the anchorage of St Pierre as a result of the fiery cloud of 05/08/1902",
-  "startDate": "1902",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/tamaya/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/tamaya/#wreck",
+    "name": "TAMAYA",
+    "description": "Vessel Type: Old merchant ship. Area: France. Circumstances: Sank at the anchorage of St Pierre as a result of the fiery cloud of 05/08/1902",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 14.73767869,
       "longitude": -61.18372092
     }
-  },
-  "url": "https://www.wreckship.me/wreck/tamaya/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

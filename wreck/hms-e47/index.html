@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/hms-e47/#webpage",
   "name": "HMS E47",
   "description": "An E-class submarine that was sunk about 6 nautical miles (11 km) northwest of Texel.",
-  "startDate": "20 August 1917",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/hms-e47/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "of Europe",
+    "@id": "https://www.wreckship.me/wreck/hms-e47/#wreck",
+    "name": "HMS E47",
+    "description": "An E-class submarine that was sunk about 6 nautical miles (11 km) northwest of Texel.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "of Europe"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 53.1022,
       "longitude": 4.5578
     }
-  },
-  "url": "https://www.wreckship.me/wreck/hms-e47/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

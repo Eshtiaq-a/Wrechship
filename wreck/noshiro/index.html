@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/noshiro/#webpage",
   "name": "Noshiro",
   "description": "An Agano-class light cruiser sunk by United States Navy aircraft south of Mindoro during the Battle of Leyte Gulf.",
-  "startDate": "26 October 1944",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/noshiro/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "Sulu Sea",
+    "@id": "https://www.wreckship.me/wreck/noshiro/#wreck",
+    "name": "Noshiro",
+    "description": "An Agano-class light cruiser sunk by United States Navy aircraft south of Mindoro during the Battle of Leyte Gulf.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "Sulu Sea"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 11.7,
       "longitude": 121.683
     }
-  },
-  "url": "https://www.wreckship.me/wreck/noshiro/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

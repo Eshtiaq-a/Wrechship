@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/british-consul/#webpage",
   "name": "British Consul",
   "description": "A tanker that was torpedoed by U-564 near Grenada.",
-  "startDate": "19 August 1942",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/british-consul/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/british-consul/#wreck",
+    "name": "British Consul",
+    "description": "A tanker that was torpedoed by U-564 near Grenada.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 11.967,
       "longitude": -62.633
     }
-  },
-  "url": "https://www.wreckship.me/wreck/british-consul/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

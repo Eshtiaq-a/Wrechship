@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/arethuse/#webpage",
   "name": "ARETHUSE",
   "description": "Vessel Type: Ketch. Area: France. Circumstances: Was sunk on 12/03/1917 by gunfire by a submarine",
-  "startDate": "1917",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/arethuse/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/arethuse/#wreck",
+    "name": "ARETHUSE",
+    "description": "Vessel Type: Ketch. Area: France. Circumstances: Was sunk on 12/03/1917 by gunfire by a submarine",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 46.04896025,
       "longitude": -2.44995225
     }
-  },
-  "url": "https://www.wreckship.me/wreck/arethuse/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

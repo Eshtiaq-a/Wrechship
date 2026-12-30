@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/uss-seawolf/#webpage",
   "name": "USS Seawolf",
   "description": "A Sargo-class submarine sunk in error off Morotai by the U.S. Navy destroyer escort USS Richard M. Rowell.",
-  "startDate": "3 October 1944",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/uss-seawolf/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "Philippine Sea",
+    "@id": "https://www.wreckship.me/wreck/uss-seawolf/#wreck",
+    "name": "USS Seawolf",
+    "description": "A Sargo-class submarine sunk in error off Morotai by the U.S. Navy destroyer escort USS Richard M. Rowell.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "Philippine Sea"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 2.533,
       "longitude": 129.3
     }
-  },
-  "url": "https://www.wreckship.me/wreck/uss-seawolf/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

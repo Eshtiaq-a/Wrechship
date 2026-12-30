@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/harpagas/#webpage",
   "name": "HARPAGAS",
   "description": "Vessel Type: Barge. Area: France. Circumstances: Sank on 08/19/1944",
-  "startDate": "1944",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/harpagas/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/harpagas/#wreck",
+    "name": "HARPAGAS",
+    "description": "Vessel Type: Barge. Area: France. Circumstances: Sank on 08/19/1944",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 49.37057185,
       "longitude": -0.63207816
     }
-  },
-  "url": "https://www.wreckship.me/wreck/harpagas/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

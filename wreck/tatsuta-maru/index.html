@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/tatsuta-maru/#webpage",
   "name": "Tatsuta Maru",
   "description": "An ocean liner converted into a troopship that was torpedoed by USS Tarpon 42 miles (68 km) east of Mikura-jima, Japan.",
-  "startDate": "8 February 1943",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/tatsuta-maru/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/tatsuta-maru/#wreck",
+    "name": "Tatsuta Maru",
+    "description": "An ocean liner converted into a troopship that was torpedoed by USS Tarpon 42 miles (68 km) east of Mikura-jima, Japan.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 34,
       "longitude": 140
     }
-  },
-  "url": "https://www.wreckship.me/wreck/tatsuta-maru/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

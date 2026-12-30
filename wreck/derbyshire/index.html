@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/derbyshire/#webpage",
   "name": "Derbyshire",
   "description": "A 169,000-gross ton bulk carrier, the largest British ship ever to have been lost at sea. She sank 230 nautical miles (430 km; 260 mi) off Okinawa, Japan, claiming the lives of all 44 on board. Kowloon Bridge was a sister ship.",
-  "startDate": "10 September 1980",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/derbyshire/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "Philippine Sea",
+    "@id": "https://www.wreckship.me/wreck/derbyshire/#wreck",
+    "name": "Derbyshire",
+    "description": "A 169,000-gross ton bulk carrier, the largest British ship ever to have been lost at sea. She sank 230 nautical miles (430 km; 260 mi) off Okinawa, Japan, claiming the lives of all 44 on board. Kowloon Bridge was a sister ship.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "Philippine Sea"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 25.5,
       "longitude": 130.5
     }
-  },
-  "url": "https://www.wreckship.me/wreck/derbyshire/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

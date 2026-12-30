@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/phenix/#webpage",
   "name": "PHENIX",
   "description": "Vessel Type: Coaster. Area: France. Circumstances: Sank on 10/10/1969",
-  "startDate": "1969",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/phenix/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/phenix/#wreck",
+    "name": "PHENIX",
+    "description": "Vessel Type: Coaster. Area: France. Circumstances: Sank on 10/10/1969",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 50.87801939,
       "longitude": 1.53605268
     }
-  },
-  "url": "https://www.wreckship.me/wreck/phenix/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

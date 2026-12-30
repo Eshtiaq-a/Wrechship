@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/s-7/#webpage",
   "name": "S-7",
   "description": "A Soviet S-class submarine that was torpedoed by Vesihiisi off Stockholm.",
-  "startDate": "21 October 1942",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/s-7/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "of Europe",
+    "@id": "https://www.wreckship.me/wreck/s-7/#wreck",
+    "name": "S-7",
+    "description": "A Soviet S-class submarine that was torpedoed by Vesihiisi off Stockholm.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "of Europe"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 59.85,
       "longitude": 19.5333
     }
-  },
-  "url": "https://www.wreckship.me/wreck/s-7/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

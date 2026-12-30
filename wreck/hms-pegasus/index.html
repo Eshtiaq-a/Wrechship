@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/hms-pegasus/#webpage",
   "name": "HMS Pegasus",
-  "description": "A Pelorus-class protected cruiser that sank in the harbor at Zanzibar due to damage sustained earlier in the day in combat with the Imperial German Navy light cruiser SMS K\u00f6nigsberg during the Battle of Zanzibar.",
-  "startDate": "20 September 1914",
-  "location": {
+  "description": "A Pelorus-class protected cruiser that sank in the harbor at Zanzibar due to damage sustained earlier in the day in combat with the Imperial German Navy light cruiser SMS Königsberg during the Battle of Zanzibar.",
+  "url": "https://www.wreckship.me/wreck/hms-pegasus/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/hms-pegasus/#wreck",
+    "name": "HMS Pegasus",
+    "description": "A Pelorus-class protected cruiser that sank in the harbor at Zanzibar due to damage sustained earlier in the day in combat with the Imperial German Navy light cruiser SMS Königsberg during the Battle of Zanzibar.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": -6.1483,
       "longitude": 39.1933
     }
-  },
-  "url": "https://www.wreckship.me/wreck/hms-pegasus/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/atlantic-conveyor/#webpage",
   "name": "Atlantic Conveyor",
   "description": "A roll-on/roll-off container ship owned by Cunard. Hit by two Argentine air-launched missiles on 25 May with the loss of 12 crew including the captain. Sank three days later while under tow.",
-  "startDate": "28 May 1982",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/atlantic-conveyor/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/atlantic-conveyor/#wreck",
+    "name": "Atlantic Conveyor",
+    "description": "A roll-on/roll-off container ship owned by Cunard. Hit by two Argentine air-launched missiles on 25 May with the loss of 12 crew including the captain. Sank three days later while under tow.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": -50.667,
       "longitude": -54.467
     }
-  },
-  "url": "https://www.wreckship.me/wreck/atlantic-conveyor/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/ro-64/#webpage",
   "name": "Ro-64",
   "description": "A Type L4 submarine sunk by a mine in Hiroshima Bay.",
-  "startDate": "12 April 1945",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/ro-64/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "Seto Inland Sea",
+    "@id": "https://www.wreckship.me/wreck/ro-64/#wreck",
+    "name": "Ro-64",
+    "description": "A Type L4 submarine sunk by a mine in Hiroshima Bay.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "Seto Inland Sea"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 34.233,
       "longitude": 132.267
     }
-  },
-  "url": "https://www.wreckship.me/wreck/ro-64/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/songdal/#webpage",
   "name": "Songdal",
   "description": "Vessel Type: Barque. Area: Ireland.",
-  "startDate": "1917",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/songdal/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "Ireland",
+    "@id": "https://www.wreckship.me/wreck/songdal/#wreck",
+    "name": "Songdal",
+    "description": "Vessel Type: Barque. Area: Ireland.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "Ireland"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 50.16667,
       "longitude": -10.25
     }
-  },
-  "url": "https://www.wreckship.me/wreck/songdal/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

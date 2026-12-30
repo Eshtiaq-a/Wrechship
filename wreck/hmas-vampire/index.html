@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/hmas-vampire/#webpage",
   "name": "HMAS Vampire",
   "description": "A V-class destroyer sunk by Imperial Japanese Navy aircraft off the coast of Ceylon.",
-  "startDate": "9 April 1942",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/hmas-vampire/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/hmas-vampire/#wreck",
+    "name": "HMAS Vampire",
+    "description": "A V-class destroyer sunk by Imperial Japanese Navy aircraft off the coast of Ceylon.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 7.583,
       "longitude": 82.083
     }
-  },
-  "url": "https://www.wreckship.me/wreck/hmas-vampire/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

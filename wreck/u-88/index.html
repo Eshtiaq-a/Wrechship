@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/u-88/#webpage",
   "name": "U-88",
   "description": "A Type VIIC U-boat that was sunk by HMS Faulknor south of Svalbard.",
-  "startDate": "12 September 1942",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/u-88/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "Greenland Sea",
+    "@id": "https://www.wreckship.me/wreck/u-88/#wreck",
+    "name": "U-88",
+    "description": "A Type VIIC U-boat that was sunk by HMS Faulknor south of Svalbard.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "Greenland Sea"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 75.067,
       "longitude": 4.817
     }
-  },
-  "url": "https://www.wreckship.me/wreck/u-88/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

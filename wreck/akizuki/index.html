@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/akizuki/#webpage",
   "name": "Akizuki",
-  "description": "An Akizuki-class destroyer that was sunk by US forces northeast of Cape Enga\u00f1o.",
-  "startDate": "25 October 1944",
-  "location": {
+  "description": "An Akizuki-class destroyer that was sunk by US forces northeast of Cape Engaño.",
+  "url": "https://www.wreckship.me/wreck/akizuki/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "Philippine Sea",
+    "@id": "https://www.wreckship.me/wreck/akizuki/#wreck",
+    "name": "Akizuki",
+    "description": "An Akizuki-class destroyer that was sunk by US forces northeast of Cape Engaño.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "Philippine Sea"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 20.483,
       "longitude": 126.5
     }
-  },
-  "url": "https://www.wreckship.me/wreck/akizuki/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

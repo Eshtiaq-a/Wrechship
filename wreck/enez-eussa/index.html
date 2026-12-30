@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/enez-eussa/#webpage",
   "name": "ENEZ EUSSA",
   "description": "Vessel Type: Ferry. Area: France. Circumstances: Was submerged on 09/06/1997 to serve as a dive site",
-  "startDate": "1997",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/enez-eussa/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/enez-eussa/#wreck",
+    "name": "ENEZ EUSSA",
+    "description": "Vessel Type: Ferry. Area: France. Circumstances: Was submerged on 09/06/1997 to serve as a dive site",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 47.75706379,
       "longitude": -4.30566653
     }
-  },
-  "url": "https://www.wreckship.me/wreck/enez-eussa/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

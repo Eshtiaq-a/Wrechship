@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/sertico/#webpage",
   "name": "SERTICO",
   "description": "Vessel Type: Steamboat. Area: France. Circumstances: Grounded and sank on 02/08/1913 following a boiler failure",
-  "startDate": "1913",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/sertico/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/sertico/#wreck",
+    "name": "SERTICO",
+    "description": "Vessel Type: Steamboat. Area: France. Circumstances: Grounded and sank on 02/08/1913 following a boiler failure",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 43.34699174,
       "longitude": 4.74711874
     }
-  },
-  "url": "https://www.wreckship.me/wreck/sertico/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

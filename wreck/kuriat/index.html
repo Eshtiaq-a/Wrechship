@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/kuriat/#webpage",
   "name": "KURIAT",
   "description": "Vessel Type: n/a. Area: France. Circumstances: Sank on 04/10/1975",
-  "startDate": "1975",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/kuriat/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/kuriat/#wreck",
+    "name": "KURIAT",
+    "description": "Vessel Type: n/a. Area: France. Circumstances: Sank on 04/10/1975",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 42.66563833,
       "longitude": 5.83225916
     }
-  },
-  "url": "https://www.wreckship.me/wreck/kuriat/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

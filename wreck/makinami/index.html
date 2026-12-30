@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/makinami/#webpage",
   "name": "Makinami",
   "description": "A Yngumo-class destroyer sunk by United States Navy destroyers 55 nautical miles (102 km; 63 mi) east southeast of Cape St. George on New Ireland in the Battle of Cape St. George.",
-  "startDate": "25 November 1943",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/makinami/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/makinami/#wreck",
+    "name": "Makinami",
+    "description": "A Yngumo-class destroyer sunk by United States Navy destroyers 55 nautical miles (102 km; 63 mi) east southeast of Cape St. George on New Ireland in the Battle of Cape St. George.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": -5.233,
       "longitude": 153.833
     }
-  },
-  "url": "https://www.wreckship.me/wreck/makinami/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

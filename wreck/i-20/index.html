@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/i-20/#webpage",
   "name": "I-20",
   "description": "A Type C1 submarine sunk off Espiritu Santo either by the United States Navy destroyers USS Wadsworth on 1 September or USS Ellet on 3 September.",
-  "startDate": "1 or 3 September 1943",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/i-20/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "Coral Sea",
+    "@id": "https://www.wreckship.me/wreck/i-20/#wreck",
+    "name": "I-20",
+    "description": "A Type C1 submarine sunk off Espiritu Santo either by the United States Navy destroyers USS Wadsworth on 1 September or USS Ellet on 3 September.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "Coral Sea"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": -14.25,
       "longitude": 161.883
     }
-  },
-  "url": "https://www.wreckship.me/wreck/i-20/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

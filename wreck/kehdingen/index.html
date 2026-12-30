@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/kehdingen/#webpage",
   "name": "Kehdingen",
   "description": "A weather ship that was scuttled off Store Koldewey to prevent capture.",
-  "startDate": "1 September 1944",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/kehdingen/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "of North America",
+    "@id": "https://www.wreckship.me/wreck/kehdingen/#wreck",
+    "name": "Kehdingen",
+    "description": "A weather ship that was scuttled off Store Koldewey to prevent capture.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "of North America"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 76.5,
       "longitude": -19.0333
     }
-  },
-  "url": "https://www.wreckship.me/wreck/kehdingen/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

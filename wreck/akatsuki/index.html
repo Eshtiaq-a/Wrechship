@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/akatsuki/#webpage",
   "name": "Akatsuki",
   "description": "An Akatsuki-class destroyer that sank after striking a mine off Dalniy southeast of Tieshan, China.",
-  "startDate": "17 May 1904",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/akatsuki/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "Yellow Sea",
+    "@id": "https://www.wreckship.me/wreck/akatsuki/#wreck",
+    "name": "Akatsuki",
+    "description": "An Akatsuki-class destroyer that sank after striking a mine off Dalniy southeast of Tieshan, China.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "Yellow Sea"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 38.633,
       "longitude": 121.083
     }
-  },
-  "url": "https://www.wreckship.me/wreck/akatsuki/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

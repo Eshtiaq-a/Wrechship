@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/argo/#webpage",
   "name": "ARGO",
   "description": "Vessel Type: Steamboat. Area: France. Circumstances: The Argo sank on 02/08/1916 after hitting a mine",
-  "startDate": "1916",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/argo/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/argo/#wreck",
+    "name": "ARGO",
+    "description": "Vessel Type: Steamboat. Area: France. Circumstances: The Argo sank on 02/08/1916 after hitting a mine",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 50.72110861,
       "longitude": 1.4194721
     }
-  },
-  "url": "https://www.wreckship.me/wreck/argo/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

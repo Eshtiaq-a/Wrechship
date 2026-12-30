@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/mikonos/#webpage",
   "name": "MIKONOS",
   "description": "Vessel Type: n/a. Area: France. Circumstances: Run aground in May 1936 with rudder damage. Charcoal loading",
-  "startDate": "1936",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/mikonos/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/mikonos/#wreck",
+    "name": "MIKONOS",
+    "description": "Vessel Type: n/a. Area: France. Circumstances: Run aground in May 1936 with rudder damage. Charcoal loading",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 48.47501738,
       "longitude": -5.09108545
     }
-  },
-  "url": "https://www.wreckship.me/wreck/mikonos/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

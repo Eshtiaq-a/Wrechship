@@ -38,22 +38,35 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/msc-napoli/#webpage",
   "name": "MSC Napoli",
   "description": "The container ship suffered severe hull damage in a storm and was deliberately beached off the English coast to prevent it from breaking apart.",
-  "startDate": "2007-01-18",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/msc-napoli/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/wrecks/msc-napoli.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "English Channel, off Devon, England",
+    "@id": "https://www.wreckship.me/wreck/msc-napoli/#wreck",
+    "name": "MSC Napoli",
+    "description": "The container ship suffered severe hull damage in a storm and was deliberately beached off the English coast to prevent it from breaking apart.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "English Channel, off Devon, England"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 50.47,
       "longitude": -3.12
     }
   },
-  "url": "https://www.wreckship.me/wreck/msc-napoli/",
-  "image": "https://www.wreckship.me/assets/social/wrecks/msc-napoli.png",
-  "additionalType": "MaritimeDisaster"
+  "datePublished": "2007-01-18"
 }
 </script>
 

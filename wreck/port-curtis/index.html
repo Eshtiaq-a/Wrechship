@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/port-curtis/#webpage",
   "name": "PORT CURTIS",
   "description": "Vessel Type: Bulk carrier. Area: France. Circumstances: Sank on 08/07/1917",
-  "startDate": "1917",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/port-curtis/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/port-curtis/#wreck",
+    "name": "PORT CURTIS",
+    "description": "Vessel Type: Bulk carrier. Area: France. Circumstances: Sank on 08/07/1917",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 47.56565783,
       "longitude": -5.56806784
     }
-  },
-  "url": "https://www.wreckship.me/wreck/port-curtis/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

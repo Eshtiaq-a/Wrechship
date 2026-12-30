@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/city-of-francfort/#webpage",
   "name": "CITY OF FRANCFORT",
   "description": "Vessel Type: Coal cargo ship. Area: France. Circumstances: Sank on 03/27/1922",
-  "startDate": "1922",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/city-of-francfort/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/city-of-francfort/#wreck",
+    "name": "CITY OF FRANCFORT",
+    "description": "Vessel Type: Coal cargo ship. Area: France. Circumstances: Sank on 03/27/1922",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 48.30401652,
       "longitude": -4.8802394
     }
-  },
-  "url": "https://www.wreckship.me/wreck/city-of-francfort/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

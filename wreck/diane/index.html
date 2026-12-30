@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/diane/#webpage",
   "name": "DIANE",
   "description": "Vessel Type: Fishing boat, trawler. Area: France. Circumstances: Breakage of the transom on 05/20/1983",
-  "startDate": "1983",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/diane/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/diane/#wreck",
+    "name": "DIANE",
+    "description": "Vessel Type: Fishing boat, trawler. Area: France. Circumstances: Breakage of the transom on 05/20/1983",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 49.53694769,
       "longitude": 0.01571508
     }
-  },
-  "url": "https://www.wreckship.me/wreck/diane/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

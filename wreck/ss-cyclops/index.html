@@ -38,22 +38,35 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/ss-cyclops/#webpage",
   "name": "SS Cyclops",
   "description": "SS Cyclops was a cargo ship. Incident: Torpedoed, off Cape Cod, USA.",
-  "startDate": "1942-01-12",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/ss-cyclops/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "Torpedoed, off Cape Cod, USA",
+    "@id": "https://www.wreckship.me/wreck/ss-cyclops/#wreck",
+    "name": "SS Cyclops",
+    "description": "SS Cyclops was a cargo ship. Incident: Torpedoed, off Cape Cod, USA.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "Torpedoed, off Cape Cod, USA"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 40.33,
       "longitude": -69
     }
   },
-  "url": "https://www.wreckship.me/wreck/ss-cyclops/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  "datePublished": "1942-01-12"
 }
 </script>
 

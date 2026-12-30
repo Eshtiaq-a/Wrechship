@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/uss-neches/#webpage",
   "name": "USS Neches",
   "description": "A replenishment oiler that was torpedoed by the Japanese submarine I-72 about 120 nautical miles (220 km; 140 mi) west of Pearl Harbor.",
-  "startDate": "23 January 1942",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/uss-neches/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/uss-neches/#wreck",
+    "name": "USS Neches",
+    "description": "A replenishment oiler that was torpedoed by the Japanese submarine I-72 about 120 nautical miles (220 km; 140 mi) west of Pearl Harbor.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 21.017,
       "longitude": -160.1
     }
-  },
-  "url": "https://www.wreckship.me/wreck/uss-neches/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

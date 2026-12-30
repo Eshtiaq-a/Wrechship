@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/moravia/#webpage",
   "name": "Moravia",
   "description": "Vessel Type: Trawler. Area: Ireland.",
-  "startDate": "1989",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/moravia/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "Ireland",
+    "@id": "https://www.wreckship.me/wreck/moravia/#wreck",
+    "name": "Moravia",
+    "description": "Vessel Type: Trawler. Area: Ireland.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "Ireland"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 55.43231,
       "longitude": -7.01693
     }
-  },
-  "url": "https://www.wreckship.me/wreck/moravia/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

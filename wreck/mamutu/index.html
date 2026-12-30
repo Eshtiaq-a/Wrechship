@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/mamutu/#webpage",
   "name": "Mamutu",
   "description": "A motor vessel sunk by the Imperial Japanese Navy submarine Ro-33 in the Gulf of Papua.",
-  "startDate": "7 August 1942",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/mamutu/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "Coral Sea",
+    "@id": "https://www.wreckship.me/wreck/mamutu/#wreck",
+    "name": "Mamutu",
+    "description": "A motor vessel sunk by the Imperial Japanese Navy submarine Ro-33 in the Gulf of Papua.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "Coral Sea"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": -9.183,
       "longitude": 144.2
     }
-  },
-  "url": "https://www.wreckship.me/wreck/mamutu/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

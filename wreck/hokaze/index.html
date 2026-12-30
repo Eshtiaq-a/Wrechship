@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/hokaze/#webpage",
   "name": "Hokaze",
   "description": "A Minekaze-class destroyer that was sunk by USS Paddle.",
-  "startDate": "6 July 1944",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/hokaze/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "of Asia",
+    "@id": "https://www.wreckship.me/wreck/hokaze/#wreck",
+    "name": "Hokaze",
+    "description": "A Minekaze-class destroyer that was sunk by USS Paddle.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "of Asia"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 3.4,
       "longitude": 125.4667
     }
-  },
-  "url": "https://www.wreckship.me/wreck/hokaze/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

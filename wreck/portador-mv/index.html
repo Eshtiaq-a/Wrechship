@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/portador-mv/#webpage",
   "name": "Portador (MV)",
   "description": "Vessel Type: n/a. Area: Ireland.",
-  "startDate": "1943",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/portador-mv/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "Ireland",
+    "@id": "https://www.wreckship.me/wreck/portador-mv/#wreck",
+    "name": "Portador (MV)",
+    "description": "Vessel Type: n/a. Area: Ireland.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "Ireland"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 51.25,
       "longitude": -15.56667
     }
-  },
-  "url": "https://www.wreckship.me/wreck/portador-mv/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

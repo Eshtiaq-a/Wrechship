@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/heinkel-111/#webpage",
   "name": "HEINKEL 111",
   "description": "Vessel Type: Aircraft. Area: France. Circumstances: Was shot down at the end of World War II",
-  "startDate": "1945",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/heinkel-111/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/heinkel-111/#wreck",
+    "name": "HEINKEL 111",
+    "description": "Vessel Type: Aircraft. Area: France. Circumstances: Was shot down at the end of World War II",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 43.0605853,
       "longitude": 6.00831004
     }
-  },
-  "url": "https://www.wreckship.me/wreck/heinkel-111/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

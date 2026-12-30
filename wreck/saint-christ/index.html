@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/saint-christ/#webpage",
   "name": "SAINT CHRIST",
   "description": "Vessel Type: Fishing boat, trawler. Area: France. Circumstances: Sank in December 1993",
-  "startDate": "1993",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/saint-christ/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/saint-christ/#wreck",
+    "name": "SAINT CHRIST",
+    "description": "Vessel Type: Fishing boat, trawler. Area: France. Circumstances: Sank in December 1993",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 43.40395702,
       "longitude": 3.73886369
     }
-  },
-  "url": "https://www.wreckship.me/wreck/saint-christ/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

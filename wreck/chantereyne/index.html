@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/chantereyne/#webpage",
   "name": "CHANTEREYNE",
   "description": "Vessel Type: Fishing boat, trawler. Area: France. Circumstances: Sank on 07/09/1987 on purpose",
-  "startDate": "1987",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/chantereyne/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/chantereyne/#wreck",
+    "name": "CHANTEREYNE",
+    "description": "Vessel Type: Fishing boat, trawler. Area: France. Circumstances: Sank on 07/09/1987 on purpose",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 49.7394437,
       "longitude": -1.53888269
     }
-  },
-  "url": "https://www.wreckship.me/wreck/chantereyne/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

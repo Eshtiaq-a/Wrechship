@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/shiratsuyu/#webpage",
   "name": "Shiratsuyu",
   "description": "A Shiratsuyu-class destroyer that collided with Seiyo Maru 90 nautical miles (170 km; 100 mi) southeast of Surigao Strait.",
-  "startDate": "15 June 1944",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/shiratsuyu/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "Philippine Sea",
+    "@id": "https://www.wreckship.me/wreck/shiratsuyu/#wreck",
+    "name": "Shiratsuyu",
+    "description": "A Shiratsuyu-class destroyer that collided with Seiyo Maru 90 nautical miles (170 km; 100 mi) southeast of Surigao Strait.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "Philippine Sea"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 9.15,
       "longitude": 126.85
     }
-  },
-  "url": "https://www.wreckship.me/wreck/shiratsuyu/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

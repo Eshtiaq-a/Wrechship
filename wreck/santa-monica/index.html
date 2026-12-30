@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/santa-monica/#webpage",
   "name": "SANTA MONICA",
   "description": "Vessel Type: Yacht. Area: France. Circumstances: Sank on 09/15/2006",
-  "startDate": "2006",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/santa-monica/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/santa-monica/#wreck",
+    "name": "SANTA MONICA",
+    "description": "Vessel Type: Yacht. Area: France. Circumstances: Sank on 09/15/2006",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 43.62299812,
       "longitude": 7.17783589
     }
-  },
-  "url": "https://www.wreckship.me/wreck/santa-monica/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

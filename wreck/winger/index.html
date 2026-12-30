@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/winger/#webpage",
   "name": "WINGER",
   "description": "Vessel Type: Fishing boat, trawler. Area: France. Circumstances: Sank on 07/16/1993 following a water leak",
-  "startDate": "1993",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/winger/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/winger/#wreck",
+    "name": "WINGER",
+    "description": "Vessel Type: Fishing boat, trawler. Area: France. Circumstances: Sank on 07/16/1993 following a water leak",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 43.58222291,
       "longitude": -1.75127376
     }
-  },
-  "url": "https://www.wreckship.me/wreck/winger/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

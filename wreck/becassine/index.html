@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/becassine/#webpage",
   "name": "BECASSINE",
   "description": "Vessel Type: Sailing ship. Area: France. Circumstances: Sank on 05/26/2006",
-  "startDate": "2006",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/becassine/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/becassine/#wreck",
+    "name": "BECASSINE",
+    "description": "Vessel Type: Sailing ship. Area: France. Circumstances: Sank on 05/26/2006",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 46.41166706,
       "longitude": -1.64166321
     }
-  },
-  "url": "https://www.wreckship.me/wreck/becassine/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

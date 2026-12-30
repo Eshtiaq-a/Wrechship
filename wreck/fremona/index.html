@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/fremona/#webpage",
   "name": "FREMONA",
   "description": "Vessel Type: Steamboat. Area: France. Circumstances: Was torpedoed on 07/31/1917 by a German submarine",
-  "startDate": "1917",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/fremona/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/fremona/#wreck",
+    "name": "FREMONA",
+    "description": "Vessel Type: Steamboat. Area: France. Circumstances: Was torpedoed on 07/31/1917 by a German submarine",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 48.91570958,
       "longitude": -4.18474592
     }
-  },
-  "url": "https://www.wreckship.me/wreck/fremona/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

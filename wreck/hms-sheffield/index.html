@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/hms-sheffield/#webpage",
   "name": "HMS Sheffield",
   "description": "Type 42 destroyer. Was badly damaged by an Argentine air-launched missile on 4 May 1982 during the Falklands War; foundered six days later while under tow.",
-  "startDate": "10 May 1982",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/hms-sheffield/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/hms-sheffield/#wreck",
+    "name": "HMS Sheffield",
+    "description": "Type 42 destroyer. Was badly damaged by an Argentine air-launched missile on 4 May 1982 during the Falklands War; foundered six days later while under tow.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": -53.067,
       "longitude": -56.933
     }
-  },
-  "url": "https://www.wreckship.me/wreck/hms-sheffield/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/memphis/#webpage",
   "name": "Memphis",
-  "description": "The cargo ship struck a mine and sank in the Mediterranean Sea at 33\u00b050\u2032N 27\u00b034\u2032E / 33.833\u00b0N 27.567\u00b0E / 33.833; 27.567.",
-  "startDate": "1948",
-  "location": {
+  "description": "The cargo ship struck a mine and sank in the Mediterranean Sea at 33°50′N 27°34′E / 33.833°N 27.567°E / 33.833; 27.567.",
+  "url": "https://www.wreckship.me/wreck/memphis/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/memphis/#wreck",
+    "name": "Memphis",
+    "description": "The cargo ship struck a mine and sank in the Mediterranean Sea at 33°50′N 27°34′E / 33.833°N 27.567°E / 33.833; 27.567.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 33.833,
       "longitude": 27.567
     }
-  },
-  "url": "https://www.wreckship.me/wreck/memphis/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

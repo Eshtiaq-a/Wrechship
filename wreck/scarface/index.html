@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/scarface/#webpage",
   "name": "SCARFACE",
   "description": "Vessel Type: Fishing boat, trawler. Area: France. Circumstances: Sank on 03/06/1989, the trawl still in the water",
-  "startDate": "1989",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/scarface/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/scarface/#wreck",
+    "name": "SCARFACE",
+    "description": "Vessel Type: Fishing boat, trawler. Area: France. Circumstances: Sank on 03/06/1989, the trawl still in the water",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 49.57807789,
       "longitude": -0.36752184
     }
-  },
-  "url": "https://www.wreckship.me/wreck/scarface/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

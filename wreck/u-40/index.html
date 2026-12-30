@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/u-40/#webpage",
   "name": "U 40",
   "description": "Vessel Type: Submarine. Area: France. Circumstances: Was sunk by a mine on 10/13/1939",
-  "startDate": "1939",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/u-40/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/u-40/#wreck",
+    "name": "U 40",
+    "description": "Vessel Type: Submarine. Area: France. Circumstances: Was sunk by a mine on 10/13/1939",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 51.12470562,
       "longitude": 1.799799
     }
-  },
-  "url": "https://www.wreckship.me/wreck/u-40/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

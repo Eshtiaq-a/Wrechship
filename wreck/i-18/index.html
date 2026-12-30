@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/i-18/#webpage",
   "name": "I-18",
   "description": "A Type C1 submarine sunk 200 nautical miles (370 km; 230 mi) south of San Cristobal in the Solomon Islands by the United States Navy destroyer USS Fletcher.",
-  "startDate": "11 February 1943",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/i-18/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "Coral Sea",
+    "@id": "https://www.wreckship.me/wreck/i-18/#wreck",
+    "name": "I-18",
+    "description": "A Type C1 submarine sunk 200 nautical miles (370 km; 230 mi) south of San Cristobal in the Solomon Islands by the United States Navy destroyer USS Fletcher.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "Coral Sea"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": -14.25,
       "longitude": 161.883
     }
-  },
-  "url": "https://www.wreckship.me/wreck/i-18/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

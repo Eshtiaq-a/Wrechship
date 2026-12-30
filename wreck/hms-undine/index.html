@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/hms-undine/#webpage",
   "name": "HMS Undine",
   "description": "A U-class submarine that was attacked by German minesweepers and scuttled.",
-  "startDate": "7 January 1940",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/hms-undine/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/hms-undine/#wreck",
+    "name": "HMS Undine",
+    "description": "A U-class submarine that was attacked by German minesweepers and scuttled.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 54.0981,
       "longitude": 7.4047
     }
-  },
-  "url": "https://www.wreckship.me/wreck/hms-undine/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

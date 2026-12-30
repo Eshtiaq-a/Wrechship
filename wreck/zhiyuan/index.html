@@ -23,7 +23,6 @@ page-kind: wreck-detail
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Zhiyuan shipwreck location and details">
-<meta property="article:published_time" content="Unknown-01-01T00:00:00Z">
 <meta property="article:modified_time" content="2026-12-17T00:00:00Z">
 <meta property="article:section" content="Maritime Disasters">
 <meta property="article:tag" content="Cargo/Merchant">
@@ -38,22 +37,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/zhiyuan/#webpage",
   "name": "Zhiyuan",
   "description": "An armored cruiser that was sunk in the Battle of Yalu River.",
-  "startDate": "17 September 1894",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/zhiyuan/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "Yellow Sea",
+    "@id": "https://www.wreckship.me/wreck/zhiyuan/#wreck",
+    "name": "Zhiyuan",
+    "description": "An armored cruiser that was sunk in the Battle of Yalu River.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "Yellow Sea"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 39.2139,
       "longitude": 123.1264
     }
-  },
-  "url": "https://www.wreckship.me/wreck/zhiyuan/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

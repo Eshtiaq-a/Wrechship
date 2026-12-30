@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/hms-vestal/#webpage",
   "name": "HMS Vestal",
   "description": "An Algerine-class minesweeper damaged by a kamikaze attack and subsequently scuttled.",
-  "startDate": "26 July 1945",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/hms-vestal/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/hms-vestal/#wreck",
+    "name": "HMS Vestal",
+    "description": "An Algerine-class minesweeper damaged by a kamikaze attack and subsequently scuttled.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 7.083,
       "longitude": 97.833
     }
-  },
-  "url": "https://www.wreckship.me/wreck/hms-vestal/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/centaure/#webpage",
   "name": "CENTAURE",
   "description": "Vessel Type: Fishing boat, trawler. Area: France. Circumstances: Sank in June 1991",
-  "startDate": "1991",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/centaure/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/centaure/#wreck",
+    "name": "CENTAURE",
+    "description": "Vessel Type: Fishing boat, trawler. Area: France. Circumstances: Sank in June 1991",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 46.29364147,
       "longitude": -1.31565658
     }
-  },
-  "url": "https://www.wreckship.me/wreck/centaure/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

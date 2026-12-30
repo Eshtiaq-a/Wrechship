@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/aurora/#webpage",
   "name": "Aurora",
-  "description": "The cargo ship foundered in the Baltic Sea (approximately 59\u00b0N 19\u00b0E / 59\u00b0N 19\u00b0E / 59; 19).",
-  "startDate": "1929",
-  "location": {
+  "description": "The cargo ship foundered in the Baltic Sea (approximately 59°N 19°E / 59°N 19°E / 59; 19).",
+  "url": "https://www.wreckship.me/wreck/aurora/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/aurora/#wreck",
+    "name": "Aurora",
+    "description": "The cargo ship foundered in the Baltic Sea (approximately 59°N 19°E / 59°N 19°E / 59; 19).",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 59,
       "longitude": 19
     }
-  },
-  "url": "https://www.wreckship.me/wreck/aurora/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

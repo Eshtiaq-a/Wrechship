@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/seaforth/#webpage",
   "name": "Seaforth",
-  "description": "The cargo ship collided with Cristina ( Spain) in the Bristol Channel (50\u00b042\u2032N 5\u00b007\u2032W / 50.700\u00b0N 5.117\u00b0W / 50.700; -5.117) and sank. Her crew were rescued by Cristina.",
-  "startDate": "1929",
-  "location": {
+  "description": "The cargo ship collided with Cristina ( Spain) in the Bristol Channel (50°42′N 5°07′W / 50.700°N 5.117°W / 50.700; -5.117) and sank. Her crew were rescued by Cristina.",
+  "url": "https://www.wreckship.me/wreck/seaforth/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/seaforth/#wreck",
+    "name": "Seaforth",
+    "description": "The cargo ship collided with Cristina ( Spain) in the Bristol Channel (50°42′N 5°07′W / 50.700°N 5.117°W / 50.700; -5.117) and sank. Her crew were rescued by Cristina.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 50.7,
       "longitude": -5.117
     }
-  },
-  "url": "https://www.wreckship.me/wreck/seaforth/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

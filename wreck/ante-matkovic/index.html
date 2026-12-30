@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/ante-matkovic/#webpage",
   "name": "Ante Matkovic",
   "description": "A merchant ship that was torpedoed by U-159.",
-  "startDate": "19 June 1942",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/ante-matkovic/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/ante-matkovic/#wreck",
+    "name": "Ante Matkovic",
+    "description": "A merchant ship that was torpedoed by U-159.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 12.083,
       "longitude": -72.5
     }
-  },
-  "url": "https://www.wreckship.me/wreck/ante-matkovic/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/yamabiko-maru/#webpage",
   "name": "Yamabiko Maru",
   "description": "A repair ship that was torpedoed by the American submarine USS Steelhead about 200 nautical miles (370 km; 230 mi) south of Hamamatsu, Japan.",
-  "startDate": "13 January 1944",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/yamabiko-maru/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/yamabiko-maru/#wreck",
+    "name": "Yamabiko Maru",
+    "description": "A repair ship that was torpedoed by the American submarine USS Steelhead about 200 nautical miles (370 km; 230 mi) south of Hamamatsu, Japan.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 31.467,
       "longitude": 137.733
     }
-  },
-  "url": "https://www.wreckship.me/wreck/yamabiko-maru/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

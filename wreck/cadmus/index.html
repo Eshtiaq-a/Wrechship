@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/cadmus/#webpage",
   "name": "Cadmus",
   "description": "A merchant ship that sank after being torpedoed by U-129.",
-  "startDate": "1 July 1942",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/cadmus/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/cadmus/#wreck",
+    "name": "Cadmus",
+    "description": "A merchant ship that sank after being torpedoed by U-129.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 22.833,
       "longitude": -92.25
     }
-  },
-  "url": "https://www.wreckship.me/wreck/cadmus/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

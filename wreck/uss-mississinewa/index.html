@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/uss-mississinewa/#webpage",
   "name": "USS Mississinewa",
   "description": "A Cimarron-class replenishment oiler that was sunk by a Kaiten, a type of Japanese suicide craft.",
-  "startDate": "20 November 1944",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/uss-mississinewa/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "Philippine Sea",
+    "@id": "https://www.wreckship.me/wreck/uss-mississinewa/#wreck",
+    "name": "USS Mississinewa",
+    "description": "A Cimarron-class replenishment oiler that was sunk by a Kaiten, a type of Japanese suicide craft.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "Philippine Sea"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 9.9789,
       "longitude": 139.6626
     }
-  },
-  "url": "https://www.wreckship.me/wreck/uss-mississinewa/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

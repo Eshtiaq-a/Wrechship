@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/uss-tide/#webpage",
   "name": "USS TIDE",
   "description": "Vessel Type: Mine hunter (or dredger). Area: France. Circumstances: Sank on 06/07/1944 on a mine",
-  "startDate": "1944",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/uss-tide/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/uss-tide/#wreck",
+    "name": "USS TIDE",
+    "description": "Vessel Type: Mine hunter (or dredger). Area: France. Circumstances: Sank on 06/07/1944 on a mine",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 49.43490718,
       "longitude": -1.0609453
     }
-  },
-  "url": "https://www.wreckship.me/wreck/uss-tide/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

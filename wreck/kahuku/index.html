@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/kahuku/#webpage",
   "name": "Kahuku",
   "description": "A merchant ship that was torpedoed by U-126.",
-  "startDate": "16 June 1942",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/kahuku/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/kahuku/#wreck",
+    "name": "Kahuku",
+    "description": "A merchant ship that was torpedoed by U-126.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 11.9,
       "longitude": -63.117
     }
-  },
-  "url": "https://www.wreckship.me/wreck/kahuku/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

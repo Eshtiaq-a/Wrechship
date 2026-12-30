@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/oswego-ss/#webpage",
   "name": "Oswego (SS)",
   "description": "Vessel Type: Steamship. Area: Ireland.",
-  "startDate": "1917",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/oswego-ss/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "Ireland",
+    "@id": "https://www.wreckship.me/wreck/oswego-ss/#wreck",
+    "name": "Oswego (SS)",
+    "description": "Vessel Type: Steamship. Area: Ireland.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "Ireland"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 48.73333,
       "longitude": -10.25
     }
-  },
-  "url": "https://www.wreckship.me/wreck/oswego-ss/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

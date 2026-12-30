@@ -38,22 +38,35 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/ss-dorchester/#webpage",
   "name": "SS Dorchester",
   "description": "SS Dorchester was a troopship. Incident: Torpedoed, North Atlantic.",
-  "startDate": "1943-02-03",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/ss-dorchester/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "Torpedoed, North Atlantic",
+    "@id": "https://www.wreckship.me/wreck/ss-dorchester/#wreck",
+    "name": "SS Dorchester",
+    "description": "SS Dorchester was a troopship. Incident: Torpedoed, North Atlantic.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "Torpedoed, North Atlantic"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 59,
       "longitude": -41
     }
   },
-  "url": "https://www.wreckship.me/wreck/ss-dorchester/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  "datePublished": "1943-02-03"
 }
 </script>
 

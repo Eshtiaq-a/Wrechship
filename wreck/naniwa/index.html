@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/naniwa/#webpage",
   "name": "Naniwa",
   "description": "A Naniwa-class protected cruiser that ran aground off Urup.",
-  "startDate": "26 June 1912",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/naniwa/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "Sea of Okhotsk",
+    "@id": "https://www.wreckship.me/wreck/naniwa/#wreck",
+    "name": "Naniwa",
+    "description": "A Naniwa-class protected cruiser that ran aground off Urup.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "Sea of Okhotsk"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 46.5,
       "longitude": 150.167
     }
-  },
-  "url": "https://www.wreckship.me/wreck/naniwa/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

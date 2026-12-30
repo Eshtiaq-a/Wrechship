@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/hms-odin/#webpage",
   "name": "HMS Odin",
   "description": "An Odin-class submarine that was sunk by Italian destroyers in the Gulf of Taranto.",
-  "startDate": "14 June 1940",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/hms-odin/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "of Europe",
+    "@id": "https://www.wreckship.me/wreck/hms-odin/#wreck",
+    "name": "HMS Odin",
+    "description": "An Odin-class submarine that was sunk by Italian destroyers in the Gulf of Taranto.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "of Europe"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 39.5,
       "longitude": 17.5
     }
-  },
-  "url": "https://www.wreckship.me/wreck/hms-odin/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

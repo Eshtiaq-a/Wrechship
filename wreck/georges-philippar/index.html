@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/georges-philippar/#webpage",
   "name": "Georges Philippar",
   "description": "An ocean liner that caught fire and sank near Mukalla, Yemen.",
-  "startDate": "19 May 1932",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/georges-philippar/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/georges-philippar/#wreck",
+    "name": "Georges Philippar",
+    "description": "An ocean liner that caught fire and sank near Mukalla, Yemen.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 14.333,
       "longitude": 50.417
     }
-  },
-  "url": "https://www.wreckship.me/wreck/georges-philippar/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

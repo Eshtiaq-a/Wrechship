@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/i-123/#webpage",
   "name": "I-123",
   "description": "A Kiraisen-type submarine sunk by the United States Navy destroyer minelayer USS Gamble 60 nautical miles (110 km; 69 mi) east of Savo Island in the Solomon Islands.",
-  "startDate": "29 August 1942",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/i-123/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/i-123/#wreck",
+    "name": "I-123",
+    "description": "A Kiraisen-type submarine sunk by the United States Navy destroyer minelayer USS Gamble 60 nautical miles (110 km; 69 mi) east of Savo Island in the Solomon Islands.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": -9.35,
       "longitude": 160.717
     }
-  },
-  "url": "https://www.wreckship.me/wreck/i-123/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

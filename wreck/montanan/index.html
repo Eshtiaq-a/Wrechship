@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/montanan/#webpage",
   "name": "Montanan",
   "description": "A cargo ship that was torpedoed by the Imperial Japanese Navy submarine I-27 150 nautical miles (280 km; 170 mi) south of Masirah Island, Oman.",
-  "startDate": "3 June 1943",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/montanan/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/montanan/#wreck",
+    "name": "Montanan",
+    "description": "A cargo ship that was torpedoed by the Imperial Japanese Navy submarine I-27 150 nautical miles (280 km; 170 mi) south of Masirah Island, Oman.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 17.0844,
       "longitude": 58.0833
     }
-  },
-  "url": "https://www.wreckship.me/wreck/montanan/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

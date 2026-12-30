@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/uss-hammann/#webpage",
   "name": "USS Hammann",
   "description": "A Sims-class destroyer that was torpedoed by I-168 in the Battle of Midway.",
-  "startDate": "6 June 1942",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/uss-hammann/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/uss-hammann/#wreck",
+    "name": "USS Hammann",
+    "description": "A Sims-class destroyer that was torpedoed by I-168 in the Battle of Midway.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 30.6,
       "longitude": -176.567
     }
-  },
-  "url": "https://www.wreckship.me/wreck/uss-hammann/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/vanguard/#webpage",
   "name": "VANGUARD",
   "description": "Vessel Type: Ketch. Area: France. Circumstances: Sank on 11/16/1916",
-  "startDate": "1916",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/vanguard/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/wrecks/vanguard.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/vanguard/#wreck",
+    "name": "VANGUARD",
+    "description": "Vessel Type: Ketch. Area: France. Circumstances: Sank on 11/16/1916",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 49.96575983,
       "longitude": -0.01803009
     }
-  },
-  "url": "https://www.wreckship.me/wreck/vanguard/",
-  "image": "https://www.wreckship.me/assets/social/wrecks/vanguard.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

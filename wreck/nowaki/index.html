@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/nowaki/#webpage",
   "name": "Nowaki",
   "description": "A Kagero-class destroyer that was sunk by the American destroyer USS Owen southeast of Legazpi in the Philippines.",
-  "startDate": "26 October 1944",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/nowaki/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "Philippine Sea",
+    "@id": "https://www.wreckship.me/wreck/nowaki/#wreck",
+    "name": "Nowaki",
+    "description": "A Kagero-class destroyer that was sunk by the American destroyer USS Owen southeast of Legazpi in the Philippines.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "Philippine Sea"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 13,
       "longitude": 124.9
     }
-  },
-  "url": "https://www.wreckship.me/wreck/nowaki/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

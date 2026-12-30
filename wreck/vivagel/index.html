@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/vivagel/#webpage",
   "name": "VIVAGEL",
   "description": "Vessel Type: Fishing boat, trawler. Area: France. Circumstances: Sank on 08/31/1940 on a mine",
-  "startDate": "1940",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/vivagel/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/vivagel/#wreck",
+    "name": "VIVAGEL",
+    "description": "Vessel Type: Fishing boat, trawler. Area: France. Circumstances: Sank on 08/31/1940 on a mine",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 46.1389657,
       "longitude": -1.26183631
     }
-  },
-  "url": "https://www.wreckship.me/wreck/vivagel/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

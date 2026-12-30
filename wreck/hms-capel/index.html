@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/hms-capel/#webpage",
   "name": "HMS CAPEL",
   "description": "Vessel Type: Old military ship. Area: France. Circumstances: Was sunk on 12/26/1944 by the German submarine U486",
-  "startDate": "1944",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/hms-capel/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/hms-capel/#wreck",
+    "name": "HMS CAPEL",
+    "description": "Vessel Type: Old military ship. Area: France. Circumstances: Was sunk on 12/26/1944 by the German submarine U486",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 49.80977905,
       "longitude": -1.7598588
     }
-  },
-  "url": "https://www.wreckship.me/wreck/hms-capel/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

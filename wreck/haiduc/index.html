@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/haiduc/#webpage",
   "name": "HAIDUC",
   "description": "Vessel Type: Yacht. Area: France. Circumstances: Sank on 10/21/1980",
-  "startDate": "1980",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/haiduc/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/haiduc/#wreck",
+    "name": "HAIDUC",
+    "description": "Vessel Type: Yacht. Area: France. Circumstances: Sank on 10/21/1980",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 45.93226966,
       "longitude": -7.00138501
     }
-  },
-  "url": "https://www.wreckship.me/wreck/haiduc/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/u-25/#webpage",
   "name": "U-25",
   "description": "A Type 1A U-boat that struck a mine north of Terschelling, Netherlands.",
-  "startDate": "1 August 1940",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/u-25/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/u-25/#wreck",
+    "name": "U-25",
+    "description": "A Type 1A U-boat that struck a mine north of Terschelling, Netherlands.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 54.233,
       "longitude": 5.117
     }
-  },
-  "url": "https://www.wreckship.me/wreck/u-25/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

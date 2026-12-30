@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/uss-henley/#webpage",
   "name": "USS Henley",
   "description": "A Bagley-class destroyer that was torpedoed by Japanese submarine Ro-108.",
-  "startDate": "3 October 1943",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/uss-henley/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "Solomon Sea",
+    "@id": "https://www.wreckship.me/wreck/uss-henley/#wreck",
+    "name": "USS Henley",
+    "description": "A Bagley-class destroyer that was torpedoed by Japanese submarine Ro-108.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "Solomon Sea"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": -7.667,
       "longitude": 148.1
     }
-  },
-  "url": "https://www.wreckship.me/wreck/uss-henley/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

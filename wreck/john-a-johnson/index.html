@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/john-a-johnson/#webpage",
   "name": "John A. Johnson",
   "description": "A Liberty ship that was torpedoed and shelled by the Japanese submarine I-12 splitting in half.",
-  "startDate": "29 October 1944",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/john-a-johnson/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/john-a-johnson/#wreck",
+    "name": "John A. Johnson",
+    "description": "A Liberty ship that was torpedoed and shelled by the Japanese submarine I-12 splitting in half.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 29.605,
       "longitude": -141.717
     }
-  },
-  "url": "https://www.wreckship.me/wreck/john-a-johnson/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

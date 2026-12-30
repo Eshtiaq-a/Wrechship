@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/hms-whitley/#webpage",
   "name": "HMS Whitley",
   "description": "A V and W-class destroyer beached on the coast of Belgium between Nieuwpoort and La Panne after suffering crippling damage in an attack by German dive bombers during the Battle of France.",
-  "startDate": "19 May 1940",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/hms-whitley/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/hms-whitley/#wreck",
+    "name": "HMS Whitley",
+    "description": "A V and W-class destroyer beached on the coast of Belgium between Nieuwpoort and La Panne after suffering crippling damage in an attack by German dive bombers during the Battle of France.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 51.1511,
       "longitude": 2.6594
     }
-  },
-  "url": "https://www.wreckship.me/wreck/hms-whitley/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

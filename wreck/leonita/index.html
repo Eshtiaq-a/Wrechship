@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/leonita/#webpage",
   "name": "Leonita",
-  "description": "The cargo ship foundered in the Atlantic Ocean (36\u00b024\u2032N 7\u00b030\u2032W / 36.400\u00b0N 7.500\u00b0W / 36.400; -7.500).",
-  "startDate": "1921",
-  "location": {
+  "description": "The cargo ship foundered in the Atlantic Ocean (36°24′N 7°30′W / 36.400°N 7.500°W / 36.400; -7.500).",
+  "url": "https://www.wreckship.me/wreck/leonita/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/leonita/#wreck",
+    "name": "Leonita",
+    "description": "The cargo ship foundered in the Atlantic Ocean (36°24′N 7°30′W / 36.400°N 7.500°W / 36.400; -7.500).",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 36.4,
       "longitude": -7.5
     }
-  },
-  "url": "https://www.wreckship.me/wreck/leonita/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

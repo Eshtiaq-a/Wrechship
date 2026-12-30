@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/amagiri/#webpage",
   "name": "Amagiri",
   "description": "A Fubuki-class destroyer that struck a mine near Balikpapan.",
-  "startDate": "23 April 1944",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/amagiri/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "of Asia",
+    "@id": "https://www.wreckship.me/wreck/amagiri/#wreck",
+    "name": "Amagiri",
+    "description": "A Fubuki-class destroyer that struck a mine near Balikpapan.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "of Asia"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": -2.1667,
       "longitude": 116.75
     }
-  },
-  "url": "https://www.wreckship.me/wreck/amagiri/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

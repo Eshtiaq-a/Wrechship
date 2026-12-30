@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/st-jacques/#webpage",
   "name": "St. Jacques",
-  "description": "The sailing ship sank in the Atlantic Ocean (4\u00b012\u2032N 8\u00b015\u2032W / 4.200\u00b0N 8.250\u00b0W / 4.200; -8.250). Her crew were rescued by Else Hugo Stinnes ( Germany).",
-  "startDate": "1922",
-  "location": {
+  "description": "The sailing ship sank in the Atlantic Ocean (4°12′N 8°15′W / 4.200°N 8.250°W / 4.200; -8.250). Her crew were rescued by Else Hugo Stinnes ( Germany).",
+  "url": "https://www.wreckship.me/wreck/st-jacques/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/st-jacques/#wreck",
+    "name": "St. Jacques",
+    "description": "The sailing ship sank in the Atlantic Ocean (4°12′N 8°15′W / 4.200°N 8.250°W / 4.200; -8.250). Her crew were rescued by Else Hugo Stinnes ( Germany).",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 4.2,
       "longitude": -8.25
     }
-  },
-  "url": "https://www.wreckship.me/wreck/st-jacques/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

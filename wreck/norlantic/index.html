@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/norlantic/#webpage",
   "name": "Norlantic",
   "description": "A cargo ship that was sunk by U-69 about 90 nautical miles (170 km) east of Bonaire.",
-  "startDate": "13 May 1942",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/norlantic/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/norlantic/#wreck",
+    "name": "Norlantic",
+    "description": "A cargo ship that was sunk by U-69 about 90 nautical miles (170 km) east of Bonaire.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 14.033,
       "longitude": -83.217
     }
-  },
-  "url": "https://www.wreckship.me/wreck/norlantic/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

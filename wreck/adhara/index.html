@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/adhara/#webpage",
   "name": "ADHARA",
   "description": "Vessel Type: Fishing boat, trawler. Area: France. Circumstances: Stranded in October 1993",
-  "startDate": "1993",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/adhara/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/adhara/#wreck",
+    "name": "ADHARA",
+    "description": "Vessel Type: Fishing boat, trawler. Area: France. Circumstances: Stranded in October 1993",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 47.73562368,
       "longitude": -3.33634668
     }
-  },
-  "url": "https://www.wreckship.me/wreck/adhara/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

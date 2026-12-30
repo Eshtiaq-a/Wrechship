@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/fubuki/#webpage",
   "name": "Fubuki",
   "description": "A Fubuki-class destroyer sunk by the United States Navy heavy cruiser USS San Francisco and light cruiser USS Boise off Guadalcanal in the Battle of Cape Esperance.",
-  "startDate": "11 October 1942",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/fubuki/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/fubuki/#wreck",
+    "name": "Fubuki",
+    "description": "A Fubuki-class destroyer sunk by the United States Navy heavy cruiser USS San Francisco and light cruiser USS Boise off Guadalcanal in the Battle of Cape Esperance.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": -9.1,
       "longitude": 159.65
     }
-  },
-  "url": "https://www.wreckship.me/wreck/fubuki/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

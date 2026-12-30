@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/hms-vanguard/#webpage",
   "name": "HMS Vanguard",
   "description": "A St Vincent-class battleship sunk by an accidental internal explosion at Scapa Flow.",
-  "startDate": "9 July 1917",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/hms-vanguard/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/hms-vanguard/#wreck",
+    "name": "HMS Vanguard",
+    "description": "A St Vincent-class battleship sunk by an accidental internal explosion at Scapa Flow.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 58.8566,
       "longitude": -3.1062
     }
-  },
-  "url": "https://www.wreckship.me/wreck/hms-vanguard/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

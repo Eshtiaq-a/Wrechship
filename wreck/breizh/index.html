@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/breizh/#webpage",
   "name": "BREIZH",
   "description": "Vessel Type: Fishing boat, trawler. Area: France. Circumstances: Was immersed on 02/08/1997 as part of the fishing trip plan",
-  "startDate": "1997",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/breizh/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/breizh/#wreck",
+    "name": "BREIZH",
+    "description": "Vessel Type: Fishing boat, trawler. Area: France. Circumstances: Was immersed on 02/08/1997 as part of the fishing trip plan",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 47.7396787,
       "longitude": -4.19421597
     }
-  },
-  "url": "https://www.wreckship.me/wreck/breizh/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

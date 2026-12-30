@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/flavia-ss/#webpage",
   "name": "Flavia (SS)",
   "description": "Vessel Type: Steamship. Area: Ireland.",
-  "startDate": "1918",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/flavia-ss/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "Ireland",
+    "@id": "https://www.wreckship.me/wreck/flavia-ss/#wreck",
+    "name": "Flavia (SS)",
+    "description": "Vessel Type: Steamship. Area: Ireland.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "Ireland"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 55.27941,
       "longitude": -8.91451
     }
-  },
-  "url": "https://www.wreckship.me/wreck/flavia-ss/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

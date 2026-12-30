@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
-  "name": "M\u00e9duse",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/méduse/#webpage",
+  "name": "Méduse",
   "description": "The frigate was beached on the Bay of Arguin off Mauritania.",
-  "startDate": "14\u201315 April 1912",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/méduse/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/méduse/#wreck",
+    "name": "Méduse",
+    "description": "The frigate was beached on the Bay of Arguin off Mauritania.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 20.6,
       "longitude": -16.49
     }
-  },
-  "url": "https://www.wreckship.me/wreck/m\u00e9duse/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

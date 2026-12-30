@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/philadelphian/#webpage",
   "name": "PHILADELPHIAN",
   "description": "Vessel Type: Armed ship. Area: France. Circumstances: Sank on 02/19/1918",
-  "startDate": "1918",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/philadelphian/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/philadelphian/#wreck",
+    "name": "PHILADELPHIAN",
+    "description": "Vessel Type: Armed ship. Area: France. Circumstances: Sank on 02/19/1918",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 49.17871089,
       "longitude": -4.86317432
     }
-  },
-  "url": "https://www.wreckship.me/wreck/philadelphian/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

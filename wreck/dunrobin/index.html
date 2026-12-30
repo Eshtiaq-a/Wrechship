@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/dunrobin/#webpage",
   "name": "DUNROBIN",
   "description": "Vessel Type: Steamboat. Area: France. Circumstances: Was torpedoed on 11/24/1917 by a submarine",
-  "startDate": "1917",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/dunrobin/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/dunrobin/#wreck",
+    "name": "DUNROBIN",
+    "description": "Vessel Type: Steamboat. Area: France. Circumstances: Was torpedoed on 11/24/1917 by a submarine",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 49.13236066,
       "longitude": -5.46812234
     }
-  },
-  "url": "https://www.wreckship.me/wreck/dunrobin/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

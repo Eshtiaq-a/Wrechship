@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/kufra/#webpage",
   "name": "KUFRA",
   "description": "Vessel Type: n/a. Area: France. Circumstances: Sank on 06/23/1940",
-  "startDate": "1940",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/kufra/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/kufra/#wreck",
+    "name": "KUFRA",
+    "description": "Vessel Type: n/a. Area: France. Circumstances: Sank on 06/23/1940",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 44.18224091,
       "longitude": -2.00131001
     }
-  },
-  "url": "https://www.wreckship.me/wreck/kufra/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

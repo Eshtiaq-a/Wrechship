@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/padre-mazareno/#webpage",
   "name": "PADRE MAZARENO",
   "description": "Vessel Type: Steamboat. Area: France. Circumstances: Sank on 07/16/1961",
-  "startDate": "1961",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/padre-mazareno/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/padre-mazareno/#wreck",
+    "name": "PADRE MAZARENO",
+    "description": "Vessel Type: Steamboat. Area: France. Circumstances: Sank on 07/16/1961",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 47.71618858,
       "longitude": -3.799544
     }
-  },
-  "url": "https://www.wreckship.me/wreck/padre-mazareno/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

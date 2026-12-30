@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/taboga/#webpage",
   "name": "TABOGA",
   "description": "Vessel Type: Steamboat. Area: France. Circumstances: Sank 14/04/1953",
-  "startDate": "1953",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/taboga/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/taboga/#wreck",
+    "name": "TABOGA",
+    "description": "Vessel Type: Steamboat. Area: France. Circumstances: Sank 14/04/1953",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 48.39632698,
       "longitude": -4.800064
     }
-  },
-  "url": "https://www.wreckship.me/wreck/taboga/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

@@ -38,22 +38,35 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/erika/#webpage",
   "name": "Erika",
   "description": "The aging tanker broke in two in a storm, spilling 20,000 tonnes of heavy fuel oil across hundreds of kilometres of French coastline, prompting tighter EU tanker regulations.",
-  "startDate": "1999-12-12",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/erika/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/wrecks/erika.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "Bay of Biscay, off Brittany, France",
+    "@id": "https://www.wreckship.me/wreck/erika/#wreck",
+    "name": "Erika",
+    "description": "The aging tanker broke in two in a storm, spilling 20,000 tonnes of heavy fuel oil across hundreds of kilometres of French coastline, prompting tighter EU tanker regulations.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "Bay of Biscay, off Brittany, France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 47.28,
       "longitude": -3.83
     }
   },
-  "url": "https://www.wreckship.me/wreck/erika/",
-  "image": "https://www.wreckship.me/assets/social/wrecks/erika.png",
-  "additionalType": "MaritimeDisaster"
+  "datePublished": "1999-12-12"
 }
 </script>
 

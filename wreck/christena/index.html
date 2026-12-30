@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/christena/#webpage",
   "name": "Christena",
   "description": "An overloaded passenger ferry boat that sank crossing the channel between the islands of St. Kitts and Nevis, Leeward Islands",
-  "startDate": "1 August 1970",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/christena/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/christena/#wreck",
+    "name": "Christena",
+    "description": "An overloaded passenger ferry boat that sank crossing the channel between the islands of St. Kitts and Nevis, Leeward Islands",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 17.1806,
       "longitude": -62.675
     }
-  },
-  "url": "https://www.wreckship.me/wreck/christena/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

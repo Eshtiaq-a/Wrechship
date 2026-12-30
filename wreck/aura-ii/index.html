@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/aura-ii/#webpage",
   "name": "Aura II",
-  "description": "A Finnish escort vessel that was sunk by its own depth charge north of M\u00e4rket Island.",
-  "startDate": "13 January 1940",
-  "location": {
+  "description": "A Finnish escort vessel that was sunk by its own depth charge north of Märket Island.",
+  "url": "https://www.wreckship.me/wreck/aura-ii/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/aura-ii/#wreck",
+    "name": "Aura II",
+    "description": "A Finnish escort vessel that was sunk by its own depth charge north of Märket Island.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 60.383,
       "longitude": 19.167
     }
-  },
-  "url": "https://www.wreckship.me/wreck/aura-ii/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

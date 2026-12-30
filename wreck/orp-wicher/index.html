@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/orp-wicher/#webpage",
   "name": "ORP Wicher",
   "description": "A Wicher-class destroyer that was sunk by German bomber aircraft. The wreck was later towed to the area off Jastarnia, Poland.",
-  "startDate": "3 September 1939",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/orp-wicher/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/orp-wicher/#wreck",
+    "name": "ORP Wicher",
+    "description": "A Wicher-class destroyer that was sunk by German bomber aircraft. The wreck was later towed to the area off Jastarnia, Poland.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 54.667,
       "longitude": 18.533
     }
-  },
-  "url": "https://www.wreckship.me/wreck/orp-wicher/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

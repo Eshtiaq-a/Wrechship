@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/daksa/#webpage",
   "name": "Daksa",
-  "description": "The cargo ship issued an SOS in the Atlantic Ocean (42\u00b030\u2032N 9\u00b035\u2032W / 42.500\u00b0N 9.583\u00b0W / 42.500; -9.583). No further trace, presumed foundered with the loss of all hands.",
-  "startDate": "1930",
-  "location": {
+  "description": "The cargo ship issued an SOS in the Atlantic Ocean (42°30′N 9°35′W / 42.500°N 9.583°W / 42.500; -9.583). No further trace, presumed foundered with the loss of all hands.",
+  "url": "https://www.wreckship.me/wreck/daksa/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/daksa/#wreck",
+    "name": "Daksa",
+    "description": "The cargo ship issued an SOS in the Atlantic Ocean (42°30′N 9°35′W / 42.500°N 9.583°W / 42.500; -9.583). No further trace, presumed foundered with the loss of all hands.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 42.5,
       "longitude": -9.583
     }
-  },
-  "url": "https://www.wreckship.me/wreck/daksa/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

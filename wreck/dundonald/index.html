@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/dundonald/#webpage",
   "name": "Dundonald",
   "description": "A barque that was wrecked in a storm off Disappointment Island, where the survivors remained for seven months until rescued.",
-  "startDate": "7 March 1907",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/dundonald/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "of Oceania",
+    "@id": "https://www.wreckship.me/wreck/dundonald/#wreck",
+    "name": "Dundonald",
+    "description": "A barque that was wrecked in a storm off Disappointment Island, where the survivors remained for seven months until rescued.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "of Oceania"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": -50.6079,
       "longitude": 165.9548
     }
-  },
-  "url": "https://www.wreckship.me/wreck/dundonald/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

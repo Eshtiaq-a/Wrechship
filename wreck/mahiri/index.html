@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/mahiri/#webpage",
   "name": "Mahiri",
   "description": "An Empire F type coaster that sprung a leak and sank under tow off Port of Spain.",
-  "startDate": "19 February 1974",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/mahiri/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "of North America",
+    "@id": "https://www.wreckship.me/wreck/mahiri/#wreck",
+    "name": "Mahiri",
+    "description": "An Empire F type coaster that sprung a leak and sank under tow off Port of Spain.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "of North America"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 10.6167,
       "longitude": -61.5667
     }
-  },
-  "url": "https://www.wreckship.me/wreck/mahiri/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

@@ -38,22 +38,35 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/ss-athenia/#webpage",
   "name": "SS Athenia",
   "description": "Torpedoed without warning by German submarine U-30 hours after Britain declared war, Athenia was the first British ship sunk in WWII, carrying civilians and evacuees to Canada.",
-  "startDate": "1939-09-03",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/ss-athenia/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "North Atlantic, off the Hebrides, Scotland",
+    "@id": "https://www.wreckship.me/wreck/ss-athenia/#wreck",
+    "name": "SS Athenia",
+    "description": "Torpedoed without warning by German submarine U-30 hours after Britain declared war, Athenia was the first British ship sunk in WWII, carrying civilians and evacuees to Canada.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "North Atlantic, off the Hebrides, Scotland"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 56.72,
       "longitude": -14.42
     }
   },
-  "url": "https://www.wreckship.me/wreck/ss-athenia/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  "datePublished": "1939-09-03"
 }
 </script>
 

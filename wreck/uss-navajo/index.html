@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/uss-navajo/#webpage",
   "name": "USS Navajo",
   "description": "A Navajo-class fleet tug that was torpedoed by I-39 near Vanuatu.",
-  "startDate": "12 September 1943",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/uss-navajo/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/uss-navajo/#wreck",
+    "name": "USS Navajo",
+    "description": "A Navajo-class fleet tug that was torpedoed by I-39 near Vanuatu.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": -14.9764,
       "longitude": 169.2992
     }
-  },
-  "url": "https://www.wreckship.me/wreck/uss-navajo/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

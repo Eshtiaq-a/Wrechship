@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/hms-afridi/#webpage",
   "name": "HMS Afridi",
   "description": "A Tribal-class destroyer that was sunk by German aircraft.",
-  "startDate": "3 May 1940",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/hms-afridi/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/hms-afridi/#wreck",
+    "name": "HMS Afridi",
+    "description": "A Tribal-class destroyer that was sunk by German aircraft.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 66.233,
       "longitude": 5.75
     }
-  },
-  "url": "https://www.wreckship.me/wreck/hms-afridi/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

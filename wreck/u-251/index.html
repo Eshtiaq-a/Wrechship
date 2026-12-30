@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/u-251/#webpage",
   "name": "U-251",
   "description": "A Type VIIC U-boat that was sunk by British and Norwegian aircraft in the Kattegat.",
-  "startDate": "19 April 1945",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/u-251/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/u-251/#wreck",
+    "name": "U-251",
+    "description": "A Type VIIC U-boat that was sunk by British and Norwegian aircraft in the Kattegat.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 56.617,
       "longitude": 11.85
     }
-  },
-  "url": "https://www.wreckship.me/wreck/u-251/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

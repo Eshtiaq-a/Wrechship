@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/mv-explorer/#webpage",
   "name": "MV Explorer",
   "description": "A cruise ship that hit an iceberg in the Bransfield Strait.",
-  "startDate": "23 November 2007",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/mv-explorer/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/mv-explorer/#wreck",
+    "name": "MV Explorer",
+    "description": "A cruise ship that hit an iceberg in the Bransfield Strait.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": -62.4049,
       "longitude": -57.1962
     }
-  },
-  "url": "https://www.wreckship.me/wreck/mv-explorer/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

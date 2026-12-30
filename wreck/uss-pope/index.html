@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/uss-pope/#webpage",
   "name": "USS Pope",
   "description": "A Clemson-class destroyer that was sunk by Japanese aircraft and warships during the Second Battle of the Java Sea.",
-  "startDate": "1 March 1942",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/uss-pope/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "Java Sea",
+    "@id": "https://www.wreckship.me/wreck/uss-pope/#wreck",
+    "name": "USS Pope",
+    "description": "A Clemson-class destroyer that was sunk by Japanese aircraft and warships during the Second Battle of the Java Sea.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "Java Sea"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": -4,
       "longitude": 111.5
     }
-  },
-  "url": "https://www.wreckship.me/wreck/uss-pope/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

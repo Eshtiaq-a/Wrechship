@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/samson/#webpage",
   "name": "SAMSON",
   "description": "Vessel Type: Pusher or tug. Area: France. Circumstances: Sank on 05/29/1940 on a mine",
-  "startDate": "1940",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/samson/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/samson/#wreck",
+    "name": "SAMSON",
+    "description": "Vessel Type: Pusher or tug. Area: France. Circumstances: Sank on 05/29/1940 on a mine",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 43.3404817,
       "longitude": 4.93754969
     }
-  },
-  "url": "https://www.wreckship.me/wreck/samson/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

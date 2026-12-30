@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/nichinan-maru/#webpage",
   "name": "Nichinan Maru",
   "description": "A cargo ship that was torpedoed by HMS Stratagem 25 miles (40 km) northeast of Bengkalis Islands.",
-  "startDate": "19 November 1944",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/nichinan-maru/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/nichinan-maru/#wreck",
+    "name": "Nichinan Maru",
+    "description": "A cargo ship that was torpedoed by HMS Stratagem 25 miles (40 km) northeast of Bengkalis Islands.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 1.617,
       "longitude": 102.883
     }
-  },
-  "url": "https://www.wreckship.me/wreck/nichinan-maru/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

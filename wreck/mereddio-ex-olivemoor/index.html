@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/mereddio-ex-olivemoor/#webpage",
   "name": "MEREDDIO (ex OLIVEMOOR)",
   "description": "Vessel Type: Steamboat. Area: France. Circumstances: Was sunk on 01/10/1918 by a German submarine",
-  "startDate": "1918",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/mereddio-ex-olivemoor/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/mereddio-ex-olivemoor/#wreck",
+    "name": "MEREDDIO (ex OLIVEMOOR)",
+    "description": "Vessel Type: Steamboat. Area: France. Circumstances: Was sunk on 01/10/1918 by a German submarine",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 47.87561438,
       "longitude": -4.45887229
     }
-  },
-  "url": "https://www.wreckship.me/wreck/mereddio-ex-olivemoor/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

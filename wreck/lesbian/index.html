@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/lesbian/#webpage",
   "name": "Lesbian",
   "description": "A cargo ship that was sunk by U-35 east of Malta.",
-  "startDate": "5 January 1917",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/lesbian/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/lesbian/#wreck",
+    "name": "Lesbian",
+    "description": "A cargo ship that was sunk by U-35 east of Malta.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 35.8,
       "longitude": 17.1
     }
-  },
-  "url": "https://www.wreckship.me/wreck/lesbian/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

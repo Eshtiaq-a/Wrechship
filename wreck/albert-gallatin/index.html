@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/albert-gallatin/#webpage",
   "name": "Albert Gallatin",
   "description": "A Liberty ship torpedoed 60 nautical miles (110 km; 69 mi) off the Arabian Peninsula by the Japanese submarine I-26.",
-  "startDate": "2 January 1944",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/albert-gallatin/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/albert-gallatin/#wreck",
+    "name": "Albert Gallatin",
+    "description": "A Liberty ship torpedoed 60 nautical miles (110 km; 69 mi) off the Arabian Peninsula by the Japanese submarine I-26.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 21.35,
       "longitude": 59.967
     }
-  },
-  "url": "https://www.wreckship.me/wreck/albert-gallatin/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

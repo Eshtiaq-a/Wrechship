@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/hms-laforey/#webpage",
   "name": "HMS Laforey",
   "description": "An L-class destroyer that was torpedoed by U-233 north of Palermo, Sicily.",
-  "startDate": "30 March 1944",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/hms-laforey/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/hms-laforey/#wreck",
+    "name": "HMS Laforey",
+    "description": "An L-class destroyer that was torpedoed by U-233 north of Palermo, Sicily.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 38.9,
       "longitude": 14.3
     }
-  },
-  "url": "https://www.wreckship.me/wreck/hms-laforey/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/saint-hubert/#webpage",
   "name": "SAINT HUBERT",
   "description": "Vessel Type: Patroller. Area: France. Circumstances: Wrecked on 10/30/1916",
-  "startDate": "1916",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/saint-hubert/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/saint-hubert/#wreck",
+    "name": "SAINT HUBERT",
+    "description": "Vessel Type: Patroller. Area: France. Circumstances: Wrecked on 10/30/1916",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 49.68414342,
       "longitude": -1.67290836
     }
-  },
-  "url": "https://www.wreckship.me/wreck/saint-hubert/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

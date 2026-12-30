@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/admiral-graf-spee/#webpage",
   "name": "Admiral Graf Spee",
   "description": "A Deutschland-class cruiser, nicknamed a \"pocket battleship\" by the British, scuttled off Montevideo, Uruguay.",
-  "startDate": "17 December 1939",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/admiral-graf-spee/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/admiral-graf-spee/#wreck",
+    "name": "Admiral Graf Spee",
+    "description": "A Deutschland-class cruiser, nicknamed a \"pocket battleship\" by the British, scuttled off Montevideo, Uruguay.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": -34.967,
       "longitude": -56.283
     }
-  },
-  "url": "https://www.wreckship.me/wreck/admiral-graf-spee/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/cornelia/#webpage",
   "name": "CORNELIA",
   "description": "Vessel Type: Schooner. Area: France. Circumstances: Was captured and sunk on 06/07/1917 by a submarine",
-  "startDate": "1917",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/cornelia/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/cornelia/#wreck",
+    "name": "CORNELIA",
+    "description": "Vessel Type: Schooner. Area: France. Circumstances: Was captured and sunk on 06/07/1917 by a submarine",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 49.16572083,
       "longitude": -2.66804334
     }
-  },
-  "url": "https://www.wreckship.me/wreck/cornelia/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

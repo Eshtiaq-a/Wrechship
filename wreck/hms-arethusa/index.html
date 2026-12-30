@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/hms-arethusa/#webpage",
   "name": "HMS Arethusa",
   "description": "An Arethusa-class light cruiser that drifted onto a shoal and was wrecked while under tow after striking a mine off Felixstowe, England.",
-  "startDate": "11 February 1916",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/hms-arethusa/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/hms-arethusa/#wreck",
+    "name": "HMS Arethusa",
+    "description": "An Arethusa-class light cruiser that drifted onto a shoal and was wrecked while under tow after striking a mine off Felixstowe, England.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 53.967,
       "longitude": 6.7
     }
-  },
-  "url": "https://www.wreckship.me/wreck/hms-arethusa/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

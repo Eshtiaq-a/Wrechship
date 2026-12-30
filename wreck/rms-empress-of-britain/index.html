@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/rms-empress-of-britain/#webpage",
   "name": "RMS Empress of Britain",
   "description": "An ocean liner bombed by aircraft and then torpedoed and sunk by U-32.",
-  "startDate": "28 October 1940",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/rms-empress-of-britain/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "of Europe",
+    "@id": "https://www.wreckship.me/wreck/rms-empress-of-britain/#wreck",
+    "name": "RMS Empress of Britain",
+    "description": "An ocean liner bombed by aircraft and then torpedoed and sunk by U-32.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "of Europe"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 55.2667,
       "longitude": -9.8333
     }
-  },
-  "url": "https://www.wreckship.me/wreck/rms-empress-of-britain/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

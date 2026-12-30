@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/alcedo/#webpage",
   "name": "ALCEDO",
   "description": "Vessel Type: Patroller. Area: France. Circumstances: Was torpedoed on 04/11/1917 by the UC 71 submarine",
-  "startDate": "1917",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/alcedo/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/alcedo/#wreck",
+    "name": "ALCEDO",
+    "description": "Vessel Type: Patroller. Area: France. Circumstances: Was torpedoed on 04/11/1917 by the UC 71 submarine",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 47.38233691,
       "longitude": -4.73470867
     }
-  },
-  "url": "https://www.wreckship.me/wreck/alcedo/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

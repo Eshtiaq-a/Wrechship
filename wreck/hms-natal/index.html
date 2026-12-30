@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/hms-natal/#webpage",
   "name": "HMS Natal",
   "description": "A Warrior-class armoured cruiser sunk by an accidental internal explosion in the Cromarty Firth near Cromarty, Scotland.",
-  "startDate": "30 December 1915",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/hms-natal/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/hms-natal/#wreck",
+    "name": "HMS Natal",
+    "description": "A Warrior-class armoured cruiser sunk by an accidental internal explosion in the Cromarty Firth near Cromarty, Scotland.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 57.683,
       "longitude": -4.083
     }
-  },
-  "url": "https://www.wreckship.me/wreck/hms-natal/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

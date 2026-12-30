@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/kawachi/#webpage",
   "name": "Kawachi",
   "description": "A Kawachi-class battleship sunk by an accidental magazine explosion in Tokuyama Bay.",
-  "startDate": "12 July 1918",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/kawachi/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/wrecks/kawachi.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "Seto Inland Sea",
+    "@id": "https://www.wreckship.me/wreck/kawachi/#wreck",
+    "name": "Kawachi",
+    "description": "A Kawachi-class battleship sunk by an accidental magazine explosion in Tokuyama Bay.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "Seto Inland Sea"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 34,
       "longitude": 131.6
     }
-  },
-  "url": "https://www.wreckship.me/wreck/kawachi/",
-  "image": "https://www.wreckship.me/assets/social/wrecks/kawachi.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

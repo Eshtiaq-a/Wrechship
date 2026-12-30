@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/hmcs-annapolis/#webpage",
   "name": "HMCS Annapolis",
   "description": "A decommissioned Annapolis-class destroyer scuttled to form an artificial reef in Halkett Bay Provincial Park off Gambier Island in Howe Sound, British Columbia, Canada.",
-  "startDate": "4 April 2015",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/hmcs-annapolis/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/hmcs-annapolis/#wreck",
+    "name": "HMCS Annapolis",
+    "description": "A decommissioned Annapolis-class destroyer scuttled to form an artificial reef in Halkett Bay Provincial Park off Gambier Island in Howe Sound, British Columbia, Canada.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 49.4492,
       "longitude": -123.3308
     }
-  },
-  "url": "https://www.wreckship.me/wreck/hmcs-annapolis/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/braut-team/#webpage",
   "name": "Braut Team",
   "description": "The cargo ship, a 15-year-old vessel, sank east of Sri Lanka. Water began flooding the cargo holds on 6 June. The cargo included ferro silicum and a new Chinese steam locomotive bound for the United States. All 17 crewmen were rescued.",
-  "startDate": "7 June 1991",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/braut-team/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/braut-team/#wreck",
+    "name": "Braut Team",
+    "description": "The cargo ship, a 15-year-old vessel, sank east of Sri Lanka. Water began flooding the cargo holds on 6 June. The cargo included ferro silicum and a new Chinese steam locomotive bound for the United States. All 17 crewmen were rescued.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 6.067,
       "longitude": 88.85
     }
-  },
-  "url": "https://www.wreckship.me/wreck/braut-team/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

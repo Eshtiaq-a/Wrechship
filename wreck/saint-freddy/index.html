@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/saint-freddy/#webpage",
   "name": "SAINT-FREDDY",
   "description": "Vessel Type: Fishing boat, trawler. Area: France. Circumstances: Was submerged in December 1991 in view of the MELLICK plan",
-  "startDate": "1991",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/saint-freddy/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/saint-freddy/#wreck",
+    "name": "SAINT-FREDDY",
+    "description": "Vessel Type: Fishing boat, trawler. Area: France. Circumstances: Was submerged in December 1991 in view of the MELLICK plan",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 49.35207676,
       "longitude": -0.63418317
     }
-  },
-  "url": "https://www.wreckship.me/wreck/saint-freddy/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

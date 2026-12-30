@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/ayanami/#webpage",
   "name": "Ayanami",
   "description": "A Fubuki-class destroyer scuttled in Ironbottom Sound off Guadalcanal after sustaining damage in combat with the United States Navy battleship USS Washington during the Second Naval Battle of Guadalcanal.",
-  "startDate": "15 November 1942",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/ayanami/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/ayanami/#wreck",
+    "name": "Ayanami",
+    "description": "A Fubuki-class destroyer scuttled in Ironbottom Sound off Guadalcanal after sustaining damage in combat with the United States Navy battleship USS Washington during the Second Naval Battle of Guadalcanal.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": -9.167,
       "longitude": 159.867
     }
-  },
-  "url": "https://www.wreckship.me/wreck/ayanami/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

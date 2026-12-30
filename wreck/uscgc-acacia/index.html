@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/uscgc-acacia/#webpage",
   "name": "USCGC Acacia",
   "description": "A buoy tender sunk by gunfire by the German submarine U-161 about 80 nautical miles (92 mi; 150 km) southwest of Saint Kitts and Nevis .",
-  "startDate": "15 March 1942",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/uscgc-acacia/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/uscgc-acacia/#wreck",
+    "name": "USCGC Acacia",
+    "description": "A buoy tender sunk by gunfire by the German submarine U-161 about 80 nautical miles (92 mi; 150 km) southwest of Saint Kitts and Nevis .",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 16.283,
       "longitude": -63.733
     }
-  },
-  "url": "https://www.wreckship.me/wreck/uscgc-acacia/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

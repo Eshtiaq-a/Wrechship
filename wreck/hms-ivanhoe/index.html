@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/hms-ivanhoe/#webpage",
   "name": "HMS Ivanhoe",
   "description": "An I-class destroyer that struck a mine and was scuttled.",
-  "startDate": "1 September 1940",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/hms-ivanhoe/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/hms-ivanhoe/#wreck",
+    "name": "HMS Ivanhoe",
+    "description": "An I-class destroyer that struck a mine and was scuttled.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 53.445,
       "longitude": 3.7567
     }
-  },
-  "url": "https://www.wreckship.me/wreck/hms-ivanhoe/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

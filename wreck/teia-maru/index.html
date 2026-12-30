@@ -38,22 +38,35 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/teia-maru/#webpage",
   "name": "Teia Maru",
   "description": "Torpedoed by USS Rasher",
-  "startDate": "1944-08-18",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/teia-maru/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "Near Philippines",
+    "@id": "https://www.wreckship.me/wreck/teia-maru/#wreck",
+    "name": "Teia Maru",
+    "description": "Torpedoed by USS Rasher",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "Near Philippines"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 15,
       "longitude": 120
     }
   },
-  "url": "https://www.wreckship.me/wreck/teia-maru/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  "datePublished": "1944-08-18"
 }
 </script>
 

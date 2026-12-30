@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/uss-grayback/#webpage",
   "name": "USS Grayback",
   "description": "A Tambor-class submarine that was sunk by Japanese aircraft south of Okinawa, Japan.",
-  "startDate": "27 February 1944",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/uss-grayback/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "Philippine Sea",
+    "@id": "https://www.wreckship.me/wreck/uss-grayback/#wreck",
+    "name": "USS Grayback",
+    "description": "A Tambor-class submarine that was sunk by Japanese aircraft south of Okinawa, Japan.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "Philippine Sea"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 25.783,
       "longitude": 128.75
     }
-  },
-  "url": "https://www.wreckship.me/wreck/uss-grayback/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

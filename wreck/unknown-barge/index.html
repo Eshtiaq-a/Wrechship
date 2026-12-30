@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/unknown-barge/#webpage",
   "name": "Unknown barge",
-  "description": "A barge sank at Brooklyn, New York, in Newtown Creek (40\u00b043\u2032N 73\u00b055\u2032W / 40.717\u00b0N 73.917\u00b0W / 40.717; -73.917).",
-  "startDate": "2023",
-  "location": {
+  "description": "A barge sank at Brooklyn, New York, in Newtown Creek (40°43′N 73°55′W / 40.717°N 73.917°W / 40.717; -73.917).",
+  "url": "https://www.wreckship.me/wreck/unknown-barge/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/unknown-barge/#wreck",
+    "name": "Unknown barge",
+    "description": "A barge sank at Brooklyn, New York, in Newtown Creek (40°43′N 73°55′W / 40.717°N 73.917°W / 40.717; -73.917).",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 40.717,
       "longitude": -73.917
     }
-  },
-  "url": "https://www.wreckship.me/wreck/unknown-barge/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

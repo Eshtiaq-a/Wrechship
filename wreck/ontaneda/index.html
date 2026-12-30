@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/ontaneda/#webpage",
   "name": "Ontaneda",
-  "description": "The cargo ship foundered in the Atlantic Ocean (47\u00b020\u2032N 40\u00b005\u2032W / 47.333\u00b0N 40.083\u00b0W / 47.333; -40.083). Her crew were rescued by Fanad Head ( United Kingdom).",
-  "startDate": "1921",
-  "location": {
+  "description": "The cargo ship foundered in the Atlantic Ocean (47°20′N 40°05′W / 47.333°N 40.083°W / 47.333; -40.083). Her crew were rescued by Fanad Head ( United Kingdom).",
+  "url": "https://www.wreckship.me/wreck/ontaneda/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/ontaneda/#wreck",
+    "name": "Ontaneda",
+    "description": "The cargo ship foundered in the Atlantic Ocean (47°20′N 40°05′W / 47.333°N 40.083°W / 47.333; -40.083). Her crew were rescued by Fanad Head ( United Kingdom).",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 47.333,
       "longitude": -40.083
     }
-  },
-  "url": "https://www.wreckship.me/wreck/ontaneda/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

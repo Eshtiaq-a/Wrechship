@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/hms-goodall/#webpage",
   "name": "HMS Goodall",
   "description": "A Captain class frigate that was scuttled the following day after being torpedoed by U-286.",
-  "startDate": "29 April 1945",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/hms-goodall/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "Barents Sea",
+    "@id": "https://www.wreckship.me/wreck/hms-goodall/#wreck",
+    "name": "HMS Goodall",
+    "description": "A Captain class frigate that was scuttled the following day after being torpedoed by U-286.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "Barents Sea"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 69.417,
       "longitude": 33.633
     }
-  },
-  "url": "https://www.wreckship.me/wreck/hms-goodall/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

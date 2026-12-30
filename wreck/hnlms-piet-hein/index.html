@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/hnlms-piet-hein/#webpage",
   "name": "HNLMS Piet Hein",
   "description": "An Admiralen-class destroyer sunk in the Badung Strait off the southeast coast of Bali by the Japanese destroyer Asashio during the Battle of Badung Strait.",
-  "startDate": "19 February 1942",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/hnlms-piet-hein/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "Java Sea",
+    "@id": "https://www.wreckship.me/wreck/hnlms-piet-hein/#wreck",
+    "name": "HNLMS Piet Hein",
+    "description": "An Admiralen-class destroyer sunk in the Badung Strait off the southeast coast of Bali by the Japanese destroyer Asashio during the Battle of Badung Strait.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "Java Sea"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": -8.667,
       "longitude": 115.333
     }
-  },
-  "url": "https://www.wreckship.me/wreck/hnlms-piet-hein/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/hms-wessex/#webpage",
   "name": "HMS Wessex",
   "description": "A W-class destroyer that was sunk by German dive bombers northwest of Calais, France.",
-  "startDate": "24 May 1940",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/hms-wessex/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/hms-wessex/#wreck",
+    "name": "HMS Wessex",
+    "description": "A W-class destroyer that was sunk by German dive bombers northwest of Calais, France.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 51.015,
       "longitude": 1.7639
     }
-  },
-  "url": "https://www.wreckship.me/wreck/hms-wessex/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

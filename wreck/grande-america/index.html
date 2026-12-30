@@ -38,22 +38,35 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/grande-america/#webpage",
   "name": "Grande America",
   "description": "The Italian con-ro ship caught fire in the Bay of Biscay and sank in 4,600m of water. All 27 aboard were rescued by HMS Argyll. The ship carried 2,000+ vehicles.",
-  "startDate": "2019-03-12",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/grande-america/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/wrecks/grande-america.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "Bay of Biscay, off France",
+    "@id": "https://www.wreckship.me/wreck/grande-america/#wreck",
+    "name": "Grande America",
+    "description": "The Italian con-ro ship caught fire in the Bay of Biscay and sank in 4,600m of water. All 27 aboard were rescued by HMS Argyll. The ship carried 2,000+ vehicles.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "Bay of Biscay, off France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 46.18,
       "longitude": -6.63
     }
   },
-  "url": "https://www.wreckship.me/wreck/grande-america/",
-  "image": "https://www.wreckship.me/assets/social/wrecks/grande-america.png",
-  "additionalType": "MaritimeDisaster"
+  "datePublished": "2019-03-12"
 }
 </script>
 

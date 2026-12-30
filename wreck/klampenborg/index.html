@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/klampenborg/#webpage",
   "name": "KLAMPENBORG",
   "description": "Vessel Type: Steamboat. Area: France. Circumstances: Was captured, torpedoed and sunk on 01/19/1917 by a German submarine",
-  "startDate": "1917",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/klampenborg/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/klampenborg/#wreck",
+    "name": "KLAMPENBORG",
+    "description": "Vessel Type: Steamboat. Area: France. Circumstances: Was captured, torpedoed and sunk on 01/19/1917 by a German submarine",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 47.93254466,
       "longitude": -4.70977355
     }
-  },
-  "url": "https://www.wreckship.me/wreck/klampenborg/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

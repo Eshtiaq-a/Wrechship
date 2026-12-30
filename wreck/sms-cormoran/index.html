@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/sms-cormoran/#webpage",
   "name": "SMS Cormoran",
   "description": "A German steamer scuttled in Apra Harbor to avoid capture at the start of American involvement in World War I.",
-  "startDate": "7 April 1917",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/sms-cormoran/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "of Oceania",
+    "@id": "https://www.wreckship.me/wreck/sms-cormoran/#wreck",
+    "name": "SMS Cormoran",
+    "description": "A German steamer scuttled in Apra Harbor to avoid capture at the start of American involvement in World War I.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "of Oceania"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 13.4592,
       "longitude": 144.6542
     }
-  },
-  "url": "https://www.wreckship.me/wreck/sms-cormoran/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

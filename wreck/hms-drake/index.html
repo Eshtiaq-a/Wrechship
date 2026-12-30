@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/hms-drake/#webpage",
   "name": "HMS Drake",
   "description": "A Drake-class armoured cruiser torpedoed by the Imperial German Navy submarine U-79 in Church Bay 5 nautical miles (9.3 km; 5.8 mi) off Rathlin Island.",
-  "startDate": "2 October 1917",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/hms-drake/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/hms-drake/#wreck",
+    "name": "HMS Drake",
+    "description": "A Drake-class armoured cruiser torpedoed by the Imperial German Navy submarine U-79 in Church Bay 5 nautical miles (9.3 km; 5.8 mi) off Rathlin Island.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 55.2851,
       "longitude": -6.2086
     }
-  },
-  "url": "https://www.wreckship.me/wreck/hms-drake/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/hong-moh/#webpage",
   "name": "Hong Moh",
   "description": "A passenger ship wrecked on the White Rocks, Lamock Island, Swatow, China.",
-  "startDate": "3 March 1921",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/hong-moh/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/wrecks/hong-moh.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "South China Sea",
+    "@id": "https://www.wreckship.me/wreck/hong-moh/#wreck",
+    "name": "Hong Moh",
+    "description": "A passenger ship wrecked on the White Rocks, Lamock Island, Swatow, China.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "South China Sea"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 23.233,
       "longitude": 117.283
     }
-  },
-  "url": "https://www.wreckship.me/wreck/hong-moh/",
-  "image": "https://www.wreckship.me/assets/social/wrecks/hong-moh.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

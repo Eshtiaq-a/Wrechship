@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/irish-trader-mv/#webpage",
   "name": "Irish Trader (MV)",
   "description": "Vessel Type: Coaster. Area: Ireland.",
-  "startDate": "1974",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/irish-trader-mv/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "Ireland",
+    "@id": "https://www.wreckship.me/wreck/irish-trader-mv/#wreck",
+    "name": "Irish Trader (MV)",
+    "description": "Vessel Type: Coaster. Area: Ireland.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "Ireland"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 53.73776,
       "longitude": -6.24867
     }
-  },
-  "url": "https://www.wreckship.me/wreck/irish-trader-mv/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

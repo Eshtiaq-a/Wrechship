@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/amatlan/#webpage",
   "name": "Amatlan",
   "description": "A tanker that was torpedoed by U-171 about 60 miles off the coast of Tampico. Originally an Italian vessel prior to being seized by Mexico.",
-  "startDate": "4 September 1942",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/amatlan/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/amatlan/#wreck",
+    "name": "Amatlan",
+    "description": "A tanker that was torpedoed by U-171 about 60 miles off the coast of Tampico. Originally an Italian vessel prior to being seized by Mexico.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 23.45,
       "longitude": -97.5
     }
-  },
-  "url": "https://www.wreckship.me/wreck/amatlan/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

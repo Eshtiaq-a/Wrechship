@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/petit-moulin/#webpage",
   "name": "PETIT MOULIN",
   "description": "Vessel Type: Fishing boat, trawler. Area: France. Circumstances: Sank on 12/28/1988 for unknown reason",
-  "startDate": "1988",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/petit-moulin/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/petit-moulin/#wreck",
+    "name": "PETIT MOULIN",
+    "description": "Vessel Type: Fishing boat, trawler. Area: France. Circumstances: Sank on 12/28/1988 for unknown reason",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 46.55731279,
       "longitude": -2.70136851
     }
-  },
-  "url": "https://www.wreckship.me/wreck/petit-moulin/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

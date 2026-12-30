@@ -38,22 +38,35 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/sinfra/#webpage",
   "name": "Sinfra",
   "description": "French ship confiscated by Germans; attacked by USAAF B-25s and RAF Beaufighters carrying POWs",
-  "startDate": "1943-10-20",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/sinfra/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/wrecks/sinfra.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "Suda Bay, Crete",
+    "@id": "https://www.wreckship.me/wreck/sinfra/#wreck",
+    "name": "Sinfra",
+    "description": "French ship confiscated by Germans; attacked by USAAF B-25s and RAF Beaufighters carrying POWs",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "Suda Bay, Crete"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 35.45,
       "longitude": 24.17
     }
   },
-  "url": "https://www.wreckship.me/wreck/sinfra/",
-  "image": "https://www.wreckship.me/assets/social/wrecks/sinfra.png",
-  "additionalType": "MaritimeDisaster"
+  "datePublished": "1943-10-20"
 }
 </script>
 

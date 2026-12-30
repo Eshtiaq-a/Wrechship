@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/france/#webpage",
   "name": "France",
   "description": "An Courbet-class battleship wrecked on an uncharted rock while entering Quiberon Bay on the coast of France.",
-  "startDate": "26 August 1922",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/france/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/france/#wreck",
+    "name": "France",
+    "description": "An Courbet-class battleship wrecked on an uncharted rock while entering Quiberon Bay on the coast of France.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 47.4517,
       "longitude": -3.0333
     }
-  },
-  "url": "https://www.wreckship.me/wreck/france/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

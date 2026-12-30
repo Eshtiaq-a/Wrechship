@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/uss-helena/#webpage",
   "name": "USS Helena",
   "description": "The St. Louis-class light cruiser was sunk at the Battle of Kula Gulf.",
-  "startDate": "6 July 1943",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/uss-helena/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "of Oceania",
+    "@id": "https://www.wreckship.me/wreck/uss-helena/#wreck",
+    "name": "USS Helena",
+    "description": "The St. Louis-class light cruiser was sunk at the Battle of Kula Gulf.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "of Oceania"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": -7.7667,
       "longitude": 157.1833
     }
-  },
-  "url": "https://www.wreckship.me/wreck/uss-helena/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

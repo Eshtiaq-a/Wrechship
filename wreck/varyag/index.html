@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/varyag/#webpage",
   "name": "Varyag",
   "description": "A protected cruiser wrecked on rocks while under tow in the Firth of Clyde near Lendalfoot, Scotland.",
-  "startDate": "5 February 1920",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/varyag/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/varyag/#wreck",
+    "name": "Varyag",
+    "description": "A protected cruiser wrecked on rocks while under tow in the Firth of Clyde near Lendalfoot, Scotland.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 55.1842,
       "longitude": -4.9417
     }
-  },
-  "url": "https://www.wreckship.me/wreck/varyag/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

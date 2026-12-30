@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/william-b-woods/#webpage",
   "name": "William B. Woods",
   "description": "A Liberty ship sunk after being torpedoed by the German submarine U-952 47 miles (76 km) northeast of Palermo, Sicily.",
-  "startDate": "10 March 1944",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/william-b-woods/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/william-b-woods/#wreck",
+    "name": "William B. Woods",
+    "description": "A Liberty ship sunk after being torpedoed by the German submarine U-952 47 miles (76 km) northeast of Palermo, Sicily.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 38.6,
       "longitude": 13.75
     }
-  },
-  "url": "https://www.wreckship.me/wreck/william-b-woods/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

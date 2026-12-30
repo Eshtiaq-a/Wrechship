@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/le-flibustier/#webpage",
   "name": "LE FLIBUSTIER",
   "description": "Vessel Type: Fishing boat, trawler. Area: France. Circumstances: Sank in November 1982",
-  "startDate": "1982",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/le-flibustier/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/le-flibustier/#wreck",
+    "name": "LE FLIBUSTIER",
+    "description": "Vessel Type: Fishing boat, trawler. Area: France. Circumstances: Sank in November 1982",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 49.40782204,
       "longitude": -0.76280381
     }
-  },
-  "url": "https://www.wreckship.me/wreck/le-flibustier/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

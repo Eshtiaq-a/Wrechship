@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/uscgc-matagorda/#webpage",
   "name": "USCGC Matagorda",
   "description": "A Casco-class United States Coast Guard cutter that was sunk as a target 72 nautical miles (133 km; 83 mi) off Hawaii.",
-  "startDate": "1969",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/uscgc-matagorda/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/uscgc-matagorda/#wreck",
+    "name": "USCGC Matagorda",
+    "description": "A Casco-class United States Coast Guard cutter that was sunk as a target 72 nautical miles (133 km; 83 mi) off Hawaii.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 20.133,
       "longitude": -158.5
     }
-  },
-  "url": "https://www.wreckship.me/wreck/uscgc-matagorda/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

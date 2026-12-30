@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/flandre/#webpage",
   "name": "FLANDRE",
   "description": "Vessel Type: Line liner. Area: France. Circumstances: Sank on 09/13/1940 on a mine",
-  "startDate": "1940",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/flandre/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/flandre/#wreck",
+    "name": "FLANDRE",
+    "description": "Vessel Type: Line liner. Area: France. Circumstances: Sank on 09/13/1940 on a mine",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 45.65700829,
       "longitude": -1.1391307
     }
-  },
-  "url": "https://www.wreckship.me/wreck/flandre/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

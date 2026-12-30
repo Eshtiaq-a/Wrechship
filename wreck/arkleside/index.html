@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/arkleside/#webpage",
   "name": "ARKLESIDE",
   "description": "Vessel Type: Steamboat. Area: France. Circumstances: Was sunk on 09/16/1939 by a submarine",
-  "startDate": "1939",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/arkleside/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/arkleside/#wreck",
+    "name": "ARKLESIDE",
+    "description": "Vessel Type: Steamboat. Area: France. Circumstances: Was sunk on 09/16/1939 by a submarine",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 48.03229016,
       "longitude": -9.36815184
     }
-  },
-  "url": "https://www.wreckship.me/wreck/arkleside/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/kisaragi/#webpage",
   "name": "Kisaragi",
   "description": "A Mutsuki-class destroyer sunk by depth charges 30 nautical miles (56 km; 35 mi) southwest of Wake Island.",
-  "startDate": "11 December 1941",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/kisaragi/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/kisaragi/#wreck",
+    "name": "Kisaragi",
+    "description": "A Mutsuki-class destroyer sunk by depth charges 30 nautical miles (56 km; 35 mi) southwest of Wake Island.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 18.917,
       "longitude": 166.283
     }
-  },
-  "url": "https://www.wreckship.me/wreck/kisaragi/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

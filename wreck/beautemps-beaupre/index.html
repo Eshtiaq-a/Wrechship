@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/beautemps-beaupre/#webpage",
   "name": "BEAUTEMPS BEAUPRE",
   "description": "Vessel Type: n/a. Area: France. Circumstances: Sank on 06/24/1940",
-  "startDate": "1940",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/beautemps-beaupre/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/beautemps-beaupre/#wreck",
+    "name": "BEAUTEMPS BEAUPRE",
+    "description": "Vessel Type: n/a. Area: France. Circumstances: Sank on 06/24/1940",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 45.56269781,
       "longitude": -1.02555513
     }
-  },
-  "url": "https://www.wreckship.me/wreck/beautemps-beaupre/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

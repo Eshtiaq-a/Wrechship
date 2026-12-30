@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/hms-majestic/#webpage",
   "name": "HMS Majestic",
   "description": "A Majestic-class battleship sunk outside the southern entrance to the Dardanelles off Cape Helles on the Gallipoli Peninsula by the Imperial German Navy submarine U-21 .",
-  "startDate": "27 May 1915",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/hms-majestic/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/hms-majestic/#wreck",
+    "name": "HMS Majestic",
+    "description": "A Majestic-class battleship sunk outside the southern entrance to the Dardanelles off Cape Helles on the Gallipoli Peninsula by the Imperial German Navy submarine U-21 .",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 40.0417,
       "longitude": 26.1839
     }
-  },
-  "url": "https://www.wreckship.me/wreck/hms-majestic/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

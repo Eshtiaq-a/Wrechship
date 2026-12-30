@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/ville-de-namur/#webpage",
   "name": "VILLE DE NAMUR",
   "description": "Vessel Type: n/a. Area: France. Circumstances: Was sunk on 06/20/1940 by a submarine",
-  "startDate": "1940",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/ville-de-namur/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/ville-de-namur/#wreck",
+    "name": "VILLE DE NAMUR",
+    "description": "Vessel Type: n/a. Area: France. Circumstances: Was sunk on 06/20/1940 by a submarine",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 46.41565208,
       "longitude": -4.58469292
     }
-  },
-  "url": "https://www.wreckship.me/wreck/ville-de-namur/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/hms-broke/#webpage",
   "name": "HMS Broke",
   "description": "A Thornycroft type flotilla leader that suffered heavy damage in Operation Terminal and later sank under tow.",
-  "startDate": "8 November 1942",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/hms-broke/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/hms-broke/#wreck",
+    "name": "HMS Broke",
+    "description": "A Thornycroft type flotilla leader that suffered heavy damage in Operation Terminal and later sank under tow.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 36.833,
       "longitude": 0.667
     }
-  },
-  "url": "https://www.wreckship.me/wreck/hms-broke/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

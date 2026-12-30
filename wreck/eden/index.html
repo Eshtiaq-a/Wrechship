@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/eden/#webpage",
   "name": "EDEN",
   "description": "Vessel Type: Fishing boat, trawler. Area: France. Circumstances: Sank on 11/30/1997",
-  "startDate": "1997",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/eden/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/eden/#wreck",
+    "name": "EDEN",
+    "description": "Vessel Type: Fishing boat, trawler. Area: France. Circumstances: Sank on 11/30/1997",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 49.67457337,
       "longitude": -1.22637113
     }
-  },
-  "url": "https://www.wreckship.me/wreck/eden/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

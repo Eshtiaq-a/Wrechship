@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/lct-777/#webpage",
   "name": "LCT 777",
   "description": "Vessel Type: Landing barge. Area: France. Circumstances: Sank in June 1944",
-  "startDate": "1944",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/lct-777/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/lct-777/#wreck",
+    "name": "LCT 777",
+    "description": "Vessel Type: Landing barge. Area: France. Circumstances: Sank in June 1944",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 49.45407227,
       "longitude": -1.06636033
     }
-  },
-  "url": "https://www.wreckship.me/wreck/lct-777/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

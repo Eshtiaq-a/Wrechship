@@ -38,22 +38,35 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/hms-thetis/#webpage",
   "name": "HMS Thetis",
   "description": "The newly built submarine sank during sea trials when a torpedo tube flooded. 99 of 103 aboard died. The boat was later salvaged and recommissioned as HMS Thunderbolt, only to be lost again in 1943.",
-  "startDate": "1939-06-01",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/hms-thetis/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "Liverpool Bay, Irish Sea",
+    "@id": "https://www.wreckship.me/wreck/hms-thetis/#wreck",
+    "name": "HMS Thetis",
+    "description": "The newly built submarine sank during sea trials when a torpedo tube flooded. 99 of 103 aboard died. The boat was later salvaged and recommissioned as HMS Thunderbolt, only to be lost again in 1943.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "Liverpool Bay, Irish Sea"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 53.44,
       "longitude": -3.9
     }
   },
-  "url": "https://www.wreckship.me/wreck/hms-thetis/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  "datePublished": "1939-06-01"
 }
 </script>
 

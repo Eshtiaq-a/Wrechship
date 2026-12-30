@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/suzukaze/#webpage",
   "name": "Suzukaze",
   "description": "A Shiratsuyu-class destroyer that was torpedoed by the American submarine USS Skipjack 127 nautical miles (235 km; 146 mi) northwest of Pohnpei.",
-  "startDate": "25 January 1944",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/suzukaze/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/suzukaze/#wreck",
+    "name": "Suzukaze",
+    "description": "A Shiratsuyu-class destroyer that was torpedoed by the American submarine USS Skipjack 127 nautical miles (235 km; 146 mi) northwest of Pohnpei.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 8.85,
       "longitude": 157.167
     }
-  },
-  "url": "https://www.wreckship.me/wreck/suzukaze/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

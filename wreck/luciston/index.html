@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/luciston/#webpage",
   "name": "Luciston",
   "description": "A collier that was sunk by a torpedo fired by UC-22.",
-  "startDate": "29 November 1916",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/luciston/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "of Europe",
+    "@id": "https://www.wreckship.me/wreck/luciston/#wreck",
+    "name": "Luciston",
+    "description": "A collier that was sunk by a torpedo fired by UC-22.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "of Europe"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 35.7912,
       "longitude": 14.5917
     }
-  },
-  "url": "https://www.wreckship.me/wreck/luciston/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

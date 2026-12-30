@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/uss-eversole/#webpage",
   "name": "USS Eversole",
   "description": "A John C. Butler-class destroyer escort torpedoed and sunk during the Battle of Leyte Gulf by the Japanese submarine I-45.",
-  "startDate": "28 October 1944",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/uss-eversole/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "Philippine Sea",
+    "@id": "https://www.wreckship.me/wreck/uss-eversole/#wreck",
+    "name": "USS Eversole",
+    "description": "A John C. Butler-class destroyer escort torpedoed and sunk during the Battle of Leyte Gulf by the Japanese submarine I-45.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "Philippine Sea"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 10.3,
       "longitude": 127.617
     }
-  },
-  "url": "https://www.wreckship.me/wreck/uss-eversole/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/rig/#webpage",
   "name": "Rig",
-  "description": "The tug caught fire in the Indian Ocean. She was taken in tow, but capsized and sank (12\u00b036\u2032N 44\u00b043\u2032E / 12.600\u00b0N 44.717\u00b0E / 12.600; 44.717).",
-  "startDate": "1997",
-  "location": {
+  "description": "The tug caught fire in the Indian Ocean. She was taken in tow, but capsized and sank (12°36′N 44°43′E / 12.600°N 44.717°E / 12.600; 44.717).",
+  "url": "https://www.wreckship.me/wreck/rig/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/rig/#wreck",
+    "name": "Rig",
+    "description": "The tug caught fire in the Indian Ocean. She was taken in tow, but capsized and sank (12°36′N 44°43′E / 12.600°N 44.717°E / 12.600; 44.717).",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 12.6,
       "longitude": 44.717
     }
-  },
-  "url": "https://www.wreckship.me/wreck/rig/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

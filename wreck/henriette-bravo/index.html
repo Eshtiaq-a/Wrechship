@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/henriette-bravo/#webpage",
   "name": "HENRIETTE BRAVO",
   "description": "Vessel Type: Coaster. Area: France. Circumstances: Sank on 04/14/1978",
-  "startDate": "1978",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/henriette-bravo/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/henriette-bravo/#wreck",
+    "name": "HENRIETTE BRAVO",
+    "description": "Vessel Type: Coaster. Area: France. Circumstances: Sank on 04/14/1978",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 49.12403062,
       "longitude": -5.40978705
     }
-  },
-  "url": "https://www.wreckship.me/wreck/henriette-bravo/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

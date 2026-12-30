@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/la-mer/#webpage",
   "name": "La Mer",
   "description": "Vessel Type: Fishing boat, trawler. Area: France. Circumstances: Sank on 09/05/2010 around 9:30 am, cause unknown",
-  "startDate": "2010",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/la-mer/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/la-mer/#wreck",
+    "name": "La Mer",
+    "description": "Vessel Type: Fishing boat, trawler. Area: France. Circumstances: Sank on 09/05/2010 around 9:30 am, cause unknown",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 49.11666558,
       "longitude": -2.78333392
     }
-  },
-  "url": "https://www.wreckship.me/wreck/la-mer/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

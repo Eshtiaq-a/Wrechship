@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/uss-lexington/#webpage",
   "name": "USS Lexington",
   "description": "A Lexington-class aircraft carrier that was sunk at the Battle of the Coral Sea.",
-  "startDate": "8 May 1942",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/uss-lexington/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "Coral Sea",
+    "@id": "https://www.wreckship.me/wreck/uss-lexington/#wreck",
+    "name": "USS Lexington",
+    "description": "A Lexington-class aircraft carrier that was sunk at the Battle of the Coral Sea.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "Coral Sea"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": -15.1992,
       "longitude": 155.4564
     }
-  },
-  "url": "https://www.wreckship.me/wreck/uss-lexington/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/hms-m28/#webpage",
   "name": "HMS M28",
   "description": "An M15-class monitor sunk in the Aegean Sea off Imbros by the Ottoman Navy battlecruiser Yavuz Sultan Selim during the Battle of Imbros.",
-  "startDate": "20 January 1918",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/hms-m28/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/hms-m28/#wreck",
+    "name": "HMS M28",
+    "description": "An M15-class monitor sunk in the Aegean Sea off Imbros by the Ottoman Navy battlecruiser Yavuz Sultan Selim during the Battle of Imbros.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 40.2286,
       "longitude": 25.9628
     }
-  },
-  "url": "https://www.wreckship.me/wreck/hms-m28/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

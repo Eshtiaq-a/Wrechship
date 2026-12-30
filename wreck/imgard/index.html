@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/imgard/#webpage",
   "name": "IMGARD",
   "description": "Vessel Type: n/a. Area: France. Circumstances: Sank in 1945",
-  "startDate": "1945",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/imgard/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/imgard/#wreck",
+    "name": "IMGARD",
+    "description": "Vessel Type: n/a. Area: France. Circumstances: Sank in 1945",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 48.34901675,
       "longitude": -4.55044775
     }
-  },
-  "url": "https://www.wreckship.me/wreck/imgard/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

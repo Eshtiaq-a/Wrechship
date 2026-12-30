@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/taide/#webpage",
   "name": "Taide",
-  "description": "The cargo ship foundered in the Atlantic Ocean (46\u00b020\u2032N 7\u00b000\u2032W / 46.333\u00b0N 7.000\u00b0W / 46.333; -7.000). All crew were rescued by Galea ( Spain).",
-  "startDate": "1935",
-  "location": {
+  "description": "The cargo ship foundered in the Atlantic Ocean (46°20′N 7°00′W / 46.333°N 7.000°W / 46.333; -7.000). All crew were rescued by Galea ( Spain).",
+  "url": "https://www.wreckship.me/wreck/taide/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/taide/#wreck",
+    "name": "Taide",
+    "description": "The cargo ship foundered in the Atlantic Ocean (46°20′N 7°00′W / 46.333°N 7.000°W / 46.333; -7.000). All crew were rescued by Galea ( Spain).",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 46.333,
       "longitude": -7
     }
-  },
-  "url": "https://www.wreckship.me/wreck/taide/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

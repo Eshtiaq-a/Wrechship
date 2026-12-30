@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/mouette/#webpage",
   "name": "MOUETTE",
   "description": "Vessel Type: Pusher or tug. Area: France. Circumstances: Building sunk on 06/02/2004 by the French Navy",
-  "startDate": "2004",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/mouette/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/mouette/#wreck",
+    "name": "MOUETTE",
+    "description": "Vessel Type: Pusher or tug. Area: France. Circumstances: Building sunk on 06/02/2004 by the French Navy",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
-      "latitude": 47.0,
+      "latitude": 47,
       "longitude": -8.8999995
     }
-  },
-  "url": "https://www.wreckship.me/wreck/mouette/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

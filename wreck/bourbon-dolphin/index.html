@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/bourbon-dolphin/#webpage",
   "name": "Bourbon Dolphin",
   "description": "An anchor handling tug supply vessel that capsized off Shetland, Scotland.",
-  "startDate": "15 April 2007",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/bourbon-dolphin/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/bourbon-dolphin/#wreck",
+    "name": "Bourbon Dolphin",
+    "description": "An anchor handling tug supply vessel that capsized off Shetland, Scotland.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 59.9305,
       "longitude": -0.4393
     }
-  },
-  "url": "https://www.wreckship.me/wreck/bourbon-dolphin/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

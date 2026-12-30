@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/democrat/#webpage",
   "name": "DEMOCRAT",
   "description": "Vessel Type: Steamboat. Area: France. Circumstances: Sank on 03/20/1954",
-  "startDate": "1954",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/democrat/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/democrat/#wreck",
+    "name": "DEMOCRAT",
+    "description": "Vessel Type: Steamboat. Area: France. Circumstances: Sank on 03/20/1954",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 49.17349587,
       "longitude": -1.6207981
     }
-  },
-  "url": "https://www.wreckship.me/wreck/democrat/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/uss-ommaney-bay/#webpage",
   "name": "USS Ommaney Bay",
   "description": "A Casablanca-class escort carrier scuttled after sustaining damage in an attack by Japanese kamikaze aircraft.",
-  "startDate": "4 January 1945",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/uss-ommaney-bay/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "Sulu Sea",
+    "@id": "https://www.wreckship.me/wreck/uss-ommaney-bay/#wreck",
+    "name": "USS Ommaney Bay",
+    "description": "A Casablanca-class escort carrier scuttled after sustaining damage in an attack by Japanese kamikaze aircraft.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "Sulu Sea"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 11.417,
       "longitude": 121.317
     }
-  },
-  "url": "https://www.wreckship.me/wreck/uss-ommaney-bay/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

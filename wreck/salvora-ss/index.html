@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/salvora-ss/#webpage",
   "name": "Salvora (SS)",
   "description": "Vessel Type: Trawler. Area: Ireland.",
-  "startDate": "1940",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/salvora-ss/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "Ireland",
+    "@id": "https://www.wreckship.me/wreck/salvora-ss/#wreck",
+    "name": "Salvora (SS)",
+    "description": "Vessel Type: Trawler. Area: Ireland.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "Ireland"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 48.65,
-      "longitude": -11.0
+      "longitude": -11
     }
-  },
-  "url": "https://www.wreckship.me/wreck/salvora-ss/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/snryn/#webpage",
   "name": "Snryn",
   "description": "An aircraft carrier sunk by U.S. Navy aircraft in the Battle of Midway.",
-  "startDate": "4 June 1942",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/snryn/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/snryn/#wreck",
+    "name": "Snryn",
+    "description": "An aircraft carrier sunk by U.S. Navy aircraft in the Battle of Midway.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 30.633,
       "longitude": -179.217
     }
-  },
-  "url": "https://www.wreckship.me/wreck/snryn/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

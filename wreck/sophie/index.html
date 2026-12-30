@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/sophie/#webpage",
   "name": "Sophie",
-  "description": "The dredger sank in the Atlantic Ocean (39\u00b045\u2032N 10\u00b020\u2032W / 39.750\u00b0N 10.333\u00b0W / 39.750; -10.333) whilst under tow by Donau ( Netherlands).",
-  "startDate": "1937",
-  "location": {
+  "description": "The dredger sank in the Atlantic Ocean (39°45′N 10°20′W / 39.750°N 10.333°W / 39.750; -10.333) whilst under tow by Donau ( Netherlands).",
+  "url": "https://www.wreckship.me/wreck/sophie/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/sophie/#wreck",
+    "name": "Sophie",
+    "description": "The dredger sank in the Atlantic Ocean (39°45′N 10°20′W / 39.750°N 10.333°W / 39.750; -10.333) whilst under tow by Donau ( Netherlands).",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 39.75,
       "longitude": -10.333
     }
-  },
-  "url": "https://www.wreckship.me/wreck/sophie/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

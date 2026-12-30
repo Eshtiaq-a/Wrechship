@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/uss-amberjack/#webpage",
   "name": "USS Amberjack",
   "description": "A Gato-class submarine sunk by Japanese warships off Rabaul.",
-  "startDate": "16 February 1943",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/uss-amberjack/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "Bismarck Sea",
+    "@id": "https://www.wreckship.me/wreck/uss-amberjack/#wreck",
+    "name": "USS Amberjack",
+    "description": "A Gato-class submarine sunk by Japanese warships off Rabaul.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "Bismarck Sea"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": -5.083,
       "longitude": 152.617
     }
-  },
-  "url": "https://www.wreckship.me/wreck/uss-amberjack/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

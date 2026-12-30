@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/uss-dorado/#webpage",
   "name": "USS Dorado",
   "description": "A Gato-class submarine that was sunk north of Panama.",
-  "startDate": "12 October 1943",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/uss-dorado/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/uss-dorado/#wreck",
+    "name": "USS Dorado",
+    "description": "A Gato-class submarine that was sunk north of Panama.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 12.35,
       "longitude": -78.833
     }
-  },
-  "url": "https://www.wreckship.me/wreck/uss-dorado/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

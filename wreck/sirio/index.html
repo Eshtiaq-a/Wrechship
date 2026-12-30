@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/sirio/#webpage",
   "name": "Sirio",
   "description": "An Italian merchant steamship which ran aground on a reef off Cape Palos and the Hormigas Islands off the Spanish coast, killing hundreds of migrants to Argentina.",
-  "startDate": "4 August 1906",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/sirio/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "of Europe",
+    "@id": "https://www.wreckship.me/wreck/sirio/#wreck",
+    "name": "Sirio",
+    "description": "An Italian merchant steamship which ran aground on a reef off Cape Palos and the Hormigas Islands off the Spanish coast, killing hundreds of migrants to Argentina.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "of Europe"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 37.6519,
       "longitude": -0.6529
     }
-  },
-  "url": "https://www.wreckship.me/wreck/sirio/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

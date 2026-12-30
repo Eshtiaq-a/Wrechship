@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/hms-cornwallis/#webpage",
   "name": "HMS Cornwallis",
   "description": "A Duncan-class battleship that was torpedoed by U-32 about 60 nautical miles (110 km) east of Malta.",
-  "startDate": "9 January 1917",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/hms-cornwallis/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/hms-cornwallis/#wreck",
+    "name": "HMS Cornwallis",
+    "description": "A Duncan-class battleship that was torpedoed by U-32 about 60 nautical miles (110 km) east of Malta.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 35.1,
       "longitude": 15.183
     }
-  },
-  "url": "https://www.wreckship.me/wreck/hms-cornwallis/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

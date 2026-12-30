@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/ulfsborg/#webpage",
   "name": "ULFSBORG",
   "description": "Vessel Type: Steamboat. Area: France. Circumstances: Sank on 10/24/1917 in a depth of 32 meters",
-  "startDate": "1917",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/ulfsborg/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/ulfsborg/#wreck",
+    "name": "ULFSBORG",
+    "description": "Vessel Type: Steamboat. Area: France. Circumstances: Sank on 10/24/1917 in a depth of 32 meters",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 45.93755969,
       "longitude": -1.56686783
     }
-  },
-  "url": "https://www.wreckship.me/wreck/ulfsborg/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

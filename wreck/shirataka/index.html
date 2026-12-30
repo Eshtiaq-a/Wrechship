@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/shirataka/#webpage",
   "name": "Shirataka",
   "description": "A minelayer that was torpedoed by USS Sealion in the Bashi Channel.",
-  "startDate": "31 August 1944",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/shirataka/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "South China Sea",
+    "@id": "https://www.wreckship.me/wreck/shirataka/#wreck",
+    "name": "Shirataka",
+    "description": "A minelayer that was torpedoed by USS Sealion in the Bashi Channel.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "South China Sea"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 21.083,
       "longitude": 121.433
     }
-  },
-  "url": "https://www.wreckship.me/wreck/shirataka/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

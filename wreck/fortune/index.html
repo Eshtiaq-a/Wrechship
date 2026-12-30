@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/fortune/#webpage",
   "name": "Fortune",
-  "description": "The tug was abandoned in the Indian Ocean (approximately 17\u00b0S 152\u00b0W / 17\u00b0S 152\u00b0W / -17; -152).",
-  "startDate": "1925",
-  "location": {
+  "description": "The tug was abandoned in the Indian Ocean (approximately 17°S 152°W / 17°S 152°W / -17; -152).",
+  "url": "https://www.wreckship.me/wreck/fortune/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/fortune/#wreck",
+    "name": "Fortune",
+    "description": "The tug was abandoned in the Indian Ocean (approximately 17°S 152°W / 17°S 152°W / -17; -152).",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": -17,
       "longitude": -152
     }
-  },
-  "url": "https://www.wreckship.me/wreck/fortune/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

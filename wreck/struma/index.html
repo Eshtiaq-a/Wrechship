@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/struma/#webpage",
   "name": "Struma",
   "description": "A refugee ship that was torpedoed by Shch-213 with over 700 Romanian Jewish immigrants aboard.",
-  "startDate": "24 February 1942",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/struma/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/struma/#wreck",
+    "name": "Struma",
+    "description": "A refugee ship that was torpedoed by Shch-213 with over 700 Romanian Jewish immigrants aboard.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 41.383,
       "longitude": 29.217
     }
-  },
-  "url": "https://www.wreckship.me/wreck/struma/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

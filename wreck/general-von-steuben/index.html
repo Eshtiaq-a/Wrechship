@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/general-von-steuben/#webpage",
   "name": "General von Steuben",
   "description": "A German luxury passenger liner turned armoured transport ship that was torpedoed and sunk by S-13.",
-  "startDate": "10 February 1945",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/general-von-steuben/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/wrecks/general-von-steuben.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "of Europe",
+    "@id": "https://www.wreckship.me/wreck/general-von-steuben/#wreck",
+    "name": "General von Steuben",
+    "description": "A German luxury passenger liner turned armoured transport ship that was torpedoed and sunk by S-13.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "of Europe"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 54.6833,
       "longitude": 16.85
     }
-  },
-  "url": "https://www.wreckship.me/wreck/general-von-steuben/",
-  "image": "https://www.wreckship.me/assets/social/wrecks/general-von-steuben.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/shinano/#webpage",
   "name": "Shinano",
   "description": "A Yamato-class battleship, later converted into an aircraft carrier, that was torpedoed by the United States Navy submarine USS Archer-Fish 200 kilometres (120 mi) southeast of Shingn, Japan.",
-  "startDate": "29 November 1944",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/shinano/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "Philippine Sea",
+    "@id": "https://www.wreckship.me/wreck/shinano/#wreck",
+    "name": "Shinano",
+    "description": "A Yamato-class battleship, later converted into an aircraft carrier, that was torpedoed by the United States Navy submarine USS Archer-Fish 200 kilometres (120 mi) southeast of Shingn, Japan.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "Philippine Sea"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 32,
       "longitude": 137
     }
-  },
-  "url": "https://www.wreckship.me/wreck/shinano/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/uss-vincennes/#webpage",
   "name": "USS Vincennes",
   "description": "A New Orleans-class heavy cruiser sunk by Japanese warships in Ironbottom Sound during the Battle of Savo Island.",
-  "startDate": "9 August 1942",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/uss-vincennes/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/uss-vincennes/#wreck",
+    "name": "USS Vincennes",
+    "description": "A New Orleans-class heavy cruiser sunk by Japanese warships in Ironbottom Sound during the Battle of Savo Island.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": -9.1214,
       "longitude": 159.88
     }
-  },
-  "url": "https://www.wreckship.me/wreck/uss-vincennes/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

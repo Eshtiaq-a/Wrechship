@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/hms-grenade/#webpage",
   "name": "HMS GRENADE",
   "description": "Vessel Type: Destroyer. Area: France. Circumstances: Sank on 05/29/1940",
-  "startDate": "1940",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/hms-grenade/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/hms-grenade/#wreck",
+    "name": "HMS GRENADE",
+    "description": "Vessel Type: Destroyer. Area: France. Circumstances: Sank on 05/29/1940",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 51.05246526,
       "longitude": 2.35535178
     }
-  },
-  "url": "https://www.wreckship.me/wreck/hms-grenade/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

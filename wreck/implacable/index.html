@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/implacable/#webpage",
   "name": "IMPLACABLE",
   "description": "Vessel Type: Pusher or tug. Area: France. Circumstances: Was sunk on 05/12/1978 voluntarily by the French Navy",
-  "startDate": "1978",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/implacable/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/implacable/#wreck",
+    "name": "IMPLACABLE",
+    "description": "Vessel Type: Pusher or tug. Area: France. Circumstances: Was sunk on 05/12/1978 voluntarily by the French Navy",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 47.23226116,
       "longitude": -7.45143226
     }
-  },
-  "url": "https://www.wreckship.me/wreck/implacable/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

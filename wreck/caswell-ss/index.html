@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/caswell-ss/#webpage",
   "name": "Caswell (SS)",
   "description": "Vessel Type: Steam Trawler. Area: Ireland.",
-  "startDate": "1916",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/caswell-ss/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "Ireland",
+    "@id": "https://www.wreckship.me/wreck/caswell-ss/#wreck",
+    "name": "Caswell (SS)",
+    "description": "Vessel Type: Steam Trawler. Area: Ireland.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "Ireland"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 50.83117,
       "longitude": -10.9265
     }
-  },
-  "url": "https://www.wreckship.me/wreck/caswell-ss/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

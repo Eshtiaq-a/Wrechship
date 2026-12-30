@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/le-fringant/#webpage",
   "name": "LE FRINGANT",
   "description": "Vessel Type: Escort. Area: France. Circumstances: Was sunk on 02/06/1997 with guns by various naval vessels and aircraft",
-  "startDate": "1997",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/le-fringant/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/le-fringant/#wreck",
+    "name": "LE FRINGANT",
+    "description": "Vessel Type: Escort. Area: France. Circumstances: Was sunk on 02/06/1997 with guns by various naval vessels and aircraft",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 47.60729804,
       "longitude": -7.57477287
     }
-  },
-  "url": "https://www.wreckship.me/wreck/le-fringant/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

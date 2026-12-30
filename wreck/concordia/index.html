@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/concordia/#webpage",
   "name": "Concordia",
   "description": "A barquentine that capsized 300 nmi (550 km; 340 mi) southeast of Rio de Janeiro, Brazil.",
-  "startDate": "17 February 2010",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/concordia/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/concordia/#wreck",
+    "name": "Concordia",
+    "description": "A barquentine that capsized 300 nmi (550 km; 340 mi) southeast of Rio de Janeiro, Brazil.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": -27.467,
       "longitude": -40.883
     }
-  },
-  "url": "https://www.wreckship.me/wreck/concordia/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

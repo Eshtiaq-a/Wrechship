@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/hirondelle/#webpage",
   "name": "HIRONDELLE",
   "description": "Vessel Type: Steamboat. Area: France. Circumstances: Was sunk on 04/25/1917 by the German submarine UC36",
-  "startDate": "1917",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/hirondelle/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/hirondelle/#wreck",
+    "name": "HIRONDELLE",
+    "description": "Vessel Type: Steamboat. Area: France. Circumstances: Was sunk on 04/25/1917 by the German submarine UC36",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 47.0603153,
       "longitude": -2.9007745
     }
-  },
-  "url": "https://www.wreckship.me/wreck/hirondelle/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

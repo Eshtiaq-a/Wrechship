@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/hakaze/#webpage",
   "name": "Hakaze",
   "description": "A Japanese Minekaze-class destroyer that was torpedoed by USS Guardfish south of Kavieng, New Ireland.",
-  "startDate": "23 January 1943",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/hakaze/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "of Oceania",
+    "@id": "https://www.wreckship.me/wreck/hakaze/#wreck",
+    "name": "Hakaze",
+    "description": "A Japanese Minekaze-class destroyer that was torpedoed by USS Guardfish south of Kavieng, New Ireland.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "of Oceania"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": -2.7833,
       "longitude": 150.6333
     }
-  },
-  "url": "https://www.wreckship.me/wreck/hakaze/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

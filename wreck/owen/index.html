@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/owen/#webpage",
   "name": "OWEN",
   "description": "Vessel Type: Fishing boat, trawler. Area: France. Circumstances: Sank on 07/11/2006 following a quaver",
-  "startDate": "2006",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/owen/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/owen/#wreck",
+    "name": "OWEN",
+    "description": "Vessel Type: Fishing boat, trawler. Area: France. Circumstances: Sank on 07/11/2006 following a quaver",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 48.9203346,
       "longitude": -3.06133531
     }
-  },
-  "url": "https://www.wreckship.me/wreck/owen/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

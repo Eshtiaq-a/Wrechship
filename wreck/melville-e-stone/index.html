@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/melville-e-stone/#webpage",
   "name": "Melville E. Stone",
-  "description": "A Liberty ship that was sunk by U-516 northwest of Crist\u00f3bal, Panama.",
-  "startDate": "24 November 1943",
-  "location": {
+  "description": "A Liberty ship that was sunk by U-516 northwest of Cristóbal, Panama.",
+  "url": "https://www.wreckship.me/wreck/melville-e-stone/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/melville-e-stone/#wreck",
+    "name": "Melville E. Stone",
+    "description": "A Liberty ship that was sunk by U-516 northwest of Cristóbal, Panama.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 10.483,
       "longitude": -80.333
     }
-  },
-  "url": "https://www.wreckship.me/wreck/melville-e-stone/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

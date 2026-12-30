@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/hms-foylebank/#webpage",
   "name": "HMS Foylebank",
   "description": "An anti-aircraft ship that sank in Portland Harbour on the coast of Dorset, England, a day after suffering heavy damage in a German dive bomber attack.",
-  "startDate": "5 July 1940",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/hms-foylebank/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/hms-foylebank/#wreck",
+    "name": "HMS Foylebank",
+    "description": "An anti-aircraft ship that sank in Portland Harbour on the coast of Dorset, England, a day after suffering heavy damage in a German dive bomber attack.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 50.5769,
       "longitude": -2.4194
     }
-  },
-  "url": "https://www.wreckship.me/wreck/hms-foylebank/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

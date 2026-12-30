@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/maikaze/#webpage",
   "name": "Maikaze",
   "description": "A Kagern-class destroyer that was sunk by US ships 40 miles (64 km) northwest of Chuuk.",
-  "startDate": "17 February 1944",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/maikaze/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/maikaze/#wreck",
+    "name": "Maikaze",
+    "description": "A Kagern-class destroyer that was sunk by US ships 40 miles (64 km) northwest of Chuuk.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 7.75,
       "longitude": 151.333
     }
-  },
-  "url": "https://www.wreckship.me/wreck/maikaze/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

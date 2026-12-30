@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/cie-7/#webpage",
   "name": "CIE 7",
   "description": "Vessel Type: Barge. Area: France. Circumstances: Was shot in 1991",
-  "startDate": "1991",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/cie-7/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/cie-7/#wreck",
+    "name": "CIE 7",
+    "description": "Vessel Type: Barge. Area: France. Circumstances: Was shot in 1991",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": -20.94250971,
       "longitude": 55.21408607
     }
-  },
-  "url": "https://www.wreckship.me/wreck/cie-7/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

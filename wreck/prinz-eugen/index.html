@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/prinz-eugen/#webpage",
   "name": "Prinz Eugen",
   "description": "An Admiral Hipper-class heavy cruiser which sank at Kwajalein Atoll due to damage sustained on 25 July 1946 at Bikini Atoll in the Operation Crossroads atomic bomb tests.",
-  "startDate": "22 December 1946",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/prinz-eugen/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/prinz-eugen/#wreck",
+    "name": "Prinz Eugen",
+    "description": "An Admiral Hipper-class heavy cruiser which sank at Kwajalein Atoll due to damage sustained on 25 July 1946 at Bikini Atoll in the Operation Crossroads atomic bomb tests.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 8.7527,
       "longitude": 167.6831
     }
-  },
-  "url": "https://www.wreckship.me/wreck/prinz-eugen/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/augusta-marie/#webpage",
   "name": "AUGUSTA-MARIE",
   "description": "Vessel Type: Sailing ship. Area: France. Circumstances: Was sunk on 11/29/1916 by a submarine",
-  "startDate": "1916",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/augusta-marie/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/augusta-marie/#wreck",
+    "name": "AUGUSTA-MARIE",
+    "description": "Vessel Type: Sailing ship. Area: France. Circumstances: Was sunk on 11/29/1916 by a submarine",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 48.96569483,
       "longitude": -5.08477042
     }
-  },
-  "url": "https://www.wreckship.me/wreck/augusta-marie/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

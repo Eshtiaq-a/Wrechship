@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/cimaise/#webpage",
   "name": "CIMAISE",
   "description": "Vessel Type: Sailing ship. Area: France. Circumstances: Sank in April 1985",
-  "startDate": "1985",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/cimaise/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/cimaise/#wreck",
+    "name": "CIMAISE",
+    "description": "Vessel Type: Sailing ship. Area: France. Circumstances: Sank in April 1985",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 46.23730619,
       "longitude": -1.31465657
     }
-  },
-  "url": "https://www.wreckship.me/wreck/cimaise/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

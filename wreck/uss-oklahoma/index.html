@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/uss-oklahoma/#webpage",
   "name": "USS Oklahoma",
   "description": "The hulk of a Nevada-class battleship which sank while under tow 500 nautical miles (930 km; 580 mi) northeast of Hawaii. (See also 7 December 1941.)",
-  "startDate": "17 May 1947",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/uss-oklahoma/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/uss-oklahoma/#wreck",
+    "name": "USS Oklahoma",
+    "description": "The hulk of a Nevada-class battleship which sank while under tow 500 nautical miles (930 km; 580 mi) northeast of Hawaii. (See also 7 December 1941.)",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 24.967,
       "longitude": -150.1
     }
-  },
-  "url": "https://www.wreckship.me/wreck/uss-oklahoma/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

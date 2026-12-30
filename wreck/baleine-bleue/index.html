@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/baleine-bleue/#webpage",
   "name": "BALEINE BLEUE",
   "description": "Vessel Type: Sailing ship. Area: France. Circumstances: Sank on 07/16/1999",
-  "startDate": "1999",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/baleine-bleue/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/baleine-bleue/#wreck",
+    "name": "BALEINE BLEUE",
+    "description": "Vessel Type: Sailing ship. Area: France. Circumstances: Sank on 07/16/1999",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 43.03731519,
       "longitude": 6.08558543
     }
-  },
-  "url": "https://www.wreckship.me/wreck/baleine-bleue/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/mars/#webpage",
   "name": "Mars",
-  "description": "The auxiliary schooner collided with Eston ( United Kingdom) in the North Sea (54\u00b012\u2032N 0\u00b008\u2032W / 54.200\u00b0N 0.133\u00b0W / 54.200; -0.133) and was abandoned.",
-  "startDate": "1920",
-  "location": {
+  "description": "The auxiliary schooner collided with Eston ( United Kingdom) in the North Sea (54°12′N 0°08′W / 54.200°N 0.133°W / 54.200; -0.133) and was abandoned.",
+  "url": "https://www.wreckship.me/wreck/mars/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/mars/#wreck",
+    "name": "Mars",
+    "description": "The auxiliary schooner collided with Eston ( United Kingdom) in the North Sea (54°12′N 0°08′W / 54.200°N 0.133°W / 54.200; -0.133) and was abandoned.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 54.2,
       "longitude": -0.133
     }
-  },
-  "url": "https://www.wreckship.me/wreck/mars/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

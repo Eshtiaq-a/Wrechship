@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/hms-rainbow/#webpage",
   "name": "HMS Rainbow",
   "description": "A Rainbow-class submarine that was sunk after being rammed by the Italian merchant ship Antonietta Costa.",
-  "startDate": "4 October 1940",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/hms-rainbow/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/hms-rainbow/#wreck",
+    "name": "HMS Rainbow",
+    "description": "A Rainbow-class submarine that was sunk after being rammed by the Italian merchant ship Antonietta Costa.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 41.467,
       "longitude": 18.083
     }
-  },
-  "url": "https://www.wreckship.me/wreck/hms-rainbow/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

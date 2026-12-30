@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/musashi/#webpage",
   "name": "Musashi",
   "description": "A Yamato-class battleship that was sunk by United States Navy aircraft in the Sibuyan Sea.",
-  "startDate": "24 October 1944",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/musashi/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "Sibuyan Sea",
+    "@id": "https://www.wreckship.me/wreck/musashi/#wreck",
+    "name": "Musashi",
+    "description": "A Yamato-class battleship that was sunk by United States Navy aircraft in the Sibuyan Sea.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "Sibuyan Sea"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 13.117,
       "longitude": 122.533
     }
-  },
-  "url": "https://www.wreckship.me/wreck/musashi/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

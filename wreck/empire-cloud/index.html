@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/empire-cloud/#webpage",
   "name": "Empire Cloud",
   "description": "A cargo ship that was torpedoed by U-564 northeast of Trinidad.",
-  "startDate": "21 August 1942",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/empire-cloud/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/empire-cloud/#wreck",
+    "name": "Empire Cloud",
+    "description": "A cargo ship that was torpedoed by U-564 northeast of Trinidad.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 10.9,
       "longitude": -62.167
     }
-  },
-  "url": "https://www.wreckship.me/wreck/empire-cloud/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

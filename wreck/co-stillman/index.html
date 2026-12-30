@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/co-stillman/#webpage",
   "name": "C.O. Stillman",
   "description": "An oil tanker that was torpedoed by U-68 about 41 nautical miles (76 km) southwest of Isla de Mona, Puerto Rico.",
-  "startDate": "4 June 1942",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/co-stillman/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/co-stillman/#wreck",
+    "name": "C.O. Stillman",
+    "description": "An oil tanker that was torpedoed by U-68 about 41 nautical miles (76 km) southwest of Isla de Mona, Puerto Rico.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 17.5,
       "longitude": -68.333
     }
-  },
-  "url": "https://www.wreckship.me/wreck/co-stillman/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

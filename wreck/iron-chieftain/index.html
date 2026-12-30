@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/iron-chieftain/#webpage",
   "name": "Iron Chieftain",
   "description": "A bulk carrier that was torpedoed by the Imperial Japanese Navy submarine I-24 about 27 nautical miles (50 km; 31 mi) east of Sydney, Australia.",
-  "startDate": "3 June 1942",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/iron-chieftain/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "Tasman Sea",
+    "@id": "https://www.wreckship.me/wreck/iron-chieftain/#wreck",
+    "name": "Iron Chieftain",
+    "description": "A bulk carrier that was torpedoed by the Imperial Japanese Navy submarine I-24 about 27 nautical miles (50 km; 31 mi) east of Sydney, Australia.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "Tasman Sea"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": -33.9315,
       "longitude": 151.7663
     }
-  },
-  "url": "https://www.wreckship.me/wreck/iron-chieftain/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

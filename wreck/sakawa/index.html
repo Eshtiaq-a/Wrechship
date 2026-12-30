@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/sakawa/#webpage",
   "name": "Sakawa",
   "description": "An Agano-class light cruiser that sank at Bikini Atoll after sustaining damage as a target in the Operation Crossroads atomic bomb tests.",
-  "startDate": "2 July 1946",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/sakawa/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/sakawa/#wreck",
+    "name": "Sakawa",
+    "description": "An Agano-class light cruiser that sank at Bikini Atoll after sustaining damage as a target in the Operation Crossroads atomic bomb tests.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 11.617,
       "longitude": 165.483
     }
-  },
-  "url": "https://www.wreckship.me/wreck/sakawa/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

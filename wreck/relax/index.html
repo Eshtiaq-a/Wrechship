@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/relax/#webpage",
   "name": "RELAX",
   "description": "Vessel Type: Barge. Area: France. Circumstances: Was sunk in 1984 by the French Navy",
-  "startDate": "1984",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/relax/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/relax/#wreck",
+    "name": "RELAX",
+    "description": "Vessel Type: Barge. Area: France. Circumstances: Was sunk in 1984 by the French Navy",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 43.27807139,
       "longitude": 6.65013325
     }
-  },
-  "url": "https://www.wreckship.me/wreck/relax/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

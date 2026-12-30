@@ -38,22 +38,35 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/hawaii-maru/#webpage",
   "name": "Hawaii Maru",
   "description": "Torpedoed by USS Sea Devil; lost with all hands (Convoy MI-29)",
-  "startDate": "1944-12-02",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/hawaii-maru/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/wrecks/hawaii-maru.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "East China Sea, W of Yakushima",
+    "@id": "https://www.wreckship.me/wreck/hawaii-maru/#wreck",
+    "name": "Hawaii Maru",
+    "description": "Torpedoed by USS Sea Devil; lost with all hands (Convoy MI-29)",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "East China Sea, W of Yakushima"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 30.4,
       "longitude": 128.283
     }
   },
-  "url": "https://www.wreckship.me/wreck/hawaii-maru/",
-  "image": "https://www.wreckship.me/assets/social/wrecks/hawaii-maru.png",
-  "additionalType": "MaritimeDisaster"
+  "datePublished": "1944-12-02"
 }
 </script>
 

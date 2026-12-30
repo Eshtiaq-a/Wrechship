@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/asashimo/#webpage",
   "name": "Asashimo",
   "description": "A Yngumo-class destroyer that was sunk by US aircraft 150 nautical miles (280 km; 170 mi) southwest of Nagasaki, Japan.",
-  "startDate": "7 April 1945",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/asashimo/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "East China Sea",
+    "@id": "https://www.wreckship.me/wreck/asashimo/#wreck",
+    "name": "Asashimo",
+    "description": "A Yngumo-class destroyer that was sunk by US aircraft 150 nautical miles (280 km; 170 mi) southwest of Nagasaki, Japan.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "East China Sea"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 31,
       "longitude": 128
     }
-  },
-  "url": "https://www.wreckship.me/wreck/asashimo/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

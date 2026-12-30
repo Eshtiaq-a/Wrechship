@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/prins-olav/#webpage",
   "name": "Prins Olav",
   "description": "A passenger and cargo steamship that was sunk by German bombers off the coast of Norway.",
-  "startDate": "9 June 1940",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/prins-olav/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/prins-olav/#wreck",
+    "name": "Prins Olav",
+    "description": "A passenger and cargo steamship that was sunk by German bombers off the coast of Norway.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 67.117,
       "longitude": 1
     }
-  },
-  "url": "https://www.wreckship.me/wreck/prins-olav/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

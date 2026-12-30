@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/empire-dunstan/#webpage",
   "name": "Empire Dunstan",
   "description": "A cargo ship that was torpedoed by U-81 off Taranto, Italy.",
-  "startDate": "18 November 1943",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/empire-dunstan/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/empire-dunstan/#wreck",
+    "name": "Empire Dunstan",
+    "description": "A cargo ship that was torpedoed by U-81 off Taranto, Italy.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 39.4,
       "longitude": 17.667
     }
-  },
-  "url": "https://www.wreckship.me/wreck/empire-dunstan/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

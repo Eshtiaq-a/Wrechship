@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/fredavore/#webpage",
   "name": "FREDAVORE",
   "description": "Vessel Type: Steamboat. Area: France. Circumstances: Was sunk on 09/11/1916 by a German submarine",
-  "startDate": "1916",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/fredavore/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/fredavore/#wreck",
+    "name": "FREDAVORE",
+    "description": "Vessel Type: Steamboat. Area: France. Circumstances: Was sunk on 09/11/1916 by a German submarine",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 48.71568858,
       "longitude": -5.03476017
     }
-  },
-  "url": "https://www.wreckship.me/wreck/fredavore/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

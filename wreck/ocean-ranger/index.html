@@ -38,22 +38,35 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/ocean-ranger/#webpage",
   "name": "Ocean Ranger",
   "description": "The world's largest semi-submersible oil drilling platform capsized and sank in a severe winter storm on the Grand Banks, killing all 84 workers aboard.",
-  "startDate": "1982-02-15",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/ocean-ranger/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/wrecks/ocean-ranger.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "Grand Banks, off Newfoundland, Canada",
+    "@id": "https://www.wreckship.me/wreck/ocean-ranger/#wreck",
+    "name": "Ocean Ranger",
+    "description": "The world's largest semi-submersible oil drilling platform capsized and sank in a severe winter storm on the Grand Banks, killing all 84 workers aboard.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "Grand Banks, off Newfoundland, Canada"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 46.63,
       "longitude": -48.39
     }
   },
-  "url": "https://www.wreckship.me/wreck/ocean-ranger/",
-  "image": "https://www.wreckship.me/assets/social/wrecks/ocean-ranger.png",
-  "additionalType": "MaritimeDisaster"
+  "datePublished": "1982-02-15"
 }
 </script>
 

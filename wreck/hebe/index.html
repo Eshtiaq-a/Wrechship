@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/hebe/#webpage",
   "name": "HEBE",
   "description": "Vessel Type: Steamboat. Area: France. Circumstances: Was sunk on 10/21/1916 by a German submarine",
-  "startDate": "1916",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/hebe/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/hebe/#wreck",
+    "name": "HEBE",
+    "description": "Vessel Type: Steamboat. Area: France. Circumstances: Was sunk on 10/21/1916 by a German submarine",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 48.68235841,
       "longitude": -4.85141926
     }
-  },
-  "url": "https://www.wreckship.me/wreck/hebe/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

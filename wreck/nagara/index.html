@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/nagara/#webpage",
   "name": "Nagara",
   "description": "A Nagara-class light cruiser torpedoed by the United States Navy submarine USS Croaker off the Amakusa Islands.",
-  "startDate": "7 August 1944",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/nagara/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "East China Sea",
+    "@id": "https://www.wreckship.me/wreck/nagara/#wreck",
+    "name": "Nagara",
+    "description": "A Nagara-class light cruiser torpedoed by the United States Navy submarine USS Croaker off the Amakusa Islands.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "East China Sea"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 32.15,
       "longitude": 129.883
     }
-  },
-  "url": "https://www.wreckship.me/wreck/nagara/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

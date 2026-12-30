@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/hms-bonaventure/#webpage",
   "name": "HMS Bonaventure",
   "description": "A Dido-class light cruiser that was torpedoed by the Italian submarine Ambra south of Crete.",
-  "startDate": "31 March 1941",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/hms-bonaventure/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/hms-bonaventure/#wreck",
+    "name": "HMS Bonaventure",
+    "description": "A Dido-class light cruiser that was torpedoed by the Italian submarine Ambra south of Crete.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 33.3333,
       "longitude": 26.5833
     }
-  },
-  "url": "https://www.wreckship.me/wreck/hms-bonaventure/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/ouessantine/#webpage",
   "name": "OUESSANTINE",
   "description": "Vessel Type: Motorboat. Area: France. Circumstances: Sank on 12/09/1978",
-  "startDate": "1978",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/ouessantine/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/ouessantine/#wreck",
+    "name": "OUESSANTINE",
+    "description": "Vessel Type: Motorboat. Area: France. Circumstances: Sank on 12/09/1978",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 48.52290262,
       "longitude": -4.80474902
     }
-  },
-  "url": "https://www.wreckship.me/wreck/ouessantine/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

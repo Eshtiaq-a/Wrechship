@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/hms-starfish/#webpage",
   "name": "HMS Starfish",
   "description": "An S-class submarine that was attacked by a German destroyer and scuttled.",
-  "startDate": "9 January 1940",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/hms-starfish/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/hms-starfish/#wreck",
+    "name": "HMS Starfish",
+    "description": "An S-class submarine that was attacked by a German destroyer and scuttled.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 55,
       "longitude": 7.167
     }
-  },
-  "url": "https://www.wreckship.me/wreck/hms-starfish/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/u-77/#webpage",
   "name": "U-77",
   "description": "A German Type VIIC U-boat sunk off Cartagena.",
-  "startDate": "28 March 1943",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/u-77/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "of Europe",
+    "@id": "https://www.wreckship.me/wreck/u-77/#wreck",
+    "name": "U-77",
+    "description": "A German Type VIIC U-boat sunk off Cartagena.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "of Europe"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 37.7,
       "longitude": 0.1667
     }
-  },
-  "url": "https://www.wreckship.me/wreck/u-77/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

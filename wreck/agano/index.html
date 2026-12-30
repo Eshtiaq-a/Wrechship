@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/agano/#webpage",
   "name": "Agano",
   "description": "An Agano-class cruiser that was torpedoed by the United States Navy submarine USS Skate 160 nautical miles (296 km; 184 mi) north of Truk.",
-  "startDate": "15 February 1944",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/agano/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/agano/#wreck",
+    "name": "Agano",
+    "description": "An Agano-class cruiser that was torpedoed by the United States Navy submarine USS Skate 160 nautical miles (296 km; 184 mi) north of Truk.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 10.183,
       "longitude": 151.7
     }
-  },
-  "url": "https://www.wreckship.me/wreck/agano/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

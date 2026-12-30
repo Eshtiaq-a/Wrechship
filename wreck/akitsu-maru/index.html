@@ -38,22 +38,35 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/akitsu-maru/#webpage",
   "name": "Akitsu Maru",
   "description": "Sunk by USS Queenfish",
-  "startDate": "1944-11-15",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/akitsu-maru/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "Tsushima Strait",
+    "@id": "https://www.wreckship.me/wreck/akitsu-maru/#wreck",
+    "name": "Akitsu Maru",
+    "description": "Sunk by USS Queenfish",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "Tsushima Strait"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 33,
       "longitude": 129.5
     }
   },
-  "url": "https://www.wreckship.me/wreck/akitsu-maru/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  "datePublished": "1944-11-15"
 }
 </script>
 

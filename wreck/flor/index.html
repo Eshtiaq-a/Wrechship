@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/flor/#webpage",
   "name": "FLOR",
   "description": "Vessel Type: Sailing ship. Area: France. Circumstances: This sailboat was stolen in December 1991 in Antibes",
-  "startDate": "1991",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/flor/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/flor/#wreck",
+    "name": "FLOR",
+    "description": "Vessel Type: Sailing ship. Area: France. Circumstances: This sailboat was stolen in December 1991 in Antibes",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 43.5806679,
       "longitude": 7.15418577
     }
-  },
-  "url": "https://www.wreckship.me/wreck/flor/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

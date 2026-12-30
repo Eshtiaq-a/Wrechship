@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/espingole/#webpage",
   "name": "ESPINGOLE",
   "description": "Vessel Type: Warship. Area: France. Circumstances: The Espingole sank on February 4, 1903, after having bottomed out on a rock",
-  "startDate": "1903",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/espingole/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/espingole/#wreck",
+    "name": "ESPINGOLE",
+    "description": "Vessel Type: Warship. Area: France. Circumstances: The Espingole sank on February 4, 1903, after having bottomed out on a rock",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 43.16139081,
       "longitude": 6.60420802
     }
-  },
-  "url": "https://www.wreckship.me/wreck/espingole/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

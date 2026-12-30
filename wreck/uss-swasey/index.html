@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/uss-swasey/#webpage",
   "name": "USS Swasey",
   "description": "A Clemson-class destroyer that was sunk by a mine while under tow.",
-  "startDate": "26 November 1940",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/uss-swasey/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/uss-swasey/#wreck",
+    "name": "USS Swasey",
+    "description": "A Clemson-class destroyer that was sunk by a mine while under tow.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 56.483,
       "longitude": -0.95
     }
-  },
-  "url": "https://www.wreckship.me/wreck/uss-swasey/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

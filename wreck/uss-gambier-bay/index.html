@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/uss-gambier-bay/#webpage",
   "name": "USS Gambier Bay",
   "description": "A Casablanca-class escort carrier that was sunk in the Battle off Samar.",
-  "startDate": "25 October 1944",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/uss-gambier-bay/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/uss-gambier-bay/#wreck",
+    "name": "USS Gambier Bay",
+    "description": "A Casablanca-class escort carrier that was sunk in the Battle off Samar.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 11.767,
       "longitude": 126.15
     }
-  },
-  "url": "https://www.wreckship.me/wreck/uss-gambier-bay/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

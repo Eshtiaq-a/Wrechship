@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/necchia/#webpage",
   "name": "NECCHIA",
   "description": "Vessel Type: Coaster. Area: France. Circumstances: Sank on 11/22/1970",
-  "startDate": "1970",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/necchia/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/necchia/#wreck",
+    "name": "NECCHIA",
+    "description": "Vessel Type: Coaster. Area: France. Circumstances: Sank on 11/22/1970",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 41.96465982,
       "longitude": 8.59197796
     }
-  },
-  "url": "https://www.wreckship.me/wreck/necchia/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

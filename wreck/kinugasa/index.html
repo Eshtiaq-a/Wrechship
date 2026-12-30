@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/kinugasa/#webpage",
   "name": "Kinugasa",
   "description": "An Aoba-class cruiser sunk by U.S. aircraft southwest of Rendova Island.",
-  "startDate": "13 November 1942",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/kinugasa/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "Solomon Sea",
+    "@id": "https://www.wreckship.me/wreck/kinugasa/#wreck",
+    "name": "Kinugasa",
+    "description": "An Aoba-class cruiser sunk by U.S. aircraft southwest of Rendova Island.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "Solomon Sea"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": -8.75,
       "longitude": 157
     }
-  },
-  "url": "https://www.wreckship.me/wreck/kinugasa/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

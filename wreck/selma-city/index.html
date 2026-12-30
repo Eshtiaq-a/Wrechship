@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/selma-city/#webpage",
   "name": "Selma City",
   "description": "A cargo ship sunk by Imperial Japanese Navy aircraft about 25 nautical miles (46 km; 29 mi) off from Vizagapatam (now Vishakhapatnam), India.",
-  "startDate": "7 April 1942",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/selma-city/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/selma-city/#wreck",
+    "name": "Selma City",
+    "description": "A cargo ship sunk by Imperial Japanese Navy aircraft about 25 nautical miles (46 km; 29 mi) off from Vizagapatam (now Vishakhapatnam), India.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 17.183,
       "longitude": 83.333
     }
-  },
-  "url": "https://www.wreckship.me/wreck/selma-city/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

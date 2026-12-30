@@ -38,22 +38,35 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/la-provence/#webpage",
   "name": "La Provence",
   "description": "Sunk by U-35 while transporting troops to Salonika",
-  "startDate": "1916-02-26",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/la-provence/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/wrecks/la-provence.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "Mediterranean, S of Cape Matapan",
+    "@id": "https://www.wreckship.me/wreck/la-provence/#wreck",
+    "name": "La Provence",
+    "description": "Sunk by U-35 while transporting troops to Salonika",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "Mediterranean, S of Cape Matapan"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 36.4,
       "longitude": 22.5
     }
   },
-  "url": "https://www.wreckship.me/wreck/la-provence/",
-  "image": "https://www.wreckship.me/assets/social/wrecks/la-provence.png",
-  "additionalType": "MaritimeDisaster"
+  "datePublished": "1916-02-26"
 }
 </script>
 

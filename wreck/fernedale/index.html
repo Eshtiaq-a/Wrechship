@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/fernedale/#webpage",
   "name": "Fernedale",
   "description": "A German World War II freighter that ran aground. Next morning Allied aircraft discovered the ship(s) and destroyed them. Twin wreck of Parat.",
-  "startDate": "16 December 1944",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/fernedale/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "of Europe",
+    "@id": "https://www.wreckship.me/wreck/fernedale/#wreck",
+    "name": "Fernedale",
+    "description": "A German World War II freighter that ran aground. Next morning Allied aircraft discovered the ship(s) and destroyed them. Twin wreck of Parat.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "of Europe"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 61.154,
       "longitude": 5.0178
     }
-  },
-  "url": "https://www.wreckship.me/wreck/fernedale/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

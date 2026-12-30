@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/yura/#webpage",
   "name": "Yura",
   "description": "A Nagara-class light cruiser scuttled east of Malaita in the Solomon Islands after sustaining damage in attacks by U.S. aircraft.",
-  "startDate": "25 October 1942",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/yura/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/yura/#wreck",
+    "name": "Yura",
+    "description": "A Nagara-class light cruiser scuttled east of Malaita in the Solomon Islands after sustaining damage in attacks by U.S. aircraft.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": -8.25,
       "longitude": 159.95
     }
-  },
-  "url": "https://www.wreckship.me/wreck/yura/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

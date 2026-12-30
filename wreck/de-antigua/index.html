@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/de-antigua/#webpage",
   "name": "DE ANTIGUA",
   "description": "Vessel Type: Fishing boat, trawler. Area: France. Circumstances: Sank on 05/02/1975",
-  "startDate": "1975",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/de-antigua/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/de-antigua/#wreck",
+    "name": "DE ANTIGUA",
+    "description": "Vessel Type: Fishing boat, trawler. Area: France. Circumstances: Sank on 05/02/1975",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 45.4989425,
       "longitude": -2.33466667
     }
-  },
-  "url": "https://www.wreckship.me/wreck/de-antigua/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

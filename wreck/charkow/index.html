@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/charkow/#webpage",
   "name": "Charkow",
   "description": "A merchant ship that was torpedoed by U-19 with all hands being lost.",
-  "startDate": "19 March 1940",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/charkow/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/charkow/#wreck",
+    "name": "Charkow",
+    "description": "A merchant ship that was torpedoed by U-19 with all hands being lost.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 58.117,
       "longitude": 2.65
     }
-  },
-  "url": "https://www.wreckship.me/wreck/charkow/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/leipzig/#webpage",
   "name": "Leipzig",
   "description": "A Leipzig-class light cruiser that was scuttled with a cargo of gas munitions.",
-  "startDate": "16 December 1946",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/leipzig/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/leipzig/#wreck",
+    "name": "Leipzig",
+    "description": "A Leipzig-class light cruiser that was scuttled with a cargo of gas munitions.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 57.883,
       "longitude": 6.217
     }
-  },
-  "url": "https://www.wreckship.me/wreck/leipzig/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

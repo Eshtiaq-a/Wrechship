@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/uss-underhill/#webpage",
   "name": "USS Underhill",
   "description": "A Buckley-class destroyer escort that was sunk by two Kaiten, a type of Japanese suicide craft.",
-  "startDate": "24 July 1945",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/uss-underhill/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "Philippine Sea",
+    "@id": "https://www.wreckship.me/wreck/uss-underhill/#wreck",
+    "name": "USS Underhill",
+    "description": "A Buckley-class destroyer escort that was sunk by two Kaiten, a type of Japanese suicide craft.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "Philippine Sea"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 19.3333,
       "longitude": 126.7
     }
-  },
-  "url": "https://www.wreckship.me/wreck/uss-underhill/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

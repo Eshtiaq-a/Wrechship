@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/takao/#webpage",
   "name": "Takao",
   "description": "A Takao-class heavy cruiser that was surrendered to the British and sunk as a target.",
-  "startDate": "19 October 1946",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/takao/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/takao/#wreck",
+    "name": "Takao",
+    "description": "A Takao-class heavy cruiser that was surrendered to the British and sunk as a target.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 3.0847,
       "longitude": 100.6833
     }
-  },
-  "url": "https://www.wreckship.me/wreck/takao/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

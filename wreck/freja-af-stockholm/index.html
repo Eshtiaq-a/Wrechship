@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/freja-af-stockholm/#webpage",
   "name": "Freja af Stockholm",
   "description": "A Swedish tugboat that sank outside Frederikshavn. The vessel now rests at a depth of 23 metres (75 ft).",
-  "startDate": "20 February 1994",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/freja-af-stockholm/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "of Europe",
+    "@id": "https://www.wreckship.me/wreck/freja-af-stockholm/#wreck",
+    "name": "Freja af Stockholm",
+    "description": "A Swedish tugboat that sank outside Frederikshavn. The vessel now rests at a depth of 23 metres (75 ft).",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "of Europe"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 57.45,
       "longitude": 10.6667
     }
-  },
-  "url": "https://www.wreckship.me/wreck/freja-af-stockholm/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

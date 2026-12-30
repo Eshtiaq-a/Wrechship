@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/sea-dog-mv/#webpage",
   "name": "Sea Dog (MV)",
   "description": "Vessel Type: n/a. Area: Ireland.",
-  "startDate": "2008",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/sea-dog-mv/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "Ireland",
+    "@id": "https://www.wreckship.me/wreck/sea-dog-mv/#wreck",
+    "name": "Sea Dog (MV)",
+    "description": "Vessel Type: n/a. Area: Ireland.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "Ireland"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 53.68717,
       "longitude": -13.81767
     }
-  },
-  "url": "https://www.wreckship.me/wreck/sea-dog-mv/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

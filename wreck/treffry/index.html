@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/treffry/#webpage",
   "name": "TREFFRY",
   "description": "Vessel Type: Pusher or tug. Area: France. Circumstances: Stranded on 06/03/1934 due to damage",
-  "startDate": "1934",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/treffry/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/treffry/#wreck",
+    "name": "TREFFRY",
+    "description": "Vessel Type: Pusher or tug. Area: France. Circumstances: Stranded on 06/03/1934 due to damage",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 51.05112026,
       "longitude": 2.37702189
     }
-  },
-  "url": "https://www.wreckship.me/wreck/treffry/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

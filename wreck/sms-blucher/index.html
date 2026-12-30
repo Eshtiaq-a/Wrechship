@@ -38,22 +38,35 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/sms-blucher/#webpage",
   "name": "SMS Blucher",
   "description": "Sunk under heavy British fire; casualty estimates 747-1000",
-  "startDate": "1915-01-24",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/sms-blucher/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "Battle of Dogger Bank",
+    "@id": "https://www.wreckship.me/wreck/sms-blucher/#wreck",
+    "name": "SMS Blucher",
+    "description": "Sunk under heavy British fire; casualty estimates 747-1000",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "Battle of Dogger Bank"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 55,
       "longitude": 3.5
     }
   },
-  "url": "https://www.wreckship.me/wreck/sms-blucher/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  "datePublished": "1915-01-24"
 }
 </script>
 

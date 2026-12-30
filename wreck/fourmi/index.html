@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/fourmi/#webpage",
   "name": "FOURMI",
   "description": "Vessel Type: Fishing boat, trawler. Area: France. Circumstances: This trawler was intentionally sunk by the tug 'EISSERO' on 12/05/1988",
-  "startDate": "1988",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/fourmi/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/fourmi/#wreck",
+    "name": "FOURMI",
+    "description": "Vessel Type: Fishing boat, trawler. Area: France. Circumstances: This trawler was intentionally sunk by the tug 'EISSERO' on 12/05/1988",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 42.48560243,
       "longitude": 3.16971085
     }
-  },
-  "url": "https://www.wreckship.me/wreck/fourmi/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

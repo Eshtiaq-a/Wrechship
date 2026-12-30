@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/uss-gwin/#webpage",
   "name": "USS Gwin",
   "description": "A Gleaves-class destroyer scuttled off Kolombangara in the Solomon Islands after suffering damage in combat with Japanese warships during the Battle of Kolombangara.",
-  "startDate": "13 July 1943",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/uss-gwin/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/uss-gwin/#wreck",
+    "name": "USS Gwin",
+    "description": "A Gleaves-class destroyer scuttled off Kolombangara in the Solomon Islands after suffering damage in combat with Japanese warships during the Battle of Kolombangara.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": -7.683,
       "longitude": 157.45
     }
-  },
-  "url": "https://www.wreckship.me/wreck/uss-gwin/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

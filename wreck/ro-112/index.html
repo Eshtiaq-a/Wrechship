@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/ro-112/#webpage",
   "name": "Ro-112",
   "description": "A Ro-100-class submarine sunk by the United States Navy submarine USS Batfish in the Luzon Strait north of Luzon.",
-  "startDate": "11 February 1945",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/ro-112/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "Philippine Sea",
+    "@id": "https://www.wreckship.me/wreck/ro-112/#wreck",
+    "name": "Ro-112",
+    "description": "A Ro-100-class submarine sunk by the United States Navy submarine USS Batfish in the Luzon Strait north of Luzon.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "Philippine Sea"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 18.883,
       "longitude": 121.783
     }
-  },
-  "url": "https://www.wreckship.me/wreck/ro-112/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

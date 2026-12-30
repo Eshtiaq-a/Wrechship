@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/zia/#webpage",
   "name": "Zia",
-  "description": "The cargo ship caught fire in the Mediterranean Sea (approximately 37\u00b0N 26\u00b0E / 37\u00b0N 26\u00b0E / 37; 26) and was abandoned by her crew.",
-  "startDate": "1930",
-  "location": {
+  "description": "The cargo ship caught fire in the Mediterranean Sea (approximately 37°N 26°E / 37°N 26°E / 37; 26) and was abandoned by her crew.",
+  "url": "https://www.wreckship.me/wreck/zia/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/zia/#wreck",
+    "name": "Zia",
+    "description": "The cargo ship caught fire in the Mediterranean Sea (approximately 37°N 26°E / 37°N 26°E / 37; 26) and was abandoned by her crew.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 37,
       "longitude": 26
     }
-  },
-  "url": "https://www.wreckship.me/wreck/zia/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

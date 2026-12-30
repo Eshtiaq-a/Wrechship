@@ -38,22 +38,35 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/tamatsu-maru/#webpage",
   "name": "Tamatsu Maru",
   "description": "Torpedoed by USS Spadefish; capsized and sank",
-  "startDate": "1944-08-19",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/tamatsu-maru/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/wrecks/tamatsu-maru.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "Off Luzon, convoy HI-71",
+    "@id": "https://www.wreckship.me/wreck/tamatsu-maru/#wreck",
+    "name": "Tamatsu Maru",
+    "description": "Torpedoed by USS Spadefish; capsized and sank",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "Off Luzon, convoy HI-71"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 15,
       "longitude": 120
     }
   },
-  "url": "https://www.wreckship.me/wreck/tamatsu-maru/",
-  "image": "https://www.wreckship.me/assets/social/wrecks/tamatsu-maru.png",
-  "additionalType": "MaritimeDisaster"
+  "datePublished": "1944-08-19"
 }
 </script>
 

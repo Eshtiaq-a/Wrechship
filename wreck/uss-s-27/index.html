@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/uss-s-27/#webpage",
   "name": "USS S-27",
   "description": "An S-class submarine wrecked on rocks off St. Makarius Point on Amchitka in the Aleutian Islands.",
-  "startDate": "19 June 1942",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/uss-s-27/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/uss-s-27/#wreck",
+    "name": "USS S-27",
+    "description": "An S-class submarine wrecked on rocks off St. Makarius Point on Amchitka in the Aleutian Islands.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 51.3306,
       "longitude": 179.2034
     }
-  },
-  "url": "https://www.wreckship.me/wreck/uss-s-27/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

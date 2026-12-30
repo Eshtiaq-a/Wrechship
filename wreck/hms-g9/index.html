@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/hms-g9/#webpage",
   "name": "HMS G9",
   "description": "A G-class submarine that was rammed by HMS Pasley 70 nautical miles (130 km) northwest of Bergen, Norway.",
-  "startDate": "16 September 1917",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/hms-g9/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/hms-g9/#wreck",
+    "name": "HMS G9",
+    "description": "A G-class submarine that was rammed by HMS Pasley 70 nautical miles (130 km) northwest of Bergen, Norway.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 61,
       "longitude": 3.333
     }
-  },
-  "url": "https://www.wreckship.me/wreck/hms-g9/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

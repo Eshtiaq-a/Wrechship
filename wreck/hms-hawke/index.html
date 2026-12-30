@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/hms-hawke/#webpage",
   "name": "HMS Hawke",
   "description": "A Edgar-class protected cruiser torpedoed by U-9 off Aberdeen, Scotland.",
-  "startDate": "15 October 1914",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/hms-hawke/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/hms-hawke/#wreck",
+    "name": "HMS Hawke",
+    "description": "A Edgar-class protected cruiser torpedoed by U-9 off Aberdeen, Scotland.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 57.7847,
       "longitude": 0.1972
     }
-  },
-  "url": "https://www.wreckship.me/wreck/hms-hawke/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

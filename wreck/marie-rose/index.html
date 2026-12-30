@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/marie-rose/#webpage",
   "name": "MARIE ROSE",
   "description": "Vessel Type: Fishing boat, trawler. Area: France. Circumstances: Sank in 1926",
-  "startDate": "1926",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/marie-rose/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/marie-rose/#wreck",
+    "name": "MARIE ROSE",
+    "description": "Vessel Type: Fishing boat, trawler. Area: France. Circumstances: Sank in 1926",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 49.92603963,
       "longitude": 0.93283966
     }
-  },
-  "url": "https://www.wreckship.me/wreck/marie-rose/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

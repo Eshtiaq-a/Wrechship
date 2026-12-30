@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/dotterel/#webpage",
   "name": "DOTTEREL",
   "description": "Vessel Type: Steamboat. Area: France. Circumstances: Sunk by mine off the French coast on 11/29/1915. 5 deaths to be deplored",
-  "startDate": "1915",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/dotterel/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/dotterel/#wreck",
+    "name": "DOTTEREL",
+    "description": "Vessel Type: Steamboat. Area: France. Circumstances: Sunk by mine off the French coast on 11/29/1915. 5 deaths to be deplored",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 50.80173401,
       "longitude": 1.56208281
     }
-  },
-  "url": "https://www.wreckship.me/wreck/dotterel/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

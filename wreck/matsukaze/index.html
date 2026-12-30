@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/matsukaze/#webpage",
   "name": "Matsukaze",
   "description": "A Kamikaze-class destroyer that was torpedoed by the American submarine USS Swordfish 70 miles (110 km) northeast of Chichi-jima, Japan.",
-  "startDate": "9 June 1944",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/matsukaze/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/matsukaze/#wreck",
+    "name": "Matsukaze",
+    "description": "A Kamikaze-class destroyer that was torpedoed by the American submarine USS Swordfish 70 miles (110 km) northeast of Chichi-jima, Japan.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 26.983,
       "longitude": 143.217
     }
-  },
-  "url": "https://www.wreckship.me/wreck/matsukaze/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

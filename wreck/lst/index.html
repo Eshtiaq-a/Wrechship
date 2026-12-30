@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/lst/#webpage",
   "name": "LST",
   "description": "Vessel Type: Landing barge. Area: France. Circumstances: Sank in June 1944 on a mine",
-  "startDate": "1944",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/lst/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/lst/#wreck",
+    "name": "LST",
+    "description": "Vessel Type: Landing barge. Area: France. Circumstances: Sank in June 1944 on a mine",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 49.3404117,
       "longitude": -0.24895124
     }
-  },
-  "url": "https://www.wreckship.me/wreck/lst/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

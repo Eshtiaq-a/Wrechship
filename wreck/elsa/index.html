@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/elsa/#webpage",
   "name": "ELSA",
   "description": "Vessel Type: Fishing boat, trawler. Area: France. Circumstances: Sank on 04/23/1982",
-  "startDate": "1982",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/elsa/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/elsa/#wreck",
+    "name": "ELSA",
+    "description": "Vessel Type: Fishing boat, trawler. Area: France. Circumstances: Sank on 04/23/1982",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 49.4799074,
       "longitude": -0.86802434
     }
-  },
-  "url": "https://www.wreckship.me/wreck/elsa/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

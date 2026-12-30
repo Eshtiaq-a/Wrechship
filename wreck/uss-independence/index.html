@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/uss-independence/#webpage",
   "name": "USS Independence",
   "description": "A Independence-class light aircraft carrier scuttled off California near the Farallon Islands.",
-  "startDate": "29 January 1951",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/uss-independence/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/uss-independence/#wreck",
+    "name": "USS Independence",
+    "description": "A Independence-class light aircraft carrier scuttled off California near the Farallon Islands.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 37.5,
       "longitude": -123.083
     }
-  },
-  "url": "https://www.wreckship.me/wreck/uss-independence/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

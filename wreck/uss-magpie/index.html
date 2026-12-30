@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/uss-magpie/#webpage",
   "name": "USS Magpie",
   "description": "A YMS-1-class minesweeper that hit a mine off North Gyeongsang Province.",
-  "startDate": "1 October 1950",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/uss-magpie/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "of Asia",
+    "@id": "https://www.wreckship.me/wreck/uss-magpie/#wreck",
+    "name": "USS Magpie",
+    "description": "A YMS-1-class minesweeper that hit a mine off North Gyeongsang Province.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "of Asia"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 36.5,
       "longitude": 129.5
     }
-  },
-  "url": "https://www.wreckship.me/wreck/uss-magpie/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

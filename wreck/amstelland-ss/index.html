@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/amstelland-ss/#webpage",
   "name": "Amstelland (SS)",
   "description": "Vessel Type: Merchant Vessel. Area: Ireland.",
-  "startDate": "1941",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/amstelland-ss/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "Ireland",
+    "@id": "https://www.wreckship.me/wreck/amstelland-ss/#wreck",
+    "name": "Amstelland (SS)",
+    "description": "Vessel Type: Merchant Vessel. Area: Ireland.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "Ireland"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 54.16667,
       "longitude": -14.63333
     }
-  },
-  "url": "https://www.wreckship.me/wreck/amstelland-ss/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

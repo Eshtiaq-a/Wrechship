@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/sanae/#webpage",
   "name": "Sanae",
   "description": "A Wakatake-class destroyer that sank after being torpedoed by the American submarine USS Bluefish.",
-  "startDate": "18 November 1943",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/sanae/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "Celebes Sea",
+    "@id": "https://www.wreckship.me/wreck/sanae/#wreck",
+    "name": "Sanae",
+    "description": "A Wakatake-class destroyer that sank after being torpedoed by the American submarine USS Bluefish.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "Celebes Sea"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 4.867,
       "longitude": 122.117
     }
-  },
-  "url": "https://www.wreckship.me/wreck/sanae/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/westerplatte/#webpage",
   "name": "WESTERPLATTE",
   "description": "Vessel Type: Fishing boat, trawler. Area: France. Circumstances: Sank on 10/26/2003 following a water leak",
-  "startDate": "2003",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/westerplatte/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/westerplatte/#wreck",
+    "name": "WESTERPLATTE",
+    "description": "Vessel Type: Fishing boat, trawler. Area: France. Circumstances: Sank on 10/26/2003 following a water leak",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 46.66281331,
       "longitude": -2.8393342
     }
-  },
-  "url": "https://www.wreckship.me/wreck/westerplatte/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

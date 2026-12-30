@@ -38,22 +38,35 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/uss-squalus/#webpage",
   "name": "USS Squalus",
   "description": "A main induction valve failure flooded the submarine during a test dive. 33 men were rescued using the newly developed McCann Rescue Chamber, but 26 in the flooded aft compartments died.",
-  "startDate": "1939-05-23",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/uss-squalus/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "Atlantic Ocean, off Portsmouth, New Hampshire, USA",
+    "@id": "https://www.wreckship.me/wreck/uss-squalus/#wreck",
+    "name": "USS Squalus",
+    "description": "A main induction valve failure flooded the submarine during a test dive. 33 men were rescued using the newly developed McCann Rescue Chamber, but 26 in the flooded aft compartments died.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "Atlantic Ocean, off Portsmouth, New Hampshire, USA"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 42.87,
       "longitude": -70.62
     }
   },
-  "url": "https://www.wreckship.me/wreck/uss-squalus/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  "datePublished": "1939-05-23"
 }
 </script>
 

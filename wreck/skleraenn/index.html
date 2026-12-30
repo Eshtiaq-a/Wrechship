@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/skleraenn/#webpage",
   "name": "SKLERAENN",
   "description": "Vessel Type: Fishing boat, trawler. Area: France. Circumstances: Sank on 07/21/1991 at 13:42 Z",
-  "startDate": "1991",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/skleraenn/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/skleraenn/#wreck",
+    "name": "SKLERAENN",
+    "description": "Vessel Type: Fishing boat, trawler. Area: France. Circumstances: Sank on 07/21/1991 at 13:42 Z",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 48.02568013,
       "longitude": -4.7197236
     }
-  },
-  "url": "https://www.wreckship.me/wreck/skleraenn/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

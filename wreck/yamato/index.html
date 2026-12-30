@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/yamato/#webpage",
   "name": "Yamato",
   "description": "Largest battleship ever built; sunk by US torpedo aircraft; 280 of 2778 crew rescued",
-  "startDate": "7 April 1945",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/yamato/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/wrecks/yamato.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "East China Sea",
+    "@id": "https://www.wreckship.me/wreck/yamato/#wreck",
+    "name": "Yamato",
+    "description": "Largest battleship ever built; sunk by US torpedo aircraft; 280 of 2778 crew rescued",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "East China Sea"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 30.367,
       "longitude": 128.067
     }
-  },
-  "url": "https://www.wreckship.me/wreck/yamato/",
-  "image": "https://www.wreckship.me/assets/social/wrecks/yamato.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

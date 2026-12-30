@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/hmy-aegusa/#webpage",
   "name": "HMY Aegusa",
   "description": "A Royal Navy yacht that was sunk by mines laid by U-73",
-  "startDate": "28 April 1916",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/hmy-aegusa/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "of Europe",
+    "@id": "https://www.wreckship.me/wreck/hmy-aegusa/#wreck",
+    "name": "HMY Aegusa",
+    "description": "A Royal Navy yacht that was sunk by mines laid by U-73",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "of Europe"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 35.89,
       "longitude": 14.69
     }
-  },
-  "url": "https://www.wreckship.me/wreck/hmy-aegusa/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/hms-arno/#webpage",
   "name": "HMS Arno",
   "description": "A destroyer that collided with HMS Hope in the Dardanelles.",
-  "startDate": "23 March 1918",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/hms-arno/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "of Asia",
+    "@id": "https://www.wreckship.me/wreck/hms-arno/#wreck",
+    "name": "HMS Arno",
+    "description": "A destroyer that collided with HMS Hope in the Dardanelles.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "of Asia"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 40.2417,
       "longitude": 26.5083
     }
-  },
-  "url": "https://www.wreckship.me/wreck/hms-arno/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

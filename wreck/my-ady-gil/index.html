@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/my-ady-gil/#webpage",
   "name": "MY Ady Gil",
   "description": "A trimaran, formerly named Earthrace, that broke the global circumnavigation record in 2008. It was later converted into an anti-whaling ship, and was sunk in a collision with MV Shnnan Maru 2, sparking a series of legal disputes.",
-  "startDate": "7 January 2010",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/my-ady-gil/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/my-ady-gil/#wreck",
+    "name": "MY Ady Gil",
+    "description": "A trimaran, formerly named Earthrace, that broke the global circumnavigation record in 2008. It was later converted into an anti-whaling ship, and was sunk in a collision with MV Shnnan Maru 2, sparking a series of legal disputes.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": -64.0306,
       "longitude": 143.0897
     }
-  },
-  "url": "https://www.wreckship.me/wreck/my-ady-gil/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

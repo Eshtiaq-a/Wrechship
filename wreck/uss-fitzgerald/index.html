@@ -38,22 +38,35 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/uss-fitzgerald/#webpage",
   "name": "USS Fitzgerald",
   "description": "The destroyer collided with the container ship ACX Crystal off Japan, flooding crew compartments and killing 7 sailors. The collision exposed gaps in US Navy readiness.",
-  "startDate": "2017-06-17",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/uss-fitzgerald/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "Pacific Ocean, off Yokosuka, Japan",
+    "@id": "https://www.wreckship.me/wreck/uss-fitzgerald/#wreck",
+    "name": "USS Fitzgerald",
+    "description": "The destroyer collided with the container ship ACX Crystal off Japan, flooding crew compartments and killing 7 sailors. The collision exposed gaps in US Navy readiness.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "Pacific Ocean, off Yokosuka, Japan"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 34.57,
       "longitude": 139.65
     }
   },
-  "url": "https://www.wreckship.me/wreck/uss-fitzgerald/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  "datePublished": "2017-06-17"
 }
 </script>
 

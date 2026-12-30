@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/cominoland/#webpage",
   "name": "Cominoland",
   "description": "A Gozo ferry that was decommissioned and scuttled as an artificial reef.",
-  "startDate": "12 August 2006",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/cominoland/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "of Europe",
+    "@id": "https://www.wreckship.me/wreck/cominoland/#wreck",
+    "name": "Cominoland",
+    "description": "A Gozo ferry that was decommissioned and scuttled as an artificial reef.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "of Europe"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 36.0175,
       "longitude": 14.2866
     }
-  },
-  "url": "https://www.wreckship.me/wreck/cominoland/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

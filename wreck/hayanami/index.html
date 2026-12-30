@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/hayanami/#webpage",
   "name": "Hayanami",
   "description": "A Yngumo-class destroyer that was torpedoed by the American submarine USS Harder.",
-  "startDate": "7 June 1944",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/hayanami/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "Celebes Sea",
+    "@id": "https://www.wreckship.me/wreck/hayanami/#wreck",
+    "name": "Hayanami",
+    "description": "A Yngumo-class destroyer that was torpedoed by the American submarine USS Harder.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "Celebes Sea"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 4.717,
       "longitude": 120.05
     }
-  },
-  "url": "https://www.wreckship.me/wreck/hayanami/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/suzuya/#webpage",
   "name": "Suzuya",
   "description": "A Mogami-class cruiser that was sunk by US aircraft in the Battle off Samar.",
-  "startDate": "25 October 1944",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/suzuya/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "Philippine Sea",
+    "@id": "https://www.wreckship.me/wreck/suzuya/#wreck",
+    "name": "Suzuya",
+    "description": "A Mogami-class cruiser that was sunk by US aircraft in the Battle off Samar.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "Philippine Sea"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 11.7533,
       "longitude": 126.1867
     }
-  },
-  "url": "https://www.wreckship.me/wreck/suzuya/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

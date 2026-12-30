@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/sneaton-ss/#webpage",
   "name": "Sneaton (SS)",
   "description": "Vessel Type: Steamship. Area: Ireland.",
-  "startDate": "1939",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/sneaton-ss/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "Ireland",
+    "@id": "https://www.wreckship.me/wreck/sneaton-ss/#wreck",
+    "name": "Sneaton (SS)",
+    "description": "Vessel Type: Steamship. Area: Ireland.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "Ireland"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 49.08333,
       "longitude": -13.08333
     }
-  },
-  "url": "https://www.wreckship.me/wreck/sneaton-ss/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

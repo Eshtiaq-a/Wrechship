@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/meridian/#webpage",
   "name": "Meridian",
-  "description": "The cargo ship foundered in the South China Sea (8\u00b012\u2032N 105\u00b032\u2032E / 8.200\u00b0N 105.533\u00b0E / 8.200; 105.533). Her crew were rescued.",
-  "startDate": "1997",
-  "location": {
+  "description": "The cargo ship foundered in the South China Sea (8°12′N 105°32′E / 8.200°N 105.533°E / 8.200; 105.533). Her crew were rescued.",
+  "url": "https://www.wreckship.me/wreck/meridian/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/meridian/#wreck",
+    "name": "Meridian",
+    "description": "The cargo ship foundered in the South China Sea (8°12′N 105°32′E / 8.200°N 105.533°E / 8.200; 105.533). Her crew were rescued.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 8.2,
       "longitude": 105.533
     }
-  },
-  "url": "https://www.wreckship.me/wreck/meridian/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

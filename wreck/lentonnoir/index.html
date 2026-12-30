@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/lentonnoir/#webpage",
   "name": "L'ENTONNOIR",
   "description": "Vessel Type: Barge. Area: France. Circumstances: Was bombed and sunk on an autumn day 1944 by British planes",
-  "startDate": "1944",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/lentonnoir/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/lentonnoir/#wreck",
+    "name": "L'ENTONNOIR",
+    "description": "Vessel Type: Barge. Area: France. Circumstances: Was bombed and sunk on an autumn day 1944 by British planes",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 48.35469177,
       "longitude": -4.55606778
     }
-  },
-  "url": "https://www.wreckship.me/wreck/lentonnoir/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

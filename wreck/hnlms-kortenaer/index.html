@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/hnlms-kortenaer/#webpage",
   "name": "HNLMS Kortenaer",
   "description": "An Admiralen-class destroyer sunk off the north coast of Java by the Japanese heavy cruiser Haguro during the Battle of the Java Sea.",
-  "startDate": "27 February 1942",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/hnlms-kortenaer/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "Java Sea",
+    "@id": "https://www.wreckship.me/wreck/hnlms-kortenaer/#wreck",
+    "name": "HNLMS Kortenaer",
+    "description": "An Admiralen-class destroyer sunk off the north coast of Java by the Japanese heavy cruiser Haguro during the Battle of the Java Sea.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "Java Sea"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": -6.483,
       "longitude": 112.083
     }
-  },
-  "url": "https://www.wreckship.me/wreck/hnlms-kortenaer/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

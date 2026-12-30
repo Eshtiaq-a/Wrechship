@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/solenzara/#webpage",
   "name": "SOLENZARA",
   "description": "Vessel Type: Raft, barge. Area: France. Circumstances: Sank on 09/15/1992",
-  "startDate": "1992",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/solenzara/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/solenzara/#wreck",
+    "name": "SOLENZARA",
+    "description": "Vessel Type: Raft, barge. Area: France. Circumstances: Sank on 09/15/1992",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 46.99732999,
       "longitude": -2.09303546
     }
-  },
-  "url": "https://www.wreckship.me/wreck/solenzara/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/uss-wasp/#webpage",
   "name": "USS Wasp",
   "description": "A Wasp-class aircraft carrier that was torpedoed by I-19 en route to Guadalcanal.",
-  "startDate": "15 September 1942",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/uss-wasp/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "Coral Sea",
+    "@id": "https://www.wreckship.me/wreck/uss-wasp/#wreck",
+    "name": "USS Wasp",
+    "description": "A Wasp-class aircraft carrier that was torpedoed by I-19 en route to Guadalcanal.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "Coral Sea"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": -12.4161,
       "longitude": 164.1333
     }
-  },
-  "url": "https://www.wreckship.me/wreck/uss-wasp/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

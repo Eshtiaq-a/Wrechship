@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/letchworth/#webpage",
   "name": "Letchworth",
   "description": "A cargo ship that ran aground and sunk near Kos.",
-  "startDate": "1 April 1971",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/letchworth/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/letchworth/#wreck",
+    "name": "Letchworth",
+    "description": "A cargo ship that ran aground and sunk near Kos.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 36.533,
       "longitude": 26.95
     }
-  },
-  "url": "https://www.wreckship.me/wreck/letchworth/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

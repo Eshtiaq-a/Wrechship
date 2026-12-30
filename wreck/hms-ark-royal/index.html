@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/hms-ark-royal/#webpage",
   "name": "HMS Ark Royal",
   "description": "A British aircraft carrier torpedoed by U-81 about 30 nautical miles (56 km) off Gibraltar.",
-  "startDate": "14 November 1941",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/hms-ark-royal/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/hms-ark-royal/#wreck",
+    "name": "HMS Ark Royal",
+    "description": "A British aircraft carrier torpedoed by U-81 about 30 nautical miles (56 km) off Gibraltar.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 36.05,
       "longitude": -4.75
     }
-  },
-  "url": "https://www.wreckship.me/wreck/hms-ark-royal/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

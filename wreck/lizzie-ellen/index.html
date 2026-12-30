@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/lizzie-ellen/#webpage",
   "name": "LIZZIE ELLEN",
   "description": "Vessel Type: Sailing ship. Area: France. Circumstances: Was sunk on 06/28/1917 by a submarine",
-  "startDate": "1917",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/lizzie-ellen/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/lizzie-ellen/#wreck",
+    "name": "LIZZIE ELLEN",
+    "description": "Vessel Type: Sailing ship. Area: France. Circumstances: Was sunk on 06/28/1917 by a submarine",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 49.48794744,
       "longitude": -3.32917165
     }
-  },
-  "url": "https://www.wreckship.me/wreck/lizzie-ellen/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/city-of-johannesburg/#webpage",
   "name": "City of Johannesburg",
   "description": "A merchant steamer that was torpedoed by U-504 off East London, South Africa.",
-  "startDate": "23 October 1942",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/city-of-johannesburg/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/city-of-johannesburg/#wreck",
+    "name": "City of Johannesburg",
+    "description": "A merchant steamer that was torpedoed by U-504 off East London, South Africa.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": -33.333,
       "longitude": 29.5
     }
-  },
-  "url": "https://www.wreckship.me/wreck/city-of-johannesburg/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

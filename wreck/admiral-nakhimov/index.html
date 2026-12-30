@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/admiral-nakhimov/#webpage",
   "name": "Admiral Nakhimov",
   "description": "An ocean liner that collided with the Soviet cargo ship Pyotr Vasev in Tsemes Bay.",
-  "startDate": "31 August 1986",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/admiral-nakhimov/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/wrecks/admiral-nakhimov.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/admiral-nakhimov/#wreck",
+    "name": "Admiral Nakhimov",
+    "description": "An ocean liner that collided with the Soviet cargo ship Pyotr Vasev in Tsemes Bay.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 44.6042,
       "longitude": 37.8764
     }
-  },
-  "url": "https://www.wreckship.me/wreck/admiral-nakhimov/",
-  "image": "https://www.wreckship.me/assets/social/wrecks/admiral-nakhimov.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

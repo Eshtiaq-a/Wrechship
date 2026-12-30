@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/berkeley/#webpage",
   "name": "BERKELEY",
   "description": "Vessel Type: Old military ship. Area: France. Circumstances: Sank in August 1942",
-  "startDate": "1942",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/berkeley/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/berkeley/#wreck",
+    "name": "BERKELEY",
+    "description": "Vessel Type: Old military ship. Area: France. Circumstances: Sank in August 1942",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 49.99520998,
       "longitude": 1.0403552
     }
-  },
-  "url": "https://www.wreckship.me/wreck/berkeley/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

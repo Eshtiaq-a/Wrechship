@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/u-15/#webpage",
   "name": "U-15",
   "description": "A Type IIB U-boat that was accidentally rammed by the Iltis in the Broad Fourteens.",
-  "startDate": "30 January 1940",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/u-15/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/u-15/#wreck",
+    "name": "U-15",
+    "description": "A Type IIB U-boat that was accidentally rammed by the Iltis in the Broad Fourteens.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 54.4,
       "longitude": 7.833
     }
-  },
-  "url": "https://www.wreckship.me/wreck/u-15/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

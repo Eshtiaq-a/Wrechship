@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/adolf-vinnen/#webpage",
   "name": "Adolf Vinnen",
   "description": "A weather ship that was sunk by British ships northwest of Selje, Norway.",
-  "startDate": "23 October 1940",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/adolf-vinnen/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/adolf-vinnen/#wreck",
+    "name": "Adolf Vinnen",
+    "description": "A weather ship that was sunk by British ships northwest of Selje, Norway.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 62.483,
       "longitude": 4.383
     }
-  },
-  "url": "https://www.wreckship.me/wreck/adolf-vinnen/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

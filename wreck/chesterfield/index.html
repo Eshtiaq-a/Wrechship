@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/chesterfield/#webpage",
   "name": "Chesterfield",
   "description": "A cargo ship that was torpedoed by UC-52 southeast of Sicily.",
-  "startDate": "18 May 1918",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/chesterfield/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/chesterfield/#wreck",
+    "name": "Chesterfield",
+    "description": "A cargo ship that was torpedoed by UC-52 southeast of Sicily.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 36.283,
       "longitude": 15.217
     }
-  },
-  "url": "https://www.wreckship.me/wreck/chesterfield/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

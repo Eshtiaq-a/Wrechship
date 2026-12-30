@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/anchusa-hms/#webpage",
   "name": "Anchusa (HMS)",
   "description": "Vessel Type: Sloop. Area: Ireland.",
-  "startDate": "1918",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/anchusa-hms/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "Ireland",
+    "@id": "https://www.wreckship.me/wreck/anchusa-hms/#wreck",
+    "name": "Anchusa (HMS)",
+    "description": "Vessel Type: Sloop. Area: Ireland.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "Ireland"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 55.61667,
       "longitude": -7.58333
     }
-  },
-  "url": "https://www.wreckship.me/wreck/anchusa-hms/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

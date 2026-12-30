@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/china-maru/#webpage",
   "name": "China Maru",
   "description": "A cargo ship that was sunk by US aircraft off Manila.",
-  "startDate": "21 September 1944",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/china-maru/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "of Asia",
+    "@id": "https://www.wreckship.me/wreck/china-maru/#wreck",
+    "name": "China Maru",
+    "description": "A cargo ship that was sunk by US aircraft off Manila.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "of Asia"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 14.5833,
       "longitude": 120.9167
     }
-  },
-  "url": "https://www.wreckship.me/wreck/china-maru/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

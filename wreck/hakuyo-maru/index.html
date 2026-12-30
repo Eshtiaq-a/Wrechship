@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/hakuyo-maru/#webpage",
   "name": "Hakuyo Maru",
   "description": "A cargo ship sunk by the U.S. Navy submarine USS Dace about 120 nautical miles (220 km; 140 mi) west of Shimushu Island.",
-  "startDate": "10 June 1945",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/hakuyo-maru/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "Sea of Okhotsk",
+    "@id": "https://www.wreckship.me/wreck/hakuyo-maru/#wreck",
+    "name": "Hakuyo Maru",
+    "description": "A cargo ship sunk by the U.S. Navy submarine USS Dace about 120 nautical miles (220 km; 140 mi) west of Shimushu Island.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "Sea of Okhotsk"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 47.35,
       "longitude": 149.117
     }
-  },
-  "url": "https://www.wreckship.me/wreck/hakuyo-maru/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/fleuret/#webpage",
   "name": "FLEURET",
   "description": "Vessel Type: Torpedo boat. Area: France. Circumstances: Sank in 1923",
-  "startDate": "1923",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/fleuret/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/fleuret/#wreck",
+    "name": "FLEURET",
+    "description": "Vessel Type: Torpedo boat. Area: France. Circumstances: Sank in 1923",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 49.75491378,
       "longitude": -1.79391397
     }
-  },
-  "url": "https://www.wreckship.me/wreck/fleuret/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

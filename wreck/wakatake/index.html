@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/wakatake/#webpage",
   "name": "Wakatake",
   "description": "A Japanese Wakatake-class destroyer that was sunk during Operation Desecrate One.",
-  "startDate": "30 March 1944",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/wakatake/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "of Oceania",
+    "@id": "https://www.wreckship.me/wreck/wakatake/#wreck",
+    "name": "Wakatake",
+    "description": "A Japanese Wakatake-class destroyer that was sunk during Operation Desecrate One.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "of Oceania"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 7.8333,
       "longitude": 134.3333
     }
-  },
-  "url": "https://www.wreckship.me/wreck/wakatake/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

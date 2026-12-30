@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/ni/#webpage",
   "name": "ni",
   "description": "A Kuma-class light cruiser torpedoed by the United States Navy submarine USS Flasher 570 nautical miles (1,056 km; 656 mi) south of Hong Kong.",
-  "startDate": "19 July 1944",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/ni/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "South China Sea",
+    "@id": "https://www.wreckship.me/wreck/ni/#wreck",
+    "name": "ni",
+    "description": "A Kuma-class light cruiser torpedoed by the United States Navy submarine USS Flasher 570 nautical miles (1,056 km; 656 mi) south of Hong Kong.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "South China Sea"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 13.2,
       "longitude": 114.867
     }
-  },
-  "url": "https://www.wreckship.me/wreck/ni/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

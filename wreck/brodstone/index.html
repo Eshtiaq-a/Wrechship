@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/brodstone/#webpage",
   "name": "BRODSTONE",
   "description": "Vessel Type: Steamboat. Area: France. Circumstances: Sank on 08/15/1917",
-  "startDate": "1917",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/brodstone/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/brodstone/#wreck",
+    "name": "BRODSTONE",
+    "description": "Vessel Type: Steamboat. Area: France. Circumstances: Sank on 08/15/1917",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 47.8989745,
       "longitude": -7.40144701
     }
-  },
-  "url": "https://www.wreckship.me/wreck/brodstone/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

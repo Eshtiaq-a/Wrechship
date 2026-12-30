@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/dino/#webpage",
   "name": "DINO",
   "description": "Vessel Type: n/a. Area: France. Circumstances: Sank on 04/09/1973",
-  "startDate": "1973",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/dino/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/dino/#wreck",
+    "name": "DINO",
+    "description": "Vessel Type: n/a. Area: France. Circumstances: Sank on 04/09/1973",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 41.4989875,
       "longitude": 8.4989875
     }
-  },
-  "url": "https://www.wreckship.me/wreck/dino/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

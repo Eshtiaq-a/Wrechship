@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/uss-cochino/#webpage",
   "name": "USS Cochino",
   "description": "A Balao-class submarine that caught fire and sank off Hammerfest.",
-  "startDate": "26 August 1949",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/uss-cochino/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "of Europe",
+    "@id": "https://www.wreckship.me/wreck/uss-cochino/#wreck",
+    "name": "USS Cochino",
+    "description": "A Balao-class submarine that caught fire and sank off Hammerfest.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "of Europe"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 71.5833,
       "longitude": 23.5833
     }
-  },
-  "url": "https://www.wreckship.me/wreck/uss-cochino/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

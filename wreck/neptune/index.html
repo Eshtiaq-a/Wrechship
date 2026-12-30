@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/neptune/#webpage",
   "name": "NEPTUNE",
   "description": "Vessel Type: Fishing boat, trawler. Area: France. Circumstances: Sank on 12/16/1993 on purpose, following a fire",
-  "startDate": "1993",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/neptune/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/neptune/#wreck",
+    "name": "NEPTUNE",
+    "description": "Vessel Type: Fishing boat, trawler. Area: France. Circumstances: Sank on 12/16/1993 on purpose, following a fire",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 42.99894,
       "longitude": 3.08719044
     }
-  },
-  "url": "https://www.wreckship.me/wreck/neptune/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

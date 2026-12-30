@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/hms-splendid/#webpage",
   "name": "HMS Splendid",
   "description": "An S-class submarine that was sunk by Hermes west of Livorno, Italy.",
-  "startDate": "21 April 1943",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/hms-splendid/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/hms-splendid/#wreck",
+    "name": "HMS Splendid",
+    "description": "An S-class submarine that was sunk by Hermes west of Livorno, Italy.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 43.567,
       "longitude": 9.617
     }
-  },
-  "url": "https://www.wreckship.me/wreck/hms-splendid/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

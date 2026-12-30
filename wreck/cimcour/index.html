@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/cimcour/#webpage",
   "name": "CIMCOUR",
   "description": "Vessel Type: Coaster. Area: France. Circumstances: Was sunk on 10/14/1940 by a mine",
-  "startDate": "1940",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/cimcour/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/cimcour/#wreck",
+    "name": "CIMCOUR",
+    "description": "Vessel Type: Coaster. Area: France. Circumstances: Was sunk on 10/14/1940 by a mine",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 46.39680198,
       "longitude": -2.00935005
     }
-  },
-  "url": "https://www.wreckship.me/wreck/cimcour/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

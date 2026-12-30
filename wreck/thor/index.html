@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/thor/#webpage",
   "name": "Thor",
   "description": "A merchant raider destroyed by fire at Yokohama, Japan.",
-  "startDate": "30 November 1942",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/thor/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/thor/#wreck",
+    "name": "Thor",
+    "description": "A merchant raider destroyed by fire at Yokohama, Japan.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 35.3972,
       "longitude": 139.6472
     }
-  },
-  "url": "https://www.wreckship.me/wreck/thor/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

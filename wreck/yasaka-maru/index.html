@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/yasaka-maru/#webpage",
   "name": "Yasaka Maru",
   "description": "A passenger steamer that was torpedoed by U-38 about 60 nautical miles (111 km; 69 mi) from Port Said. It was one of the largest ships that was either sunk or damaged during World War I.",
-  "startDate": "21 December 1915",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/yasaka-maru/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/yasaka-maru/#wreck",
+    "name": "Yasaka Maru",
+    "description": "A passenger steamer that was torpedoed by U-38 about 60 nautical miles (111 km; 69 mi) from Port Said. It was one of the largest ships that was either sunk or damaged during World War I.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 31.883,
       "longitude": 31.167
     }
-  },
-  "url": "https://www.wreckship.me/wreck/yasaka-maru/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

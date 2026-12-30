@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/carly/#webpage",
   "name": "CARLY",
   "description": "Vessel Type: Steamboat. Area: France. Circumstances: Sunk on 08/23/1916",
-  "startDate": "1916",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/carly/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/carly/#wreck",
+    "name": "CARLY",
+    "description": "Vessel Type: Steamboat. Area: France. Circumstances: Sunk on 08/23/1916",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 47.19581098,
       "longitude": -2.4992325
     }
-  },
-  "url": "https://www.wreckship.me/wreck/carly/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

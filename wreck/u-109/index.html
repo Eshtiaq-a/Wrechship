@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/u-109/#webpage",
   "name": "U 109",
   "description": "Vessel Type: Submarine. Area: France. Circumstances: Sunk by the trawler BERYL III on 01/26/1918",
-  "startDate": "1918",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/u-109/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/u-109/#wreck",
+    "name": "U 109",
+    "description": "Vessel Type: Submarine. Area: France. Circumstances: Sunk by the trawler BERYL III on 01/26/1918",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 50.88333442,
       "longitude": 1.51666258
     }
-  },
-  "url": "https://www.wreckship.me/wreck/u-109/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/norwich-city/#webpage",
   "name": "Norwich City",
   "description": "An oil-fired steam freighter that sank on northwest Nikumaroro.",
-  "startDate": "29 November 1929",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/norwich-city/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/norwich-city/#wreck",
+    "name": "Norwich City",
+    "description": "An oil-fired steam freighter that sank on northwest Nikumaroro.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": -4.6608,
       "longitude": -174.5444
     }
-  },
-  "url": "https://www.wreckship.me/wreck/norwich-city/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

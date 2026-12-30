@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/asgard-ii/#webpage",
   "name": "ASGARD II",
   "description": "Vessel Type: Schooner. Area: France. Circumstances: Sank on 09/11/2008 following a water leak",
-  "startDate": "2008",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/asgard-ii/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/asgard-ii/#wreck",
+    "name": "ASGARD II",
+    "description": "Vessel Type: Schooner. Area: France. Circumstances: Sank on 09/11/2008 following a water leak",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 47.35175176,
       "longitude": -3.44326722
     }
-  },
-  "url": "https://www.wreckship.me/wreck/asgard-ii/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

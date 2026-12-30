@@ -23,7 +23,6 @@ page-kind: wreck-detail
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Fulmar shipwreck location and details">
-<meta property="article:published_time" content="Unknown-01-01T00:00:00Z">
 <meta property="article:modified_time" content="2026-12-17T00:00:00Z">
 <meta property="article:section" content="Maritime Disasters">
 <meta property="article:tag" content="Cargo/Merchant">
@@ -38,22 +37,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/fulmar/#webpage",
   "name": "Fulmar",
   "description": "A cargo ship that sunk in a storm off the coast of Kilkee, County Clare. 17 lost their lives.",
-  "startDate": "30 January 1886",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/fulmar/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "of Europe",
+    "@id": "https://www.wreckship.me/wreck/fulmar/#wreck",
+    "name": "Fulmar",
+    "description": "A cargo ship that sunk in a storm off the coast of Kilkee, County Clare. 17 lost their lives.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "of Europe"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 52.7164,
       "longitude": -9.6251
     }
-  },
-  "url": "https://www.wreckship.me/wreck/fulmar/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

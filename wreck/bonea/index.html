@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/bonea/#webpage",
   "name": "Bonea",
-  "description": "The offshore supply vessel sank in the Atlantic Ocean (6\u00b030\u2032N 22\u00b010\u2032W / 6.500\u00b0N 22.167\u00b0W / 6.500; -22.167). Her crew were rescued.",
-  "startDate": "2000",
-  "location": {
+  "description": "The offshore supply vessel sank in the Atlantic Ocean (6°30′N 22°10′W / 6.500°N 22.167°W / 6.500; -22.167). Her crew were rescued.",
+  "url": "https://www.wreckship.me/wreck/bonea/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/bonea/#wreck",
+    "name": "Bonea",
+    "description": "The offshore supply vessel sank in the Atlantic Ocean (6°30′N 22°10′W / 6.500°N 22.167°W / 6.500; -22.167). Her crew were rescued.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 6.5,
       "longitude": -22.167
     }
-  },
-  "url": "https://www.wreckship.me/wreck/bonea/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

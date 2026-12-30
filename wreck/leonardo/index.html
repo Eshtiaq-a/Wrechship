@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/leonardo/#webpage",
   "name": "LEONARDO",
   "description": "Vessel Type: Steamboat. Area: France. Circumstances: Sank in 1923",
-  "startDate": "1923",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/leonardo/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/leonardo/#wreck",
+    "name": "LEONARDO",
+    "description": "Vessel Type: Steamboat. Area: France. Circumstances: Sank in 1923",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 42.28229641,
       "longitude": 5.598928
     }
-  },
-  "url": "https://www.wreckship.me/wreck/leonardo/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

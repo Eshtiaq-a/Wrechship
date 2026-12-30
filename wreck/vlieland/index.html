@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/vlieland/#webpage",
   "name": "VLIELAND",
   "description": "Vessel Type: Coaster. Area: France. Circumstances: Sank on 10/14/1976",
-  "startDate": "1976",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/vlieland/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/vlieland/#wreck",
+    "name": "VLIELAND",
+    "description": "Vessel Type: Coaster. Area: France. Circumstances: Sank on 10/14/1976",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 47.63232316,
       "longitude": -5.51806759
     }
-  },
-  "url": "https://www.wreckship.me/wreck/vlieland/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

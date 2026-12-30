@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/armada/#webpage",
   "name": "ARMADA",
   "description": "Vessel Type: Fishing boat, trawler. Area: France. Circumstances: Sank on 11/29/1995 following a leak",
-  "startDate": "1995",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/armada/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/armada/#wreck",
+    "name": "ARMADA",
+    "description": "Vessel Type: Fishing boat, trawler. Area: France. Circumstances: Sank on 11/29/1995 following a leak",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 50.13249566,
       "longitude": 1.32833664
     }
-  },
-  "url": "https://www.wreckship.me/wreck/armada/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

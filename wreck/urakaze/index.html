@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/urakaze/#webpage",
   "name": "Urakaze",
   "description": "A Kagern-class destroyer torpedoed by the United States Navy submarine USS Sealion in the Formosa Strait 65 nautical miles (120 km; 75 mi) northwest of Keelung, Formosa.",
-  "startDate": "21 November 1944",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/urakaze/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "East China Sea",
+    "@id": "https://www.wreckship.me/wreck/urakaze/#wreck",
+    "name": "Urakaze",
+    "description": "A Kagern-class destroyer torpedoed by the United States Navy submarine USS Sealion in the Formosa Strait 65 nautical miles (120 km; 75 mi) northwest of Keelung, Formosa.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "East China Sea"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 26.15,
       "longitude": 121.383
     }
-  },
-  "url": "https://www.wreckship.me/wreck/urakaze/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

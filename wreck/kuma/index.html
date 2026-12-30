@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/kuma/#webpage",
   "name": "Kuma",
   "description": "A Kuma-class cruiser that was sunk by the Royal Navy submarine HMS Tally-Ho west of Penang.",
-  "startDate": "11 January 1944",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/kuma/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/kuma/#wreck",
+    "name": "Kuma",
+    "description": "A Kuma-class cruiser that was sunk by the Royal Navy submarine HMS Tally-Ho west of Penang.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 5.433,
       "longitude": 99.867
     }
-  },
-  "url": "https://www.wreckship.me/wreck/kuma/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

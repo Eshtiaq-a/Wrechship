@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/goya/#webpage",
   "name": "Goya",
   "description": "A German transport ship torpedoed by L-3, with thousands of German civilians and wounded soldiers on board.",
-  "startDate": "16 April 1945",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/goya/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/wrecks/goya.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/goya/#wreck",
+    "name": "Goya",
+    "description": "A German transport ship torpedoed by L-3, with thousands of German civilians and wounded soldiers on board.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 55.2,
       "longitude": 18.3
     }
-  },
-  "url": "https://www.wreckship.me/wreck/goya/",
-  "image": "https://www.wreckship.me/assets/social/wrecks/goya.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

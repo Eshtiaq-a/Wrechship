@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/beatrice/#webpage",
   "name": "Beatrice",
   "description": "A merchant ship that was torpedoed by U-558.",
-  "startDate": "25 May 1942",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/beatrice/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/beatrice/#wreck",
+    "name": "Beatrice",
+    "description": "A merchant ship that was torpedoed by U-558.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 17.5,
       "longitude": -68.333
     }
-  },
-  "url": "https://www.wreckship.me/wreck/beatrice/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

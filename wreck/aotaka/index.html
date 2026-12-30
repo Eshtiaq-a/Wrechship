@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/aotaka/#webpage",
   "name": "Aotaka",
   "description": "A Hatsutaka-class minelayer that was sunk by USS Pargo 90 kilometres (56 mi) west of Sabah, Borneo.",
-  "startDate": "26 September 1944",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/aotaka/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "South China Sea",
+    "@id": "https://www.wreckship.me/wreck/aotaka/#wreck",
+    "name": "Aotaka",
+    "description": "A Hatsutaka-class minelayer that was sunk by USS Pargo 90 kilometres (56 mi) west of Sabah, Borneo.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "South China Sea"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 7,
       "longitude": 116
     }
-  },
-  "url": "https://www.wreckship.me/wreck/aotaka/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/umikaze/#webpage",
   "name": "Umikaze",
   "description": "A Japanese Shiratsuyu-class destroyer that was torpedoed by USS Guardfish south of Chuuk.",
-  "startDate": "1 February 1944",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/umikaze/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "of Oceania",
+    "@id": "https://www.wreckship.me/wreck/umikaze/#wreck",
+    "name": "Umikaze",
+    "description": "A Japanese Shiratsuyu-class destroyer that was torpedoed by USS Guardfish south of Chuuk.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "of Oceania"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 7.1667,
       "longitude": 151.7167
     }
-  },
-  "url": "https://www.wreckship.me/wreck/umikaze/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

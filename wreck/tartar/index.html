@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/tartar/#webpage",
   "name": "TARTAR",
   "description": "Vessel Type: Destroyer. Area: France. Circumstances: Sank by mine on 06/17/1917",
-  "startDate": "1917",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/tartar/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/tartar/#wreck",
+    "name": "TARTAR",
+    "description": "Vessel Type: Destroyer. Area: France. Circumstances: Sank by mine on 06/17/1917",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 50.80126401,
       "longitude": 1.55751279
     }
-  },
-  "url": "https://www.wreckship.me/wreck/tartar/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

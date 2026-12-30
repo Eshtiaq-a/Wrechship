@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/hugo-zeye/#webpage",
   "name": "Hugo Zeye",
   "description": "A training ship that struck a naval mine northwest of Fehmarn.",
-  "startDate": "14 March 1945",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/hugo-zeye/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "of Europe",
+    "@id": "https://www.wreckship.me/wreck/hugo-zeye/#wreck",
+    "name": "Hugo Zeye",
+    "description": "A training ship that struck a naval mine northwest of Fehmarn.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "of Europe"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 54.5608,
       "longitude": 10.875
     }
-  },
-  "url": "https://www.wreckship.me/wreck/hugo-zeye/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

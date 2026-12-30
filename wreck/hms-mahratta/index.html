@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/hms-mahratta/#webpage",
   "name": "HMS Mahratta",
   "description": "An M-class destroyer that was torpedoed by U-990 about 200 nautical miles (370 km) west of North Cape, Norway.",
-  "startDate": "25 February 1944",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/hms-mahratta/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/hms-mahratta/#wreck",
+    "name": "HMS Mahratta",
+    "description": "An M-class destroyer that was torpedoed by U-990 about 200 nautical miles (370 km) west of North Cape, Norway.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 71.283,
       "longitude": 13.5
     }
-  },
-  "url": "https://www.wreckship.me/wreck/hms-mahratta/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

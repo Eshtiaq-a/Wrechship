@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/moskva/#webpage",
   "name": "Moskva",
   "description": "A Slava-class cruiser that was hit by two Neptune missiles fired by Ukrainians in the Russo-Ukrainian War 80 nautical miles (150 km) south of Odesa.",
-  "startDate": "14 April 2022",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/moskva/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/wrecks/moskva.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "of Europe",
+    "@id": "https://www.wreckship.me/wreck/moskva/#wreck",
+    "name": "Moskva",
+    "description": "A Slava-class cruiser that was hit by two Neptune missiles fired by Ukrainians in the Russo-Ukrainian War 80 nautical miles (150 km) south of Odesa.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "of Europe"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 45.1786,
       "longitude": 30.9253
     }
-  },
-  "url": "https://www.wreckship.me/wreck/moskva/",
-  "image": "https://www.wreckship.me/assets/social/wrecks/moskva.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/luxembourg/#webpage",
   "name": "LUXEMBOURG",
   "description": "Vessel Type: Bulk carrier. Area: France. Circumstances: Sank in 1940",
-  "startDate": "1940",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/luxembourg/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/luxembourg/#wreck",
+    "name": "LUXEMBOURG",
+    "description": "Vessel Type: Bulk carrier. Area: France. Circumstances: Sank in 1940",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 47.41566708,
       "longitude": -4.91804459
     }
-  },
-  "url": "https://www.wreckship.me/wreck/luxembourg/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

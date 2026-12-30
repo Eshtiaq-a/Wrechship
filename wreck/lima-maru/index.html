@@ -38,22 +38,35 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/lima-maru/#webpage",
   "name": "Lima Maru",
   "description": "Torpedoed and sunk by USS Snook",
-  "startDate": "1944-02-08",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/lima-maru/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "SE of Goto Islands",
+    "@id": "https://www.wreckship.me/wreck/lima-maru/#wreck",
+    "name": "Lima Maru",
+    "description": "Torpedoed and sunk by USS Snook",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "SE of Goto Islands"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 32.5,
       "longitude": 128.5
     }
   },
-  "url": "https://www.wreckship.me/wreck/lima-maru/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  "datePublished": "1944-02-08"
 }
 </script>
 

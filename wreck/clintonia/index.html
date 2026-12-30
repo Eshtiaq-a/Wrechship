@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/clintonia/#webpage",
   "name": "CLINTONIA",
   "description": "Vessel Type: Steamboat. Area: France. Circumstances: Was torpedoed on 08/01/1915 by a submarine",
-  "startDate": "1915",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/clintonia/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/clintonia/#wreck",
+    "name": "CLINTONIA",
+    "description": "Vessel Type: Steamboat. Area: France. Circumstances: Was torpedoed on 08/01/1915 by a submarine",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 48.15234076,
       "longitude": -5.72642363
     }
-  },
-  "url": "https://www.wreckship.me/wreck/clintonia/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/hatsuse/#webpage",
   "name": "Hatsuse",
   "description": "A Shikishima-class battleship that struck a mine in Korea Bay off Port Arthur, China.",
-  "startDate": "15 May 1904",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/hatsuse/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "Yellow Sea",
+    "@id": "https://www.wreckship.me/wreck/hatsuse/#wreck",
+    "name": "Hatsuse",
+    "description": "A Shikishima-class battleship that struck a mine in Korea Bay off Port Arthur, China.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "Yellow Sea"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 38.617,
       "longitude": 121.333
     }
-  },
-  "url": "https://www.wreckship.me/wreck/hatsuse/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

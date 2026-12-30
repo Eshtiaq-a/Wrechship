@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/hms-blean/#webpage",
   "name": "HMS Blean",
   "description": "A Hunt-class destroyer that was torpedoed by U-443 northwest of Oran, Algeria.",
-  "startDate": "11 December 1942",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/hms-blean/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "international waters",
+    "@id": "https://www.wreckship.me/wreck/hms-blean/#wreck",
+    "name": "HMS Blean",
+    "description": "A Hunt-class destroyer that was torpedoed by U-443 northwest of Oran, Algeria.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "international waters"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 35.917,
       "longitude": -1.833
     }
-  },
-  "url": "https://www.wreckship.me/wreck/hms-blean/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

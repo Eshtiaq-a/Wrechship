@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/u-95/#webpage",
   "name": "U 95",
   "description": "Vessel Type: Submarine. Area: France. Circumstances: Considered lost in January 1918. Probably sunk by a mine",
-  "startDate": "1918",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/u-95/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/u-95/#wreck",
+    "name": "U 95",
+    "description": "Vessel Type: Submarine. Area: France. Circumstances: Considered lost in January 1918. Probably sunk by a mine",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 50.61578308,
       "longitude": 1.36463682
     }
-  },
-  "url": "https://www.wreckship.me/wreck/u-95/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

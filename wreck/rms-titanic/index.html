@@ -38,22 +38,35 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/rms-titanic/#webpage",
   "name": "RMS Titanic",
   "description": "The famous 'unsinkable' luxury liner struck an iceberg on her maiden voyage and sank in the early hours. With inadequate lifeboats, over 1,500 people perished in the freezing waters.",
-  "startDate": "1912-04-15",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/rms-titanic/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "North Atlantic, off Newfoundland",
+    "@id": "https://www.wreckship.me/wreck/rms-titanic/#wreck",
+    "name": "RMS Titanic",
+    "description": "The famous 'unsinkable' luxury liner struck an iceberg on her maiden voyage and sank in the early hours. With inadequate lifeboats, over 1,500 people perished in the freezing waters.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "North Atlantic, off Newfoundland"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 41.7255,
       "longitude": -49.9469
     }
   },
-  "url": "https://www.wreckship.me/wreck/rms-titanic/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  "datePublished": "1912-04-15"
 }
 </script>
 

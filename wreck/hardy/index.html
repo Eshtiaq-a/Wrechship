@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/hardy/#webpage",
   "name": "HARDY",
   "description": "Vessel Type: Steamboat. Area: France. Circumstances: Sank in December 1911",
-  "startDate": "1911",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/hardy/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "France",
+    "@id": "https://www.wreckship.me/wreck/hardy/#wreck",
+    "name": "HARDY",
+    "description": "Vessel Type: Steamboat. Area: France. Circumstances: Sank in December 1911",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "France"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 50.12732064,
       "longitude": 1.40679703
     }
-  },
-  "url": "https://www.wreckship.me/wreck/hardy/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

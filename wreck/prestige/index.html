@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/prestige/#webpage",
   "name": "Prestige",
   "description": "An oil tanker that sank off Galicia.",
-  "startDate": "19 November 2002",
-  "location": {
+  "url": "https://www.wreckship.me/wreck/prestige/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/wrecks/prestige.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "of Europe",
+    "@id": "https://www.wreckship.me/wreck/prestige/#wreck",
+    "name": "Prestige",
+    "description": "An oil tanker that sank off Galicia.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "of Europe"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 42.8833,
       "longitude": -9.8833
     }
-  },
-  "url": "https://www.wreckship.me/wreck/prestige/",
-  "image": "https://www.wreckship.me/assets/social/wrecks/prestige.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 

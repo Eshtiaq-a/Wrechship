@@ -38,22 +38,34 @@ page-kind: wreck-detail
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Event",
+  "@type": "WebPage",
+  "@id": "https://www.wreckship.me/wreck/hatsuzuki/#webpage",
   "name": "Hatsuzuki",
-  "description": "An Akizuki-class destroyer that was sunk by US ships northeast of Cape Enga\u00f1o, Philippines.",
-  "startDate": "25 October 1944",
-  "location": {
+  "description": "An Akizuki-class destroyer that was sunk by US ships northeast of Cape Engaño, Philippines.",
+  "url": "https://www.wreckship.me/wreck/hatsuzuki/",
+  "isPartOf": {
+    "@id": "https://www.wreckship.me/#site"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.wreckship.me/assets/social/og-default.png"
+  },
+  "mainEntity": {
     "@type": "Place",
-    "name": "Philippine Sea",
+    "@id": "https://www.wreckship.me/wreck/hatsuzuki/#wreck",
+    "name": "Hatsuzuki",
+    "description": "An Akizuki-class destroyer that was sunk by US ships northeast of Cape Engaño, Philippines.",
+    "additionalType": "https://www.wikidata.org/wiki/Q852190",
+    "containedInPlace": {
+      "@type": "BodyOfWater",
+      "name": "Philippine Sea"
+    },
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 20.4,
       "longitude": 126.333
     }
-  },
-  "url": "https://www.wreckship.me/wreck/hatsuzuki/",
-  "image": "https://www.wreckship.me/assets/social/og-default.png",
-  "additionalType": "MaritimeDisaster"
+  }
 }
 </script>
 
