@@ -12,7 +12,12 @@ const INCIDENTS = [
   desc: "The famous 'unsinkable' luxury liner struck an iceberg on her maiden voyage and sank in the early hours. With inadequate lifeboats, over 1,500 people perished in the freezing waters.",
   src: [
    "https://en.wikipedia.org/wiki/Titanic",
-   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_the_20th_century"
+   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_the_20th_century",
+   "https://www.wikidata.org/wiki/Q25173",
+   "https://en.wikipedia.org/wiki/Wreck_of_the_Titanic",
+   "https://www.wikidata.org/wiki/Q3018259",
+   "https://en.wikipedia.org/wiki/Sinking_of_the_Titanic",
+   "https://www.wikidata.org/wiki/Q2577588"
   ]
  },
  {
@@ -27,7 +32,10 @@ const INCIDENTS = [
   desc: "Rammed by a Norwegian collier in thick fog, the Canadian passenger liner sank in just 14 minutes, taking 1,012 lives in Canada's worst peacetime maritime disaster.",
   src: [
    "https://en.wikipedia.org/wiki/RMS_Empress_of_Ireland",
-   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_the_20th_century"
+   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_the_20th_century",
+   "https://en.wikipedia.org/wiki/Sinking_of_RMS_Empress_of_Ireland",
+   "https://www.wikidata.org/wiki/Q131696461",
+   "https://www.wikidata.org/wiki/Q1339472"
   ]
  },
  {
@@ -42,7 +50,8 @@ const INCIDENTS = [
   desc: "Packed with thousands of German civilian refugees and military personnel fleeing the Red Army, she was torpedoed by a Soviet submarine. It is the deadliest single-ship sinking in history.",
   src: [
    "https://en.wikipedia.org/wiki/MV_Wilhelm_Gustloff",
-   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_World_War_II"
+   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_World_War_II",
+   "https://www.wikidata.org/wiki/Q155014"
   ]
  },
  {
@@ -56,7 +65,8 @@ const INCIDENTS = [
   precision: "exact",
   desc: "A German armed transport carrying refugees and wounded soldiers from East Prussia was torpedoed by Soviet submarine S-13 (the same sub that sank the Wilhelm Gustloff 11 days prior).",
   src: [
-   "https://en.wikipedia.org/wiki/SS_General_von_Steuben"
+   "https://en.wikipedia.org/wiki/SS_General_von_Steuben",
+   "https://www.wikidata.org/wiki/Q703586"
   ]
  },
  {
@@ -69,7 +79,10 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "A Blackwood-class frigate that was torpedoed by the Pakistan Navy submarine PNS Hangor off Diu, India.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/INS_Khukri_(F149)",
+   "https://en.wikipedia.org/wiki/INS_Khukri_(P49)"
+  ]
  },
  {
   name: "SS Edmund Fitzgerald",
@@ -82,7 +95,10 @@ const INCIDENTS = [
   precision: "exact",
   desc: "The largest ship on North America's Great Lakes was lost with all hands during a severe winter storm, famously memorialized in a song by Gordon Lightfoot.",
   src: [
-   "https://en.wikipedia.org/wiki/SS_Edmund_Fitzgerald"
+   "https://en.wikipedia.org/wiki/SS_Edmund_Fitzgerald",
+   "https://en.wikipedia.org/wiki/The_Wreck_of_the_Edmund_Fitzgerald",
+   "https://www.wikidata.org/wiki/Q1286267",
+   "https://www.wikidata.org/wiki/Q4051372"
   ]
  },
  {
@@ -91,11 +107,14 @@ const INCIDENTS = [
   lat: 40.33,
   lon: -69,
   cls: "cargo",
-  deaths: "Unknown",
+  deaths: 87,
   sea: "Torpedoed, off Cape Cod, USA",
   precision: "approx",
-  desc: "SS Cyclops was a cargo ship. Incident: Torpedoed, off Cape Cod, USA.",
-  src: []
+  desc: "SS Cyclops was a British cargo steamship of Alfred Holt and Company. She was built in Glasgow in 1906, served in both the First and Second World Wars and survived two German submarine attacks in 1917.",
+  src: [
+   "https://en.wikipedia.org/wiki/SS_Cyclops",
+   "https://www.wikidata.org/wiki/Q18169378"
+  ]
  },
  {
   name: "HMS Dorsetshire",
@@ -107,7 +126,9 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "A County-class heavy cruiser that was sunk by Japanese dive bombers in the Easter Sunday Raid.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/HMS_Dorsetshire"
+  ]
  },
  {
   name: "USS Lexington",
@@ -119,7 +140,10 @@ const INCIDENTS = [
   sea: "Coral Sea",
   precision: "exact",
   desc: "A Lexington-class aircraft carrier that was sunk at the Battle of the Coral Sea.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/USS_Lexington_(CV-2)",
+   "https://en.wikipedia.org/wiki/USS_Lexington_(CV-16)"
+  ]
  },
  {
   name: "Akagi",
@@ -130,8 +154,12 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "An aircraft carrier that was scuttled during the Battle of Midway.",
-  src: []
+  desc: "Akagi (Japanese: 赤城; \"Red castle\", named after Mount Akagi) was an aircraft carrier built for the Imperial Japanese Navy (IJN). Though she was laid down as an Amagi-class battlecruiser, Akagi was converted to an aircraft carrier while still under construction to comply with the terms of the Washington Naval Treaty.",
+  src: [
+   "https://en.wikipedia.org/wiki/Japanese_aircraft_carrier_Akagi",
+   "https://en.wikipedia.org/wiki/Akagi_Maru",
+   "https://www.wikidata.org/wiki/Q3607292"
+  ]
  },
  {
   name: "USS Yorktown",
@@ -143,7 +171,9 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "A Yorktown-class aircraft carrier that was sunk at the Battle of Midway. The wreck was discovered in 1998.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/USS_Yorktown"
+  ]
  },
  {
   name: "HMS Eagle",
@@ -155,7 +185,10 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "An aircraft carrier that was torpedoed by U-73 about 70 nautical miles (130 km) south of Cape Salinas, Majorca.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/HMS_Eagle_(R05)",
+   "https://en.wikipedia.org/wiki/HMS_Eagle_(1918)"
+  ]
  },
  {
   name: "RMS Laconia",
@@ -163,11 +196,14 @@ const INCIDENTS = [
   lat: -5.08,
   lon: -11.63,
   cls: "ferry",
-  deaths: "Unknown",
+  deaths: 1658,
   sea: "Torpedoed, off West Africa",
   precision: "approx",
-  desc: "RMS Laconia was a armed passenger liner. Incident: Torpedoed, off West Africa.",
-  src: []
+  desc: "RMS Laconia was a Cunard ocean liner, built by Swan, Hunter & Wigham Richardson as a successor of the 1911–1917 RMS Laconia. The new ship was launched on 9 April 1921 and made her maiden voyage on 25 May 1922 from Southampton to New York City.",
+  src: [
+   "https://en.wikipedia.org/wiki/RMS_Laconia_(1921)",
+   "https://en.wikipedia.org/wiki/RMS_Laconia"
+  ]
  },
  {
   name: "USS Wasp",
@@ -179,7 +215,10 @@ const INCIDENTS = [
   sea: "Coral Sea",
   precision: "exact",
   desc: "A Wasp-class aircraft carrier that was torpedoed by I-19 en route to Guadalcanal.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/USS_Wasp_(CV-7)",
+   "https://en.wikipedia.org/wiki/USS_Wasp"
+  ]
  },
  {
   name: "SS Caribou",
@@ -190,8 +229,12 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "Torpedoed, Cabot Strait, Canada",
   precision: "approx",
-  desc: "SS Caribou was a passenger ferry. Incident: Torpedoed, Cabot Strait, Canada.",
-  src: []
+  desc: "SS Caribou was a Newfoundland Railway passenger ferry that ran between Port aux Basques, in the Dominion of Newfoundland, and North Sydney, Nova Scotia between 1928 and 1942. During the Battle of the St.",
+  src: [
+   "https://en.wikipedia.org/wiki/SS_Caribou",
+   "https://www.wikidata.org/wiki/Q1036113",
+   "https://www.wikidata.org/wiki/Q7393597"
+  ]
  },
  {
   name: "USS Juneau",
@@ -202,8 +245,11 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "Torpedoed, near Guadalcanal",
   precision: "approx",
-  desc: "USS Juneau was a light cruiser. Incident: Torpedoed, near Guadalcanal.",
-  src: []
+  desc: "Three ships of the United States Navy have been named USS Juneau, after the city of Juneau, Alaska:USS Juneau (CL-52) was an Atlanta-class light cruiser commissioned February 1942 and sunk eight months later in the Naval Battle of Guadalcanal\nThis \"Juneau incident\" is particularly notable for the loss of the five Sullivan brothers\nUSS Juneau (CL-119) was a Juneau-class light cruiser, commissioned 1946, active in...",
+  src: [
+   "https://en.wikipedia.org/wiki/USS_Juneau_(CL-52)",
+   "https://en.wikipedia.org/wiki/USS_Juneau"
+  ]
  },
  {
   name: "SS Dorchester",
@@ -214,8 +260,11 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "Torpedoed, North Atlantic",
   precision: "approx",
-  desc: "SS Dorchester was a troopship. Incident: Torpedoed, North Atlantic.",
-  src: []
+  desc: "Dorchester was a coastal passenger steamship requisitioned and operated by the War Shipping Administration (WSA) in January 1942 for wartime use as a troop ship allocated to United States Army requirements. The ship was operated for WSA by its agent Atlantic, Gulf & West Indies Steamship Lines (Agwilines).",
+  src: [
+   "https://en.wikipedia.org/wiki/SS_Dorchester",
+   "https://www.wikidata.org/wiki/Q7865768"
+  ]
  },
  {
   name: "Italian battleship Roma",
@@ -227,7 +276,9 @@ const INCIDENTS = [
   sea: "Guided-bomb attack, Tyrrhenian Sea",
   precision: "approx",
   desc: "Italian battleship Roma was a battleship. Incident: Guided-bomb attack, Tyrrhenian Sea.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/Italian_battleship_Roma_(1940)"
+  ]
  },
  {
   name: "Toyama Maru",
@@ -240,7 +291,9 @@ const INCIDENTS = [
   precision: "approx",
   desc: "Carrying 6000+ of 44th Independent Mixed Brigade; torpedoed by USS Sturgeon; ~600 survivors",
   src: [
-   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_World_War_II"
+   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_World_War_II",
+   "https://en.wikipedia.org/wiki/Toyama_Maru",
+   "https://www.wikidata.org/wiki/Q2712113"
   ]
  },
  {
@@ -253,7 +306,10 @@ const INCIDENTS = [
   sea: "Philippine Sea",
   precision: "exact",
   desc: "A Yamato-class battleship, later converted into an aircraft carrier, that was torpedoed by the United States Navy submarine USS Archer-Fish 200 kilometres (120 mi) southeast of Shingn, Japan.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/Japanese_aircraft_carrier_Shinano",
+   "https://www.wikidata.org/wiki/Q241858"
+  ]
  },
  {
   name: "SS Léopoldville",
@@ -264,8 +320,10 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "Torpedoed, English Channel",
   precision: "approx",
-  desc: "SS Léopoldville was a troopship. Incident: Torpedoed, English Channel.",
-  src: []
+  desc: "SS Léopoldville was a 11,509 GRT passenger liner of the Compagnie Belge Maritime du Congo. She was converted for use as a troopship in the Second World War, and on 24 December 1944, while sailing between Southampton and Cherbourg, was torpedoed and sunk by the German submarine U-486.",
+  src: [
+   "https://en.wikipedia.org/wiki/SS_L%C3%A9opoldville_(1928)"
+  ]
  },
  {
   name: "TSMS Lakonia",
@@ -273,11 +331,14 @@ const INCIDENTS = [
   lat: 35.6,
   lon: -7.2,
   cls: "cargo",
-  deaths: "Unknown",
+  deaths: 128,
   sea: "Fire and sinking, Atlantic near Madeira",
   precision: "approx",
   desc: "TSMS Lakonia was a cruise ship. Incident: Fire and sinking, Atlantic near Madeira.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/TSMS_Lakonia",
+   "https://www.wikidata.org/wiki/Q1801182"
+  ]
  },
  {
   name: "SS Yarmouth Castle",
@@ -289,7 +350,10 @@ const INCIDENTS = [
   sea: "Fire and sinking, off Florida",
   precision: "approx",
   desc: "SS Yarmouth Castle was a passenger ship. Incident: Fire and sinking, off Florida.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/SS_Yarmouth_Castle",
+   "https://www.wikidata.org/wiki/Q935187"
+  ]
  },
  {
   name: "SS Heraklion",
@@ -300,8 +364,11 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "Foundered, Aegean Sea",
   precision: "approx",
-  desc: "SS Heraklion was a car/passenger ferry. Incident: Foundered, Aegean Sea.",
-  src: []
+  desc: "SS Heraklion (sometimes spelled out in books as the Iraklion) was a roll on/roll off car ferry operating the lines Piraeus – Chania and Piraeus – Heraklion (Irakleio) between 1965 and 1966. The ship capsized and sank on 8 December 1966 in the Aegean Sea, resulting in the death of more than 200 people.",
+  src: [
+   "https://en.wikipedia.org/wiki/SS_Heraklion",
+   "https://www.wikidata.org/wiki/Q1267154"
+  ]
  },
  {
   name: "Marchioness",
@@ -309,11 +376,14 @@ const INCIDENTS = [
   lat: 51.5,
   lon: -0.18,
   cls: "ferry",
-  deaths: "Unknown",
+  deaths: 51,
   sea: "Collision/sinking, River Thames, UK",
   precision: "approx",
-  desc: "Marchioness was a pleasure boat. Incident: Collision/sinking, River Thames, UK.",
-  src: []
+  desc: "The Marchioness disaster was a collision between two vessels on the River Thames in London in the early hours of 20 August 1989, which resulted in the deaths of 51 people. The pleasure boat Marchioness sank after being hit twice by the dredger Bowbelle at about 1:46 am, between Cannon Street railway bridge and Southwark Bridge.",
+  src: [
+   "https://en.wikipedia.org/wiki/Marchioness_disaster",
+   "https://www.wikidata.org/wiki/Q6757026"
+  ]
  },
  {
   name: "MV Princess of the Orient",
@@ -325,7 +395,9 @@ const INCIDENTS = [
   sea: "Sank during Typhoon Vicki, Philippines",
   precision: "approx",
   desc: "MV Princess of the Orient was a passenger ferry. Incident: Sank during Typhoon Vicki, Philippines.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/Princess_of_the_Orient"
+  ]
  },
  {
   name: "MS Express Samina",
@@ -333,11 +405,16 @@ const INCIDENTS = [
   lat: 37.35,
   lon: 25.2,
   cls: "ferry",
-  deaths: "Unknown",
+  deaths: 80,
   sea: "Struck rocks and sank, Greece",
   precision: "approx",
   desc: "MS Express Samina was a passenger ferry. Incident: Struck rocks and sank, Greece.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/MS_Express_Samina",
+   "https://en.wikipedia.org/wiki/MS_Express_Samina_sinking",
+   "https://www.wikidata.org/wiki/Q137584032",
+   "https://www.wikidata.org/wiki/Q751584"
+  ]
  },
  {
   name: "Al Salam Boccaccio 98",
@@ -348,9 +425,11 @@ const INCIDENTS = [
   deaths: 1020,
   sea: "Fire/sinking, Red Sea",
   precision: "approx",
-  desc: "Al Salam Boccaccio 98 was a passenger ferry. Incident: Fire/sinking, Red Sea.",
+  desc: "MS al-Salam Boccaccio 98 was an Egyptian ro/ro passenger ferry, operated by El Salam Maritime Transport, that sank on 3 February 2006 in the Red Sea en route from Duba, Saudi Arabia, to Safaga in southern Egypt. The ship was carrying about 1,400 passengers and crew.",
   src: [
-   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_the_21st_century"
+   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_the_21st_century",
+   "https://en.wikipedia.org/wiki/MS_al-Salam_Boccaccio_98",
+   "https://www.wikidata.org/wiki/Q556044"
   ]
  },
  {
@@ -363,7 +442,10 @@ const INCIDENTS = [
   sea: "Struck reef and sank, Santorini, Greece",
   precision: "approx",
   desc: "MS Sea Diamond was a cruise ship. Incident: Struck reef and sank, Santorini, Greece.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/Sea_Diamond",
+   "https://www.wikidata.org/wiki/Q578581"
+  ]
  },
  {
   name: "MV Explorer",
@@ -375,7 +457,10 @@ const INCIDENTS = [
   sea: "Sank after iceberg collision, Antarctic waters",
   precision: "approx",
   desc: "MV Explorer was a expedition cruise ship. Incident: Sank after iceberg collision, Antarctic waters.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/MV_Explorer_(1969)",
+   "https://en.wikipedia.org/wiki/MV_Explorer"
+  ]
  },
  {
   name: "MV Princess Ashika",
@@ -386,8 +471,11 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "Sank near Tonga",
   precision: "approx",
-  desc: "MV Princess Ashika was a passenger ferry. Incident: Sank near Tonga.",
-  src: []
+  desc: "MV Princess Ashika was an inter-island ferry which operated in the South Pacific kingdom of Tonga. This motorised vessel (MV) was built in 1972, and began sailing the Tongan route on 7 July 2009 only to sink less than a month later on 5 August.",
+  src: [
+   "https://en.wikipedia.org/wiki/MV_Princess_Ashika",
+   "https://www.wikidata.org/wiki/Q1531041"
+  ]
  },
  {
   name: "Rena",
@@ -412,20 +500,25 @@ const INCIDENTS = [
   precision: "approx",
   desc: "Dongfang zhi xing was a river cruise ship. Incident: Capsized, Yangtze River, China.",
   src: [
-   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_the_21st_century"
+   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_the_21st_century",
+   "https://en.wikipedia.org/wiki/Sinking_of_Dongfang_zhi_Xing",
+   "https://www.wikidata.org/wiki/Q20024465"
   ]
  },
  {
   name: "MV Sinar Bangun",
-  date: "2016-06-18",
+  date: "2018-06-18",
   lat: 2.62,
   lon: 98.85,
   cls: "ferry",
-  deaths: "Unknown",
+  deaths: 3,
   sea: "Capsized, Lake Toba, Indonesia",
   precision: "approx",
   desc: "MV Sinar Bangun was a passenger ferry. Incident: Capsized, Lake Toba, Indonesia.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/Sinking_of_MV_Sinar_Bangun",
+   "https://www.wikidata.org/wiki/Q55109076"
+  ]
  },
  {
   name: "KM Zahro Express",
@@ -437,7 +530,10 @@ const INCIDENTS = [
   sea: "Fire/sinking, Jakarta Bay, Indonesia",
   precision: "approx",
   desc: "KM Zahro Express was a passenger ferry. Incident: Fire/sinking, Jakarta Bay, Indonesia.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/Zahro_Express_disaster",
+   "https://www.wikidata.org/wiki/Q105973510"
+  ]
  },
  {
   name: "MV Stellar Daisy",
@@ -448,8 +544,11 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "Foundered, South Atlantic",
   precision: "approx",
-  desc: "MV Stellar Daisy was a ore carrier. Incident: Foundered, South Atlantic.",
-  src: []
+  desc: "MV Stellar Daisy was a South Korean-owned very large ore carrier (VLOC) that sank on March 31, 2017 in the South Atlantic off the coast of Uruguay while on a voyage from Brazil to China. She was the largest ship, by a factor of nearly 2 on gross tonnage, to be lost at sea.",
+  src: [
+   "https://en.wikipedia.org/wiki/Stellar_Daisy",
+   "https://www.wikidata.org/wiki/Q29076262"
+  ]
  },
  {
   name: "Gulf Livestock 1",
@@ -461,7 +560,9 @@ const INCIDENTS = [
   sea: "Lost during Typhoon Maysak, East China Sea",
   precision: "approx",
   desc: "Gulf Livestock 1 was a livestock carrier. Incident: Lost during Typhoon Maysak, East China Sea.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/Gulf_Livestock_1"
+  ]
  },
  {
   name: "HTMS Sukhothai",
@@ -472,8 +573,11 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "Capsized/sank, Gulf of Thailand",
   precision: "approx",
-  desc: "HTMS Sukhothai was a corvette. Incident: Capsized/sank, Gulf of Thailand.",
-  src: []
+  desc: "HTMS Sukhothai (FS-442) (Thai: เรือหลวงสุโขทัย, RTGS: Ruea Luang Sukhothai) was a corvette of the Ratanakosin class operated by the Royal Thai Navy that was launched in 1986. On 18 December 2022 in the Gulf of Thailand, high winds and strong waves caused seawater to flow into the warship; this flooding caused the engines to fail, and the pumps also became unusable.",
+  src: [
+   "https://en.wikipedia.org/wiki/HTMS_Sukhothai",
+   "https://www.wikidata.org/wiki/Q11713643"
+  ]
  },
  {
   name: "Lu Peng Yuan Yu 028",
@@ -481,11 +585,13 @@ const INCIDENTS = [
   lat: -5.2,
   lon: 52.2,
   cls: "cargo",
-  deaths: "Unknown",
+  deaths: 16,
   sea: "Capsized, central Indian Ocean",
   precision: "approx",
   desc: "Lu Peng Yuan Yu 028 was a fishing vessel. Incident: Capsized, central Indian Ocean.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/Lu_Peng_Yuan_Yu_sinking"
+  ]
  },
  {
   name: "MT Terra Nova",
@@ -496,8 +602,11 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "Sank off Limay, Philippines",
   precision: "approx",
-  desc: "MT Terra Nova was a oil tanker. Incident: Sank off Limay, Philippines.",
-  src: []
+  desc: "Terra Nova Bay (74°50′0″S 164°30′0″E) is a bay of the Ross Sea which is often ice free, about 40 nautical miles (74 km; 46 mi) long, lying between Cape Washington and the Drygalski Ice Tongue along the coast of Victoria Land, Antarctica. It was discovered by the British National Antarctic Expedition (known as the Discovery Expedition) under Robert Falcon Scott, 1901–1904, and named by him after Terra Nova, one of...",
+  src: [
+   "https://en.wikipedia.org/wiki/Terra_Nova_Bay",
+   "https://www.wikidata.org/wiki/Q966226"
+  ]
  },
  {
   name: "K-141 Kursk",
@@ -510,7 +619,9 @@ const INCIDENTS = [
   precision: "exact",
   desc: "The Russian nuclear-powered cruise missile submarine sank following an internal torpedo explosion during a naval exercise. All 118 personnel aboard perished after international rescue efforts were delayed.",
   src: [
-   "https://en.wikipedia.org/wiki/Kursk_submarine_disaster"
+   "https://en.wikipedia.org/wiki/Kursk_submarine_disaster",
+   "https://www.wikidata.org/wiki/Q1136114",
+   "https://en.wikipedia.org/wiki/Russian_submarine_Kursk"
   ]
  },
  {
@@ -538,7 +649,8 @@ const INCIDENTS = [
   precision: "approx",
   desc: "US Navy submarine S-4 sank after colliding with the Coast Guard destroyer Paulding during a surfacing drill off Cape Cod. All 40 crew were lost; the disaster spurred major advances in submarine rescue equipment.",
   src: [
-   "https://en.wikipedia.org/wiki/USS_S-4_(SS-109)"
+   "https://en.wikipedia.org/wiki/USS_S-4_(SS-109)",
+   "https://en.wikipedia.org/wiki/USS_S-4"
   ]
  },
  {
@@ -552,7 +664,8 @@ const INCIDENTS = [
   precision: "approx",
   desc: "A fire of suspicious origin swept through the luxury liner during a voyage from Havana. The ship beached near Asbury Park with 137 dead, prompting sweeping changes to US maritime fire safety regulations.",
   src: [
-   "https://en.wikipedia.org/wiki/SS_Morro_Castle_(1930)"
+   "https://en.wikipedia.org/wiki/SS_Morro_Castle_(1930)",
+   "https://www.wikidata.org/wiki/Q917221"
   ]
  },
  {
@@ -580,7 +693,9 @@ const INCIDENTS = [
   precision: "approx",
   desc: "A main induction valve failure flooded the submarine during a test dive. 33 men were rescued using the newly developed McCann Rescue Chamber, but 26 in the flooded aft compartments died.",
   src: [
-   "https://en.wikipedia.org/wiki/USS_Squalus"
+   "https://en.wikipedia.org/wiki/USS_Squalus",
+   "https://en.wikipedia.org/wiki/USS_Sailfish_(SS-192)",
+   "https://www.wikidata.org/wiki/Q2470952"
   ]
  },
  {
@@ -594,7 +709,10 @@ const INCIDENTS = [
   precision: "approx",
   desc: "Torpedoed without warning by German submarine U-30 hours after Britain declared war, Athenia was the first British ship sunk in WWII, carrying civilians and evacuees to Canada.",
   src: [
-   "https://en.wikipedia.org/wiki/SS_Athenia"
+   "https://en.wikipedia.org/wiki/SS_Athenia",
+   "https://en.wikipedia.org/wiki/SS_Athenia_(1922)",
+   "https://en.wikipedia.org/wiki/SS_Athenia_(1903)",
+   "https://www.wikidata.org/wiki/Q42887883"
   ]
  },
  {
@@ -608,7 +726,8 @@ const INCIDENTS = [
   precision: "exact",
   desc: "German U-boat U-47, commanded by Günther Prien, penetrated the Royal Navy anchorage at Scapa Flow and torpedoed the battleship at anchor — a major early propaganda blow to Britain.",
   src: [
-   "https://en.wikipedia.org/wiki/HMS_Royal_Oak_(08)"
+   "https://en.wikipedia.org/wiki/HMS_Royal_Oak_(08)",
+   "https://en.wikipedia.org/wiki/HMS_Royal_Oak"
   ]
  },
  {
@@ -636,7 +755,10 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "A decommissioned Royal Sovereign-class battleship scuttled as a blockship in Portland Harbour on the south coast of England.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/HMS_Hood",
+   "https://en.wikipedia.org/wiki/HMS_Hood_(1891)"
+  ]
  },
  {
   name: "Bismarck",
@@ -650,7 +772,10 @@ const INCIDENTS = [
   desc: "Cornered by a large British fleet after sinking HMS Hood, the German battleship was crippled by torpedo bombers and scuttled by her own crew in one of the most famous naval hunts of the war.",
   src: [
    "https://en.wikipedia.org/wiki/German_battleship_Bismarck",
-   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_World_War_II"
+   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_World_War_II",
+   "https://www.wikidata.org/wiki/Q150857",
+   "https://en.wikipedia.org/wiki/Last_battle_of_Bismarck",
+   "https://www.wikidata.org/wiki/Q6497833"
   ]
  },
  {
@@ -677,7 +802,10 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "A Queen Elizabeth-class battleship that was torpedoed by the German submarine U-331 north of Sidi Barrani, Egypt.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/HMS_Barham_(04)",
+   "https://en.wikipedia.org/wiki/HMS_Barham"
+  ]
  },
  {
   name: "HMS Prince of Wales",
@@ -690,7 +818,9 @@ const INCIDENTS = [
   precision: "exact",
   desc: "Sunk alongside HMS Repulse by Japanese aircraft, demonstrating for the first time that capital ships without air cover were fatally vulnerable to air power.",
   src: [
-   "https://en.wikipedia.org/wiki/HMS_Prince_of_Wales_(53)"
+   "https://en.wikipedia.org/wiki/HMS_Prince_of_Wales_(53)",
+   "https://www.wikidata.org/wiki/Q724919",
+   "https://en.wikipedia.org/wiki/HMS_Prince_of_Wales_(R09)"
   ]
  },
  {
@@ -704,7 +834,8 @@ const INCIDENTS = [
   precision: "exact",
   desc: "Sunk in the same engagement as HMS Prince of Wales, the loss of both capital ships was a severe blow to Allied naval power in the Pacific.",
   src: [
-   "https://en.wikipedia.org/wiki/HMS_Repulse_(1916)"
+   "https://en.wikipedia.org/wiki/HMS_Repulse_(1916)",
+   "https://en.wikipedia.org/wiki/HMS_Repulse"
   ]
  },
  {
@@ -718,7 +849,9 @@ const INCIDENTS = [
   precision: "exact",
   desc: "Struck by a bomb that detonated her forward magazine, Arizona sank in minutes during the Japanese attack on Pearl Harbor. Her wreck remains a war grave beneath the USS Arizona Memorial.",
   src: [
-   "https://en.wikipedia.org/wiki/USS_Arizona_(BB-39)"
+   "https://en.wikipedia.org/wiki/USS_Arizona_(BB-39)",
+   "https://en.wikipedia.org/wiki/USS_Arizona_salvaged_artifacts",
+   "https://en.wikipedia.org/wiki/USS_Arizona_Memorial"
   ]
  },
  {
@@ -731,7 +864,10 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The hulk of a Nevada-class battleship which sank while under tow 500 nautical miles (930 km; 580 mi) northeast of Hawaii. (See also 7 December 1941.)",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/USS_Oklahoma_City_(CL-91)",
+   "https://www.wikidata.org/wiki/Q6146984"
+  ]
  },
  {
   name: "Struma",
@@ -739,11 +875,16 @@ const INCIDENTS = [
   lat: 41.383,
   lon: 29.217,
   cls: "cargo",
-  deaths: "Unknown",
+  deaths: 792,
   sea: "international waters",
   precision: "exact",
   desc: "A refugee ship that was torpedoed by Shch-213 with over 700 Romanian Jewish immigrants aboard.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/MV_Struma",
+   "https://en.wikipedia.org/wiki/Struma_disaster",
+   "https://www.wikidata.org/wiki/Q15647805",
+   "https://www.wikidata.org/wiki/Q690414"
+  ]
  },
  {
   name: "HMAS Sydney",
@@ -755,7 +896,11 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "A Leander-class light cruiser that sank off Western Australia near Carnarvon due to damage sustained in combat with the German merchant raider Kormoran.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/Sinking_of_HMAS_Sydney",
+   "https://www.wikidata.org/wiki/Q58459",
+   "https://en.wikipedia.org/wiki/HMAS_Sydney"
+  ]
  },
  {
   name: "Yamato",
@@ -768,7 +913,10 @@ const INCIDENTS = [
   precision: "exact",
   desc: "Largest battleship ever built; sunk by US torpedo aircraft; 280 of 2778 crew rescued",
   src: [
-   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_World_War_II"
+   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_World_War_II",
+   "https://en.wikipedia.org/wiki/Japanese_battleship_Yamato",
+   "https://en.wikipedia.org/wiki/Yamato-class_battleship",
+   "https://www.wikidata.org/wiki/Q215010"
   ]
  },
  {
@@ -783,7 +931,9 @@ const INCIDENTS = [
   desc: "Intercepted by a British force while attacking an Arctic convoy, the battlecruiser was sunk in polar darkness; only 36 of nearly 2,000 crew survived the freezing waters.",
   src: [
    "https://en.wikipedia.org/wiki/German_battleship_Scharnhorst",
-   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_World_War_II"
+   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_World_War_II",
+   "https://en.wikipedia.org/wiki/Scharnhorst-class_battleship",
+   "https://www.wikidata.org/wiki/Q7394354"
   ]
  },
  {
@@ -798,7 +948,8 @@ const INCIDENTS = [
   desc: "A Japanese cargo ship carrying Allied POWs and Javanese forced labourers was torpedoed by HMS Tradewind, unaware of the human cargo — one of the deadliest maritime disasters in history.",
   src: [
    "https://en.wikipedia.org/wiki/Jun%27y%C5%8D_Maru",
-   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_World_War_II"
+   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_World_War_II",
+   "https://en.wikipedia.org/wiki/Jun'y%C5%8D_Maru"
   ]
  },
  {
@@ -811,7 +962,9 @@ const INCIDENTS = [
   sea: "Sibuyan Sea",
   precision: "exact",
   desc: "A Yamato-class battleship that was sunk by United States Navy aircraft in the Sibuyan Sea.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/Japanese_battleship_Musashi"
+  ]
  },
  {
   name: "Wilhelm Gustloff",
@@ -825,7 +978,8 @@ const INCIDENTS = [
   desc: "Packed with German refugees fleeing the Red Army, the ship was torpedoed by Soviet submarine S-13. With an estimated 9,000+ deaths, it remains the deadliest single-ship sinking in history.",
   src: [
    "https://en.wikipedia.org/wiki/MV_Wilhelm_Gustloff",
-   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_World_War_II"
+   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_World_War_II",
+   "https://www.wikidata.org/wiki/Q155014"
   ]
  },
  {
@@ -839,7 +993,9 @@ const INCIDENTS = [
   precision: "exact",
   desc: "A German transport ship torpedoed by L-3, with thousands of German civilians and wounded soldiers on board.",
   src: [
-   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_World_War_II"
+   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_World_War_II",
+   "https://en.wikipedia.org/wiki/MV_Goya",
+   "https://www.wikidata.org/wiki/Q700168"
   ]
  },
  {
@@ -853,7 +1009,9 @@ const INCIDENTS = [
   precision: "exact",
   desc: "A German prison ship that was bombed by Royal Air Force Typhoon aircraft, resulting in the deaths of over 4,000 prisoners of war.",
   src: [
-   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_World_War_II"
+   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_World_War_II",
+   "https://en.wikipedia.org/wiki/SS_Cap_Arcona",
+   "https://www.wikidata.org/wiki/Q165142"
   ]
  },
  {
@@ -882,7 +1040,8 @@ const INCIDENTS = [
   desc: "The overcrowded Chinese passenger steamer struck a wartime mine near Shanghai. Packed with refugees fleeing the Chinese Civil War, the explosion and sinking killed an estimated 2,750–3,920 people.",
   src: [
    "https://en.wikipedia.org/wiki/SS_Kiangya",
-   "https://en.wikipedia.org/wiki/List_of_accidents_and_disasters_by_death_toll#Peacetime_maritime"
+   "https://en.wikipedia.org/wiki/List_of_accidents_and_disasters_by_death_toll#Peacetime_maritime",
+   "https://www.wikidata.org/wiki/Q842289"
   ]
  },
  {
@@ -897,7 +1056,8 @@ const INCIDENTS = [
   desc: "A rail ferry capsized in Typhoon Marie while crossing between Honshu and Hokkaido — the deadliest maritime disaster in Japanese history.",
   src: [
    "https://en.wikipedia.org/wiki/Toya_Maru",
-   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_the_20th_century"
+   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_the_20th_century",
+   "https://en.wikipedia.org/wiki/T%C5%8Dya_Maru"
   ]
  },
  {
@@ -911,7 +1071,8 @@ const INCIDENTS = [
   precision: "exact",
   desc: "The Italian luxury liner collided with the Swedish liner Stockholm in fog. Most of the 1,660 aboard were saved in one of the largest civilian sea rescues in history.",
   src: [
-   "https://en.wikipedia.org/wiki/SS_Andrea_Doria"
+   "https://en.wikipedia.org/wiki/SS_Andrea_Doria",
+   "https://www.wikidata.org/wiki/Q493798"
   ]
  },
  {
@@ -925,7 +1086,8 @@ const INCIDENTS = [
   precision: "exact",
   desc: "The nuclear attack submarine was lost with all 129 hands during deep-dive trials. A piping failure led to flooding and loss of reactor power. The disaster prompted the US Navy's SUBSAFE program.",
   src: [
-   "https://en.wikipedia.org/wiki/USS_Thresher_(SSN-593)"
+   "https://en.wikipedia.org/wiki/USS_Thresher_(SSN-593)",
+   "https://www.wikidata.org/wiki/Q2164015"
   ]
  },
  {
@@ -953,7 +1115,9 @@ const INCIDENTS = [
   precision: "exact",
   desc: "The supertanker ran aground on Pollard's Rock, spilling roughly 119,000 tonnes of crude oil — the first super-tanker oil spill and a catalyst for modern maritime pollution law.",
   src: [
-   "https://en.wikipedia.org/wiki/Torrey_Canyon_oil_spill"
+   "https://en.wikipedia.org/wiki/Torrey_Canyon_oil_spill",
+   "https://en.wikipedia.org/wiki/SS_Torrey_Canyon",
+   "https://www.wikidata.org/wiki/Q1755956"
   ]
  },
  {
@@ -967,7 +1131,8 @@ const INCIDENTS = [
   precision: "approx",
   desc: "The nuclear submarine was lost with all hands under circumstances still debated. Wreckage was located months later at 3,000m depth. One of only two nuclear submarines the US Navy has lost.",
   src: [
-   "https://en.wikipedia.org/wiki/USS_Scorpion_(SSN-589)"
+   "https://en.wikipedia.org/wiki/USS_Scorpion_(SSN-589)",
+   "https://www.wikidata.org/wiki/Q1757204"
   ]
  },
  {
@@ -981,7 +1146,8 @@ const INCIDENTS = [
   precision: "exact",
   desc: "A steering failure drove the supertanker aground, spilling its entire cargo of 1.6 million barrels of crude oil along the Breton coastline in one of the largest spills in maritime history.",
   src: [
-   "https://en.wikipedia.org/wiki/Amoco_Cadiz"
+   "https://en.wikipedia.org/wiki/Amoco_Cadiz",
+   "https://en.wikipedia.org/wiki/Amoco_Cadiz_oil_spill"
   ]
  },
  {
@@ -995,7 +1161,9 @@ const INCIDENTS = [
   precision: "approx",
   desc: "A fire broke out aboard the overloaded inter-island ferry, which eventually sank. Delayed and chaotic evacuation contributed to the heavy death toll.",
   src: [
-   "https://en.wikipedia.org/wiki/MV_Tampomas_II"
+   "https://en.wikipedia.org/wiki/MV_Tampomas_II",
+   "https://en.wikipedia.org/wiki/Tampomas_II",
+   "https://www.wikidata.org/wiki/Q12499683"
   ]
  },
  {
@@ -1009,7 +1177,8 @@ const INCIDENTS = [
   precision: "approx",
   desc: "The world's largest semi-submersible oil drilling platform capsized and sank in a severe winter storm on the Grand Banks, killing all 84 workers aboard.",
   src: [
-   "https://en.wikipedia.org/wiki/Ocean_Ranger"
+   "https://en.wikipedia.org/wiki/Ocean_Ranger",
+   "https://www.wikidata.org/wiki/Q1772356"
   ]
  },
  {
@@ -1023,7 +1192,8 @@ const INCIDENTS = [
   precision: "exact",
   desc: "Torpedoed by the British nuclear submarine HMS Conqueror during the Falklands War. The sinking of the former USS Phoenix remains the conflict's most lethal single episode.",
   src: [
-   "https://en.wikipedia.org/wiki/ARA_General_Belgrano"
+   "https://en.wikipedia.org/wiki/ARA_General_Belgrano",
+   "https://www.wikidata.org/wiki/Q540580"
   ]
  },
  {
@@ -1065,7 +1235,9 @@ const INCIDENTS = [
   precision: "exact",
   desc: "The Soviet passenger liner collided with the bulk carrier Pyotr Vasyov and sank within minutes in Tsemes Bay. 423 of the 1,234 aboard perished.",
   src: [
-   "https://en.wikipedia.org/wiki/SS_Admiral_Nakhimov"
+   "https://en.wikipedia.org/wiki/SS_Admiral_Nakhimov",
+   "https://en.wikipedia.org/wiki/Russian_battlecruiser_Admiral_Nakhimov",
+   "https://www.wikidata.org/wiki/Q504292"
   ]
  },
  {
@@ -1080,7 +1252,9 @@ const INCIDENTS = [
   desc: "The ro-ro ferry capsized within minutes of departure after sailing with bow doors open. The disaster led to sweeping reforms in ferry safety design worldwide.",
   src: [
    "https://en.wikipedia.org/wiki/MS_Herald_of_Free_Enterprise",
-   "https://en.wikipedia.org/wiki/List_of_accidents_and_disasters_by_death_toll#Peacetime_maritime"
+   "https://en.wikipedia.org/wiki/List_of_accidents_and_disasters_by_death_toll#Peacetime_maritime",
+   "https://en.wikipedia.org/wiki/Herald_of_Free_Enterprise",
+   "https://www.wikidata.org/wiki/Q1607814"
   ]
  },
  {
@@ -1094,7 +1268,8 @@ const INCIDENTS = [
   precision: "approx",
   desc: "The ferry collided with the tanker MT Vector and burned. With over 4,300 estimated deaths, it is the deadliest peacetime maritime disaster in history.",
   src: [
-   "https://en.wikipedia.org/wiki/MV_Do%C3%B1a_Paz"
+   "https://en.wikipedia.org/wiki/MV_Do%C3%B1a_Paz",
+   "https://en.wikipedia.org/wiki/Do%C3%B1a_Paz"
   ]
  },
  {
@@ -1108,7 +1283,9 @@ const INCIDENTS = [
   precision: "exact",
   desc: "The tanker struck Bligh Reef and spilled 11–38 million gallons of crude oil, devastating coastal ecosystems in one of the most consequential environmental disasters in US history.",
   src: [
-   "https://en.wikipedia.org/wiki/Exxon_Valdez_oil_spill"
+   "https://en.wikipedia.org/wiki/Exxon_Valdez_oil_spill",
+   "https://en.wikipedia.org/wiki/Exxon_Valdez",
+   "https://www.wikidata.org/wiki/Q335541"
   ]
  },
  {
@@ -1117,11 +1294,14 @@ const INCIDENTS = [
   lat: 73.7217,
   lon: 13.2817,
   cls: "cargo",
-  deaths: "Unknown",
+  deaths: 42,
   sea: "international waters",
   precision: "exact",
   desc: "A Soviet nuclear submarine, which caught fire and sank with two nuclear weapons and two nuclear reactors still on board.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/Soviet_submarine_K-278_Komsomolets",
+   "https://www.wikidata.org/wiki/Q499298"
+  ]
  },
  {
   name: "MV Salem Express",
@@ -1135,7 +1315,8 @@ const INCIDENTS = [
   desc: "The Egyptian ferry struck a coral reef in poor weather while returning from Jeddah. She sank in minutes; the wreck lies in shallow water and is now a popular dive site.",
   src: [
    "https://en.wikipedia.org/wiki/Salem_Express",
-   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_the_20th_century"
+   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_the_20th_century",
+   "https://www.wikidata.org/wiki/Q1417751"
   ]
  },
  {
@@ -1164,7 +1345,10 @@ const INCIDENTS = [
   desc: "The bow visor separated in heavy seas, flooding the car deck. The ferry capsized and sank in under an hour — the deadliest peacetime shipwreck in European waters since WWII.",
   src: [
    "https://en.wikipedia.org/wiki/MS_Estonia",
-   "https://en.wikipedia.org/wiki/List_of_accidents_and_disasters_by_death_toll#Peacetime_maritime"
+   "https://en.wikipedia.org/wiki/List_of_accidents_and_disasters_by_death_toll#Peacetime_maritime",
+   "https://www.wikidata.org/wiki/Q828458",
+   "https://en.wikipedia.org/wiki/Sinking_of_MS_Estonia",
+   "https://www.wikidata.org/wiki/Q3360074"
   ]
  },
  {
@@ -1206,7 +1390,9 @@ const INCIDENTS = [
   precision: "exact",
   desc: "A faulty torpedo exploded during exercises, triggering a catastrophic secondary explosion. All 118 aboard died. The slow international rescue response caused lasting controversy.",
   src: [
-   "https://en.wikipedia.org/wiki/Kursk_submarine_disaster"
+   "https://en.wikipedia.org/wiki/Kursk_submarine_disaster",
+   "https://www.wikidata.org/wiki/Q1136114",
+   "https://en.wikipedia.org/wiki/Russian_submarine_Kursk"
   ]
  },
  {
@@ -1221,7 +1407,8 @@ const INCIDENTS = [
   desc: "The Senegalese state-run ferry capsized in a storm while badly overloaded. With nearly 1,900 dead, it is one of the worst non-military maritime disasters ever recorded.",
   src: [
    "https://en.wikipedia.org/wiki/MV_Le_Joola",
-   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_the_21st_century"
+   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_the_21st_century",
+   "https://www.wikidata.org/wiki/Q1809940"
   ]
  },
  {
@@ -1235,7 +1422,9 @@ const INCIDENTS = [
   precision: "approx",
   desc: "The single-hulled tanker split apart and sank, releasing tens of thousands of tonnes of fuel oil that fouled thousands of kilometres of Spanish, French, and Portuguese coastline.",
   src: [
-   "https://en.wikipedia.org/wiki/Prestige_oil_spill"
+   "https://en.wikipedia.org/wiki/Prestige_oil_spill",
+   "https://en.wikipedia.org/wiki/MV_Prestige",
+   "https://www.wikidata.org/wiki/Q1977186"
   ]
  },
  {
@@ -1263,7 +1452,8 @@ const INCIDENTS = [
   precision: "approx",
   desc: "The Japanese fisheries training vessel was struck and sunk by the surfacing US nuclear submarine USS Greeneville during a demonstration cruise, killing 9 including 4 high school students.",
   src: [
-   "https://en.wikipedia.org/wiki/Ehime_Maru_and_USS_Greeneville_collision"
+   "https://en.wikipedia.org/wiki/Ehime_Maru_and_USS_Greeneville_collision",
+   "https://www.wikidata.org/wiki/Q1588295"
   ]
  },
  {
@@ -1277,7 +1467,9 @@ const INCIDENTS = [
   precision: "approx",
   desc: "A bomb planted by Abu Sayyaf militants caused a fire that sank the ferry — the deadliest terrorist attack at sea in modern history.",
   src: [
-   "https://en.wikipedia.org/wiki/Superferry_14"
+   "https://en.wikipedia.org/wiki/Superferry_14",
+   "https://en.wikipedia.org/wiki/MV_SuperFerry_14",
+   "https://www.wikidata.org/wiki/Q1442715"
   ]
  },
  {
@@ -1289,9 +1481,11 @@ const INCIDENTS = [
   deaths: 1020,
   sea: "international waters",
   precision: "exact",
-  desc: "Sank en route from Saudi Arabia to Egypt; 388 of 1408 survived",
+  desc: "MS al-Salam Boccaccio 98 was an Egyptian ro/ro passenger ferry, operated by El Salam Maritime Transport, that sank on 3 February 2006 in the Red Sea en route from Duba, Saudi Arabia, to Safaga in southern Egypt. The ship was carrying about 1,400 passengers and crew.",
   src: [
-   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_the_21st_century"
+   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_the_21st_century",
+   "https://en.wikipedia.org/wiki/MS_al-Salam_Boccaccio_98",
+   "https://www.wikidata.org/wiki/Q556044"
   ]
  },
  {
@@ -1305,7 +1499,8 @@ const INCIDENTS = [
   precision: "approx",
   desc: "The container ship suffered severe hull damage in a storm and was deliberately beached off the English coast to prevent it from breaking apart.",
   src: [
-   "https://en.wikipedia.org/wiki/MSC_Napoli"
+   "https://en.wikipedia.org/wiki/MSC_Napoli",
+   "https://www.wikidata.org/wiki/Q257257"
   ]
  },
  {
@@ -1319,7 +1514,10 @@ const INCIDENTS = [
   precision: "exact",
   desc: "The South Korean corvette was sunk by what an international investigation concluded was a North Korean torpedo. 46 sailors were killed in one of the most provocative post-Korean War incidents.",
   src: [
-   "https://en.wikipedia.org/wiki/ROKS_Cheonan_sinking"
+   "https://en.wikipedia.org/wiki/ROKS_Cheonan_sinking",
+   "https://en.wikipedia.org/wiki/Sinking_of_ROKS_Cheonan",
+   "https://www.wikidata.org/wiki/Q494058",
+   "https://en.wikipedia.org/wiki/ROKS_Cheonan_(PCC-772)"
   ]
  },
  {
