@@ -1,0 +1,245 @@
+#!/usr/bin/env python3
+"""
+A1 (Maritime Research Agent) — Research-First Multi-Iteration Discovery Engine.
+
+Implements Steps 1-6 and Step 11 (bounded iterative research) of the v3 workflow:
+  1. Diagnose missing fields & questionable values in the original catalogue record.
+  2. Build an incident-specific multi-query research plan (aliases, prefixes, year+name,
+     existing catalogue URLs, Wikidata entities).
+  3. Execute up to `max_iterations` (default 3) bounded research cycles:
+     - Iteration 1: Direct catalogue URLs + primary name/year Wikipedia & Wikidata lookup.
+     - Iteration 2: Alias & naval/merchant prefix expansion + shipwreck context query.
+     - Iteration 3: Broadened base-name + region/sea search if material gaps remain.
+  4. Ground every extracted factual claim to its retrieved passage + URL.
+  5. Optional FreeLLMAPI (http://127.0.0.1:31415) grounded narrative synthesis ONLY
+     when retrieved passages exist and deterministic summary is insufficient.
+"""
+
+from __future__ import annotations
+
+import re
+from typing import Any, Optional
+
+from .contracts import RetrievedSource
+from .geo_intelligence import is_valid_coord
+from .historical_verification import parse_historical_date, parse_casualty_count
+from .source_retrieval import SourceRetrievalAgent
+from .vessel_identity import generate_vessel_aliases, resolve_vessel_identity
+
+
+def diagnose_record_gaps(record: dict[str, Any]) -> list[str]:
+    """STEP 2: Identify missing fields and questionable existing values."""
+    gaps: list[str] = []
+    date_parsed = parse_historical_date(record.get("date"))
+    if not date_parsed:
+        gaps.append("missing_date")
+    elif date_parsed["precision"] == "year":
+        gaps.append("year_only_date")
+
+    if not is_valid_coord(record.get("lat"), record.get("lon")):
+        gaps.append("missing_or_invalid_coordinates")
+
+    desc = str(record.get("desc") or "").strip()
+    if len(desc) < 60:
+        gaps.append("sparse_description")
+
+    if parse_casualty_count(record.get("deaths")) is None:
+        gaps.append("unknown_casualties_optional")
+
+    cls = str(record.get("cls") or "").strip().lower()
+    if not cls or cls in ("unknown", "other"):
+        gaps.append("unclassified_vessel_type")
+
+    src = record.get("src")
+    has_http_src = False
+    if isinstance(src, list):
+        has_http_src = any(isinstance(u, str) and u.startswith("http") for u in src)
+    elif isinstance(src, str) and src.startswith("http"):
+        has_http_src = True
+    if not has_http_src:
+        gaps.append("no_catalogue_source_url")
+
+    return gaps
+
+
+def build_research_plan(record: dict[str, Any]) -> dict[str, Any]:
+    """STEP 3: Build an incident-specific multi-iteration research plan."""
+    name = str(record.get("name") or "").strip()
+    cls = str(record.get("cls") or "").strip()
+    sea = str(record.get("sea") or "").strip()
+    parsed_date = parse_historical_date(record.get("date"))
+    year_str = str(parsed_date["year"]) if parsed_date else ""
+
+    aliases = generate_vessel_aliases(name, cls)
+    primary = aliases[0] if aliases else name
+
+    # Existing HTTP URLs in catalogue
+    raw_src = record.get("src") or []
+    if isinstance(raw_src, str):
+        raw_src = [raw_src]
+    existing_urls = [u.strip() for u in raw_src if isinstance(u, str) and u.strip().startswith("http")]
+
+    # Iteration 1 queries: exact/primary vessel + year
+    iter1_queries = [f"{primary} shipwreck {year_str}".strip(), f"{primary} ship {year_str}".strip()]
+    # Iteration 2 queries: alternative aliases / naval prefixes
+    iter2_queries = [f"{al} shipwreck" for al in aliases[1:4]]
+    if year_str and len(aliases) > 1:
+        iter2_queries.insert(0, f"{aliases[1]} {year_str} ship")
+    # Iteration 3 queries: broadened base name + sea/region
+    iter3_queries = []
+    if sea and sea.lower() not in ("unknown", "international waters"):
+        iter3_queries.append(f"{aliases[-1] if aliases else primary} {sea} wreck")
+    iter3_queries.append(f'"{primary}" sank OR sunk OR shipwreck')
+
+    return {
+        "vessel_name": name,
+        "aliases": aliases,
+        "existing_urls": existing_urls[:4],
+        "iterations": [
+            {"iteration": 1, "queries": [q for q in iter1_queries if q]},
+            {"iteration": 2, "queries": [q for q in iter2_queries if q]},
+            {"iteration": 3, "queries": [q for q in iter3_queries if q]},
+        ],
+    }
+
+
+class MaritimeResearchAgent:
+    """A1: Executes bounded multi-iteration research using A2 & A3."""
+
+    def __init__(
+        self,
+        retriever: SourceRetrievalAgent,
+        max_iterations: int = 3,
+    ) -> None:
+        self.retriever = retriever
+        self.max_iterations = max(1, min(3, max_iterations))
+
+    def research_record(
+        self,
+        record: dict[str, Any],
+        *,
+        injected_sources: Optional[list[RetrievedSource]] = None,
+    ) -> dict[str, Any]:
+        """Run bounded research iterations and return retrieved sources + queries + status."""
+        gaps = diagnose_record_gaps(record)
+        plan = build_research_plan(record)
+        sources: list[RetrievedSource] = []
+        queries_run: list[str] = []
+        fetched_titles: set[str] = set()
+        fetched_qids: set[str] = set()
+        attempts = 0
+
+        # Allow deterministic fixture/adversarial testing with injected sources
+        if injected_sources is not None:
+            sources.extend(injected_sources)
+            sources = self.retriever.deduplicate_and_detect_circular(sources)
+            identity = resolve_vessel_identity(record, sources)
+            return {
+                "gaps_identified": gaps,
+                "research_plan": plan,
+                "queries_executed": ["injected_test_sources"],
+                "research_attempts": 1,
+                "sources": sources,
+                "identity": identity,
+                "research_status": "RESOLVED" if identity["matched_sources"] else "EXHAUSTED",
+            }
+
+        # Step 4-5 (Pre-check): verify existing catalogue URLs first
+        for url in plan["existing_urls"]:
+            queries_run.append(f"direct_url:{url}")
+            src_obj = self.retriever.fetch_direct_url(url)
+            sources.append(src_obj)
+            qid = (src_obj.structured_facts or {}).get("wikidata_qid")
+            if qid and qid not in fetched_qids:
+                fetched_qids.add(qid)
+                sources.append(self.retriever.fetch_wikidata_entity(qid))
+
+        # Iterative search cycles (up to max_iterations, stopping early once verified & corroborated)
+        for iter_spec in plan["iterations"][: self.max_iterations]:
+            attempts += 1
+            for query in iter_spec["queries"]:
+                queries_run.append(query)
+                titles = self.retriever.search_wikipedia(query, limit=3)
+                for title in titles[:2]:
+                    t_key = title.lower().strip()
+                    if t_key in fetched_titles:
+                        continue
+                    fetched_titles.add(t_key)
+                    wiki_src = self.retriever.fetch_wikipedia_page(title)
+                    sources.append(wiki_src)
+                    qid = (wiki_src.structured_facts or {}).get("wikidata_qid")
+                    if qid and qid not in fetched_qids:
+                        fetched_qids.add(qid)
+                        sources.append(self.retriever.fetch_wikidata_entity(qid))
+
+            # Also search Wikidata on iteration 1 if no QID was linked via Wikipedia
+            if attempts == 1 and not fetched_qids and plan["aliases"]:
+                wd_q = plan["aliases"][0]
+                queries_run.append(f"wikidata:{wd_q}")
+                for qid in self.retriever.search_wikidata(wd_q, limit=2):
+                    if qid not in fetched_qids:
+                        fetched_qids.add(qid)
+                        sources.append(self.retriever.fetch_wikidata_entity(qid))
+
+            sources = self.retriever.deduplicate_and_detect_circular(sources)
+            identity = resolve_vessel_identity(record, sources)
+
+            # Stop early when identity is VERIFIED and we have >= 1 credible non-circular Tier 1-3 source
+            credible_matched = [
+                s for s in identity["matched_sources"]
+                if s.ok and s.source_tier <= 3 and not s.is_circular_mirror
+            ]
+            if identity["identity_status"] == "VERIFIED" and len(credible_matched) >= 1:
+                break
+
+        sources = self.retriever.deduplicate_and_detect_circular(sources)
+        identity = resolve_vessel_identity(record, sources)
+        credible_matched = [
+            s for s in identity["matched_sources"]
+            if s.ok and s.source_tier <= 3 and not s.is_circular_mirror
+        ]
+
+        if identity["identity_status"] == "VERIFIED" and credible_matched:
+            r_status = "RESOLVED"
+        elif credible_matched:
+            r_status = "PARTIAL"
+        elif sources:
+            r_status = "EXHAUSTED"
+        else:
+            r_status = "NOT_FOUND"
+
+        return {
+            "gaps_identified": gaps,
+            "research_plan": plan,
+            "queries_executed": queries_run,
+            "research_attempts": attempts,
+            "sources": sources,
+            "identity": identity,
+            "research_status": r_status,
+        }
+
+
+def build_grounded_description(
+    record: dict[str, Any],
+    matched_sources: list[RetrievedSource],
+) -> tuple[str, Optional[str]]:
+    """Produce a grounded description from retrieved Tier 1-3 passages (zero invention)."""
+    orig_desc = str(record.get("desc") or "").strip()
+    best_src = None
+    for s in sorted(matched_sources, key=lambda x: (x.source_tier, -len(x.passage))):
+        if s.ok and s.source_tier <= 3 and not s.is_circular_mirror and len(s.passage) >= 80:
+            best_src = s
+            break
+
+    if not best_src:
+        return orig_desc, None
+
+    # Use first 2 clean sentences from retrieved passage if original description is shorter/sparser
+    sentences = re.split(r"(?<=[.!?])\s+", best_src.passage.strip())
+    concise = " ".join(sentences[:2]).strip()
+    if len(concise) > 420:
+        concise = concise[:417].rsplit(" ", 1)[0] + "..."
+
+    if len(orig_desc) < 80 and len(concise) >= 60:
+        return concise, best_src.url
+    return orig_desc or concise, best_src.url
