@@ -583,3 +583,33 @@ class TestAdversarialAttacksMustFail:
         fake_inc.write_text(fake_inc.read_text(encoding="utf-8") + "// newer batch\n", encoding="utf-8")
         with pytest.raises(RuntimeError, match="Refusing rollback"):
             rollback_migration(manifest_file)
+
+    def test_canary_submarine_hull_strictness_and_wiki_heading_strip(self) -> None:
+        from scripts.enrichment_v3.vessel_identity import assess_source_identity
+        from scripts.enrichment_v3.research_agent import build_grounded_description
+
+        u852 = {"name": "German submarine U-852", "date": "1944-05-03", "cls": "submarine"}
+        u864 = _src(
+            "https://en.wikipedia.org/wiki/German_submarine_U-864",
+            "German submarine U-864",
+            "German submarine U-864 was a Type IXD2 U-boat of Nazi Germany's Kriegsmarine in World War II, sunk in 1945.",
+        )
+        assert assess_source_identity(u852, u864)["status"] == "MISMATCH"
+
+        okla = {"name": "USS Oklahoma", "date": "1947-05-17", "cls": "military"}
+        okla_city = _src(
+            "https://en.wikipedia.org/wiki/USS_Oklahoma_City_(CL-91)",
+            "USS Oklahoma City (CL-91)",
+            "USS Oklahoma City (CL-91) was a Cleveland-class light cruiser of the United States Navy.",
+        )
+        assert assess_source_identity(okla, okla_city)["status"] == "MISMATCH"
+
+        kab = {"name": "MV Kabalega", "desc": "List of shipwrecks of Africa"}
+        kab_src = _src(
+            "https://en.wikipedia.org/wiki/MV_Kabalega",
+            "MV Kabalega",
+            "MV Kabalega was a Lake Victoria ferry operated by Uganda Railways. == 2005 collision == On 8 May 2005 she collided with MV Kaawa and sank.",
+        )
+        desc, _ = build_grounded_description(kab, [kab_src])
+        assert "==" not in desc
+        assert "sank" in desc.lower()

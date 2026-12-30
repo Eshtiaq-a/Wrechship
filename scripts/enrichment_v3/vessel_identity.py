@@ -220,9 +220,12 @@ def assess_source_identity(
     name_parts = [strip_vessel_prefix(p.strip()) for p in name.split("/") if p.strip()]
     best_part_tokens = []
     for part in (name_parts or [base_name]):
-        # Strip parenthetical hull codes like "(K-141)" when checking title tokens
-        part_no_hull = re.sub(r"\b[a-z]{1,2}-\d+\b", " ", part)
-        toks = [t for t in re.split(r"[\s-]+", part_no_hull) if len(t) >= 2 and t not in GENERIC_NAME_STOPWORDS]
+        # Keep submarine/U-boat designations (u-852, k-278, s-4, i-52) mandatory; only strip parenthetical hull codes like "(K-141)"
+        if re.search(r"\b(?:u|k|s|i)-\d+\b", part):
+            toks = [t for t in re.split(r"\s+", part) if len(t) >= 2 and t not in GENERIC_NAME_STOPWORDS]
+        else:
+            part_no_hull = re.sub(r"\b[a-z]{1,2}-\d+\b", " ", part)
+            toks = [t for t in re.split(r"[\s-]+", part_no_hull) if len(t) >= 2 and t not in GENERIC_NAME_STOPWORDS]
         if toks:
             best_part_tokens.append((part, toks))
     if not best_part_tokens:
@@ -237,9 +240,17 @@ def assess_source_identity(
             title_matched_part = True
             break
         # Allow trailing numeric vessel registration code (e.g. "028" in "Lu Peng Yuan Yu 028") to appear in lead sentence
+        # NEVER treat submarine/U-boat numbers (e.g. u-852 vs u-864) as optional!
         non_num_missing = [t for t in missing_in_title if not t.isdigit()]
         num_missing = [t for t in missing_in_title if t.isdigit()]
-        if not non_num_missing and num_missing and len(mtoks) >= 3 and all(n in lead_norm for n in num_missing):
+        if (
+            not non_num_missing
+            and num_missing
+            and len(mtoks) >= 3
+            and "submarine" not in part_str
+            and not re.search(r"\bu-\d+\b", part_str)
+            and all(n in lead_norm for n in num_missing)
+        ):
             title_matched_part = True
             reasons.append("title_name_plus_lead_hull_number")
             break
@@ -251,6 +262,10 @@ def assess_source_identity(
 
     if not title_matched_part:
         return {"match_score": 0.18, "status": "MISMATCH", "reasons": [f"different_vessel_title:{title_base}"]}
+
+    # Reject "USS Oklahoma City" matching "USS Oklahoma" (extra proper noun right after vessel name in title)
+    if re.search(rf"\b{re.escape(base_name)}\s+city\b", title_base) and "city" not in base_name:
+        return {"match_score": 0.15, "status": "MISMATCH", "reasons": ["city_suffix_different_ship"]}
 
     if base_name and (base_name == title_base or base_name in title_norm):
         score += 0.42

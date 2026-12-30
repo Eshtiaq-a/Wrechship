@@ -290,8 +290,9 @@ class MaritimeResearchAgent:
 
 
 def _split_sentences_safe(text: str) -> list[str]:
-    """Abbreviation-safe sentence splitter (does not break on St., Mt., U.S., SS., HMS., Dr.)."""
-    clean = re.sub(r"[\xa0\r\n\t]+", " ", str(text or ""))
+    """Abbreviation-safe sentence splitter (strips MediaWiki == headers == and protects St., Mt., U.S., SS.)."""
+    clean = re.sub(r"={2,}\s*[^=\n]{1,80}\s*={2,}", " ", str(text or ""))
+    clean = re.sub(r"[\xa0\r\n\t]+", " ", clean)
     clean = re.sub(r"\s+", " ", clean).strip()
     # Protect common abbreviations before splitting
     protected = re.sub(r"\b(St|Mt|Dr|Mr|Mrs|Ms|Gen|Adm|Capt|Lt|Cmdr|Jr|Sr|No|Vol|U\.S|H\.M\.S|R\.M\.S|U\.S\.S|S\.S)\.", r"\1<DOT>", clean)
