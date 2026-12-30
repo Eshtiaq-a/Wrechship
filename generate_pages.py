@@ -86,33 +86,47 @@ def get_category_label(cls: str) -> str:
     return CATEGORY_LABELS.get(cls.lower(), CATEGORY_LABELS["other"])
 
 def generate_schema_org(wreck: Dict) -> Dict:
-    """Generate Schema.org JSON-LD for a wreck."""
+    """Generate Schema.org WebPage + Place JSON-LD for a historical shipwreck."""
     lat = wreck.get('lat', 0)
     lon = wreck.get('lon', 0)
-    year = parse_year(wreck.get('date', ''))
-    
+    name = wreck.get('name', 'Unknown Wreck')
+    desc = wreck.get('desc', 'No description available.')
+    url = f"{BASE_URL}/wreck/{slugify(name)}/"
+    sea = wreck.get('sea', 'Unknown location')
+
+    main_entity = {
+        "@type": "Place",
+        "@id": f"{url}#wreck",
+        "name": name,
+        "description": desc,
+        "additionalType": "https://www.wikidata.org/wiki/Q852190",
+        "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": lat,
+            "longitude": lon
+        }
+    }
+    if sea and sea != name:
+        main_entity["containedInPlace"] = {
+            "@type": "BodyOfWater",
+            "name": sea
+        }
+
     schema = {
         "@context": "https://schema.org",
-        "@type": "Event",
-        "name": wreck.get('name', 'Unknown Wreck'),
-        "description": wreck.get('desc', 'No description available.'),
-        "startDate": wreck.get('date', '') if wreck.get('date') else None,
-        "location": {
-            "@type": "Place",
-            "name": wreck.get('sea', 'Unknown location'),
-            "geo": {
-                "@type": "GeoCoordinates",
-                "latitude": lat,
-                "longitude": lon
-            }
+        "@type": "WebPage",
+        "@id": f"{url}#webpage",
+        "name": name,
+        "description": desc,
+        "url": url,
+        "isPartOf": {"@id": f"{BASE_URL}/#site"},
+        "primaryImageOfPage": {
+            "@type": "ImageObject",
+            "url": get_wreck_image_url(wreck)
         },
-        "url": f"{BASE_URL}/wreck/{slugify(wreck.get('name', 'unknown'))}/",
-        "image": get_wreck_image_url(wreck),
-        "additionalType": "MaritimeDisaster",
+        "mainEntity": main_entity
     }
-    
-    # Remove None values
-    return {k: v for k, v in schema.items() if v is not None}
+    return schema
 
 def get_wreck_image_url(wreck: Dict) -> str:
     """Get or generate image URL for wreck."""

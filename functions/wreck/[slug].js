@@ -141,33 +141,45 @@ function generateSchemaOrg(wreck, slug, categoryColor, base, imageUrl) {
   const srcArr = Array.isArray(wreck.src) ? wreck.src : (wreck.src ? [wreck.src] : []);
   const verifiedSources = srcArr.filter((u) => typeof u === 'string' && isSafeHttpUrl(u));
 
-  const place = {
+  const wreckPlace = {
     '@type': 'Place',
-    name: sea,
+    '@id': `${canonicalUrl}#wreck`,
+    name,
+    description: desc,
+    additionalType: 'https://www.wikidata.org/wiki/Q852190',
   };
+  if (sea && sea !== name) {
+    wreckPlace.containedInPlace = {
+      '@type': 'BodyOfWater',
+      name: sea,
+    };
+  }
   if (hasGeo) {
-    place.geo = {
+    wreckPlace.geo = {
       '@type': 'GeoCoordinates',
       latitude: lat,
       longitude: lon,
     };
   }
+  if (verifiedSources.length > 0) {
+    wreckPlace.sameAs = verifiedSources;
+  }
 
-  const eventNode = {
-    '@type': 'Event',
-    '@id': `${canonicalUrl}#event`,
+  const pageNode = {
+    '@type': 'WebPage',
+    '@id': `${canonicalUrl}#webpage`,
     name,
     description: desc,
-    location: place,
     url: canonicalUrl,
-    image: imageUrl,
-    additionalType: 'https://schema.org/Event',
+    isPartOf: { '@id': `${base}/#site` },
+    primaryImageOfPage: {
+      '@type': 'ImageObject',
+      url: imageUrl,
+    },
+    mainEntity: wreckPlace,
   };
   if (isoDate) {
-    eventNode.startDate = isoDate;
-  }
-  if (verifiedSources.length > 0) {
-    eventNode.sameAs = verifiedSources;
+    pageNode.datePublished = isoDate;
   }
 
   const breadcrumbItems = [
@@ -192,7 +204,7 @@ function generateSchemaOrg(wreck, slug, categoryColor, base, imageUrl) {
   return {
     '@context': 'https://schema.org',
     '@graph': [
-      eventNode,
+      pageNode,
       {
         '@type': 'BreadcrumbList',
         '@id': `${canonicalUrl}#breadcrumb`,
