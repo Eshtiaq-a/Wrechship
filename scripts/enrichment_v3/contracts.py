@@ -92,6 +92,17 @@ def canonicalize_source_url(url: str) -> str:
     return s
 
 
+def publisher_family(url: str) -> str:
+    """Map a source URL to its independent publisher family (collapsing Wikimedia sites into one)."""
+    m = re.match(r"https?://([^/]+)", str(url or "").lower())
+    if not m:
+        return "unknown"
+    host = m.group(1).removeprefix("www.")
+    if host.endswith("wikipedia.org") or host.endswith("wikidata.org") or host.endswith("wikimedia.org"):
+        return "wikimedia"
+    return host
+
+
 def _host_matches_domain(host: str, domain: str) -> bool:
     return host == domain or host.endswith("." + domain)
 

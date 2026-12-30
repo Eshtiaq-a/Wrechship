@@ -15,7 +15,7 @@ import re
 from datetime import date
 from typing import Any, Optional
 
-from .contracts import RetrievedSource
+from .contracts import RetrievedSource, publisher_family
 
 # Compatible vessel classification ontology
 VESSEL_CLASS_ONTOLOGY: dict[str, tuple[str, ...]] = {
@@ -64,12 +64,21 @@ def parse_historical_date(raw: Any) -> Optional[dict[str, Any]]:
     if not s or s.lower() in ("unknown", "n/a", "none", "null"):
         return None
 
-    # YYYY-MM-DD
+    # YYYY-MM-DD (validate real calendar date)
     m = re.search(r"\b(1[5-9]\d{2}|20[0-2]\d)-(\d{1,2})-(\d{1,2})\b", s)
     if m:
         y, mo, da = int(m.group(1)), int(m.group(2)), int(m.group(3))
-        if 1 <= mo <= 12 and 1 <= da <= 31:
+        try:
+            date(y, mo, da)
             return {"year": y, "month": mo, "day": da, "precision": "day", "iso": f"{y:04d}-{mo:02d}-{da:02d}"}
+        except ValueError:
+            pass
+
+    # ISO YYYY-MM (month precision — previously fell through to year-only!)
+    m = re.search(r"\b(1[5-9]\d{2}|20[0-2]\d)-(0[1-9]|1[0-2])\b(?!-\d)", s)
+    if m:
+        y, mo = int(m.group(1)), int(m.group(2))
+        return {"year": y, "month": mo, "day": None, "precision": "month", "iso": f"{y:04d}-{mo:02d}"}
 
     # DD Month YYYY (e.g. "15 April 1912")
     m = re.search(r"\b(\d{1,2})\s+([A-Za-z]+)\s+(1[5-9]\d{2}|20[0-2]\d)\b", s)
@@ -253,7 +262,7 @@ def reconcile_dates(
             "source_url": best_url,
         }
 
-    # Check for multi-source consensus correction when >= 2 distinct retrieved URLs agree on the same external date
+    # Check for multi-source consensus correction ONLY when >= 2 independent publisher families agree!
     iso_to_urls: dict[str, set[str]] = {}
     iso_to_pd: dict[str, dict[str, Any]] = {}
     for pd, url in ext_dates:
@@ -262,18 +271,35 @@ def reconcile_dates(
     consensus = [
         (iso, sorted(urls))
         for iso, urls in iso_to_urls.items()
-        if len(urls) >= 2 and prec_rank.get(iso_to_pd[iso]["precision"], 0) >= prec_rank.get(orig["precision"], 1)
+        if len({publisher_family(u) for u in urls}) >= 2
+        and prec_rank.get(iso_to_pd[iso]["precision"], 0) >= prec_rank.get(orig["precision"], 1)
     ]
-    consensus.sort(key=lambda item: (len(item[1]), prec_rank.get(iso_to_pd[item[0]]["precision"], 0)), reverse=True)
+    consensus.sort(key=lambda item: (len({publisher_family(u) for u in item[1]}), prec_rank.get(iso_to_pd[item[0]]["precision"], 0)), reverse=True)
 
-    # Same year: check precision refinement or +/- 2 day reporting variance
+    # Same year: check precision refinement (verifying month equality!) or +/- 2 day reporting variance
     if orig["year"] == best_ext["year"]:
         if prec_rank[best_ext["precision"]] > prec_rank[orig["precision"]]:
+            if orig["precision"] == "month" and best_ext.get("month") is not None and orig["month"] != best_ext["month"]:
+                return {
+                    "status": "MATERIAL_CONTRADICTION",
+                    "resolved_date": orig["iso"],
+                    "contradiction": True,
+                    "note": f"Material same-year month contradiction during refinement: catalogue={orig['iso']} vs retrieved={best_ext['iso']} ({best_url}).",
+                    "source_url": best_url,
+                }
             return {
                 "status": "PRECISION_REFINEMENT",
                 "resolved_date": best_ext["iso"],
                 "contradiction": False,
                 "note": f"Refined date precision from {orig['iso']} to {best_ext['iso']} ({best_url}).",
+                "source_url": best_url,
+            }
+        if orig["precision"] == "day" and best_ext["precision"] == "month" and orig["month"] != best_ext["month"]:
+            return {
+                "status": "MATERIAL_CONTRADICTION",
+                "resolved_date": orig["iso"],
+                "contradiction": True,
+                "note": f"Material same-year month contradiction: catalogue={orig['iso']} vs retrieved={best_ext['iso']} ({best_url}).",
                 "source_url": best_url,
             }
         if orig["precision"] == "day" and best_ext["precision"] == "day":
@@ -424,10 +450,10 @@ def reconcile_casualties(
             "source_url": ext_url,
         }
 
-    # Multi-source consensus correction when >= 2 distinct retrieved URLs agree on a casualty count within 10%
-    distinct_urls = list(dict.fromkeys(u for _, u in ext_counts))
-    if len(distinct_urls) >= 2:
-        # Check if multiple URLs agree closely with each other on an external casualty count
+    # Multi-source consensus correction ONLY when >= 2 independent publisher families agree on a casualty count within 15%
+    distinct_families = {publisher_family(u) for _, u in ext_counts}
+    if len(distinct_families) >= 2:
+        # Check if multiple publisher families agree closely with each other on an external casualty count
         url_best: dict[str, int] = {}
         for val, u in ext_counts:
             url_best.setdefault(u, val)
@@ -435,7 +461,7 @@ def reconcile_casualties(
         if vals:
             median_val = sorted(vals)[len(vals) // 2]
             agreeing = [u for u, v in url_best.items() if abs(v - median_val) <= max(15, int(max(v, median_val, 1) * 0.15))]
-            if len(agreeing) >= 2:
+            if len({publisher_family(u) for u in agreeing}) >= 2:
                 return {
                     "status": "CORROBORATED_CORRECTION",
                     "resolved_deaths": median_val,
@@ -539,6 +565,23 @@ def verify_historical_facts(
             ext_deaths.append((sf["deaths"], s.url))
         for c_text in extract_all_casualties_from_passage(s.passage):
             ext_deaths.append((c_text, s.url))
+
+    # Guard against partial confirmed-bodies undercounts (e.g. "3 confirmed dead and 164 missing" or "39 crew missing")
+    combined_passages = " ".join(passages)
+    missing_counts = [
+        int(m.group(1).replace(",", ""))
+        for m in re.finditer(
+            r"\b(\d{1,3}(?:,\d{3})+|\d{1,5})\s+(?:people|passengers|crew(?:\s+members)?|sailors|men|persons|souls|others)?\s*(?:remain\s+)?(?:missing|presumed dead|unaccounted for)\b",
+            combined_passages,
+            flags=re.I,
+        )
+    ]
+    if missing_counts and parse_casualty_count(record.get("deaths")) is None and ext_deaths:
+        max_missing = max(missing_counts)
+        top_val = max(v for v, _ in ext_deaths)
+        # If a passage reports a much larger missing/presumed-dead toll than confirmed bodies recovered, do NOT write the partial subset!
+        if max_missing > top_val:
+            ext_deaths = []
 
     date_rec = reconcile_dates(record.get("date"), ext_dates)
     casualty_rec = reconcile_casualties(record.get("deaths"), ext_deaths)

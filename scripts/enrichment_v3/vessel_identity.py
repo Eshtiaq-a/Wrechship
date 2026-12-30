@@ -16,6 +16,25 @@ import unicodedata
 from typing import Any, Optional
 
 from .contracts import RetrievedSource
+from .geo_intelligence import haversine_km, is_valid_coord
+
+# Wikidata P31 instance_of Q-IDs that are NEVER an individual shipwreck/vessel
+DISQUALIFIED_WIKIDATA_P31 = frozenset({
+    "Q5",          # human
+    "Q39594",      # bay
+    "Q23442",      # island
+    "Q37901",      # strait
+    "Q7366",       # song
+    "Q105543609",  # musical work / composition
+    "Q134556",     # single (music)
+    "Q559026",     # ship class
+    "Q4167410",    # Wikimedia disambiguation page
+    "Q22808320",   # Wikimedia human name / set-index disambiguation
+    "Q11424",      # film
+    "Q482994",     # album
+    "Q7725634",    # literary work
+    "Q101352",     # family name
+})
 
 VESSEL_PREFIXES = (
     "rms", "ss", "hms", "mv", "ms", "uss", "ijn", "sms", "hmhs", "hmas",
@@ -36,7 +55,8 @@ MARITIME_KEYWORDS = (
 NON_MARITIME_DISQUALIFIERS = (
     "film)", "(film)", "soundtrack", "album)", "television series", "video game",
     "novel)", "band)", "football club", "municipality", "politician", "actor",
-    "playwright", "disambiguation",
+    "playwright", "disambiguation", "-class ", "class battleship", "class cruiser",
+    "class destroyer", "class submarine", "salvaged artifacts",
 )
 
 GENERIC_NAME_STOPWORDS = frozenset({
@@ -150,20 +170,41 @@ def assess_source_identity(
 
     reasons: list[str] = []
 
-    # 1. Disqualify obvious non-maritime homonyms, biographies/humans, and generic "List of ..." index pages
+    # 1. Disqualify obvious non-maritime homonyms, geographic features, songs, set-index/disambig pages, ship classes, and biographies
     title_low = source.title.lower().strip()
-    if title_low.startswith("list of "):
-        return {"match_score": 0.15, "status": "MISMATCH", "reasons": ["generic_list_page"]}
+    if title_low.startswith("list of ") or title_low.startswith("the wreck of the "):
+        return {"match_score": 0.10, "status": "MISMATCH", "reasons": ["generic_list_or_song_page"]}
+    if re.search(r"\b(?:bay|island|strait|peninsula|sound|cape|harbour|harbor)\b$", title_low):
+        return {"match_score": 0.05, "status": "MISMATCH", "reasons": ["geographic_feature_page"]}
     for disq in NON_MARITIME_DISQUALIFIERS:
         if disq in title_low or (disq == "disambiguation" and "may refer to:" in passage_low):
             return {"match_score": 0.05, "status": "MISMATCH", "reasons": [f"non_maritime_page:{disq}"]}
 
-    # Disqualify human biographies (e.g., 16th-century Admiral Andrea Doria, passenger Linda Morgan)
-    lead_220 = passage_low[:220]
-    if re.search(r"\b(?:was an? (?:italian|american|british|french|german|spanish|genoese)\s+(?:admiral|statesman|condottiero|passenger|survivor|politician|officer|captain)|survivor of the sinking|born\b[^.]{0,60}\bdied\b)\b", lead_220):
+    # Disqualify Wikipedia ship set-index disambiguation pages ("Three ships of the United States Navy have been named...")
+    lead_260 = passage_low[:260]
+    if re.search(r"\b(?:ships?\s+(?:of\s+the\s+[^.]{0,40}\s+)?have been named|following ships|may refer to:|is a song\b|folk song|ballad by|is a bay of|ship class)\b", lead_260):
+        return {"match_score": 0.06, "status": "MISMATCH", "reasons": ["set_index_or_non_vessel_lead"]}
+
+    # Disqualify human biographies & disqualified Wikidata P31 classes
+    if re.search(r"\b(?:was an? (?:italian|american|british|french|german|spanish|genoese)\s+(?:admiral|statesman|condottiero|passenger|survivor|politician|officer|captain)|survivor of the sinking|born\b[^.]{0,60}\bdied\b)\b", lead_260):
         return {"match_score": 0.08, "status": "MISMATCH", "reasons": ["human_biography_page"]}
-    if source.structured_facts.get("instance_of") == "Q5":
-        return {"match_score": 0.05, "status": "MISMATCH", "reasons": ["wikidata_human_entity"]}
+    p31_all = source.structured_facts.get("instance_of_all") or (
+        [source.structured_facts["instance_of"]] if source.structured_facts.get("instance_of") else []
+    )
+    if any(q in DISQUALIFIED_WIKIDATA_P31 for q in p31_all):
+        return {"match_score": 0.05, "status": "MISMATCH", "reasons": [f"disqualified_wikidata_p31:{p31_all}"]}
+
+    # Geo-consistency guard: reject sources > 1,000 km away from valid catalogue coordinates (eliminates Terra Nova Bay 10,388km, HMS Hood 1941 2,259km, Admiral Nakhimov battlecruiser 2,224km)
+    rec_lat, rec_lon = record.get("lat"), record.get("lon")
+    src_lat, src_lon = source.structured_facts.get("lat"), source.structured_facts.get("lon")
+    if is_valid_coord(rec_lat, rec_lon) and is_valid_coord(src_lat, src_lon):
+        if haversine_km(float(rec_lat), float(rec_lon), float(src_lat), float(src_lon)) > 1000.0:
+            return {"match_score": 0.12, "status": "MISMATCH", "reasons": ["extreme_geo_offset_gt_1000km"]}
+
+    # Reject obvious vessel-type clash (e.g. passenger ferry record matched to a nuclear battlecruiser)
+    rec_cls = str(record.get("cls") or "").lower()
+    if rec_cls == "ferry" and re.search(r"\b(?:nuclear[- ]powered|kirov-class|guided[- ]missile|battlecruiser|aircraft carrier)\b", f"{title_low} {lead_260}"):
+        return {"match_score": 0.10, "status": "MISMATCH", "reasons": ["ferry_vs_modern_warship_clash"]}
 
     # 2. Maritime domain verification
     maritime_hits = sum(1 for kw in MARITIME_KEYWORDS if kw in combined)
@@ -218,10 +259,19 @@ def assess_source_identity(
         score += 0.40
         reasons.append("title_tokens_match")
 
-    # 4. Incident year compatibility (distinguishes different vessels with same name or different incidents!)
+    # 4. Incident year compatibility (prefer sinking/incident-context years to block wrong-era homonyms like CV-16, R09, 1903 Athenia)
     rec_date_str = str(record.get("date") or "")
     rec_years = extract_years_from_text(rec_date_str)
     rec_has_exact_date = bool(re.search(r"\b\d{4}-\d{2}-\d{2}\b", rec_date_str))
+    # Check if source explicitly states the ship is still in service / a museum ship / scrapped in a much later era
+    if rec_years:
+        target_y = rec_years[0]
+        m_title_yr = re.search(r"\((\d{4})\)", source.title)
+        if m_title_yr and abs(int(m_title_yr.group(1)) - target_y) > 35:
+            return {"match_score": 0.14, "status": "MISMATCH", "reasons": [f"title_era_mismatch:{m_title_yr.group(1)}_vs_{target_y}"]}
+        if re.search(r"\b(?:museum ship|still in service|currently in service|active service|commissioned in (?:19[5-9]\d|20\d\d))\b", lead_260) and target_y < 1950:
+            return {"match_score": 0.14, "status": "MISMATCH", "reasons": ["modern_or_museum_ship_for_historical_wreck"]}
+
     src_years = extract_years_from_text(
         f"{source.passage} {source.structured_facts.get('sinking_date', '')} {source.structured_facts.get('point_in_time', '')} {source.structured_facts.get('date', '')}"
     )

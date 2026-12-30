@@ -17,18 +17,7 @@ from __future__ import annotations
 import re
 from typing import Any
 
-from .contracts import RetrievedSource, canonicalize_source_url
-
-
-def _publisher_family(url: str) -> str:
-    """Map a source URL to its independent publisher family (collapsing Wikimedia sites into one)."""
-    m = re.match(r"https?://([^/]+)", str(url or "").lower())
-    if not m:
-        return "unknown"
-    host = m.group(1).removeprefix("www.")
-    if host.endswith("wikipedia.org") or host.endswith("wikidata.org") or host.endswith("wikimedia.org"):
-        return "wikimedia"
-    return host
+from .contracts import RetrievedSource, canonicalize_source_url, publisher_family
 
 
 def _check_claim_grounding(field_name: str, proposed_val: Any, src_obj: RetrievedSource) -> bool:
@@ -123,13 +112,20 @@ def audit_evidence_independently(
                 "message": f"Proposed value for '{field_name}' is not grounded in retrieved passage from '{src_url}'.",
             })
 
-    # 2. Check coordinate fabrication
+    # 2. Check coordinate fabrication & extreme geo-entity mismatch (>1000 km)
     if geo_result.get("fabrication_detected"):
         findings.append({
             "code": "FABRICATED_COORDINATE",
             "severity": "critical",
             "field": "coordinates",
             "message": "Fabricated or impossible coordinates were proposed and rejected by A4.",
+        })
+    if geo_result.get("geo_mismatch_detected"):
+        findings.append({
+            "code": "GEO_ENTITY_MISMATCH",
+            "severity": "critical",
+            "field": "coordinates",
+            "message": f"Extreme coordinate offset ({geo_result.get('offset_km')} km) indicates wrong-entity/wrong-incident match.",
         })
 
     # 3. Classify independent credible Tier 1-3 sources vs Tier 4 / circular mirrors
@@ -152,7 +148,7 @@ def audit_evidence_independently(
             continue
         if s.source_tier <= 3:
             independent_credible.append(s)
-            seen_domains.add(_publisher_family(s.url))
+            seen_domains.add(publisher_family(s.url))
         else:
             tier4_only_sources.append(s)
 

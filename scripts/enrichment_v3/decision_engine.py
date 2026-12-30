@@ -90,15 +90,19 @@ def evaluate_autonomous_decision(
             what_prevented_pass="Unresolved material contradiction in core historical facts (A5).",
         )
 
-    # 3. Identity mismatch or unresolvable ambiguity
-    elif id_status in ("MISMATCH", "AMBIGUOUS"):
+    # 3. Identity mismatch, unresolvable ambiguity, or extreme geo-entity mismatch (>1000 km)
+    elif id_status in ("MISMATCH", "AMBIGUOUS") or geo_result.get("geo_mismatch_detected"):
         failure_diag = FailureDiagnostics(
             failure_category="IDENTITY",
             what_was_missing=["unambiguous_vessel_identity"],
             what_was_searched=queries,
             sources_consulted=consulted_urls,
-            why_insufficient=f"Retrieved sources yielded identity_status='{id_status}' (best_match_score={identity.get('best_match_score')}).",
-            what_prevented_pass="Vessel or incident identity could not be reliably distinguished from other vessels/incidents (A3).",
+            why_insufficient=(
+                f"Extreme coordinate mismatch ({geo_result.get('offset_km')} km) indicates wrong-entity match."
+                if geo_result.get("geo_mismatch_detected")
+                else f"Retrieved sources yielded identity_status='{id_status}' (best_match_score={identity.get('best_match_score')})."
+            ),
+            what_prevented_pass="Vessel or incident identity could not be reliably distinguished from other vessels/incidents (A3/A4).",
         )
 
     # 4. Tier-4-only evidence (forums/blogs cannot establish critical claims)

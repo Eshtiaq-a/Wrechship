@@ -258,12 +258,11 @@ class MaritimeResearchAgent:
                 if qid:
                     wd = self.retriever.fetch_wikidata_entity(qid)
                     sources.append(wd)
-            # 2. Free web search for 2-3 non-Wikimedia Tier 1-3 references (Britannica, NOAA, archives, etc.)
-            for web_url in self.retriever.search_web_free(q, limit=3):
-                if web_url.lower() in seen_urls:
-                    continue
-                seen_urls.add(web_url.lower())
-                sources.append(self.retriever.fetch_direct_url(web_url))
+            # 2. Tier 2 $0 academic corroboration via OpenAlex JSON API
+            for oa_src in self.retriever.search_openalex_maritime(base, year, limit=2):
+                if oa_src.url.lower() not in seen_urls:
+                    seen_urls.add(oa_src.url.lower())
+                    sources.append(oa_src)
 
             sources = self.retriever.deduplicate_and_detect_circular(sources)
             identity = resolve_vessel_identity(record, sources)
@@ -290,29 +289,62 @@ class MaritimeResearchAgent:
         }
 
 
+def _split_sentences_safe(text: str) -> list[str]:
+    """Abbreviation-safe sentence splitter (does not break on St., Mt., U.S., SS., HMS., Dr.)."""
+    clean = re.sub(r"[\xa0\r\n\t]+", " ", str(text or ""))
+    clean = re.sub(r"\s+", " ", clean).strip()
+    # Protect common abbreviations before splitting
+    protected = re.sub(r"\b(St|Mt|Dr|Mr|Mrs|Ms|Gen|Adm|Capt|Lt|Cmdr|Jr|Sr|No|Vol|U\.S|H\.M\.S|R\.M\.S|U\.S\.S|S\.S)\.", r"\1<DOT>", clean)
+    parts = re.split(r"(?<=[.!?])\s+(?=[A-Z0-9\"'])", protected)
+    return [p.replace("<DOT>", ".").strip() for p in parts if p.strip()]
+
+
+_INCIDENT_PROSE_RE = re.compile(
+    r"\b(sank|sunk|sinking|torpedoed|capsized|foundered|grounded|ran aground|collided|collision|wreck|shipwreck|disaster|bombed|mined|scuttled|caught fire|explosion|lost|perished|killed|died|missing)\b",
+    re.I,
+)
+
+
 def build_grounded_description(
     record: dict[str, Any],
     matched_sources: list[RetrievedSource],
 ) -> tuple[str, Optional[str]]:
-    """Produce a grounded description from retrieved Tier 1-3 passages (zero invention)."""
+    """Produce a grounded incident-preserving description from retrieved Tier 1-3 passages (zero invention)."""
     orig_desc = str(record.get("desc") or "").strip()
     best_src = None
     for s in sorted(matched_sources, key=lambda x: (x.source_tier, -len(x.passage))):
-        # Exclude synthetic pipe-delimited Wikidata stub summaries from prose description replacement
+        # Exclude synthetic pipe-delimited Wikidata stub summaries & set-index/disambiguation leads
         if s.source_type == "wikidata":
             continue
-        if s.ok and s.source_tier <= 3 and not s.is_circular_mirror and len(s.passage) >= 80:
-            best_src = s
-            break
+        if not (s.ok and s.source_tier <= 3 and not s.is_circular_mirror and len(s.passage) >= 80):
+            continue
+        if re.search(r"\b(?:ships?\s+(?:of\s+the\s+[^.]{0,40}\s+)?have been named|following ships|may refer to:)\b", s.passage[:260], re.I):
+            continue
+        best_src = s
+        break
 
     if not best_src:
         return orig_desc, None
 
-    # Use first 2 clean sentences from retrieved passage if original description is shorter/sparser
-    sentences = re.split(r"(?<=[.!?])\s+", best_src.passage.strip())
-    concise = " ".join(sentences[:2]).strip()
+    sentences = _split_sentences_safe(best_src.passage)
+    if not sentences:
+        return orig_desc, None
+
+    # Always include the lead sentence + first incident/sinking sentence if not already in sentences[:2]
+    chosen = sentences[:2]
+    if not _INCIDENT_PROSE_RE.search(" ".join(chosen)):
+        inc_sent = next((s for s in sentences[2:8] if _INCIDENT_PROSE_RE.search(s)), None)
+        if inc_sent:
+            chosen = [sentences[0], inc_sent]
+        else:
+            # Never overwrite an existing incident description with pure ship-construction trivia!
+            if orig_desc:
+                return orig_desc, None
+
+    concise = " ".join(chosen).strip()
     if len(concise) > 420:
-        concise = concise[:417].rsplit(" ", 1)[0] + "..."
+        # Trim cleanly at last sentence or word boundary without breaking mid-abbreviation
+        concise = concise[:417].rsplit(" ", 1)[0].rstrip(",;:") + "..."
 
     if len(orig_desc) < 80 and len(concise) >= 60:
         return concise, best_src.url
