@@ -356,6 +356,13 @@ self.addEventListener('fetch', e => {
     stdio: 'inherit',
   });
 
+  // Generate compact Wreck Graph dataset into dist/data/wreck-graph.json
+  console.log('Generating wreck graph dataset...');
+  execFileSync('node', [path.join(ROOT, 'scripts', 'generate_wreck_graph.mjs')], {
+    cwd: ROOT,
+    stdio: 'inherit',
+  });
+
   console.log('Build complete!');
   console.log(`Output: ${OUT_DIR}`);
 }
