@@ -1,0 +1,281 @@
+#!/usr/bin/env python3
+"""
+A3 (Vessel Identity Agent) — Alias Resolution, Homonym & Incident Disambiguation.
+
+Responsibilities:
+  - Generate historical vessel name aliases and naval/merchant prefixes.
+  - Score identity relevance of every retrieved source against the target incident.
+  - Distinguish ships with similar names, media/film pages (e.g. Titanic 1997 film),
+    and different incidents involving the same vessel.
+"""
+
+from __future__ import annotations
+
+import re
+import unicodedata
+from typing import Any, Optional
+
+from .contracts import RetrievedSource
+
+VESSEL_PREFIXES = (
+    "rms", "ss", "hms", "mv", "ms", "uss", "ijn", "sms", "hmhs", "hmas",
+    "hmcs", "hmnzs", "rfa", "usns", "uscgc", "sv", "fv", "mt", "rv", "tv",
+    "ps", "ts", "tts", "tss", "m/v", "s/s", "m/s", "h.m.s.", "r.m.s.", "u.s.s.",
+)
+
+MARITIME_KEYWORDS = (
+    "ship", "vessel", "shipwreck", "wreck", "sank", "sunk", "sinking", "sunk by",
+    "torpedoed", "foundered", "capsized", "capsizing", "grounded", "ran aground", "collision",
+    "maritime", "ocean liner", "steamship", "ferry", "submarine", "destroyer",
+    "battleship", "cruiser", "freighter", "tanker", "schooner", "brig", "frigate",
+    "corvette", "trawler", "passenger", "cargo", "naval", "nautical", "voyage",
+    "iceberg", "mine", "u-boat", "convoy", "lifeboat", "crew", "passengers",
+)
+
+NON_MARITIME_DISQUALIFIERS = (
+    "film)", "(film)", "soundtrack", "album)", "television series", "video game",
+    "novel)", "band)", "football club", "municipality", "politician", "actor",
+    "playwright", "disambiguation",
+)
+
+GENERIC_NAME_STOPWORDS = frozenset({
+    "shipwreck", "wreck", "possibly", "the", "of", "in", "at", "off", "near",
+    "unnamed", "unknown", "unidentified", "vessel", "ship", "boat", "and", "or",
+    "for", "from", "with", "canmore", "site", "remains",
+})
+
+
+def normalize_text(raw: str) -> str:
+    s = unicodedata.normalize("NFKD", str(raw or ""))
+    s = "".join(ch for ch in s if not unicodedata.combining(ch))
+    return re.sub(r"[^a-z0-9\s-]", " ", s.lower()).strip()
+
+
+def strip_vessel_prefix(name: str) -> str:
+    # Collapse dotted/slashed naval prefixes like "H.M.S.", "R.M.S.", "M/V" before tokenizing
+    collapsed = re.sub(
+        r"^\s*(?:h\.m\.s\.|r\.m\.s\.|u\.s\.s\.|s\.s\.|m\.v\.|m\.s\.|m/v|s/s|m/s)\s+",
+        "",
+        str(name or "").strip(),
+        flags=re.I,
+    )
+    tokens = normalize_text(collapsed).split()
+    plain_prefixes = {p.replace(".", "").replace("/", "") for p in VESSEL_PREFIXES}
+    while tokens and tokens[0] in plain_prefixes:
+        tokens.pop(0)
+    return " ".join(tokens)
+
+
+def generate_vessel_aliases(name: str, cls: str = "") -> list[str]:
+    """Generate prioritized search aliases for a vessel name."""
+    raw = str(name or "").strip()
+    if not raw:
+        return []
+    aliases: list[str] = []
+    seen: set[str] = set()
+
+    def _add(val: str) -> None:
+        v = re.sub(r"\s+", " ", val).strip()
+        key = v.lower()
+        if v and key not in seen:
+            seen.add(key)
+            aliases.append(v)
+
+    _add(raw)
+    # Strip trailing parenthetical qualifiers like "(ship)" or "(1912)"
+    no_paren = re.sub(r"\s*\([^)]*\)\s*", " ", raw).strip()
+    _add(no_paren)
+
+    # Handle "Possibly ..." / "shipwreck possibly the X"
+    m_poss = re.search(r"possibly\s+(?:the\s+)?(.+)$", no_paren, re.I)
+    if m_poss:
+        _add(m_poss.group(1))
+
+    # Handle "Name - SS" or "Name, SS" inverted catalogue names
+    m_inv = re.match(r"^(.+?)[,\s-]+(ss|mv|ms|hms|rms|uss|sms|fv|sv)$", no_paren, re.I)
+    if m_inv:
+        _add(f"{m_inv.group(2).upper()} {m_inv.group(1).strip()}")
+        _add(m_inv.group(1).strip())
+
+    # Base name without prefix
+    base = strip_vessel_prefix(no_paren)
+    if base and base != no_paren.lower():
+        _add(base)
+
+    # Diacritics-folded variant
+    ascii_raw = unicodedata.normalize("NFKD", no_paren).encode("ascii", "ignore").decode("ascii").strip()
+    _add(ascii_raw)
+
+    # Context-appropriate prefix variants if unprefixed
+    if base and base == normalize_text(no_paren):
+        c = str(cls or "").lower()
+        if c == "ferry":
+            _add(f"MV {no_paren}")
+            _add(f"SS {no_paren}")
+            _add(f"RMS {no_paren}")
+        elif c == "military":
+            _add(f"HMS {no_paren}")
+            _add(f"USS {no_paren}")
+        elif c == "cargo":
+            _add(f"SS {no_paren}")
+            _add(f"MV {no_paren}")
+        elif c == "submarine":
+            _add(f"USS {no_paren}")
+            _add(f"HMS {no_paren}")
+
+    return aliases[:6]
+
+
+def extract_years_from_text(text: str) -> list[int]:
+    return [int(y) for y in re.findall(r"\b(1[5-9]\d{2}|20[0-2]\d)\b", str(text or ""))]
+
+
+def assess_source_identity(
+    record: dict[str, Any],
+    source: RetrievedSource,
+) -> dict[str, Any]:
+    """Score whether a single retrieved source refers to the exact target vessel & incident."""
+    if not source.ok or not source.passage:
+        return {"match_score": 0.0, "status": "UNRESOLVED", "reasons": ["no_retrieved_passage"]}
+
+    name = str(record.get("name") or "").strip()
+    base_name = strip_vessel_prefix(name)
+    base_tokens = [t for t in base_name.split() if len(t) >= 2]
+    title_norm = normalize_text(source.title)
+    passage_low = source.passage.lower()
+    combined = f"{title_norm} {passage_low}"
+
+    reasons: list[str] = []
+
+    # 1. Disqualify obvious non-maritime homonyms, biographies/humans, and generic "List of ..." index pages
+    title_low = source.title.lower().strip()
+    if title_low.startswith("list of "):
+        return {"match_score": 0.15, "status": "MISMATCH", "reasons": ["generic_list_page"]}
+    for disq in NON_MARITIME_DISQUALIFIERS:
+        if disq in title_low or (disq == "disambiguation" and "may refer to:" in passage_low):
+            return {"match_score": 0.05, "status": "MISMATCH", "reasons": [f"non_maritime_page:{disq}"]}
+
+    # Disqualify human biographies (e.g., 16th-century Admiral Andrea Doria, passenger Linda Morgan)
+    lead_220 = passage_low[:220]
+    if re.search(r"\b(?:was an? (?:italian|american|british|french|german|spanish|genoese)\s+(?:admiral|statesman|condottiero|passenger|survivor|politician|officer|captain)|survivor of the sinking|born\b[^.]{0,60}\bdied\b)\b", lead_220):
+        return {"match_score": 0.08, "status": "MISMATCH", "reasons": ["human_biography_page"]}
+    if source.structured_facts.get("instance_of") == "Q5":
+        return {"match_score": 0.05, "status": "MISMATCH", "reasons": ["wikidata_human_entity"]}
+
+    # 2. Maritime domain verification
+    maritime_hits = sum(1 for kw in MARITIME_KEYWORDS if kw in combined)
+    if maritime_hits == 0:
+        return {"match_score": 0.10, "status": "MISMATCH", "reasons": ["no_maritime_context"]}
+
+    score = 0.25  # maritime context baseline
+
+    # 3. Vessel name / alias match — require distinctive vessel tokens in title (prevents sister-ship contamination like Doña Marilyn -> Doña Paz)
+    title_base = strip_vessel_prefix(source.title)
+    title_tokens = [t for t in title_base.split() if len(t) >= 2 and t not in GENERIC_NAME_STOPWORDS]
+    distinctive_tokens = [t for t in base_tokens if t not in GENERIC_NAME_STOPWORDS]
+    match_tokens = distinctive_tokens if distinctive_tokens else base_tokens
+
+    # Reject a differently named vessel (e.g. title "dona marilyn" vs target "dona paz")
+    if match_tokens and title_tokens:
+        title_missing = [t for t in match_tokens if t not in title_tokens and t not in title_norm]
+        if title_missing:
+            return {"match_score": 0.18, "status": "MISMATCH", "reasons": [f"different_vessel_title:missing={title_missing}"]}
+
+    if base_name and (base_name == title_base or base_name in title_norm):
+        score += 0.42
+        reasons.append("title_name_match")
+    elif match_tokens:
+        title_hit_ratio = sum(1 for t in match_tokens if re.search(rf"\b{re.escape(t)}\b", title_norm)) / len(match_tokens)
+        if title_hit_ratio >= 0.85:
+            score += 0.40
+            reasons.append("title_tokens_match")
+        else:
+            return {"match_score": 0.15, "status": "MISMATCH", "reasons": ["vessel_name_absent_from_title"]}
+
+    # 4. Incident year compatibility (distinguishes different vessels with same name or different incidents!)
+    rec_date_str = str(record.get("date") or "")
+    rec_years = extract_years_from_text(rec_date_str)
+    rec_has_exact_date = bool(re.search(r"\b\d{4}-\d{2}-\d{2}\b", rec_date_str))
+    src_years = extract_years_from_text(
+        f"{source.passage} {source.structured_facts.get('sinking_date', '')} {source.structured_facts.get('point_in_time', '')} {source.structured_facts.get('date', '')}"
+    )
+    if rec_years and src_years:
+        target_y = rec_years[0]
+        min_diff = min(abs(target_y - sy) for sy in src_years)
+        if min_diff == 0:
+            score += 0.28
+            reasons.append(f"exact_year_match:{target_y}")
+        elif min_diff <= 1 and not rec_has_exact_date:
+            score += 0.18
+            reasons.append(f"adjacent_year_match:{target_y}")
+        elif min_diff <= 1:
+            # Exact-date record with a different year is weak (only plausible across Dec 31 / Jan 1)
+            if "-12-31" in rec_date_str or "-01-01" in rec_date_str:
+                score += 0.12
+                reasons.append(f"year_boundary_match:{target_y}")
+            else:
+                score -= 0.20
+                reasons.append(f"exact_date_year_diff:record={target_y},source={src_years[:3]}")
+        elif min_diff <= 3:
+            score += 0.05
+            reasons.append(f"near_year_variance:{min_diff}y")
+        else:
+            # Strong signal of a different ship with the same name!
+            score -= 0.38
+            reasons.append(f"year_mismatch:record={target_y},source={src_years[:3]}")
+    elif maritime_hits >= 3:
+        score += 0.10
+        reasons.append("strong_maritime_context")
+
+    score = max(0.0, min(1.0, round(score, 3)))
+    if score >= 0.72:
+        status = "VERIFIED"
+    elif score >= 0.50:
+        status = "PROBABLE"
+    elif score >= 0.32:
+        status = "AMBIGUOUS"
+    else:
+        status = "MISMATCH"
+
+    return {"match_score": score, "status": status, "reasons": reasons}
+
+
+def resolve_vessel_identity(
+    record: dict[str, Any],
+    sources: list[RetrievedSource],
+) -> dict[str, Any]:
+    """Aggregate identity assessments across all retrieved sources for a record."""
+    per_source: list[dict[str, Any]] = []
+    verified_sources: list[RetrievedSource] = []
+    probable_sources: list[RetrievedSource] = []
+
+    for s in sources:
+        res = assess_source_identity(record, s)
+        per_source.append({"url": s.url, "title": s.title, **res})
+        if res["status"] == "VERIFIED":
+            verified_sources.append(s)
+        elif res["status"] == "PROBABLE":
+            probable_sources.append(s)
+
+    if verified_sources:
+        overall = "VERIFIED"
+        best_score = max(p["match_score"] for p in per_source)
+    elif probable_sources:
+        overall = "PROBABLE"
+        best_score = max(p["match_score"] for p in per_source)
+    elif any(p["status"] == "AMBIGUOUS" for p in per_source):
+        overall = "AMBIGUOUS"
+        best_score = max(p["match_score"] for p in per_source)
+    elif any(p["status"] == "MISMATCH" for p in per_source):
+        overall = "MISMATCH"
+        best_score = max((p["match_score"] for p in per_source), default=0.0)
+    else:
+        overall = "UNRESOLVED"
+        best_score = 0.0
+
+    return {
+        "identity_status": overall,
+        "best_match_score": round(best_score, 3),
+        "matched_sources": verified_sources + probable_sources,
+        "per_source": per_source,
+    }
