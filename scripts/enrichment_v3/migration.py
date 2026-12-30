@@ -85,6 +85,7 @@ def plan_migration(
     skipped: list[dict[str, Any]] = []
     collisions: list[dict[str, Any]] = []
     seen_batch_slugs: set[str] = set()
+    seen_base_slugs: set[str] = set()
 
     for entry in passed:
         errs = validate_v3_record_contract(entry)
@@ -98,8 +99,19 @@ def plan_migration(
         seen_batch_slugs.add(slug)
 
         cat_idx = entry.get("catalogue_index")
-        if isinstance(cat_idx, int) and 0 <= cat_idx < len(catalogue) and slugify_name(catalogue[cat_idx].get("name", "")) == slugify_name(entry.get("before_values", {}).get("name", "") or catalogue[cat_idx].get("name", "")):
+        before_name = str((entry.get("before_values") or {}).get("name") or "").strip()
+        if (
+            isinstance(cat_idx, int)
+            and 0 <= cat_idx < len(catalogue)
+            and before_name
+            and slugify_name(catalogue[cat_idx].get("name", "")) == slugify_name(before_name)
+        ):
             idx = cat_idx
+            base_s = slugify_name(catalogue[idx].get("name", ""))
+            if base_s in seen_base_slugs:
+                collisions.append({"slug": slug, "reason": f"duplicate_vessel_base_slug_in_batch:{base_s}"})
+                continue
+            seen_base_slugs.add(base_s)
         else:
             indices = by_slug.get(slug, [])
             if len(indices) == 0:
@@ -109,6 +121,7 @@ def plan_migration(
                 collisions.append({"slug": slug, "reason": f"identity_collision_multiple_catalogue_rows:{indices}"})
                 continue
             idx = indices[0]
+            seen_base_slugs.add(slug)
         orig = catalogue[idx]
         after = entry.get("after_values") or {}
         prov = entry.get("field_provenance") or {}
@@ -192,7 +205,7 @@ def apply_migration(
     ts = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     backup_dir = Path(backup_dir)
     backup_dir.mkdir(parents=True, exist_ok=True)
-    backup_file = backup_dir / f"incidents.pre_migration.{ts}.js"
+    backup_file = (backup_dir / f"incidents.pre_migration.{ts}.js").resolve()
     backup_file.write_bytes(incidents_path.read_bytes())
 
     prefix, catalogue, suffix = parse_incidents_js(incidents_path)
@@ -229,13 +242,23 @@ def apply_migration(
     return manifest
 
 
-def rollback_migration(manifest_path: Path) -> dict[str, Any]:
-    """Restore data/incidents.js byte-for-byte from a rollback manifest."""
+def rollback_migration(manifest_path: Path, *, force: bool = False) -> dict[str, Any]:
+    """Restore data/incidents.js byte-for-byte from a rollback manifest (with clobber protection)."""
     manifest = json.loads(Path(manifest_path).read_text(encoding="utf-8"))
     backup_path = Path(manifest["backup_path"])
+    if not backup_path.is_absolute():
+        backup_path = (ROOT / backup_path).resolve()
     incidents_path = Path(manifest["incidents_path"])
     if not backup_path.exists():
         raise FileNotFoundError(f"Backup file missing: {backup_path}")
+    # Prevent silently clobbering newer batches applied after this manifest
+    if not force and manifest.get("sha256_after") and incidents_path.exists():
+        cur_sha = sha256_file(incidents_path)
+        if cur_sha != manifest["sha256_after"]:
+            raise RuntimeError(
+                f"Refusing rollback: current incidents.js SHA ({cur_sha[:12]}) != manifest sha256_after "
+                f"({manifest['sha256_after'][:12]}); a newer migration may have been applied. Pass force=True to override."
+            )
     backup_bytes = backup_path.read_bytes()
     actual_sha = hashlib.sha256(backup_bytes).hexdigest()
     if actual_sha != manifest["sha256_before"]:

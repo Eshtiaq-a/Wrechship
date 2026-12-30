@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import argparse
 import concurrent.futures
+from datetime import datetime, timezone
 import json
 import re
 import sys
@@ -295,7 +296,39 @@ class AutonomousEnrichmentPipeline:
             to_process.append(rec)
 
         def _worker(rec: dict[str, Any]) -> dict[str, Any]:
-            res = self.enrich_record(rec)
+            try:
+                res = self.enrich_record(rec)
+            except Exception as exc:
+                slug = rec.get("slug") or slugify_name(rec.get("name", ""))
+                res = {
+                    "schema_version": "enrichment-v3.0",
+                    "slug": slug,
+                    "catalogue_index": rec.get("catalogue_index"),
+                    "outcome": "FAIL",
+                    "research_status": "EXHAUSTED",
+                    "identity_status": "UNRESOLVED",
+                    "evidence_status": "UNSUPPORTED",
+                    "verification_status": "INSUFFICIENT_DATA",
+                    "decision_reason": f"FAIL (WORKER_ERROR): {type(exc).__name__}: {exc}",
+                    "sources_consulted": [],
+                    "unresolved_issues": [f"worker_exception:{type(exc).__name__}"],
+                    "research_attempts": 0,
+                    "final_confidence": 0.0,
+                    "before_values": dict(rec),
+                    "after_values": dict(rec),
+                    "field_provenance": {},
+                    "reconciliation_notes": [],
+                    "geo_assessment": {},
+                    "audit_findings": [],
+                    "failure_diagnostics": {
+                        "failure_category": "INCIDENT_EXISTENCE",
+                        "what_was_missing": ["worker_execution"],
+                        "what_was_searched": [],
+                        "sources_consulted": [],
+                        "why_insufficient": f"Unhandled worker exception: {type(exc).__name__}: {exc}",
+                        "what_prevented_pass": "Record processing raised an exception (isolated so batch continues).",
+                    },
+                }
             atomic_write_json(records_dir / f"{res['slug']}.json", res)
             checkpoint.record(res["slug"], res["outcome"], res["research_attempts"], res["final_confidence"])
             return res
@@ -325,6 +358,7 @@ class AutonomousEnrichmentPipeline:
 
         summary = {
             "schema_version": "enrichment-v3.0",
+            "run_at_utc": datetime.now(timezone.utc).isoformat(),
             "run_dir": str(run_dir),
             "counts": {
                 "total": len(ordered),
@@ -335,9 +369,12 @@ class AutonomousEnrichmentPipeline:
             "telemetry": telemetry.snapshot(),
         }
 
+        checkpoint.flush_snapshot()
         atomic_write_json(run_dir / "passed_records.json", passed)
         atomic_write_json(run_dir / "failed_records.json", failed)
         atomic_write_json(run_dir / "run_summary.json", summary)
+        with open(run_dir / "run_history.jsonl", "a", encoding="utf-8") as fh:
+            fh.write(json.dumps(summary, ensure_ascii=False) + "\n")
         return summary
 
 
@@ -345,6 +382,7 @@ def main(argv: Optional[list[str]] = None) -> int:
     parser = argparse.ArgumentParser(description="Wreckship Autonomous Enrichment Pipeline v3")
     parser.add_argument("--run-id", default="pilot-v3", help="Output run identifier under data/enrichments/v3/")
     parser.add_argument("--slugs", nargs="*", help="Specific wreck slugs to process")
+    parser.add_argument("--offset", type=int, default=0, help="Start catalogue index (0-based) when --slugs not provided")
     parser.add_argument("--limit", type=int, default=10, help="Max records when --slugs not provided")
     parser.add_argument("--workers", type=int, default=3, help="Concurrent worker threads (1-6)")
     parser.add_argument("--retry-failed", action="store_true", help="Re-process previously failed records")
@@ -363,7 +401,9 @@ def main(argv: Optional[list[str]] = None) -> int:
         wanted = {slugify_name(s) for s in args.slugs}
         selected = [r for r in catalogue if r["slug"] in wanted]
     else:
-        selected = catalogue[: max(1, args.limit)]
+        start = max(0, args.offset)
+        end = start + max(1, args.limit)
+        selected = catalogue[start:end]
 
     pipe = AutonomousEnrichmentPipeline(offline=args.offline, use_llm=args.use_llm)
     summary = pipe.run_batch(
