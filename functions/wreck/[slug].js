@@ -300,6 +300,29 @@ function generateRelatedHtml(related) {
   return html;
 }
 
+// Module-level cache for the 200 Notable Shipwrecks full historical dossiers ($0 static asset)
+let notableHistoriesCache = null;
+
+async function loadNotableHistory(slug, env, requestUrl) {
+  try {
+    if (!notableHistoriesCache) {
+      const histUrl = new URL('/data/shards/notable_histories.json', requestUrl);
+      const res = env && env.ASSETS
+        ? await env.ASSETS.fetch(new Request(histUrl))
+        : await fetch(histUrl);
+      if (res && res.ok) {
+        const data = await res.json();
+        notableHistoriesCache = (data && data.wrecks) || {};
+      } else {
+        notableHistoriesCache = {};
+      }
+    }
+    return notableHistoriesCache[slug] || null;
+  } catch {
+    return null;
+  }
+}
+
 async function resolveWreckImagePath(slug, env, requestUrl) {
   const candidate = `/assets/social/wrecks/${slug}.png`;
   try {
@@ -488,10 +511,16 @@ async function renderWreckPage(wreck, slug, requestUrl, env) {
   }[precision.toLowerCase()] || precision;
 
   // External links (verified sources only — no fabricated URLs)
+  const history = await loadNotableHistory(slug, env, requestUrl);
   const sources = findExternalLinks(wreck);
-  const primaryWebsite = getPrimaryWebsite(wreck);
+  // Ensure resolved Wikipedia article from notable dossier is included in verified sources if absent
+  if (history && history.wiki_url && isSafeHttpUrl(history.wiki_url) && !sources.some((s) => s.url === history.wiki_url)) {
+    sources.unshift({ url: history.wiki_url, title: `Wikipedia — ${history.wiki_title || name}`, domain: 'en.wikipedia.org' });
+  }
+  const primaryWebsite = getPrimaryWebsite(wreck) || (sources.length ? { ...sources[0], type: 'primary' } : null);
   const imagePath = await resolveWreckImagePath(slug, env, requestUrl);
-  const imageUrl = `${base}${imagePath}`;
+  const photo = history && history.image && isSafeHttpUrl(history.image.hero_url) ? history.image : null;
+  const imageUrl = photo ? photo.hero_url : `${base}${imagePath}`;
 
   const canonicalUrl = `${base}/wreck/${slug}/`;
   const parsedYear = parseYear(date);
@@ -621,17 +650,83 @@ async function renderWreckPage(wreck, slug, requestUrl, env) {
     </div>
   </section>`;
 
+  // Build full historical narrative HTML (for 200 Notable Wrecks + rich fallback for all others)
+  const hasFullStory = Boolean(history && ((history.lead && history.lead.length > 0) || (history.sections && history.sections.length > 0)));
+  const leadParagraphs = (history && Array.isArray(history.lead) && history.lead.length > 0)
+    ? history.lead
+    : [desc];
+  const storyChapters = (history && Array.isArray(history.sections)) ? history.sections : [];
+  const readMinutes = (history && history.read_minutes) ? Number(history.read_minutes) : 1;
+  const notableRank = (history && history.rank) ? Number(history.rank) : null;
+
+  const tocItemsHtml = storyChapters.length > 0
+    ? `<div class="ws-side-card ws-toc">
+        <div class="ws-side-card__k">Story Chapters</div>
+        <ol class="ws-toc__list">
+          <li><a href="#chapter-overview"><span class="ws-toc__num">00</span><span>Historical Overview</span></a></li>
+          ${storyChapters.map((sec, i) => `<li><a href="#chapter-${i + 1}"><span class="ws-toc__num">${String(i + 1).padStart(2, '0')}</span><span>${escHtml(sec.heading)}</span></a></li>`).join('\n          ')}
+        </ol>
+      </div>`
+    : '';
+
+  const chaptersHtml = storyChapters.map((sec, i) => `
+        <section class="ws-chapter" id="chapter-${i + 1}">
+          <div class="ws-chapter__head">
+            <span class="ws-chapter__num">${String(i + 1).padStart(2, '0')}</span>
+            <h3>${escHtml(sec.heading)}</h3>
+          </div>
+          ${(sec.paragraphs || []).map((p) => `<p>${escHtml(p)}</p>`).join('\n          ')}
+        </section>`).join('\n');
+
+  const wikiAttrHtml = (history && history.wiki_url && isSafeHttpUrl(history.wiki_url))
+    ? `<div class="ws-provenance">
+        <div>
+          <strong>Archival Narrative Provenance:</strong> Detailed historical account adapted from Wikipedia (<a href="${escAttr(history.wiki_url)}" target="_blank" rel="noopener noreferrer">${escHtml(history.wiki_title || name)} &nearr;</a>) under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>, cross-referenced with Wreckship's maritime coordinates and primary catalogue record.
+        </div>
+      </div>`
+    : '';
+
+  // Hero visual: Real Wikimedia archival photograph when available, else crisp custom nautical coordinates chart
+  const nauticalChartHtml = `
+      <div class="ws-chart-panel" style="--cat-c: var(--wreck-color);">
+        <div class="ws-chart-panel__grid" aria-hidden="true"></div>
+        <div class="ws-chart-panel__radar" aria-hidden="true">
+          <svg viewBox="0 0 160 160" width="132" height="132" fill="none" stroke="currentColor">
+            <circle cx="80" cy="80" r="68" stroke-opacity="0.22" stroke-width="1"/>
+            <circle cx="80" cy="80" r="46" stroke-opacity="0.32" stroke-width="1" stroke-dasharray="4 4"/>
+            <circle cx="80" cy="80" r="22" stroke-opacity="0.45" stroke-width="1.2"/>
+            <path d="M80 6v24M80 130v24M6 80h24M130 80h24" stroke-opacity="0.38" stroke-width="1.2"/>
+            <polygon points="80,26 89,80 80,90 71,80" fill="currentColor" fill-opacity="0.82"/>
+            <polygon points="80,134 89,80 80,70 71,80" fill="currentColor" fill-opacity="0.22"/>
+            <circle cx="80" cy="80" r="4" fill="#ffffff"/>
+          </svg>
+        </div>
+        <div class="ws-chart-panel__readout">
+          <span class="ws-chart-panel__tag">${escHtml(categoryLabel)} &middot; ${escHtml(String(year))}</span>
+          <span class="ws-chart-panel__coords">${latFmt}°${latDir}, ${lonFmt}°${lonDir}</span>
+          <span class="ws-chart-panel__sea">${escHtml(sea)}</span>
+        </div>
+        <a class="ws-chart-panel__cta" href="/globe/?wreck=${slug}">Inspect location on 3D globe &rarr;</a>
+      </div>`;
+
+  const heroMediaHtml = photo
+    ? `<figure class="ws-hero-photo">
+        <div class="ws-hero-photo__frame">
+          <img src="${escAttr(photo.hero_url)}" alt="${escAttr(name)} — historical archival photograph" loading="eager" fetchpriority="high" referrerpolicy="no-referrer" onerror="this.closest('.ws-hero-photo').outerHTML=document.getElementById('ws-chart-fallback').innerHTML;">
+          <div class="ws-hero-photo__vignette" aria-hidden="true"></div>
+          <span class="ws-hero-photo__badge">Archival Photograph</span>
+        </div>
+        <figcaption class="ws-hero-photo__cap">
+          <span class="ws-hero-photo__cap-text">${escHtml(photo.caption || `Archival photograph associated with ${name}.`)}</span>
+          <span class="ws-hero-photo__credit">Credit: ${escHtml(photo.artist || 'Wikimedia Commons')} &middot; <a href="${escAttr(photo.commons_url || 'https://commons.wikimedia.org/')}" target="_blank" rel="noopener noreferrer">${escHtml(photo.license || 'Wikimedia Commons')} &nearr;</a></span>
+        </figcaption>
+      </figure>
+      <template id="ws-chart-fallback">${nauticalChartHtml}</template>`
+    : nauticalChartHtml;
+
   const schemaJson = JSON.stringify(schema, null, 2).replace(/</g, '\\u003c');
 
   return `<!doctype html>
-<!-- Wreckship Wreck Detail — design-taste-frontend rebuild
-type: software (data view with export actions)
-deal: hero photo-led (wreck image/map + key facts), nav nav-mega, close close-word, footer footer-columns, rhythm dark-band, buttons solid, mark initial, grounds: photo on hero wrapper, deep on sources section, effect: none, moments: peek-list on sources/news
-palette: blue-black-cornflower (dark ocean bg #0a0d14, teal accent #5ab9fc — fits maritime data)
-type: funnel (Funnel Display / Funnel Sans + DM Mono)
-moments: peek-list (sources, news), cursor-spotlight (hero photo)
-page-kind: wreck-detail
--->
 <html lang="en" data-type="software" data-radius="sharp" data-ground="sky" data-buttons="solid" data-motion data-page-kind="wreck-detail">
 <head>
 <meta charset="utf-8">
@@ -644,16 +739,16 @@ page-kind: wreck-detail
 <meta property="og:url" content="${canonicalUrl}">
 <meta property="og:title" content="${escAttr(pageTitle)}">
 <meta property="og:description" content="${escAttr(description)}">
-<meta property="og:image" content="${imageUrl}">
+<meta property="og:image" content="${escAttr(imageUrl)}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="${escAttr(name)} shipwreck location and details">
+<meta property="og:image:alt" content="${escAttr(name)} shipwreck historical record">
 ${publishedMetaTag}<meta property="article:section" content="Maritime Disasters">
 <meta property="article:tag" content="${categoryLabel}">
 ${parsedYear ? `<meta property="article:tag" content="${parsedYear}">\n` : ''}<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${escAttr(pageTitle)}">
 <meta name="twitter:description" content="${escAttr(description)}">
-<meta name="twitter:image" content="${imageUrl}">
+<meta name="twitter:image" content="${escAttr(imageUrl)}">
 <meta name="twitter:image:alt" content="${escAttr(name)} shipwreck">
 
 <!-- Schema.org JSON-LD -->
@@ -664,9 +759,10 @@ ${schemaJson}
 <link rel="canonical" href="${canonicalUrl}">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="icon" href="/assets/icons/mark-initial.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0a0d14">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..700&family=Funnel+Sans:wght@400..600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..700&family=Funnel+Sans:wght@400..600&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/assets/system.css">
 <link rel="stylesheet" href="/assets/assets/ui/cards.css">
 <link rel="stylesheet" href="/assets/assets/motion/motion.css">
@@ -675,14 +771,13 @@ ${schemaJson}
 <link rel="stylesheet" href="/assets/assets/icons/icon.css">
 <link rel="stylesheet" href="/assets/assets/ui/window/fragment.css">
 <link rel="stylesheet" href="/assets/assets/ui/code/fragment.css">
-<link rel="stylesheet" href="/assets/assets/ui/search/fragment.css">
 <style>:root {
-  --p-bg: #0a0d14; --p-surface: #131824; --p-ink: #e9edf3; --p-muted: #8891a1;
-  --p-accent: #5ab9fc; --p-accent-ink: #0a0d14; --p-action: #5ab9fc; --p-action-ink: #0a0d14;
+  --p-bg: #070b14; --p-surface: #111827; --p-ink: #e9edf3; --p-muted: #8f9cb2;
+  --p-accent: #5ab9fc; --p-accent-ink: #07101f; --p-action: #5ab9fc; --p-action-ink: #07101f;
   --p-inv-bg: #e9edf3; --p-inv-surface: #d7dbe1; --p-inv-ink: #0a0d14; --p-inv-muted: #54575f;
   --p-inv-accent: #0a0d14; --p-inv-accent-ink: #e9edf3; --p-inv-action: #0a0d14; --p-inv-action-ink: #e9edf3;
-  --font-display: "Funnel Display", system-ui, sans-serif;
-  --font-text: "Funnel Sans", system-ui, sans-serif;
+  --font-display: "Funnel Display", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-text: "Funnel Sans", "Inter", system-ui, sans-serif;
   --font-mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   --display-weight: 400;
   --display-tracking: -0.03em;
@@ -691,29 +786,310 @@ ${schemaJson}
   --wreck-color: ${categoryColor};
   --wreck-color-rgb: ${categoryColorRgb};
 }
-#sources .panel { --p-h: 220px; }
-#news .panel { --p-h: 220px; }
-#related .panel { --p-h: 220px; }
-@media (max-width: 639px) {
-  #sources .panel { --p-h: 140px; }
-  #news .panel { --p-h: 140px; }
-  #related .panel { --p-h: 140px; }
-  .wreck-hero__lead { color: var(--p-ink) !important; }
+body { background: #070b14; color: var(--p-ink); overflow-x: hidden; }
+main > section, main > .section, footer.footer, footer.closing {
+  height: auto !important;
+  min-height: 0 !important;
 }
-.wreck-hero { position: relative; }
-.wreck-hero__media { position: relative; border-radius: var(--r-lg); overflow: hidden; }
-.wreck-hero__media img { width: 100%; height: 100%; object-fit: cover; }
-.wreck-hero__overlay { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 40%, var(--p-bg) 100%); pointer-events: none; }
-.wreck-hero__badge { position: absolute; top: 24px; left: 24px; z-index: 1; }
-.wreck-hero__coords { position: absolute; bottom: 24px; left: 24px; z-index: 1; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; font-size: 14px; color: var(--p-muted); }
-.wreck-hero__coords .coord-label { font-weight: 500; color: var(--p-ink); }
-.wreck-hero__coords .coord-value { font-family: var(--font-mono); }
-.source-link:hover { color: var(--wreck-color); }
-.news-card:hover { border-color: var(--wreck-color); }
-.related-wreck:hover { border-color: var(--wreck-color); }
-.wreck-website-link:hover { color: var(--wreck-color); }
-.wreck-own-link:hover { color: var(--wreck-color); }
-.export-btn:hover { border-color: var(--wreck-color); }
+main > section.section {
+  padding-top: clamp(44px, 5.5vw, 72px);
+  padding-bottom: clamp(44px, 5.5vw, 72px);
+}
+[data-placeholder] {
+  outline: none !important;
+  border: none !important;
+}
+
+/* Unified flagship Wreckship navbar matching homepage */
+header.nav {
+  background: linear-gradient(180deg, rgba(10, 18, 34, 0.94) 0%, rgba(11, 20, 38, 0.88) 100%);
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(90, 185, 252, 0.14);
+  font-family: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+}
+header.nav .nav__bar { min-height: 70px; gap: 24px; }
+header.nav .nav__logo {
+  display: inline-flex; align-items: center; gap: 11px; color: #ffffff;
+  font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  font-size: 18px; font-weight: 700; letter-spacing: -0.025em; text-decoration: none;
+}
+.nav__compass { width: 26px; height: 26px; flex: none; display: block; }
+header.nav .nav__links { margin-left: 18px; gap: 28px; }
+header.nav .nav__link {
+  font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  font-size: 14.5px; font-weight: 500; letter-spacing: -0.01em; color: #a7afc0;
+  transition: color 160ms ease;
+}
+header.nav .nav__link:hover, header.nav .nav__link:focus-visible { color: #ffffff; }
+header.nav .nav__actions .btn--primary {
+  height: 40px; padding: 0 22px; border-radius: 9999px;
+  background: linear-gradient(180deg, #3366ff 0%, #244cf0 100%);
+  border: 1px solid rgba(125, 165, 255, 0.35); color: #ffffff;
+  font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  font-size: 14px; font-weight: 600; display: inline-flex; align-items: center; gap: 8px;
+  box-shadow: 0 6px 20px rgba(36, 76, 240, 0.32);
+}
+header.nav .nav__actions .btn--primary:hover { filter: brightness(1.1); }
+.explore-globe-icon { width: 16px; height: 16px; flex-shrink: 0; }
+
+/* Editorial Wreck Hero */
+.ws-hero {
+  position: relative;
+  padding: clamp(32px, 4.5vw, 56px) 0 clamp(40px, 5vw, 64px);
+  background:
+    radial-gradient(ellipse 72% 62% at 18% 0%, rgba(var(--wreck-color-rgb), 0.16) 0%, transparent 65%),
+    radial-gradient(ellipse 60% 55% at 88% 12%, rgba(90, 185, 252, 0.14) 0%, transparent 68%),
+    linear-gradient(180deg, #0a1224 0%, #070b14 100%);
+  border-bottom: 1px solid rgba(90, 185, 252, 0.12);
+}
+.ws-hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.96fr);
+  gap: clamp(28px, 4vw, 52px);
+  align-items: center;
+}
+@media (max-width: 960px) {
+  .ws-hero__grid { grid-template-columns: 1fr; }
+}
+.ws-hero__badges {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 16px;
+}
+.ws-badge-cat {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-family: var(--font-mono); font-size: 11.5px; font-weight: 500;
+  color: var(--wreck-color);
+  background: rgba(var(--wreck-color-rgb), 0.14);
+  border: 1px solid rgba(var(--wreck-color-rgb), 0.36);
+  padding: 4px 11px; border-radius: 999px;
+}
+.ws-badge-meta {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-family: var(--font-mono); font-size: 11.5px; color: #b8c6db;
+  background: rgba(16, 26, 46, 0.8);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  padding: 4px 11px; border-radius: 999px;
+}
+.ws-badge-story {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-family: var(--font-mono); font-size: 11.5px; color: #2dd4bf;
+  background: rgba(45, 212, 191, 0.12);
+  border: 1px solid rgba(45, 212, 191, 0.30);
+  padding: 4px 11px; border-radius: 999px;
+}
+.ws-hero__title {
+  font-family: var(--font-display);
+  font-size: clamp(34px, 4.8vw, 56px);
+  line-height: 1.04; letter-spacing: -0.035em;
+  color: #ffffff; margin: 0 0 16px;
+}
+.ws-hero__lead {
+  font-size: 16.5px; line-height: 1.65; color: #c4d0e2; margin: 0 0 24px; max-width: 60ch;
+}
+.ws-telemetry {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 24px;
+}
+.ws-tel-item {
+  background: rgba(13, 21, 38, 0.82);
+  border: 1px solid rgba(125, 167, 201, 0.16);
+  border-radius: 12px; padding: 12px 14px;
+}
+.ws-tel-item__k {
+  display: block; font-family: var(--font-mono); font-size: 10px;
+  text-transform: uppercase; letter-spacing: 0.07em; color: #7c8da8; margin-bottom: 4px;
+}
+.ws-tel-item__v {
+  display: block; font-size: 14px; font-weight: 600; color: #f1f5f9;
+  line-height: 1.35; overflow-wrap: anywhere;
+}
+.ws-hero__actions {
+  display: flex; flex-wrap: wrap; gap: 10px;
+}
+.ws-hero__actions .btn--primary {
+  height: 44px; padding: 0 22px; border-radius: 11px;
+  background: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%);
+  border: 1px solid rgba(147, 197, 253, 0.35); color: #ffffff;
+  font-weight: 600; display: inline-flex; align-items: center; gap: 8px;
+}
+.ws-hero__actions .btn--secondary {
+  height: 44px; padding: 0 18px; border-radius: 11px;
+  background: rgba(18, 28, 48, 0.85); border: 1px solid rgba(148, 163, 184, 0.24);
+  color: #e2e8f0; font-weight: 500; display: inline-flex; align-items: center; gap: 7px;
+}
+.ws-hero__actions .btn--secondary:hover { border-color: #5ab9fc; color: #ffffff; }
+
+/* Archival Photograph & Nautical Chart Panel */
+.ws-hero-photo { margin: 0; }
+.ws-hero-photo__frame {
+  position: relative; aspect-ratio: 16 / 10.5;
+  border-radius: 16px; overflow: hidden;
+  background: #0b1322;
+  border: 1px solid rgba(125, 167, 201, 0.22);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+.ws-hero-photo__frame img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+}
+.ws-hero-photo__vignette {
+  position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(7, 11, 20, 0.14) 0%, transparent 45%, rgba(7, 11, 20, 0.55) 100%);
+}
+.ws-hero-photo__badge {
+  position: absolute; top: 14px; right: 14px;
+  font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.06em; text-transform: uppercase;
+  color: #e2e8f0; background: rgba(7, 11, 20, 0.74);
+  border: 1px solid rgba(255, 255, 255, 0.18); backdrop-filter: blur(8px);
+  padding: 4px 10px; border-radius: 999px;
+}
+.ws-hero-photo__cap {
+  margin-top: 10px; padding: 10px 14px; border-radius: 11px;
+  background: rgba(13, 21, 38, 0.75); border: 1px solid rgba(125, 167, 201, 0.14);
+  display: flex; flex-direction: column; gap: 4px; font-size: 12.5px; line-height: 1.45;
+}
+.ws-hero-photo__cap-text { color: #cbd5e1; }
+.ws-hero-photo__credit { font-family: var(--font-mono); font-size: 11px; color: #8fa0bc; }
+.ws-hero-photo__credit a { color: #7cc4ff; text-decoration: none; }
+.ws-hero-photo__credit a:hover { text-decoration: underline; }
+
+.ws-chart-panel {
+  position: relative; aspect-ratio: 16 / 10.5; border-radius: 16px; overflow: hidden;
+  border: 1px solid rgba(var(--wreck-color-rgb), 0.30);
+  background:
+    radial-gradient(circle at 50% 42%, rgba(var(--wreck-color-rgb), 0.18) 0%, transparent 65%),
+    linear-gradient(145deg, #0d182d 0%, #070d19 100%);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+  padding: 24px; text-align: center; color: var(--wreck-color);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+}
+.ws-chart-panel__grid {
+  position: absolute; inset: 0; opacity: 0.25;
+  background-image:
+    linear-gradient(to right, rgba(90, 185, 252, 0.22) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(90, 185, 252, 0.22) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+.ws-chart-panel__radar, .ws-chart-panel__readout, .ws-chart-panel__cta { position: relative; z-index: 1; }
+.ws-chart-panel__readout { display: flex; flex-direction: column; gap: 4px; }
+.ws-chart-panel__tag { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--wreck-color); }
+.ws-chart-panel__coords { font-family: var(--font-mono); font-size: 20px; font-weight: 500; color: #ffffff; }
+.ws-chart-panel__sea { font-size: 13.5px; color: #94a3b8; }
+.ws-chart-panel__cta {
+  font-size: 13px; font-weight: 600; color: #8fd0ff; text-decoration: none;
+  padding: 7px 14px; border-radius: 999px;
+  background: rgba(90, 185, 252, 0.14); border: 1px solid rgba(90, 185, 252, 0.34);
+}
+.ws-chart-panel__cta:hover { background: #5ab9fc; color: #07101f; }
+
+/* Full Historical Story Editorial Layout */
+.ws-story-section {
+  padding: clamp(44px, 6vw, 76px) 0;
+  background: linear-gradient(180deg, #070b14 0%, #0a1020 100%);
+  border-bottom: 1px solid rgba(90, 185, 252, 0.10);
+}
+.ws-story-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: clamp(32px, 4.5vw, 60px);
+  align-items: start;
+}
+@media (max-width: 980px) {
+  .ws-story-layout { grid-template-columns: 1fr; }
+}
+.ws-story-article {
+  max-width: 72ch;
+}
+.ws-story-kicker {
+  display: inline-block; font-family: var(--font-mono); font-size: 11.5px;
+  letter-spacing: 0.1em; text-transform: uppercase; color: #5ab9fc; margin-bottom: 8px;
+}
+.ws-story-article h2 {
+  font-family: var(--font-display); font-size: clamp(26px, 3.4vw, 38px);
+  letter-spacing: -0.025em; color: #ffffff; margin: 0 0 22px; line-height: 1.12;
+}
+.ws-story-lead p {
+  font-size: 17.5px; line-height: 1.78; color: #dbe4f2; margin: 0 0 18px;
+}
+.ws-story-lead p:first-child {
+  font-size: 18.5px; color: #f1f5f9;
+}
+.ws-chapter {
+  margin-top: 38px; padding-top: 28px;
+  border-top: 1px solid rgba(125, 167, 201, 0.14);
+  scroll-margin-top: 96px;
+}
+.ws-chapter__head {
+  display: flex; align-items: baseline; gap: 12px; margin-bottom: 14px;
+}
+.ws-chapter__num {
+  font-family: var(--font-mono); font-size: 12.5px; font-weight: 500;
+  color: var(--wreck-color);
+  background: rgba(var(--wreck-color-rgb), 0.12);
+  border: 1px solid rgba(var(--wreck-color-rgb), 0.30);
+  padding: 2px 8px; border-radius: 6px;
+}
+.ws-chapter h3 {
+  font-family: var(--font-display); font-size: clamp(20px, 2.4vw, 26px);
+  color: #ffffff; margin: 0; letter-spacing: -0.02em;
+}
+.ws-chapter p {
+  font-size: 16.5px; line-height: 1.78; color: #c7d2e3; margin: 0 0 16px;
+}
+.ws-provenance {
+  margin-top: 36px; padding: 16px 20px; border-radius: 12px;
+  background: rgba(15, 24, 42, 0.85); border: 1px solid rgba(90, 185, 252, 0.18);
+  font-size: 13.5px; line-height: 1.6; color: #94a3b8;
+}
+.ws-provenance strong { color: #e2e8f0; }
+.ws-provenance a { color: #7cc4ff; text-decoration: none; }
+.ws-provenance a:hover { text-decoration: underline; }
+
+/* Sticky Sidebar */
+.ws-sidebar {
+  display: flex; flex-direction: column; gap: 18px;
+  position: sticky; top: 92px;
+}
+.ws-side-card {
+  background: rgba(13, 21, 38, 0.88);
+  border: 1px solid rgba(125, 167, 201, 0.16);
+  border-radius: 14px; padding: 18px 20px;
+}
+.ws-side-card__k {
+  font-family: var(--font-mono); font-size: 11px; text-transform: uppercase;
+  letter-spacing: 0.09em; color: #7cc4ff; margin-bottom: 12px;
+}
+.ws-toc__list {
+  list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px;
+}
+.ws-toc__list a {
+  display: flex; align-items: baseline; gap: 10px; padding: 6px 8px; border-radius: 8px;
+  text-decoration: none; color: #cbd5e1; font-size: 13.5px; line-height: 1.35;
+  transition: background 140ms ease, color 140ms ease;
+}
+.ws-toc__list a:hover { background: rgba(90, 185, 252, 0.12); color: #ffffff; }
+.ws-toc__num { font-family: var(--font-mono); font-size: 11px; color: var(--wreck-color); flex: none; }
+.ws-dossier-list {
+  margin: 0; display: grid; gap: 10px;
+}
+.ws-dossier-row {
+  display: flex; flex-direction: column; gap: 2px;
+  padding-bottom: 9px; border-bottom: 1px solid rgba(148, 163, 184, 0.10);
+}
+.ws-dossier-row:last-child { border-bottom: none; padding-bottom: 0; }
+.ws-dossier-row dt { font-family: var(--font-mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; color: #7c8da8; }
+.ws-dossier-row dd { margin: 0; font-size: 13.8px; font-weight: 500; color: #f1f5f9; }
+.ws-dossier-row dd.mono { font-family: var(--font-mono); font-size: 12.5px; }
+
+#sources .panel, #related .panel { --p-h: 220px; }
+@media (max-width: 639px) {
+  #sources .panel, #related .panel { --p-h: 140px; }
+}
+.source-link:hover, .wreck-website-link:hover { color: var(--wreck-color); }
+.related-wreck:hover, .export-btn:hover { border-color: var(--wreck-color); }
+footer.footer { padding-top: 64px; padding-bottom: 48px; }
+footer.footer .closing__cta { margin-bottom: 52px; }
+footer.footer .closing__links { padding-top: 28px; border-top: 1px solid rgba(148, 163, 184, 0.14); }
+footer.footer .closing__links .grid { align-items: start; }
+footer.footer .footer__col { align-self: start; margin-top: 0; padding-top: 0; }
+footer.footer .footer__col h4 { margin-top: 0; }
 </style>
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script src="/assets/assets/backgrounds/backgrounds.js"></script>
@@ -727,10 +1103,10 @@ ${schemaJson}
 
 <header class="nav">
   <div class="wrap nav__bar">
-    <a class="nav__logo" href="/"><span class="mark" data-mark="initial" aria-hidden="true"></span>Wreckship</a>
+    <a class="nav__logo" href="/"><svg class="nav__compass" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="#ffffff"/><polygon points="14,5 17.6,14 10.4,14" fill="#2548f5"/><polygon points="14,23 17.6,14 10.4,14" fill="#0b0e18"/></svg><span>Wreckship</span></a>
     <nav class="nav__links" aria-label="Main">
       <div class="nav__item">
-        <a class="nav__link" href="/#product">Product <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="nav__link" href="/wrecks/">Product <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <div class="nav__menu">
           <div class="wrap grid">
             <div class="menu-col span-3">
@@ -738,12 +1114,6 @@ ${schemaJson}
               <a href="/globe/">Globe<span>Interactive 3D map of all wrecks</span></a>
               <a href="/wrecks/">Notable Wrecks<span>Curated directory of major disasters</span></a>
               <a href="/explore/">Collections<span>Wartime themes &amp; vessel categories</span></a>
-            </div>
-            <div class="menu-col span-3">
-              <p class="t-label">Developers</p>
-              <a href="/#product">API<span>REST, sub-100ms, GeoJSON</span></a>
-              <a href="/#product">Exports<span>JSON, CSV, KML, GPX</span></a>
-              <a href="/api/">Docs<span>OpenAPI spec &amp; examples</span></a>
             </div>
             <a class="menu-card span-3 start-10" href="/about/">
               <div class="panel"><img class="frame__img" src="/assets/photos/maritime-researcher.jpg" alt="Researcher analyzing wreck data on screen" loading="lazy"></div>
@@ -753,98 +1123,132 @@ ${schemaJson}
           </div>
         </div>
       </div>
+      <div class="nav__item"><a class="nav__link" href="/#wreck-graph">Wreck Graph</a></div>
       <div class="nav__item"><a class="nav__link" href="/#proof">Data</a></div>
       <div class="nav__item"><a class="nav__link" href="/about/">About</a></div>
     </nav>
     <div class="nav__actions">
-      <a class="btn btn--primary" href="/globe/">Explore globe</a>
+      <a class="btn btn--primary" href="/globe/?wreck=${slug}"><svg class="explore-globe-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.8 9.2h18.4M2.8 14.8h18.4"/></svg><span>Explore globe</span></a>
     </div>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
   </div>
 </header>
 
 <main id="main-content">
-  <!-- WRECK HERO: photo-led with key facts -->
-  <section class="hero hero--photo wreck-hero" data-enter aria-labelledby="wreck-h" data-moment="cursor-spotlight" data-moment-opts='{"radius": 0.35}'>
+  <!-- EDITORIAL HERO: Archival Photo + Key Telemetry -->
+  <section class="ws-hero" aria-labelledby="wreck-h">
     <div class="wrap">
-      <div class="wreck-hero__media">
-        <img src="${imagePath}" alt="${escAttr(name)} shipwreck location map" loading="eager" fetchpriority="high">
-        <div class="wreck-hero__overlay"></div>
-        <div class="wreck-hero__badge">
-          <span class="pill pill--initial" style="--pill-bg: var(--wreck-color); --pill-ink: var(--p-accent-ink);">${categoryLabel}</span>
-        </div>
-        <div class="wreck-hero__coords">
-          <div><span class="coord-label">Coordinates:</span> <span class="coord-value">${latFmt}°${latDir}, ${lonFmt}°${lonDir}</span></div>
-          <div><span class="coord-label">Date:</span> <span class="coord-value">${year}</span></div>
-          <div><span class="coord-label">Casualties:</span> <span class="coord-value">${escHtml(deathsDisplay)}</span></div>
-        </div>
-      </div>
-    </div>
-    <div class="wrap">
-      <div class="wreck-hero__content">
-        <div class="wreck-hero__c">
-          ${breadcrumbNavHtml}
-          <a class="pill" href="/#proof"><span>20,930 wrecks documented</span><span class="muted">1742–2024</span></a>
-          <h1 id="wreck-h" aria-label="${escAttr(name)} — Shipwreck Details"><span class="ly-mark" aria-hidden="true" style="--mark-color: var(--wreck-color);"></span> ${escHtml(name)}</h1>
-          <p class="wreck-hero__lead" style="color: var(--p-ink);">${escHtml(answerSummary)}</p>
-          <div class="btn-row" style="margin-top: 24px;">
-            <a class="btn btn--primary" href="/globe/?wreck=${slug}">Explore on globe</a>
-            <a class="btn btn--secondary" href="#exports">Export data</a>
+      ${breadcrumbNavHtml}
+      <div class="ws-hero__grid">
+        <div>
+          <div class="ws-hero__badges">
+            <span class="ws-badge-cat">${escHtml(categoryLabel)}</span>
+            ${notableRank ? `<span class="ws-badge-meta">Notable Wreck #${String(notableRank).padStart(2, '0')}</span>` : ''}
+            ${storyChapters.length > 0 ? `<span class="ws-badge-story">Full Historical Dossier &middot; ${readMinutes} min read</span>` : ''}
           </div>
+          <h1 id="wreck-h" class="ws-hero__title">${escHtml(name)}</h1>
+          <p class="ws-hero__lead">${escHtml(answerSummary)}</p>
+          <div class="ws-telemetry">
+            <div class="ws-tel-item">
+              <span class="ws-tel-item__k">Date</span>
+              <span class="ws-tel-item__v">${escHtml(formattedDate)}</span>
+            </div>
+            <div class="ws-tel-item">
+              <span class="ws-tel-item__k">Lives Lost</span>
+              <span class="ws-tel-item__v">${escHtml(deathsDisplay)}</span>
+            </div>
+            <div class="ws-tel-item">
+              <span class="ws-tel-item__k">Body of Water</span>
+              <span class="ws-tel-item__v">${escHtml(sea)}</span>
+            </div>
+            <div class="ws-tel-item">
+              <span class="ws-tel-item__k">Coordinates</span>
+              <span class="ws-tel-item__v" style="font-family:var(--font-mono);font-size:12.5px;">${latFmt}°${latDir}, ${lonFmt}°${lonDir}</span>
+            </div>
+          </div>
+          <div class="ws-hero__actions">
+            <a class="btn btn--primary" href="/globe/?wreck=${slug}">
+              <svg class="explore-globe-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.8 9.2h18.4M2.8 14.8h18.4"/></svg>
+              <span>Locate on 3D Globe</span>
+            </a>
+            <a class="btn btn--secondary" href="#full-story">${storyChapters.length > 0 ? 'Read Full Story &darr;' : 'Incident Overview &darr;'}</a>
+            <a class="btn btn--secondary" href="#exports">Export GIS Data</a>
+          </div>
+        </div>
+        <div>
+          ${heroMediaHtml}
         </div>
       </div>
     </div>
   </section>
 
-  <!-- KEY DETAILS -->
+  <!-- FULL HISTORICAL STORY + STICKY DOSSIER SIDEBAR -->
+  <section class="ws-story-section" id="full-story" aria-labelledby="story-h">
+    <div class="wrap">
+      <div class="ws-story-layout">
+        <article class="ws-story-article">
+          <div id="chapter-overview" style="scroll-margin-top:96px;">
+            <span class="ws-story-kicker">${storyChapters.length > 0 ? 'Complete Historical Account' : 'Archival Incident Record'}</span>
+            <h2 id="story-h">${storyChapters.length > 0 ? `The Story of ${escHtml(name)}` : `Historical Overview: ${escHtml(name)}`}</h2>
+            <div class="ws-story-lead">
+              ${leadParagraphs.map((p) => `<p>${escHtml(p)}</p>`).join('\n              ')}
+            </div>
+          </div>
+${chaptersHtml}
+${wikiAttrHtml}
+        </article>
+
+        <aside class="ws-sidebar" aria-label="Incident dossier and chapter navigation">
+          ${tocItemsHtml}
+          <div class="ws-side-card">
+            <div class="ws-side-card__k">Documented Facts</div>
+            <dl class="ws-dossier-list">
+              <div class="ws-dossier-row"><dt>Vessel / Incident</dt><dd>${escHtml(name)}</dd></div>
+              <div class="ws-dossier-row"><dt>Date</dt><dd>${escHtml(formattedDate)}</dd></div>
+              <div class="ws-dossier-row"><dt>Vessel Class</dt><dd>${escHtml(categoryLabel)}</dd></div>
+              <div class="ws-dossier-row"><dt>Recorded Casualties</dt><dd>${escHtml(deathsDisplay)}</dd></div>
+              <div class="ws-dossier-row"><dt>Body of Water</dt><dd>${escHtml(sea)}</dd></div>
+              <div class="ws-dossier-row"><dt>Coordinates</dt><dd class="mono">${latFmt}°${latDir}, ${lonFmt}°${lonDir}</dd></div>
+              <div class="ws-dossier-row"><dt>Position Accuracy</dt><dd>${escHtml(precisionBadge)}</dd></div>
+            </dl>
+            <div style="margin-top: 16px;">
+              <a class="btn btn--primary" href="/globe/?wreck=${slug}" style="width:100%;justify-content:center;border-radius:10px;height:40px;background:linear-gradient(180deg,#3b82f6 0%,#2563eb 100%);color:#fff;font-size:13.5px;font-weight:600;display:inline-flex;align-items:center;gap:7px;">Open in 3D Globe &rarr;</a>
+            </div>
+          </div>
+          <div class="ws-side-card">
+            <div class="ws-side-card__k">Browse More</div>
+            <div style="display:flex;flex-direction:column;gap:8px;font-size:13.5px;">
+              <a href="/wrecks/" style="color:#7cc4ff;text-decoration:none;">&larr; All 200 Notable Shipwrecks</a>
+              ${catSlug ? `<a href="/category/${catSlug}/" style="color:#cbd5e1;text-decoration:none;">All ${escHtml(categoryLabel)} wrecks &rarr;</a>` : ''}
+              ${parsedYear ? `<a href="/year/${parsedYear}/" style="color:#cbd5e1;text-decoration:none;">All ${parsedYear} shipwrecks &rarr;</a>` : ''}
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- STRUCTURED FACT TABLE (SEO / RESEARCH REFERENCE) -->
   <section class="section bg-mist" aria-labelledby="details-h" style="--h: 1.5;">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="details-h">Incident details</h2>
+        <h2 id="details-h">Archival Data Reference</h2>
       </div>
-      <div class="grid" style="gap: 16px;">
-        <article class="card card--row card--open span-3">
-          <div class="k">Date</div>
-          <div class="v">${escHtml(formattedDate)}</div>
-        </article>
-        <article class="card card--row card--open span-3">
-          <div class="k">Lives lost</div>
-          <div class="v">${escHtml(deathsDisplay)}</div>
-        </article>
-        <article class="card card--row card--open span-3">
-          <div class="k">Coordinates</div>
-          <div class="v">${latFmt}°${latDir}, ${lonFmt}°${lonDir}</div>
-        </article>
-        <article class="card card--row card--open span-3">
-          <div class="k">Body of water</div>
-          <div class="v">${escHtml(sea)}</div>
-        </article>
-        <article class="card card--row card--open span-3">
-          <div class="k">Vessel type</div>
-          <div class="v">${escHtml(categoryLabel)}</div>
-        </article>
-        <article class="card card--row card--open span-3">
-          <div class="k">Position accuracy</div>
-          <div class="v">${escHtml(precisionBadge)}</div>
-        </article>
-      </div>
-      <div class="wreck-description" style="margin-top: 32px;">
-        <h3>Historical overview &amp; key facts</h3>
-        <p>${escHtml(desc)}</p>
-        <table class="wreck-facts-table" style="width: 100%; border-collapse: collapse; margin-top: 20px; font-size: 14px;">
+      <div class="wreck-description">
+        <table class="wreck-facts-table" style="width: 100%; border-collapse: collapse; font-size: 14.5px;">
           <thead>
             <tr style="border-bottom: 1px solid rgba(255,255,255,0.14); text-align: left;">
-              <th style="padding: 10px 8px; color: var(--p-muted); font-weight: 500;">Fact</th>
-              <th style="padding: 10px 8px; color: var(--p-muted); font-weight: 500;">Documented Value</th>
+              <th style="padding: 12px 10px; color: var(--p-muted); font-weight: 500;">Field</th>
+              <th style="padding: 12px 10px; color: var(--p-muted); font-weight: 500;">Documented Value</th>
             </tr>
           </thead>
           <tbody>
-            <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);"><td style="padding: 10px 8px; color: var(--p-muted);">Vessel / Incident</td><td style="padding: 10px 8px;">${escHtml(name)}</td></tr>
-            <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);"><td style="padding: 10px 8px; color: var(--p-muted);">Date</td><td style="padding: 10px 8px;">${escHtml(formattedDate)}</td></tr>
-            <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);"><td style="padding: 10px 8px; color: var(--p-muted);">Body of Water</td><td style="padding: 10px 8px;">${escHtml(sea)}</td></tr>
-            <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);"><td style="padding: 10px 8px; color: var(--p-muted);">Coordinates</td><td style="padding: 10px 8px; font-family: var(--font-mono);">${latFmt}°${latDir}, ${lonFmt}°${lonDir} (${escHtml(precision)})</td></tr>
-            <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);"><td style="padding: 10px 8px; color: var(--p-muted);">Vessel Class</td><td style="padding: 10px 8px;">${escHtml(categoryLabel)}</td></tr>
-            <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);"><td style="padding: 10px 8px; color: var(--p-muted);">Recorded Casualties</td><td style="padding: 10px 8px;">${escHtml(deathsDisplay)}</td></tr>
+            <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);"><td style="padding: 11px 10px; color: var(--p-muted);">Vessel / Incident</td><td style="padding: 11px 10px;">${escHtml(name)}</td></tr>
+            <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);"><td style="padding: 11px 10px; color: var(--p-muted);">Date</td><td style="padding: 11px 10px;">${escHtml(formattedDate)}</td></tr>
+            <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);"><td style="padding: 11px 10px; color: var(--p-muted);">Body of Water</td><td style="padding: 11px 10px;">${escHtml(sea)}</td></tr>
+            <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);"><td style="padding: 11px 10px; color: var(--p-muted);">Coordinates</td><td style="padding: 11px 10px; font-family: var(--font-mono);">${latFmt}°${latDir}, ${lonFmt}°${lonDir} (${escHtml(precision)})</td></tr>
+            <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);"><td style="padding: 11px 10px; color: var(--p-muted);">Vessel Class</td><td style="padding: 11px 10px;">${escHtml(categoryLabel)}</td></tr>
+            <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);"><td style="padding: 11px 10px; color: var(--p-muted);">Recorded Casualties</td><td style="padding: 11px 10px;">${escHtml(deathsDisplay)}</td></tr>
           </tbody>
         </table>
       </div>
@@ -852,8 +1256,6 @@ ${schemaJson}
   </section>
 
 ${primarySourceHtml}
-
-${ownPageHtml}
 
   <!-- SOURCES -->
   <section class="section bg-deep" id="sources" aria-labelledby="sources-h">
@@ -915,7 +1317,7 @@ ${relatedHtml}
           </div>
         </a>
       </div>
-      <p style="margin-top: 16px; color: var(--p-muted); font-size: 14px;">Also available via API: <code style="font-family: var(--font-mono);">GET /api/wreck/${slug}.json</code> — sub-100ms latency, GeoJSON response.</p>
+      <p style="margin-top: 16px; color: var(--p-muted); font-size: 14px;">Also available via API: <code style="font-family: var(--font-mono);">GET /api/wreck/${slug}.json</code> — free GeoJSON response.</p>
     </div>
   </section>
 
@@ -959,13 +1361,13 @@ ${relatedHtml}
     </div>
     <div class="closing__links">
       <div class="grid">
-        <div class="span-6 stack-5"><a class="footer__mark" href="/"><span class="mark" data-mark="initial" aria-hidden="true"></span>Wreckship</a></div>
-        <div class="span-3 start-7 footer__col"><h4>Product</h4><ul><li><a href="/globe/">Globe</a></li><li><a href="/#product">Search</a></li><li><a href="/#product">API</a></li><li><a href="/#product">Exports</a></li></ul></div>
-        <div class="span-3 footer__col"><h4>Data</h4><ul><li><a href="/wrecks/">All wrecks</a></li><li><a href="/year/1912/">By year</a></li><li><a href="/category/military/">By category</a></li><li><a href="/attribution/">Sources</a></li><li><a href="/contribute/">Contribute</a></li></ul></div>
+        <div class="span-3 stack-5"><a class="footer__mark" href="/"><span class="mark" data-mark="initial" aria-hidden="true"></span>Wreckship</a></div>
+        <div class="span-3 footer__col"><h4>Product</h4><ul><li><a href="/globe/">Globe</a></li><li><a href="/#wreck-graph">Wreck Graph</a></li><li><a href="/explore/">Collections</a></li></ul></div>
+        <div class="span-3 footer__col"><h4>Data</h4><ul><li><a href="/wrecks/">Notable wrecks</a></li><li><a href="/year/1912/">By year</a></li><li><a href="/category/military/">By category</a></li><li><a href="/attribution/">Sources</a></li><li><a href="/contribute/">Contribute</a></li></ul></div>
         <div class="span-3 footer__col"><h4>Company</h4><ul><li><a href="/about/">About</a></li><li><a href="/newsletter/">Newsletter</a></li><li><a href="/compare/">Compare</a></li><li><a href="/contact/">Contact</a></li><li><a href="https://github.com/Eshtiaq-a/Wrechship">GitHub</a></li></ul></div>
       </div>
-      <div class="footer__legal"><span>&copy; 2026 Wreckship. San Francisco, SOMA.</span><span><a href="/privacy/">Privacy</a> &nbsp; <a href="/attribution/">Attribution</a> &nbsp; <a href="/cookies/">Cookies</a></span></div>
-      <div class="footer__credits">Globe: Three.js. Wreck photos: Wikipedia, Wikidata, public archives. Stand-in photos: Unsplash, Wikimedia.</div>
+      <div class="footer__legal"><span>&copy; 2026 Wreckship. Open maritime history archive.</span><span><a href="/privacy/">Privacy</a> &nbsp; <a href="/attribution/">Attribution</a> &nbsp; <a href="/cookies/">Cookies</a></span></div>
+      <div class="footer__credits">Globe: Three.js. Historical narratives: Wikipedia (CC BY-SA 4.0). Archival photos: Wikimedia Commons.</div>
     </div>
   </div>
 </footer>
