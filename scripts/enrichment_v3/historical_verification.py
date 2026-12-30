@@ -118,22 +118,71 @@ def parse_casualty_count(raw: Any) -> Optional[int]:
         return None
 
 
-def extract_casualties_from_passage(passage: str) -> Optional[int]:
-    """Extract documented casualty/death figures from retrieved passage text."""
+def extract_all_dates_from_passage(passage: str) -> list[dict[str, Any]]:
+    """Extract all historical dates from a passage, prioritizing sinking/incident dates over launch dates."""
+    text = str(passage or "")
+    incident_cue = re.compile(
+        r"\b(sank|sunk|sinking|torpedoed|foundered|capsized|collided|struck|wrecked|lost|disaster|destroyed|scuttled|bombed)\b",
+        re.I,
+    )
+    launch_cue = re.compile(r"\b(launched|laid down|built|completed|christened|commissioned)\b", re.I)
+
+    candidates: list[tuple[int, dict[str, Any]]] = []
+    seen_iso: set[str] = set()
+    # Scan sentence by sentence so launch dates don't shadow sinking dates
+    for sent in re.split(r"(?<=[.!?])\s+", text):
+        priority = 1
+        if incident_cue.search(sent):
+            priority = 3
+        elif launch_cue.search(sent):
+            priority = 0
+        # Find all date matches within the sentence
+        for pat in (
+            r"\b(1[5-9]\d{2}|20[0-2]\d)-(\d{1,2})-(\d{1,2})\b",
+            r"\b\d{1,2}\s+[A-Za-z]+\s+(?:1[5-9]\d{2}|20[0-2]\d)\b",
+            r"\b[A-Za-z]+\s+\d{1,2},?\s+(?:1[5-9]\d{2}|20[0-2]\d)\b",
+            r"\b[A-Za-z]+\s+(?:1[5-9]\d{2}|20[0-2]\d)\b",
+        ):
+            for m in re.finditer(pat, sent):
+                pd = parse_historical_date(m.group(0))
+                if pd and pd["iso"] not in seen_iso:
+                    seen_iso.add(pd["iso"])
+                    candidates.append((priority, pd))
+    if not candidates:
+        fallback = parse_historical_date(text)
+        if fallback:
+            return [fallback]
+    candidates.sort(key=lambda pair: (pair[0], {"day": 3, "month": 2, "year": 1}.get(pair[1]["precision"], 0)), reverse=True)
+    return [pd for _, pd in candidates]
+
+
+def extract_all_casualties_from_passage(passage: str) -> list[int]:
+    """Extract all documented casualty/death figures from retrieved passage text, totals first."""
+    text = str(passage or "")
     patterns = (
-        r"(?:killing|killed|lost|died|deaths|fatalities|perished|lives lost)[^.\n]{0,45}?\b(?:approximately|about|over|around|more than|estimated|nearly|at least|~)?\s*(\d{1,3}(?:,\d{3})+|\d{1,5})\b",
+        r"(?:killing|killed|lost|died|deaths|fatalities|perished|lives lost|death toll(?:\s+of)?)[^.\n]{0,45}?\b(?:approximately|about|over|around|more than|estimated|nearly|at least|~)?\s*(\d{1,3}(?:,\d{3})+|\d{1,5})\b",
         r"\b(?:approximately|about|over|around|more than|estimated|nearly|at least)?\s*(\d{1,3}(?:,\d{3})+|\d{1,5})\s+(?:people|passengers|crew|sailors|men|lives|persons|souls)\s+(?:died|perished|were killed|lost their lives|drowned)",
     )
+    found: list[int] = []
+    seen: set[int] = set()
     for pat in patterns:
-        m = re.search(pat, str(passage or ""), flags=re.I)
-        if m:
+        for m in re.finditer(pat, text, flags=re.I):
             try:
                 val = int(m.group(1).replace(",", ""))
-                if 0 <= val <= 20000:
-                    return val
+                if 0 <= val <= 20000 and val not in seen:
+                    seen.add(val)
+                    found.append(val)
             except ValueError:
                 pass
-    return None
+    # Prefer total casualty count (largest plausible incident count) over national subsets like "128 Americans"
+    found.sort(reverse=True)
+    return found
+
+
+def extract_casualties_from_passage(passage: str) -> Optional[int]:
+    """Return the primary (largest total) casualty figure from a passage."""
+    vals = extract_all_casualties_from_passage(passage)
+    return vals[0] if vals else None
 
 
 def reconcile_dates(
@@ -151,9 +200,17 @@ def reconcile_dates(
             "source_url": None,
         }
 
-    # Prefer the most precise external date (day > month > year)
+    # Prefer the most precise external date (day > month > year); if orig is present,
+    # check same-year / adjacent-year candidates first so launch dates do not shadow sinking dates.
     prec_rank = {"day": 3, "month": 2, "year": 1}
-    best_ext, best_url = max(ext_dates, key=lambda pair: prec_rank.get(pair[0]["precision"], 0))
+    if orig:
+        same_year = [pair for pair in ext_dates if pair[0]["year"] == orig["year"]]
+        if same_year:
+            best_ext, best_url = max(same_year, key=lambda pair: prec_rank.get(pair[0]["precision"], 0))
+        else:
+            best_ext, best_url = max(ext_dates, key=lambda pair: prec_rank.get(pair[0]["precision"], 0))
+    else:
+        best_ext, best_url = max(ext_dates, key=lambda pair: prec_rank.get(pair[0]["precision"], 0))
 
     if not orig:
         return {
@@ -250,6 +307,10 @@ def reconcile_casualties(
             "source_url": ext_url,
         }
 
+    # Check ALL retrieved casualty figures to avoid false contradictions from subgroup counts
+    # (e.g., "128 Americans" vs total "1,198" on RMS Lusitania).
+    best_pair = min(ext_counts, key=lambda pair: abs(orig - pair[0]))
+    ext_val, ext_url = best_pair
     diff = abs(orig - ext_val)
     larger = max(orig, ext_val, 1)
     # Historical estimate variance allowance: within max(15, 22% of larger)
@@ -352,22 +413,19 @@ def verify_historical_facts(
             continue
         passages.append(s.passage)
         sf = s.structured_facts or {}
-        for dk in ("sinking_date", "point_in_time"):
+        for dk in ("sinking_date", "point_in_time", "date"):
             if sf.get(dk):
                 pd = parse_historical_date(sf[dk])
                 if pd:
                     ext_dates.append((pd, s.url))
-        # Also parse explicit sinking/loss dates from passage text
-        pd_text = parse_historical_date(s.passage)
-        if pd_text:
+        # Parse all dates from passage text with sinking-context priority
+        for pd_text in extract_all_dates_from_passage(s.passage):
             ext_dates.append((pd_text, s.url))
 
         if isinstance(sf.get("deaths"), int):
             ext_deaths.append((sf["deaths"], s.url))
-        else:
-            c_text = extract_casualties_from_passage(s.passage)
-            if c_text is not None:
-                ext_deaths.append((c_text, s.url))
+        for c_text in extract_all_casualties_from_passage(s.passage):
+            ext_deaths.append((c_text, s.url))
 
     date_rec = reconcile_dates(record.get("date"), ext_dates)
     casualty_rec = reconcile_casualties(record.get("deaths"), ext_deaths)

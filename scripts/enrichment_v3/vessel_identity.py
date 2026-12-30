@@ -38,6 +38,12 @@ NON_MARITIME_DISQUALIFIERS = (
     "playwright", "disambiguation",
 )
 
+GENERIC_NAME_STOPWORDS = frozenset({
+    "shipwreck", "wreck", "possibly", "the", "of", "in", "at", "off", "near",
+    "unnamed", "unknown", "unidentified", "vessel", "ship", "boat", "and", "or",
+    "for", "from", "with", "canmore", "site", "remains",
+})
+
 
 def normalize_text(raw: str) -> str:
     s = unicodedata.normalize("NFKD", str(raw or ""))
@@ -141,9 +147,12 @@ def assess_source_identity(
 
     reasons: list[str] = []
 
-    # 1. Disqualify obvious non-maritime homonyms (films, albums, municipalities, disambiguation)
+    # 1. Disqualify obvious non-maritime homonyms and generic "List of ..." index pages
+    title_low = source.title.lower().strip()
+    if title_low.startswith("list of "):
+        return {"match_score": 0.15, "status": "MISMATCH", "reasons": ["generic_list_page"]}
     for disq in NON_MARITIME_DISQUALIFIERS:
-        if disq in source.title.lower() or (disq == "disambiguation" and "may refer to:" in passage_low):
+        if disq in title_low or (disq == "disambiguation" and "may refer to:" in passage_low):
             return {"match_score": 0.05, "status": "MISMATCH", "reasons": [f"non_maritime_page:{disq}"]}
 
     # 2. Maritime domain verification
@@ -153,17 +162,19 @@ def assess_source_identity(
 
     score = 0.25  # maritime context baseline
 
-    # 3. Vessel name / alias match
+    # 3. Vessel name / alias match (use distinctive tokens to prevent generic-word collisions)
     title_base = strip_vessel_prefix(source.title)
+    distinctive_tokens = [t for t in base_tokens if t not in GENERIC_NAME_STOPWORDS]
+    match_tokens = distinctive_tokens if distinctive_tokens else base_tokens
     if base_name and (base_name == title_base or base_name in title_norm):
         score += 0.42
         reasons.append("title_name_match")
-    elif base_tokens:
-        hit_ratio = sum(1 for t in base_tokens if re.search(rf"\b{re.escape(t)}\b", combined)) / len(base_tokens)
+    elif match_tokens:
+        hit_ratio = sum(1 for t in match_tokens if re.search(rf"\b{re.escape(t)}\b", combined)) / len(match_tokens)
         if hit_ratio >= 0.85:
             score += 0.34
             reasons.append("passage_name_match")
-        elif hit_ratio >= 0.5:
+        elif hit_ratio >= 0.5 and len(match_tokens) >= 2:
             score += 0.16
             reasons.append("partial_name_match")
         else:

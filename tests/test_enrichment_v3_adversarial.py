@@ -345,3 +345,37 @@ class TestAdversarialAttacksMustFail:
         }
         errs = validate_v3_record_contract(forged)
         assert errs, "Contract validator must reject legacy human-review outcomes and keys"
+
+    def test_launch_date_does_not_contradict_sinking_date(self, tmp_path: Path) -> None:
+        """Regression from live SS Andrea Doria pilot: launch date (1951) vs sinking date (1956)."""
+        rec = {"name": "SS Andrea Doria", "date": "1956-07-25", "deaths": 46, "cls": "ferry", "lat": 40.49, "lon": -69.85}
+        src = _src(
+            "https://en.wikipedia.org/wiki/SS_Andrea_Doria",
+            "SS Andrea Doria",
+            "SS Andrea Doria was launched on 16 June 1951 in Genoa. She collided with MS Stockholm and sank on 25 July 1956, killing 46 people.",
+        )
+        res = _pipe(tmp_path).enrich_record(rec, injected_sources=[src])
+        assert res["outcome"] == "PASS"
+
+    def test_casualty_subgroup_does_not_contradict_total_deaths(self, tmp_path: Path) -> None:
+        """Regression from live RMS Lusitania pilot: '128 Americans' subset vs 1,197 total deaths."""
+        rec = {"name": "RMS Lusitania", "date": "1915-05-07", "deaths": 1198, "cls": "ferry", "lat": 51.4167, "lon": -8.55}
+        src = _src(
+            "https://en.wikipedia.org/wiki/RMS_Lusitania",
+            "RMS Lusitania",
+            "RMS Lusitania was torpedoed on 7 May 1915, killing 1,197 passengers and crew, including 128 Americans.",
+        )
+        res = _pipe(tmp_path).enrich_record(rec, injected_sources=[src])
+        assert res["outcome"] == "PASS"
+
+    def test_generic_shipwreck_stopwords_do_not_match_unrelated_wreck(self, tmp_path: Path) -> None:
+        """Regression from live pilot: 'shipwreck possibly the Malta' must not match 'Bajo de la Campana Phoenician shipwreck'."""
+        rec = {"name": "shipwreck possibly the Malta", "date": "Unknown", "cls": "cargo"}
+        unrelated = _src(
+            "https://en.wikipedia.org/wiki/Bajo_de_la_Campana_Phoenician_shipwreck",
+            "Bajo de la Campana Phoenician shipwreck",
+            "The Bajo de la Campana Phoenician shipwreck is a seventh-century BC shipwreck near Cartagena, Spain.",
+        )
+        res = _pipe(tmp_path).enrich_record(rec, injected_sources=[unrelated])
+        assert res["outcome"] == "FAIL"
+        assert res["failure_diagnostics"]["failure_category"] in ("IDENTITY", "INCIDENT_EXISTENCE")
