@@ -169,11 +169,11 @@
       }
       return Array.from(counts.entries())
         .sort((a, b) => b[1] - a[1])
-        .slice(0, 12)
+        .slice(0, 10)
         .map(([s, count]) => ({
           key: s,
           label: s,
-          shortLabel: s.length > 14 ? s.slice(0, 13) + '…' : s,
+          shortLabel: s.length > 10 ? s.slice(0, 9) + '…' : s,
           count,
           color: '#5ab9fc',
           filter: { type: 'place', key: s },
