@@ -160,7 +160,7 @@ def extract_all_casualties_from_passage(passage: str) -> list[int]:
     """Extract all documented casualty/death figures from retrieved passage text, totals first."""
     text = str(passage or "")
     patterns = (
-        r"(?:killing|killed|lost|died|deaths|fatalities|perished|lives lost|death toll(?:\s+of)?)[^.\n]{0,45}?\b(?:approximately|about|over|around|more than|estimated|nearly|at least|~)?\s*(\d{1,3}(?:,\d{3})+|\d{1,5})\b",
+        r"(?:killing|killed|lives lost|lost (?:their )?(?:lives|men|crew|passengers|souls|sailors|hands)|died|deaths|fatalities|perished|death toll(?:\s+of)?)[^.\n]{0,45}?\b(?:approximately|about|over|around|more than|estimated|nearly|at least|~)?\s*(\d{1,3}(?:,\d{3})+|\d{1,5})\b",
         r"\b(?:approximately|about|over|around|more than|estimated|nearly|at least)?\s*(\d{1,3}(?:,\d{3})+|\d{1,5})\s+(?:people|passengers|crew|sailors|men|lives|persons|souls)\s+(?:died|perished|were killed|lost their lives|drowned)",
     )
     found: list[int] = []
@@ -206,7 +206,18 @@ def reconcile_dates(
     if orig:
         same_year = [pair for pair in ext_dates if pair[0]["year"] == orig["year"]]
         if same_year:
-            best_ext, best_url = max(same_year, key=lambda pair: prec_rank.get(pair[0]["precision"], 0))
+            def _same_year_key(pair: tuple[dict[str, Any], str]) -> tuple[int, int]:
+                ext = pair[0]
+                pr = prec_rank.get(ext["precision"], 0)
+                if orig["precision"] == "day" and ext["precision"] == "day":
+                    try:
+                        d1 = date(orig["year"], orig["month"], orig["day"])
+                        d2 = date(ext["year"], ext["month"], ext["day"])
+                        return (pr, -abs((d1 - d2).days))
+                    except ValueError:
+                        pass
+                return (pr, 0)
+            best_ext, best_url = max(same_year, key=_same_year_key)
         else:
             best_ext, best_url = max(ext_dates, key=lambda pair: prec_rank.get(pair[0]["precision"], 0))
     else:
@@ -252,8 +263,23 @@ def reconcile_dates(
                         "note": f"Compatible {delta}-day reporting/timezone variance ({orig['iso']} vs {best_ext['iso']}).",
                         "source_url": best_url,
                     }
+                return {
+                    "status": "MATERIAL_CONTRADICTION",
+                    "resolved_date": orig["iso"],
+                    "contradiction": True,
+                    "note": f"Material same-year date contradiction ({delta} days apart): catalogue={orig['iso']} vs retrieved={best_ext['iso']} ({best_url}).",
+                    "source_url": best_url,
+                }
             except ValueError:
                 pass
+        if orig["precision"] == "month" and best_ext["precision"] == "month" and orig["month"] != best_ext["month"]:
+            return {
+                "status": "MATERIAL_CONTRADICTION",
+                "resolved_date": orig["iso"],
+                "contradiction": True,
+                "note": f"Material same-year month contradiction: catalogue={orig['iso']} vs retrieved={best_ext['iso']} ({best_url}).",
+                "source_url": best_url,
+            }
         return {
             "status": "COMPATIBLE_SAME_YEAR",
             "resolved_date": orig["iso"],

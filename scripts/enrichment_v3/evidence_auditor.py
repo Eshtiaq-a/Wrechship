@@ -17,7 +17,50 @@ from __future__ import annotations
 import re
 from typing import Any
 
-from .contracts import RetrievedSource
+from .contracts import RetrievedSource, canonicalize_source_url
+
+
+def _publisher_family(url: str) -> str:
+    """Map a source URL to its independent publisher family (collapsing Wikimedia sites into one)."""
+    m = re.match(r"https?://([^/]+)", str(url or "").lower())
+    if not m:
+        return "unknown"
+    host = m.group(1).removeprefix("www.")
+    if host.endswith("wikipedia.org") or host.endswith("wikidata.org") or host.endswith("wikimedia.org"):
+        return "wikimedia"
+    return host
+
+
+def _check_claim_grounding(field_name: str, proposed_val: Any, src_obj: RetrievedSource) -> bool:
+    """Verify that a proposed factual change is actually grounded in the cited retrieved source."""
+    if proposed_val is None:
+        return True
+    passage_low = (src_obj.passage or "").lower()
+    sf = src_obj.structured_facts or {}
+    sf_str = " ".join(str(v) for v in sf.values() if v is not None).lower()
+    haystack = f"{passage_low} {sf_str}"
+
+    if field_name == "date":
+        m_y = re.search(r"\b(1[5-9]\d{2}|20[0-2]\d)\b", str(proposed_val))
+        return bool(m_y and m_y.group(1) in haystack)
+
+    if field_name == "deaths":
+        try:
+            n = int(proposed_val)
+        except (TypeError, ValueError):
+            return False
+        if sf.get("deaths") == n:
+            return True
+        return (str(n) in haystack) or (f"{n:,}" in haystack)
+
+    if field_name == "desc":
+        words = [w for w in re.findall(r"[a-z0-9]{4,}", str(proposed_val).lower())]
+        if not words:
+            return True
+        overlap = sum(1 for w in words if w in haystack) / len(words)
+        return overlap >= 0.45
+
+    return True
 
 
 def audit_evidence_independently(
@@ -32,20 +75,25 @@ def audit_evidence_independently(
     """Independently inspect research findings and return specific evidence-backed audit findings."""
     findings: list[dict[str, Any]] = []
 
-    url_map = {s.url: s for s in all_sources}
+    url_map = {canonicalize_source_url(s.url): s for s in all_sources}
     matched_sources: list[RetrievedSource] = identity_result.get("matched_sources", [])
 
-    # 1. Check every URL cited in field_provenance was actually retrieved & non-empty
+    # 1. Check every URL cited in field_provenance was actually retrieved, non-empty, AND grounds proposed_after
     for field_name, prov in (field_provenance or {}).items():
         if not isinstance(prov, dict):
             continue
         src_url = prov.get("source_url")
         if not src_url or prov.get("derivation") == "original_catalogue":
             continue
-        src_obj = url_map.get(src_url)
+        canon_url = canonicalize_source_url(str(src_url))
+        src_obj = url_map.get(canon_url)
         if src_obj is None:
-            # Nominatim geocode URL is valid when produced by A4
-            if str(src_url).startswith("https://nominatim.openstreetmap.org/"):
+            # Nominatim geocode URL is ONLY valid for coordinates AND ONLY when actually produced by A4
+            if (
+                field_name == "coordinates"
+                and geo_result.get("derivation") == "nominatim_free_geocoder"
+                and geo_result.get("source_url") == src_url
+            ):
                 continue
             findings.append({
                 "code": "FABRICATED_CITATION",
@@ -66,6 +114,13 @@ def audit_evidence_independently(
                 "severity": "major",
                 "field": field_name,
                 "message": f"Field '{field_name}' relies solely on Tier 4 source '{src_url}'.",
+            })
+        elif field_name in proposed_after and not _check_claim_grounding(field_name, proposed_after.get(field_name), src_obj):
+            findings.append({
+                "code": "UNGROUNDED_CLAIM",
+                "severity": "critical",
+                "field": field_name,
+                "message": f"Proposed value for '{field_name}' is not grounded in retrieved passage from '{src_url}'.",
             })
 
     # 2. Check coordinate fabrication
@@ -97,9 +152,7 @@ def audit_evidence_independently(
             continue
         if s.source_tier <= 3:
             independent_credible.append(s)
-            m = re.match(r"https?://([^/]+)", s.url.lower())
-            if m:
-                seen_domains.add(m.group(1).removeprefix("www."))
+            seen_domains.add(_publisher_family(s.url))
         else:
             tier4_only_sources.append(s)
 
@@ -123,7 +176,10 @@ def audit_evidence_independently(
         })
 
     # 6. Determine overall evidence_status
-    has_fabrication = any(f["code"] in ("FABRICATED_CITATION", "UNRETRIEVED_SOURCE_CLAIM", "FABRICATED_COORDINATE") for f in findings)
+    has_fabrication = any(
+        f["code"] in ("FABRICATED_CITATION", "UNRETRIEVED_SOURCE_CLAIM", "FABRICATED_COORDINATE", "UNGROUNDED_CLAIM")
+        for f in findings
+    )
     if has_fabrication:
         ev_status = "FABRICATED"
     elif len(independent_credible) >= 2 and len(seen_domains) >= 2:

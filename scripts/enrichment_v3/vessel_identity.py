@@ -147,13 +147,20 @@ def assess_source_identity(
 
     reasons: list[str] = []
 
-    # 1. Disqualify obvious non-maritime homonyms and generic "List of ..." index pages
+    # 1. Disqualify obvious non-maritime homonyms, biographies/humans, and generic "List of ..." index pages
     title_low = source.title.lower().strip()
     if title_low.startswith("list of "):
         return {"match_score": 0.15, "status": "MISMATCH", "reasons": ["generic_list_page"]}
     for disq in NON_MARITIME_DISQUALIFIERS:
         if disq in title_low or (disq == "disambiguation" and "may refer to:" in passage_low):
             return {"match_score": 0.05, "status": "MISMATCH", "reasons": [f"non_maritime_page:{disq}"]}
+
+    # Disqualify human biographies (e.g., 16th-century Admiral Andrea Doria, passenger Linda Morgan)
+    lead_220 = passage_low[:220]
+    if re.search(r"\b(?:was an? (?:italian|american|british|french|german|spanish|genoese)\s+(?:admiral|statesman|condottiero|passenger|survivor|politician|officer|captain)|survivor of the sinking|born\b[^.]{0,60}\bdied\b)\b", lead_220):
+        return {"match_score": 0.08, "status": "MISMATCH", "reasons": ["human_biography_page"]}
+    if source.structured_facts.get("instance_of") == "Q5":
+        return {"match_score": 0.05, "status": "MISMATCH", "reasons": ["wikidata_human_entity"]}
 
     # 2. Maritime domain verification
     maritime_hits = sum(1 for kw in MARITIME_KEYWORDS if kw in combined)
@@ -162,28 +169,35 @@ def assess_source_identity(
 
     score = 0.25  # maritime context baseline
 
-    # 3. Vessel name / alias match (use distinctive tokens to prevent generic-word collisions)
+    # 3. Vessel name / alias match — require distinctive vessel tokens in title (prevents sister-ship contamination like Doña Marilyn -> Doña Paz)
     title_base = strip_vessel_prefix(source.title)
+    title_tokens = [t for t in title_base.split() if len(t) >= 2 and t not in GENERIC_NAME_STOPWORDS]
     distinctive_tokens = [t for t in base_tokens if t not in GENERIC_NAME_STOPWORDS]
     match_tokens = distinctive_tokens if distinctive_tokens else base_tokens
+
+    # Reject a differently named vessel (e.g. title "dona marilyn" vs target "dona paz")
+    if match_tokens and title_tokens:
+        title_missing = [t for t in match_tokens if t not in title_tokens and t not in title_norm]
+        if title_missing:
+            return {"match_score": 0.18, "status": "MISMATCH", "reasons": [f"different_vessel_title:missing={title_missing}"]}
+
     if base_name and (base_name == title_base or base_name in title_norm):
         score += 0.42
         reasons.append("title_name_match")
     elif match_tokens:
-        hit_ratio = sum(1 for t in match_tokens if re.search(rf"\b{re.escape(t)}\b", combined)) / len(match_tokens)
-        if hit_ratio >= 0.85:
-            score += 0.34
-            reasons.append("passage_name_match")
-        elif hit_ratio >= 0.5 and len(match_tokens) >= 2:
-            score += 0.16
-            reasons.append("partial_name_match")
+        title_hit_ratio = sum(1 for t in match_tokens if re.search(rf"\b{re.escape(t)}\b", title_norm)) / len(match_tokens)
+        if title_hit_ratio >= 0.85:
+            score += 0.40
+            reasons.append("title_tokens_match")
         else:
-            return {"match_score": 0.15, "status": "MISMATCH", "reasons": ["vessel_name_absent"]}
+            return {"match_score": 0.15, "status": "MISMATCH", "reasons": ["vessel_name_absent_from_title"]}
 
     # 4. Incident year compatibility (distinguishes different vessels with same name or different incidents!)
-    rec_years = extract_years_from_text(str(record.get("date") or ""))
+    rec_date_str = str(record.get("date") or "")
+    rec_years = extract_years_from_text(rec_date_str)
+    rec_has_exact_date = bool(re.search(r"\b\d{4}-\d{2}-\d{2}\b", rec_date_str))
     src_years = extract_years_from_text(
-        f"{source.passage} {source.structured_facts.get('sinking_date', '')} {source.structured_facts.get('point_in_time', '')}"
+        f"{source.passage} {source.structured_facts.get('sinking_date', '')} {source.structured_facts.get('point_in_time', '')} {source.structured_facts.get('date', '')}"
     )
     if rec_years and src_years:
         target_y = rec_years[0]
@@ -191,9 +205,17 @@ def assess_source_identity(
         if min_diff == 0:
             score += 0.28
             reasons.append(f"exact_year_match:{target_y}")
-        elif min_diff <= 1:
+        elif min_diff <= 1 and not rec_has_exact_date:
             score += 0.18
             reasons.append(f"adjacent_year_match:{target_y}")
+        elif min_diff <= 1:
+            # Exact-date record with a different year is weak (only plausible across Dec 31 / Jan 1)
+            if "-12-31" in rec_date_str or "-01-01" in rec_date_str:
+                score += 0.12
+                reasons.append(f"year_boundary_match:{target_y}")
+            else:
+                score -= 0.20
+                reasons.append(f"exact_date_year_diff:record={target_y},source={src_years[:3]}")
         elif min_diff <= 3:
             score += 0.05
             reasons.append(f"near_year_variance:{min_diff}y")

@@ -227,6 +227,9 @@ def build_grounded_description(
     orig_desc = str(record.get("desc") or "").strip()
     best_src = None
     for s in sorted(matched_sources, key=lambda x: (x.source_tier, -len(x.passage))):
+        # Exclude synthetic pipe-delimited Wikidata stub summaries from prose description replacement
+        if s.source_type == "wikidata":
+            continue
         if s.ok and s.source_tier <= 3 and not s.is_circular_mirror and len(s.passage) >= 80:
             best_src = s
             break
