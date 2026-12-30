@@ -228,7 +228,19 @@ body {
   font-family: var(--font-text);
   overflow-x: hidden;
 }
-main > section, main > .section, footer.footer, footer.closing {
+main > :is(section, .section), footer.footer, footer.closing {
+  position: relative !important;
+  display: block !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+main > :is(section, .section) > :is(.wrap, .container),
+footer.footer > .wrap,
+footer.closing > .wrap {
+  position: relative !important;
+  display: block !important;
   height: auto !important;
   min-height: 0 !important;
 }
@@ -496,6 +508,12 @@ header.nav .nav__actions .btn--primary:hover { filter: brightness(1.1); }
 .nw-fallback__coords {
   font-family: var(--font-mono); font-size: 11px; color: #8fa0bc;
 }
+.nw-fallback__nophoto {
+  margin-top: 6px; display: inline-block;
+  font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.05em; text-transform: uppercase;
+  color: #94a3b8; background: rgba(7, 11, 20, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.24); padding: 2px 8px; border-radius: 999px;
+}
 
 .nw-rank {
   position: absolute; top: 12px; left: 12px; z-index: 2;
@@ -666,7 +684,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
       <div class="nw-hero__stats">
         <div class="nw-kpi"><span class="nw-kpi__v">200</span><span class="nw-kpi__k">Curated Wrecks</span></div>
         <div class="nw-kpi"><span class="nw-kpi__v">154+</span><span class="nw-kpi__k">Full Histories</span></div>
-        <div class="nw-kpi"><span class="nw-kpi__v">102</span><span class="nw-kpi__k">Archival Photos</span></div>
+        <div class="nw-kpi"><span class="nw-kpi__v">84</span><span class="nw-kpi__k">Archival Photos</span></div>
         <div class="nw-kpi"><span class="nw-kpi__v">1628–2026</span><span class="nw-kpi__k">Historical Span</span></div>
       </div>
       <p class="nw-quick-links">Prefer themed hubs? Browse <a href="/explore/">Explore collections</a>, filter by class (<a href="/category/ferry/">Passenger/Ferry</a>, <a href="/category/military/">Military</a>, <a href="/category/submarine/">Submarine</a>, <a href="/category/cargo/">Cargo</a>, <a href="/category/enviro/">Environmental</a>), or jump to key years (<a href="/year/1912/">1912</a>, <a href="/year/1915/">1915</a>, <a href="/year/1941/">1941</a>, <a href="/year/1945/">1945</a>, <a href="/year/1987/">1987</a>, <a href="/year/1994/">1994</a>).</p>
@@ -697,7 +715,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
         </select>
         <label class="nw-photo-toggle" id="nwPhotoLabel">
           <input type="checkbox" id="nwPhotoOnly">
-          <span>Photos only (102)</span>
+          <span>Photos only (84)</span>
         </label>
       </div>
       <div class="nw-pills-row">
@@ -727,6 +745,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">1945</span>
             <span class="nw-fallback__coords">55.12°N, 17.42°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -769,6 +788,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">1945</span>
             <span class="nw-fallback__coords">55.20°N, 18.30°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -805,18 +825,19 @@ footer.footer .footer__col h4 { margin-top: 0; }
       <a class="nw-card__link-wrap" href="/wreck/cap-arcona/">
         
       <div class="nw-card__media">
-        <img class="nw-card__img" src="https://upload.wikimedia.org/wikipedia/commons/9/91/2015_08_13_Prisonschiffe_April_1945_IMG_1058_S_k.JPG?utm_source=en.wikipedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail_unscaled" alt="Cap Arcona historical photograph" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+        <img class="nw-card__img" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Cap_Arcona_1.JPG/500px-Cap_Arcona_1.JPG" alt="Cap Arcona historical photograph" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
         <div class="nw-fallback" style="display:none;--cat-c:#eab949;">
           <div class="nw-fallback__grid" aria-hidden="true"></div>
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">1945</span>
             <span class="nw-fallback__coords">54.06°N, 10.84°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
         <span class="nw-rank">#03</span>
         <span class="nw-cat" style="color:#eab949;background:rgba(227,178,60,0.14);border-color:rgba(227,178,60,0.36);">Cargo / Merchant</span>
-        <span class="nw-photo-tag" title="CC BY 3.0">Archival Photo</span>
+        <span class="nw-photo-tag" title="Public Domain / CC">Archival Photo</span>
       </div>
         <div class="nw-card__body">
           <div class="nw-card__top-meta">
@@ -853,6 +874,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">1945</span>
             <span class="nw-fallback__coords">54.68°N, 16.85°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -904,6 +926,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">1987</span>
             <span class="nw-fallback__coords">12.25°N, 121.78°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -939,18 +962,19 @@ footer.footer .footer__col h4 { margin-top: 0; }
       <a class="nw-card__link-wrap" href="/wreck/lancastria/">
         
       <div class="nw-card__media">
-        <img class="nw-card__img" src="https://upload.wikimedia.org/wikipedia/commons/c/ce/HMSLancastriaMemorialSt.Nazaire.JPG?utm_source=en.wikipedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail_unscaled" alt="RMS Lancastria historical photograph" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+        <img class="nw-card__img" src="https://upload.wikimedia.org/wikipedia/commons/9/9b/RMS_Lancastria.jpg?utm_source=en.wikipedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail_unscaled" alt="RMS Lancastria historical photograph" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
         <div class="nw-fallback" style="display:none;--cat-c:#2dd4bf;">
           <div class="nw-fallback__grid" aria-hidden="true"></div>
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">1940</span>
             <span class="nw-fallback__coords">47.15°N, 2.18°W</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
         <span class="nw-rank">#06</span>
         <span class="nw-cat" style="color:#2dd4bf;background:rgba(45,212,191,0.14);border-color:rgba(45,212,191,0.34);">Passenger / Ferry</span>
-        <span class="nw-photo-tag" title="Public domain">Archival Photo</span>
+        <span class="nw-photo-tag" title="CC BY 2.0">Archival Photo</span>
       </div>
         <div class="nw-card__body">
           <div class="nw-card__top-meta">
@@ -977,22 +1001,31 @@ footer.footer .footer__col h4 { margin-top: 0; }
         <a class="nw-btn-globe" href="/globe/?wreck=lancastria" title="Inspect RMS Lancastria on the 3D globe">3D Globe</a>
       </div>
     </article>
-    <article class="nw-card" data-rank="7" data-cat="cargo" data-era="wwii" data-year="1944" data-deaths="5620" data-name="junyo maru" data-photo="1" data-search="junyo maru 1944-09-18 indian ocean, off sumatra cargo / merchant jun&#x27;yō maru (順陽丸) was a cargo steamship that was built in scotland in 1913, served a succession of british owners until 1927, and was then in japanese ownership until a royal navy submarine sank her in 1944…">
+    <article class="nw-card" data-rank="7" data-cat="cargo" data-era="wwii" data-year="1944" data-deaths="5620" data-name="junyo maru" data-photo="0" data-search="junyo maru 1944-09-18 indian ocean, off sumatra cargo / merchant jun&#x27;yō maru (順陽丸) was a cargo steamship that was built in scotland in 1913, served a succession of british owners until 1927, and was then in japanese ownership until a royal navy submarine sank her in 1944…">
       <a class="nw-card__link-wrap" href="/wreck/junyo-maru/">
         
       <div class="nw-card__media">
-        <img class="nw-card__img" src="https://upload.wikimedia.org/wikipedia/commons/5/58/HMS_Tradewind.jpg?utm_source=en.wikipedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail_unscaled" alt="Junyo Maru historical photograph" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
-        <div class="nw-fallback" style="display:none;--cat-c:#eab949;">
+        
+        <div class="nw-fallback" style="--cat-c:#eab949;">
           <div class="nw-fallback__grid" aria-hidden="true"></div>
+          <div class="nw-fallback__compass" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.3">
+              <circle cx="32" cy="32" r="24" opacity="0.35"/>
+              <circle cx="32" cy="32" r="14" stroke-dasharray="3 3" opacity="0.5"/>
+              <path d="M32 4v10M32 50v10M4 32h10M50 32h10" opacity="0.45"/>
+              <polygon points="32,14 36.5,32 32,36 27.5,32" fill="currentColor" opacity="0.85"/>
+              <polygon points="32,50 36.5,32 32,28 27.5,32" fill="currentColor" opacity="0.25"/>
+            </svg>
+          </div>
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">1944</span>
             <span class="nw-fallback__coords">3.95°S, 100.04°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
         <span class="nw-rank">#07</span>
         <span class="nw-cat" style="color:#eab949;background:rgba(227,178,60,0.14);border-color:rgba(227,178,60,0.36);">Cargo / Merchant</span>
-        <span class="nw-photo-tag" title="Public domain">Archival Photo</span>
       </div>
         <div class="nw-card__body">
           <div class="nw-card__top-meta">
@@ -1038,6 +1071,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">1944</span>
             <span class="nw-fallback__coords">29.75°N, 128.25°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -1079,6 +1113,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">1941</span>
             <span class="nw-fallback__coords">44.25°N, 34.28°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -1121,6 +1156,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">1945</span>
             <span class="nw-fallback__coords">30.37°N, 128.07°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -1163,6 +1199,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">1941</span>
             <span class="nw-fallback__coords">48.17°N, 16.20°W</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -1205,6 +1242,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">1944</span>
             <span class="nw-fallback__coords">15.00°N, 120.00°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -1247,6 +1285,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">1944</span>
             <span class="nw-fallback__coords">37.60°N, 23.80°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -1283,18 +1322,19 @@ footer.footer .footer__col h4 { margin-top: 0; }
       <a class="nw-card__link-wrap" href="/wreck/titanic/">
         
       <div class="nw-card__media">
-        <img class="nw-card__img" src="https://upload.wikimedia.org/wikipedia/commons/c/c9/19120415_New_Liner_Titanic_Hits_an_Iceberg_-_The_New_York_Times.png?utm_source=en.wikipedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail_unscaled" alt="RMS Titanic historical photograph" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+        <img class="nw-card__img" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/RMS_Titanic_3_%28cropped_to_ship%29.jpg/500px-RMS_Titanic_3_%28cropped_to_ship%29.jpg" alt="RMS Titanic historical photograph" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
         <div class="nw-fallback" style="display:none;--cat-c:#2dd4bf;">
           <div class="nw-fallback__grid" aria-hidden="true"></div>
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">1912</span>
             <span class="nw-fallback__coords">41.73°N, 49.95°W</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
         <span class="nw-rank">#14</span>
         <span class="nw-cat" style="color:#2dd4bf;background:rgba(45,212,191,0.14);border-color:rgba(45,212,191,0.34);">Passenger / Ferry</span>
-        <span class="nw-photo-tag" title="Public domain">Archival Photo</span>
+        <span class="nw-photo-tag" title="Public Domain / CC">Archival Photo</span>
       </div>
         <div class="nw-card__body">
           <div class="nw-card__top-meta">
@@ -1331,6 +1371,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">1915</span>
             <span class="nw-fallback__coords">51.40°N, 8.55°W</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -1373,6 +1414,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">1941</span>
             <span class="nw-fallback__coords">21.36°N, 157.95°W</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -1409,18 +1451,19 @@ footer.footer .footer__col h4 { margin-top: 0; }
       <a class="nw-card__link-wrap" href="/wreck/empress-of-ireland/">
         
       <div class="nw-card__media">
-        <img class="nw-card__img" src="https://upload.wikimedia.org/wikipedia/commons/2/24/19060630_Empress_of_Ireland_Sails_-_The_London_Standard.jpg?utm_source=en.wikipedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail_unscaled" alt="RMS Empress of Ireland historical photograph" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+        <img class="nw-card__img" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/RMS_Empress_of_Ireland_Colored_Picture.png/500px-RMS_Empress_of_Ireland_Colored_Picture.png" alt="RMS Empress of Ireland historical photograph" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
         <div class="nw-fallback" style="display:none;--cat-c:#2dd4bf;">
           <div class="nw-fallback__grid" aria-hidden="true"></div>
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">1914</span>
             <span class="nw-fallback__coords">48.62°N, 68.41°W</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
         <span class="nw-rank">#17</span>
         <span class="nw-cat" style="color:#2dd4bf;background:rgba(45,212,191,0.14);border-color:rgba(45,212,191,0.34);">Passenger / Ferry</span>
-        <span class="nw-photo-tag" title="Public domain">Archival Photo</span>
+        <span class="nw-photo-tag" title="Public Domain / CC">Archival Photo</span>
       </div>
         <div class="nw-card__body">
           <div class="nw-card__top-meta">
@@ -1457,6 +1500,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">1944</span>
             <span class="nw-fallback__coords">31.00°N, 129.00°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -1499,6 +1543,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">1994</span>
             <span class="nw-fallback__coords">59.38°N, 21.69°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -1550,6 +1595,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">1944</span>
             <span class="nw-fallback__coords">34.00°N, 125.00°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -1581,22 +1627,31 @@ footer.footer .footer__col h4 { margin-top: 0; }
         <a class="nw-btn-globe" href="/globe/?wreck=nikkin-maru" title="Inspect Nikkin Maru on the 3D globe">3D Globe</a>
       </div>
     </article>
-    <article class="nw-card" data-rank="21" data-cat="military" data-era="wwii" data-year="1944" data-deaths="3000" data-name="tango maru" data-photo="1" data-search="tango maru 1944-02-25 between java and ambon military tango maru (丹後丸) was a cargo motor ship that was built in germany in 1926 and sunk off the coast of bali in 1944. she was launched as rendsburg for the deutsch-australische dampfschiffs-gesellschaft (dadg)…">
+    <article class="nw-card" data-rank="21" data-cat="military" data-era="wwii" data-year="1944" data-deaths="3000" data-name="tango maru" data-photo="0" data-search="tango maru 1944-02-25 between java and ambon military tango maru (丹後丸) was a cargo motor ship that was built in germany in 1926 and sunk off the coast of bali in 1944. she was launched as rendsburg for the deutsch-australische dampfschiffs-gesellschaft (dadg)…">
       <a class="nw-card__link-wrap" href="/wreck/tango-maru/">
         
       <div class="nw-card__media">
-        <img class="nw-card__img" src="https://upload.wikimedia.org/wikipedia/commons/9/9d/USS_Rasher%3B0826901.jpg?utm_source=en.wikipedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail_unscaled" alt="Tango Maru historical photograph" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
-        <div class="nw-fallback" style="display:none;--cat-c:#f2855e;">
+        
+        <div class="nw-fallback" style="--cat-c:#f2855e;">
           <div class="nw-fallback__grid" aria-hidden="true"></div>
+          <div class="nw-fallback__compass" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.3">
+              <circle cx="32" cy="32" r="24" opacity="0.35"/>
+              <circle cx="32" cy="32" r="14" stroke-dasharray="3 3" opacity="0.5"/>
+              <path d="M32 4v10M32 50v10M4 32h10M50 32h10" opacity="0.45"/>
+              <polygon points="32,14 36.5,32 32,36 27.5,32" fill="currentColor" opacity="0.85"/>
+              <polygon points="32,50 36.5,32 32,28 27.5,32" fill="currentColor" opacity="0.25"/>
+            </svg>
+          </div>
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">1944</span>
             <span class="nw-fallback__coords">7.00°S, 120.00°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
         <span class="nw-rank">#21</span>
         <span class="nw-cat" style="color:#f2855e;background:rgba(232,115,74,0.16);border-color:rgba(232,115,74,0.38);">Military</span>
-        <span class="nw-photo-tag" title="Public domain">Archival Photo</span>
       </div>
         <div class="nw-card__body">
           <div class="nw-card__top-meta">
@@ -1633,6 +1688,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">1948</span>
             <span class="nw-fallback__coords">31.30°N, 121.90°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -1675,6 +1731,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">2015</span>
             <span class="nw-fallback__coords">29.96°N, 113.10°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -1726,6 +1783,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">1945</span>
             <span class="nw-fallback__coords">54.10°N, 10.85°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -1776,6 +1834,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">1944</span>
             <span class="nw-fallback__coords">59.40°N, 24.40°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -1826,6 +1885,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">1944</span>
             <span class="nw-fallback__coords">35.40°N, 24.50°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -1876,6 +1936,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">1944</span>
             <span class="nw-fallback__coords">31.00°N, 122.50°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -1926,6 +1987,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">1944</span>
             <span class="nw-fallback__coords">67.30°N, 14.60°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -1957,22 +2019,31 @@ footer.footer .footer__col h4 { margin-top: 0; }
         <a class="nw-btn-globe" href="/globe/?wreck=rigel" title="Inspect Rigel on the 3D globe">3D Globe</a>
       </div>
     </article>
-    <article class="nw-card" data-rank="29" data-cat="submarine" data-era="2000plus" data-year="2000" data-deaths="118" data-name="k-141 kursk" data-photo="1" data-search="k-141 kursk 2000-08-12 barents sea, arctic russia submarine the russian nuclear submarine k-141 kursk sank in an accident on 12 august 2000 in the barents sea, with the death of all 118 personnel on board. the submarine, which was of the project 949a-class (oscar ii…">
+    <article class="nw-card" data-rank="29" data-cat="submarine" data-era="2000plus" data-year="2000" data-deaths="118" data-name="k-141 kursk" data-photo="0" data-search="k-141 kursk 2000-08-12 barents sea, arctic russia submarine the russian nuclear submarine k-141 kursk sank in an accident on 12 august 2000 in the barents sea, with the death of all 118 personnel on board. the submarine, which was of the project 949a-class (oscar ii…">
       <a class="nw-card__link-wrap" href="/wreck/k-141-kursk/">
         
       <div class="nw-card__media">
-        <img class="nw-card__img" src="https://upload.wikimedia.org/wikipedia/commons/6/69/AS-28_Priz.png?utm_source=en.wikipedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail_unscaled" alt="K-141 Kursk historical photograph" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
-        <div class="nw-fallback" style="display:none;--cat-c:#b79cf8;">
+        
+        <div class="nw-fallback" style="--cat-c:#b79cf8;">
           <div class="nw-fallback__grid" aria-hidden="true"></div>
+          <div class="nw-fallback__compass" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.3">
+              <circle cx="32" cy="32" r="24" opacity="0.35"/>
+              <circle cx="32" cy="32" r="14" stroke-dasharray="3 3" opacity="0.5"/>
+              <path d="M32 4v10M32 50v10M4 32h10M50 32h10" opacity="0.45"/>
+              <polygon points="32,14 36.5,32 32,36 27.5,32" fill="currentColor" opacity="0.85"/>
+              <polygon points="32,50 36.5,32 32,28 27.5,32" fill="currentColor" opacity="0.25"/>
+            </svg>
+          </div>
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">2000</span>
             <span class="nw-fallback__coords">69.62°N, 37.58°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
         <span class="nw-rank">#29</span>
         <span class="nw-cat" style="color:#b79cf8;background:rgba(167,139,250,0.16);border-color:rgba(167,139,250,0.38);">Submarine</span>
-        <span class="nw-photo-tag" title="Public domain">Archival Photo</span>
       </div>
         <div class="nw-card__body">
           <div class="nw-card__top-meta">
@@ -2009,6 +2080,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">1941</span>
             <span class="nw-fallback__coords">44.60°N, 33.50°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -2051,6 +2123,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">1956</span>
             <span class="nw-fallback__coords">40.30°N, 69.69°W</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -2093,6 +2166,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">2012</span>
             <span class="nw-fallback__coords">42.37°N, 10.92°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -2135,6 +2209,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">1916</span>
             <span class="nw-fallback__coords">37.72°N, 24.28°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -2171,18 +2246,19 @@ footer.footer .footer__col h4 { margin-top: 0; }
       <a class="nw-card__link-wrap" href="/wreck/edmund-fitzgerald/">
         
       <div class="nw-card__media">
-        <img class="nw-card__img" src="https://upload.wikimedia.org/wikipedia/commons/b/b5/Cumulus_clouds_in_fair_weather.jpeg?utm_source=en.wikipedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail_unscaled" alt="SS Edmund Fitzgerald historical photograph" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+        <img class="nw-card__img" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Edmund_Fitzgerald%2C_1971%2C_3_of_4_%28restored%3B_cropped%29.jpg/500px-Edmund_Fitzgerald%2C_1971%2C_3_of_4_%28restored%3B_cropped%29.jpg" alt="SS Edmund Fitzgerald historical photograph" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
         <div class="nw-fallback" style="display:none;--cat-c:#eab949;">
           <div class="nw-fallback__grid" aria-hidden="true"></div>
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">1975</span>
             <span class="nw-fallback__coords">47.00°N, 85.11°W</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
         <span class="nw-rank">#34</span>
         <span class="nw-cat" style="color:#eab949;background:rgba(227,178,60,0.14);border-color:rgba(227,178,60,0.36);">Cargo / Merchant</span>
-        <span class="nw-photo-tag" title="CC BY-SA 2.0">Archival Photo</span>
+        <span class="nw-photo-tag" title="Public Domain / CC">Archival Photo</span>
       </div>
         <div class="nw-card__body">
           <div class="nw-card__top-meta">
@@ -2219,6 +2295,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">2010</span>
             <span class="nw-fallback__coords">28.74°N, 88.39°W</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -2255,18 +2332,19 @@ footer.footer .footer__col h4 { margin-top: 0; }
       <a class="nw-card__link-wrap" href="/wreck/exxon-valdez/">
         
       <div class="nw-card__media">
-        <img class="nw-card__img" src="https://upload.wikimedia.org/wikipedia/commons/9/9e/OilPoolFromValdezSpill.jpeg?utm_source=en.wikipedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail_unscaled" alt="Exxon Valdez historical photograph" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+        <img class="nw-card__img" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Exxon_Valdez_Aerial.jpg/500px-Exxon_Valdez_Aerial.jpg" alt="Exxon Valdez historical photograph" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
         <div class="nw-fallback" style="display:none;--cat-c:#d89a5b;">
           <div class="nw-fallback__grid" aria-hidden="true"></div>
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">1989</span>
             <span class="nw-fallback__coords">60.84°N, 146.88°W</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
         <span class="nw-rank">#36</span>
         <span class="nw-cat" style="color:#d89a5b;background:rgba(201,139,74,0.16);border-color:rgba(201,139,74,0.38);">Environmental</span>
-        <span class="nw-photo-tag" title="Public domain">Archival Photo</span>
+        <span class="nw-photo-tag" title="Public Domain / CC">Archival Photo</span>
       </div>
         <div class="nw-card__body">
           <div class="nw-card__top-meta">
@@ -2303,6 +2381,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">1917</span>
             <span class="nw-fallback__coords">44.67°N, 63.59°W</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -2354,6 +2433,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">1944</span>
             <span class="nw-fallback__coords">30.40°N, 128.28°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -2404,6 +2484,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">1916</span>
             <span class="nw-fallback__coords">40.32°N, 19.17°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -2445,6 +2526,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">1943</span>
             <span class="nw-fallback__coords">35.45°N, 24.17°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -2487,6 +2569,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">1943</span>
             <span class="nw-fallback__coords">72.16°N, 28.41°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -2529,6 +2612,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">1943</span>
             <span class="nw-fallback__coords">15.00°N, 120.00°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -2580,6 +2664,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">1945</span>
             <span class="nw-fallback__coords">25.00°N, 120.00°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -2611,22 +2696,31 @@ footer.footer .footer__col h4 { margin-top: 0; }
         <a class="nw-btn-globe" href="/globe/?wreck=awa-maru" title="Inspect Awa Maru on the 3D globe">3D Globe</a>
       </div>
     </article>
-    <article class="nw-card" data-rank="44" data-cat="ferry" data-era="2000plus" data-year="2002" data-deaths="1863" data-name="mv le joola" data-photo="1" data-search="mv le joola 2002-09-26 atlantic ocean, off the gambia / senegal passenger / ferry mv le joola was a senegalese government-owned roll-on/roll-off ferry that capsized off the coast of the gambia on 26 september 2002, with 1,863 deaths and 64 survivors. the majority of passengers were…">
+    <article class="nw-card" data-rank="44" data-cat="ferry" data-era="2000plus" data-year="2002" data-deaths="1863" data-name="mv le joola" data-photo="0" data-search="mv le joola 2002-09-26 atlantic ocean, off the gambia / senegal passenger / ferry mv le joola was a senegalese government-owned roll-on/roll-off ferry that capsized off the coast of the gambia on 26 september 2002, with 1,863 deaths and 64 survivors. the majority of passengers were…">
       <a class="nw-card__link-wrap" href="/wreck/le-joola/">
         
       <div class="nw-card__media">
-        <img class="nw-card__img" src="https://upload.wikimedia.org/wikipedia/commons/d/d1/MVjoola_Locator.png?utm_source=en.wikipedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail_unscaled" alt="MV Le Joola historical photograph" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
-        <div class="nw-fallback" style="display:none;--cat-c:#2dd4bf;">
+        
+        <div class="nw-fallback" style="--cat-c:#2dd4bf;">
           <div class="nw-fallback__grid" aria-hidden="true"></div>
+          <div class="nw-fallback__compass" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.3">
+              <circle cx="32" cy="32" r="24" opacity="0.35"/>
+              <circle cx="32" cy="32" r="14" stroke-dasharray="3 3" opacity="0.5"/>
+              <path d="M32 4v10M32 50v10M4 32h10M50 32h10" opacity="0.45"/>
+              <polygon points="32,14 36.5,32 32,36 27.5,32" fill="currentColor" opacity="0.85"/>
+              <polygon points="32,50 36.5,32 32,28 27.5,32" fill="currentColor" opacity="0.25"/>
+            </svg>
+          </div>
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">2002</span>
             <span class="nw-fallback__coords">13.52°N, 17.13°W</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
         <span class="nw-rank">#44</span>
         <span class="nw-cat" style="color:#2dd4bf;background:rgba(45,212,191,0.14);border-color:rgba(45,212,191,0.34);">Passenger / Ferry</span>
-        <span class="nw-photo-tag" title="CC BY-SA 3.0">Archival Photo</span>
       </div>
         <div class="nw-card__body">
           <div class="nw-card__top-meta">
@@ -2672,6 +2766,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">1943</span>
             <span class="nw-fallback__coords">6.93°S, 148.27°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -2722,6 +2817,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">1943</span>
             <span class="nw-fallback__coords">36.40°N, 28.20°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -2763,6 +2859,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">1944</span>
             <span class="nw-fallback__coords">20.00°N, 120.00°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -2799,18 +2896,19 @@ footer.footer .footer__col h4 { margin-top: 0; }
       <a class="nw-card__link-wrap" href="/wreck/hood/">
         
       <div class="nw-card__media">
-        <img class="nw-card__img" src="https://upload.wikimedia.org/wikipedia/commons/4/46/060529_Hood_explosion_sketch.jpg?utm_source=en.wikipedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail_unscaled" alt="HMS Hood historical photograph" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+        <img class="nw-card__img" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/HMS_Hood_%2851%29_-_March_17%2C_1924.jpg/500px-HMS_Hood_%2851%29_-_March_17%2C_1924.jpg" alt="HMS Hood historical photograph" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
         <div class="nw-fallback" style="display:none;--cat-c:#eab949;">
           <div class="nw-fallback__grid" aria-hidden="true"></div>
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">1914</span>
             <span class="nw-fallback__coords">50.57°N, 2.42°W</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
         <span class="nw-rank">#48</span>
         <span class="nw-cat" style="color:#eab949;background:rgba(227,178,60,0.14);border-color:rgba(227,178,60,0.36);">Cargo / Merchant</span>
-        <span class="nw-photo-tag" title="Public domain">Archival Photo</span>
+        <span class="nw-photo-tag" title="Public Domain / CC">Archival Photo</span>
       </div>
         <div class="nw-card__body">
           <div class="nw-card__top-meta">
@@ -2841,18 +2939,19 @@ footer.footer .footer__col h4 { margin-top: 0; }
       <a class="nw-card__link-wrap" href="/wreck/vasa/">
         
       <div class="nw-card__media">
-        <img class="nw-card__img" src="https://upload.wikimedia.org/wikipedia/commons/4/43/17th_century_salvaging.jpg?utm_source=en.wikipedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail_unscaled" alt="Vasa historical photograph" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+        <img class="nw-card__img" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/The_Vasa_from_the_Bow.jpg/500px-The_Vasa_from_the_Bow.jpg" alt="Vasa historical photograph" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
         <div class="nw-fallback" style="display:none;--cat-c:#eab949;">
           <div class="nw-fallback__grid" aria-hidden="true"></div>
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">1628</span>
             <span class="nw-fallback__coords">59.33°N, 18.09°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
         <span class="nw-rank">#49</span>
         <span class="nw-cat" style="color:#eab949;background:rgba(227,178,60,0.14);border-color:rgba(227,178,60,0.36);">Cargo / Merchant</span>
-        <span class="nw-photo-tag" title="Public domain">Archival Photo</span>
+        <span class="nw-photo-tag" title="Public Domain / CC">Archival Photo</span>
       </div>
         <div class="nw-card__body">
           <div class="nw-card__top-meta">
@@ -2898,6 +2997,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">1999</span>
             <span class="nw-fallback__coords">18.50°N, 119.38°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -2939,6 +3039,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">1918</span>
             <span class="nw-fallback__coords">49.47°N, 19.77°W</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -2971,22 +3072,31 @@ footer.footer .footer__col h4 { margin-top: 0; }
         <a class="nw-btn-globe" href="/globe/?wreck=carpathia" title="Inspect RMS Carpathia on the 3D globe">3D Globe</a>
       </div>
     </article>
-    <article class="nw-card" data-rank="52" data-cat="cargo" data-era="pre1900" data-year="1822" data-deaths="1600" data-name="tek sing" data-photo="1" data-search="tek sing 6 february 1822 south china sea cargo / merchant the tek sing (simplified chinese: 泰兴号; traditional chinese: 泰興號; pinyin: tài xīng hào; wade–giles: t&#x27;ai⁴ hsing¹ hao⁴) was a large three-masted chinese ocean-going junk which sank on 6 february 1822, in an…">
+    <article class="nw-card" data-rank="52" data-cat="cargo" data-era="pre1900" data-year="1822" data-deaths="1600" data-name="tek sing" data-photo="0" data-search="tek sing 6 february 1822 south china sea cargo / merchant the tek sing (simplified chinese: 泰兴号; traditional chinese: 泰興號; pinyin: tài xīng hào; wade–giles: t&#x27;ai⁴ hsing¹ hao⁴) was a large three-masted chinese ocean-going junk which sank on 6 february 1822, in an…">
       <a class="nw-card__link-wrap" href="/wreck/tek-sing/">
         
       <div class="nw-card__media">
-        <img class="nw-card__img" src="https://upload.wikimedia.org/wikipedia/commons/0/02/%D0%97%D0%B0%D1%82%D0%BE%D0%BD%D1%83%D0%B2%D1%88%D0%B8%D0%B9_%D0%B3%D1%80%D1%83%D0%B7_Tek_Sing.png?utm_source=en.wikipedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail_unscaled" alt="Tek Sing historical photograph" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
-        <div class="nw-fallback" style="display:none;--cat-c:#eab949;">
+        
+        <div class="nw-fallback" style="--cat-c:#eab949;">
           <div class="nw-fallback__grid" aria-hidden="true"></div>
+          <div class="nw-fallback__compass" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.3">
+              <circle cx="32" cy="32" r="24" opacity="0.35"/>
+              <circle cx="32" cy="32" r="14" stroke-dasharray="3 3" opacity="0.5"/>
+              <path d="M32 4v10M32 50v10M4 32h10M50 32h10" opacity="0.45"/>
+              <polygon points="32,14 36.5,32 32,36 27.5,32" fill="currentColor" opacity="0.85"/>
+              <polygon points="32,50 36.5,32 32,28 27.5,32" fill="currentColor" opacity="0.25"/>
+            </svg>
+          </div>
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">1822</span>
             <span class="nw-fallback__coords">2.42°S, 107.07°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
         <span class="nw-rank">#52</span>
         <span class="nw-cat" style="color:#eab949;background:rgba(227,178,60,0.14);border-color:rgba(227,178,60,0.36);">Cargo / Merchant</span>
-        <span class="nw-photo-tag" title="CC BY-SA 4.0">Archival Photo</span>
       </div>
         <div class="nw-card__body">
           <div class="nw-card__top-meta">
@@ -3023,6 +3133,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">1945</span>
             <span class="nw-fallback__coords">24.04°N, 141.31°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -3065,6 +3176,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">1941</span>
             <span class="nw-fallback__coords">27.81°N, 33.92°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -3101,18 +3213,19 @@ footer.footer .footer__col h4 { margin-top: 0; }
       <a class="nw-card__link-wrap" href="/wreck/sultana/">
         
       <div class="nw-card__media">
-        <img class="nw-card__img" src="https://upload.wikimedia.org/wikipedia/commons/6/62/%D0%9F%D0%B0%D0%BC%D1%8F%D1%82%D0%BD%D0%B8%D0%BA_%D0%B6%D0%B5%D1%80%D1%82%D0%B2%D0%B0%D0%BC_%D0%BA%D0%B0%D1%82%D0%B0%D1%81%D1%82%D1%80%D0%BE%D1%84%D1%8B_%D0%A1%D1%83%D0%BB%D1%82%D0%B0%D0%BD%D1%88%D0%B8_27_%D0%B0%D0%BF%D1%80%D0%B5%D0%BB%D1%8F_1865_%D0%B3%D0%BE%D0%B4%D0%B0_%D0%BD%D0%B0_%D0%9C%D0%B0%D1%83%D0%BD%D1%82_%D0%9E%D0%BB%D0%B8%D0%B2%2C_%D0%B1%D0%BB%D0%B8%D0%B7_%D0%B1%D0%B0%D0%BF%D1%82%D0%B8%D1%81%D1%82%D1%81%D0%BA%D0%BE%D0%B9_%D1%86%D0%B5%D1%80%D0%BA%D0%B2%D0%B8_%D0%B2_%D0%9D%D0%BE%D0%BA%D1%81%D0%B2%D0%B8%D0%BB%D0%BB%D0%B5_%28%D0%A2%D0%B5%D0%BD%D0%BD%D0%B5%D1%81%D1%81%D0%B8%29.jpg?utm_source=en.wikipedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail_unscaled" alt="Sultana historical photograph" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+        <img class="nw-card__img" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Ill-fated_Sultana%2C_Helena%2C_Arkansas%2C_April_27%2C_1865.jpg/500px-Ill-fated_Sultana%2C_Helena%2C_Arkansas%2C_April_27%2C_1865.jpg" alt="Sultana historical photograph" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
         <div class="nw-fallback" style="display:none;--cat-c:#2dd4bf;">
           <div class="nw-fallback__grid" aria-hidden="true"></div>
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">1865</span>
             <span class="nw-fallback__coords">35.25°N, 90.05°W</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
         <span class="nw-rank">#55</span>
         <span class="nw-cat" style="color:#2dd4bf;background:rgba(45,212,191,0.14);border-color:rgba(45,212,191,0.34);">Passenger / Ferry</span>
-        <span class="nw-photo-tag" title="Copyrighted free use">Archival Photo</span>
+        <span class="nw-photo-tag" title="Public Domain / CC">Archival Photo</span>
       </div>
         <div class="nw-card__body">
           <div class="nw-card__top-meta">
@@ -3158,6 +3271,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">1914</span>
             <span class="nw-fallback__coords">52.25°N, 3.70°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -3199,6 +3313,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">1916</span>
             <span class="nw-fallback__coords">38.45°N, 7.50°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -3241,6 +3356,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">1954</span>
             <span class="nw-fallback__coords">41.77°N, 140.69°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -3292,6 +3408,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">1916</span>
             <span class="nw-fallback__coords">57.04°N, 6.12°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -3333,6 +3450,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">1916</span>
             <span class="nw-fallback__coords">57.04°N, 6.12°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -3384,6 +3502,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">1914</span>
             <span class="nw-fallback__coords">36.98°S, 73.81°W</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -3425,6 +3544,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">1915</span>
             <span class="nw-fallback__coords">41.89°N, 87.63°W</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -3476,6 +3596,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">2015</span>
             <span class="nw-fallback__coords">33.50°N, 12.50°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -3517,6 +3638,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">2001</span>
             <span class="nw-fallback__coords">60.88°N, 147.18°W</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -3559,6 +3681,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">1939</span>
             <span class="nw-fallback__coords">58.88°N, 2.99°W</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -3591,22 +3714,31 @@ footer.footer .footer__col h4 { margin-top: 0; }
         <a class="nw-btn-globe" href="/globe/?wreck=royal-oak" title="Inspect HMS Royal Oak on the 3D globe">3D Globe</a>
       </div>
     </article>
-    <article class="nw-card" data-rank="66" data-cat="cargo" data-era="1900-1938" data-year="1904" data-deaths="1021" data-name="general slocum" data-photo="1" data-search="general slocum 1904-06-15 east river, new york city cargo / merchant on june 15, 1904, ps general slocum, a paddle steamer of the knickerbocker steam company, caught fire and sank in the east river of new york city. at the time of the disaster, she was on a chartered run…">
+    <article class="nw-card" data-rank="66" data-cat="cargo" data-era="1900-1938" data-year="1904" data-deaths="1021" data-name="general slocum" data-photo="0" data-search="general slocum 1904-06-15 east river, new york city cargo / merchant on june 15, 1904, ps general slocum, a paddle steamer of the knickerbocker steam company, caught fire and sank in the east river of new york city. at the time of the disaster, she was on a chartered run…">
       <a class="nw-card__link-wrap" href="/wreck/general-slocum/">
         
       <div class="nw-card__media">
-        <img class="nw-card__img" src="https://upload.wikimedia.org/wikipedia/commons/a/a9/%22General_Slocum%22_Disaster_marker_-_Astoria_Park%2C_Queens.jpg?utm_source=en.wikipedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail_unscaled" alt="General Slocum historical photograph" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
-        <div class="nw-fallback" style="display:none;--cat-c:#eab949;">
+        
+        <div class="nw-fallback" style="--cat-c:#eab949;">
           <div class="nw-fallback__grid" aria-hidden="true"></div>
+          <div class="nw-fallback__compass" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.3">
+              <circle cx="32" cy="32" r="24" opacity="0.35"/>
+              <circle cx="32" cy="32" r="14" stroke-dasharray="3 3" opacity="0.5"/>
+              <path d="M32 4v10M32 50v10M4 32h10M50 32h10" opacity="0.45"/>
+              <polygon points="32,14 36.5,32 32,36 27.5,32" fill="currentColor" opacity="0.85"/>
+              <polygon points="32,50 36.5,32 32,28 27.5,32" fill="currentColor" opacity="0.25"/>
+            </svg>
+          </div>
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">1904</span>
             <span class="nw-fallback__coords">40.78°N, 73.95°W</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
         <span class="nw-rank">#66</span>
         <span class="nw-cat" style="color:#eab949;background:rgba(227,178,60,0.14);border-color:rgba(227,178,60,0.36);">Cargo / Merchant</span>
-        <span class="nw-photo-tag" title="CC BY-SA 4.0">Archival Photo</span>
       </div>
         <div class="nw-card__body">
           <div class="nw-card__top-meta">
@@ -3643,6 +3775,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">2006</span>
             <span class="nw-fallback__coords">27.00°N, 34.20°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -3694,6 +3827,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">1921</span>
             <span class="nw-fallback__coords">23.23°N, 117.28°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -3744,6 +3878,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">1916</span>
             <span class="nw-fallback__coords">36.40°N, 22.50°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -3785,6 +3920,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">1914</span>
             <span class="nw-fallback__coords">51.42°N, 0.65°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -3821,18 +3957,19 @@ footer.footer .footer__col h4 { margin-top: 0; }
       <a class="nw-card__link-wrap" href="/wreck/indianapolis/">
         
       <div class="nw-card__media">
-        <img class="nw-card__img" src="https://upload.wikimedia.org/wikipedia/commons/3/3a/Hunter_Scott.jpg?utm_source=en.wikipedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail_unscaled" alt="USS Indianapolis historical photograph" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+        <img class="nw-card__img" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/USS_Indianapolis_%28CA-35%29_underway_at_sea_on_27_September_1939_%2880-G-425615%29.jpg/500px-USS_Indianapolis_%28CA-35%29_underway_at_sea_on_27_September_1939_%2880-G-425615%29.jpg" alt="USS Indianapolis historical photograph" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
         <div class="nw-fallback" style="display:none;--cat-c:#f2855e;">
           <div class="nw-fallback__grid" aria-hidden="true"></div>
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">1945</span>
             <span class="nw-fallback__coords">12.02°N, 134.48°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
         <span class="nw-rank">#71</span>
         <span class="nw-cat" style="color:#f2855e;background:rgba(232,115,74,0.16);border-color:rgba(232,115,74,0.38);">Military</span>
-        <span class="nw-photo-tag" title="Public domain">Archival Photo</span>
+        <span class="nw-photo-tag" title="Public Domain / CC">Archival Photo</span>
       </div>
         <div class="nw-card__body">
           <div class="nw-card__top-meta">
@@ -3859,22 +3996,31 @@ footer.footer .footer__col h4 { margin-top: 0; }
         <a class="nw-btn-globe" href="/globe/?wreck=indianapolis" title="Inspect USS Indianapolis on the 3D globe">3D Globe</a>
       </div>
     </article>
-    <article class="nw-card" data-rank="72" data-cat="cargo" data-era="pre1900" data-year="1811" data-deaths="903" data-name="hms defence" data-photo="1" data-search="hms defence 24 december 1811 of europe cargo / merchant hms defence was a 74-gun bellona-class third-rate ship of the line of the royal navy, built by israel pownoll and launched on 31 march 1763 at plymouth dockyard. she was one of the most famous ships of the…">
+    <article class="nw-card" data-rank="72" data-cat="cargo" data-era="pre1900" data-year="1811" data-deaths="903" data-name="hms defence" data-photo="0" data-search="hms defence 24 december 1811 of europe cargo / merchant hms defence was a 74-gun bellona-class third-rate ship of the line of the royal navy, built by israel pownoll and launched on 31 march 1763 at plymouth dockyard. she was one of the most famous ships of the…">
       <a class="nw-card__link-wrap" href="/wreck/defence/">
         
       <div class="nw-card__media">
-        <img class="nw-card__img" src="https://upload.wikimedia.org/wikipedia/commons/6/64/Lastcruise.jpg?utm_source=en.wikipedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail_unscaled" alt="HMS Defence historical photograph" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
-        <div class="nw-fallback" style="display:none;--cat-c:#eab949;">
+        
+        <div class="nw-fallback" style="--cat-c:#eab949;">
           <div class="nw-fallback__grid" aria-hidden="true"></div>
+          <div class="nw-fallback__compass" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.3">
+              <circle cx="32" cy="32" r="24" opacity="0.35"/>
+              <circle cx="32" cy="32" r="14" stroke-dasharray="3 3" opacity="0.5"/>
+              <path d="M32 4v10M32 50v10M4 32h10M50 32h10" opacity="0.45"/>
+              <polygon points="32,14 36.5,32 32,36 27.5,32" fill="currentColor" opacity="0.85"/>
+              <polygon points="32,50 36.5,32 32,28 27.5,32" fill="currentColor" opacity="0.25"/>
+            </svg>
+          </div>
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">1811</span>
             <span class="nw-fallback__coords">56.36°N, 8.10°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
         <span class="nw-rank">#72</span>
         <span class="nw-cat" style="color:#eab949;background:rgba(227,178,60,0.14);border-color:rgba(227,178,60,0.36);">Cargo / Merchant</span>
-        <span class="nw-photo-tag" title="CC BY-SA 3.0">Archival Photo</span>
       </div>
         <div class="nw-card__body">
           <div class="nw-card__top-meta">
@@ -3901,22 +4047,31 @@ footer.footer .footer__col h4 { margin-top: 0; }
         <a class="nw-btn-globe" href="/globe/?wreck=defence" title="Inspect HMS Defence on the 3D globe">3D Globe</a>
       </div>
     </article>
-    <article class="nw-card" data-rank="73" data-cat="ferry" data-era="2000plus" data-year="2008" data-deaths="800" data-name="princess of the stars" data-photo="1" data-search="princess of the stars 2008-06-21 sibuyan sea, philippines passenger / ferry mv princess of the stars was a passenger ferry owned by filipino shipping company sulpicio lines, that capsized and sank on june 21, 2008, off the coast of san fernando, romblon at the height of typhoon…">
+    <article class="nw-card" data-rank="73" data-cat="ferry" data-era="2000plus" data-year="2008" data-deaths="800" data-name="princess of the stars" data-photo="0" data-search="princess of the stars 2008-06-21 sibuyan sea, philippines passenger / ferry mv princess of the stars was a passenger ferry owned by filipino shipping company sulpicio lines, that capsized and sank on june 21, 2008, off the coast of san fernando, romblon at the height of typhoon…">
       <a class="nw-card__link-wrap" href="/wreck/princess-of-the-stars/">
         
       <div class="nw-card__media">
-        <img class="nw-card__img" src="https://upload.wikimedia.org/wikipedia/commons/8/8c/Ph_locator_romblon_san_fernando.png?utm_source=en.wikipedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail_unscaled" alt="Princess of the Stars historical photograph" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
-        <div class="nw-fallback" style="display:none;--cat-c:#2dd4bf;">
+        
+        <div class="nw-fallback" style="--cat-c:#2dd4bf;">
           <div class="nw-fallback__grid" aria-hidden="true"></div>
+          <div class="nw-fallback__compass" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.3">
+              <circle cx="32" cy="32" r="24" opacity="0.35"/>
+              <circle cx="32" cy="32" r="14" stroke-dasharray="3 3" opacity="0.5"/>
+              <path d="M32 4v10M32 50v10M4 32h10M50 32h10" opacity="0.45"/>
+              <polygon points="32,14 36.5,32 32,36 27.5,32" fill="currentColor" opacity="0.85"/>
+              <polygon points="32,50 36.5,32 32,28 27.5,32" fill="currentColor" opacity="0.25"/>
+            </svg>
+          </div>
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">2008</span>
             <span class="nw-fallback__coords">12.37°N, 122.48°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
         <span class="nw-rank">#73</span>
         <span class="nw-cat" style="color:#2dd4bf;background:rgba(45,212,191,0.14);border-color:rgba(45,212,191,0.34);">Passenger / Ferry</span>
-        <span class="nw-photo-tag" title="CC BY-SA 3.0">Archival Photo</span>
       </div>
         <div class="nw-card__body">
           <div class="nw-card__top-meta">
@@ -3953,6 +4108,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">1916</span>
             <span class="nw-fallback__coords">57.04°N, 6.12°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -3995,6 +4151,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">2006</span>
             <span class="nw-fallback__coords">27.03°N, 34.88°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -4037,6 +4194,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">1996</span>
             <span class="nw-fallback__coords">1.98°S, 32.32°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -4079,6 +4237,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">1807</span>
             <span class="nw-fallback__coords">19.70°S, 63.40°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -4121,6 +4280,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">1857</span>
             <span class="nw-fallback__coords">59.95°N, 27.28°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -4163,6 +4323,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">1917</span>
             <span class="nw-fallback__coords">50.50°N, 1.52°W</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -4214,6 +4375,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">1917</span>
             <span class="nw-fallback__coords">35.37°N, 18.53°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -4255,6 +4417,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">1915</span>
             <span class="nw-fallback__coords">55.00°N, 3.50°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -4297,6 +4460,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">1811</span>
             <span class="nw-fallback__coords">56.36°N, 8.10°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -4339,6 +4503,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">1991</span>
             <span class="nw-fallback__coords">27.25°N, 33.94°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -4381,6 +4546,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">1941</span>
             <span class="nw-fallback__coords">3.62°N, 104.47°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -4423,6 +4589,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">1915</span>
             <span class="nw-fallback__coords">39.80°N, 18.40°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -4465,6 +4632,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">1800</span>
             <span class="nw-fallback__coords">43.05°N, 9.35°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -4516,6 +4684,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">1981</span>
             <span class="nw-fallback__coords">5.74°S, 108.80°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -4557,6 +4726,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">1819</span>
             <span class="nw-fallback__coords">62.33°S, 60.50°W</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -4599,6 +4769,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">1986</span>
             <span class="nw-fallback__coords">44.60°N, 37.89°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -4641,6 +4812,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">1918</span>
             <span class="nw-fallback__coords">34.00°N, 131.60°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -4683,6 +4855,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">1878</span>
             <span class="nw-fallback__coords">51.50°N, 0.10°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -4715,22 +4888,31 @@ footer.footer .footer__col h4 { margin-top: 0; }
         <a class="nw-btn-globe" href="/globe/?wreck=princess-alice" title="Inspect SS Princess Alice on the 3D globe">3D Globe</a>
       </div>
     </article>
-    <article class="nw-card" data-rank="92" data-cat="ferry" data-era="pre1900" data-year="1898" data-deaths="565" data-name="la bourgogne" data-photo="1" data-search="la bourgogne 1898-07-04 off sable island, nova scotia passenger / ferry ss la bourgogne was a compagnie générale transatlantique (cgt) ocean liner and mail ship that was launched in france in 1886. when new, she set a record for the fastest westbound transatlantic crossing from…">
+    <article class="nw-card" data-rank="92" data-cat="ferry" data-era="pre1900" data-year="1898" data-deaths="565" data-name="la bourgogne" data-photo="0" data-search="la bourgogne 1898-07-04 off sable island, nova scotia passenger / ferry ss la bourgogne was a compagnie générale transatlantique (cgt) ocean liner and mail ship that was launched in france in 1886. when new, she set a record for the fastest westbound transatlantic crossing from…">
       <a class="nw-card__link-wrap" href="/wreck/la-bourgogne/">
         
       <div class="nw-card__media">
-        <img class="nw-card__img" src="https://upload.wikimedia.org/wikipedia/commons/0/08/%28R._M._S._%22Campania%22_in_the_Mersey%29_%28LOC%29_%2816801704191%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail_unscaled" alt="La Bourgogne historical photograph" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
-        <div class="nw-fallback" style="display:none;--cat-c:#2dd4bf;">
+        
+        <div class="nw-fallback" style="--cat-c:#2dd4bf;">
           <div class="nw-fallback__grid" aria-hidden="true"></div>
+          <div class="nw-fallback__compass" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.3">
+              <circle cx="32" cy="32" r="24" opacity="0.35"/>
+              <circle cx="32" cy="32" r="14" stroke-dasharray="3 3" opacity="0.5"/>
+              <path d="M32 4v10M32 50v10M4 32h10M50 32h10" opacity="0.45"/>
+              <polygon points="32,14 36.5,32 32,36 27.5,32" fill="currentColor" opacity="0.85"/>
+              <polygon points="32,50 36.5,32 32,28 27.5,32" fill="currentColor" opacity="0.25"/>
+            </svg>
+          </div>
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">1898</span>
             <span class="nw-fallback__coords">43.93°N, 60.20°W</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
         <span class="nw-rank">#92</span>
         <span class="nw-cat" style="color:#2dd4bf;background:rgba(45,212,191,0.14);border-color:rgba(45,212,191,0.34);">Passenger / Ferry</span>
-        <span class="nw-photo-tag" title="No restrictions">Archival Photo</span>
       </div>
         <div class="nw-card__body">
           <div class="nw-card__top-meta">
@@ -4757,22 +4939,31 @@ footer.footer .footer__col h4 { margin-top: 0; }
         <a class="nw-btn-globe" href="/globe/?wreck=la-bourgogne" title="Inspect La Bourgogne on the 3D globe">3D Globe</a>
       </div>
     </article>
-    <article class="nw-card" data-rank="93" data-cat="ferry" data-era="pre1900" data-year="1891" data-deaths="564" data-name="utopia" data-photo="1" data-search="utopia 1891-03-17 bay of gibraltar passenger / ferry ss utopia was a transatlantic passenger steamship built in 1874 by robert duncan &amp; co of glasgow. from 1874 to 1882 she operated on anchor line routes from glasgow to new york city, from glasgow to bombay…">
+    <article class="nw-card" data-rank="93" data-cat="ferry" data-era="pre1900" data-year="1891" data-deaths="564" data-name="utopia" data-photo="0" data-search="utopia 1891-03-17 bay of gibraltar passenger / ferry ss utopia was a transatlantic passenger steamship built in 1874 by robert duncan &amp; co of glasgow. from 1874 to 1882 she operated on anchor line routes from glasgow to new york city, from glasgow to bombay…">
       <a class="nw-card__link-wrap" href="/wreck/utopia/">
         
       <div class="nw-card__media">
-        <img class="nw-card__img" src="https://upload.wikimedia.org/wikipedia/commons/0/04/HMSAnsonCirca1897.jpg?utm_source=en.wikipedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail_unscaled" alt="Utopia historical photograph" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
-        <div class="nw-fallback" style="display:none;--cat-c:#2dd4bf;">
+        
+        <div class="nw-fallback" style="--cat-c:#2dd4bf;">
           <div class="nw-fallback__grid" aria-hidden="true"></div>
+          <div class="nw-fallback__compass" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.3">
+              <circle cx="32" cy="32" r="24" opacity="0.35"/>
+              <circle cx="32" cy="32" r="14" stroke-dasharray="3 3" opacity="0.5"/>
+              <path d="M32 4v10M32 50v10M4 32h10M50 32h10" opacity="0.45"/>
+              <polygon points="32,14 36.5,32 32,36 27.5,32" fill="currentColor" opacity="0.85"/>
+              <polygon points="32,50 36.5,32 32,28 27.5,32" fill="currentColor" opacity="0.25"/>
+            </svg>
+          </div>
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">1891</span>
             <span class="nw-fallback__coords">36.11°N, 5.35°W</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
         <span class="nw-rank">#93</span>
         <span class="nw-cat" style="color:#2dd4bf;background:rgba(45,212,191,0.14);border-color:rgba(45,212,191,0.34);">Passenger / Ferry</span>
-        <span class="nw-photo-tag" title="Public domain">Archival Photo</span>
       </div>
         <div class="nw-card__body">
           <div class="nw-card__top-meta">
@@ -4799,22 +4990,31 @@ footer.footer .footer__col h4 { margin-top: 0; }
         <a class="nw-btn-globe" href="/globe/?wreck=utopia" title="Inspect Utopia on the 3D globe">3D Globe</a>
       </div>
     </article>
-    <article class="nw-card" data-rank="94" data-cat="ferry" data-era="2000plus" data-year="2014" data-deaths="304" data-name="mv sewol" data-photo="1" data-search="mv sewol 2014-04-16 yellow sea, off jindo, south korea passenger / ferry on the morning of wednesday, 16 april 2014, the south korean ferry mv sewol sank while en route from incheon towards jeju city in south korea. the 6,825-ton vessel sent a distress signal from about 2.7…">
+    <article class="nw-card" data-rank="94" data-cat="ferry" data-era="2000plus" data-year="2014" data-deaths="304" data-name="mv sewol" data-photo="0" data-search="mv sewol 2014-04-16 yellow sea, off jindo, south korea passenger / ferry on the morning of wednesday, 16 april 2014, the south korean ferry mv sewol sank while en route from incheon towards jeju city in south korea. the 6,825-ton vessel sent a distress signal from about 2.7…">
       <a class="nw-card__link-wrap" href="/wreck/sewol/">
         
       <div class="nw-card__media">
-        <img class="nw-card__img" src="https://upload.wikimedia.org/wikipedia/en/6/6b/Sewol_passengers_on_morning_of_April_16.jpg?utm_source=en.wikipedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail_unscaled" alt="MV Sewol historical photograph" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
-        <div class="nw-fallback" style="display:none;--cat-c:#2dd4bf;">
+        
+        <div class="nw-fallback" style="--cat-c:#2dd4bf;">
           <div class="nw-fallback__grid" aria-hidden="true"></div>
+          <div class="nw-fallback__compass" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.3">
+              <circle cx="32" cy="32" r="24" opacity="0.35"/>
+              <circle cx="32" cy="32" r="14" stroke-dasharray="3 3" opacity="0.5"/>
+              <path d="M32 4v10M32 50v10M4 32h10M50 32h10" opacity="0.45"/>
+              <polygon points="32,14 36.5,32 32,36 27.5,32" fill="currentColor" opacity="0.85"/>
+              <polygon points="32,50 36.5,32 32,28 27.5,32" fill="currentColor" opacity="0.25"/>
+            </svg>
+          </div>
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">2014</span>
             <span class="nw-fallback__coords">34.22°N, 125.95°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
         <span class="nw-rank">#94</span>
         <span class="nw-cat" style="color:#2dd4bf;background:rgba(45,212,191,0.14);border-color:rgba(45,212,191,0.34);">Passenger / Ferry</span>
-        <span class="nw-photo-tag" title="Fair use">Archival Photo</span>
       </div>
         <div class="nw-card__body">
           <div class="nw-card__top-meta">
@@ -4851,6 +5051,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">1941</span>
             <span class="nw-fallback__coords">3.55°N, 104.48°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -4902,6 +5103,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">1982</span>
             <span class="nw-fallback__coords">55.27°S, 61.87°W</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -4952,6 +5154,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">2026</span>
             <span class="nw-fallback__coords">9.00°N, 120.00°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -4993,6 +5196,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">1987</span>
             <span class="nw-fallback__coords">51.35°N, 3.20°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -5035,6 +5239,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">2006</span>
             <span class="nw-fallback__coords">3.00°S, 112.00°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -5077,6 +5282,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">1927</span>
             <span class="nw-fallback__coords">22.00°S, 35.00°W</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -5128,6 +5334,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">2011</span>
             <span class="nw-fallback__coords">5.90°S, 39.50°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -5178,6 +5385,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">2018</span>
             <span class="nw-fallback__coords">2.27°S, 32.88°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -5219,6 +5427,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">1893</span>
             <span class="nw-fallback__coords">34.45°N, 35.83°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -5270,6 +5479,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">2003</span>
             <span class="nw-fallback__coords">23.00°N, 90.50°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -5311,6 +5521,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">1963</span>
             <span class="nw-fallback__coords">41.73°N, 64.97°W</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -5353,6 +5564,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">1971</span>
             <span class="nw-fallback__coords">17.70°N, 83.30°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -5395,6 +5607,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">1919</span>
             <span class="nw-fallback__coords">58.21°N, 6.37°W</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -5446,6 +5659,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">2013</span>
             <span class="nw-fallback__coords">18.93°N, 72.84°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -5477,22 +5691,31 @@ footer.footer .footer__col h4 { margin-top: 0; }
         <a class="nw-btn-globe" href="/globe/?wreck=sindhurakshak" title="Inspect INS Sindhurakshak on the 3D globe">3D Globe</a>
       </div>
     </article>
-    <article class="nw-card" data-rank="109" data-cat="ferry" data-era="2000plus" data-year="2014" data-deaths="251" data-name="lake albert boat disaster" data-photo="1" data-search="lake albert boat disaster 2014-03-22 lake albert passenger / ferry on march 22, 2014, a boat traveling on africa&#x27;s lake albert capsized. according to local police, 45 survivors were rescued. officially, 251 people died in the accident.">
+    <article class="nw-card" data-rank="109" data-cat="ferry" data-era="2000plus" data-year="2014" data-deaths="251" data-name="lake albert boat disaster" data-photo="0" data-search="lake albert boat disaster 2014-03-22 lake albert passenger / ferry on march 22, 2014, a boat traveling on africa&#x27;s lake albert capsized. according to local police, 45 survivors were rescued. officially, 251 people died in the accident.">
       <a class="nw-card__link-wrap" href="/wreck/lake-albert-boat-disaster/">
         
       <div class="nw-card__media">
-        <img class="nw-card__img" src="https://upload.wikimedia.org/wikipedia/commons/b/b4/Bundibugyo_District_Uganda.png?utm_source=en.wikipedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail_unscaled" alt="Lake Albert boat disaster historical photograph" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
-        <div class="nw-fallback" style="display:none;--cat-c:#2dd4bf;">
+        
+        <div class="nw-fallback" style="--cat-c:#2dd4bf;">
           <div class="nw-fallback__grid" aria-hidden="true"></div>
+          <div class="nw-fallback__compass" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.3">
+              <circle cx="32" cy="32" r="24" opacity="0.35"/>
+              <circle cx="32" cy="32" r="14" stroke-dasharray="3 3" opacity="0.5"/>
+              <path d="M32 4v10M32 50v10M4 32h10M50 32h10" opacity="0.45"/>
+              <polygon points="32,14 36.5,32 32,36 27.5,32" fill="currentColor" opacity="0.85"/>
+              <polygon points="32,50 36.5,32 32,28 27.5,32" fill="currentColor" opacity="0.25"/>
+            </svg>
+          </div>
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">2014</span>
             <span class="nw-fallback__coords">1.70°N, 31.00°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
         <span class="nw-rank">#109</span>
         <span class="nw-cat" style="color:#2dd4bf;background:rgba(45,212,191,0.14);border-color:rgba(45,212,191,0.34);">Passenger / Ferry</span>
-        <span class="nw-photo-tag" title="CC BY-SA 3.0">Archival Photo</span>
       </div>
         <div class="nw-card__body">
           <div class="nw-card__top-meta">
@@ -5538,6 +5761,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">2010</span>
             <span class="nw-fallback__coords">37.93°N, 124.60°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -5579,6 +5803,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">2017</span>
             <span class="nw-fallback__coords">46.12°S, 59.69°W</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -5621,6 +5846,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">2019</span>
             <span class="nw-fallback__coords">34.05°N, 119.74°W</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -5663,6 +5889,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">1934</span>
             <span class="nw-fallback__coords">40.22°N, 73.97°W</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -5714,6 +5941,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">2024</span>
             <span class="nw-fallback__coords">38.08°N, 13.38°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -5764,6 +5992,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">2023</span>
             <span class="nw-fallback__coords">41.73°N, 49.95°W</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -5814,6 +6043,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">1967</span>
             <span class="nw-fallback__coords">49.91°N, 6.38°W</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -5864,6 +6094,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">1978</span>
             <span class="nw-fallback__coords">48.59°N, 4.74°W</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -5914,6 +6145,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">2002</span>
             <span class="nw-fallback__coords">51.04°N, 1.55°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -5945,22 +6177,31 @@ footer.footer .footer__col h4 { margin-top: 0; }
         <a class="nw-btn-globe" href="/globe/?wreck=tricolor" title="Inspect Tricolor on the 3D globe">3D Globe</a>
       </div>
     </article>
-    <article class="nw-card" data-rank="119" data-cat="enviro" data-era="2000plus" data-year="2020" data-deaths="0" data-name="mv wakashio" data-photo="1" data-search="mv wakashio 2020-07-25 indian ocean, off mauritius environmental the mv wakashio oil spill occurred on 25 july 2020 at around 16:00 utc, when the japanese-controlled bulk carrier mv wakashio ran aground on a coral reef off the southern coast of mauritius. the ship began…">
+    <article class="nw-card" data-rank="119" data-cat="enviro" data-era="2000plus" data-year="2020" data-deaths="0" data-name="mv wakashio" data-photo="0" data-search="mv wakashio 2020-07-25 indian ocean, off mauritius environmental the mv wakashio oil spill occurred on 25 july 2020 at around 16:00 utc, when the japanese-controlled bulk carrier mv wakashio ran aground on a coral reef off the southern coast of mauritius. the ship began…">
       <a class="nw-card__link-wrap" href="/wreck/wakashio/">
         
       <div class="nw-card__media">
-        <img class="nw-card__img" src="https://upload.wikimedia.org/wikipedia/commons/c/c5/IMO_helping_to_mitigate_the_impacts_of_MV_Wakashio_oil_spill_in_Mauritius_-_50237761237.jpg?utm_source=en.wikipedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail_unscaled" alt="MV Wakashio historical photograph" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
-        <div class="nw-fallback" style="display:none;--cat-c:#d89a5b;">
+        
+        <div class="nw-fallback" style="--cat-c:#d89a5b;">
           <div class="nw-fallback__grid" aria-hidden="true"></div>
+          <div class="nw-fallback__compass" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.3">
+              <circle cx="32" cy="32" r="24" opacity="0.35"/>
+              <circle cx="32" cy="32" r="14" stroke-dasharray="3 3" opacity="0.5"/>
+              <path d="M32 4v10M32 50v10M4 32h10M50 32h10" opacity="0.45"/>
+              <polygon points="32,14 36.5,32 32,36 27.5,32" fill="currentColor" opacity="0.85"/>
+              <polygon points="32,50 36.5,32 32,28 27.5,32" fill="currentColor" opacity="0.25"/>
+            </svg>
+          </div>
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">2020</span>
             <span class="nw-fallback__coords">20.43°S, 57.73°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
         <span class="nw-rank">#119</span>
         <span class="nw-cat" style="color:#d89a5b;background:rgba(201,139,74,0.16);border-color:rgba(201,139,74,0.38);">Environmental</span>
-        <span class="nw-photo-tag" title="CC BY 2.0">Archival Photo</span>
       </div>
         <div class="nw-card__body">
           <div class="nw-card__top-meta">
@@ -6006,6 +6247,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">2019</span>
             <span class="nw-fallback__coords">31.13°N, 81.39°W</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -6056,6 +6298,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">2021</span>
             <span class="nw-fallback__coords">30.02°N, 32.58°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -6106,6 +6349,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">2021</span>
             <span class="nw-fallback__coords">7.08°N, 79.78°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -6156,6 +6400,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">1939</span>
             <span class="nw-fallback__coords">56.72°N, 14.42°W</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -6206,6 +6451,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">2004</span>
             <span class="nw-fallback__coords">14.45°N, 120.65°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -6247,6 +6493,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">1928</span>
             <span class="nw-fallback__coords">37.25°N, 70.75°W</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -6298,6 +6545,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">1941</span>
             <span class="nw-fallback__coords">51.40°N, 27.00°W</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -6348,6 +6596,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">2026</span>
             <span class="nw-fallback__coords">23.99°N, 121.62°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -6398,6 +6647,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">2026</span>
             <span class="nw-fallback__coords">23.99°N, 121.62°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -6448,6 +6698,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">2026</span>
             <span class="nw-fallback__coords">38.06°N, 25.72°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -6498,6 +6749,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">2026</span>
             <span class="nw-fallback__coords">15.00°N, 115.00°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -6548,6 +6800,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">2026</span>
             <span class="nw-fallback__coords">21.72°N, 72.39°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -6598,6 +6851,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">2026</span>
             <span class="nw-fallback__coords">42.63°N, 70.72°W</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -6648,6 +6902,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">2026</span>
             <span class="nw-fallback__coords">51.87°N, 12.58°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -6698,6 +6953,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">2026</span>
             <span class="nw-fallback__coords">7.94°N, 98.35°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -6739,6 +6995,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">1939</span>
             <span class="nw-fallback__coords">53.44°N, 3.90°W</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -6771,22 +7028,31 @@ footer.footer .footer__col h4 { margin-top: 0; }
         <a class="nw-btn-globe" href="/globe/?wreck=thetis" title="Inspect HMS Thetis on the 3D globe">3D Globe</a>
       </div>
     </article>
-    <article class="nw-card" data-rank="136" data-cat="submarine" data-era="1946-1999" data-year="1968" data-deaths="99" data-name="uss scorpion" data-photo="1" data-search="uss scorpion 1968-05-22 atlantic ocean, southwest of the azores submarine uss scorpion (ssn-589) was a skipjack-class nuclear-powered submarine that served in the united states navy, the sixth vessel and second submarine to carry that name.">
+    <article class="nw-card" data-rank="136" data-cat="submarine" data-era="1946-1999" data-year="1968" data-deaths="99" data-name="uss scorpion" data-photo="0" data-search="uss scorpion 1968-05-22 atlantic ocean, southwest of the azores submarine uss scorpion (ssn-589) was a skipjack-class nuclear-powered submarine that served in the united states navy, the sixth vessel and second submarine to carry that name.">
       <a class="nw-card__link-wrap" href="/wreck/scorpion/">
         
       <div class="nw-card__media">
-        <img class="nw-card__img" src="https://upload.wikimedia.org/wikipedia/commons/3/3a/Shaft_end_still.jpg?utm_source=en.wikipedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail_unscaled" alt="USS Scorpion historical photograph" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
-        <div class="nw-fallback" style="display:none;--cat-c:#b79cf8;">
+        
+        <div class="nw-fallback" style="--cat-c:#b79cf8;">
           <div class="nw-fallback__grid" aria-hidden="true"></div>
+          <div class="nw-fallback__compass" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.3">
+              <circle cx="32" cy="32" r="24" opacity="0.35"/>
+              <circle cx="32" cy="32" r="14" stroke-dasharray="3 3" opacity="0.5"/>
+              <path d="M32 4v10M32 50v10M4 32h10M50 32h10" opacity="0.45"/>
+              <polygon points="32,14 36.5,32 32,36 27.5,32" fill="currentColor" opacity="0.85"/>
+              <polygon points="32,50 36.5,32 32,28 27.5,32" fill="currentColor" opacity="0.25"/>
+            </svg>
+          </div>
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">1968</span>
             <span class="nw-fallback__coords">32.92°N, 33.15°W</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
         <span class="nw-rank">#136</span>
         <span class="nw-cat" style="color:#b79cf8;background:rgba(167,139,250,0.16);border-color:rgba(167,139,250,0.38);">Submarine</span>
-        <span class="nw-photo-tag" title="Public domain">Archival Photo</span>
       </div>
         <div class="nw-card__body">
           <div class="nw-card__top-meta">
@@ -6823,6 +7089,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">1982</span>
             <span class="nw-fallback__coords">46.63°N, 48.39°W</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -6874,6 +7141,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">1964</span>
             <span class="nw-fallback__coords">35.28°S, 150.18°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -6905,22 +7173,31 @@ footer.footer .footer__col h4 { margin-top: 0; }
         <a class="nw-btn-globe" href="/globe/?wreck=hmhs-melbourne-hmas-voyager" title="Inspect HMHS Melbourne / HMAS Voyager on the 3D globe">3D Globe</a>
       </div>
     </article>
-    <article class="nw-card" data-rank="139" data-cat="ferry" data-era="2000plus" data-year="2012" data-deaths="147" data-name="mv shariatpur 1" data-photo="1" data-search="mv shariatpur 1 2012-03-12 meghna river passenger / ferry the mv shariatpur 1 was a double deck ferry that capsized in march 2012 after colliding with a cargo ship on bangladesh&#x27;s meghna river, killing 147 people.">
+    <article class="nw-card" data-rank="139" data-cat="ferry" data-era="2000plus" data-year="2012" data-deaths="147" data-name="mv shariatpur 1" data-photo="0" data-search="mv shariatpur 1 2012-03-12 meghna river passenger / ferry the mv shariatpur 1 was a double deck ferry that capsized in march 2012 after colliding with a cargo ship on bangladesh&#x27;s meghna river, killing 147 people.">
       <a class="nw-card__link-wrap" href="/wreck/shariatpur-1/">
         
       <div class="nw-card__media">
-        <img class="nw-card__img" src="https://upload.wikimedia.org/wikipedia/commons/e/ec/Pride_of_burgundy.jpg?utm_source=en.wikipedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail_unscaled" alt="MV Shariatpur 1 historical photograph" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
-        <div class="nw-fallback" style="display:none;--cat-c:#2dd4bf;">
+        
+        <div class="nw-fallback" style="--cat-c:#2dd4bf;">
           <div class="nw-fallback__grid" aria-hidden="true"></div>
+          <div class="nw-fallback__compass" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.3">
+              <circle cx="32" cy="32" r="24" opacity="0.35"/>
+              <circle cx="32" cy="32" r="14" stroke-dasharray="3 3" opacity="0.5"/>
+              <path d="M32 4v10M32 50v10M4 32h10M50 32h10" opacity="0.45"/>
+              <polygon points="32,14 36.5,32 32,36 27.5,32" fill="currentColor" opacity="0.85"/>
+              <polygon points="32,50 36.5,32 32,28 27.5,32" fill="currentColor" opacity="0.25"/>
+            </svg>
+          </div>
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">2012</span>
             <span class="nw-fallback__coords">23.00°N, 90.50°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
         <span class="nw-rank">#139</span>
         <span class="nw-cat" style="color:#2dd4bf;background:rgba(45,212,191,0.14);border-color:rgba(45,212,191,0.34);">Passenger / Ferry</span>
-        <span class="nw-photo-tag" title="CC BY-SA 3.0">Archival Photo</span>
       </div>
         <div class="nw-card__body">
           <div class="nw-card__top-meta">
@@ -6966,6 +7243,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">2021</span>
             <span class="nw-fallback__coords">8.24°S, 115.16°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -7016,6 +7294,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">2026</span>
             <span class="nw-fallback__coords">49.99°N, 2.24°W</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -7066,6 +7345,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">2026</span>
             <span class="nw-fallback__coords">10.71°N, 107.80°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -7116,6 +7396,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">2026</span>
             <span class="nw-fallback__coords">8.00°N, 66.11°W</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -7166,6 +7447,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">2026</span>
             <span class="nw-fallback__coords">15.00°N, 75.00°W</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -7216,6 +7498,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">2026</span>
             <span class="nw-fallback__coords">40.69°N, 28.32°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -7266,6 +7549,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">2026</span>
             <span class="nw-fallback__coords">0.70°S, 120.94°W</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -7316,6 +7600,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">2026</span>
             <span class="nw-fallback__coords">15.00°N, 75.00°W</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -7366,6 +7651,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">2026</span>
             <span class="nw-fallback__coords">20.00°N, 135.00°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -7416,6 +7702,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">2026</span>
             <span class="nw-fallback__coords">42.76°N, 124.52°W</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -7466,6 +7753,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">2026</span>
             <span class="nw-fallback__coords">34.03°S, 25.70°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -7516,6 +7804,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">2026</span>
             <span class="nw-fallback__coords">35.00°N, 20.00°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -7566,6 +7855,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">2026</span>
             <span class="nw-fallback__coords">15.00°N, 115.00°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -7616,6 +7906,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">2026</span>
             <span class="nw-fallback__coords">45.62°N, 3.66°W</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -7666,6 +7957,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">2026</span>
             <span class="nw-fallback__coords">1.34°S, 79.37°W</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -7716,6 +8008,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">2026</span>
             <span class="nw-fallback__coords">40.27°N, 2.21°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -7766,6 +8059,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">2026</span>
             <span class="nw-fallback__coords">57.45°N, 152.48°W</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -7797,22 +8091,31 @@ footer.footer .footer__col h4 { margin-top: 0; }
         <a class="nw-btn-globe" href="/globe/?wreck=quantum" title="Inspect Quantum on the 3D globe">3D Globe</a>
       </div>
     </article>
-    <article class="nw-card" data-rank="157" data-cat="cargo" data-era="2000plus" data-year="2026" data-deaths="0" data-name="devon bay" data-photo="1" data-search="devon bay 2026-01-23 scarborough shoal cargo / merchant devon bay was a singaporean bulk carrier that was built in 2013 and serviced asia. on january 23, 2026, the vessel capsized and sank in the south china sea near the disputed atoll of scarborough shoal after…">
+    <article class="nw-card" data-rank="157" data-cat="cargo" data-era="2000plus" data-year="2026" data-deaths="0" data-name="devon bay" data-photo="0" data-search="devon bay 2026-01-23 scarborough shoal cargo / merchant devon bay was a singaporean bulk carrier that was built in 2013 and serviced asia. on january 23, 2026, the vessel capsized and sank in the south china sea near the disputed atoll of scarborough shoal after…">
       <a class="nw-card__link-wrap" href="/wreck/devon-bay/">
         
       <div class="nw-card__media">
-        <img class="nw-card__img" src="https://upload.wikimedia.org/wikipedia/commons/d/d9/G_U2ar8boAA5TXF.jpg?utm_source=en.wikipedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail_unscaled" alt="Devon Bay historical photograph" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
-        <div class="nw-fallback" style="display:none;--cat-c:#eab949;">
+        
+        <div class="nw-fallback" style="--cat-c:#eab949;">
           <div class="nw-fallback__grid" aria-hidden="true"></div>
+          <div class="nw-fallback__compass" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.3">
+              <circle cx="32" cy="32" r="24" opacity="0.35"/>
+              <circle cx="32" cy="32" r="14" stroke-dasharray="3 3" opacity="0.5"/>
+              <path d="M32 4v10M32 50v10M4 32h10M50 32h10" opacity="0.45"/>
+              <polygon points="32,14 36.5,32 32,36 27.5,32" fill="currentColor" opacity="0.85"/>
+              <polygon points="32,50 36.5,32 32,28 27.5,32" fill="currentColor" opacity="0.25"/>
+            </svg>
+          </div>
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">2026</span>
             <span class="nw-fallback__coords">15.16°N, 117.77°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
         <span class="nw-rank">#157</span>
         <span class="nw-cat" style="color:#eab949;background:rgba(227,178,60,0.14);border-color:rgba(227,178,60,0.36);">Cargo / Merchant</span>
-        <span class="nw-photo-tag" title="Public domain">Archival Photo</span>
       </div>
         <div class="nw-card__body">
           <div class="nw-card__top-meta">
@@ -7858,6 +8161,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">2026</span>
             <span class="nw-fallback__coords">50.94°N, 6.96°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -7908,6 +8212,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">2026</span>
             <span class="nw-fallback__coords">13.58°N, 38.32°W</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -7958,6 +8263,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">2026</span>
             <span class="nw-fallback__coords">41.78°N, 50.56°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -8008,6 +8314,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">2026</span>
             <span class="nw-fallback__coords">41.50°S, 172.83°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -8058,6 +8365,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">2026</span>
             <span class="nw-fallback__coords">19.16°N, 109.63°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -8108,6 +8416,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">2026</span>
             <span class="nw-fallback__coords">15.00°N, 115.00°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -8158,6 +8467,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">2026</span>
             <span class="nw-fallback__coords">11.66°N, 108.13°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -8208,6 +8518,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">2026</span>
             <span class="nw-fallback__coords">10.62°N, 66.84°W</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -8258,6 +8569,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">2026</span>
             <span class="nw-fallback__coords">19.50°N, 107.36°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -8308,6 +8620,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">2026</span>
             <span class="nw-fallback__coords">18.38°N, 66.05°W</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -8358,6 +8671,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">2026</span>
             <span class="nw-fallback__coords">50.17°N, 5.07°W</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -8408,6 +8722,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">2026</span>
             <span class="nw-fallback__coords">34.48°N, 136.84°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -8458,6 +8773,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">2026</span>
             <span class="nw-fallback__coords">43.65°N, 79.38°W</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -8508,6 +8824,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">1927</span>
             <span class="nw-fallback__coords">42.05°N, 70.18°W</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -8558,6 +8875,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">2022</span>
             <span class="nw-fallback__coords">45.87°N, 30.98°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -8599,6 +8917,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">2015</span>
             <span class="nw-fallback__coords">23.40°N, 73.40°W</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -8641,6 +8960,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">2018</span>
             <span class="nw-fallback__coords">30.80°N, 124.97°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -8683,6 +9003,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">1939</span>
             <span class="nw-fallback__coords">42.87°N, 70.62°W</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -8734,6 +9055,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">2017</span>
             <span class="nw-fallback__coords">33.60°S, 29.80°W</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -8769,18 +9091,19 @@ footer.footer .footer__col h4 { margin-top: 0; }
       <a class="nw-card__link-wrap" href="/wreck/sheffield/">
         
       <div class="nw-card__media">
-        <img class="nw-card__img" src="https://upload.wikimedia.org/wikipedia/commons/1/19/Super_Etendard_ARA_204.jpg?utm_source=en.wikipedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail_unscaled" alt="HMS Sheffield historical photograph" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+        <img class="nw-card__img" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/HMS_Sheffield_%2826516375747%29.jpg/500px-HMS_Sheffield_%2826516375747%29.jpg" alt="HMS Sheffield historical photograph" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
         <div class="nw-fallback" style="display:none;--cat-c:#eab949;">
           <div class="nw-fallback__grid" aria-hidden="true"></div>
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">1982</span>
             <span class="nw-fallback__coords">53.07°S, 56.93°W</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
         <span class="nw-rank">#177</span>
         <span class="nw-cat" style="color:#eab949;background:rgba(227,178,60,0.14);border-color:rgba(227,178,60,0.36);">Cargo / Merchant</span>
-        <span class="nw-photo-tag" title="CC BY 2.5">Archival Photo</span>
+        <span class="nw-photo-tag" title="Public Domain / CC">Archival Photo</span>
       </div>
         <div class="nw-card__body">
           <div class="nw-card__top-meta">
@@ -8826,6 +9149,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">1942</span>
             <span class="nw-fallback__coords">32.80°N, 28.28°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -8876,6 +9200,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">2019</span>
             <span class="nw-fallback__coords">14.81°N, 46.07°W</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -8926,6 +9251,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">2017</span>
             <span class="nw-fallback__coords">1.22°N, 104.30°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -8967,6 +9293,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">2001</span>
             <span class="nw-fallback__coords">21.30°N, 157.60°W</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -9018,6 +9345,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">2015</span>
             <span class="nw-fallback__coords">58.63°N, 2.55°W</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -9059,6 +9387,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">2017</span>
             <span class="nw-fallback__coords">34.57°N, 139.65°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -9091,22 +9420,31 @@ footer.footer .footer__col h4 { margin-top: 0; }
         <a class="nw-btn-globe" href="/globe/?wreck=fitzgerald" title="Inspect USS Fitzgerald on the 3D globe">3D Globe</a>
       </div>
     </article>
-    <article class="nw-card" data-rank="184" data-cat="enviro" data-era="1946-1999" data-year="1999" data-deaths="0" data-name="erika" data-photo="1" data-search="erika 1999-12-12 bay of biscay, off brittany, france environmental mv erika (formerly shinsei maru, glory ocean, intermar prosperity, south energy, jahre energy, prime nobel and nobel) was an oil tanker built in 1975 and last chartered by total-fina-elf. she sank off the…">
+    <article class="nw-card" data-rank="184" data-cat="enviro" data-era="1946-1999" data-year="1999" data-deaths="0" data-name="erika" data-photo="0" data-search="erika 1999-12-12 bay of biscay, off brittany, france environmental mv erika (formerly shinsei maru, glory ocean, intermar prosperity, south energy, jahre energy, prime nobel and nobel) was an oil tanker built in 1975 and last chartered by total-fina-elf. she sank off the…">
       <a class="nw-card__link-wrap" href="/wreck/erika/">
         
       <div class="nw-card__media">
-        <img class="nw-card__img" src="https://upload.wikimedia.org/wikipedia/commons/3/30/%22Intermar_Prosperity%22_-_Orinoco_River%2C_1979.jpg?utm_source=en.wikipedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail_unscaled" alt="Erika historical photograph" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
-        <div class="nw-fallback" style="display:none;--cat-c:#d89a5b;">
+        
+        <div class="nw-fallback" style="--cat-c:#d89a5b;">
           <div class="nw-fallback__grid" aria-hidden="true"></div>
+          <div class="nw-fallback__compass" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.3">
+              <circle cx="32" cy="32" r="24" opacity="0.35"/>
+              <circle cx="32" cy="32" r="14" stroke-dasharray="3 3" opacity="0.5"/>
+              <path d="M32 4v10M32 50v10M4 32h10M50 32h10" opacity="0.45"/>
+              <polygon points="32,14 36.5,32 32,36 27.5,32" fill="currentColor" opacity="0.85"/>
+              <polygon points="32,50 36.5,32 32,28 27.5,32" fill="currentColor" opacity="0.25"/>
+            </svg>
+          </div>
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">1999</span>
             <span class="nw-fallback__coords">47.28°N, 3.83°W</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
         <span class="nw-rank">#184</span>
         <span class="nw-cat" style="color:#d89a5b;background:rgba(201,139,74,0.16);border-color:rgba(201,139,74,0.38);">Environmental</span>
-        <span class="nw-photo-tag" title="CC BY-SA 4.0">Archival Photo</span>
       </div>
         <div class="nw-card__body">
           <div class="nw-card__top-meta">
@@ -9133,22 +9471,31 @@ footer.footer .footer__col h4 { margin-top: 0; }
         <a class="nw-btn-globe" href="/globe/?wreck=erika" title="Inspect Erika on the 3D globe">3D Globe</a>
       </div>
     </article>
-    <article class="nw-card" data-rank="185" data-cat="enviro" data-era="2000plus" data-year="2002" data-deaths="0" data-name="prestige" data-photo="1" data-search="prestige 2002-11-19 atlantic ocean, off galicia, spain environmental the prestige oil spill occurred off the coast of galicia, spain, in november 2002, caused by the sinking of the 26-year-old, structurally deficient oil tanker mv prestige, carrying 77,000 tonnes of heavy…">
+    <article class="nw-card" data-rank="185" data-cat="enviro" data-era="2000plus" data-year="2002" data-deaths="0" data-name="prestige" data-photo="0" data-search="prestige 2002-11-19 atlantic ocean, off galicia, spain environmental the prestige oil spill occurred off the coast of galicia, spain, in november 2002, caused by the sinking of the 26-year-old, structurally deficient oil tanker mv prestige, carrying 77,000 tonnes of heavy…">
       <a class="nw-card__link-wrap" href="/wreck/prestige/">
         
       <div class="nw-card__media">
-        <img class="nw-card__img" src="https://upload.wikimedia.org/wikipedia/commons/b/bc/Bay_of_Biscay_map.png?utm_source=en.wikipedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail_unscaled" alt="Prestige historical photograph" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
-        <div class="nw-fallback" style="display:none;--cat-c:#d89a5b;">
+        
+        <div class="nw-fallback" style="--cat-c:#d89a5b;">
           <div class="nw-fallback__grid" aria-hidden="true"></div>
+          <div class="nw-fallback__compass" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.3">
+              <circle cx="32" cy="32" r="24" opacity="0.35"/>
+              <circle cx="32" cy="32" r="14" stroke-dasharray="3 3" opacity="0.5"/>
+              <path d="M32 4v10M32 50v10M4 32h10M50 32h10" opacity="0.45"/>
+              <polygon points="32,14 36.5,32 32,36 27.5,32" fill="currentColor" opacity="0.85"/>
+              <polygon points="32,50 36.5,32 32,28 27.5,32" fill="currentColor" opacity="0.25"/>
+            </svg>
+          </div>
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">2002</span>
             <span class="nw-fallback__coords">42.18°N, 12.03°W</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
         <span class="nw-rank">#185</span>
         <span class="nw-cat" style="color:#d89a5b;background:rgba(201,139,74,0.16);border-color:rgba(201,139,74,0.38);">Environmental</span>
-        <span class="nw-photo-tag" title="CC BY-SA 3.0">Archival Photo</span>
       </div>
         <div class="nw-card__body">
           <div class="nw-card__top-meta">
@@ -9185,6 +9532,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">2007</span>
             <span class="nw-fallback__coords">50.47°N, 3.12°W</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -9236,6 +9584,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">2019</span>
             <span class="nw-fallback__coords">46.18°N, 6.63°W</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -9286,6 +9635,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">2022</span>
             <span class="nw-fallback__coords">37.06°N, 30.48°W</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -9336,6 +9686,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">2020</span>
             <span class="nw-fallback__coords">2.51°S, 41.13°W</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -9377,6 +9728,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">1988</span>
             <span class="nw-fallback__coords">28.92°N, 49.68°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -9428,6 +9780,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">2023</span>
             <span class="nw-fallback__coords">33.55°N, 71.40°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -9478,6 +9831,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">2012</span>
             <span class="nw-fallback__coords">5.50°S, 148.00°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -9528,6 +9882,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">1993</span>
             <span class="nw-fallback__coords">13.70°N, 121.00°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -9578,6 +9933,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">1990</span>
             <span class="nw-fallback__coords">13.50°N, 85.00°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -9628,6 +9984,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">2014</span>
             <span class="nw-fallback__coords">18.95°N, 72.85°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -9678,6 +10035,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">2024</span>
             <span class="nw-fallback__coords">18.95°N, 72.85°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -9728,6 +10086,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">2003</span>
             <span class="nw-fallback__coords">24.78°N, 67.00°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -9769,6 +10128,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">2021</span>
             <span class="nw-fallback__coords">24.85°N, 66.95°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -9820,6 +10180,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">2026</span>
             <span class="nw-fallback__coords">40.69°N, 28.32°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
@@ -9870,6 +10231,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
           <div class="nw-fallback__meta">
             <span class="nw-fallback__year">2026</span>
             <span class="nw-fallback__coords">41.78°N, 50.56°E</span>
+            <span class="nw-fallback__nophoto">No archival photo available</span>
           </div>
         </div>
         <div class="nw-card__scrim" aria-hidden="true"></div>
