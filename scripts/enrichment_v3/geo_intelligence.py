@@ -106,11 +106,11 @@ class GeographicIntelligenceAgent:
                     }
                     self.cache.set("nominatim", q.lower(), res)
                     return res
+            # Only cache confirmed empty-result misses, never transient network/timeout errors
+            self.cache.set("nominatim", q.lower(), {"found": False})
+            return None
         except Exception:
-            pass
-
-        self.cache.set("nominatim", q.lower(), {"found": False})
-        return None
+            return None
 
     def assess_geography(
         self,
@@ -155,11 +155,16 @@ class GeographicIntelligenceAgent:
             derivation = "original_catalogue"
             src_url = None
 
+            geo_mismatch = False
+            max_offset_km = 0.0
             if ext_coords:
+                # Prefer highest-tier, closest external coordinate (avoid letting a wrong-ship coord shadow a closer match)
+                ext_coords.sort(key=lambda c: (c[3], haversine_km(la, lo, c[0], c[1])))
                 ext_lat, ext_lon, ext_url, _ = ext_coords[0]
                 dist_km = haversine_km(la, lo, ext_lat, ext_lon)
+                max_offset_km = round(dist_km, 1)
                 src_url = ext_url
-                if dist_km <= 25.0:
+                if dist_km <= 2.5:
                     precision = "EXACT_WRECK_SITE"
                     derivation = "catalogue_corroborated_by_external_source"
                     notes.append(f"Corroborated within {dist_km:.1f} km by {ext_url}")
@@ -167,6 +172,10 @@ class GeographicIntelligenceAgent:
                     precision = "VERIFIED_NEARBY"
                     derivation = "catalogue_near_external_source"
                     notes.append(f"Within {dist_km:.1f} km of documented site ({ext_url})")
+                elif dist_km > 1000.0:
+                    geo_mismatch = True
+                    precision = "APPROXIMATE_SEA_AREA"
+                    notes.append(f"Extreme coordinate mismatch ({dist_km:.0f} km vs {ext_url}); likely wrong-entity or wrong-incident match.")
                 else:
                     precision = "APPROXIMATE_SEA_AREA"
                     notes.append(f"Catalogue vs external coord offset {dist_km:.0f} km; preserved original pending high-precision hydrographic confirmation.")
@@ -177,6 +186,8 @@ class GeographicIntelligenceAgent:
                 "coordinate_precision": precision,
                 "derivation": derivation,
                 "fabrication_detected": False,
+                "geo_mismatch_detected": geo_mismatch,
+                "offset_km": max_offset_km,
                 "source_url": src_url,
                 "notes": notes,
             }

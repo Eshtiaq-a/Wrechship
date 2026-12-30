@@ -146,9 +146,12 @@ class SourceRetrievalAgent:
         timeout_s: int = 14,
         retries: int = 2,
     ) -> dict[str, Any]:
-        cached = self.cache.get("http", url)
+        cache_key = f"{'json' if expect_json else 'raw'}:{url}"
+        cached = self.cache.get("http", cache_key)
         if cached is not None:
-            return cached
+            # Never serve previously poisoned non-200 (e.g., DDG HTTP 202 CAPTCHA) as ok
+            if not cached.get("ok") or cached.get("status") == 200:
+                return cached
 
         if self.offline:
             return {
@@ -188,7 +191,15 @@ class SourceRetrievalAgent:
             try:
                 with self._opener.open(req, timeout=timeout_s) as resp:
                     status = getattr(resp, "status", 200)
-                    raw = resp.read(250_000).decode("utf-8", errors="replace")
+                    raw = resp.read(2_000_000).decode("utf-8", errors="replace")
+                    if status != 200:
+                        last_status = status
+                        last_err = f"non_200_status:{status}"
+                        break
+                    if not expect_json and any(tok in raw[:2000].lower() for tok in ("anomaly-modal", "bot challenge", "captcha")):
+                        last_status = status
+                        last_err = "anti_bot_challenge"
+                        break
                     data = json.loads(raw) if expect_json else raw
                     env = {
                         "ok": True,
@@ -198,11 +209,16 @@ class SourceRetrievalAgent:
                         "error": None,
                         "retrieved_at": _utcnow_iso(),
                     }
-                    self.cache.set("http", url, env)
+                    self.cache.set("http", cache_key, env)
                     return env
             except urllib.error.HTTPError as e:
                 last_status = e.code
                 last_err = f"http_{e.code}"
+                if e.code in (429, 503):
+                    ra = e.headers.get("Retry-After") if e.headers else None
+                    wait_s = min(15.0, float(ra)) if (ra and ra.isdigit()) else (2.0 * attempt)
+                    self.limiter.backoff(host, wait_s)
+                    continue
                 if e.code in (404, 410, 403, 400):
                     break
             except urllib.error.URLError as e:
@@ -226,7 +242,7 @@ class SourceRetrievalAgent:
             "retrieved_at": _utcnow_iso(),
         }
         if last_status in (404, 410):
-            self.cache.set("http", url, env)
+            self.cache.set("http", cache_key, env)
         return env
 
     def search_wikipedia(self, query: str, limit: int = 4) -> list[str]:
@@ -329,43 +345,64 @@ class SourceRetrievalAgent:
             structured_facts=structured,
         )
 
-    def search_web_free(self, query: str, limit: int = 4) -> list[str]:
-        """$0 independent web search via DuckDuckGo HTML endpoint to gather 2-3 external references."""
-        if self.offline:
+    def search_openalex_maritime(self, vessel_name: str, year: str = "", limit: int = 2) -> list[RetrievedSource]:
+        """$0 Tier 2 academic corroboration via OpenAlex free no-key JSON API."""
+        if self.offline or not vessel_name:
             return []
-        params = urllib.parse.urlencode({"q": query})
-        url = f"https://html.duckduckgo.com/html/?{params}"
-        env = self._http_get(url, expect_json=False, timeout_s=12, retries=1)
-        if not env.get("ok") or not env.get("data"):
+        q = f"{vessel_name} shipwreck {year}".strip()
+        params = urllib.parse.urlencode({"search": q, "per-page": str(limit)})
+        url = f"https://api.openalex.org/works?{params}"
+        env = self._http_get(url, expect_json=True, timeout_s=10, retries=1)
+        if not env.get("ok") or not isinstance(env.get("data"), dict):
             return []
-        raw_html = str(env["data"])
-        urls: list[str] = []
-        seen: set[str] = set()
-        for m in re.finditer(r'href="([^"]+)"', raw_html):
-            href = html.unescape(m.group(1))
-            if "uddg=" in href:
-                qs = urllib.parse.parse_qs(urllib.parse.urlsplit(href).query)
-                if qs.get("uddg"):
-                    href = qs["uddg"][0]
-            if not href.startswith(("http://", "https://")):
+        out: list[RetrievedSource] = []
+        for work in env["data"].get("results", [])[:limit]:
+            title = str(work.get("title") or "").strip()
+            doi = str(work.get("doi") or work.get("id") or "").strip()
+            if not title or not doi:
                 continue
-            tier, _, is_mirror = classify_source_tier(href)
-            if is_mirror or "duckduckgo.com" in href.lower():
-                continue
-            canon = canonicalize_source_url(href)
-            if canon in seen:
-                continue
-            # Prefer Tier 1-3 maritime/encyclopedic/government URLs first
-            if tier <= 3:
-                seen.add(canon)
-                urls.append(canon)
-            if len(urls) >= limit:
-                break
-        return urls
+            pub_year = work.get("publication_year")
+            # Reconstruct abstract snippet if present
+            inv = work.get("abstract_inverted_index") or {}
+            passage = title
+            if isinstance(inv, dict) and inv:
+                words_pos = []
+                for w, positions in inv.items():
+                    for pos in positions:
+                        words_pos.append((pos, w))
+                words_pos.sort()
+                passage = f"{title}. " + " ".join(w for _, w in words_pos[:120])
+            elif pub_year:
+                passage = f"{title} ({pub_year}, maritime/historical publication)."
+            tier, stype, is_mirror = classify_source_tier(doi)
+            out.append(RetrievedSource(
+                url=doi,
+                title=title[:180],
+                source_tier=min(tier, 2),
+                source_type="academic_institution",
+                retrieved_at=env.get("retrieved_at", _utcnow_iso()),
+                http_status=200,
+                ok=True,
+                passage=passage[:1200],
+                is_circular_mirror=is_mirror,
+                structured_facts={"publication_year": pub_year},
+            ))
+        return out
+
+    def search_web_free(self, query: str, limit: int = 3) -> list[str]:
+        """Deprecated DDG HTML scraper replaced by structured $0 APIs (OpenAlex/Wikisource/NOAA)."""
+        return []
 
     def fetch_wikidata_entity(self, qid: str) -> RetrievedSource:
-        """Fetch structured claims from Wikidata for a QID (P571/P575/P585/P625/P1120/P31)."""
-        url = f"https://www.wikidata.org/wiki/Special:EntityData/{urllib.parse.quote(qid)}.json"
+        """Fetch compact English labels, descriptions & claims via wbgetentities (10-20x smaller than Special:EntityData, extracts P31!)."""
+        params = urllib.parse.urlencode({
+            "action": "wbgetentities",
+            "ids": qid,
+            "languages": "en",
+            "props": "labels|descriptions|claims",
+            "format": "json",
+        })
+        url = f"https://www.wikidata.org/w/api.php?{params}"
         env = self._http_get(url, expect_json=True)
         entity_url = f"https://www.wikidata.org/wiki/{qid}"
         if not env.get("ok") or not isinstance(env.get("data"), dict):
@@ -385,6 +422,16 @@ class SourceRetrievalAgent:
         desc = ent.get("descriptions", {}).get("en", {}).get("value") or ""
         claims = ent.get("claims", {})
         facts: dict[str, Any] = {"wikidata_qid": qid, "label": label, "description": desc}
+
+        # P31 instance of (enables deterministic rejection of humans Q5, bays Q39594, songs Q7366, disambigs Q4167410, ship classes Q559026)
+        p31_ids: list[str] = []
+        for item in claims.get("P31", []):
+            dv = item.get("mainsnak", {}).get("datavalue", {}).get("value", {})
+            if isinstance(dv, dict) and dv.get("id"):
+                p31_ids.append(str(dv["id"]))
+        if p31_ids:
+            facts["instance_of"] = p31_ids[0]
+            facts["instance_of_all"] = p31_ids
 
         def _time_val(prop: str) -> Optional[str]:
             arr = claims.get(prop, [])

@@ -60,6 +60,13 @@ class HostRateLimiter:
         if wait_s > 0:
             time.sleep(wait_s)
 
+    def backoff(self, host: str, extra_s: float) -> None:
+        """Push the next allowed slot for a host forward after HTTP 429/503."""
+        key = host.lower()
+        with self._lock:
+            now = time.monotonic()
+            self._last_ts[key] = max(self._last_ts.get(key, now), now) + max(0.0, extra_s)
+
 
 class DiskCache:
     """SHA-256 keyed persistent JSON cache with TTL."""
@@ -106,21 +113,37 @@ class DiskCache:
 
 
 class CheckpointManager:
-    """Atomic resumable checkpoint tracker for multi-batch catalogue runs."""
+    """O(1) append-only JSONL checkpoint tracker (eliminates O(N^2) full-file rewrites at 20,930 scale)."""
 
     def __init__(self, checkpoint_path: Path) -> None:
         self.path = Path(checkpoint_path)
+        self.jsonl_path = self.path.with_suffix(".jsonl")
         self._lock = threading.Lock()
         self.state: dict[str, dict[str, Any]] = self._load()
 
     def _load(self) -> dict[str, dict[str, Any]]:
-        if not self.path.exists():
-            return {}
-        try:
-            raw = json.loads(self.path.read_text(encoding="utf-8"))
-            return raw if isinstance(raw, dict) else {}
-        except Exception:
-            return {}
+        merged: dict[str, dict[str, Any]] = {}
+        # Backwards-compatible load of legacy checkpoint.json if present
+        if self.path.exists():
+            try:
+                raw = json.loads(self.path.read_text(encoding="utf-8"))
+                if isinstance(raw, dict):
+                    merged.update(raw)
+            except Exception:
+                pass
+        if self.jsonl_path.exists():
+            try:
+                for line in self.jsonl_path.read_text(encoding="utf-8").splitlines():
+                    line = line.strip()
+                    if not line:
+                        continue
+                    row = json.loads(line)
+                    slug = row.get("slug")
+                    if slug:
+                        merged[slug] = row
+            except Exception:
+                pass
+        return merged
 
     def get_outcome(self, slug: str) -> Optional[str]:
         with self._lock:
@@ -128,13 +151,22 @@ class CheckpointManager:
             return entry.get("outcome") if isinstance(entry, dict) else None
 
     def record(self, slug: str, outcome: str, attempts: int, confidence: float) -> None:
+        entry = {
+            "slug": slug,
+            "outcome": outcome,
+            "attempts": attempts,
+            "confidence": round(confidence, 4),
+            "updated_at": time.time(),
+        }
         with self._lock:
-            self.state[slug] = {
-                "outcome": outcome,
-                "attempts": attempts,
-                "confidence": round(confidence, 4),
-                "updated_at": time.time(),
-            }
+            self.state[slug] = entry
+            self.jsonl_path.parent.mkdir(parents=True, exist_ok=True)
+            with open(self.jsonl_path, "a", encoding="utf-8") as fh:
+                fh.write(json.dumps(entry, ensure_ascii=False) + "\n")
+
+    def flush_snapshot(self) -> None:
+        """Write a compact summary checkpoint.json once at batch completion."""
+        with self._lock:
             atomic_write_json(self.path, self.state)
 
 
