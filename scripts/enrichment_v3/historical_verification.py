@@ -143,14 +143,18 @@ def extract_all_dates_from_passage(passage: str, *, strict_loss_only: bool = Fal
         re.I,
     )
     non_loss_cue = re.compile(
-        r"\b(launched|laid down|built in|completed|christened|commissioned|entered service|transferred to|discovered|found in|excavated|raised in|recovered in|salvaged|hijacked|seized|patrol|voyage)\b",
+        r"\b(launched|laid down|built in|completed|christened|commissioned|entered service|transferred to|discovered|found in|excavated|raised in|recovered in|salvaged|hijacked|seized|patrol|voyage|departed|sailed from|set sail)\b",
+        re.I,
+    )
+    active_sink_other = re.compile(
+        r"\b(?:she|it)\s+(?:sank|torpedoed|destroyed|sunk)\s+(?:the\s+)?(?:hms|uss|ss|mv|sms|u-\d+|german|british|american|japanese|merchant|cargo|submarine)\b",
         re.I,
     )
 
     candidates: list[tuple[int, dict[str, Any]]] = []
     seen_iso: set[str] = set()
     for sent in re.split(r"(?<=[.!?])\s+", text):
-        has_loss = bool(loss_cue.search(sent))
+        has_loss = bool(loss_cue.search(sent)) and not bool(active_sink_other.search(sent))
         has_non_loss = bool(non_loss_cue.search(sent))
         if strict_loss_only:
             if not has_loss or has_non_loss:
@@ -211,11 +215,17 @@ def extract_all_casualties_from_passage(passage: str, *, target_year: Optional[i
         kept_sents.append(sent)
     filtered = " ".join(kept_sents)
 
-    # Mask survivor/rescued AND wounded/injured clauses so they are never misread as deaths
+    # Mask survivor/rescued, wounded/injured, AND equipment/aircraft losses (e.g. "46 aircraft lost")
     masked = re.sub(
-        r"\b(?:only\s+)?\d[\d,]*\s+(?:people|passengers|crew(?:\s+members)?|sailors|men|persons|souls|others|aboard)?\s*(?:were\s+)?(?:survived|survivors|saved|rescued|picked up|wounded|injured|hurt|hospitalized)\b",
+        r"\b(?:only\s+)?\d[\d,]*\s+(?:people|passengers|crew(?:\s+members)?|sailors|men|persons|souls|others|aboard)?\s*(?:were\s+)?(?:survived|survivors|saved|rescued|picked up|wounded|injured|hurt|hospitalized|made it ashore|reached shore)\b",
         " ",
         filtered,
+        flags=re.I,
+    )
+    masked = re.sub(
+        r"\b\d[\d,]*\s+(?:aircraft|planes?|fighters?|bombers?|helicopters?|boats?|lifeboats?|guns?|torpedoes?|anchors?|masts?)\b",
+        " ",
+        masked,
         flags=re.I,
     )
     masked = re.sub(
@@ -612,7 +622,9 @@ def verify_historical_facts(
         passages.append(s.passage)
         sf = s.structured_facts or {}
         # Never treat OpenAlex academic paper publication_year as a shipwreck date
-        if s.source_type != "academic_institution":
+        # Also skip modern discovery/recovery dates on ancient/archaeological wrecks (BC/AD/Roman/ancient/century)
+        is_ancient_passage = bool(re.search(r"\b(?:bc|bce|1st century|ancient\s+(?:greek|roman|phoenician|ship)|roman\s+ships?|bronze age|song dynasty|ming dynasty)\b", s.passage, re.I))
+        if s.source_type != "academic_institution" and not (orig_missing and is_ancient_passage):
             for dk in ("sinking_date", "point_in_time", "date"):
                 if sf.get(dk):
                     pd = parse_historical_date(sf[dk])
@@ -623,7 +635,7 @@ def verify_historical_facts(
                 ext_dates.append((pd_text, s.url))
 
         if isinstance(sf.get("deaths"), int):
-            # Only trust Wikidata P1120 if no year clash with the target incident
+            # Only trust Wikidata P1120 if no year clash with the target incident (and not a towed-hulk sinking like USS Oklahoma 1947)
             wd_yr = None
             for dk in ("sinking_date", "point_in_time"):
                 if sf.get(dk):
@@ -631,7 +643,8 @@ def verify_historical_facts(
                     if p and p.get("year"):
                         wd_yr = p["year"]
                         break
-            if target_year is None or wd_yr is None or abs(wd_yr - target_year) <= 1:
+            is_unmanned_tow = bool(re.search(r"\b(?:under tow|being towed|hulk)\b", str(record.get("desc") or ""), re.I))
+            if not is_unmanned_tow and (target_year is None or wd_yr is None or abs(wd_yr - target_year) <= 1):
                 ext_deaths.append((sf["deaths"], s.url))
         for c_text in extract_all_casualties_from_passage(s.passage, target_year=target_year):
             ext_deaths.append((c_text, s.url))

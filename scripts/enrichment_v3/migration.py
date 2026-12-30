@@ -193,9 +193,11 @@ def apply_migration(
     plan: dict[str, Any],
     backup_dir: Path,
     incidents_path: Path = INCIDENTS_JS,
+    *,
+    skip_collisions: bool = False,
 ) -> dict[str, Any]:
     """Atomically apply a verified migration plan with pre-migration backup & rollback manifest."""
-    if plan.get("collisions"):
+    if plan.get("collisions") and not skip_collisions:
         raise RuntimeError(f"Refusing migration due to {len(plan['collisions'])} identity/duplicate collisions.")
 
     current_sha = sha256_file(incidents_path)
@@ -277,6 +279,7 @@ def main(argv: Optional[list[str]] = None) -> int:
     parser = argparse.ArgumentParser(description="Wreckship v3 Auditable Migration & Rollback Tool")
     parser.add_argument("--run-dir", help="Enrichment v3 run directory containing passed_records.json")
     parser.add_argument("--apply", action="store_true", help="Apply migration (default is --dry-run)")
+    parser.add_argument("--skip-collisions", action="store_true", help="Apply non-colliding staged updates while skipping flagged duplicate-slug rows")
     parser.add_argument("--rollback", help="Path to rollback_manifest.*.json to restore original catalogue")
     args = parser.parse_args(argv)
 
@@ -292,7 +295,7 @@ def main(argv: Optional[list[str]] = None) -> int:
     plan = plan_migration(run_dir / "passed_records.json")
     atomic_write_json(run_dir / "migration_plan.json", plan)
     if args.apply:
-        manifest = apply_migration(plan, run_dir / "backups")
+        manifest = apply_migration(plan, run_dir / "backups", skip_collisions=args.skip_collisions)
         print(json.dumps(manifest, indent=2))
     else:
         print(json.dumps({

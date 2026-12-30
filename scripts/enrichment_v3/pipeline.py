@@ -206,18 +206,58 @@ class AutonomousEnrichmentPipeline:
                     "derivation": geo_res["derivation"],
                 }
 
-        # Merge verified non-circular Tier 1-3 source URLs into after_values.src (canonicalized to avoid duplicates)
+        # Merge ONLY the top-1 highest-scoring matched Wikipedia article + its paired Wikidata QID
+        # (plus any verified Tier 1-2 non-Wikimedia sources) to prevent secondary search-hit pollution!
         orig_src = before_values["src"] or []
         if isinstance(orig_src, str):
             orig_src = [orig_src]
         canon_existing = {canonicalize_source_url(u) for u in orig_src if isinstance(u, str) and u.strip()}
         merged_urls = [u for u in orig_src if isinstance(u, str) and u.strip()]
-        for s in matched_sources:
-            if s.ok and s.source_tier <= 3 and not s.is_circular_mirror:
-                cu = canonicalize_source_url(s.url)
-                if cu not in canon_existing:
-                    canon_existing.add(cu)
-                    merged_urls.append(cu)
+
+        per_score = {
+            canonicalize_source_url(p["url"]): float(p.get("match_score", 0.0))
+            for p in research_res["identity"].get("per_source", [])
+        }
+        credible_matched = [
+            s for s in matched_sources
+            if s.ok and s.source_tier <= 3 and not s.is_circular_mirror
+        ]
+        wiki_candidates = sorted(
+            [s for s in credible_matched if s.source_type == "wikipedia"],
+            key=lambda s: per_score.get(canonicalize_source_url(s.url), 0.0),
+            reverse=True,
+        )
+        selected_for_src: list[RetrievedSource] = []
+        if wiki_candidates:
+            top_wiki = wiki_candidates[0]
+            selected_for_src.append(top_wiki)
+            top_qid = top_wiki.structured_facts.get("wikidata_qid")
+            if top_qid:
+                paired_wd = next(
+                    (s for s in credible_matched if s.source_type == "wikidata" and s.structured_facts.get("wikidata_qid") == top_qid),
+                    None,
+                )
+                if paired_wd:
+                    selected_for_src.append(paired_wd)
+        else:
+            # No Wikipedia match -> keep top-1 Wikidata entity if present
+            wd_candidates = sorted(
+                [s for s in credible_matched if s.source_type == "wikidata"],
+                key=lambda s: per_score.get(canonicalize_source_url(s.url), 0.0),
+                reverse=True,
+            )
+            if wd_candidates:
+                selected_for_src.append(wd_candidates[0])
+        # Always include verified Tier 1-2 non-Wikimedia sources
+        for s in credible_matched:
+            if s.source_tier <= 2 and s.source_type not in ("wikipedia", "wikidata"):
+                selected_for_src.append(s)
+
+        for s in selected_for_src:
+            cu = canonicalize_source_url(s.url)
+            if cu not in canon_existing:
+                canon_existing.add(cu)
+                merged_urls.append(cu)
         if merged_urls != orig_src:
             after_values["src"] = merged_urls
 
