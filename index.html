@@ -142,7 +142,8 @@ moments: cursor-spotlight (hero), counter-rolls (proof)
   z-index: 0;
   overflow: hidden;
   pointer-events: none;
-  background: #070b14 url("/assets/video/hero-shipwreck-poster.jpg") center 72% / cover no-repeat;
+  background: #070e1c url("/assets/video/hero-shipwreck-poster.jpg") center 72% / cover no-repeat;
+  perspective: 1200px;
 }
 .hero__video {
   position: absolute;
@@ -151,7 +152,8 @@ moments: cursor-spotlight (hero), counter-rolls (proof)
   height: 100%;
   object-fit: cover;
   object-position: center 72%;
-  transform: scale(1.015);
+  transform: scale(1.065);
+  transform-origin: 50% 68%;
   will-change: transform, filter, opacity;
   filter: contrast(1.05) saturate(1.06);
 }
@@ -207,12 +209,12 @@ moments: cursor-spotlight (hero), counter-rolls (proof)
 .ui-code__pre { overflow-x: auto; white-space: pre; font-size: 11px; line-height: 1.5; }
 .ui-win__main { overflow-x: auto; }
 
-/* Driftmap-inspired obsidian & royal-cobalt pill navbar theme */
+/* Deep ocean navy navbar matching the site theme */
 header.nav {
-  background: rgba(8, 9, 15, 0.94);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: linear-gradient(180deg, rgba(10, 18, 34, 0.92) 0%, rgba(11, 20, 38, 0.86) 100%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(90, 185, 252, 0.14);
   font-family: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
 }
 header.nav .nav__bar {
@@ -660,6 +662,46 @@ header.nav .nav__actions .btn--primary:hover {
     }, { passive: true });
   }
 
+  // Interactive cursor-tilt ship banking response on hero (desktop fine pointer)
+  const heroSection = document.querySelector('.hero--centred');
+  const heroVideoEl = document.querySelector('.hero__video');
+  if (heroSection && heroVideoEl && !coarse) {
+    let targetNx = 0, targetNy = 0;
+    let curNx = 0, curNy = 0;
+    let tiltRaf = 0;
+
+    function tickTilt() {
+      curNx += (targetNx - curNx) * 0.075;
+      curNy += (targetNy - curNy) * 0.075;
+      const rotY = (curNx * 3.4).toFixed(3);
+      const rotZ = (curNx * -1.35).toFixed(3);
+      const rotX = (curNy * -1.4).toFixed(3);
+      const tx = (curNx * -20).toFixed(2);
+      const ty = (curNy * -8).toFixed(2);
+      if (!heroVideoEl.dataset.transitioning) {
+        heroVideoEl.style.transform = `perspective(1200px) translate3d(${tx}px, ${ty}px, 0) rotateY(${rotY}deg) rotateX(${rotX}deg) rotateZ(${rotZ}deg) scale(1.075)`;
+      }
+      if (Math.abs(targetNx - curNx) + Math.abs(targetNy - curNy) > 0.001) {
+        tiltRaf = requestAnimationFrame(tickTilt);
+      } else {
+        tiltRaf = 0;
+      }
+    }
+
+    heroSection.addEventListener('pointermove', function (e) {
+      const r = heroSection.getBoundingClientRect();
+      targetNx = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width) * 2 - 1));
+      targetNy = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height) * 2 - 1));
+      if (!tiltRaf) tiltRaf = requestAnimationFrame(tickTilt);
+    }, { passive: true });
+
+    heroSection.addEventListener('pointerleave', function () {
+      targetNx = 0;
+      targetNy = 0;
+      if (!tiltRaf) tiltRaf = requestAnimationFrame(tickTilt);
+    }, { passive: true });
+  }
+
   // Scroll-scrubbed word-by-word illumination for "One platform for maritime disaster data."
   const scrollHeadlines = document.querySelectorAll('[data-scroll-words]');
   const headlineEntries = [];
@@ -769,6 +811,7 @@ import fx from '/assets/assets/effects/fx.js';
     const mainEl = document.querySelector('main');
     const navEl = document.querySelector('header.nav');
     const heroVideo = document.querySelector('.hero__video');
+    if (heroVideo) delete heroVideo.dataset.transitioning;
     const heroText = document.querySelector('.hero-text');
     for (const el of [mainEl, navEl, heroVideo, heroText]) {
       if (!el) continue;
@@ -806,73 +849,91 @@ import fx from '/assets/assets/effects/fx.js';
 
     const EASE_CINEMA = 'cubic-bezier(0.22, 1, 0.36, 1)';
     const heroVideo = document.querySelector('.hero__video');
+    if (heroVideo) delete heroVideo.dataset.transitioning;
     const heroText = document.querySelector('.hero-text');
     const navEl = document.querySelector('header.nav');
 
-    // 1. Lift & dissolve hero typography cleanly while pushing the 3D ocean camera forward
+    // 1. Lift & dissolve hero typography while camera smoothly dollies forward (no harsh blue flash)
     if (heroText) {
-      heroText.style.transition = `transform 360ms ${EASE_CINEMA}, opacity 300ms ease`;
+      heroText.style.transition = `transform 420ms ${EASE_CINEMA}, opacity 340ms ease`;
       heroText.style.willChange = 'transform, opacity';
     }
     if (heroVideo) {
-      heroVideo.style.transition = `transform 640ms ${EASE_CINEMA}, filter 540ms ease`;
-      heroVideo.style.transformOrigin = '50% 56%';
+      heroVideo.dataset.transitioning = '1';
+      heroVideo.style.transition = `transform 720ms ${EASE_CINEMA}, filter 620ms ease`;
+      heroVideo.style.transformOrigin = '50% 60%';
       heroVideo.style.willChange = 'transform, filter';
     }
     if (navEl) {
       navEl.style.transition = 'opacity 360ms ease';
     }
 
-    // 2. Seamless atmospheric twilight-to-space curtain matching /globe/ (#05080f)
-    const curtain = document.createElement('div');
-    curtain.setAttribute('data-globe-transition', '1');
-    curtain.style.cssText = `
+    // 2. Motion-graphics orbital ring + silky deep-space obsidian dissolve matching /globe/ (#060b16)
+    const stage = document.createElement('div');
+    stage.setAttribute('data-globe-transition', '1');
+    stage.style.cssText = `
       position: fixed;
       inset: 0;
-      background: radial-gradient(ellipse 85% 75% at 50% 48%, rgba(16, 30, 58, 0.58) 0%, #060a14 58%, #05080f 100%);
-      opacity: 0;
       z-index: 99998;
       pointer-events: none;
-      transition: opacity 480ms ${EASE_CINEMA};
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at 50% 50%, rgba(6, 11, 22, 0.0) 0%, rgba(6, 11, 22, 0.82) 55%, #060b16 100%);
+      opacity: 0;
+      transition: opacity 540ms ${EASE_CINEMA};
     `;
+
+    const ring = document.createElement('div');
+    ring.style.cssText = `
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      border: 1px solid rgba(90, 185, 252, 0.42);
+      box-shadow: 0 0 40px rgba(90, 185, 252, 0.16), inset 0 0 28px rgba(90, 185, 252, 0.10);
+      transform: scale(0.35);
+      opacity: 0;
+      transition: transform 680ms ${EASE_CINEMA}, opacity 460ms ease;
+    `;
+    stage.appendChild(ring);
 
     const deepVeil = document.createElement('div');
     deepVeil.setAttribute('data-globe-transition', '1');
     deepVeil.style.cssText = `
       position: fixed;
       inset: 0;
-      background: #05080f;
+      background: #060b16;
       opacity: 0;
       z-index: 99999;
       pointer-events: none;
-      transition: opacity 260ms ease;
+      transition: opacity 320ms ${EASE_CINEMA};
     `;
 
-    document.body.appendChild(curtain);
+    document.body.appendChild(stage);
     document.body.appendChild(deepVeil);
 
-    // Force layout, then execute smooth synchronized camera dolly + atmospheric dissolve
-    curtain.offsetHeight;
+    stage.offsetHeight;
     if (heroText) {
       heroText.style.opacity = '0';
-      heroText.style.transform = 'translateY(-14px) scale(0.985)';
+      heroText.style.transform = 'translateY(-18px) scale(0.97)';
     }
     if (heroVideo) {
-      heroVideo.style.transform = 'scale(1.18)';
-      heroVideo.style.filter = 'brightness(0.42) blur(4px)';
+      heroVideo.style.transform = 'scale(1.24)';
+      heroVideo.style.filter = 'brightness(0.32) blur(6px)';
     }
     if (navEl) {
       navEl.style.opacity = '0';
     }
-    curtain.style.opacity = '1';
+    stage.style.opacity = '1';
+    ring.style.opacity = '0.9';
+    ring.style.transform = 'scale(3.4)';
 
     pendingTimers.push(setTimeout(() => {
       deepVeil.style.opacity = '1';
-    }, 300));
+    }, 340));
 
     pendingTimers.push(setTimeout(() => {
       window.location.href = targetUrl;
-    }, 560));
+    }, 640));
   }
 
   document.querySelectorAll('[data-explore-globe]').forEach(btn => {
