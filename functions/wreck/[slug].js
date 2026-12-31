@@ -529,18 +529,22 @@ async function renderWreckPage(wreck, slug, requestUrl, env) {
   const isoDate = parseIsoDate(date);
   const catSlug = categoryHubSlug(cls);
 
-  // Crisp Google SERP title (<= ~60 chars target to prevent truncation/rewrites)
+  const hasKnownDeaths = deaths !== null && deaths !== undefined && String(deaths).trim() !== '' && String(deaths).trim().toLowerCase() !== 'unknown';
+  const deathClause = hasKnownDeaths ? `${deathsDisplay} lives lost, ` : '';
+
+  // CTR-engineered Google SERP title matching top GSC query intents ("disaster", "wreck location", "coordinates")
   const pageTitle = parsedYear
     ? (name.length <= 16
-        ? `${name} (${parsedYear}) Shipwreck: Location & History | Wreckship`
-        : `${name} (${parsedYear}) Shipwreck | Wreckship`)
-    : (name.length <= 22
-        ? `${name} Shipwreck: Location & History | Wreckship`
+        ? `${name} (${parsedYear}) Disaster & Wreck Location | Wreckship`
+        : name.length <= 26
+          ? `${name} (${parsedYear}) Wreck Location & History | Wreckship`
+          : `${name} (${parsedYear}) Shipwreck | Wreckship`)
+    : (name.length <= 20
+        ? `${name} Shipwreck Location & History | Wreckship`
         : `${name} Shipwreck | Wreckship`);
 
-  const hasKnownDeaths = deaths !== null && deaths !== undefined && String(deaths).trim() !== '' && String(deaths).trim().toLowerCase() !== 'unknown';
-  const deathClause = hasKnownDeaths ? `${deathsDisplay} casualties, ` : '';
-  const rawDesc = `${name} shipwreck${parsedYear ? ` (${parsedYear})` : ''} in ${sea}: ${deathClause}coordinates ${coordsDisplay}, primary sources, and interactive 3D map.`;
+  // High-CTR meta description answering location, casualties, date, and interactive 3D map
+  const rawDesc = `Explore the ${name}${parsedYear ? ` (${parsedYear})` : ''} disaster in ${sea}: ${deathClause}exact wreck coordinates (${coordsDisplay}), full history, sources & 3D map.`;
   const description = rawDesc.length > 158 ? rawDesc.slice(0, 155).replace(/\s+\S*$/, '') + '…' : rawDesc;
 
   // Answer-first factual summary for human readers & AI Overview RAG extraction (100% record-derived)
@@ -1249,13 +1253,16 @@ ${wikiAttrHtml}
     </div>
   </section>
 
-  <!-- STRUCTURED FACT TABLE (SEO / RESEARCH REFERENCE) -->
+  <!-- STRUCTURED FACT TABLE + AEO DIRECT-ANSWER SUMMARY (SEO / AI OVERVIEWS) -->
   <section class="section bg-mist" aria-labelledby="details-h" style="--h: 1.5;">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="details-h">Archival Data Reference</h2>
+        <h2 id="details-h">Where is ${escHtml(name)} located? Wreck Coordinates &amp; Key Facts</h2>
       </div>
       <div class="wreck-description">
+        <p style="font-size:15.5px;line-height:1.68;color:#cbd5e1;margin-bottom:22px;max-width:74ch;">
+          The <strong>${escHtml(name)}</strong> ${escHtml(categoryLabel.toLowerCase())} wreck${parsedYear ? ` (${parsedYear})` : ''} is documented in <strong>${escHtml(sea)}</strong> at coordinates <strong style="font-family:var(--font-mono);">${latFmt}°${latDir}, ${lonFmt}°${lonDir}</strong> (${escHtml(precision.toLowerCase())} accuracy).${hasKnownDeaths ? ` Historical records document <strong>${escHtml(deathsDisplay)}</strong> lives lost in the disaster.` : ''} You can inspect the exact wreck site on the <a href="/globe/?wreck=${slug}" style="color:#7cc4ff;">Wreckship 3D globe</a>.
+        </p>
         <table class="wreck-facts-table" style="width: 100%; border-collapse: collapse; font-size: 14.5px;">
           <thead>
             <tr style="border-bottom: 1px solid rgba(255,255,255,0.14); text-align: left;">
