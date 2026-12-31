@@ -278,10 +278,12 @@ def extract_all_casualties_from_passage(passage: str, *, target_year: Optional[i
                     continue
                 try:
                     val = int(grp.replace(",", ""))
-                    if 1800 <= val <= 2035 and "," not in grp:
-                        span_start = max(0, m.start() - 12)
-                        ctx = masked[span_start : m.end() + 18].lower()
-                        if re.search(rf"\b(?:in|on|since|by|from|around|circa|year)\s+{val}\b", ctx):
+                    if 1700 <= val <= 2035 and "," not in grp:
+                        span_start = max(0, m.start() - 24)
+                        ctx = masked[span_start : m.end() + 24].lower()
+                        if target_year is not None and val == target_year:
+                            continue
+                        if re.search(rf"\b(?:in|on|since|by|from|around|circa|year|of|{month_pat})\s+{val}\b", ctx):
                             continue
                     if 0 <= val <= 20000 and val not in seen:
                         seen.add(val)
