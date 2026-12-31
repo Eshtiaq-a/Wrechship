@@ -8554,8 +8554,10 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "A merchant ship that was torpedoed by U-502.",
-  src: []
+  desc: "Gonçalves Dias (24 May 1942): Gonçalves Dias — (Brazil) — World War II: The Design 1022 ship was torpedoed and sunk in the Caribbean Sea south of Ciudad Trujillo, Dominican Republic () by () with the loss of six of her 45 crew. }} {{shipwreck list item",
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_May_1942"
+  ]
  },
  {
   name: "Hector",
@@ -8580,8 +8582,10 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "A merchant ship that was torpedoed by U-126.",
-  src: []
+  desc: "Kahuku (15 June 1942): Scottsburg — (United States) — World War II: The cargo ship was torpedoed and sunk in the Caribbean Sea west of Grenada () by () with the loss of five of her 51 crew. Survivors were rescued by Kahuku ((United States)). }} {{shipwreck list item",
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_June_1942"
+  ]
  },
  {
   name: "USS Kearsarge",
@@ -8623,7 +8627,9 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "A cargo ship that was sunk by U-69 about 90 nautical miles (170 km) east of Bonaire.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_the_Atlantic_Ocean"
+  ]
  },
  {
   name: "Poelau Roebiah",
@@ -8634,8 +8640,10 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "A cargo liner that sank after being torpedoed by U-759.",
-  src: []
+  desc: "Poelau Roebiah (6 July 1943): Poelau Roebiah — (Netherlands) — World War II: Convoy TAG 70: The cargo liner (9,251 GRT, 1928) was torpedoed and sunk in the Caribbean Sea () by () with the loss of two of the 123 people aboard. Survivors were rescued by PC-1253 (). }} {{shipwreck list item",
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_the_Atlantic_Ocean"
+  ]
  },
  {
   name: "Port Montreal",
@@ -8647,7 +8655,9 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "A merchant ship that sank after being torpedoed by U-68 178 miles (286 km) north of Cristóbal, Panama.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_June_1942"
+  ]
  },
  {
   name: "USS R-12",
@@ -8673,7 +8683,10 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "A merchant ship that was sunk after being torpedoed by U-504. It would be one of 8 Latvian ships that continued to fly the flag of Latvia and did not return home after being invaded by the Soviet Union.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_March_1942",
+   "http://www.naval-history.net/xGM-Chrono-12SS-03R-HMS_Regent.htm"
+  ]
  },
  {
   name: "Sally",
@@ -8684,8 +8697,10 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "A sailing ship that sank after it was shelled by U-159.",
-  src: []
+  desc: "The 1986 Viking Sally murder took place in July 1986, aboard the cruiseferry MS Viking Sally en route from Turku, Finland, to Stockholm, Sweden, when Reijo Hammar (born 1953) killed businessman Antti Eljaala (born c. 1942).",
+  src: [
+   "https://en.wikipedia.org/wiki/1986_Viking_Sally_murder"
+  ]
  },
  {
   name: "Stad Amsterdam",
@@ -8696,8 +8711,10 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "A merchant ship that was sunk after being torpedoed by U-164.",
-  src: []
+  desc: "Stad Amsterdam (25 August 1942): Stad Amsterdam — (Netherlands) — World War II: Convoy WAT 15: The cargo ship straggled behind the convoy. She was torpedoed and sunk in the Caribbean Sea () by () with the loss of three of her 38 crew. }} {{shipwreck list item",
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_August_1942"
+  ]
  },
  {
   name: "Surcouf",
@@ -8723,8 +8740,10 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "A tanker that was torpedoed by U-155 southwest of Grenada.",
-  src: []
+  desc: "USS Sylvan Arrow (20 May 1942): Sylvan Arrow — (Panama) — World War II: Convoy OT 1: The tanker was torpedoed and damaged in the Caribbean Sea () by () with the loss of one of her 44 crew. Survivors were rescued by Barney DD-149 ().",
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_May_1942"
+  ]
  },
  {
   name: "Tachirá",
@@ -8735,8 +8754,10 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "A merchant ship that was torpedoed by U-129.",
-  src: []
+  desc: "Tachirá (12 July 1942): Tachirá — (United States) — World War II: The cargo ship was torpedoed and sunk in the Caribbean Sea north west of Jamaica () by () with the loss of five of her 38 crew. }}",
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_July_1942"
+  ]
  },
  {
   name: "USS Texan",
@@ -8762,8 +8783,10 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "A merchant ship that was torpedoed by U-125.",
-  src: []
+  desc: "Tuscaloosa City (4 May 1942): Tuscaloosa City — (United States) — World War II: The cargo ship was torpedoed and sunk in the Caribbean Sea west of Negrit, Jamaica () by (). Her 34 crew were rescued by Falcon ((United States)). }} {{shipwreck list item",
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_May_1942"
+  ]
  },
  {
   name: "U-94",
@@ -8835,7 +8858,10 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "A Type VIIC U-boat that was sunk by a US aircraft.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/German_submarine_U-654",
+   "https://www.wikidata.org/wiki/Q12804799"
+  ]
  },
  {
   name: "Valera",
@@ -8846,8 +8872,10 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "A steam tanker that was sunk after being torpedoed and broken in two.",
-  src: []
+  desc: "Valera (7 March 1944): Valera — (Panama) — World War II: The tanker was torpedoed and sunk in the Caribbean Sea north of Barranquilla, Colombia () by () with the loss of one of her 35 crew. Survivors were rescued by a United States Coast Guard ship. }}",
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_March_1944"
+  ]
  },
  {
   name: "West Celina",
@@ -8859,7 +8887,9 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "A merchant ship that was sunk after being torpedoed by U-162 two times. It was carrying a variety of cargo which included: manganese ore, mica, rubber and even 250 monkeys on the ship's boat deck.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_August_1942"
+  ]
  },
  {
   name: "West Hardaway",
@@ -8870,8 +8900,10 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "A steam tanker that was sunk after being torpedoed three times by U-502.",
-  src: []
+  desc: "West Hardaway (15 June 1942): West Hardaway — (United States) — World War II: The cargo ship was torpedoed and sunk in the Caribbean Sea west of Grenada () by (). Her 50 crew were rescued by Maracaibo ((Venezuela)). }} {{shipwreck list item",
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_June_1942"
+  ]
  },
  {
   name: "Berwickshire",
@@ -8882,8 +8914,10 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "A merchant ship that was torpedoed by U-861.",
-  src: []
+  desc: "Berwickshire (20 August 1944): Berwickshire — (United Kingdom) — World War II: Convoy DN 68: The cargo ship (7,464 GRT, 1912) was torpedoed and sunk in the Indian Ocean east south east of Durban, South Africa () by (22px Kriegsmarine) with the loss of eight of her 102 crew. Survivors were rescued by (). }} {{shipwreck list item",
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_August_1944"
+  ]
  },
  {
   name: "Chivalry",
@@ -8909,8 +8943,11 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "A merchant steamer that was torpedoed by U-504 off East London, South Africa.",
-  src: []
+  desc: "SS City of Johannesburg was a British cargo steamship that was sunk in 1942. She was built by Barclay, Curle & Co, of Whiteinch, Glasgow in 1920, for Hall Lines of Liverpool, a subsidiary of Ellerman Lines, being launched as SS Melford Hall.",
+  src: [
+   "https://en.wikipedia.org/wiki/SS_City_of_Johannesburg",
+   "https://www.wikidata.org/wiki/Q7393375"
+  ]
  },
  {
   name: "Clan Macarthur",
@@ -8951,7 +8988,10 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "A Liberty ship that was carrying 2,910 tons of steel and 300 tons of gum arabic that was sunk by U-188.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/SS_Cornelia_P._Spencer",
+   "https://www.wikidata.org/wiki/Q60771614"
+  ]
  },
  {
   name: "HMS Cornwall",
@@ -9020,7 +9060,9 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "A North Sands-class cargo ship that was torpedoed by U-532. 57 out of the 57 onboard died in the sinking with two crew members surviving after being at sea for 143 days before coming ashore to Sumatra where they were taken prisoner by the Japanese.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_September_1943"
+  ]
  },
  {
   name: "Hoihow",
@@ -9031,8 +9073,10 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "A passenger ship that was torpedoed by U-181.",
-  src: []
+  desc: "Hoihow (2 July 1943): Hoihow — (United Kingdom) — World War II: The passenger ship (2,798 GRT, 1933) was torpedoed and sunk in the Indian Ocean north west of Mauritius () by () with the loss of 145 of the 149 people aboard (the master, 90 crew members, seven gunners and 47 passengers). The four survivors, three crew members and one passenger, were rescued by Mormacswan ((United States)). }} {{shipwreck list item",
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_July_1943"
+  ]
  },
  {
   name: "I-27",
@@ -9220,7 +9264,9 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "An auxiliary cruiser that was sunk by HMNZS Leander in the action of 27 February 1941.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/Italian_hospital_ship_Ramb_IV"
+  ]
  },
  {
   name: "Samuel Heintzelman",
@@ -9393,7 +9439,9 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "A Danae-class light cruiser scuttled to form a breakwater for an artificial harbor on the coast of France in the Seine Bay off Ouistreham.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_June_1944"
+  ]
  },
  {
   name: "HMS Empress of India",
@@ -9490,8 +9538,10 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "A Mark 4-class landing craft tank that was torpedoed by U-764.",
-  src: []
+  desc: "HMS LCT-1074 (25 August 1944): LCT 1074 — — World War II: The landing craft tank (350/586 t, 1943) was torpedoed and sunk in the English Channel () by (22px Kriegsmarine) with the loss of ten of her fourteen crew. }} {{shipwreck list item",
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_August_1944"
+  ]
  },
  {
   name: "Léopoldville",
@@ -9575,7 +9625,10 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "A Type VIIC/41 U-boat that was sunk by HMS Labuan and HMS Loch Fada southwest of Penzance, Cornwall.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/German_submarine_U-327",
+   "https://www.wikidata.org/wiki/Q5551628"
+  ]
  },
  {
   name: "U-671",
@@ -9587,7 +9640,10 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "A Type VIIC U-boat that was sunk by HMS Stayner and HMS Wensleydale.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/German_submarine_U-671",
+   "https://www.wikidata.org/wiki/Q15645375"
+  ]
  },
  {
   name: "U-672",
@@ -9599,7 +9655,10 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "A Type VIIC U-boat that came under attack from HMS Balfour and was scuttled.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/German_submarine_U-672",
+   "https://www.wikidata.org/wiki/Q15636288"
+  ]
  },
  {
   name: "U-678",
@@ -9611,7 +9670,10 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "A Type VIIC U-boat that was sunk by HMCS Ottawa, HMCS Kootenay and HMS Statice.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/German_submarine_U-678",
+   "https://www.wikidata.org/wiki/Q12804808"
+  ]
  },
  {
   name: "U-988",
@@ -9623,7 +9685,10 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "A Type VIIC U-boat that was sunk by British forces south of Salcombe, England.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/German_submarine_U-988",
+   "https://www.wikidata.org/wiki/Q12804884"
+  ]
  },
  {
   name: "UB-72",
@@ -9697,7 +9762,7 @@ const INCIDENTS = [
  },
  {
   name: "Mahomed Shah",
-  date: "April 1853",
+  date: "1853-04-19",
   lat: -40.1667,
   lon: 119.1667,
   cls: "cargo",
@@ -9705,7 +9770,9 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "A barque that caught fire on 18 April 1853 and sank several days later. All on board were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1853"
+  ]
  },
  {
   name: "Alcoa Puritan",
@@ -9716,8 +9783,11 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "A cargo ship that was torpedoed by U-507 off Port Eads, Louisiana.",
-  src: []
+  desc: "SS Alcoa Puritan was a cargo ship in the service of Alcoa Steamship Company that was torpedoed and sunk in the Gulf of Mexico during World War II. The SS Alcoa Puritan provided freight and passenger service between U.S. and Caribbean ports.",
+  src: [
+   "https://en.wikipedia.org/wiki/SS_Alcoa_Puritan_(1941)",
+   "https://www.wikidata.org/wiki/Q7393133"
+  ]
  },
  {
   name: "Amatlan",
@@ -9729,7 +9799,9 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "A tanker that was torpedoed by U-171 about 60 miles off the coast of Tampico. Originally an Italian vessel prior to being seized by Mexico.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_the_Atlantic_Ocean"
+  ]
  },
  {
   name: "Baja California",
@@ -9740,8 +9812,10 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "A cargo ship that was torpedoed by U-84.",
-  src: []
+  desc: "Baja California (19 July 1942): Baja California — (Honduras) — World War II: The cargo ship was torpedoed and sunk in the Gulf of Mexico south south west of the Matanzas Pass () by () with the loss of three of her 37 crew. Survivors were rescued by the fishing schooner San Ignacio ((Cuba)). }} {{shipwreck list item",
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_June_1942"
+  ]
  },
  {
   name: "Bayard",
@@ -9753,7 +9827,10 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "A merchant ship that was torpedoed by U-67 about 45 miles to the south of Pascagoula, Mississippi.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_July_1942",
+   "https://whospeaks.library.vanderbilt.edu:443/interview/bayard-rustin"
+  ]
  },
  {
   name: "Benjamin Brewster",
@@ -9764,8 +9841,10 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "A tanker that was torpedoed by U-67.",
-  src: []
+  desc: "Benjamin Brewster (10 July 1942): Benjamin Brewster — (United States) — World War II: The tanker was torpedoed and sunk in the Gulf of Mexico off Grand Isle, Louisiana () by () with the loss of 25 of her 40 crew. The wreck was salvaged in September 1951 and scrapped. }} {{shipwreck list item",
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_July_1942"
+  ]
  },
  {
   name: "Bosiljka",
@@ -9776,8 +9855,10 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "A Yugoslavian cargo steamer that was sunk after hitting a US Navy mine.",
-  src: []
+  desc: "Bosiljka (19 June 1942): Bosiljka — — World War II: The cargo ship was sunk by an American mine in the Gulf of Mexico north north west of Key West, Florida, United States (). Her 32 crew survived. }} {{shipwreck list item",
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_June_1942"
+  ]
  },
  {
   name: "Cadmus",
@@ -9788,8 +9869,10 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "A merchant ship that sank after being torpedoed by U-129.",
-  src: []
+  desc: "Cadmus (1 July 1942): Cadmus — (Norway) — World War II: The cargo ship was torpedoed and sunk in the Gulf of Mexico () by () with the loss of two of her 22 crew. }} {{shipwreck list item",
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_July_1942"
+  ]
  },
  {
   name: "Carrabulle",
@@ -9815,8 +9898,10 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "A steam tanker that sank after being torpedoed by U-67.",
-  src: []
+  desc: "Empire Mica (29 June 1942): Empire Mica — (United Kingdom) — World War II: The tanker was torpedoed and sunk in the Gulf of Mexico off Apalachicola, Florida, United States () by () with the loss of 33 of her 47 crew. Survivors were rescued by the motorboats Countess and Sea Dream (both (United States)). }} {{shipwreck list item",
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_June_1942"
+  ]
  },
  {
   name: "Gulfoil",
@@ -9824,11 +9909,13 @@ const INCIDENTS = [
   lat: 28.133,
   lon: -89.767,
   cls: "cargo",
-  deaths: "Unknown",
+  deaths: 34,
   sea: "international waters",
   precision: "exact",
-  desc: "A tanker that was torpedoed by U-506.",
-  src: []
+  desc: "Gulfoil (1942): S.E. Graham, and<br>Gulfoil — (United States) — The tanker S. E. Graham collided with the T3 tanker Gulfoil at the mouth of the Narragansett Bay; in the fire that resulted, at least 15 people were killed and 34 seriously injured. S. E. Graham was declared a total loss after she burned.",
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_the_Atlantic_Ocean"
+  ]
  },
  {
   name: "Gulfpenn",
@@ -9839,8 +9926,10 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "A tanker that was torpedoed by U-507.",
-  src: []
+  desc: "Gulfpenn (28 February 1942): Oregon — (United States) — World War II: The tanker was sunk by gunfire in the Atlantic Ocean () by () with the loss of six of her 36 crew. Four survivors were rescued by Gulfpenn ((United States)), the rest reached land in their lifeboat. }} {{shipwreck list item",
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_the_Atlantic_Ocean"
+  ]
  },
  {
   name: "Gundersen",
@@ -9852,7 +9941,9 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "A Norwegian merchant ship that was torpedoed by U-107.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/Herman_Fredrik_Zeiner-Gundersen"
+  ]
  },
  {
   name: "Halo",
@@ -9863,8 +9954,10 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "A tanker that was torpedoed by U-506.",
-  src: []
+  desc: "Halo (21 March 1941): Halo — (United Kingdom) — World War II: The cargo ship struck a mine and sank in the River Thames at Beckton, London with the loss of four of her crew. She was later refloated and beached at the Royal Arsenal, Woolwich, London. }} {{shipwreck list item",
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_May_1942"
+  ]
  },
  {
   name: "Hamlet",
@@ -9875,8 +9968,10 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "A tanker that was torpedoed by U-753.",
-  src: []
+  desc: "Hamlet (1942): KG 40xx TS — (Vietnam) — The transport ship sank at anchor about from the shore in the Kien Hai Special Zone, Bai Gieng area, Thien Tue hamlet by high waves. She was later refloated. }} {{shipwreck list item",
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_May_1942"
+  ]
  },
  {
   name: "Heredia",
@@ -9887,8 +9982,10 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "A merchant ship that was torpedoed by U-506.",
-  src: []
+  desc: "Heredia (19 May 1942): Heredia — (United States) — World War II: The refrigerated cargo ship was torpedoed and sunk in the Gulf of Mexico south east of the Ship Shoal Buoy, Louisiana () by () with the loss of 36 of her 62 crew. Survivors were rescued by the shrimpers Conquest, J. Edwin Treakle, Papa Joe and Shellwater (all (United States)), and an aircraft. }} {{shipwreck list item",
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_May_1942"
+  ]
  },
  {
   name: "Las Choapas",
@@ -9929,8 +10026,10 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "A tanker that was torpedoed by U-158 off the coast of Corpus Christi, Texas.",
-  src: []
+  desc: "Moira (17 June 1942): Moira — (Norway) — World War II: The tanker () was torpedoed, shelled and sunk in the Gulf of Mexico east south east of Port Isabel, Texas, United States () by () with the loss of one of her nineteen crew. Survivors were rescued by American fishing vessels. }} {{shipwreck list item",
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_June_1942"
+  ]
  },
  {
   name: "Oaxaca",
@@ -9956,7 +10055,9 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "An oil tanker that was torpedoed by U-67 40 miles (64 km) to the south of South Pass, Louisiana.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_June_1942"
+  ]
  },
  {
   name: "San Blas",
@@ -9967,8 +10068,10 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "A merchant ship that sank after being torpedoed by U-158.",
-  src: []
+  desc: "San Blas (4 May 1942): Norlindo — (United States) — World War II: The Design 1074 ship was torpedoed and sunk in the Gulf of Mexico north west of Dry Tortugas Island () by () with the loss of five of her 28 crew. Survivors were rescued by San Blas ((Panama)). }} {{shipwreck list item",
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_June_1942"
+  ]
  },
  {
   name: "USS Tecumseh",
@@ -9993,8 +10096,10 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "A tanker that was torpedoed by U-129.",
-  src: []
+  desc: "Tuapase (1942): - — Tuapase — (Soviet Union) — — A tanker that was torpedoed by .",
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_the_Atlantic_Ocean"
+  ]
  },
  {
   name: "Tuxpam",
@@ -10049,7 +10154,10 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "A Type VIIC U-boat that was sunk by British ships.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/German_submarine_U-1051",
+   "https://www.wikidata.org/wiki/Q12804553"
+  ]
  },
  {
   name: "U-1172",
@@ -10117,7 +10225,9 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "While sitting at anchor in Red Bay bay with other whaling ships, she broke her moorings during a storm, struck an island and sank with a full load of 1,000 casks of oil.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_the_Atlantic_Ocean"
+  ]
  },
  {
   name: "HMS Abdiel",
@@ -10274,7 +10384,9 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "A hospital ship that was sunk by British aircraft about 40 nautical miles (74 km) northeast of Tobruk, Libya.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_the_Atlantic_Ocean"
+  ]
  },
  {
   name: "HMS Athenienne",
@@ -10400,11 +10512,14 @@ const INCIDENTS = [
   lat: 36.833,
   lon: 0.667,
   cls: "cargo",
-  deaths: "Unknown",
+  deaths: 33,
   sea: "international waters",
   precision: "exact",
   desc: "A Thornycroft type flotilla leader that suffered heavy damage in Operation Terminal and later sank under tow.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_February_1942",
+   "http://www.naval-history.net/xGM-Chrono-10DD-01Shakes-Broke.htm"
+  ]
  },
  {
   name: "USS Buck",
@@ -10430,7 +10545,9 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "A Grampus-class submarine that was rammed by the Italian torpedo boat Generale Achille Papa northwest of Tocra, Libya.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_July_1941"
+  ]
  },
  {
   name: "HMS Cairo",
@@ -10438,11 +10555,13 @@ const INCIDENTS = [
   lat: 37.4333,
   lon: 10.3667,
   cls: "cargo",
-  deaths: "Unknown",
+  deaths: 104,
   sea: "international waters",
   precision: "exact",
   desc: "A C-class light cruiser scuttled by gunfire by the escort destroyer HMS Derwent after being torpedoed by the Italian submarine Axum during Operation Pedestal.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_November_1942"
+  ]
  },
  {
   name: "HMS Calcutta",
@@ -10538,7 +10657,9 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "A cargo ship carrying general cargo that was torpedoed by UC-34 near Port Said, Egypt.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_July_1918"
+  ]
  },
  {
   name: "Console Generale Liuzzi",
@@ -10764,7 +10885,9 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "An E-class destroyer that was torpedoed by Guglielmo Marconi and later sank under tow.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_June_1940"
+  ]
  },
  {
   name: "HMS Fearless",
@@ -10819,8 +10942,10 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "An ocean liner that was sunk by U-38 southeast of Sardinia.",
-  src: []
+  desc: "France IV (7 November 1915): France — (France) — World War I: The passenger ship was sunk in the Mediterranean Sea south west of Cape Teulada, Sardinia, Italy () by (). Her crew survived. }} {{shipwreck list item",
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_November_1915"
+  ]
  },
  {
   name: "Francesco Crispi",
@@ -10831,8 +10956,10 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "A passenger ship that was carrying soldiers which was torpedoed by HMS Saracen.",
-  src: []
+  desc: "Francesco Crispi (19 April 1943): Francesco Crispi — — World War II: The cargo ship was torpedoed and sunk in the Tyrrhenian Sea off Elba () by Saracen P247 (). Depending on sources, there were between 1,200 and 1,300 men (crew and troops) aboard, of which 676 were saved and more than 500 were lost. }} {{shipwreck list item",
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_April_1943"
+  ]
  },
  {
   name: "RMS Franconia",
@@ -11062,7 +11189,9 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "A Bangor-class minesweeper that was torpedoed by U-371 off Béjaïa, Algeria.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_October_1943"
+  ]
  },
  {
   name: "Impetuoso",
@@ -11147,7 +11276,10 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "A J-class destroyer that was sunk by Italian aircraft southeast of Crete.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/HMS_Juno_(F46)",
+   "http://www.naval-history.net/xGM-Chrono-10DD-37J-Juno.htm"
+  ]
  },
  {
   name: "HMS Kandahar",
@@ -11159,7 +11291,10 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "A K-class destroyer that struck a mine and was scuttled north of Khoms, Libya.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_March_1941",
+   "http://www.naval-history.net/xGM-Chrono-10DD-39K-Kandahar.htm"
+  ]
  },
  {
   name: "Kenkoku Maru",
@@ -11170,8 +11305,10 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "A steamer that was sunk by U-34.",
-  src: []
+  desc: "Kenkoku Maru (29 December 1915): Kenkoku Maru — — World War I: The cargo ship was sunk in the Mediterranean Sea south west of Crete, Greece () by (). Her crew survived. }} {{shipwreck list item",
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_the_Atlantic_Ocean"
+  ]
  },
  {
   name: "HMS Kipling",
@@ -11211,7 +11348,11 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "An Abdiel-class minelayer sunk by a German dive bomber aircraft north of Bardia, Libya.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/HMS_Latona_(M76)",
+   "https://www.wikidata.org/wiki/Q4346795",
+   "http://www.naval-history.net/xGM-Chrono-07ML-Latona.htm"
+  ]
  },
  {
   name: "Léon Gambetta",
@@ -11237,8 +11378,10 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "A cargo ship that ran aground and sunk near Kos.",
-  src: []
+  desc: "Letchworth (1971): - — Letchworth — rowspan=\"3\" — (United Kingdom) — — A cargo ship that ran aground and sunk near Kos.",
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_the_Atlantic_Ocean"
+  ]
  },
  {
   name: "Lesbian",
@@ -11363,8 +11506,10 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "A Liberty ship that was torpedoed by U-407 17 miles (27 km) off Derna.",
-  src: []
+  desc: "Meyer London (16 April 1944): Meyer London — (United States) — World War II: Convoy UGS 37: The Liberty ship was torpedoed and sunk in the Mediterranean Sea off Derna, Libya () by () All 72 crew were rescued by La Malouine K46 (). }} {{shipwreck list item",
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_April_1944"
+  ]
  },
  {
   name: "Midilli",
@@ -11376,7 +11521,9 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "A Magdeburg-class light cruiser that sank after striking five mines in the Aegean Sea off Imbros during the Battle of Imbros.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/SS_Breslau"
+  ]
  },
  {
   name: "Minas",
@@ -11766,7 +11913,9 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "A steamer that was carrying war materials which was sunk by U-52.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_April_1917"
+  ]
  },
  {
   name: "Sidi-Bel-Abbès",
@@ -11778,7 +11927,9 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "A troopship carrying Senegalese soldiers that was torpedoed by U-565 about 60 miles (97 km) west of Oran.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_April_1943"
+  ]
  },
  {
   name: "USS Skill",
@@ -11817,7 +11968,10 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "A Dido-class light cruiser sunk by German aircraft off Anzio, Italy, during the Battle of Anzio.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/HMS_Spartan_(95)",
+   "https://www.wikidata.org/wiki/Q779312"
+  ]
  },
  {
   name: "HMS Splendid",
@@ -11858,7 +12012,9 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "A torpedo boat — a former Urakaze-class destroyer — sunk in the Adriatic Sea south of Lošinj, Yugoslavia by the British destroyers HMS Avon Vale and HMS Wheatland.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_November_1944"
+  ]
  },
  {
   name: "TA35",
@@ -11866,11 +12022,13 @@ const INCIDENTS = [
   lat: 41.883,
   lon: 13.783,
   cls: "cargo",
-  deaths: "Unknown",
+  deaths: 71,
   sea: "international waters",
   precision: "exact",
   desc: "A torpedo boat — a former Rosolino Pilo-class destroyer — that sank after striking a mine in the Fasana Channel on the coast of Dalmatia.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_August_1944"
+  ]
  },
  {
   name: "HMS Tempest",
@@ -11923,7 +12081,10 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "A Type VIIB U-boat that was sunk by British forces east of Cartagena, Spain.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/German_submarine_U-74_(1940)",
+   "https://www.wikidata.org/wiki/Q471526"
+  ]
  },
  {
   name: "U-75",
@@ -12199,8 +12360,10 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "A cargo ship that was torpedoed by UB-105 north of Tobruk, Libya.",
-  src: []
+  desc: "Waitemata (14 July 1918): Waitemata — — World War I: The collier was torpedoed and sunk in the Mediterranean Sea east by north of Marsa Susa () by (). Her crew survived. }}",
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_July_1918"
+  ]
  },
  {
   name: "HMAS Waterhen",
@@ -12270,7 +12433,9 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "A passenger steamer that was torpedoed by U-38 about 60 nautical miles (111 km; 69 mi) from Port Said. It was one of the largest ships that was either sunk or damaged during World War I.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_December_1915"
+  ]
  },
  {
   name: "Yoma",
@@ -12337,8 +12502,10 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "A merchant ship that was sunk by U-178.",
-  src: []
+  desc: "Breiviken (4 July 1943): Breiviken — (Norway) — World War II: Convoy DN 50: The cargo ship (2,669 GRT, 1911) straggled behind the convoy. She was torpedoed and sunk in the Indian Ocean off Portuguese East Africa () by () with the loss of three of her 36 crew. }} {{shipwreck list item",
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_July_1943"
+  ]
  },
  {
   name: "Empire City",
@@ -12394,8 +12561,10 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "A steam merchant ship torpedoed by U-178.",
-  src: []
+  desc: "Mary Livanos (11 July 1943): Mary Livanos — Greece <!--30 Apr 41 to 12 Oct 44--> — World War II: The cargo ship was torpedoed and sunk in the Mozambique Channel () by () with the loss of eight of her 36 crew. }} {{shipwreck list item",
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_July_1943"
+  ]
  },
  {
   name: "Robert Bacon",
@@ -12406,8 +12575,10 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "A Liberty ship torpedoed by the German submarine U-178.",
-  src: []
+  desc: "Robert Bacon (14 July 1943): Robert Bacon — (United States) — World War II: The Liberty ship was torpedoed and sunk in the Indian Ocean off Portuguese East Africa () by () with the loss of five of her 71 crew. Survivors were rescued by English Prince and Steaua Romana (both (United Kingdom)) or reached land in their lifeboat. }} {{shipwreck list item",
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_July_1943"
+  ]
  },
  {
   name: "HMS Bayano",
@@ -12477,7 +12648,9 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "A Type VIIC U-boat that was scuttled as part of Operation Deadlight.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_December_1945"
+  ]
  },
  {
   name: "U-968",
@@ -12489,7 +12662,9 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "A Type VIIC U-boat that was scuttled as part of Operation Deadlight.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_November_1945"
+  ]
  },
  {
   name: "UB-82",
@@ -12530,7 +12705,9 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "A Gearing-class destroyer sunk as a target off Los Angeles, California, by the U.S. Navy submarine USS Guitarro.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1982"
+  ]
  },
  {
   name: "USS Albacore",
@@ -12597,7 +12774,9 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "A Design 1023 cargo ship sunk by the Japanese submarine I-26 off the entrance to the Strait of Juan de Fuca, the first American ship sunk off the coast of the State of Washington during World War II.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_June_1942"
+  ]
  },
  {
   name: "USS Corvina",
@@ -12609,7 +12788,10 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "A Gato-class submarine that was torpedoed by the Japanese submarine I-176 south of Truk.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/USS_Corvina",
+   "https://www.wikidata.org/wiki/Q5233805"
+  ]
  },
  {
   name: "Cynthia Olson",
@@ -12635,7 +12817,9 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "A Balao-class submarine sunk as a target off San Francisco, California, by the U.S. Navy submarine USS Wahoo.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_the_Pacific_Ocean"
+  ]
  },
  {
   name: "USS Fletcher",
@@ -12660,8 +12844,10 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "A Casablanca-class escort carrier that was sunk in the Battle off Samar.",
-  src: []
+  desc: "USS Gambier Bay (25 October 1944): Gambier Bay CVE-73 — — World War II: Battle of Leyte Gulf: The Casablanca escort carrier was sunk in the Pacific Ocean near Samar, Philippines by Imperial Japanese Navy gunfire. }} {{shipwreck list item",
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_October_1944"
+  ]
  },
  {
   name: "USS Golet",
@@ -12673,7 +12859,10 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "A Gato-class submarine sunk by Japanese warships northwest of Honshu.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/USS_Golet",
+   "https://www.wikidata.org/wiki/Q947781"
+  ]
  },
  {
   name: "USS Hammann",
@@ -12699,7 +12888,9 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "A Shiratsuyu-class destroyer that was sunk by US aircraft 30 nautical miles (56 km; 35 mi) northwest of Manokwari, New Guinea.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_June_1944"
+  ]
  },
  {
   name: "USS Hoel",
@@ -13088,7 +13279,9 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "An Akatsuki-class destroyer that was torpedoed by the American submarine USS Harder 200 miles (320 km) southeast of Guam.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_January_1944"
+  ]
  },
  {
   name: "USS Independence",
@@ -13100,7 +13293,10 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "A Independence-class light aircraft carrier scuttled off California near the Farallon Islands.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/SS_Independence",
+   "https://www.wikidata.org/wiki/Q1661057"
+  ]
  },
  {
   name: "USS Ingersoll",
@@ -13111,8 +13307,10 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "A Spruance-class destroyer sunk as a target north northwest of Kauai, Hawaii.",
-  src: []
+  desc: "USS Ingersoll (2003): Ingersoll DD-990 — — The decommissioned Spruance destroyer was sunk as a target. }}",
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2003"
+  ]
  },
  {
   name: "John A. Johnson",
@@ -13151,8 +13349,10 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "A troopship that was torpedoed by the American submarine USS Seawolf.",
-  src: []
+  desc: "Kaihei Maru (21 January 1943): Kenkon Maru — — World War II: Convoy No. 6 Go transportation convoy, Convoy No. 35, Part B: The Kaihei Maru-class transport was torpedoed and damaged in the Pacific Ocean off New Georgia, Solomon Islands () by Gato SS-212 (). Thirty-six troops, seven of her crew, and an unknown number of passengers were killed.",
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_January_1943"
+  ]
  },
  {
   name: "Kasuga",
@@ -13178,7 +13378,9 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "A Katori-class cruiser that was sunk by the American battleship USS Iowa off Chuuk.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_June_1944"
+  ]
  },
  {
   name: "USS Kinkaid",
@@ -13203,8 +13405,10 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "A Spruance-class destroyer sunk as a target north northwest of Kauai, Hawaii.",
-  src: []
+  desc: "USS Leftwich (2003): Leftwich DD-984 — — The decommissioned Spruance destroyer was sunk as a target in the Pacific Ocean northwest of Hawaii at . }} {{shipwreck list item",
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2003"
+  ]
  },
  {
   name: "USS Liscome Bay",
@@ -13212,11 +13416,13 @@ const INCIDENTS = [
   lat: 2.567,
   lon: 172.5,
   cls: "cargo",
-  deaths: "Unknown",
+  deaths: 644,
   sea: "international waters",
   precision: "exact",
   desc: "A Casablanca-class escort carrier that was torpedoed by the Japanese submarine I-175 off Makin.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_the_Pacific_Ocean"
+  ]
  },
  {
   name: "USS LST-563",
@@ -13660,7 +13866,9 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "A troopship for the Imperial Japanese Army that was torpedoed by the American submarine USS Drum.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_the_Pacific_Ocean"
+  ]
  },
  {
   name: "USS S-26",
@@ -13714,7 +13922,9 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "An S-class submarine that sank under tow off San Diego, California. Later refloated, but sank again off Imperial Beach, California.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_February_1945"
+  ]
  },
  {
   name: "Sado Maru",
@@ -13722,11 +13932,13 @@ const INCIDENTS = [
   lat: 34.983,
   lon: 139.483,
   cls: "cargo",
-  deaths: "Unknown",
+  deaths: 239,
   sea: "international waters",
   precision: "exact",
-  desc: "A transport ship that was torpedoed by the American submarine USS Thresher.",
-  src: []
+  desc: "Sado Maru (1942): Sado Maru — — Russo-Japanese War, Hitachi Maru Incident: The auxiliary cruiser, operating as a troopship, grounded on Okinoshima 30 hours after the armored cruiser Russian cruiser Rurik () torpedoed her twice in the southern Korean Strait, killing 239 of her passengers and crew. }} {{shipwreck list item",
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_the_Pacific_Ocean"
+  ]
  },
  {
   name: "Sakawa",
@@ -13738,7 +13950,10 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "An Agano-class light cruiser that sank at Bikini Atoll after sustaining damage as a target in the Operation Crossroads atomic bomb tests.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/Japanese_cruiser_Sakawa",
+   "https://www.wikidata.org/wiki/Q1897025"
+  ]
  },
  {
   name: "San Clemente Maru",
@@ -13749,8 +13964,10 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "A tanker that was torpedoed by the American submarine USS Seal.",
-  src: []
+  desc: "San Clemente Maru (4 May 1943): Japanese tanker San Clemente Maru — — World War II: The San Clemente Maru-class tanker was torpedoed and sunk in the Pacific Ocean south east of Palau () by Seal SS-183 (). One crewman was killed.",
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_May_1943"
+  ]
  },
  {
   name: "USS Saratoga",
@@ -13762,7 +13979,9 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "A Lexington-class aircraft carrier sunk as a target at Bikini Atoll during the Operation Crossroads atomic bomb tests.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/USS_Saratoga_(CV-3)"
+  ]
  },
  {
   name: "USS Scamp",
@@ -13774,7 +13993,9 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "A Gato-class submarine sunk south of Tokyo Bay by the Japanese Type D escort ship No. 4.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_January_1944"
+  ]
  },
  {
   name: "USS Sculpin",
@@ -13786,7 +14007,9 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "A Sargo-class submarine scuttled off Truk while under attack by Japanese destroyers.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_August_1943"
+  ]
  },
  {
   name: "Shirakumo",
@@ -13794,11 +14017,13 @@ const INCIDENTS = [
   lat: 42.417,
   lon: 144.917,
   cls: "cargo",
-  deaths: "Unknown",
+  deaths: 100,
   sea: "international waters",
   precision: "exact",
   desc: "A Fubuki-class destroyer that was torpedoed by the American submarine USS Tautog 170 nautical miles (310 km; 200 mi) east of Muroran, Japan.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_March_1944"
+  ]
  },
  {
   name: "Snryn",
@@ -13822,7 +14047,9 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "A Shiratsuyu-class destroyer that was torpedoed by the American submarine USS Skipjack 127 nautical miles (235 km; 146 mi) northwest of Pohnpei.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_January_1944"
+  ]
  },
  {
   name: "Tatsuta Maru",
@@ -13834,7 +14061,9 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "An ocean liner converted into a troopship that was torpedoed by USS Tarpon 42 miles (68 km) east of Mikura-jima, Japan.",
-  src: []
+  src: [
+   "https://www.wikidata.org/wiki/Q2553643"
+  ]
  },
  {
   name: "Thor",
@@ -13842,11 +14071,14 @@ const INCIDENTS = [
   lat: 35.3972,
   lon: 139.6472,
   cls: "cargo",
-  deaths: "Unknown",
+  deaths: 41,
   sea: "international waters",
   precision: "exact",
-  desc: "A merchant raider destroyed by fire at Yokohama, Japan.",
-  src: []
+  desc: "Thor (HSK 4, Schiff 10 or Raider E) was a German auxiliary cruiser of the Kriegsmarine in the Second World War, intended for service as a commerce raider. The ship was named after the Germanic deity Thor, known to the Kriegsmarine as Schiff 10 and to the British as Raider E. Thor began its first cruise on 6 June 1940 with Captain Otto Kähler and returned via the Bay of Biscay on 23 April 1941, having spent 329...",
+  src: [
+   "https://en.wikipedia.org/wiki/German_auxiliary_cruiser_Thor",
+   "https://www.wikidata.org/wiki/Q653016"
+  ]
  },
  {
   name: "Tokiwa",
@@ -13858,7 +14090,9 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "A minelayer beached in Mutsu Bay while under attack by United States Navy aircraft.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/Japanese_cruiser_Tokiwa"
+  ]
  },
  {
   name: "Uckermark",
@@ -13870,7 +14104,9 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "A tanker sunk by an accidental internal explosion at Yokohama, Japan.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/German_tanker_Altmark"
+  ]
  },
  {
   name: "USS Walker",
@@ -13881,8 +14117,10 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "A Wickes-class destroyer that was scuttled northeast of Hawaii.",
-  src: []
+  desc: "USS Walker (16 March 1941): J. B. White — Canada — World War II: Convoy HX 112: The cargo ship was torpedoed and sunk in the Atlantic Ocean () by () with the loss of two of her 40 crew. Survivors were rescued by Walker D27 (). }} {{shipwreck list item",
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_March_1941"
+  ]
  },
  {
   name: "Yamabiko Maru",
@@ -13894,7 +14132,9 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "A repair ship that was torpedoed by the American submarine USS Steelhead about 200 nautical miles (370 km; 230 mi) south of Hamamatsu, Japan.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_January_1944"
+  ]
  },
  {
   name: "Yamakaze",
@@ -13906,7 +14146,9 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "A Shiratsuyu-class destroyer that was torpedoed by the American submarine USS Nautilus 60 nautical miles (110 km; 69 mi) southeast of Yokosuka, Japan.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/Japanese_destroyer_Yamakaze_(1936)"
+  ]
  },
  {
   name: "Yasukuni Maru",
@@ -13918,7 +14160,9 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "A Terukuni Maru-class ocean liner that was torpedoed by the American submarine USS Trigger northwest of Chuuk.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/Yasukuni_Maru"
+  ]
  },
  {
   name: "I-9",
@@ -13930,7 +14174,9 @@ const INCIDENTS = [
   sea: "Bering Sea",
   precision: "exact",
   desc: "A Type A1 submarine sunk by the United States Navy destroyer USS Frazier northwest of Kiska in the Aleutian Islands.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/Japanese_submarine_I-9"
+  ]
  },
  {
   name: "I-24",
@@ -13942,7 +14188,9 @@ const INCIDENTS = [
   sea: "Bering Sea",
   precision: "exact",
   desc: "A Type C1 submarine that was sunk by the United States Navy patrol vessel USS Larchmont near Shemya in the Aleutian Islands.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/Japanese_submarine_I-24_(1939)"
+  ]
  },
  {
   name: "Ro-61",
@@ -13954,7 +14202,9 @@ const INCIDENTS = [
   sea: "Bering Sea",
   precision: "exact",
   desc: "A Type L4 submarine sunk north of Atka in the Aleutian Islands by the United States Navy destroyer USS Reid.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/Japanese_submarine_Ro-61"
+  ]
  },
  {
   name: "Mogami",
@@ -13966,7 +14216,9 @@ const INCIDENTS = [
   sea: "Bohol Sea",
   precision: "exact",
   desc: "A Mogami-class heavy cruiser scuttled after sustaining damage in the Battle of Leyte Gulf.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/Japanese_cruiser_Mogami_(1934)"
+  ]
  },
  {
   name: "USS S-36",
@@ -13978,7 +14230,9 @@ const INCIDENTS = [
   sea: "Celebes Sea",
   precision: "exact",
   desc: "An S-class submarine scuttled after running aground on Taka Bakang Reef at the southern end of Makassar Strait, approximately 60 nautical miles (110 km; 69 mi) west-northwest of Makassar, Celebae, Netherlands East Indies.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_January_1942"
+  ]
  },
  {
   name: "Sanae",
@@ -13990,7 +14244,9 @@ const INCIDENTS = [
   sea: "Celebes Sea",
   precision: "exact",
   desc: "A Wakatake-class destroyer that sank after being torpedoed by the American submarine USS Bluefish.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_November_1943"
+  ]
  },
  {
   name: "Asashimo",
