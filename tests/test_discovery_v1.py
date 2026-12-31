@@ -15,7 +15,14 @@ from scripts.discovery_v1.dedup_filter import (
     prefilter_candidate,
 )
 from scripts.discovery_v1.pipeline import apply_discovered_wrecks, rollback_discovery_apply
-from scripts.discovery_v1.sources import clean_vessel_title, extract_date_from_text, infer_vessel_class
+from scripts.discovery_v1.sources import (
+    MAIB_VESSEL_RE,
+    NEWS_VESSEL_NAME_RE,
+    RSS_WRECK_CUE_RE,
+    clean_vessel_title,
+    extract_date_from_text,
+    infer_vessel_class,
+)
 from scripts.discovery_v1.validator_bridge import validate_candidate_through_v3
 from scripts.enrichment_v3.contracts import SCHEMA_VERSION
 from scripts.enrichment_v3.migration import parse_incidents_js, sha256_file
@@ -229,3 +236,17 @@ def test_atomic_apply_and_exact_rollback(tmp_path: Path) -> None:
     rb = rollback_discovery_apply(Path(applied["manifest_path"]))
     assert rb["restored_sha256"] == orig_sha
     assert sha256_file(inc_path) == orig_sha
+
+
+def test_non_wikipedia_maib_and_rss_extractors() -> None:
+    m1 = MAIB_VESSEL_RE.search("Capsize and sinking of fishing vessel Njord with loss of 1 life")
+    assert m1 and m1.group(1).strip() == "Njord"
+
+    m2 = MAIB_VESSEL_RE.search("Capsize and sinking of twin-rig prawn trawler Jubilee Star")
+    assert m2 and m2.group(1).strip() == "Jubilee Star"
+
+    assert RSS_WRECK_CUE_RE.search("Bulk carrier MV Rubymar sinks in the Red Sea after missile strike")
+    assert not RSS_WRECK_CUE_RE.search("Container freight rates rise 4% on Asia-Europe lane")
+
+    nm = NEWS_VESSEL_NAME_RE.search("Coast Guard rescues crew after MV Ocean Horizon sank off Crete")
+    assert nm and nm.group(0) == "MV Ocean Horizon"
