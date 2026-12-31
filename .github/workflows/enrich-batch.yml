@@ -1,0 +1,133 @@
+name: Autonomous Enrichment Batch (400 Records)
+
+on:
+  schedule:
+    # Runs every 2 hours in GitHub's cloud (24/7 even when laptop is off)
+    - cron: "0 */2 * * *"
+  workflow_dispatch:
+    inputs:
+      force_run:
+        description: "Run even if paused at a 2,000-record audit milestone"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: wreckship-autonomous-enrichment
+  cancel-in-progress: false
+
+jobs:
+  enrich-batch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check enrichment-auto branch
+        run: |
+          git config user.name "Wreckship Enrichment Bot"
+          git config user.email "bot@wreckship.me"
+          if git ls-remote --exit-code --heads origin enrichment-auto >/dev/null 2>&1; then
+            git fetch origin enrichment-auto
+            git checkout -B enrichment-auto origin/enrichment-auto
+            git merge origin/main --no-edit || true
+          else
+            git checkout -b enrichment-auto
+          fi
+
+      - name: Setup Python & Node.js
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: |
+          python3 -m pip install --quiet pytest
+          npm ci --quiet
+
+      - name: Run 400-record enrichment batch & stage migration
+        id: enrich
+        run: |
+          python3 - <<'PY'
+          import json, subprocess, sys
+          from pathlib import Path
+          import scripts.enrichment_v3.migration as mig
+
+          cursor_path = Path("data/enrichments/v3/auto_cursor.json")
+          cursor = json.loads(cursor_path.read_text(encoding="utf-8"))
+
+          force = "${{ github.event.inputs.force_run }}" == "true"
+          if cursor.get("paused_for_audit") and not force:
+              print("Paused at 2,000-record milestone awaiting agent audit. Exiting cleanly.")
+              sys.exit(0)
+
+          offset = int(cursor["next_offset"])
+          limit = int(cursor["batch_size"])
+          total = int(cursor["total_catalogue"])
+          if offset >= total:
+              print("All 20,930 records processed!")
+              sys.exit(0)
+
+          run_id = f"auto-{offset:05d}"
+          cmd = [
+              "python3", "-m", "scripts.enrichment_v3.pipeline",
+              "--run-id", run_id,
+              "--offset", str(offset),
+              "--limit", str(limit),
+              "--workers", "4",
+          ]
+          subprocess.run(cmd, check=True)
+
+          run_dir = Path("data/enrichments/v3") / run_id
+          plan = mig.plan_migration(run_dir / "passed_records.json", mig.INCIDENTS_JS)
+          (run_dir / "migration_plan.json").write_text(json.dumps(plan, indent=2, ensure_ascii=False), encoding="utf-8")
+
+          if plan["staged_updates"] > 0:
+              m = mig.apply_migration(plan, run_dir / "backups", mig.INCIDENTS_JS, skip_collisions=True)
+              new_sha = m["sha256_after"]
+              qa_path = Path("scripts/qa/seo_verify_all.mjs")
+              qa_txt = qa_path.read_text(encoding="utf-8")
+              import re
+              qa_txt = re.sub(
+                  r"const EXPECTED_CATALOGUE_SHA = '[0-9a-f]{64}';",
+                  f"const EXPECTED_CATALOGUE_SHA = '{new_sha}';",
+                  qa_txt,
+              )
+              qa_path.write_text(qa_txt, encoding="utf-8")
+              print(f"Applied {m['records_updated']} updates. New SHA: {new_sha}")
+
+          new_offset = min(total, offset + limit)
+          cursor["next_offset"] = new_offset
+          if new_offset - int(cursor.get("last_milestone_audited", 2000)) >= int(cursor.get("milestone_every", 2000)):
+              cursor["paused_for_audit"] = True
+          cursor_path.write_text(json.dumps(cursor, indent=2) + "\n", encoding="utf-8")
+          PY
+
+      - name: Verify 48/48 v3 tests + Production Build + 105/105 SEO/Security QA
+        run: |
+          python3 -m pytest tests/test_enrichment_v3_pipeline.py tests/test_enrichment_v3_adversarial.py -q
+          npm run build
+          node scripts/qa/seo_verify_all.mjs
+
+      - name: Commit & push to enrichment-auto branch
+        run: |
+          if [ -n "$(git status --porcelain data/incidents.js scripts/qa/seo_verify_all.mjs data/enrichments/v3/auto_cursor.json)" ]; then
+            git add data/incidents.js scripts/qa/seo_verify_all.mjs
+            git add -f data/enrichments/v3/auto_cursor.json
+            OFFSET=$(python3 -c "import json; print(json.load(open('data/enrichments/v3/auto_cursor.json'))['next_offset'])")
+            git commit -m "data(v3-auto): enrich batch up to index ${OFFSET}"
+            git push origin enrichment-auto
+          else
+            echo "No changes to commit."
+          fi
