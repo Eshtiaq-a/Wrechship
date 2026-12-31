@@ -345,12 +345,12 @@ class SourceRetrievalAgent:
             structured_facts=structured,
         )
 
-    def fetch_wikipedia_deep(self, title: str) -> Optional[str]:
-        """Deep-retry escalation: fetch opening 8,000 chars of Wikipedia body text when intro omits sinking date."""
+    def fetch_wikipedia_deep(self, title: str, max_chars: int = 16000) -> Optional[str]:
+        """Deep-retry escalation: fetch up to 16,000 chars of Wikipedia body text when intro omits sinking/Fate date."""
         bparams = urllib.parse.urlencode({
             "action": "query",
             "prop": "extracts",
-            "exchars": "8000",
+            "exchars": str(max_chars),
             "explaintext": "1",
             "titles": title,
             "format": "json",
@@ -362,8 +362,95 @@ class SourceRetrievalAgent:
         for p in body_env["data"].get("query", {}).get("pages", {}).values():
             txt = str(p.get("extract") or "").strip()
             if txt:
-                return txt[:8000]
+                return txt[:max_chars]
         return None
+
+    def fetch_wikipedia_list_row(self, list_title: str, vessel_name: str, target_year: str = "") -> Optional[RetrievedSource]:
+        """Fetch a Wikipedia 'List of shipwrecks in <Month> <Year>' wikitext (cached per month) and extract
+        the exact table row matching vessel_name together with its day heading."""
+        if not list_title.lower().startswith("list of shipwrecks in "):
+            return None
+        params = urllib.parse.urlencode({
+            "action": "parse",
+            "page": list_title,
+            "prop": "wikitext",
+            "format": "json",
+            "utf8": "1",
+        })
+        env = self._http_get(f"{WIKIPEDIA_API}?{params}", expect_json=True)
+        if not env.get("ok") or not isinstance(env.get("data"), dict):
+            return None
+        wikitext = str(((env["data"].get("parse") or {}).get("wikitext") or {}).get("*") or "")
+        if not wikitext:
+            return None
+
+        import unicodedata
+        def _fold(s: str) -> str:
+            s = unicodedata.normalize("NFKD", s or "")
+            s = "".join(c for c in s if not unicodedata.combining(c))
+            return re.sub(r"[^a-z0-9\s-]", " ", s.lower()).strip()
+
+        clean_vessel = re.sub(r"^(?:rms|ss|hms|mv|ms|uss|ijn|sms|hmhs|hmas|hmcs|sv|fv|mt)\s+", "", vessel_name.strip(), flags=re.I)
+        v_norm = _fold(clean_vessel)
+        if len(v_norm) < 3:
+            return None
+
+        # Extract Month + Year from list title
+        m_my = re.search(r"in\s+([A-Za-z]+)\s+(\d{4})", list_title)
+        month_year = f"{m_my.group(1)} {m_my.group(2)}" if m_my else target_year
+
+        cur_day = ""
+        matched_row = None
+        wlines = wikitext.splitlines()
+        for idx, line in enumerate(wlines):
+            m_head = re.match(r"^==+\s*(\d{1,2}\s+[A-Za-z]+)\s*==+", line.strip())
+            if m_head:
+                cur_day = m_head.group(1)
+                continue
+            sline = line.strip()
+            if not sline.startswith(("|", "*", "''")):
+                continue
+            # Match either a table row or a {{shipwreck list item}} block (joining up to 4 lines if template spans lines)
+            block = sline
+            if "|ship=" in sline.lower() or sline.startswith("|-"):
+                block = " ".join(wlines[idx : min(len(wlines), idx + 5)])
+            ln_fold = _fold(block)
+            if re.search(rf"\b{re.escape(v_norm)}\b", ln_fold):
+                clean = re.sub(r"<ref[^>]*>.*?</ref>", "", block, flags=re.I)
+                clean = re.sub(r"<ref[^>]*/>", "", clean, flags=re.I)
+                clean = re.sub(r"\[\[(?:[^|\]]*\|)?([^\]]+)\]\]", r"\1", clean)
+                clean = re.sub(r"\{\{flag\|([^|}]+)[^}]*\}\}", r"(\1)", clean, flags=re.I)
+                clean = re.sub(r"\{\{(?:ship|ss|mv|hms|uss|sms|sclass)\|([^}]*)\}\}", lambda m: " ".join(x for x in m.group(1).split("|") if x and not x.isdigit())[:60], clean, flags=re.I)
+                clean = re.sub(r"\{\{[^}]+\}\}", "", clean)
+                clean = re.sub(r"''+", "", clean)
+                clean = re.sub(r"\b(?:ship|flag|desc|ref)\s*=", " ", clean, flags=re.I)
+                clean = re.sub(r"^\|\s*|\s*\|\|\s*|\|", " — ", clean)
+                clean = re.sub(r"\s+", " ", clean).strip(" —|")
+                if len(clean) >= 25:
+                    date_prefix = f"{cur_day} {m_my.group(2)}" if (cur_day and m_my) else month_year
+                    # Always anchor vessel name at start of extracted passage for clean identity verification
+                    matched_row = (date_prefix, f"{vessel_name} ({date_prefix}): {clean}")
+                    break
+
+        if not matched_row:
+            return None
+
+        date_prefix, passage = matched_row
+        encoded = urllib.parse.quote(list_title.replace(" ", "_"), safe="")
+        page_url = f"https://en.wikipedia.org/wiki/{encoded}"
+        tier, _, is_mirror = classify_source_tier(page_url)
+        return RetrievedSource(
+            url=page_url,
+            title=list_title,
+            source_tier=tier,
+            source_type="wikipedia",
+            retrieved_at=env.get("retrieved_at", _utcnow_iso()),
+            http_status=200,
+            ok=True,
+            passage=passage[:2000],
+            is_circular_mirror=is_mirror,
+            structured_facts={"list_row_matched": True, "sinking_date": date_prefix},
+        )
 
     def fetch_wikipedia_extlinks(self, title: str, limit: int = 2) -> list[str]:
         """$0 Deep-retry escalation: pull Tier 1-2 non-Wikimedia external links cited on a verified Wikipedia page."""
