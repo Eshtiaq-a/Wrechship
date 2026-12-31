@@ -130,9 +130,15 @@ def plan_migration(
         # Safe field-level updates preserving existing source URLs and never dropping data
         for field in ("date", "deaths", "cls", "desc"):
             if field in prov and after.get(field) not in (None, "") and after.get(field) != orig.get(field):
+                val = after.get(field)
+                if field == "desc" and re.search(r"\b(?:remote-sensing|photogrammetric|this paper|this study|abstract:|journal of)\b", str(val), re.I):
+                    continue
+                if field == "deaths" and isinstance(val, int) and 1700 <= val <= 2035:
+                    if str(val) in str(orig.get("date") or "") or str(val) in str(after.get("date") or ""):
+                        continue
                 field_diffs[field] = {
                     "before": orig.get(field),
-                    "after": after.get(field),
+                    "after": val,
                     "provenance": prov[field],
                 }
 
