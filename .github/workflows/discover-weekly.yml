@@ -1,0 +1,137 @@
+name: Weekly Autonomous Shipwreck Discovery
+
+on:
+  schedule:
+    # Runs every Sunday at 03:00 UTC ($0 GitHub Actions free tier)
+    - cron: "0 3 * * 0"
+  workflow_dispatch:
+    inputs:
+      sources:
+        description: "Discovery sources (all or comma-separated)"
+        type: string
+        default: "all"
+      limit:
+        description: "Max novel candidates to validate through v3"
+        type: string
+        default: "50"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: wreckship-weekly-discovery
+  cancel-in-progress: false
+
+jobs:
+  discover-weekly:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Prepare discovery-auto staging branch
+        run: |
+          git config user.name "Wreckship Discovery Bot"
+          git config user.email "bot@wreckship.me"
+          if git ls-remote --exit-code --heads origin discovery-auto >/dev/null 2>&1; then
+            git fetch origin discovery-auto
+            git checkout -B discovery-auto origin/discovery-auto
+            git merge origin/main --no-edit || true
+          else
+            git checkout -b discovery-auto
+          fi
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install test dependencies
+        run: python3 -m pip install --quiet pytest
+
+      - name: Run discovery_v1 unit tests
+        run: python3 -m pytest tests/test_discovery_v1.py -q
+
+      - name: Discover, deduplicate, and v3-validate new shipwrecks
+        id: discover
+        env:
+          SOURCES: ${{ github.event.inputs.sources || 'all' }}
+          LIMIT: ${{ github.event.inputs.limit || '50' }}
+        run: |
+          RUN_ID="weekly-$(date -u +%Y%m%d)"
+          echo "run_id=${RUN_ID}" >> "$GITHUB_OUTPUT"
+          python3 -m scripts.discovery_v1.pipeline discover \
+            --sources "${SOURCES}" \
+            --limit "${LIMIT}" \
+            --workers 4 \
+            --run-id "${RUN_ID}"
+
+      - name: Write GitHub Job Summary for audit
+        env:
+          RUN_ID: ${{ steps.discover.outputs.run_id }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+
+          run_id = os.environ["RUN_ID"]
+          run_dir = Path("data/discovery/runs") / run_id
+          summary = json.loads((run_dir / "summary.json").read_text(encoding="utf-8"))
+          passed = json.loads((run_dir / "passed_new_wrecks.json").read_text(encoding="utf-8"))
+
+          lines = [
+              f"## Weekly Shipwreck Discovery — `{run_id}`",
+              "",
+              f"- **Raw harvested:** {summary['raw_harvested']}",
+              f"- **Pre-filter rejected:** {summary['prefilter_rejected']}",
+              f"- **Duplicates skipped:** {summary['duplicates_skipped']}",
+              f"- **Evaluated through v3:** {summary['v3_evaluated']}",
+              f"- **v3 PASS (staged for audit):** **{summary['v3_passed_new_wrecks']}**",
+              f"- **v3 FAIL:** {summary['v3_failed']}",
+              f"- **Cloudflare static files added:** `0`",
+              "",
+          ]
+          if passed:
+              lines.append("### Staged New Shipwrecks Ready for Audit")
+              lines.append("| Vessel / Incident | Date | Class | Casualties | Coordinates | Sea | Source |")
+              lines.append("|---|---|---|---|---|---|---|")
+              for item in passed:
+                  r = item["canonical_record"]
+                  src = (r.get("src") or [""])[0]
+                  lines.append(
+                      f"| {r['name']} | {r['date']} | {r['cls']} | {r['deaths']} | "
+                      f"`{r['lat']}, {r['lon']}` ({r['precision']}) | {r['sea']} | {src} |"
+                  )
+          else:
+              lines.append("_No new passing shipwrecks staged in this run._")
+
+          Path(os.environ["GITHUB_STEP_SUMMARY"]).write_text("\n".join(lines) + "\n", encoding="utf-8")
+          PY
+
+      - name: Upload discovery run artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: discovery-${{ steps.discover.outputs.run_id }}
+          path: data/discovery/runs/${{ steps.discover.outputs.run_id }}/
+          retention-days: 30
+
+      - name: Stage results on discovery-auto branch (awaiting audit)
+        env:
+          RUN_ID: ${{ steps.discover.outputs.run_id }}
+        run: |
+          RUN_DIR="data/discovery/runs/${RUN_ID}"
+          git add -f "${RUN_DIR}/summary.json" "${RUN_DIR}/passed_new_wrecks.json" "${RUN_DIR}/failed_new_wrecks.json"
+          if [ -f data/discovery/seen_candidates.json ]; then
+            git add -f data/discovery/seen_candidates.json
+          fi
+          if [ -n "$(git diff --cached --name-only)" ]; then
+            PASSED=$(python3 -c "import json; print(json.load(open('${RUN_DIR}/summary.json'))['v3_passed_new_wrecks'])")
+            git commit -m "data(discovery-auto): stage ${PASSED} v3-verified new wrecks (${RUN_ID})"
+            git push origin discovery-auto
+          else
+            echo "No new discovery state to commit."
+          fi
