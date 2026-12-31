@@ -46,6 +46,24 @@ NAVAL_NAME_RE = re.compile(
     re.I,
 )
 
+# Famous & regularly searched shipwrecks (treasure ships, iconic liners, famous warships,
+# modern high-search disasters, polar expeditions, and famous diving wrecks)
+FAMOUS_SEARCHED_RE = re.compile(
+    r"\b(titanic|lusitania|britannic|bismarck|yamato|musashi|tirpitz|scharnhorst|graf spee|"
+    r"yorktown|lexington|hornet|enterprise|akagi|kaga|soryu|hiryu|shokaku|zuikaku|shinano|"
+    r"prince of wales|repulse|ark royal|barham|courageous|glorious|royal oak|sheffield|coventry|"
+    r"general belgrano|moskva|arizona|oklahoma|indianapolis|maine|monitor|hunley|cyclops|"
+    r"thresher|scorpion|kursk|san juan|mary rose|vasa|kronan|queen anne'?s revenge|whydah|"
+    r"atocha|san jose|san josé|endurance|erebus|terror|edmund fitzgerald|andrea doria|"
+    r"costa concordia|estonia|sewol|herald of free enterprise|dona paz|wilhelm gustloff|"
+    r"empress of ireland|general slocum|eastland|sultana|exxon valdez|amoco cadiz|"
+    r"torrey canyon|prestige|marchioness|lakonia|brother jonathan|central america|yongala|"
+    r"thistlegorm|gairsoppa|carpathia|waratah|valencia|medusa|méduse|batavia|vrouw maria|"
+    r"birkenhead|alabama|kearsarge|graf zeppelin|blucher|blücher|szent istvan|szent istván|"
+    r"oceanos|salem express|golden ray|mol comfort|wakashio|rena|el faro|bounty|bayesian|rubymar)\b",
+    re.I,
+)
+
 
 def parse_deaths_int(val: Any) -> int:
     if isinstance(val, (int, float)) and not isinstance(val, bool):
@@ -60,6 +78,11 @@ def internal_priority_score(rec: dict[str, Any], wiki_title: str) -> tuple[int, 
     cls = str(rec.get("cls") or "other").lower()
     desc = str(rec.get("desc") or "")
     deaths = parse_deaths_int(rec.get("deaths"))
+
+    # Tier 0: Famous & regularly searched wrecks (iconic vessels or >= 100 casualties)
+    if FAMOUS_SEARCHED_RE.search(name) or FAMOUS_SEARCHED_RE.search(wiki_title) or deaths >= 100:
+        score = 20000 + min(deaths, 10000) + (2000 if FAMOUS_SEARCHED_RE.search(name) else 0)
+        return (0, score, "P0_FAMOUS_SEARCHED")
 
     is_military = (
         cls in {"military", "submarine"}
@@ -166,12 +189,12 @@ def main() -> None:
     wrecks: dict[str, dict[str, Any]] = payload["wrecks"]
 
     candidates = collect_priority_candidates(set(wrecks.keys()))
-    tier_counts = {1: 0, 2: 0, 3: 0}
+    tier_counts = {0: 0, 1: 0, 2: 0, 3: 0}
     for c in candidates:
         tier_counts[c["tier"]] += 1
-    print(f"Remaining dedicated-Wikipedia wrecks: total={len(candidates)} | P1_MILITARY={tier_counts[1]} | P2_PASSENGER={tier_counts[2]} | P3_HISTORIC={tier_counts[3]}")
+    print(f"Remaining dedicated-Wikipedia wrecks: total={len(candidates)} | P0_FAMOUS={tier_counts[0]} | P1_MILITARY={tier_counts[1]} | P2_PASSENGER={tier_counts[2]} | P3_HISTORIC={tier_counts[3]}")
 
-    if args.tier in (1, 2, 3):
+    if args.tier in (0, 1, 2, 3) and "--tier" in __import__("sys").argv:
         candidates = [c for c in candidates if c["tier"] == args.tier]
 
     must_slugs = [s.strip() for s in args.must_include.split(",") if s.strip()]
@@ -184,7 +207,7 @@ def main() -> None:
     added = 0
     added_img = 0
     added_sections = 0
-    by_tier = {"P1_MILITARY_NAVAL": 0, "P2_PASSENGER_HIGH_CASUALTY": 0, "P3_HISTORIC_NOTABLE": 0}
+    by_tier = {"P0_FAMOUS_SEARCHED": 0, "P1_MILITARY_NAVAL": 0, "P2_PASSENGER_HIGH_CASUALTY": 0, "P3_HISTORIC_NOTABLE": 0}
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, args.workers)) as ex:
         futs = [ex.submit(fetch_one, it) for it in batch]
