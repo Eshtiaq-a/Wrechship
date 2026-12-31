@@ -236,18 +236,38 @@ class MaritimeResearchAgent:
         seen_wiki = {s.title.lower() for s in sources if s.source_type == "wikipedia"}
         seen_urls = {s.url.lower() for s in sources}
 
-        # Step 11A: Deep-body Wikipedia expansion on already-fetched candidate titles whose intro lacked sinking date/year
+        # Step 11A: Deep-body Wikipedia expansion (up to 16,000 chars) on candidate articles + List-of-shipwrecks row extraction
         for s in list(sources):
-            if s.source_type == "wikipedia" and s.ok and len(s.passage) < 4000:
-                deep_txt = self.retriever.fetch_wikipedia_deep(s.title)
-                if deep_txt and len(deep_txt) > len(s.passage):
-                    s.passage = deep_txt
-            # Also fetch 1-2 Tier 1-2 external citations from verified Wikipedia page for independent 2-publisher corroboration
             if s.source_type == "wikipedia" and s.ok:
+                if s.title.lower().startswith("list of shipwrecks in "):
+                    row_src = self.retriever.fetch_wikipedia_list_row(s.title, name, year)
+                    if row_src:
+                        s.passage = row_src.passage
+                        s.structured_facts.update(row_src.structured_facts)
+                elif len(s.passage) < 12000:
+                    deep_txt = self.retriever.fetch_wikipedia_deep(s.title, max_chars=16000)
+                    if deep_txt and len(deep_txt) > len(s.passage):
+                        s.passage = deep_txt
+            # Also fetch 1-2 Tier 1-2 external citations from verified Wikipedia page for independent 2-publisher corroboration
+            if s.source_type == "wikipedia" and s.ok and not s.title.lower().startswith("list of shipwrecks in "):
                 for ext_url in self.retriever.fetch_wikipedia_extlinks(s.title, limit=2):
                     if ext_url.lower() not in seen_urls:
                         seen_urls.add(ext_url.lower())
                         sources.append(self.retriever.fetch_direct_url(ext_url))
+
+        # Step 11A-2: Direct Month+Year List of shipwrecks lookup (cached per month — recovers WWII merchant ships!)
+        m_my = re.search(
+            r"\b(January|February|March|April|May|June|July|August|September|October|November|December)\s+(1[89]\d{2}|20[0-2]\d)\b",
+            str(record.get("date") or ""),
+            re.I,
+        )
+        if m_my:
+            list_title = f"List of shipwrecks in {m_my.group(1).capitalize()} {m_my.group(2)}"
+            if list_title.lower() not in seen_wiki:
+                row_src = self.retriever.fetch_wikipedia_list_row(list_title, name, m_my.group(2))
+                if row_src:
+                    seen_wiki.add(list_title.lower())
+                    sources.append(row_src)
 
         # Step 11B: Naval-designation & disaster-event escalation queries
         extra_queries = [

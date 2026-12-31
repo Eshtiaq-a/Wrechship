@@ -181,7 +181,7 @@ def assess_source_identity(
 
     # 1. Disqualify obvious non-maritime homonyms, geographic features, songs, set-index/disambig pages, ship classes, and biographies
     title_low = source.title.lower().strip()
-    if title_low.startswith("list of ") or title_low.startswith("the wreck of the "):
+    if (title_low.startswith("list of ") and not source.structured_facts.get("list_row_matched")) or title_low.startswith("the wreck of the "):
         return {"match_score": 0.10, "status": "MISMATCH", "reasons": ["generic_list_or_song_page"]}
     if re.search(r"\b(?:bay|island|strait|peninsula|sound|cape|harbour|harbor)\b$", title_low):
         return {"match_score": 0.05, "status": "MISMATCH", "reasons": ["geographic_feature_page"]}
@@ -306,6 +306,17 @@ def assess_source_identity(
         if part_str and len(part_str) >= 5 and re.search(rf"\b(?:originally|formerly|also known as|ex-|renamed)\b[^.]*\b{re.escape(part_str)}\b", lead_norm):
             title_matched_part = True
             reasons.append("lead_renamed_vessel_match")
+            break
+
+        # Verified List-of-shipwrecks row match (exact vessel row extracted from Wikipedia monthly shipwreck table)
+        if (
+            source.structured_facts.get("list_row_matched")
+            and part_str
+            and len(part_str) >= 3
+            and re.search(rf"\b{re.escape(part_str)}\b", lead_norm)
+        ):
+            title_matched_part = True
+            reasons.append("wikipedia_list_row_exact_vessel_match")
             break
 
     if not title_matched_part:
