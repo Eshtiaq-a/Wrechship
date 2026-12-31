@@ -9,7 +9,7 @@ type: funnel (Funnel Display / Funnel Sans + DM Mono)
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Wreckship Globe — Interactive 3D Map of 20,930 Shipwrecks</title>
-  <meta name="description" content="Interactive 3D globe mapping 20,930 documented shipwrecks and maritime disasters (1742–2024). Filter military, passenger, submarine, cargo, and environmental incidents worldwide.">
+  <meta name="description" content="Interactive 3D globe mapping 20,930 documented shipwrecks (1742–2024). Filter military, ferry, submarine, cargo, and environmental disasters worldwide.">
   <meta name="keywords" content="Wreckship, maritime disaster data, interactive 3D shipwreck globe, shipwrecks map, naval history, EMODnet shipwrecks, maritime incidents API, GeoJSON shipwrecks">
   <link rel="canonical" href="https://www.wreckship.me/globe/">
   <meta name="robots" content="index,follow,max-image-preview:large">
@@ -1674,9 +1674,24 @@ type: funnel (Funnel Display / Funnel Sans + DM Mono)
     <section id="seo-intro" class="seo-intro">
       <h1>Wreckship Interactive 3D Shipwreck Globe</h1>
       <p>
-        Wreckship maps 22,950+ documented shipwrecks and maritime disasters for researchers and developers — military,
-        passenger, submarine, cargo, and environmental incidents — with source-backed records, search, filters, and data exports.
-        Browse the <a href="/wrecks/">notable wrecks directory</a> or <a href="/explore/">Explore collections</a>.
+        Explore <strong>20,930 documented shipwrecks and maritime disasters</strong> (1742–2024) on an interactive Three.js 3D WebGL globe.
+        Filter global wreck locations in real time by vessel class (passenger ferries, military warships, submarines, cargo and merchant ships,
+        and environmental incidents), narrow by historical year range, search individual ships by name or body of water, and inspect exact or
+        approximate coordinates alongside recorded casualties and primary archival citations.
+      </p>
+      <p>
+        Built for maritime historians, students, divers researching historical sites, and GIS developers, the Wreckship 3D map supports
+        stacked-marker clustering, guided On This Day maritime tours, deep links (<code>/globe/?wreck=titanic</code>), and one-click spatial data
+        exports in GeoJSON, CSV, KML, and GPX. Wreckship is an open educational archive and is not intended for real-world marine navigation.
+      </p>
+      <p>
+        Explore further: <a href="/wrecks/">200 Notable Shipwrecks</a>,
+        <a href="/explore/">Curated Maritime Collections</a>,
+        <a href="/category/">Browse by Vessel Category</a>,
+        <a href="/year/">Shipwrecks by Year (166 Timelines)</a>,
+        <a href="/near-me/">Shipwrecks Near Me</a>,
+        <a href="/compare/">Compare Two Shipwrecks</a>, and
+        <a href="/api/">Free Public GeoJSON &amp; CSV API</a>.
       </p>
     </section>
     <noscript>
@@ -1879,6 +1894,8 @@ type: funnel (Funnel Display / Funnel Sans + DM Mono)
         const raw = String(name == null ? '' : name).trim();
         if (!raw || raw.toLowerCase() === 'unknown') return null;
         const slug = raw
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
           .toLowerCase()
           .replace(/[^\p{L}\p{N}_\s-]/gu, '')
           .replace(/[\s_-]+/g, '-')
@@ -3378,7 +3395,7 @@ type: funnel (Funnel Display / Funnel Sans + DM Mono)
             const yearStr = year !== null ? year : 'an unknown year';
 
             container.title = "Click anywhere on this card to start an interactive tour of today's incidents!";
-            container.innerHTML = `<strong style="color:var(--globe-text);">On this day in ${escapeHtml(yearStr)} (${currentIndex + 1}/${matches.length}):</strong> ${escapeHtml(inc.name)} — ${escapeHtml(inc.sea)}. <a href="#" id="onThisDayLink" style="color:var(--p-accent); text-decoration:none; margin-left:5px; white-space: nowrap;">View details ➤</a> <span style="display:block; font-size:11.5px; color:var(--text-dim); opacity: 0.78; margin-top:4px;">🎬 Click card to start map tour</span>`;
+            container.innerHTML = `<strong style="color:var(--globe-text);">On this day in ${escapeHtml(yearStr)} (${currentIndex + 1}/${matches.length}):</strong> ${escapeHtml(inc.name)} — ${escapeHtml(inc.sea)}. <a href="/wrecks/" id="onThisDayLink" style="color:var(--p-accent); text-decoration:none; margin-left:5px; white-space: nowrap;">View details ➤</a> <span style="display:block; font-size:11.5px; color:var(--text-dim); opacity: 0.78; margin-top:4px;">🎬 Click card to start map tour</span>`;
 
             const linkEl = document.getElementById('onThisDayLink');
             if (linkEl) {
