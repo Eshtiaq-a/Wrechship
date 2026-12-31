@@ -460,7 +460,15 @@ def discover_from_uk_maib(
             deaths = int(dm.group(1))
 
         loc_m = re.search(r"Location:\s*([^.\n]+)", desc_raw, re.I)
-        sea = loc_m.group(1).strip() if loc_m else (extract_sea_from_text(title) or "United Kingdom waters")
+        raw_sea = loc_m.group(1).strip() if loc_m else (extract_sea_from_text(title) or "United Kingdom waters")
+        # Strip leading nautical-distance bearings ("1.2nm south east of Southend Pier" -> "Southend Pier")
+        # so Nominatim / v3 Geo Intelligence can geocode the coastal landmark cleanly.
+        sea = re.sub(
+            r"^(?:approximately\s+|approx\.?\s+|about\s+|near\s+)?\d+(?:\.\d+)?\s*(?:nm|nautical\s+miles?|miles?|km)\s+(?:(?:north|south|east|west|north-?east|north-?west|south-?east|south-?west|ne|nw|se|sw)\s+)+(?:of\s+)?",
+            "",
+            raw_sea,
+            flags=re.I,
+        ).strip(" ,.-") or raw_sea
 
         # Do NOT substitute GOV.UK report public_timestamp for the actual sinking date;
         # leave blank when not in title/description so v3 extracts the true incident date from the report page.

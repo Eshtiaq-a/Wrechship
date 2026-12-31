@@ -108,22 +108,22 @@ def run_discovery(
     if "all" in sources:
         sources = list(ALL_SOURCES)
 
-    raw_candidates: list[dict[str, Any]] = []
+    buckets: list[list[dict[str, Any]]] = []
     if "uk_maib" in sources:
-        raw_candidates.extend(
+        buckets.append(
             discover_from_uk_maib(limit=max(limit, 30), cache=cache, limiter=limiter)
         )
-    rss_feeds = [s for s in ("gcaptain", "splash247", "marine_insight") if s in sources]
-    if rss_feeds:
-        raw_candidates.extend(
-            discover_from_maritime_rss(feeds=rss_feeds, limit_per_feed=max(limit, 20), cache=cache, limiter=limiter)
-        )
+    for feed_key in ("gcaptain", "splash247", "marine_insight"):
+        if feed_key in sources:
+            buckets.append(
+                discover_from_maritime_rss(feeds=[feed_key], limit_per_feed=max(limit, 20), cache=cache, limiter=limiter)
+            )
     if "google_news" in sources:
-        raw_candidates.extend(
+        buckets.append(
             discover_from_google_news_rss(limit_per_query=max(limit, 20), cache=cache, limiter=limiter)
         )
     if "wikipedia" in sources:
-        raw_candidates.extend(
+        buckets.append(
             discover_from_wikipedia_categories(
                 categories=categories or DEFAULT_WIKI_CATEGORIES,
                 limit_per_category=max(limit, 30),
@@ -132,7 +132,7 @@ def run_discovery(
             )
         )
     if "wikidata" in sources:
-        raw_candidates.extend(
+        buckets.append(
             discover_from_wikidata_sparql(
                 min_year=min_year,
                 max_year=max_year,
@@ -141,6 +141,14 @@ def run_discovery(
                 limiter=limiter,
             )
         )
+
+    # Round-robin interleave across all active sources so every batch gets balanced coverage
+    raw_candidates: list[dict[str, Any]] = []
+    max_bucket = max((len(b) for b in buckets), default=0)
+    for i in range(max_bucket):
+        for b in buckets:
+            if i < len(b):
+                raw_candidates.append(b[i])
 
     # Deduplicate & pre-filter before invoking v3
     novel_candidates: list[dict[str, Any]] = []
