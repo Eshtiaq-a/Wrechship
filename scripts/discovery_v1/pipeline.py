@@ -43,9 +43,14 @@ from scripts.enrichment_v3.pipeline import AutonomousEnrichmentPipeline
 from .dedup_filter import CatalogueDedupIndex, prefilter_candidate
 from .sources import (
     DEFAULT_WIKI_CATEGORIES,
+    discover_from_google_news_rss,
+    discover_from_maritime_rss,
+    discover_from_uk_maib,
     discover_from_wikidata_sparql,
     discover_from_wikipedia_categories,
 )
+
+ALL_SOURCES = ["uk_maib", "gcaptain", "splash247", "marine_insight", "google_news", "wikipedia", "wikidata"]
 from .validator_bridge import validate_candidate_through_v3
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -100,7 +105,23 @@ def run_discovery(
     seen_urls = set() if ignore_seen else set(seen_state.get("seen_urls", []))
     seen_qids = set() if ignore_seen else set(seen_state.get("seen_qids", []))
 
+    if "all" in sources:
+        sources = list(ALL_SOURCES)
+
     raw_candidates: list[dict[str, Any]] = []
+    if "uk_maib" in sources:
+        raw_candidates.extend(
+            discover_from_uk_maib(limit=max(limit, 30), cache=cache, limiter=limiter)
+        )
+    rss_feeds = [s for s in ("gcaptain", "splash247", "marine_insight") if s in sources]
+    if rss_feeds:
+        raw_candidates.extend(
+            discover_from_maritime_rss(feeds=rss_feeds, limit_per_feed=max(limit, 20), cache=cache, limiter=limiter)
+        )
+    if "google_news" in sources:
+        raw_candidates.extend(
+            discover_from_google_news_rss(limit_per_query=max(limit, 20), cache=cache, limiter=limiter)
+        )
     if "wikipedia" in sources:
         raw_candidates.extend(
             discover_from_wikipedia_categories(
@@ -316,7 +337,7 @@ def main(argv: Optional[list[str]] = None) -> int:
     sub = parser.add_subparsers(dest="cmd", required=True)
 
     p_disc = sub.add_parser("discover", help="Discover, deduplicate, and v3-validate new shipwrecks (dry-run)")
-    p_disc.add_argument("--sources", default="wikipedia,wikidata", help="Comma-separated: wikipedia,wikidata")
+    p_disc.add_argument("--sources", default="all", help="Comma-separated: all,uk_maib,gcaptain,splash247,marine_insight,google_news,wikipedia,wikidata")
     p_disc.add_argument("--min-year", type=int, default=2022)
     p_disc.add_argument("--max-year", type=int, default=2026)
     p_disc.add_argument("--limit", type=int, default=25, help="Max novel candidates to send through v3")
