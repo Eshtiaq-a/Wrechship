@@ -238,10 +238,10 @@ def main() -> None:
 
     cards_html = "\n".join(build_card(w) for w in wrecks)
 
-    title = "Notable Shipwrecks Directory | Wreckship"
+    title = "200 Famous & Deadliest Shipwrecks: Locations, Photos & History | Wreckship"
     description = (
-        "Explore 200 major historical shipwrecks with archival photographs, full multi-chapter histories, "
-        "verified coordinates, casualty records, and direct 3D globe links."
+        "Browse the 200 most famous and deadliest shipwrecks in history — real archival photos, "
+        "exact wreck coordinates, casualty counts, full multi-chapter histories, and interactive 3D map."
     )
     canonical = f"{SITE}/wrecks/"
 
