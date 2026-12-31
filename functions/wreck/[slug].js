@@ -818,6 +818,19 @@ async function renderWreckPage(wreck, slug, requestUrl, env) {
         <a class="ws-chart-panel__cta" href="/globe/?wreck=${slug}">Inspect location on 3D globe &rarr;</a>
       </div>`;
 
+  // Extract dedicated Wikipedia article title (non-List) for universal client-side archival photo fallback
+  const dedicatedWikiTitle = (() => {
+    const srcs = Array.isArray(wreck.src) ? wreck.src : (wreck.src ? [wreck.src] : []);
+    for (const u of srcs) {
+      if (typeof u !== 'string') continue;
+      const m = u.match(/^https?:\/\/en\.wikipedia\.org\/wiki\/([^#?]+)/);
+      if (m && !/^list_of_/i.test(m[1])) {
+        try { return decodeURIComponent(m[1]).replace(/_/g, ' '); } catch { return m[1].replace(/_/g, ' '); }
+      }
+    }
+    return null;
+  })();
+
   const heroMediaHtml = photo
     ? `<figure class="ws-hero-photo">
         <div class="ws-hero-photo__frame">
@@ -831,7 +844,63 @@ async function renderWreckPage(wreck, slug, requestUrl, env) {
         </figcaption>
       </figure>
       <template id="ws-chart-fallback">${nauticalChartHtml}</template>`
-    : nauticalChartHtml;
+    : `<div id="ws-hero-media-slot"${dedicatedWikiTitle ? ` data-wiki-title="${escAttr(dedicatedWikiTitle)}" data-wreck-name="${escAttr(name)}"` : ''}>${nauticalChartHtml}</div>
+      ${dedicatedWikiTitle ? `<script>
+        (function(){
+          var slot = document.getElementById('ws-hero-media-slot');
+          if (!slot) return;
+          var title = slot.getAttribute('data-wiki-title');
+          var wname = slot.getAttribute('data-wreck-name') || 'Shipwreck';
+          if (!title) return;
+          var badRe = /(portrait|captain|admiral|commander|officer|sailor|survivor|victim|person|people|crowd|troop|battalion|soldier|memorial|monument|plaque|grave|cemetery|newspaper|headline|poster|stamp|coin|medal|badge|insignia|map|chart|route|diagram|blueprint|building|church|cathedral|museum|flag_of_|coat_of_arms|ensign|emblem|crest|logo|icon|symbol|cloud|\\.svg$|\\.ogg$|\\.pdf$|\\.tif$)/i;
+          var api = 'https://en.wikipedia.org/w/api.php?action=query&prop=pageimages&format=json&piprop=original|thumbnail&pithumbsize=1200&titles=' + encodeURIComponent(title) + '&origin=*';
+          fetch(api).then(function(r){ return r.json(); }).then(function(d){
+            var pages = d && d.query && d.query.pages;
+            if (!pages) return;
+            var first = Object.keys(pages)[0];
+            if (!first || first === '-1') return;
+            var p = pages[first];
+            var src = (p.thumbnail && p.thumbnail.source) || (p.original && p.original.source);
+            if (!src || badRe.test(src)) return;
+            try {
+              var u = new URL(src);
+              if (u.protocol !== 'https:' || !(u.hostname === 'upload.wikimedia.org' || u.hostname.endsWith('.wikimedia.org'))) return;
+            } catch (e) { return; }
+            var fig = document.createElement('figure');
+            fig.className = 'ws-hero-photo';
+            var frame = document.createElement('div');
+            frame.className = 'ws-hero-photo__frame';
+            var img = document.createElement('img');
+            img.src = src;
+            img.alt = wname + ' — historical archival photograph';
+            img.loading = 'eager';
+            img.decoding = 'async';
+            img.referrerPolicy = 'no-referrer';
+            var vig = document.createElement('div');
+            vig.className = 'ws-hero-photo__vignette';
+            vig.setAttribute('aria-hidden', 'true');
+            var badge = document.createElement('span');
+            badge.className = 'ws-hero-photo__badge';
+            badge.textContent = 'Archival Photograph';
+            frame.appendChild(img);
+            frame.appendChild(vig);
+            frame.appendChild(badge);
+            var cap = document.createElement('figcaption');
+            cap.className = 'ws-hero-photo__cap';
+            var capText = document.createElement('span');
+            capText.className = 'ws-hero-photo__cap-text';
+            capText.textContent = 'Archival photograph associated with ' + wname + '.';
+            var credit = document.createElement('span');
+            credit.className = 'ws-hero-photo__credit';
+            credit.textContent = 'Source: Wikimedia Commons';
+            cap.appendChild(capText);
+            cap.appendChild(credit);
+            fig.appendChild(frame);
+            fig.appendChild(cap);
+            img.onload = function(){ slot.innerHTML = ''; slot.appendChild(fig); };
+          }).catch(function(){});
+        })();
+      </script>` : ''}`;
 
   const schemaJson = JSON.stringify(schema, null, 2).replace(/</g, '\\u003c');
 
