@@ -143,7 +143,7 @@ def extract_all_dates_from_passage(passage: str, *, strict_loss_only: bool = Fal
         re.I,
     )
     non_loss_cue = re.compile(
-        r"\b(launched|laid down|built in|completed|christened|commissioned|entered service|transferred to|discovered|found in|excavated|raised in|recovered in|salvaged|hijacked|seized|patrol|voyage|departed|sailed from|set sail)\b",
+        r"\b(ordered|keel|launched|laid down|built in|completed|christened|commissioned|decommissioned|recommissioned|entered service|transferred to|discovered|found in|excavated|raised in|recovered in|salvaged|hijacked|seized|patrol|voyage|departed|sailed from|set sail|refit|renamed|scrapped|broken up)\b",
         re.I,
     )
     active_sink_other = re.compile(
@@ -214,9 +214,13 @@ def extract_all_dates_from_passage(passage: str, *, strict_loss_only: bool = Fal
                             seen_iso.add(iso)
                             candidates.append((priority, {"year": inh_year, "month": mo, "day": None, "precision": "month", "iso": iso, "is_loss": True}))
     if not candidates and not strict_loss_only:
-        fallback = parse_historical_date(text)
-        if fallback and fallback.get("year") is not None:
-            return [fallback]
+        # Only fall back to first date in text if the sentence containing it is NOT a pure launch/laid-down/commission sentence
+        for sent in re.split(r"(?<=[.!?])\s+", text):
+            if non_loss_cue.search(sent) and not loss_cue.search(sent):
+                continue
+            fallback = parse_historical_date(sent)
+            if fallback and fallback.get("year") is not None:
+                return [fallback]
     candidates.sort(key=lambda pair: (pair[0], {"day": 3, "month": 2, "year": 1}.get(pair[1]["precision"], 0)), reverse=True)
     return [pd for _, pd in candidates]
 
