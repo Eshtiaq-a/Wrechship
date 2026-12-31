@@ -38,8 +38,9 @@ class HostRateLimiter:
 
     HOST_INTERVALS = {
         "nominatim.openstreetmap.org": 1.15,
-        "en.wikipedia.org": 0.35,
-        "www.wikidata.org": 0.35,
+        "en.wikipedia.org": 0.15,
+        "www.wikidata.org": 0.15,
+        "api.openalex.org": 0.12,
         "127.0.0.1": 0.10,
     }
 
