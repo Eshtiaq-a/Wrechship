@@ -395,17 +395,25 @@ class SourceRetrievalAgent:
         if len(v_norm) < 3:
             return None
 
-        # Extract Month + Year from list title
+        # Extract Month + Year or Year-only from list title
         m_my = re.search(r"in\s+([A-Za-z]+)\s+(\d{4})", list_title)
-        month_year = f"{m_my.group(1)} {m_my.group(2)}" if m_my else target_year
+        m_yr = re.search(r"in\s+(\d{4})\b", list_title)
+        month_year = f"{m_my.group(1)} {m_my.group(2)}" if m_my else (m_yr.group(1) if m_yr else target_year)
+        year_part = m_my.group(2) if m_my else (m_yr.group(1) if m_yr else target_year)
 
         cur_day = ""
+        cur_month = m_my.group(1) if m_my else ""
         matched_row = None
         wlines = wikitext.splitlines()
         for idx, line in enumerate(wlines):
             m_head = re.match(r"^==+\s*(\d{1,2}\s+[A-Za-z]+)\s*==+", line.strip())
             if m_head:
                 cur_day = m_head.group(1)
+                continue
+            m_mhead = re.match(r"^==+\s*(January|February|March|April|May|June|July|August|September|October|November|December)\s*==+", line.strip(), re.I)
+            if m_mhead:
+                cur_month = m_mhead.group(1).capitalize()
+                cur_day = ""
                 continue
             sline = line.strip()
             if not sline.startswith(("|", "*", "''")):
@@ -427,7 +435,12 @@ class SourceRetrievalAgent:
                 clean = re.sub(r"^\|\s*|\s*\|\|\s*|\|", " — ", clean)
                 clean = re.sub(r"\s+", " ", clean).strip(" —|")
                 if len(clean) >= 25:
-                    date_prefix = f"{cur_day} {m_my.group(2)}" if (cur_day and m_my) else month_year
+                    if cur_day and year_part:
+                        date_prefix = f"{cur_day} {year_part}"
+                    elif cur_month and year_part:
+                        date_prefix = f"{cur_month} {year_part}"
+                    else:
+                        date_prefix = month_year
                     # Always anchor vessel name at start of extracted passage for clean identity verification
                     matched_row = (date_prefix, f"{vessel_name} ({date_prefix}): {clean}")
                     break

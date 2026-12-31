@@ -154,8 +154,24 @@ class MaritimeResearchAgent:
                 fetched_qids.add(qid)
                 sources.append(self.retriever.fetch_wikidata_entity(qid))
 
-        # Iterative search cycles (up to max_iterations, stopping early once verified & corroborated)
-        for iter_spec in plan["iterations"][: self.max_iterations]:
+        # Fast cached pre-check for year-only historical merchant ships (e.g. "1905", "1911", "1925")
+        # that live in Wikipedia's 'List of shipwrecks in <Year>' tables (avoids 10+ unrelated search calls!)
+        verified_early = False
+        date_raw_pre = str(record.get("date") or "").strip()
+        if not plan["existing_urls"] and re.fullmatch(r"1[89]\d{2}|20[0-2]\d", date_raw_pre):
+            lt_pre = f"List of shipwrecks in {date_raw_pre}"
+            row_src = self.retriever.fetch_wikipedia_list_row(lt_pre, str(record.get("name") or ""), date_raw_pre)
+            if row_src:
+                fetched_titles.add(lt_pre.lower())
+                sources.append(row_src)
+                quick_id = resolve_vessel_identity(record, [row_src])
+                if quick_id["identity_status"] == "VERIFIED" and row_src.ok and not row_src.is_circular_mirror:
+                    attempts += 1
+                    queries_run.append(f"list_row:{lt_pre}")
+                    verified_early = True
+
+        # Iterative search cycles (up to max_iterations, stopping immediately on first VERIFIED vessel match)
+        for iter_spec in ([] if verified_early else plan["iterations"][: self.max_iterations]):
             attempts += 1
             for query in iter_spec["queries"]:
                 queries_run.append(query)
@@ -167,10 +183,48 @@ class MaritimeResearchAgent:
                     fetched_titles.add(t_key)
                     wiki_src = self.retriever.fetch_wikipedia_page(title)
                     sources.append(wiki_src)
-                    qid = (wiki_src.structured_facts or {}).get("wikidata_qid")
-                    if qid and qid not in fetched_qids:
-                        fetched_qids.add(qid)
-                        sources.append(self.retriever.fetch_wikidata_entity(qid))
+                    # Check identity immediately on this Wikipedia page before wasting calls on unrelated hits/QIDs!
+                    quick_id = resolve_vessel_identity(record, [wiki_src])
+                    if quick_id["identity_status"] == "VERIFIED" and wiki_src.ok and not wiki_src.is_circular_mirror:
+                        qid = (wiki_src.structured_facts or {}).get("wikidata_qid")
+                        if qid and qid not in fetched_qids:
+                            fetched_qids.add(qid)
+                            sources.append(self.retriever.fetch_wikidata_entity(qid))
+                        verified_early = True
+                        break
+                    # Only fetch Wikidata for plausible candidates (score >= 0.45) to avoid wasting HTTP on mismatches
+                    if quick_id.get("best_match_score", 0.0) >= 0.45:
+                        qid = (wiki_src.structured_facts or {}).get("wikidata_qid")
+                        if qid and qid not in fetched_qids:
+                            fetched_qids.add(qid)
+                            sources.append(self.retriever.fetch_wikidata_entity(qid))
+                if verified_early:
+                    break
+
+            if verified_early:
+                break
+
+            # Fast cached monthly/yearly List-of-shipwrecks check after iteration 1 if standalone search didn't verify
+            if attempts == 1:
+                date_raw = str(record.get("date") or "")
+                m_my = re.search(
+                    r"\b(January|February|March|April|May|June|July|August|September|October|November|December)\s+(1[89]\d{2}|20[0-2]\d)\b",
+                    date_raw,
+                    re.I,
+                )
+                m_y = re.search(r"\b(1[89]\d{2}|20[0-2]\d)\b", date_raw)
+                list_cands = []
+                if m_my:
+                    list_cands.append(f"List of shipwrecks in {m_my.group(1).capitalize()} {m_my.group(2)}")
+                if m_y:
+                    list_cands.append(f"List of shipwrecks in {m_y.group(1)}")
+                for lt in list_cands:
+                    if lt.lower() not in fetched_titles:
+                        row_src = self.retriever.fetch_wikipedia_list_row(lt, str(record.get("name") or ""), m_y.group(1) if m_y else "")
+                        if row_src:
+                            fetched_titles.add(lt.lower())
+                            sources.append(row_src)
+                            break
 
             # Also search Wikidata on iteration 1 if no QID was linked via Wikipedia
             if attempts == 1 and not fetched_qids and plan["aliases"]:
@@ -255,19 +309,38 @@ class MaritimeResearchAgent:
                         seen_urls.add(ext_url.lower())
                         sources.append(self.retriever.fetch_direct_url(ext_url))
 
-        # Step 11A-2: Direct Month+Year List of shipwrecks lookup (cached per month — recovers WWII merchant ships!)
+        # Step 11A-2: Direct Month+Year OR Year-only List of shipwrecks lookup (cached per month/year — ultra-fast & exact!)
         m_my = re.search(
             r"\b(January|February|March|April|May|June|July|August|September|October|November|December)\s+(1[89]\d{2}|20[0-2]\d)\b",
             str(record.get("date") or ""),
             re.I,
         )
+        list_candidates: list[str] = []
         if m_my:
-            list_title = f"List of shipwrecks in {m_my.group(1).capitalize()} {m_my.group(2)}"
+            list_candidates.append(f"List of shipwrecks in {m_my.group(1).capitalize()} {m_my.group(2)}")
+        if year:
+            list_candidates.append(f"List of shipwrecks in {year}")
+        for list_title in list_candidates:
             if list_title.lower() not in seen_wiki:
-                row_src = self.retriever.fetch_wikipedia_list_row(list_title, name, m_my.group(2))
+                row_src = self.retriever.fetch_wikipedia_list_row(list_title, name, year)
                 if row_src:
                     seen_wiki.add(list_title.lower())
                     sources.append(row_src)
+                    break
+
+        # Fast-path exit if Step 11A/11A-2 already resolved identity cleanly!
+        sources = self.retriever.deduplicate_and_detect_circular(sources)
+        identity = resolve_vessel_identity(record, sources)
+        credible_fast = [s for s in identity["matched_sources"] if s.ok and s.source_tier <= 3 and not s.is_circular_mirror]
+        if identity["identity_status"] == "VERIFIED" and len(credible_fast) >= 1 and any(s.structured_facts.get("list_row_matched") for s in credible_fast):
+            return {
+                **prior_result,
+                "queries_executed": queries_run,
+                "research_attempts": attempts,
+                "sources": sources,
+                "identity": identity,
+                "research_status": "RESOLVED",
+            }
 
         # Step 11B: Naval-designation & disaster-event escalation queries
         extra_queries = [
