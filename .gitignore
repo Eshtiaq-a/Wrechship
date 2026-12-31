@@ -48,6 +48,7 @@ scratch/
 # Pilot & v3 local runtime state / caches (never commit to GitHub)
 data/enrichments/pilot/.checkpoint.json*
 data/enrichments/v3/
+data/discovery/
 data/research_cache/
 data/quality/*.backup
 .tmpfn/
