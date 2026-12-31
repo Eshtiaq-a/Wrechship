@@ -636,6 +636,19 @@ async function renderWreckPage(wreck, slug, requestUrl, env) {
   const rawDesc = `Explore the ${name}${yearTag} disaster${seaPhrase ? ` ${seaPhrase}` : ''}: ${deathClause}exact wreck coordinates (${coordsDisplay}), full history, sources & 3D map.`;
   const description = rawDesc.length > 158 ? rawDesc.slice(0, 155).replace(/\s+\S*$/, '') + '…' : rawDesc;
 
+  // Targeted SEO/AEO keywords derived strictly from verified record fields
+  const metaKeywords = [
+    name,
+    `${name} shipwreck`,
+    `${name} wreck location`,
+    `${name} coordinates`,
+    parsedYear ? `${name} ${parsedYear}` : null,
+    isNamedWaterBody(sea) ? `${sea} shipwrecks` : null,
+    `${categoryLabel.toLowerCase()} shipwreck`,
+    'maritime disaster',
+    'shipwreck database',
+  ].filter(Boolean).join(', ');
+
   // Answer-first factual summary for human readers & AI Overview RAG extraction (100% record-derived)
   const summaryParts = [
     `${name} is a documented ${categoryLabel.toLowerCase()} shipwreck`,
@@ -829,6 +842,7 @@ async function renderWreckPage(wreck, slug, requestUrl, env) {
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${escHtml(pageTitle)}</title>
 <meta name="description" content="${escAttr(description)}">
+<meta name="keywords" content="${escAttr(metaKeywords)}">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Wreckship">
 <meta property="og:locale" content="en_US">
