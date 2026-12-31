@@ -28104,7 +28104,7 @@ const INCIDENTS = [
  },
  {
   name: "Sea Otter",
-  date: "1933",
+  date: "1933-01-23",
   lat: 58.1583,
   lon: -134.175,
   cls: "cargo",
@@ -28112,11 +28112,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "After her gasoline engine failed during a voyage in Southeast Alaska from Taku Harbor to Juneau with two passengers and a single crewman aboard, the 7-gross register ton, 27.6-foot (8.4 m) motor vessel drifted onto rocks and was wrecked at Point Arden (58°09′30″N 134°10′30″W / 58.15833°N 134.1750...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1933"
+  ]
  },
  {
   name: "Bering Sea",
-  date: "1933",
+  date: "1933-02-02",
   lat: 55.283,
   lon: -132.067,
   cls: "cargo",
@@ -28124,11 +28126,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "While her two-man crew was attempting to repair her gasoline engine, the 44-net register ton motor vessel dragged her anchor during a gale and drifted ashore on the coast of Prince of Wales Island in the Alexander Archipelago in Southeast Alaska 3 nautical miles (5.6 km; 3.5 mi) south of Chomley ...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1933"
+  ]
  },
  {
   name: "La Gaillarde",
-  date: "1933",
+  date: "1933-02-14",
   lat: 42.75,
   lon: 9.567,
   cls: "cargo",
@@ -28136,11 +28140,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The auxiliary schooner was in collision with Upo Mendi ( Spain) in the Mediterranean Sea (42°45′N 9°34′E / 42.750°N 9.567°E / 42.750; 9.567) and sank. The crew were rescued by Upo Mendi.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1933"
+  ]
  },
  {
   name: "Hinnøy",
-  date: "1933",
+  date: "1933-03-14",
   lat: 7.5,
   lon: 75,
   cls: "cargo",
@@ -28148,11 +28154,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship exploded and sank in the Indian Ocean 300 nautical miles (560 km) off Colombo, Ceylon (7°30′N 75°00′E / 7.500°N 75.000°E / 7.500; 75.000) with the loss of fifteen of her 28 crew. Survivors were rescued by Naples Maru ( Japan).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1933"
+  ]
  },
  {
   name: "Kinsen Maru",
-  date: "1933",
+  date: "1933-03-14",
   lat: -20.883,
   lon: 156.9,
   cls: "cargo",
@@ -28160,11 +28168,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship foundered in the Pacific Ocean 400 nautical miles (740 km) off the coast of Queensland, Australia (20°53′S 156°54′E / 20.883°S 156.900°E / -20.883; 156.900) with the loss of 25 of her 38 crew. Survivors were rescued by Hide Maru ( Japan).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1933"
+  ]
  },
  {
   name: "Reliance",
-  date: "1933",
+  date: "1933-03-15",
   lat: 54.8042,
   lon: -130.9292,
   cls: "cargo",
@@ -28172,11 +28182,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 18-gross register ton, 40-foot (12.2 m) fishing vessel sank off Tree Point (54°48′15″N 130°55′45″W / 54.80417°N 130.92917°W / 54.80417; -130.92917 (Tree Point)) in Southeast Alaska. Her entire crew of four perished.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1933"
+  ]
  },
  {
   name: "Madeleine",
-  date: "1933",
+  date: "1933-03-23",
   lat: 53.833,
   lon: 3.833,
   cls: "cargo",
@@ -28184,11 +28196,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship foundered in the North Sea (53°50′N 3°50′E / 53.833°N 3.833°E / 53.833; 3.833). All crew were rescued by Holland (flag unknown).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1933"
+  ]
  },
  {
   name: "Evermore",
-  date: "1933",
+  date: "1933-04-09",
   lat: 45.917,
   lon: -7.333,
   cls: "cargo",
@@ -28196,11 +28210,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship suffered an onboard explosion and sank in the Bay of Biscay (45°55′N 7°20′W / 45.917°N 7.333°W / 45.917; -7.333) and sank. All crew were rescued by Dempo ( Netherlands).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1933"
+  ]
  },
  {
   name: "Florence Dombey",
-  date: "1933",
+  date: "1933-05-05",
   lat: 55.75,
   lon: -1.617,
   cls: "cargo",
@@ -28208,11 +28224,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 115.5-foot (35.2 m), 182-ton steam trawler sprung a leak and sank 6 miles (9.7 km) north of Longstone Lighthouse (55°45′N 01°37′W / 55.750°N 1.617°W / 55.750; -1.617). The crew jumped aboard Aurora ( United Kingdom) as Florence Dombey sank.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1933"
+  ]
  },
  {
   name: "Kingston",
-  date: "1933",
+  date: "1933-05-20",
   lat: 57.2472,
   lon: -135.5625,
   cls: "cargo",
@@ -28220,11 +28238,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 171-gross register ton, 98-foot (29.9 m) steam passenger vessel was wrecked in Whitestone Narrows (57°14′50″N 135°33′45″W / 57.24722°N 135.56250°W / 57.24722; -135.56250 (Whitestone Narrows)) in Southeast Alaska 16 nautical miles (30 km; 18 mi) northwest of Sitka, Territory of Alaska. All 12 ...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1933"
+  ]
  },
  {
   name: "Ramos",
-  date: "1933",
+  date: "1933-06-30",
   lat: 40.4251,
   lon: -73.9012,
   cls: "cargo",
@@ -28232,11 +28252,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 1,208-gross register ton schooner barge sank in 80 feet (24 m) of water in the North Atlantic Ocean off Sandy Hook, New Jersey, at 40°25.505′N 073°54.071′W / 40.425083°N 73.901183°W / 40.425083; -73.901183 (Ramos).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1933"
+  ]
  },
  {
   name: "Elizabeth Drew",
-  date: "1933",
+  date: "1933-07-19",
   lat: 51.0083,
   lon: 1.1958,
   cls: "cargo",
@@ -28244,11 +28266,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The auxiliary schooner collided with Mimi Horn ( Germany) in the English Channel off Folkestone, Kent (51°00′30″N 1°11′45″E / 51.00833°N 1.19583°E / 51.00833; 1.19583) and sank. All four crew were rescued by Mimi Horn.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1933"
+  ]
  },
  {
   name: "Panos",
-  date: "1933",
+  date: "1933-07-30",
   lat: -34.6,
   lon: -54.133,
   cls: "cargo",
@@ -28256,11 +28280,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship ran aground off Cape Santa Maria (34°36′S 54°08′W / 34.600°S 54.133°W / -34.600; -54.133). She was refloated on 3 August.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1933"
+  ]
  },
  {
   name: "Etolin",
-  date: "1933",
+  date: "1933-08-04",
   lat: 55.4,
   lon: -132.1,
   cls: "cargo",
@@ -28268,11 +28294,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 17-gross register ton, 43-foot (13.1 m) fishing vessel sank in Kaasan Bay (55°24′N 132°06′W / 55.400°N 132.100°W / 55.400; -132.100 (Kasaan Bay)) in Southeast Alaska. Her crew of five survived.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1933"
+  ]
  },
  {
   name: "Achill",
-  date: "1933",
+  date: "1933-08-07",
   lat: 61.467,
   lon: 20.95,
   cls: "cargo",
@@ -28280,11 +28308,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship foundered in the Baltic Sea (61°28′N 20°57′E / 61.467°N 20.950°E / 61.467; 20.950). The crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1933"
+  ]
  },
  {
   name: "Treci",
-  date: "1933",
+  date: "1933-08-08",
   lat: 41.05,
   lon: 17.9,
   cls: "cargo",
@@ -28292,11 +28322,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship ran aground at Šibenik. She was refloated but subsequently sank at 41°03′N 17°54′E / 41.050°N 17.900°E / 41.050; 17.900. The crew were rescued by Bosanka ( Yugoslavia).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1933"
+  ]
  },
  {
   name: "Josie",
-  date: "1933",
+  date: "1933-08-16",
   lat: 55.8125,
   lon: -133.3097,
   cls: "cargo",
@@ -28304,11 +28336,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "While no one was aboard, the 18-gross register ton, 41.5-foot (12.6 m) fishing vessel was destroyed by fire at Karheen (55°48′45″N 133°18′35″W / 55.81250°N 133.30972°W / 55.81250; -133.30972 (Karheen)), Territory of Alaska.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1933"
+  ]
  },
  {
   name: "Agnes",
-  date: "1933",
+  date: "1933-05-06",
   lat: 57.4611,
   lon: -135.0417,
   cls: "cargo",
@@ -28316,11 +28350,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 9-gross register ton, 36.7-foot (11.2 m) fishing vessel sank at Todd (57°27′40″N 135°02′30″W / 57.46111°N 135.04167°W / 57.46111; -135.04167 (Todd)) in Southeast Alaska. All four people aboard survived.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1933"
+  ]
  },
  {
   name: "Magyar",
-  date: "1933",
+  date: "1933-09-17",
   lat: 39.883,
   lon: -9.55,
   cls: "cargo",
@@ -28328,11 +28364,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship foundered in the Atlantic Ocean 70 nautical miles (130 km) south west of Porto, Portugal (39°53′N 9°33′W / 39.883°N 9.550°W / 39.883; -9.550). All crew were rescued by British Hope ( United Kingdom).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1933"
+  ]
  },
  {
   name: "Nossa Senhora da Lapa",
-  date: "1933",
+  date: "1933-09-20",
   lat: 36.65,
   lon: -7.867,
   cls: "cargo",
@@ -28340,11 +28378,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The three-masted schooner caught fire in the Atlantic Ocean (36°39′N 7°52′W / 36.650°N 7.867°W / 36.650; -7.867) and sank. The crew were rescued by Carterside ( United Kingdom).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1933"
+  ]
  },
  {
   name: "Annoula",
-  date: "1933",
+  date: "1933-10-10",
   lat: 34.5,
   lon: -66.667,
   cls: "cargo",
@@ -28352,11 +28392,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship foundered in the Atlantic Ocean (34°30′N 66°40′W / 34.500°N 66.667°W / 34.500; -66.667) with the loss of 21 of her 26 crew. Survivors were rescued by Montello ( Italy).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1933"
+  ]
  },
  {
   name: "Good Hope",
-  date: "1933",
+  date: "1933-10-13",
   lat: 58.4056,
   lon: -157.5208,
   cls: "cargo",
@@ -28365,12 +28407,13 @@ const INCIDENTS = [
   precision: "exact",
   desc: "The 14-ton motor vessel was wrecked on Shishmaref Shoals (58°24′20″N 157°31′15″W / 58.40556°N 157.52083°W / 58.40556; -157.52083 (Shishmaref Shoals)), 10 nautical miles (19 km; 12 mi) north of Cape Prince of Wales on the coast of the Territory of Alaska, with the loss of all eight people aboard –...",
   src: [
-   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_World_War_I"
+   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_World_War_I",
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1933"
   ]
  },
  {
   name: "Cross Sound",
-  date: "1933",
+  date: "1933-10-19",
   lat: 57.15,
   lon: -133.167,
   cls: "cargo",
@@ -28378,11 +28421,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 7.53-gross register ton motor vessel ran aground on a shoal and sank in about 36 feet (11 m) of water near Francis Anchorage (57°09′N 133°10′W / 57.150°N 133.167°W / 57.150; -133.167 (Francis Anchorage)) in Farragut Bay (57°07′08″N 133°13′50″W / 57.1188889°N 133.2305556°W / 57.1188889; -133.2...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1933"
+  ]
  },
  {
   name: "Heian Maru",
-  date: "1933",
+  date: "1933-11-08",
   lat: 17,
   lon: 119,
   cls: "cargo",
@@ -28390,11 +28435,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship sprang a leak in the South China Sea (approximately 17°N 119°E / 17°N 119°E / 17; 119). She was abandoned by her crew in a sinking condition. She came ashore at the Cape Bolinao Lighthouse, Philippines. Heian Maru was subsequently declared a total loss.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1933"
+  ]
  },
  {
   name: "Saxilby",
-  date: "1933",
+  date: "1933-11-15",
   lat: 49.117,
   lon: -22.5,
   cls: "cargo",
@@ -28402,7 +28449,9 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship foundered in the Atlantic Ocean 400 nautical miles (740 km) off Valencia, Spain (49°07′N 22°30′W / 49.117°N 22.500°W / 49.117; -22.500) with the loss of all 27 crew.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1933"
+  ]
  },
  {
   name: "Mynonie R. Kirby",
@@ -28418,7 +28467,7 @@ const INCIDENTS = [
  },
  {
   name: "Fernanda",
-  date: "1933",
+  date: "1933-11-28",
   lat: 41.667,
   lon: -9.417,
   cls: "cargo",
@@ -28426,11 +28475,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The auxiliary three-masted schooner sprang a leak and was abandoned in the Atlantic Ocean (41°40′N 9°25′W / 41.667°N 9.417°W / 41.667; -9.417). The crew were rescued by Ange Schiaffino ( France). Fernanda was towed into Vigo, Spain by Signe ( Denmark).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1933"
+  ]
  },
  {
   name: "Sellinge",
-  date: "1933",
+  date: "1933-12-01",
   lat: 47.233,
   lon: -2.5,
   cls: "cargo",
@@ -28438,11 +28489,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship ran aground on the La Banche Rocks at the mouth of the Loire (47°14′N 2°30′W / 47.233°N 2.500°W / 47.233; -2.500). She was abandoned and declared a total loss.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1933"
+  ]
  },
  {
   name: "Gloria",
-  date: "1933",
+  date: "1933-12-02",
   lat: 52.6,
   lon: -5.483,
   cls: "cargo",
@@ -28450,11 +28503,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship sprang a leak and foundered in Cardigan Bay (52°36′N 5°29′W / 52.600°N 5.483°W / 52.600; -5.483). All 26 crew were rescued by Deebank ( United Kingdom).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1933"
+  ]
  },
  {
   name: "Edward VII",
-  date: "1933",
+  date: "1933-12-04",
   lat: 43.167,
   lon: -48.833,
   cls: "cargo",
@@ -28462,11 +28517,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The schooner was abandoned in the Atlantic Ocean (43°10′N 48°50′W / 43.167°N 48.833°W / 43.167; -48.833). The crew were rescued by Maine ( Denmark).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1933"
+  ]
  },
  {
   name: "Volos",
-  date: "1933",
+  date: "1933-12-07",
   lat: 37.917,
   lon: 19.417,
   cls: "cargo",
@@ -28474,7 +28531,9 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship sprang a leak and sank in the Mediterranean Sea (37°55′N 19°25′E / 37.917°N 19.417°E / 37.917; 19.417).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1933"
+  ]
  },
  {
   name: "Ellen T. Marshall",
@@ -28490,7 +28549,7 @@ const INCIDENTS = [
  },
  {
   name: "Palmer S",
-  date: "1933",
+  date: "1933-12-18",
   lat: 55.15,
   lon: -131.6,
   cls: "cargo",
@@ -28498,11 +28557,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 8-gross register ton motor vessel was wrecked during a snowstorm and gale at the entrance to Port Chester (55°09′N 131°36′W / 55.150°N 131.600°W / 55.150; -131.600 (Port Chester)) on Annette Island in the Gravina Islands of the Alexander Archipelago in Southeast Alaska. The motor vessel Cora ...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1933"
+  ]
  },
  {
   name: "Undine",
-  date: "1933",
+  date: "1933-12-18",
   lat: 58.1542,
   lon: -134.2764,
   cls: "cargo",
@@ -28510,11 +28571,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "While at anchor alongside the barge Griffon ( United States) with no one and no cargo aboard, the 9-gross register ton, 33.1-foot (10.1 m) motor vessel broke free from her moorings during a gale and was wrecked on the shore of Green Bay (58°09′15″N 134°16′35″W / 58.15417°N 134.27639°W / 58.15417;...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1933"
+  ]
  },
  {
   name: "Angra",
-  date: "1933",
+  date: "1933-12-27",
   lat: 41.167,
   lon: -8.7,
   cls: "cargo",
@@ -28522,11 +28585,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship ran aground north of the mouth of the Douro (41°10′N 8°42′W / 41.167°N 8.700°W / 41.167; -8.700). All crew were rescued by breeches buoy. The ship was a total loss.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1933"
+  ]
  },
  {
   name: "Esther",
-  date: "1933",
+  date: "1933-12-29",
   lat: 57.833,
   lon: -153.533,
   cls: "cargo",
@@ -28534,11 +28599,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "After falling into disrepair due to her owner's bankruptcy, the three-masted steam schooner, most recently in use as a salmon canning vessel, capsized and sank at her moorings in Uganik Bay (57°50′N 153°32′W / 57.833°N 153.533°W / 57.833; -153.533 (Uganik Bay)) on the coast of Kodiak Island in th...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1933"
+  ]
  },
  {
   name: "Grosznyi",
-  date: "1935",
+  date: "1935-01-08",
   lat: 44,
   lon: 35.417,
   cls: "cargo",
@@ -28546,11 +28613,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship broke in two and sank in the Black Sea (44°00′N 35°25′E / 44.000°N 35.417°E / 44.000; 35.417).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1935"
+  ]
  },
  {
   name: "Neptune Second",
-  date: "1935",
+  date: "1935-01-14",
   lat: 40.583,
   lon: -28.917,
   cls: "cargo",
@@ -28558,11 +28627,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The schooner was abandoned in the Atlantic Ocean (40°35′N 28°55′W / 40.583°N 28.917°W / 40.583; -28.917). Her crew were rescued by Wellfield ( United Kingdom) and the ship was set on fire.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1935"
+  ]
  },
  {
   name: "Resolute",
-  date: "1935",
+  date: "1935-01-21",
   lat: 58.1417,
   lon: -134.3292,
   cls: "cargo",
@@ -28570,11 +28641,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "During a gale, the 82-gross register ton, 104-foot (31.7 m) motor vessel was beached in a sinking condition and wrecked 0.5 nautical miles (0.93 km; 0.58 mi) from the entrance to Oliver's Inlet (58°08′30″N 134°19′45″W / 58.14167°N 134.32917°W / 58.14167; -134.32917 (Oliver's Inlet)) in Stephens P...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1935"
+  ]
  },
  {
   name: "Taide",
-  date: "1935",
+  date: "1935-02-21",
   lat: 46.333,
   lon: -7,
   cls: "cargo",
@@ -28582,11 +28655,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship foundered in the Atlantic Ocean (46°20′N 7°00′W / 46.333°N 7.000°W / 46.333; -7.000). All crew were rescued by Galea ( Spain).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1935"
+  ]
  },
  {
   name: "Blairgowrie",
-  date: "1935",
+  date: "1935-02-27",
   lat: 48.333,
   lon: -27.017,
   cls: "cargo",
@@ -28594,11 +28669,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship foundered in the Atlantic Ocean (48°20′N 27°01′W / 48.333°N 27.017°W / 48.333; -27.017) with the loss of all 26 crew.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1935"
+  ]
  },
  {
   name: "Roland",
-  date: "1935",
+  date: "1935-05-30",
   lat: -19.233,
   lon: -39.6,
   cls: "cargo",
@@ -28606,11 +28683,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The auxiliary three-masted schooner came ashore 5 nautical miles (9.3 km) south of Barra Seca, Brazil (19°14′S 39°36′W / 19.233°S 39.600°W / -19.233; -39.600) and was wrecked. The crew survived.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1935"
+  ]
  },
  {
   name: "Alt Heidelburg",
-  date: "1935",
+  date: "1935-06-05",
   lat: 56.467,
   lon: -132.6,
   cls: "cargo",
@@ -28618,11 +28697,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 102-ton motor vessel was destroyed by fire off Vank Island (56°28′N 132°36′W / 56.467°N 132.600°W / 56.467; -132.600 (Vank Island)) in Southeast Alaska 5 nautical miles (9.3 km; 5.8 mi) west of Wrangell, Territory of Alaska.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1935"
+  ]
  },
  {
   name: "Castine",
-  date: "1935",
+  date: "1935-06-08",
   lat: 44.0783,
   lon: -68.9586,
   cls: "cargo",
@@ -28630,11 +28711,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 71-foot (22 m), 69-gross register ton steam excursion boat struck the Inner Bay Ledges, a reef off Vinalhaven, Maine, and sank on the west side of the ledges at 44°04′42″N 068°57′31″W / 44.07833°N 68.95861°W / 44.07833; -68.95861 (Castine) with the loss of two lives.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1935"
+  ]
  },
  {
   name: "Navigator",
-  date: "1935",
+  date: "1935-07-07",
   lat: 44.8,
   lon: -8.417,
   cls: "cargo",
@@ -28642,11 +28725,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship collided with Mervyn ( United Kingdom) in the Atlantic Ocean 100 nautical miles (190 km) north west of Cape Villano, Spain (44°48′N 8°25′W / 44.800°N 8.417°W / 44.800; -8.417). The crew abandoned ship and were rescued by Mervyn, which took Navigator in tow. The tow was later transf...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1935"
+  ]
  },
  {
   name: "Polar Bear",
-  date: "1935",
+  date: "1935-07-19",
   lat: 57.9556,
   lon: -153.0417,
   cls: "cargo",
@@ -28654,11 +28739,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "During a voyage from Kodiak, Territory of Alaska, to Seattle, Washington, with a crew of 10 and a cargo of 55 tons of fish and trading goods on board, the 162-gross register ton, 83.6-foot (25.5 m) motor vessel was wrecked without loss of life in Kupreanof Strait between Kodiak Island and Afognak...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1935"
+  ]
  },
  {
   name: "Sampo",
-  date: "1935",
+  date: "1935-07-22",
   lat: 57.667,
   lon: 19.233,
   cls: "cargo",
@@ -28666,11 +28753,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The schooner was abandoned in the Baltic Sea (57°40′N 19°14′E / 57.667°N 19.233°E / 57.667; 19.233). The crew were rescued by Helene ( Germany).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1935"
+  ]
  },
  {
   name: "Jewel Guard",
-  date: "1935",
+  date: "1935-07-28",
   lat: 64.567,
   lon: -164.433,
   cls: "cargo",
@@ -28678,7 +28767,9 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "During a gale, the 12-gross register ton motor vessel was wrecked without loss of life on the beach at Spruce Creek (64°34′N 164°26′W / 64.567°N 164.433°W / 64.567; -164.433 (Spruce Creek)) on the coast of the Territory of Alaska 8 miles (13 km) below Solomon.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1935"
+  ]
  },
  {
   name: "Libby, McNeill & Libby No. 2",
@@ -28694,7 +28785,7 @@ const INCIDENTS = [
  },
  {
   name: "Methilhill",
-  date: "1935",
+  date: "1935-08-04",
   lat: 36.833,
   lon: -7.917,
   cls: "cargo",
@@ -28702,11 +28793,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship caught fire and was abandoned in the Atlantic Ocean (36°50′N 7°55′W / 36.833°N 7.917°W / 36.833; -7.917). All 22 crew were rescued by Campeador ( Spain). Methilhill was taken in tow by Shetland. She was taken to Lisbon, Portugal, where she was declared a constructive total loss.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1935"
+  ]
  },
  {
   name: "Clyro",
-  date: "1935",
+  date: "1935-08-13",
   lat: 55.35,
   lon: -4.783,
   cls: "cargo",
@@ -28714,11 +28807,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 125.7-foot (38.3 m), 275-ton steam trawler was wrecked just before midnight on Powder House Rock, just south of Culzean Castle, in Culzean Bay (55°21′N 04°47′W / 55.350°N 4.783°W / 55.350; -4.783). Declared a total loss, the wreck later broke in half.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1935"
+  ]
  },
  {
   name: "Helen Payne",
-  date: "1935",
+  date: "1935-08-14",
   lat: 56.3042,
   lon: -133.15,
   cls: "cargo",
@@ -28726,11 +28821,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "A gasoline explosion and fire destroyed the nine-ton fishing vessel in Salmon Bay (56°18′15″N 133°09′00″W / 56.30417°N 133.15000°W / 56.30417; -133.15000 (Salmon Bay)) on the coast of Prince of Wales Island in the Alexander Archipelago in Southeast Alaska. Her crew of three survived.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1935"
+  ]
  },
  {
   name: "Joseph Medill",
-  date: "1935",
+  date: "1935-08-17",
   lat: 57.317,
   lon: -26.2,
   cls: "cargo",
@@ -28738,11 +28835,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship, having departed from Newcastle-upon-Tyne, Northumberland, on 10 August on her maiden voyage, was last reported on this date at 57°19′N 26°12′W / 57.317°N 26.200°W / 57.317; -26.200. Presumed foundered with the loss of all hands.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1935"
+  ]
  },
  {
   name: "Gareloch",
-  date: "1935",
+  date: "1935-08-18",
   lat: 56.2,
   lon: -2.7,
   cls: "cargo",
@@ -28750,11 +28849,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 125.6-foot (38.3 m), 246-ton steam trawler stranded in dense fog at Billow Ness near the Anstruther bathing pool (56°12′N 02°42′W / 56.200°N 2.700°W / 56.200; -2.700) and abandoned as a total loss. She was broken up in place.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1935"
+  ]
  },
  {
   name: "Blue Bird",
-  date: "1935",
+  date: "1935-08-21",
   lat: 55.283,
   lon: -132.067,
   cls: "cargo",
@@ -28762,11 +28863,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 7-net register ton motor vessel was destroyed by fire in Cholmondeley Sound (55°17′N 132°04′W / 55.283°N 132.067°W / 55.283; -132.067 (Cholmondeley Sound)) in Southeast Alaska. Her crew of four survived.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1935"
+  ]
  },
  {
   name: "Henry Gust",
-  date: "1935",
+  date: "1935-08-29",
   lat: 44.14,
   lon: -87.4882,
   cls: "cargo",
@@ -28774,11 +28877,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "Sonar image of the wreck of Henry Gust, June 12, 2022.The 65-foot (20 m), 37.5-gross register ton steam screw tug was towed into Lake Michigan and set afire as a means of disposal. She remained afloat, so a United States Coast Guard vessel from Two Rivers, Wisconsin, deliberately rammed her, sink...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1935"
+  ]
  },
  {
   name: "Anna J",
-  date: "1935",
+  date: "1935-09-04",
   lat: 48.4444,
   lon: -123.4319,
   cls: "cargo",
@@ -28786,11 +28891,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 28-gross register ton halibut-fishing vessel was beached in Plumper Bay (48°26′40″N 123°25′55″W / 48.44444°N 123.43194°W / 48.44444; -123.43194 (Plumper Bay)) on the coast of British Columbia in Canada and became a total loss after the steamer Prince Rupert ( Canada) collided with her near Ma...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1935"
+  ]
  },
  {
   name: "Liahona",
-  date: "1935",
+  date: "1935-09-29",
   lat: 56.8417,
   lon: -134.7,
   cls: "cargo",
@@ -28798,11 +28905,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 40-net register ton motor vessel began flooding heavily after she struck ground in heavy fog in Chatham Strait off Baranof Island near Red Bluff Bay (56°50′30″N 134°42′00″W / 56.84167°N 134.70000°W / 56.84167; -134.70000 (Red Bluff Bay)) in the northern Alexander Archipelago in Southeast Alas...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1935"
+  ]
  },
  {
   name: "Sitka",
-  date: "1935",
+  date: "1935-10-03",
   lat: 55.7917,
   lon: -132.475,
   cls: "cargo",
@@ -28810,11 +28919,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "During a voyage from Ketchikan to Juneau, Territory of Alaska, with 11 crewmen and a cargo of 1,500 pounds (680 kg) of general merchandise aboard, the 74-ton, 73-foot (22 m) motor vessel ran aground on a rock off Narrow Point (55°47′30″N 132°28′30″W / 55.79167°N 132.47500°W / 55.79167; -132.47500...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1935"
+  ]
  },
  {
   name: "Pendennis",
-  date: "1935",
+  date: "1935-10-20",
   lat: 54.083,
   lon: 5.533,
   cls: "cargo",
@@ -28822,7 +28933,9 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship foundered in the North Sea (54°05′N 5°32′E / 54.083°N 5.533°E / 54.083; 5.533). All crew and the ship's cat were rescued by Iris ( Norway).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1935"
+  ]
  },
  {
   name: "E. Nielson",
@@ -28838,7 +28951,7 @@ const INCIDENTS = [
  },
  {
   name: "Ibis",
-  date: "1935",
+  date: "1935-10-22",
   lat: 55.9292,
   lon: -134.2667,
   cls: "cargo",
@@ -28846,11 +28959,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "After becoming disabled in a gale, the 16-gross register ton motor vessel capsized and broke up in 102 feet (31 m) of water 0.5 nautical miles (0.9 km; 0.6 mi) east of Aats Point (55°55′45″N 134°16′00″W / 55.92917°N 134.26667°W / 55.92917; -134.26667 (Aats Point)) in Southeast Alaska after the mo...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1935"
+  ]
  },
  {
   name: "Premier",
-  date: "1935",
+  date: "1935-10-22",
   lat: 55.925,
   lon: -134.3208,
   cls: "cargo",
@@ -28858,11 +28973,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 14-gross register ton, 37.8-foot (11.5 m) fishing vessel capsized and sank 0.75 nautical miles (1.39 km; 0.86 mi) from the mouth of Egg Harbor (55°55′30″N 134°19′15″W / 55.92500°N 134.32083°W / 55.92500; -134.32083 (Egg Harbor)) off Coronation Island in the Alexander Archipelago in Southeast ...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1935"
+  ]
  },
  {
   name: "Beaver",
-  date: "1935",
+  date: "1935-10-27",
   lat: 56.1194,
   lon: -134.2583,
   cls: "cargo",
@@ -28870,11 +28987,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 18-net register ton fishing vessel flooded and sank suddenly 1.5 nautical miles (2.8 km; 1.7 mi) south of Point Crowley (56°07′10″N 134°15′30″W / 56.11944°N 134.25833°W / 56.11944; -134.25833 (Point Crowley)) in Southeast Alaska. Her crew of two survived.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1935"
+  ]
  },
  {
   name: "Viator",
-  date: "1935",
+  date: "1935-10-31",
   lat: 44.9913,
   lon: -83.0371,
   cls: "cargo",
@@ -28882,11 +29001,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "Carrying a cargo of pickled herring, the motor cargo ship collided in heavy fog with the cargo ship Ormindale ( United States) in Lake Huron off Thunder Bay Island off the coast of Michigan and sank in 188 feet (57 m) of water at 44°59′29″N 83°02′14″W / 44.991333°N 83.03715°W / 44.991333; -83.037...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1935"
+  ]
  },
  {
   name: "Ithona",
-  date: "1935",
+  date: "1935-11-26",
   lat: 55.1875,
   lon: -131.3083,
   cls: "cargo",
@@ -28894,11 +29015,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "During a voyage from Ketchikan, Territory of Alaska, to Prince Rupert, British Columbia, Canada, the 29-gross register ton fishing vessel was wrecked in thick fog on Hogg Rock (55°11′15″N 131°18′30″W / 55.18750°N 131.30833°W / 55.18750; -131.30833 (Hogg Rock)) in Southeast Alaska. Her crew of six...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1935"
+  ]
  },
  {
   name: "Minnie",
-  date: "1935",
+  date: "1935-12-18",
   lat: 55.4722,
   lon: -131.7917,
   cls: "cargo",
@@ -28906,11 +29029,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 11-net register ton fishing vessel was abandoned after a fire broke out in her engine room and went out of control while she was in Clover Pass (55°28′20″N 131°47′30″W / 55.4722°N 131.7917°W / 55.4722; -131.7917 (Clover Pass)) in Southeast Alaska. Her crew of two abandoned ship in a skiff. Mi...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1935"
+  ]
  },
  {
   name: "Salvator",
-  date: "1935",
+  date: "1935-12-30",
   lat: 59.4625,
   lon: -151.725,
   cls: "cargo",
@@ -28918,11 +29043,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 467-gross register ton, 160-foot (49 m) four-masted schooner was wrecked in Seldovia Bay (59°27′45″N 151°43′30″W / 59.46250°N 151.72500°W / 59.46250; -151.72500 (Seldovia Bay)) on the coast of the Territory of Alaska.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1935"
+  ]
  },
  {
   name: "Elmira",
-  date: "1937",
+  date: "1937-01-03",
   lat: 57.2,
   lon: -133.55,
   cls: "cargo",
@@ -28930,11 +29057,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 14-gross register ton motor vessel drifted ashore and broke up on Fanshaw Beach (57°12′N 133°33′W / 57.200°N 133.550°W / 57.200; -133.550 (Fanshaw Beach)) in Southeast Alaska after her mooring chain broke during a gale. Her crew of two survived.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1937"
+  ]
  },
  {
   name: "Olifer",
-  date: "1937",
+  date: "1937-01-29",
   lat: 53.833,
   lon: 6.533,
   cls: "cargo",
@@ -28942,11 +29071,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 1,095 GRT coastal tanker on a voyage from Rotterdam to Hamburg with a cargo of mineral oil, ran aground off Borkum, Germany and sank (53°50′N 6°32′E / 53.833°N 6.533°E / 53.833; 6.533) with the loss of eleven of her fourteen crew.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1937"
+  ]
  },
  {
   name: "Eleni T",
-  date: "1937",
+  date: "1937-02-13",
   lat: 35.633,
   lon: -6.667,
   cls: "cargo",
@@ -28954,11 +29085,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship collided in the Mediterranean Sea off Tarifa, Andalusia, Spain (35°38′N 6°40′W / 35.633°N 6.667°W / 35.633; -6.667) with an unidentified warship during foggy weather. She was abandoned by her crew, who were rescued by Berwickshire ( United Kingdom). Elent T was escorted to Campamen...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1937"
+  ]
  },
  {
   name: "Zapora",
-  date: "1937",
+  date: "1937-02-14",
   lat: 57.317,
   lon: -134.583,
   cls: "cargo",
@@ -28966,11 +29099,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "During a voyage in the Territory of Alaska from Hoonah to Petersburg with seven passengers, a crew of 20, and a cargo of 66,000 pounds (29,937 kg) of frozen fish and baggage, the 479-gross register ton, 151.3-foot (46.1 m) steamer was wrecked without loss of life at Rocky Point off Chaik Bay (57°...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1937"
+  ]
  },
  {
   name: "Avon Queen",
-  date: "1937",
+  date: "1937-03-16",
   lat: 24.6,
   lon: -74.283,
   cls: "cargo",
@@ -28978,7 +29113,9 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The schooner was abandoned in the Atlantic Ocean (24°36′N 74°17′W / 24.600°N 74.283°W / 24.600; -74.283). Her crew were rescued by USS Fairfax ( United States Navy), which scuttled the ship.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1937"
+  ]
  },
  {
   name: "C. B. Pedersen",
@@ -28994,7 +29131,7 @@ const INCIDENTS = [
  },
  {
   name: "Ary Lensen",
-  date: "1937",
+  date: "1937-05-02",
   lat: 38.417,
   lon: 26.933,
   cls: "cargo",
@@ -29002,11 +29139,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship ran aground in the Gulf of Smyrna (38°25′N 26°56′E / 38.417°N 26.933°E / 38.417; 26.933). She was refloated on 7 May.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1937"
+  ]
  },
  {
   name: "Mary Louise",
-  date: "1937",
+  date: "1937-05-26",
   lat: 54.95,
   lon: -130.35,
   cls: "cargo",
@@ -29014,11 +29153,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "While standing on a cradle on the beach among cannery buildings and warehouses at Hidden Cove (54°57′N 130°21′W / 54.950°N 130.350°W / 54.950; -130.350 (Hidden Cove)) in Southeast Alaska, the 19-gross register ton motor vessel was destroyed by a fire that spread to her from the buildings.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1937"
+  ]
  },
  {
   name: "Boscobel",
-  date: "1937",
+  date: "1937-05-29",
   lat: 51.35,
   lon: -2.833,
   cls: "cargo",
@@ -29026,7 +29167,9 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 125.7-foot (38.3 m), 232 GRT coastal cargo ship, a former trawler, on a passage from Antwerp to London with a cargo of pig iron, or wuire fencing, struck a floating object in the North Sea and sank near the Lightship Wandelaar (51°21′N 02°50′W / 51.350°N 2.833°W / 51.350; -2.833). All crew we...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1937"
+  ]
  },
  {
   name: "Pauline E. Lohnes",
@@ -29042,7 +29185,7 @@ const INCIDENTS = [
  },
  {
   name: "Sandgate Castle",
-  date: "1937",
+  date: "1937-06-26",
   lat: 36.85,
   lon: -60.083,
   cls: "cargo",
@@ -29050,11 +29193,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship caught fire in the Atlantic Ocean (36°51′N 60°05′W / 36.850°N 60.083°W / 36.850; -60.083) and was abandoned by her crew. All on board were rescued by President Pierce ( United States) and USCGC Icarus ( United States Coast Guard).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1937"
+  ]
  },
  {
   name: "Rolfe",
-  date: "1937",
+  date: "1937-07-24",
   lat: 59.4208,
   lon: -139.4917,
   cls: "cargo",
@@ -29062,11 +29207,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 38-gross register ton, 55.9-foot (17.0 m) fishing vessel was wrecked on Black Sand Island (59°25′15″N 139°29′30″W / 59.42083°N 139.49167°W / 59.42083; -139.49167 (Black Sand Island)) in Ahrnklin Inlet at the entrance to the Ahrnklin River on the south-central coast of the Territory of Alaska....",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1937"
+  ]
  },
  {
   name: "Maaskerk",
-  date: "1937",
+  date: "1937-08-05",
   lat: 4.3722,
   lon: -7.7444,
   cls: "cargo",
@@ -29074,11 +29221,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo liner struck the Brenton Rock, Cape Palmas, Liberia and was beached at 4°22′20″N 7°44′40″W / 4.37222°N 7.74444°W / 4.37222; -7.74444. All passengers were disembarked. She was refloated on 7 August.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1937"
+  ]
  },
  {
   name: "Bonita",
-  date: "1937",
+  date: "1937-08-08",
   lat: 56.2956,
   lon: -158.4015,
   cls: "cargo",
@@ -29086,11 +29235,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "While docked at Chignik, Territory of Alaska, the 14-gross register ton fishing vessel suffered an engine room explosion that set her on fire. After the fire went out of control, she was towed out into Chignik Bay (56°17′44″N 158°24′05″W / 56.2956°N 158.4015°W / 56.2956; -158.4015 (Chignik Bay)),...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1937"
+  ]
  },
  {
   name: "Atlantic",
-  date: "1937",
+  date: "1937-01-27",
   lat: 57.2125,
   lon: -134.0847,
   cls: "cargo",
@@ -29098,11 +29249,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "After dragging her anchors during a gale, the 14-ton purse seiner was wrecked in Little Pybus Bay (57°12′45″N 134°05′05″W / 57.21250°N 134.08472°W / 57.21250; -134.08472 (Little Pybus Bay)) on the northwest coast of Spruce Island in Frederick Sound in the Alexander Archipelago in Southeast Alaska...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1937"
+  ]
  },
  {
   name: "Campeador",
-  date: "1937",
+  date: "1937-08-11",
   lat: 36.917,
   lon: 11.25,
   cls: "cargo",
@@ -29110,11 +29263,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "Spanish Civil War: The tanker was torpedoed and sunk by Saetta ( Regia Marina) off Tunis, French protectorate of Tunisia (36°55′N 11°15′E / 36.917°N 11.250°E / 36.917; 11.250). There were twelve casualties amongst her 42 crew. Some of the survivors were rescued by Dido and Clintonia (both United ...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1937"
+  ]
  },
  {
   name: "Maine",
-  date: "1937",
+  date: "1937-08-12",
   lat: 41.617,
   lon: -66.833,
   cls: "cargo",
@@ -29122,11 +29277,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship collided with RMS Duchess of Atholl ( United Kingdom) in the Atlantic Ocean (41°37′N 66°50′W / 41.617°N 66.833°W / 41.617; -66.833). She was taken in tow but foundered with the entire crew rescued by Duchess of Atholl.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1937"
+  ]
  },
  {
   name: "Little Glory",
-  date: "1937",
+  date: "1937-08-17",
   lat: 55.017,
   lon: -163.5,
   cls: "cargo",
@@ -29134,11 +29291,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "During a voyage from Naknek to King Cove, Territory of Alaska, the 50-gross register ton motor vessel ran aground in St. Catherine's Cove (55°01′N 163°30′W / 55.017°N 163.500°W / 55.017; -163.500 (St. Catherine's Cove)) in False Pass in the Aleutian Islands and was pounded to pieces by the surf. ...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1937"
+  ]
  },
  {
   name: "North Dakota",
-  date: "1937",
+  date: "1937-08-17",
   lat: 54.7458,
   lon: -131.3417,
   cls: "cargo",
@@ -29146,11 +29305,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 18-gross register ton, 41.5-foot (12.6 m) motor cargo vessel sank 12 nautical miles (22 km; 14 mi) northwest of Barren Island (54°44′45″N 131°20′30″W / 54.74583°N 131.34167°W / 54.74583; -131.34167 (Barren Island)) in Southeast Alaska. All four people on board survived.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1937"
+  ]
  },
  {
   name: "Hsin Ping",
-  date: "1937",
+  date: "1937-09-02",
   lat: 22.317,
   lon: 114.033,
   cls: "cargo",
@@ -29158,11 +29319,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship was driven ashore at Lantau Island, Hong Kong (22°19′N 114°02′E / 22.317°N 114.033°E / 22.317; 114.033) in a typhoon.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1937"
+  ]
  },
  {
   name: "Kodiak",
-  date: "1937",
+  date: "1937-09-09",
   lat: 57.717,
   lon: -152.517,
   cls: "cargo",
@@ -29170,7 +29333,9 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 16-gross register ton motor vessel caught fire at the entrance to Womens Bay (57°43′N 152°31′W / 57.717°N 152.517°W / 57.717; -152.517 (Womens Bay)) on the coast of Kodiak Island in the Territory of Alaska, after her gasoline engine backfired, igniting her gasoline tanks and bilges. A skiff t...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1937"
+  ]
  },
  {
   name: "G.L. 78",
@@ -29186,7 +29351,7 @@ const INCIDENTS = [
  },
  {
   name: "Sophie",
-  date: "1937",
+  date: "1937-09-11",
   lat: 39.75,
   lon: -10.333,
   cls: "cargo",
@@ -29194,11 +29359,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The dredger sank in the Atlantic Ocean (39°45′N 10°20′W / 39.750°N 10.333°W / 39.750; -10.333) whilst under tow by Donau ( Netherlands).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1937"
+  ]
  },
  {
   name: "Jean",
-  date: "1937",
+  date: "1937-06-17",
   lat: 56.333,
   lon: -132,
   cls: "cargo",
@@ -29206,11 +29373,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 8-gross register ton fishing vessel was destroyed at Six Mile Point (56°20′N 132°00′W / 56.333°N 132.000°W / 56.333; -132.000 (Six Mile Point)) in Blake Channel in Southeast Alaska by an explosion that occurred when the bottom of her gasoline tank fell out and a subsequent fire. Her crew of t...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1937"
+  ]
  },
  {
   name: "Rex",
-  date: "1937",
+  date: "1937-10-12",
   lat: 59.5417,
   lon: -139.8583,
   cls: "cargo",
@@ -29218,11 +29387,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "Leaking and experiencing engine trouble during a voyage from the Aquay River (now the Akwe River) to Yakutat, Territory of Alaska, with a cargo of about 12 tons of salted salmon, the 37-net register ton wooden vessel was wrecked without loss of life on the south-central coast of Alaska six nautic...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1937"
+  ]
  },
  {
   name: "Therese Moller",
-  date: "1937",
+  date: "1937-10-13",
   lat: 51.283,
   lon: 142.15,
   cls: "cargo",
@@ -29230,11 +29401,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship was driven ashore north of Alexandrovsk-Sakhalinsky, Soviet Union (51°17′N 142°09′E / 51.283°N 142.150°E / 51.283; 142.150) in a typhoon.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1937"
+  ]
  },
  {
   name: "Aylsham",
-  date: "1937",
+  date: "1937-10-15",
   lat: 51.35,
   lon: 142.133,
   cls: "cargo",
@@ -29242,11 +29415,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship was driven ashore north of Alexandrovsk-Sakhalinsky, Soviet Union (51°21′N 142°08′E / 51.350°N 142.133°E / 51.350; 142.133). She was refloated on 19 October.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1937"
+  ]
  },
  {
   name: "Aarsten",
-  date: "1937",
+  date: "1937-10-24",
   lat: 53.333,
   lon: 2.833,
   cls: "cargo",
@@ -29254,11 +29429,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship was wrecked in the North Sea (53°20′N 2°50′E / 53.333°N 2.833°E / 53.333; 2.833). The entire crew were rescued by the fishing vessel Eveline ( Netherlands).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1937"
+  ]
  },
  {
   name: "Axel",
-  date: "1937",
+  date: "1937-10-24",
   lat: 53.5,
   lon: 4.833,
   cls: "cargo",
@@ -29266,11 +29443,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship caught fire in the North Sea (53°30′N 4°50′E / 53.500°N 4.833°E / 53.500; 4.833) and abandoned. Eleven crew were rescued by Felix Heumann ( Germany). Axel was towed into Emden by two tugs.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1937"
+  ]
  },
  {
   name: "Boccaccio",
-  date: "1937",
+  date: "1937-11-18",
   lat: 48.2,
   lon: -5.25,
   cls: "cargo",
@@ -29278,11 +29457,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 3,027 GRT cargo ship on a voyage from Antwerp to Genoa with general cargo, sank in the Bay of Biscay 29 nautical miles (54 km) off Brest, France (48°12′N 5°15′W / 48.200°N 5.250°W / 48.200; -5.250) following an onboard explosion and fire with the loss of one crew member. All 31 survivors were...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1937"
+  ]
  },
  {
   name: "Caroline",
-  date: "1937",
+  date: "1937-11-27",
   lat: 58.1583,
   lon: -134.175,
   cls: "cargo",
@@ -29290,11 +29471,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "After her gasoline engine broke down, the 8-gross register ton motor vessel drifted ashore at Point Arden (58°09′30″N 134°10′30″W / 58.15833°N 134.17500°W / 58.15833; -134.17500 (Point Arden)) in Southeast Alaska and broke in two after being pounded by the surf, becoming a total loss. Her crew of...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1937"
+  ]
  },
  {
   name: "Clam",
-  date: "1937",
+  date: "1937-12-12",
   lat: 54.9792,
   lon: -130.925,
   cls: "cargo",
@@ -29302,11 +29485,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The motor vessel was destroyed by an explosion and fire at the mouth of Very Inlet (54°58′45″N 130°55′30″W / 54.97917°N 130.92500°W / 54.97917; -130.92500 (Very Inlet)) in Southeast Alaska. The only person aboard survived.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1937"
+  ]
  },
  {
   name: "Blue Fox",
-  date: "1937",
+  date: "1937-12-13",
   lat: 55.467,
   lon: -160.833,
   cls: "cargo",
@@ -29314,11 +29499,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "During a voyage in the Territory of Alaska from Pauloff Harbor on Sanak Island to Sand Point on Popof Island, the 56.47-gross register ton, 60.4-foot (18.4 m) motor vessel went off course in a heavy snowstorm and was stranded on the beach at the southeast point of Beaver Bay (55°28′N 160°50′W / 5...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1937"
+  ]
  },
  {
   name: "Okeanis",
-  date: "1937",
+  date: "1937-12-24",
   lat: 44,
   lon: 33,
   cls: "cargo",
@@ -29326,11 +29513,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship ran aground off the Crimean coast, Soviet Union (approximately 44°N 33°E / 44°N 33°E / 44; 33). She later broke her back and was abandoned as a total loss.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1937"
+  ]
  },
  {
   name: "La Bougeotte",
-  date: "1937",
+  date: "1937-12-31",
   lat: 42.25,
   lon: 3.683,
   cls: "cargo",
@@ -29338,11 +29527,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The schooner was abandoned in the Mediterranean Sea (42°15′N 3°41′E / 42.250°N 3.683°E / 42.250; 3.683). The crew were rescued by Noemijulia ( United Kingdom).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1937"
+  ]
  },
  {
   name: "Ashland",
-  date: "1937",
+  date: "1937-12-31",
   lat: 46.8832,
   lon: -90.7698,
   cls: "cargo",
@@ -29350,7 +29541,9 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "Abandoned on the beach at Ashland, Wisconsin, in the early 1930s because of financial problems during the Great Depression, the 96.4-foot (29.4 m) 176.63-gross register ton steam tug was salvaged and towed to Red Cliff Bay on the coast of Wisconsin, where she sank in 1937 in the vicinity of (46°5...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1937"
+  ]
  },
  {
   name: "Corvan orCorvin)",
@@ -29366,7 +29559,7 @@ const INCIDENTS = [
  },
  {
   name: "Santiago",
-  date: "1941",
+  date: "1941-12",
   lat: 57.833,
   lon: -152.417,
   cls: "cargo",
@@ -29374,11 +29567,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The fuel oil storage barge – a converted barque – began leaking and was beached in Monashka Bay (57°50′N 152°25′W / 57.833°N 152.417°W / 57.833; -152.417 (Monashka Bay)) on the coast of Kodiak Island near Kodiak, Territory of Alaska.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1941"
+  ]
  },
  {
   name: "Unnamed",
-  date: "1942",
+  date: "1942-12",
   lat: 30,
   lon: -87.35,
   cls: "cargo",
@@ -29386,11 +29581,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The barge foundered in the Gulf of Mexico (30°00′N 87°21′W / 30.000°N 87.350°W / 30.000; -87.350) southwest of Pensacola, Florida.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1942"
+  ]
  },
  {
   name: "Gelmer",
-  date: "1943",
+  date: "1943-12",
   lat: 29.317,
   lon: -84.917,
   cls: "cargo",
@@ -29398,11 +29595,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The dredge sank south of Apalachicola, Florida in the Gulf of Mexico (29°19′N 84°55′W / 29.317°N 84.917°W / 29.317; -84.917) in 88 feet (27 m) of water.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1943"
+  ]
  },
  {
   name: "Moliette",
-  date: "1943",
+  date: "1943-12",
   lat: 51.767,
   lon: 0.983,
   cls: "cargo",
@@ -29410,11 +29609,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 125.5-foot (38.3 m), out-of-service, concrete-hulled merchant ship was put in use as a machine gun and rocket target for the United States Army Air Forces, and was sunk in this role on an unknown date off West Mersea (51°46′N 00°59′E / 51.767°N 0.983°E / 51.767; 0.983).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1943"
+  ]
  },
  {
   name: "Unknown shipwreck",
-  date: "1943",
+  date: "1943-12",
   lat: 24.567,
   lon: -81.4,
   cls: "cargo",
@@ -29422,11 +29623,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "A wreck was charted in 1943 6.8 miles (10.9 km) from the American Shoal Light, Florida at 24°34′N 81°24′W / 24.567°N 81.400°W / 24.567; -81.400. The wreck was destroyed on 24 March 1944.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1943"
+  ]
  },
  {
   name: "Nichiyu Maru",
-  date: "1944",
+  date: "1944-08-10",
   lat: 10.417,
   lon: 145.417,
   cls: "cargo",
@@ -29434,11 +29637,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "World War II: The Nichiyu Maru-class auxiliary transport ship was torpedoed and damaged by USS Halibut ( United States Navy) about 200 nautical miles (370 km; 230 mi) south west of Guam (10°25′N 145°25′E / 10.417°N 145.417°E / 10.417; 145.417) on 2 March 1943. She was towed to Guam and declared u...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1944"
+  ]
  },
  {
   name: "T-134",
-  date: "1944",
+  date: "1944-08-02",
   lat: 24.783,
   lon: 141.333,
   cls: "cargo",
@@ -29446,11 +29651,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The No. 103-class landing ship ran aground and was abandoned on the east coast of Iwo Jima, Kazan Retto (24°47′N 141°20′E / 24.783°N 141.333°E / 24.783; 141.333) sometime on or after 2 August. The wreck was destroyed by a storm on 4 October.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1944"
+  ]
  },
  {
   name: "U-743",
-  date: "1944",
+  date: "1944-12",
   lat: 55.633,
   lon: -7.433,
   cls: "cargo",
@@ -29458,11 +29665,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "World War II: The Type VIIC submarine sank in the Atlantic Ocean north of Ireland (55°38′N 7°26′W / 55.633°N 7.433°W / 55.633; -7.433) in September or October 1944 whilst on patrol with the loss of all 50 crew. Cause unknown.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1944"
+  ]
  },
  {
   name: "Saginaw II",
-  date: "1945",
+  date: "1945-12",
   lat: 57.583,
   lon: -136.083,
   cls: "cargo",
@@ -29470,11 +29679,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 92-gross-register-ton, 70.2-foot (21.4 m) scow sank off the coast of Southeast Alaska at 57°35′N 136°05′W / 57.583°N 136.083°W / 57.583; -136.083 (Saginaw II), between Slocum Arm (57°30′34″N 135°55′44″W / 57.5094°N 135.9288°W / 57.5094; -135.9288 (Slocum Arm)) and Khaz Bay (57°33′54″N 136°06′...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1945"
+  ]
  },
  {
   name: "U-516",
-  date: "1946",
+  date: "1946-01-02",
   lat: 56.1,
   lon: -9,
   cls: "cargo",
@@ -29482,11 +29693,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "Operation Deadlight: The captured Type IXC submarine was scuttled in the Atlantic Ocean (56°06′N 9°00′W / 56.100°N 9.000°W / 56.100; -9.000).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1946"
+  ]
  },
  {
   name: "U-2502",
-  date: "1946",
+  date: "1946-01-02",
   lat: 56.1,
   lon: -9,
   cls: "cargo",
@@ -29494,11 +29707,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "Operation Deadlight: The Type XXI submarine was scuttled in the Atlantic Ocean (56°06′N 9°00′W / 56.100°N 9.000°W / 56.100; -9.000).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1946"
+  ]
  },
  {
   name: "U-825",
-  date: "1946",
+  date: "1946-01-03",
   lat: 55.517,
   lon: -7.5,
   cls: "cargo",
@@ -29506,11 +29721,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "Operation Deadlight. The Type VIIC submarine was sunk in the Atlantic Ocean (55°31′N 7°30′W / 55.517°N 7.500°W / 55.517; -7.500).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1946"
+  ]
  },
  {
   name: "U-2336",
-  date: "1946",
+  date: "1946-01-03",
   lat: 56.1,
   lon: -9,
   cls: "cargo",
@@ -29518,11 +29735,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "Operation Deadlight: The Type XXIII submarine was shelled and sunk in the Atlantic Ocean (56°06′N 9°00′W / 56.100°N 9.000°W / 56.100; -9.000) by HMS Offa ( Royal Navy).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1946"
+  ]
  },
  {
   name: "U-2351",
-  date: "1946",
+  date: "1946-01-03",
   lat: 55.833,
   lon: -8.333,
   cls: "cargo",
@@ -29530,11 +29749,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "Operation Deadlight: The Type XXIII submarine was shelled and sunk in the Atlantic Ocean (55°50′N 8°20′W / 55.833°N 8.333°W / 55.833; -8.333) by HMS Offa ( Royal Navy).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1946"
+  ]
  },
  {
   name: "U-541",
-  date: "1946",
+  date: "1946-01-05",
   lat: 55.633,
   lon: -7.583,
   cls: "cargo",
@@ -29542,11 +29763,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "Operation Deadlight: The Type IXC/40 submarine was scuttled in the Atlantic Ocean (55°38′N 7°35′W / 55.633°N 7.583°W / 55.633; -7.583).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1946"
+  ]
  },
  {
   name: "U-901",
-  date: "1946",
+  date: "1946-01-05",
   lat: 55.833,
   lon: -8.5,
   cls: "cargo",
@@ -29554,11 +29777,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "Operation Deadlight: The Type VIIC submarine was scuttled in the Atlantic Ocean (55°50′N 8°30′W / 55.833°N 8.500°W / 55.833; -8.500).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1946"
+  ]
  },
  {
   name: "U-2506",
-  date: "1946",
+  date: "1946-01-05",
   lat: 55.617,
   lon: -7.5,
   cls: "cargo",
@@ -29566,11 +29791,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "Operation Deadlight: The Type XXI submarine was scuttled in the Atlantic Ocean (55°37′N 7°30′W / 55.617°N 7.500°W / 55.617; -7.500).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1946"
+  ]
  },
  {
   name: "U-1109",
-  date: "1946",
+  date: "1946-01-06",
   lat: 55.817,
   lon: -8.517,
   cls: "cargo",
@@ -29578,11 +29805,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "Operation Deadlight: The Type VIIC/41 submarine was scuttled in the Atlantic Ocean (55°49′N 8°31′W / 55.817°N 8.517°W / 55.817; -8.517) by HMS Templar ( Royal Navy).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1946"
+  ]
  },
  {
   name: "U-2356",
-  date: "1946",
+  date: "1946-01-06",
   lat: 55.833,
   lon: -8.333,
   cls: "cargo",
@@ -29590,11 +29819,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "Operation Deadlight: The Type XXIII submarine was scuttled in the Atlantic Ocean (55°50′N 8°20′W / 55.833°N 8.333°W / 55.833; -8.333) by HMS Onslaught ( Royal Navy).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1946"
+  ]
  },
  {
   name: "U-1010",
-  date: "1946",
+  date: "1946-01-07",
   lat: 55.617,
   lon: -7.817,
   cls: "cargo",
@@ -29602,11 +29833,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "Operation Deadlight: The Type VIIC/41 submarine was scuttled in the Atlantic Ocean (55°37′N 7°49′W / 55.617°N 7.817°W / 55.617; -7.817) by ORP Garland ( Polish Navy).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1946"
+  ]
  },
  {
   name: "U-1023",
-  date: "1946",
+  date: "1946-01-07",
   lat: 55.817,
   lon: -8.4,
   cls: "cargo",
@@ -29614,11 +29847,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "Operation Deadlight: The Type VIIC/41 submarine was scuttled in the Atlantic Ocean (55°49′N 8°24′W / 55.817°N 8.400°W / 55.817; -8.400).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1946"
+  ]
  },
  {
   name: "U-2511",
-  date: "1946",
+  date: "1946-01-07",
   lat: 55.55,
   lon: -7.633,
   cls: "cargo",
@@ -29626,11 +29861,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "Operation Deadlight: The Type XXI submarine was scuttled in the Atlantic Ocean (55°33′N 7°38′W / 55.550°N 7.633°W / 55.550; -7.633).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1946"
+  ]
  },
  {
   name: "British Loyalty",
-  date: "1946",
+  date: "1946-01-15",
   lat: -0.6367,
   lon: 73.1286,
   cls: "cargo",
@@ -29638,11 +29875,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The tanker was scuttled in the Indian Ocean at Addu Atoll, Maldives (0°38′12″S 73°07′43″E / 0.63667°S 73.12861°E / -0.63667; 73.12861).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1946"
+  ]
  },
  {
   name: "Roald",
-  date: "1946",
+  date: "1946-01-18",
   lat: 56.5,
   lon: -133,
   cls: "cargo",
@@ -29650,11 +29889,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 8-gross register ton, 29.7-foot (9.1 m) fishing vessel sank off Southeast Alaska at (56°30′N 133°00′W / 56.500°N 133.000°W / 56.500; -133.000 (Roald)) near Horn Cliff (56°47′40″N 132°40′00″W / 56.79444°N 132.66667°W / 56.79444; -132.66667 (Horn Cliff)).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1946"
+  ]
  },
  {
   name: "USAT Crown Reefer",
-  date: "1946",
+  date: "1946-01-27",
   lat: 51.4208,
   lon: 179.2972,
   cls: "cargo",
@@ -29662,11 +29903,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "During a voyage transporting perishables and cargo from Seattle, Washington, to Kodiak, Territory of Alaska, and military bases in the Aleutian Islands, the 5,100-ton United States Army Transport – a refrigerated cargo ship – was abandoned when she ran aground off Kirilof Point (51°25′15″N 179°17...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1946"
+  ]
  },
  {
   name: "Fort Massac",
-  date: "1946",
+  date: "1946-02-01",
   lat: 51.883,
   lon: 1.533,
   cls: "cargo",
@@ -29674,11 +29917,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship collided with Thornaby ( United Kingdom) near the Sunk Light Vessel ( Trinity House ), 10 nautical miles (19 km) east south east of Harwich (51°53′N 1°32′E / 51.883°N 1.533°E / 51.883; 1.533). Fort Massac sank, Thornaby put into Harwich with severely damaged bows.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1946"
+  ]
  },
  {
   name: "U-764",
-  date: "1946",
+  date: "1946-02-02",
   lat: 56.1,
   lon: -9,
   cls: "cargo",
@@ -29686,11 +29931,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "Operation Deadlight: The Type VIIC submarine was scuttled in the Atlantic Ocean (56°06′N 9°00′W / 56.100°N 9.000°W / 56.100; -9.000).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1946"
+  ]
  },
  {
   name: "Per Gynt",
-  date: "1946",
+  date: "1946-02-04",
   lat: 54.825,
   lon: -131.9625,
   cls: "cargo",
@@ -29698,11 +29945,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 20-gross register ton 39.9-foot (12.2 m) fishing vessel sank in Gardiner Bay (54°49′30″N 131°57′45″W / 54.82500°N 131.96250°W / 54.82500; -131.96250 (Gardiner Bay)) on the southeast coast of Prince of Wales Island in the Alexander Archipelago in Southeast Alaska.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1946"
+  ]
  },
  {
   name: "U-975",
-  date: "1946",
+  date: "1946-02-10",
   lat: 55.7,
   lon: -9.017,
   cls: "cargo",
@@ -29710,11 +29959,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "Operation Deadlight: The Type VIIC submarine was scuttled in the Atlantic Ocean (55°42′N 9°01′W / 55.700°N 9.017°W / 55.700; -9.017) by HMS Loch Arkaig ( Royal Navy).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1946"
+  ]
  },
  {
   name: "I-501",
-  date: "1946",
+  date: "1946-02-12",
   lat: 3.0972,
   lon: 100.6972,
   cls: "cargo",
@@ -29722,11 +29973,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The Type IXD2 submarine was scuttled in the Strait of Malacca (3°05′50″N 100°41′50″E / 3.09722°N 100.69722°E / 3.09722; 100.69722) by HMS Loch Glendhu and HMS Loch Lomond (both Royal Navy).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1946"
+  ]
  },
  {
   name: "U-3514",
-  date: "1946",
+  date: "1946-02-12",
   lat: 56,
   lon: -10.083,
   cls: "cargo",
@@ -29734,11 +29987,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "Operation Deadlight: The Type XXI submarine was scuttled in the Atlantic Ocean (56°00′N 10°05′W / 56.000°N 10.083°W / 56.000; -10.083) by HMS Loch Arkaig ( Royal Navy). She was the last U-boat sunk in Operation Deadlight.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1946"
+  ]
  },
  {
   name: "Lake Crystal",
-  date: "1946",
+  date: "1946-02-14",
   lat: 41.2664,
   lon: -71.7738,
   cls: "cargo",
@@ -29746,11 +30001,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "Under tow by a tug and carrying a cargo of coal, the 254-foot (77 m), 2,308-gross register ton barge sank in heavy seas in 130 feet (40 m) of water in Block Island Sound 4 nautical miles (7.4 km; 4.6 mi) southeast of Watch Hill, Rhode Island, at 41°15.985′N 071°46.428′W / 41.266417°N 71.773800°W ...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1946"
+  ]
  },
  {
   name: "Byron Darnton",
-  date: "1946",
+  date: "1946-03-16",
   lat: 55.283,
   lon: -5.583,
   cls: "cargo",
@@ -29758,11 +30015,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The Liberty ship was driven ashore on Sanda Island, Argyllshire, United Kingdom (55°17′N 5°35′W / 55.283°N 5.583°W / 55.283; -5.583). She broke in two, a total loss.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1946"
+  ]
  },
  {
   name: "Venus",
-  date: "1946",
+  date: "1946-03-25",
   lat: 56.3306,
   lon: -133.0625,
   cls: "cargo",
@@ -29770,11 +30029,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 42-gross register ton 52.4-foot (16.0 m) motor cargo vessel was destroyed by fire in Sumner Strait near McNamara Point (56°19′50″N 133°03′45″W / 56.33056°N 133.06250°W / 56.33056; -133.06250 (McNamara Point)) in Southeast Alaska.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1946"
+  ]
  },
  {
   name: "Santa Rita",
-  date: "1946",
+  date: "1946-03-28",
   lat: 42.583,
   lon: 10.167,
   cls: "cargo",
@@ -29782,11 +30043,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship struck a mine and sank in the Mediterranean Sea (42°35′N 10°10′E / 42.583°N 10.167°E / 42.583; 10.167).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1946"
+  ]
  },
  {
   name: "Ha-201",
-  date: "1946",
+  date: "1946-04-01",
   lat: 32.617,
   lon: 129.283,
   cls: "cargo",
@@ -29794,11 +30057,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "Operation Road's End: The captured Sentaka-Shō type submarine was sunk as a gunnery target along with the submarine I-401 ( Imperial Japanese Navy), lashed alongside, by the destroyers USS Everett F. Larson and USS Goodrich (both United States Navy) in the East China Sea 16 nautical miles (30 km)...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1946"
+  ]
  },
  {
   name: "Ha-202",
-  date: "1946",
+  date: "1946-04-01",
   lat: 32.617,
   lon: 129.283,
   cls: "cargo",
@@ -29806,11 +30071,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "Operation Road's End: The captured Sentaka-Shō type submarine was scuttled by United States Navy forces in the East China Sea off Japan's Gotō Islands at 32°37′N 129°17′E / 32.617°N 129.283°E / 32.617; 129.283 (Ha-202).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1946"
+  ]
  },
  {
   name: "Ha-203",
-  date: "1946",
+  date: "1946-04-01",
   lat: 32.617,
   lon: 129.283,
   cls: "cargo",
@@ -29818,11 +30085,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "Operation Road's End: The captured Sentaka-Shō type submarine was scuttled by United States Navy forces in the East China Sea off Japan's Gotō Islands at 32°37′N 129°17′E / 32.617°N 129.283°E / 32.617; 129.283 (Ha-203).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1946"
+  ]
  },
  {
   name: "Ha-208",
-  date: "1946",
+  date: "1946-04-01",
   lat: 32.617,
   lon: 129.283,
   cls: "cargo",
@@ -29830,11 +30099,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "Operation Road's End: The captured Sentaka-Shō type submarine was scuttled by United States Navy forces in the East China Sea off Japan's Gotō Islands at 32°37′N 129°17′E / 32.617°N 129.283°E / 32.617; 129.283 (Ha-208).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1946"
+  ]
  },
  {
   name: "I-159",
-  date: "1946",
+  date: "1946-04-01",
   lat: 32.617,
   lon: 129.283,
   cls: "cargo",
@@ -29842,7 +30113,9 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "Operation Road's End: The captured Kaidai-type cruiser submarine was sunk by gunfire by the submarine tender USS Nereus ( United States Navy) in the East China Sea off Japan's Gotō Islands at 32°37′N 129°17′E / 32.617°N 129.283°E / 32.617; 129.283 (I-159).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1946"
+  ]
  },
  {
   name: "Charles S. Haight",
@@ -29854,11 +30127,14 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 7,198-gross register ton Liberty ship was stranded on Flat Ground Shoal at Cape Ann off Rockport, Massachusetts. The ship burned out on 17 August and sank in up to 30 feet (9.1 m) of water at 42°40′38″N 070°35′03″W / 42.67722°N 70.58417°W / 42.67722; -70.58417 (Charles S. Haight).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/SS_Charles_S._Haight",
+   "https://www.wikidata.org/wiki/Q43445537"
+  ]
  },
  {
   name: "RFA Oligarch",
-  date: "1946",
+  date: "1946-04-14",
   lat: 27.5,
   lon: 34.75,
   cls: "cargo",
@@ -29866,11 +30142,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The Ol-class tanker was scuttled in the Red Sea (27°30′N 34°45′E / 27.500°N 34.750°E / 27.500; 34.750) with a cargo of obsolete chemical ammunition.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1946"
+  ]
  },
  {
   name: "Empire Christopher",
-  date: "1946",
+  date: "1946-04-21",
   lat: 14.15,
   lon: 98.05,
   cls: "cargo",
@@ -29878,11 +30156,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The tugboat struck a mine and sank in the Gulf of Martaban (14°09′N 98°03′E / 14.150°N 98.050°E / 14.150; 98.050). She was on a voyage from Rangoon, Burma to Singapore.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1946"
+  ]
  },
  {
   name: "Georgetown Victory",
-  date: "1946",
+  date: "1946-04-30",
   lat: 54.3125,
   lon: -5.5208,
   cls: "cargo",
@@ -29890,11 +30170,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The troopship ran aground in the entrance to Strangford Lough, County Down, Northern Ireland, at 54°18′45″N 5°31′15″W / 54.31250°N 5.52083°W / 54.31250; -5.52083 (Georgetown Victory) and broke her back. All 1,100-plus on board were rescued by the Claughey, Donaghadee, and Newcastle lifeboats.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1946"
+  ]
  },
  {
   name: "K F C No 1",
-  date: "1946",
+  date: "1946-05-09",
   lat: 59.2,
   lon: -150.9583,
   cls: "cargo",
@@ -29902,11 +30184,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 125-gross register ton barge sank at Point Gore (59°12′00″N 150°57′30″W / 59.20000°N 150.95833°W / 59.20000; -150.95833 (Point Gore)) on the south-central coast of the Territory of Alaska.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1946"
+  ]
  },
  {
   name: "H I C 5",
-  date: "1946",
+  date: "1946-05-10",
   lat: 58.417,
   lon: -135.433,
   cls: "cargo",
@@ -29914,11 +30198,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 51-gross register ton, 60.1-foot (18.3 m) scow sank in Excursion Inlet (58°25′N 135°26′W / 58.417°N 135.433°W / 58.417; -135.433 (Excursion Inlet)) in Southeast Alaska.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1946"
+  ]
  },
  {
   name: "James Rumsey",
-  date: "1946",
+  date: "1946-05-14",
   lat: 27,
   lon: -77.5,
   cls: "cargo",
@@ -29926,11 +30212,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The Liberty ship ran aground at San Salvador (27°00′N 77°30′W / 27.000°N 77.500°W / 27.000; -77.500). She was on a voyage from Savannah, Georgia to Santos, Brazil. She was refloated and towed to Mayport, Florida. Declared a constructive total loss, she was scrapped in 1947.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1946"
+  ]
  },
  {
   name: "M-16",
-  date: "1946",
+  date: "1946-05-18",
   lat: 58.167,
   lon: 10.7,
   cls: "cargo",
@@ -29938,11 +30226,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The minesweeper was scuttled at 58°10′N 10°42′E / 58.167°N 10.700°E / 58.167; 10.700 in the Skagerrak.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1946"
+  ]
  },
  {
   name: "Kamikaze",
-  date: "1946",
+  date: "1946-05-06",
   lat: 34.633,
   lon: 138.133,
   cls: "cargo",
@@ -29950,11 +30240,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The repatriation ship, a former Kamikaze-class destroyer, ran aground off Cape Omaezaki, Omaezaki, Shizuoka Prefecture, Japan, at 34°38′N 138°8′E / 34.633°N 138.133°E / 34.633; 138.133 (Kamikaze) while coming to the aide of Kunashiri ( Japan) and was declared a constructive total loss.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1946"
+  ]
  },
  {
   name: "Kunashiri",
-  date: "1946",
+  date: "1946-06-04",
   lat: 34.583,
   lon: 138.083,
   cls: "cargo",
@@ -29962,11 +30254,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The repatriation ship, a former Shimushu-class escort, ran aground off Cape Omaezaki, Omaezaki, Shizuoka Prefecture, Japan, at (34°35′N 138°5′E / 34.583°N 138.083°E / 34.583; 138.083). She was abandoned and scrapped 1946–1947.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1946"
+  ]
  },
  {
   name: "Myōkō",
-  date: "1946",
+  date: "1946-06-08",
   lat: 3.083,
   lon: 100.667,
   cls: "cargo",
@@ -29974,11 +30268,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The captured Myōkō-class heavy cruiser was scuttled by British forces in the Strait of Malacca off Port Swettenham, Malaya, at 03°05′N 100°40′E / 3.083°N 100.667°E / 3.083; 100.667 (Myōkō).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1946"
+  ]
  },
  {
   name: "Gemlock",
-  date: "1946",
+  date: "1946-07-11",
   lat: 31.733,
   lon: 30.417,
   cls: "cargo",
@@ -29986,11 +30282,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "World War II: The cargo ship was scuttled in the Mediterranean Sea (31°44′N 30°25′E / 31.733°N 30.417°E / 31.733; 30.417) with a cargo of obsolete ammunition.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1946"
+  ]
  },
  {
   name: "Island Duke",
-  date: "1946",
+  date: "1946-07-12",
   lat: 58.867,
   lon: -157.017,
   cls: "cargo",
@@ -29998,11 +30296,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 15-gross register ton 45.6-foot (13.9 m) motor towing vessel was wrecked off Graveyard Point (58°52′N 157°01′W / 58.867°N 157.017°W / 58.867; -157.017 (Graveyard Point)) in Kvichak Bay on the Bristol Bay coast of the Territory of Alaska.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1946"
+  ]
  },
  {
   name: "Cougar",
-  date: "1946",
+  date: "1946-07-22",
   lat: 57.6625,
   lon: -154.2306,
   cls: "cargo",
@@ -30010,11 +30310,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 43-gross register ton, 59.2-foot (18.0 m) fishing vessel sank in the Shelikof Strait 4 nautical miles (7.4 km; 4.6 mi) off Rocky Point (57°39′45″N 154°13′50″W / 57.66250°N 154.23056°W / 57.66250; -154.23056 (Rocky Point)) on the coast of Kodiak Island in the Territory of Alaska's Kodiak Archi...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1946"
+  ]
  },
  {
   name: "Red Wing",
-  date: "1946",
+  date: "1946-08-07",
   lat: 54.8917,
   lon: -162.4167,
   cls: "cargo",
@@ -30022,11 +30324,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 20-gross register ton, 44.6-foot (13.6 m) fishing vessel was wrecked at \"Bent Point\" – probably Bent Cape (54°53′30″N 162°25′00″W / 54.89167°N 162.41667°W / 54.89167; -162.41667 (Bent Point)) – on Deer Island at the mouth of Cold Bay on the south side of the Alaska Peninsula in the Territor...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1946"
+  ]
  },
  {
   name: "Empire Peacock",
-  date: "1946",
+  date: "1946-08-25",
   lat: 47.917,
   lon: -8.5,
   cls: "cargo",
@@ -30034,11 +30338,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The Design 1037 ship was scuttled in the Atlantic Ocean (47°55′N 8°30′W / 47.917°N 8.500°W / 47.917; -8.500) with a cargo of obsolete chemical ammunition.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1946"
+  ]
  },
  {
   name: "Empire Nutfield",
-  date: "1946",
+  date: "1946-09-03",
   lat: 48.05,
   lon: -8.15,
   cls: "cargo",
@@ -30046,11 +30352,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship was scuttled in the Atlantic Ocean (48°03′N 8°09′W / 48.050°N 8.150°W / 48.050; -8.150) with a cargo of obsolete chemical ammunition.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1946"
+  ]
  },
  {
   name: "Marit II",
-  date: "1946",
+  date: "1946-09-13",
   lat: 35.15,
   lon: -73.4,
   cls: "cargo",
@@ -30058,11 +30366,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The tanker broke in two off Cape Hatteras, North Carolina, United States (35°09′N 73°24′W / 35.150°N 73.400°W / 35.150; -73.400) and sank with the loss of eleven crew.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1946"
+  ]
  },
  {
   name: "Empire Severn",
-  date: "1946",
+  date: "1946-02-10",
   lat: 58.3,
   lon: 9.617,
   cls: "cargo",
@@ -30070,11 +30380,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship was scuttled north west of the Hebrides (58°18′N 9°37′E / 58.300°N 9.617°E / 58.300; 9.617) with a cargo of obsolete chemical ammunition.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1946"
+  ]
  },
  {
   name: "Cassius Hudson",
-  date: "1946",
+  date: "1946-10-16",
   lat: 45.533,
   lon: 13.2,
   cls: "cargo",
@@ -30082,11 +30394,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The Liberty ship struck a mine in the Gulf of Trieste (45°32′N 13°12′E / 45.533°N 13.200°E / 45.533; 13.200) whilst on a voyage from the Hampton Roads, Virginia to Venice, Italy. She was taken in tow, but struck another mine and sank.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1946"
+  ]
  },
  {
   name: "Empire Woodlark",
-  date: "1946",
+  date: "1946-11-02",
   lat: 59,
   lon: -7.667,
   cls: "cargo",
@@ -30094,11 +30408,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The troopship was scuttled in the Atlantic Ocean north of the Hebrides (59°00′N 7°40′W / 59.000°N 7.667°W / 59.000; -7.667) with a cargo of obsolete chemical ammunition.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1946"
+  ]
  },
  {
   name: "Flying Cloud",
-  date: "1946",
+  date: "1946-11-16",
   lat: 57.017,
   lon: -134.617,
   cls: "cargo",
@@ -30106,11 +30422,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 20-gross register ton, 41.2-foot (12.6 m) fishing vessel sank off Point Gardner (57°01′N 134°37′W / 57.017°N 134.617°W / 57.017; -134.617 (Point Gardner)) on the south end of Admiralty Island in the Alexander Archipelago in Southeast Alaska.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1946"
+  ]
  },
  {
   name: "Sea It",
-  date: "1946",
+  date: "1946-12-07",
   lat: 58.2875,
   lon: -135.7833,
   cls: "cargo",
@@ -30118,11 +30436,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 17-gross register ton, 45-foot (14 m) motor cargo vessel sank off Point Adolphus (58°17′15″N 135°47′00″W / 58.28750°N 135.78333°W / 58.28750; -135.78333 (Point Adolphus)) in Southeast Alaska.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1946"
+  ]
  },
  {
   name: "Tana",
-  date: "1946",
+  date: "1946-12-10",
   lat: 41.333,
   lon: 10.95,
   cls: "cargo",
@@ -30130,11 +30450,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship foundered in the Mediterranean Sea (41°20′N 10°57′E / 41.333°N 10.950°E / 41.333; 10.950). She was under tow from Olbia, Sardinia to Genoa, Italy.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1946"
+  ]
  },
  {
   name: "T21",
-  date: "1946",
+  date: "1946-12-16",
   lat: 57.883,
   lon: 6.217,
   cls: "cargo",
@@ -30142,11 +30464,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The torpedo boat was scuttled in the Skagerrak at 57°53′N 6°13′E / 57.883°N 6.217°E / 57.883; 6.217.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1946"
+  ]
  },
  {
   name: "Chichagoff",
-  date: "1946",
+  date: "1946-12-20",
   lat: 57.5292,
   lon: -136.0167,
   cls: "cargo",
@@ -30154,11 +30478,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 44-gross register ton, 57.3-foot (17.5 m) fishing vessel was abandoned off Khaz Head (57°31′45″N 136°01′00″W / 57.52917°N 136.01667°W / 57.52917; -136.01667 (Khaz Head)) off Piehle Passage (57°31′39″N 136°01′44″W / 57.5275°N 136.0289°W / 57.5275; -136.0289 (Piehle Passage)) in Southeast Alask...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1946"
+  ]
  },
  {
   name: "Afognak",
-  date: "1946",
+  date: "1946-12-23",
   lat: 57.017,
   lon: -134.617,
   cls: "cargo",
@@ -30166,11 +30492,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The beam trawler ran hard aground 2 nautical miles (3.7 km; 2.3 mi) north of Point Gardner (57°01′N 134°37′W / 57.017°N 134.617°W / 57.017; -134.617 (Point Gardner)) in Southeast Alaska. The mail boat Yakobi ( United States) rescued the eight people – Afognak's captain, his wife, and six crewmen ...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1946"
+  ]
  },
  {
   name: "F 2",
-  date: "1946",
+  date: "1946-12-30",
   lat: 58.833,
   lon: 3.183,
   cls: "cargo",
@@ -30178,11 +30506,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The F-class escort ship sank at Scapa Flow (58°50′N 03°11′E / 58.833°N 3.183°E / 58.833; 3.183) during a storm. Partially scrapped in place.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1946"
+  ]
  },
  {
   name: "Joseph V. Connolly",
-  date: "1948",
+  date: "1948-01-24",
   lat: 40.783,
   lon: -52.8,
   cls: "cargo",
@@ -30190,11 +30520,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The Liberty ship caught fire in the Atlantic Ocean 900 nautical miles (1,700 km) east of New York and was abandoned. She sank on 29 January at 40°47′N 52°48′W / 40.783°N 52.800°W / 40.783; -52.800.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/SS_Joseph_V._Connolly"
+  ]
  },
  {
   name: "Sierra Cordoba",
-  date: "1948",
+  date: "1948-01-18",
   lat: 55.833,
   lon: 7.55,
   cls: "cargo",
@@ -30202,11 +30534,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The passenger ship ran aground off Fanø, Denmark (55°50′N 7°33′E / 55.833°N 7.550°E / 55.833; 7.550).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1948"
+  ]
  },
  {
   name: "Samkey",
-  date: "1948",
+  date: "1948-01-31",
   lat: 41.8,
   lon: -24,
   cls: "cargo",
@@ -30214,11 +30548,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The Liberty ship was presumed to have foundered in the Atlantic Ocean. Last reported position 41°48′N 24°00′W / 41.800°N 24.000°W / 41.800; -24.000.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1948"
+  ]
  },
  {
   name: "Soegio",
-  date: "1948",
+  date: "1948-02-12",
   lat: -2.6,
   lon: 116.55,
   cls: "cargo",
@@ -30226,7 +30562,9 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The tug struck a mine and sank in Macassar Strait off Borneo 2°36′S 116°33′E / 2.600°S 116.550°E / -2.600; 116.550`.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1948"
+  ]
  },
  {
   name: "D L Co. No. XLIX",
@@ -30242,7 +30580,7 @@ const INCIDENTS = [
  },
  {
   name: "Harm Fritzen",
-  date: "1948",
+  date: "1948-03-01",
   lat: 47.917,
   lon: -8.967,
   cls: "cargo",
@@ -30250,11 +30588,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship was scuttled in the Atlantic Ocean (47°55′N 8°58′W / 47.917°N 8.967°W / 47.917; -8.967) with a cargo of obsolete chemical ammunition.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1948"
+  ]
  },
  {
   name: "Memphis",
-  date: "1948",
+  date: "1948-03-25",
   lat: 33.833,
   lon: 27.567,
   cls: "cargo",
@@ -30262,11 +30602,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship struck a mine and sank in the Mediterranean Sea at 33°50′N 27°34′E / 33.833°N 27.567°E / 33.833; 27.567.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1948"
+  ]
  },
  {
   name: "Estebeth",
-  date: "1948",
+  date: "1948-03-31",
   lat: 58.1903,
   lon: -135.0528,
   cls: "cargo",
@@ -30274,11 +30616,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 70-gross register ton, 55.1-foot (16.8 m) motor passenger vessel was destroyed by fire in Southeast Alaska off Point Couverden (58°11′25″N 135°03′10″W / 58.19028°N 135.05278°W / 58.19028; -135.05278 (Point Couverden)), 55 nautical miles (102 km; 63 mi) from Juneau, Territory of Alaska.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1948"
+  ]
  },
  {
   name: "Bernice",
-  date: "1948",
+  date: "1948-04-03",
   lat: 55.283,
   lon: -131.5,
   cls: "cargo",
@@ -30286,11 +30630,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 14-gross register ton, 35.1-foot (10.7 m) fishing vessel was destroyed by fire in Carroll Inlet (55°17′N 131°30′W / 55.283°N 131.500°W / 55.283; -131.500 (Carroll Inlet)) near Ketchikan, Territory of Alaska.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1948"
+  ]
  },
  {
   name: "Kenudy",
-  date: "1948",
+  date: "1948-07-04",
   lat: 55.6694,
   lon: -132.3861,
   cls: "cargo",
@@ -30298,11 +30644,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 11-gross register ton, 32.3-foot (9.8 m) fishing vessel sank in Clarence Strait in the Alexander Archipelago in Southeast Alaska 1.5 nautical miles (2.8 km) off Tolstoy Point (55°40′10″N 132°23′10″W / 55.66944°N 132.38611°W / 55.66944; -132.38611 (Tolstoy Point)).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1948"
+  ]
  },
  {
   name: "Kiska",
-  date: "1948",
+  date: "1948-07-24",
   lat: 54.7583,
   lon: -132.7167,
   cls: "cargo",
@@ -30310,7 +30658,9 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 48-gross register ton, 59.6-foot (18.2 m) fishing vessel sank after colliding with the motor vessel Mayflower ( United States) at the entrance to South Kaigani Harbor (54°45′30″N 132°43′00″W / 54.75833°N 132.71667°W / 54.75833; -132.71667 (South Kaigani Harbor)) on the south coast of Dall Isl...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1948"
+  ]
  },
  {
   name: "A S P No. 3",
@@ -30326,7 +30676,7 @@ const INCIDENTS = [
  },
  {
   name: "Chippewa",
-  date: "1948",
+  date: "1948-08-01",
   lat: 56.325,
   lon: -134.2833,
   cls: "cargo",
@@ -30334,11 +30684,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 11-gross register ton, 32.3-foot (9.8 m) fishing vessel was wrecked in Harris Cove (56°19′30″N 134°17′00″W / 56.32500°N 134.28333°W / 56.32500; -134.28333 (Harris Cove)) on the coast of Kuiu Island in the Alexander Archipelago in Southeast Alaska.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1948"
+  ]
  },
  {
   name: "Empire Success",
-  date: "1948",
+  date: "1948-08-22",
   lat: 47.275,
   lon: -30.1567,
   cls: "cargo",
@@ -30346,11 +30698,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship was scuttled in the Bay of Biscay (47°16′30″N 30°09′24″W / 47.27500°N 30.15667°W / 47.27500; -30.15667) with a cargo of obsolete chemical ammunition.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1948"
+  ]
  },
  {
   name: "Imp",
-  date: "1948",
+  date: "1948-09-13",
   lat: 58.3694,
   lon: -134.9708,
   cls: "cargo",
@@ -30358,7 +30712,9 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 7-gross register ton, 29.4-foot (9.0 m) fishing vessel sank 0.5 nautical miles (0.93 km) south of False Point Retreat (58°22′10″N 134°58′15″W / 58.36944°N 134.97083°W / 58.36944; -134.97083 (False Point Retreat)) in Southeast Alaska.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1948"
+  ]
  },
  {
   name: "B F No. 9",
@@ -30374,7 +30730,7 @@ const INCIDENTS = [
  },
  {
   name: "Skarstone",
-  date: "1948",
+  date: "1948-10-15",
   lat: 60.0611,
   lon: -142.4333,
   cls: "cargo",
@@ -30382,7 +30738,9 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 261-gross register ton, 98.6-foot (30.1 m) fishing vessel was wrecked on Yakataga Beach (60°03′40″N 142°26′00″W / 60.06111°N 142.43333°W / 60.06111; -142.43333 (Yakataga Beach)) 40 nautical miles (74 km) west of Yakutat, Territory of Alaska.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1948"
+  ]
  },
  {
   name: "D. T. Sheridan",
@@ -30398,7 +30756,7 @@ const INCIDENTS = [
  },
  {
   name: "Arr 738",
-  date: "1948",
+  date: "1948-11-08",
   lat: 58.3,
   lon: -136.5,
   cls: "cargo",
@@ -30406,11 +30764,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 2,297-gross register ton barge was wrecked near Taylor Island (58°18′N 136°30′W / 58.300°N 136.500°W / 58.300; -136.500 (Taylor Island)) in Southeast Alaska.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1948"
+  ]
  },
  {
   name: "Goth",
-  date: "1948",
+  date: "1948-12-30",
   lat: 66.983,
   lon: -24.467,
   cls: "cargo",
@@ -30418,11 +30778,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 147.5-foot (45.0 m), 394.48-ton trawler last communicated with other trawlers whilst making for shelter at Adalvik, Iceland in severe weather on 13 December. Lost with all 21 hands. Her funnel came up in nets on 15 November 1997. Presumed lost at 66°59′N 24°28′W / 66.983°N 24.467°W / 66.983; ...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1948"
+  ]
  },
  {
   name: "Carlene",
-  date: "1949",
+  date: "1949-01-16",
   lat: 55.167,
   lon: -132.167,
   cls: "cargo",
@@ -30430,7 +30792,9 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 12-gross register ton, 34-foot (10.4 m) fishing vessel was destroyed by fire in Skookum Chuck (55°10′N 132°10′W / 55.167°N 132.167°W / 55.167; -132.167 (Skookum Chuck)) in Tlevak Narrows (55°16′N 133°07′W / 55.267°N 133.117°W / 55.267; -133.117 (Tlevak Narrows)) in Southeast Alaska.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1949"
+  ]
  },
  {
   name: "Flying Cloud (or North Cloud)",
@@ -30446,7 +30810,7 @@ const INCIDENTS = [
  },
  {
   name: "Pintail",
-  date: "1949",
+  date: "1949-02-26",
   lat: 55.283,
   lon: -6.283,
   cls: "cargo",
@@ -30454,11 +30818,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 110-foot (34 m), 199-ton trawler stranded 300 yards (270 m) south of Bull Point Lighthouse, Rathlin Island, County Antrim, Ireland (55°17′N 06°17′W / 55.283°N 6.283°W / 55.283; -6.283) in a gale and heavy seas. The vessel was declared a total loss and the crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1949"
+  ]
  },
  {
   name: "Guararema",
-  date: "1949",
+  date: "1949-03-04",
   lat: -23.9983,
   lon: -46.325,
   cls: "cargo",
@@ -30466,11 +30832,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship collided with Britannia ( United Kingdom) off the Ilha des Palmas, Santos, Brazil (23°59′54″S 46°19′30″W / 23.99833°S 46.32500°W / -23.99833; -46.32500 (SS Guararema)) and sank.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1949"
+  ]
  },
  {
   name: "Inchmark",
-  date: "1949",
+  date: "1949-05-29",
   lat: -7.083,
   lon: 132.05,
   cls: "cargo",
@@ -30478,11 +30846,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship ran aground on the Schilpad Island Reef, Banda Sea (7°05′S 132°03′E / 7.083°S 132.050°E / -7.083; 132.050) and was declared a total loss.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1949"
+  ]
  },
  {
   name: "Chilkoot",
-  date: "1949",
+  date: "1949-06-06",
   lat: 60.3583,
   lon: -147.05,
   cls: "cargo",
@@ -30490,11 +30860,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 41-gross register ton, 60.6-foot (18.5 m) tug and fishing vessel was destroyed y fire off \"Rocky Point\" – probably a reference to Rocky Bay (60°21′30″N 147°03′00″W / 60.35833°N 147.05000°W / 60.35833; -147.05000 (Rocky Bay)) – on Montague Island on the south-central coast of the Territory o...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1949"
+  ]
  },
  {
   name: "Empire Conyngham",
-  date: "1949",
+  date: "1949-06-20",
   lat: 47.867,
   lon: -8.867,
   cls: "cargo",
@@ -30502,11 +30874,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The vessel was scuttled in the Bay of Biscay (47°52′N 8°52′W / 47.867°N 8.867°W / 47.867; -8.867) with a cargo of obsolete bombs.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1949"
+  ]
  },
  {
   name: "Marie-Flore",
-  date: "1949",
+  date: "1949-07-01",
   lat: 51.4125,
   lon: 3.3917,
   cls: "cargo",
@@ -30514,11 +30888,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The vessel collided with Ragnhild Brövig ( Norway) off the mouth of the River Scheldt (51°24′45″N 3°23′30″E / 51.41250°N 3.39167°E / 51.41250; 3.39167) and sank. The wreck was raised in 1950, repaired and sold to Dutch buyers.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1949"
+  ]
  },
  {
   name: "Frolic",
-  date: "1949",
+  date: "1949-08-17",
   lat: 57.3236,
   lon: -135.6667,
   cls: "cargo",
@@ -30526,11 +30902,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 9-gross register ton, 36.2-foot (11.0 m) fishing vessel sank Salisbury Sound near Kane Island (57°19′25″N 135°40′00″W / 57.32361°N 135.66667°W / 57.32361; -135.66667 (Kane Island)) in the Alexander Archipelago in Southeast Alaska.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1949"
+  ]
  },
  {
   name: "Boomer",
-  date: "1949",
+  date: "1949-08-26",
   lat: 57.3292,
   lon: -135.8583,
   cls: "cargo",
@@ -30538,11 +30916,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 8-gross register ton, 30.6-foot (9.3 m) or 35-foot (10.7 m) fishing vessel was destroyed by fire near Cape Georgiana (57°19′45″N 135°51′30″W / 57.32917°N 135.85833°W / 57.32917; -135.85833 (Cape Georgiana)) in Southeast Alaska.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1949"
+  ]
  },
  {
   name: "Gambier",
-  date: "1949",
+  date: "1949-08-26",
   lat: 58.0917,
   lon: -136.5167,
   cls: "cargo",
@@ -30550,11 +30930,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 31-gross register ton, 47-foot (14.3 m) motor cargo vessel was destroyed by fire 1 nautical mile (1.9 km; 1.2 mi) west of Cape Bingham (58°05′30″N 136°31′00″W / 58.09167°N 136.51667°W / 58.09167; -136.51667 (Cape Bingham)) in Cross Sound in the Alexander Archipelago in Southeast Alaska.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1949"
+  ]
  },
  {
   name: "El Paso",
-  date: "1949",
+  date: "1949-08-31",
   lat: 55.4208,
   lon: -133.4111,
   cls: "cargo",
@@ -30562,11 +30944,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 33-gross register ton, 58.8-foot (17.9 m) fishing vessel was destroyed by fire off Silvester Point (55°25′15″N 133°24′40″W / 55.42083°N 133.41111°W / 55.42083; -133.41111 (Silvester Point)) in Southeast Alaska.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1949"
+  ]
  },
  {
   name: "Chatham",
-  date: "1949",
+  date: "1949-09-19",
   lat: 57.567,
   lon: -136.05,
   cls: "cargo",
@@ -30574,7 +30958,9 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The seiner grounded on a rock and rolled over in Slocum Arm (57°34′N 136°03′W / 57.567°N 136.050°W / 57.567; -136.050 (Slocum Arm)) in Southeast Alaska. Her crew abandoned ship in a lifeboat and was rescued by a cannery tender.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1949"
+  ]
  },
  {
   name: "US FWS Scoter",
@@ -30590,7 +30976,7 @@ const INCIDENTS = [
  },
  {
   name: "USS U-1105",
-  date: "1949",
+  date: "1949-09-19",
   lat: 38.1361,
   lon: -76.5528,
   cls: "cargo",
@@ -30598,11 +30984,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The Type VIIC/41 submarine was sunk in the Atlantic Ocean off Piney Point, Maryland (38°08′10″N 76°33′10″W / 38.13611°N 76.55278°W / 38.13611; -76.55278) in a test of a depth charge.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1949"
+  ]
  },
  {
   name: "Utklippan II",
-  date: "1949",
+  date: "1949-12-29",
   lat: 54.5202,
   lon: 10.5258,
   cls: "cargo",
@@ -30610,23 +30998,27 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship collided with a wreck and sank in the Baltic Sea at 54°31.21′N 10°31.55′E / 54.52017°N 10.52583°E / 54.52017; 10.52583.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1949"
+  ]
  },
  {
   name: "USS Partridge",
-  date: "1951",
+  date: "1951-02-02",
   lat: 38.167,
   lon: 128.633,
   cls: "cargo",
-  deaths: "Unknown",
+  deaths: 4,
   sea: "international waters",
   precision: "exact",
   desc: "Korean War: The YMS-1-class minesweeper struck a mine and sank at Wonsan, Korea (38°10′N 128°38′E / 38.167°N 128.633°E / 38.167; 128.633). 4 killed (2 Japanese civilian Mess Boys), 7 wounded, 4 missing.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1951"
+  ]
  },
  {
   name: "Junior",
-  date: "1951",
+  date: "1951-02-04",
   lat: 55.283,
   lon: -131.5,
   cls: "cargo",
@@ -30634,11 +31026,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 11-gross register ton, 35.1-foot (10.7 m) fishing vessel was destroyed by fire in Carroll Inlet (55°17′N 131°30′W / 55.283°N 131.500°W / 55.283; -131.500 (Carroll Inlet)) in Southeast Alaska.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1951"
+  ]
  },
  {
   name: "Florentine",
-  date: "1951",
+  date: "1951-02-20",
   lat: 22.067,
   lon: 140.5,
   cls: "cargo",
@@ -30646,11 +31040,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The Liberty ship capsized and sank in the Pacific Ocean (22°04′N 140°30′E / 22.067°N 140.500°E / 22.067; 140.500). Twenty-one of her 33 crew were rescued by the Victory ship Silvermaple ( United Kingdom). The other twelve were rescued from a lifeboat by USS Tekelma ( United States Navy) on 25 Feb...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1951"
+  ]
  },
  {
   name: "Frosty",
-  date: "1951",
+  date: "1951-02-26",
   lat: 55.475,
   lon: -131.8,
   cls: "cargo",
@@ -30658,11 +31054,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 6-gross register ton, 26.4-foot (8.0 m) fishing vessel was wrecked on the beach in Knudson Cove (55°28′30″N 131°48′00″W / 55.47500°N 131.80000°W / 55.47500; -131.80000 (Knudson Cove)) in Southeast Alaska.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1951"
+  ]
  },
  {
   name: "Helen Lee",
-  date: "1951",
+  date: "1951-03-10",
   lat: 61.817,
   lon: -166.1,
   cls: "cargo",
@@ -30670,11 +31068,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 20-gross register ton, 48.8-foot (14.9 m) tug sank near Romanzof (61°49′N 166°06′W / 61.817°N 166.100°W / 61.817; -166.100 (Romanzof)), Territory of Alaska.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1951"
+  ]
  },
  {
   name: "Ketos",
-  date: "1951",
+  date: "1951-04-03",
   lat: 2.417,
   lon: -30.333,
   cls: "cargo",
@@ -30682,11 +31082,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The refrigerated cargo ship, a Design 1015 ship, sank following an explosion in her engine room whilst off the coast of Brazil (2°25′N 30°20′W / 2.417°N 30.333°W / 2.417; -30.333). All 41 crew rescued by Castelverde ( Italy).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1951"
+  ]
  },
  {
   name: "C-S-F",
-  date: "1951",
+  date: "1951-05-14",
   lat: 55.133,
   lon: -162.45,
   cls: "cargo",
@@ -30694,11 +31096,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 70-gross register ton, 63.4-foot (19.3 m) fishing vessel was wrecked a location identified as \"Leonard Island\" in the Bering Sea, probably a reference to Leonard Harbor (55°08′N 162°27′W / 55.133°N 162.450°W / 55.133; -162.450 (Leonard Harbor)) near Cold Bay, Territory of Alaska.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1951"
+  ]
  },
  {
   name: "Mary R",
-  date: "1951",
+  date: "1951-05-17",
   lat: 55.35,
   lon: -133.65,
   cls: "cargo",
@@ -30706,11 +31110,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 13-gross register ton, 33.4-foot (10.2 m) fishing vessel was destroyed by fire in Veta Bay (55°21′N 133°39′W / 55.350°N 133.650°W / 55.350; -133.650 (Veta Bay)) in Southeast Alaska.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1951"
+  ]
  },
  {
   name: "Mafco 8",
-  date: "1951",
+  date: "1951-06-14",
   lat: 50.933,
   lon: -139.917,
   cls: "cargo",
@@ -30718,11 +31124,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 7-gross register ton, 28.5-foot (8.7 m) fishing vessel sank in the southern Gulf of Alaska at 50°56′N 139°55′W / 50.933°N 139.917°W / 50.933; -139.917 (FV Mafco 8), well to the west of Queen Charlotte Sound, British Columbia, Canada.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1951"
+  ]
  },
  {
   name: "Mafco 9",
-  date: "1951",
+  date: "1951-06-14",
   lat: 50.933,
   lon: -139.917,
   cls: "cargo",
@@ -30730,11 +31138,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 7-gross register ton, 28.5-foot (8.7 m) fishing vessel sank in the southern Gulf of Alaska at 50°56′N 139°55′W / 50.933°N 139.917°W / 50.933; -139.917 (FV Mafco 8), well to the west of Queen Charlotte Sound, British Columbia, Canada.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1951"
+  ]
  },
  {
   name: "Pamarajah",
-  date: "1951",
+  date: "1951-06-29",
   lat: 55.917,
   lon: -131.8,
   cls: "cargo",
@@ -30742,7 +31152,9 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 10-gross register ton, 30-foot (9.1 m) motor passenger vessel was destroyed by fire in Yes Bay (55°55′N 131°48′W / 55.917°N 131.800°W / 55.917; -131.800 (Yes Bay)) in Southeast Alaska.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1951"
+  ]
  },
  {
   name: "P G No. 53",
@@ -30758,7 +31170,7 @@ const INCIDENTS = [
  },
  {
   name: "Rubens",
-  date: "1951",
+  date: "1951-07-23",
   lat: 35.2056,
   lon: 140.4056,
   cls: "cargo",
@@ -30766,11 +31178,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship sank off Katsu Ura, Japan (35°12′20″N 140°24′20″E / 35.20556°N 140.40556°E / 35.20556; 140.40556). Her 41 crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1951"
+  ]
  },
  {
   name: "Neptune",
-  date: "1951",
+  date: "1951-08-03",
   lat: 55.55,
   lon: -132.117,
   cls: "cargo",
@@ -30778,11 +31192,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 54-gross register ton, 57.4-foot (17.5 m) motor cargo vessel sank at Niblack Point (55°33′N 132°07′W / 55.550°N 132.117°W / 55.550; -132.117 (Niblack Point)) in Clarence Strait in the Alexander Archipelago in Southeast Alaska.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1951"
+  ]
  },
  {
   name: "Debs",
-  date: "1951",
+  date: "1951-08-09",
   lat: 60.883,
   lon: -146.9,
   cls: "cargo",
@@ -30790,11 +31206,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 18-gross register ton, 39-foot (11.9 m) fishing vessel suffered an explosion and was destroyed by the ensuing fire in Valdez Arm (60°53′N 146°54′W / 60.883°N 146.900°W / 60.883; -146.900 (Valdez Arm)) 6 nautical miles (11 km; 6.9 mi) from Valdez, Territory of Alaska. All three people aboard s...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1951"
+  ]
  },
  {
   name: "Roamer",
-  date: "1951",
+  date: "1951-09-04",
   lat: 57.3389,
   lon: -135.7278,
   cls: "cargo",
@@ -30802,11 +31220,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 57-gross register ton, 60.8-foot (18.5 m) motor cargo vessel was wrecked at Scraggy Point (57°20′20″N 135°43′40″W / 57.33889°N 135.72778°W / 57.33889; -135.72778 (Scraggy Point)) in Salisbury Sound in the Alexander Archipelago in Southeast Alaska.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1951"
+  ]
  },
  {
   name: "Ruth",
-  date: "1951",
+  date: "1951-09-13",
   lat: 56.7791,
   lon: -134.7199,
   cls: "cargo",
@@ -30814,11 +31234,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 13-gross register ton, 32.1-foot (9.8 m) fishing vessel sank after colliding with the motor vessel Salome ( United States) between Hoggatt Bay (56°46′45″N 134°43′12″W / 56.7791°N 134.7199°W / 56.7791; -134.7199 (Hoggatt Bay)) and Red Bluff Bay (56°51′47″N 134°46′26″W / 56.8631°N 134.7738°W / ...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1951"
+  ]
  },
  {
   name: "Suaco",
-  date: "1951",
+  date: "1951-09-27",
   lat: 60.25,
   lon: -145.283,
   cls: "cargo",
@@ -30826,11 +31248,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 42-gross register ton, 56.5-foot (17.2 m) motor vessel was wrecked on Grass Island Bar (60°15′N 145°17′W / 60.250°N 145.283°W / 60.250; -145.283 (Grass Island Bar)) in the Copper River Flats near Cordova, Territory of Alaska.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1951"
+  ]
  },
  {
   name: "Hazel M",
-  date: "1951",
+  date: "1951-10-01",
   lat: 55.1778,
   lon: -131.6042,
   cls: "cargo",
@@ -30838,11 +31262,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "After breaking loose from her moorings at Metlakatla, Territory of Alaska, the 28-foot (8.5 m) troller sank at Driest Point (55°10′40″N 131°36′15″W / 55.17778°N 131.60417°W / 55.17778; -131.60417 (Driest Point)) in Southeast Alaska.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1951"
+  ]
  },
  {
   name: "USS U-2513",
-  date: "1951",
+  date: "1951-10-07",
   lat: 24.883,
   lon: -83.25,
   cls: "cargo",
@@ -30850,11 +31276,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The Type XXI submarine was sunk as a target in the Atlantic Ocean off Key West, Florida (24°53′N 83°15′W / 24.883°N 83.250°W / 24.883; -83.250).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1951"
+  ]
  },
  {
   name: "Miss Lace",
-  date: "1951",
+  date: "1951-10-14",
   lat: 56.2167,
   lon: -132.7111,
   cls: "cargo",
@@ -30862,11 +31290,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 14-gross register ton, 35.7-foot (10.9 m) fishing vessel was destroyed by fire off Steamer Point (56°13′00″N 132°42′40″W / 56.21667°N 132.71111°W / 56.21667; -132.71111 (Steamer Point)) in Clarence Strait in the Alexander Archipelago in Southeast Alaska.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1951"
+  ]
  },
  {
   name: "Laurel Ann",
-  date: "1951",
+  date: "1951-10-18",
   lat: 57.7806,
   lon: -152.3583,
   cls: "cargo",
@@ -30874,11 +31304,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 9-gross register ton, 30.6-foot (9.3 m) fishing vessel was destroyed by fire at a location identified as \"Ice House\" in the Territory of Alaska, probably a reference to Icehouse Point (57°46′50″N 152°21′30″W / 57.78056°N 152.35833°W / 57.78056; -152.35833 (Icehouse Point)) on Woody Island i...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1951"
+  ]
  },
  {
   name: "Esther D",
-  date: "1951",
+  date: "1951-11-17",
   lat: 56.633,
   lon: -157.4,
   cls: "cargo",
@@ -30886,11 +31318,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 16-gross register ton, 45.5-foot (13.9 m) fishing vessel sank on the northwest coast of Kumlik Island (56°38′N 157°24′W / 56.633°N 157.400°W / 56.633; -157.400 (Kumlik Island)) off the south coast of the Alaska Peninsula in the Territory of Alaska.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1951"
+  ]
  },
  {
   name: "Jean Marie",
-  date: "1951",
+  date: "1951-12-12",
   lat: 58.667,
   lon: 20.5,
   cls: "cargo",
@@ -30898,11 +31332,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The coaster foundered south of Stockholm, Sweden (58°40′N 20°30′E / 58.667°N 20.500°E / 58.667; 20.500) after her cargo shifted. She was on a voyage from Kotka, Finland to Ostend, West Flanders, Belgium.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1951"
+  ]
  },
  {
   name: "Northern Reel",
-  date: "1951",
+  date: "1951-12-13",
   lat: 55.183,
   lon: -161.367,
   cls: "cargo",
@@ -30910,11 +31346,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 8-gross register ton, 30.4-foot (9.3 m) fishing vessel was destroyed by fire at Wosnesenski Island (55°11′N 161°22′W / 55.183°N 161.367°W / 55.183; -161.367 (Wosnesenski Island)) in the Pavlof Islands off the south coast of the Alaska Peninsula.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1951"
+  ]
  },
  {
   name: "Larraiz",
-  date: "1952",
+  date: "1952-01-04",
   lat: 21.75,
   lon: -17,
   cls: "cargo",
@@ -30922,11 +31360,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 130-foot (40 m) trawler was wrecked on Cap Blanc, Western Sahara (21°45′N 17°00′W / 21.750°N 17.000°W / 21.750; -17.000), a Total Loss.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1952"
+  ]
  },
  {
   name: "Pennsylvania",
-  date: "1952",
+  date: "1952-01-09",
   lat: 51.15,
   lon: -141.217,
   cls: "cargo",
@@ -30934,11 +31374,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The Victory ship suffered a structural failure of her hull in thje Pacific Ocean 600 nautical miles (1,100 km) north west of Cape Flattery, Washington and was abandoned. She was on a voyage from Seattle, Washington to Yokohama, Japan. Last known position 51°09′N 141°13′W / 51.150°N 141.217°W / 51...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1952"
+  ]
  },
  {
   name: "Night Hawk",
-  date: "1952",
+  date: "1952-02-01",
   lat: 55.0958,
   lon: -131.05,
   cls: "cargo",
@@ -30946,11 +31388,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 16-gross register ton, 35.9-foot (10.9 m) fishing vessel was wrecked at Slate Island (55°05′45″N 131°03′00″W / 55.09583°N 131.05000°W / 55.09583; -131.05000 (Slate Island)) in Southeast Alaska.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1952"
+  ]
  },
  {
   name: "Davey Lynn",
-  date: "1952",
+  date: "1952-02-12",
   lat: 57.95,
   lon: -152.783,
   cls: "cargo",
@@ -30958,11 +31402,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 7-gross register ton, 32.3-foot (9.8 m) fishing vessel was wrecked on Egg Island (57°57′N 152°47′W / 57.950°N 152.783°W / 57.950; -152.783 (Egg Island)) off of Whale Island Point in Marmot Bay (58°02′09″N 152°20′55″W / 58.0358333°N 152.3486111°W / 58.0358333; -152.3486111 (Marmot Bay)) in Ala...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1952"
+  ]
  },
  {
   name: "Pendleton",
-  date: "1952",
+  date: "1952-02-13",
   lat: 41.5861,
   lon: -69.9625,
   cls: "cargo",
@@ -30970,11 +31416,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "Pendleton sinking, 19 February 1952 Carrying a cargo of fuel oil, the Type T2-SE-A1 tanker broke in two in the Atlantic Ocean off the coast of Massachusetts. The stern section grounded 6 nautical miles (11 km; 6.9 mi) off Chatham, Massachusetts, and later sank in 25 feet (7.6 m) of water 1 nautic...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1952"
+  ]
  },
  {
   name: "Alfios",
-  date: "1952",
+  date: "1952-04-05",
   lat: 10.333,
   lon: 107.05,
   cls: "cargo",
@@ -30982,11 +31430,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The Liberty ship struck the wreck of Kontum ( French Indochina) off Saigon, French Indochina. She ran aground, broke in two and sank (10°20′N 107°03′E / 10.333°N 107.050°E / 10.333; 107.050).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1952"
+  ]
  },
  {
   name: "William Eaton",
-  date: "1952",
+  date: "1952-04-13",
   lat: 34.567,
   lon: 139.25,
   cls: "cargo",
@@ -30994,11 +31444,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The Liberty ship was driven ashore near Toshima, Japan (34°34′N 139°15′E / 34.567°N 139.250°E / 34.567; 139.250). She was on a voyage from Otaru, Japan to Pusan, South Korea. She broke in two on 26 April and was a total loss.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1952"
+  ]
  },
  {
   name: "Laughing Lady",
-  date: "1952",
+  date: "1952-05-10",
   lat: 60.0514,
   lon: -147.9,
   cls: "cargo",
@@ -31006,11 +31458,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 10-gross register ton, 33-foot (10.1 m) fishing vessel was destroyed by fire at Latouche (60°03′05″N 147°54′00″W / 60.05139°N 147.90000°W / 60.05139; -147.90000 (Latouche, Alaska)) in the Territory of Alaska.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1952"
+  ]
  },
  {
   name: "Marion",
-  date: "1952",
+  date: "1952-05-11",
   lat: 60.0944,
   lon: -142.8083,
   cls: "cargo",
@@ -31018,11 +31472,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 14-gross register ton, 49.5-foot (15.1 m) fishing vessel was destroyed by fire on the south-central coast of the Territory of Alaska, 3 nautical miles (5.6 km; 3.5 mi) west of the mouth of the Kaliakh River (60°05′40″N 142°48′30″W / 60.09444°N 142.80833°W / 60.09444; -142.80833 (Kaliakh River)).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1952"
+  ]
  },
  {
   name: "Estrella",
-  date: "1952",
+  date: "1952-05-20",
   lat: 55.4722,
   lon: -131.7917,
   cls: "cargo",
@@ -31030,11 +31486,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 7-gross register ton, 38.8-foot (11.8 m) motor vessel was destroyed by fire at Clover Pass (55°28′20″N 131°47′30″W / 55.47222°N 131.79167°W / 55.47222; -131.79167 (Clover Pass)) in Southeast Alaska.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1952"
+  ]
  },
  {
   name: "Perseusz",
-  date: "1952",
+  date: "1952-06-03",
   lat: 54.017,
   lon: 14.333,
   cls: "cargo",
@@ -31042,11 +31500,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 140.3-foot (42.8 m), 352-ton trawler was lost when she struck a submerged wreck and sank, or stranded, off Świnoujście, Poland (54°01′N 14°20′E / 54.017°N 14.333°E / 54.017; 14.333).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1952"
+  ]
  },
  {
   name: "Mahenge",
-  date: "1952",
+  date: "1952-06-30",
   lat: 49.8,
   lon: -2.3,
   cls: "cargo",
@@ -31054,11 +31514,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The Victory ship collided with Liberty ship Granville ( France) off Alderney, Channel Islands (49°48′N 2°18′W / 49.800°N 2.300°W / 49.800; -2.300). Mahenge sank, her 46 crew and three passengers were rescued by Ringas ( Norway). Granville was severely damaged and set on fire. Later towed to Cherb...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1952"
+  ]
  },
  {
   name: "Solar",
-  date: "1952",
+  date: "1952-07-10",
   lat: 59.633,
   lon: -153.283,
   cls: "cargo",
@@ -31066,11 +31528,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 36-gross register ton, 43.7-foot (13.3 m) fishing vessel was wrecked in Oil Bay (59°38′N 153°17′W / 59.633°N 153.283°W / 59.633; -153.283 (Oil Bay)) in Cook Inlet on the south-central coast of Alaska.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1952"
+  ]
  },
  {
   name: "Iola",
-  date: "1952",
+  date: "1952-07-22",
   lat: 53.733,
   lon: -167,
   cls: "cargo",
@@ -31078,11 +31542,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 11-gross register ton, 33.4-foot (10.2 m) fishing vessel was destroyed by fire at 53°44′N 167°00′W / 53.733°N 167.000°W / 53.733; -167.000 (MV Iola), near Near Island in the Territory of Alaska's Kodiak Archipelago.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1952"
+  ]
  },
  {
   name: "Pawik",
-  date: "1952",
+  date: "1952-08-03",
   lat: 56.167,
   lon: -163.633,
   cls: "cargo",
@@ -31090,11 +31556,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 18-gross register ton, 42.7-foot (13.0 m) fishing vessel sank near Bear River (56°10′N 163°38′W / 56.167°N 163.633°W / 56.167; -163.633 (Bear River)) above Port Moller, Territory of Alaska.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1952"
+  ]
  },
  {
   name: "Alice T",
-  date: "1952",
+  date: "1952-08-05",
   lat: 59.1665,
   lon: -151.7755,
   cls: "cargo",
@@ -31102,11 +31570,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 131-gross register ton, 107.5-foot (32.8 m) fishing vessel was wrecked on the northwest corner of Perl Island in Chugach Passage (59°09.99′N 151°46.53′W / 59.16650°N 151.77550°W / 59.16650; -151.77550 (Chugach Passage)) on the south-central coast of the Territory of Alaska.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1952"
+  ]
  },
  {
   name: "Princess Kathleen",
-  date: "1952",
+  date: "1952-09-07",
   lat: 58.3958,
   lon: -134.7792,
   cls: "cargo",
@@ -31114,11 +31584,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "Princess Kathleen sinking.During a voyage from Juneau to Skagway, Territory of Alaska, the 5,875-ton, 369-foot (112.5 m) passenger-cargo ship ran aground at Lena Point (58°23′45″N 134°46′45″W / 58.39583°N 134.77917°W / 58.39583; -134.77917 (Lena Point)) in Lynn Canal in Southeast Alaska. After al...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1952"
+  ]
  },
  {
   name: "S S F Co No 5",
-  date: "1952",
+  date: "1952-09-24",
   lat: 55.7917,
   lon: -132.475,
   cls: "cargo",
@@ -31126,11 +31598,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 126-gross register ton, 70-foot (21 m) scow sank off Narrow Point (55°47′30″N 132°28′30″W / 55.79167°N 132.47500°W / 55.79167; -132.47500 (Narrow Point)) in Clarence Strait in the Alexander Archipelago in Southeast Alaska.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1952"
+  ]
  },
  {
   name: "Timberman",
-  date: "1952",
+  date: "1952-10-18",
   lat: 55.5,
   lon: -131.967,
   cls: "cargo",
@@ -31138,11 +31612,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 53-gross register ton, 61.1-foot (18.6 m) tug was wrecked at Caamano Point (55°30′N 131°58′W / 55.500°N 131.967°W / 55.500; -131.967 (Caamano Point)) in Southeast Alaska.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1952"
+  ]
  },
  {
   name: "Ann",
-  date: "1952",
+  date: "1952-11-05",
   lat: 60.0514,
   lon: -147.9,
   cls: "cargo",
@@ -31150,11 +31626,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 17-gross register ton, 37.4-foot (11.4 m) fishing vessel was destroyed by fire while moored at Latouche Island (60°03′05″N 147°54′00″W / 60.05139°N 147.90000°W / 60.05139; -147.90000 (Red Bluff)) in the Gulf of Alaska off the south-central coast of the Territory of Alaska.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1952"
+  ]
  },
  {
   name: "Denny Jo",
-  date: "1952",
+  date: "1952-11-24",
   lat: 57.5958,
   lon: -136.3583,
   cls: "cargo",
@@ -31162,11 +31640,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 38-gross register ton, 50-foot (15.2 m) fishing vessel sank in Stag Bay (57°35′45″N 136°21′30″W / 57.59583°N 136.35833°W / 57.59583; -136.35833 (Stag Bay)) on Lisianski Strait (57°35′45″N 136°21′30″W / 57.59583°N 136.35833°W / 57.59583; -136.35833 (Lisianski Strait)) near Cape Spencer in Sout...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1952"
+  ]
  },
  {
   name: "Euroland",
-  date: "1952",
+  date: "1952-12-03",
   lat: 53.55,
   lon: 5.25,
   cls: "cargo",
@@ -31174,11 +31654,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The tanker struck a mine and sank in the North Sea, north of Terschelling, Netherlands (53°33′N 5°15′E / 53.550°N 5.250°E / 53.550; 5.250).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1952"
+  ]
  },
  {
   name: "Melanie Schulte",
-  date: "1952",
+  date: "1952-12-21",
   lat: 58.367,
   lon: -9.55,
   cls: "cargo",
@@ -31186,11 +31668,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship sank in the Atlantic Ocean in heavy weather. She last made radio contact at (58°22′N 9°33′W / 58.367°N 9.550°W / 58.367; -9.550). Lost with all 35 hands.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1952"
+  ]
  },
  {
   name: "Annie K",
-  date: "1954",
+  date: "1954-02-11",
   lat: 56.3417,
   lon: -132.3389,
   cls: "cargo",
@@ -31198,11 +31682,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 14-gross register ton, 35.4-foot (10.8 m) fishing vessel was destroyed by fire at the mouth of Pat Creek (56°20′30″N 132°20′20″W / 56.34167°N 132.33889°W / 56.34167; -132.33889 (Pat Creek)) in Southeast Alaska near Wrangell, Territory of Alaska.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1954"
+  ]
  },
  {
   name: "Mildred",
-  date: "1954",
+  date: "1954-02-12",
   lat: 56.3833,
   lon: -132.4056,
   cls: "cargo",
@@ -31210,7 +31696,9 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 12-gross register ton, 50-foot (15.2 m) fishing vessel was destroyed by fire 1.5 nautical miles (2.8 km; 1.7 mi) northeast of East Point (56°23′00″N 132°24′20″W / 56.38333°N 132.40556°W / 56.38333; -132.40556 (East Point)) on Woronkofski Island in the Alexander Archipelago in Southeast Alaska.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1954"
+  ]
  },
  {
   name: "Crown No. 2",
@@ -31226,7 +31714,7 @@ const INCIDENTS = [
  },
  {
   name: "Captain Antonios K",
-  date: "1954",
+  date: "1954-03-01",
   lat: 37.083,
   lon: 7.883,
   cls: "cargo",
@@ -31234,11 +31722,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship sank in the Mediterranean Sea (37°05′N 07°53′E / 37.083°N 7.883°E / 37.083; 7.883). All 15 crew rescued by Nigaristan ( United Kingdom).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1954"
+  ]
  },
  {
   name: "Sinbad",
-  date: "1954",
+  date: "1954-05-09",
   lat: 60.625,
   lon: -146.25,
   cls: "cargo",
@@ -31246,11 +31736,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 9-gross register ton, 32.6-foot (9.9 m) fishing vessel sank at Gravina Point (60°37′30″N 146°15′00″W / 60.62500°N 146.25000°W / 60.62500; -146.25000 (Gravina Point)) in Prince William Sound on the south-central coast of the Territory of Alaska.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1954"
+  ]
  },
  {
   name: "Tatsuwa Maru",
-  date: "1954",
+  date: "1954-05-10",
   lat: 15,
   lon: 111,
   cls: "cargo",
@@ -31258,11 +31750,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship sprang a leak after striking a mine 500 nautical miles (930 km) west of Manila, Philippines in a typhoon, lost after issuing a distress call at 15°00′00″N 111°00′00″E / 15.00000°N 111.00000°E / 15.00000; 111.00000. Presumed to have foundered with the loss of all 50 crew.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1954"
+  ]
  },
  {
   name: "Loyal",
-  date: "1954",
+  date: "1954-05-15",
   lat: 57.6889,
   lon: -136.1167,
   cls: "cargo",
@@ -31270,11 +31764,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 11-gross register ton, 36.9-foot (11.2 m) fishing vessel was destroyed by fire in Kimshan Cove (57°41′20″N 136°07′00″W / 57.68889°N 136.11667°W / 57.68889; -136.11667 (Kimshan Cove)) in Southeast Alaska.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1954"
+  ]
  },
  {
   name: "Flamingo",
-  date: "1954",
+  date: "1954-05-22",
   lat: 57.5583,
   lon: -136.1583,
   cls: "cargo",
@@ -31282,7 +31778,9 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 19-gross register ton, 45-foot (13.7 m) fishing vessel sank off the Outer Rocks (57°33′30″N 136°09′30″W / 57.55833°N 136.15833°W / 57.55833; -136.15833 (Outer Rocks)) in Khaz Bay (57°33′54″N 136°06′33″W / 57.5651°N 136.1091°W / 57.5651; -136.1091 (Khaz Bay)) in Southeast Alaska.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1954"
+  ]
  },
  {
   name: "Al",
@@ -31294,11 +31792,14 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 8-gross register ton, 31.5-foot (9.6 m) or 35-foot (10.7 m) troller departed Sitka, Territory of Alaska, bound for Maid Island (56°50′05″N 135°27′48″W / 56.8347°N 135.4633°W / 56.8347; -135.4633 (Maid Island)) in Southeast Alaska with one person aboard and was never heard from again. She was ...",
-  src: []
+  src: [
+   "https://www.wikidata.org/wiki/Q841696",
+   "https://egymonuments.gov.eg/news/a-team-from-the-grand-egyptian-museum-succeeded-in-the-first-trial-run-conducted-to-test-the-vehicles-that-will-be-used-in-the-transferring-the-first-khufu-solar-boat-from-its-current-location/"
+  ]
  },
  {
   name: "GF 8",
-  date: "1954",
+  date: "1954-07-09",
   lat: 58.4056,
   lon: -157.5208,
   cls: "cargo",
@@ -31306,11 +31807,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 8-gross register ton, 27.5-foot (8.4 m) fishing vessel was wrecked 2 nautical miles (3.7 km; 2.3 mi) north of Middle Bluff (58°24′20″N 157°31′15″W / 58.40556°N 157.52083°W / 58.40556; -157.52083 (Middle Bluff)) on the Bristol Bay coast of the Territory of Alaska.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1954"
+  ]
  },
  {
   name: "Kathleen Ann",
-  date: "1954",
+  date: "1954-07-15",
   lat: 55.567,
   lon: -161.3,
   cls: "cargo",
@@ -31318,11 +31821,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 11-gross register ton, 34.6-foot (10.5 m) fishing vessel was destroyed by fire near the entrance of Canoe Bay (55°34′N 161°18′W / 55.567°N 161.300°W / 55.567; -161.300 (Canoe Bay)) in Pavlof Bay on the south coast of the Alaska Peninsula in the Territory of Alaska.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1954"
+  ]
  },
  {
   name: "Albatross",
-  date: "1954",
+  date: "1954-08-31",
   lat: 55.9308,
   lon: -133.8325,
   cls: "cargo",
@@ -31330,11 +31835,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 8-gross register ton, 30.6-foot (9.3 m) fishing vessel was destroyed by fire in Warren Channel (55°55′51″N 133°49′57″W / 55.9308333°N 133.8325°W / 55.9308333; -133.8325 (Warren Channel)) in the Alexander Archipelago in Southeast Alaska between Warren Island and Cape Pole, Territory of Alaska.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1954"
+  ]
  },
  {
   name: "Avona",
-  date: "1954",
+  date: "1954-09-21",
   lat: 59.883,
   lon: -149.367,
   cls: "cargo",
@@ -31342,11 +31849,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 15-gross register ton, 36.7-foot (11.2 m) fishing vessel sank northwest of Hive Island (59°53′N 149°22′W / 59.883°N 149.367°W / 59.883; -149.367 (Hive Island)) at the entrance to Resurrection Bay on the south-central coast of the Territory of Alaska.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1954"
+  ]
  },
  {
   name: "Oregon Wolf",
-  date: "1954",
+  date: "1954-09-25",
   lat: 57.125,
   lon: -133.9778,
   cls: "cargo",
@@ -31354,11 +31863,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 48-gross register ton, 58.6-foot (17.9 m) motor vessel sank in Frederick Sound in the Alexander Archipelago in Southeast Alaska approximately 3 nautical miles (5.6 km; 3.5 mi) east of Turnabout Island (57°07′30″N 133°58′40″W / 57.12500°N 133.97778°W / 57.12500; -133.97778 (Turnabout Island)).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1954"
+  ]
  },
  {
   name: "Prins Willem V",
-  date: "1954",
+  date: "1954-10-14",
   lat: 43.0256,
   lon: -87.8088,
   cls: "cargo",
@@ -31366,11 +31877,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "During a voyage from Milwaukee, Wisconsin, United States, carrying a mixed cargo, the 258-foot (79 m), 1,567-gross register ton cargo ship sank in 80 to 90 feet (24 to 27 m) of water in Lake Michigan 3 nautical miles (5.6 km; 3.5 mi) off Milwaukee Harbor at 43°01.539′N 087°48.528′W / 43.025650°N ...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1954"
+  ]
  },
  {
   name: "Platypus",
-  date: "1954",
+  date: "1954-10-23",
   lat: 60.0944,
   lon: -142.8083,
   cls: "cargo",
@@ -31378,11 +31891,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 17-gross register ton, 35.2-foot (10.7 m) motor cargo vessel sank in Nelson Cove (60°05′40″N 142°48′30″W / 60.09444°N 142.80833°W / 60.09444; -142.80833 (Nelson Cove)) off the south end of Gravina Island in the Alexander Archipelago in Southeast Alaska.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1954"
+  ]
  },
  {
   name: "Barracuda",
-  date: "1954",
+  date: "1954-11-15",
   lat: 55.875,
   lon: -132.3667,
   cls: "cargo",
@@ -31390,11 +31905,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 17-gross register ton, 40-foot (12.2 m) fishing vessel sank in Southeast Alaska between Onslow Island (55°52′30″N 132°22′00″W / 55.87500°N 132.36667°W / 55.87500; -132.36667 (Onslow Island)) and Split Island (55°57′02″N 132°27′17″W / 55.9506°N 132.4547°W / 55.9506; -132.4547 (Split Island)).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1954"
+  ]
  },
  {
   name: "Western Sun",
-  date: "1954",
+  date: "1954-12-12",
   lat: 56.517,
   lon: -133.1,
   cls: "cargo",
@@ -31402,7 +31919,9 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 79-gross register ton, 68.7-foot (20.9 m) fishing vessel was stranded and lost near the mouth of Kah Sheets Bay (56°31′N 133°06′W / 56.517°N 133.100°W / 56.517; -133.100 (Kah Sheets Bay)) at the south end of Duncan Canal in the Alexander Archipelago in Southeast Alaska.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1954"
+  ]
  },
  {
   name: "Parks No. 4",
@@ -31418,7 +31937,7 @@ const INCIDENTS = [
  },
  {
   name: "Henri Deweert",
-  date: "1954",
+  date: "1954-12-21",
   lat: 54.3125,
   lon: 4.4958,
   cls: "cargo",
@@ -31426,11 +31945,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "Last communication was a message sent while the ship was in the North Sea 100 nautical miles (190 km) north north east of Texel, North Holland, Netherlands (54°18′45″N 4°29′45″E / 54.31250°N 4.49583°E / 54.31250; 4.49583). Foundered with loss of all six hands in the night of 21–22 December.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1954"
+  ]
  },
  {
   name: "Alvi",
-  date: "1956",
+  date: "1956-01-07",
   lat: 55.95,
   lon: 6.867,
   cls: "cargo",
@@ -31438,11 +31959,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship struck a mine and sank in the North Sea west of Hvide Sande, Denmark, at 55°57′N 6°52′E / 55.950°N 6.867°E / 55.950; 6.867.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1956"
+  ]
  },
  {
   name: "Anabel II",
-  date: "1956",
+  date: "1956-01-12",
   lat: 44.8293,
   lon: -87.3804,
   cls: "cargo",
@@ -31450,11 +31973,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 58.9-foot (18.0 m), 62-gross register ton tug was destroyed by fire while moored for the winter at Sturgeon Bay, Wisconsin, at 44°49.759′N 087°22.821′W / 44.829317°N 87.380350°W / 44.829317; -87.380350 (Anabel II).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1956"
+  ]
  },
  {
   name: "Rosalind",
-  date: "1956",
+  date: "1956-02-03",
   lat: 33.35,
   lon: 27.833,
   cls: "cargo",
@@ -31462,7 +31987,9 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship sank 120 nautical miles (220 km) south of Crete (33°21′N 27°50′E / 33.350°N 27.833°E / 33.350; 27.833). All crew rescued by San Carlo ( Italy). Rosalind was on a voyage from Split, Yugoslavia to Dammam, Saudi Arabia.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1956"
+  ]
  },
  {
   name: "Loide-Honduras, andRumania",
@@ -31478,7 +32005,7 @@ const INCIDENTS = [
  },
  {
   name: "Friada",
-  date: "1956",
+  date: "1956-03-09",
   lat: 56.9839,
   lon: -135.3775,
   cls: "cargo",
@@ -31486,11 +32013,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 6-gross register ton, 27.9-foot (8.5 m) fishing vessel sank off the coast of the Territory of Alaska 2 nautical miles (3.7 km; 2.3 mi) west of \"Cape Baranof,\" possibly a reference to Cape Burunof (56°59′02″N 135°22′39″W / 56.9839°N 135.3775°W / 56.9839; -135.3775 (Cape Burunof)) in Southeas...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1956"
+  ]
  },
  {
   name: "Mace",
-  date: "1956",
+  date: "1956-05-18",
   lat: 56.6417,
   lon: -133.2583,
   cls: "cargo",
@@ -31498,7 +32027,9 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 10-gross register ton, 35.9-foot (10.9 m) fishing vessel was destroyed by fire at Castle Flats (56°38′30″N 133°15′30″W / 56.64167°N 133.25833°W / 56.64167; -133.25833 (Castle Flats)) in Southeast Alaska.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1956"
+  ]
  },
  {
   name: "P S F Co. No. 2",
@@ -31514,7 +32045,7 @@ const INCIDENTS = [
  },
  {
   name: "Estoril",
-  date: "1956",
+  date: "1956-07-11",
   lat: 42.833,
   lon: -61,
   cls: "cargo",
@@ -31522,11 +32053,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The Liberty ship collided with Dea Mazzella ( Italy) and sank at 42°50′N 61°00′W / 42.833°N 61.000°W / 42.833; -61.000.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1956"
+  ]
  },
  {
   name: "Hy-C-Tane",
-  date: "1956",
+  date: "1956-07-15",
   lat: 58.7278,
   lon: -157.0125,
   cls: "cargo",
@@ -31534,11 +32067,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 10-gross register ton, 33.2-foot (10.1 m) fishing vessel sank in Ships Anchorage (58°43′40″N 157°00′45″W / 58.72778°N 157.01250°W / 58.72778; -157.01250 (Ships Anchorage)) at Naknek, Territory of Alaska.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1956"
+  ]
  },
  {
   name: "Eskimo",
-  date: "1956",
+  date: "1956-07-31",
   lat: 57.15,
   lon: -152.883,
   cls: "cargo",
@@ -31546,11 +32081,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 61-gross register ton, 75.1-foot (22.9 m) cannery tender was wrecked on the coast of Sitkalidak Island in the Territory of Alaska's Kodiak Archipelago, 4 nautical miles (7.4 km; 4.6 mi) south of Cape Barnabas (57°09′N 152°53′W / 57.150°N 152.883°W / 57.150; -152.883 (Cape Barnabas)). All four...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1956"
+  ]
  },
  {
   name: "Majestic",
-  date: "1956",
+  date: "1956-08-12",
   lat: 57.683,
   lon: -155.483,
   cls: "cargo",
@@ -31558,11 +32095,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 104-gross register ton, 74.1-foot (22.6 m) fishing vessel was wrecked in the Shelikof Strait 12 nautical miles (22 km; 14 mi) off Puale Bay (57°41′N 155°29′W / 57.683°N 155.483°W / 57.683; -155.483 (Puale Bay)) on the coast of the Alaska Peninsula.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1956"
+  ]
  },
  {
   name: "Forman F",
-  date: "1956",
+  date: "1956-08-22",
   lat: 55.967,
   lon: -132.45,
   cls: "cargo",
@@ -31570,11 +32109,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 6-gross register ton, 28.8-foot (8.8 m) fishing vessel sank off the north shore of McHenry Anchorage (55°58′N 132°27′W / 55.967°N 132.450°W / 55.967; -132.450 (McHenry Anchorage)) on Etolin Island in the Alexander Archipelago in Southeast Alaska.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1956"
+  ]
  },
  {
   name: "Salmon Mule",
-  date: "1956",
+  date: "1956-08-25",
   lat: 59.5417,
   lon: -139.8583,
   cls: "cargo",
@@ -31582,11 +32123,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 40-gross register ton, 51.9-foot (15.8 m) motor vessel sank in the Gulf of Alaska approximately 10 nautical miles (19 km; 12 mi) off Ocean Cape (59°32′30″N 139°51′30″W / 59.54167°N 139.85833°W / 59.54167; -139.85833 (Ocean Cape)) in Southeast Alaska.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1956"
+  ]
  },
  {
   name: "Italio",
-  date: "1956",
+  date: "1956-09-08",
   lat: 60.0944,
   lon: -142.8083,
   cls: "cargo",
@@ -31594,11 +32137,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 53-gross register ton 64-foot (19.5 m) fishing vessel was destroyed near the eastern spit of the Kaliakh River (60°05′40″N 142°48′30″W / 60.09444°N 142.80833°W / 60.09444; -142.80833 (Kaliakh River)) on the south-central coast of the Territory of Alaska, 12 miles (19 km) west of Cape Yakataga.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1956"
+  ]
  },
  {
   name: "Sanco",
-  date: "1956",
+  date: "1956-09-08",
   lat: 56.2778,
   lon: -132.6583,
   cls: "cargo",
@@ -31606,11 +32151,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 15-gross register ton, 40-foot (12.2 m) fishing vessel was destroyed by fire due east of Round Point Light (56°16′40″N 132°39′30″W / 56.27778°N 132.65833°W / 56.27778; -132.65833 (Round Point Light)) on Zarembo Island in the Alexander Archipelago in Southeast Alaska, 0.25 nautical miles (0.46...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1956"
+  ]
  },
  {
   name: "A P A-S-10",
-  date: "1956",
+  date: "1956-09-11",
   lat: 55.9867,
   lon: -134.0933,
   cls: "cargo",
@@ -31618,11 +32165,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 95-gross register ton, 72.1-foot (22.0 m) scow wrecked at 55°59′12″N 134°05′36″W / 55.98667°N 134.09333°W / 55.98667; -134.09333 (A P A-S-10) in the Spanish Islands (55°57′38″N 134°07′33″W / 55.9606°N 134.1258°W / 55.9606; -134.1258 (Spanish Islands)) in Sumner Strait in the Alexander Archipe...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1956"
+  ]
  },
  {
   name: "Liberty",
-  date: "1956",
+  date: "1956-03-24",
   lat: 54.8,
   lon: -132.417,
   cls: "cargo",
@@ -31630,11 +32179,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 16-gross register ton, 39.5-foot (12.0 m) fishing vessel sank in Southeast Alaska off the Barrier Islands (54°48′N 132°25′W / 54.800°N 132.417°W / 54.800; -132.417 (Barrier Islands)).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1956"
+  ]
  },
  {
   name: "Valencia",
-  date: "1956",
+  date: "1956-09-11",
   lat: 55.95,
   lon: -134.117,
   cls: "cargo",
@@ -31642,11 +32193,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 82-gross register ton, 69.5-foot (21.2 m) cargo vessel was wrecked on Spanish Island (55°57′N 134°07′W / 55.950°N 134.117°W / 55.950; -134.117 (Spanish Island)) in Southeast Alaska.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1956"
+  ]
  },
  {
   name: "Nedra",
-  date: "1956",
+  date: "1956-09-13",
   lat: 57.767,
   lon: -152.283,
   cls: "cargo",
@@ -31654,11 +32207,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 11-gross register ton, 33.3-foot (10.1 m) fishing vessel was destroyed by fire on Long Island (57°46′N 152°17′W / 57.767°N 152.283°W / 57.767; -152.283 (Long Island)) near Kodiak, Territory of Alaska.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1956"
+  ]
  },
  {
   name: "Pelagia",
-  date: "1956",
+  date: "1956-09-15",
   lat: 67.25,
   lon: 11.583,
   cls: "cargo",
@@ -31666,11 +32221,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The Liberty ship broke in two and sank off the Lofoten Islands, Norway (67°15′N 11°35′E / 67.250°N 11.583°E / 67.250; 11.583).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1956"
+  ]
  },
  {
   name: "Ada",
-  date: "1956",
+  date: "1956-09-17",
   lat: 55.3833,
   lon: -131.3278,
   cls: "cargo",
@@ -31678,11 +32235,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 13-gross register ton, 41.7-foot (12.7 m) motor cargo vessel was destroyed by fire in Gnat Cove (55°23′00″N 131°19′40″W / 55.38333°N 131.32778°W / 55.38333; -131.32778 (Gnat Cove)) in Carroll Inlet (55°28′22″N 131°18′41″W / 55.4728°N 131.3114°W / 55.4728; -131.3114 (Carroll Inlet)) in Southea...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1956"
+  ]
  },
  {
   name: "Starlight",
-  date: "1956",
+  date: "1956-10-23",
   lat: 56.7917,
   lon: -135.3833,
   cls: "cargo",
@@ -31690,11 +32249,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 14-gross register ton, 39.2-foot (11.9 m) fishing vessel was wrecked on the west side of Golf Island (56°47′30″N 135°23′00″W / 56.79167°N 135.38333°W / 56.79167; -135.38333 (Golf Island)) in Southeast Alaska.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1956"
+  ]
  },
  {
   name: "Beilby",
-  date: "1956",
+  date: "1956-10-27",
   lat: 57.65,
   lon: -133.675,
   cls: "cargo",
@@ -31702,11 +32263,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 15-gross register ton, 46.5-foot (14.2 m) fishing vessel ran aground and was lost off a location described as \"Point Lookout\" in the Territory of Alaska, which could refer to a number of locations but most likely is the Point Lookout (57°39′00″N 133°40′30″W / 57.65000°N 133.67500°W / 57.650...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1956"
+  ]
  },
  {
   name: "Carmella",
-  date: "1956",
+  date: "1956-11-05",
   lat: 55.4556,
   lon: -131.4875,
   cls: "cargo",
@@ -31714,11 +32277,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 16-gross register ton, 50.4-foot (15.4 m) fishing vessel was destroyed by fire in Coon Cove (55°27′20″N 131°29′15″W / 55.45556°N 131.48750°W / 55.45556; -131.48750 (Coon Cove)) in Southeast Alaska.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1956"
+  ]
  },
  {
   name: "Chum",
-  date: "1956",
+  date: "1956-11-06",
   lat: 56.8917,
   lon: -132.9236,
   cls: "cargo",
@@ -31726,11 +32291,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 11-gross register ton, 32.3-foot (9.8 m) fishing vessel sank off Sukoi Island (56°53′30″N 132°55′25″W / 56.89167°N 132.92361°W / 56.89167; -132.92361 (Sukoi Island)) in Frederick Sound in the Alexander Archipelago in Southeast Alaska.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1956"
+  ]
  },
  {
   name: "Neritopsis",
-  date: "1956",
+  date: "1956-11-16",
   lat: 8.533,
   lon: 116.667,
   cls: "cargo",
@@ -31738,11 +32305,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The Empire Pym-type tanker struck a rock in the South China Sea off Palawan Island, Borneo (8°32′N 116°40′E / 8.533°N 116.667°E / 8.533; 116.667) and sank. Her crew rescued by Nellore ( United Kingdom). Neritopsis was on a voyage from Miri, Malaya to Shimotsu, Japan.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1956"
+  ]
  },
  {
   name: "Herewego",
-  date: "1956",
+  date: "1956-12-03",
   lat: 56.45,
   lon: -132.9583,
   cls: "cargo",
@@ -31750,11 +32319,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 8-gross register ton, 35.2-foot (10.7 m) fishing vessel sank off Saint John Harbor (56°27′00″N 132°57′30″W / 56.45000°N 132.95833°W / 56.45000; -132.95833 (Saint John Harbor)) on Zarembo Island in the Alexander Archipelago in Southeast Alaska.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1956"
+  ]
  },
  {
   name: "Farragut",
-  date: "1956",
+  date: "1956-12-17",
   lat: 55.4578,
   lon: -131.8333,
   cls: "cargo",
@@ -31762,11 +32333,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 13-gross register ton, 33.3-foot (10.1 m) fishing vessel sank off Point Higgins (55°27′28″N 131°50′00″W / 55.45778°N 131.83333°W / 55.45778; -131.83333 (Point Higgins)) in Southeast Alaska.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1956"
+  ]
  },
  {
   name: "Janina",
-  date: "1957",
+  date: "1957-01-15",
   lat: 41.55,
   lon: -9.55,
   cls: "cargo",
@@ -31774,11 +32347,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The tanker caught fire in the Atlantic Ocean west of Lisbon, Portugal (41°33′N 9°33′W / 41.550°N 9.550°W / 41.550; -9.550). The ship was abandoned, she sank on 18 January. She was on a voyage from Odesa, Soviet Union to Turku, Finland.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1957"
+  ]
  },
  {
   name: "Minocher Cowasjee",
-  date: "1957",
+  date: "1957-01-24",
   lat: -25.3,
   lon: 68,
   cls: "cargo",
@@ -31786,11 +32361,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship reported in distress in position 25°18′S 68°00′E / 25.3°S 68.00°E / -25.3; 68.00, east of Madagascar in the Indian Ocean, coming from Tianjin heading to Antwerp. All 51 crew members, mostly Pakistanis and at least one German, were killed.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1957"
+  ]
  },
  {
   name: "Roxanna Dawn",
-  date: "1957",
+  date: "1957-02-03",
   lat: 58.0778,
   lon: -152.7639,
   cls: "cargo",
@@ -31798,11 +32375,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 24-gross register ton, 40.7-foot (12.4 m) fishing vessel was destroyed by fire in Back Bay (58°04′40″N 152°45′50″W / 58.07778°N 152.76389°W / 58.07778; -152.76389 (Back Bay)) off Afognak Island in the Kodiak Archipelago off the Territory of Alaska.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1957"
+  ]
  },
  {
   name: "Chelsea",
-  date: "1957",
+  date: "1957-02-10",
   lat: 42.6478,
   lon: -70.5697,
   cls: "cargo",
@@ -31810,11 +32389,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "Carrying a cargo of fuel oil, the 170-foot (52 m), 556-gross register ton coastal tanker grounded on the Sandy Bay Breakwater off Rockport, Massachusetts, and sank in up to 60 feet (18 m) of water 0.5 nautical miles (0.9 km; 0.6 mi) northeast of Thacher Island at 42°38′52″N 070°34′11″W / 42.64778...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1957"
+  ]
  },
  {
   name: "Clydesdale",
-  date: "1957",
+  date: "1957-02-22",
   lat: 57.567,
   lon: -136.05,
   cls: "cargo",
@@ -31822,11 +32403,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 38-gross register ton, 55.6-foot (16.9 m) fishing vessel was lost in a storm at Slocum Arm (57°34′N 136°03′W / 57.567°N 136.050°W / 57.567; -136.050 (Slocum Arm)) on the west coast of Chichagof Island the Alexander Archipelago in Southeast Alaska.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1957"
+  ]
  },
  {
   name: "Cheerio",
-  date: "1957",
+  date: "1957-03-01",
   lat: 55.3833,
   lon: -131.3278,
   cls: "cargo",
@@ -31834,11 +32417,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 18-gross register ton, 37.2-foot (11.3 m) fishing vessel was destroyed by fire in Gnat Cove (55°23′00″N 131°19′40″W / 55.38333°N 131.32778°W / 55.38333; -131.32778 (Gnat Cove)) in Carroll Inlet (55°28′22″N 131°18′41″W / 55.4728°N 131.3114°W / 55.4728; -131.3114 (Carroll Inlet)) in Southeast A...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1957"
+  ]
  },
  {
   name: "Balto",
-  date: "1957",
+  date: "1957-03-06",
   lat: 60.883,
   lon: -146.9,
   cls: "cargo",
@@ -31846,11 +32431,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 14-gross register ton, 36.9-foot (11.2 m) fishing vessel sank in Valdez Arm (60°53′N 146°54′W / 60.883°N 146.900°W / 60.883; -146.900 (Valdez Arm)) on the south-central coast of the Territory of Alaska.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1957"
+  ]
  },
  {
   name: "Katherine T",
-  date: "1957",
+  date: "1957-03-09",
   lat: 55.983,
   lon: -131.4,
   cls: "cargo",
@@ -31858,7 +32445,9 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 13-gross register ton, 34.7-foot (10.6 m) fishing vessel sank at Anchor Pass (55°59′N 131°24′W / 55.983°N 131.400°W / 55.983; -131.400 (Anchor Pass)) near Bell Island in the Alexander Archipelago in Southeast Alaska.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1957"
+  ]
  },
  {
   name: "D S S Co. No. 1",
@@ -31874,7 +32463,7 @@ const INCIDENTS = [
  },
  {
   name: "Clarisse",
-  date: "1957",
+  date: "1957-07-15",
   lat: 8.067,
   lon: 51.167,
   cls: "cargo",
@@ -31882,11 +32471,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship sank in heavy seas in the Indian Ocean at 08°04′N 051°10′E / 8.067°N 51.167°E / 8.067; 51.167 (\"SS Clarisse\").",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1957"
+  ]
  },
  {
   name: "George H",
-  date: "1957",
+  date: "1957-08-11",
   lat: 57.367,
   lon: -156.183,
   cls: "cargo",
@@ -31894,11 +32485,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 11-gross register ton, 34.2-foot (10.4 m) fishing vessel was destroyed by fire in Wide Bay (57°22′N 156°11′W / 57.367°N 156.183°W / 57.367; -156.183 (Wide Bay)) on the south coast of the Alaska Peninsula in the Territory of Alaska.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1957"
+  ]
  },
  {
   name: "Redoubt",
-  date: "1957",
+  date: "1957-08-11",
   lat: 57.5139,
   lon: -134.925,
   cls: "cargo",
@@ -31906,11 +32499,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 13-gross register ton, 39.8-foot (12.1 m) fishing vessel was destroyed by fire at Chatham (57°30′50″N 134°55′30″W / 57.51389°N 134.92500°W / 57.51389; -134.92500 (Chatham)), Territory of Alaska.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1957"
+  ]
  },
  {
   name: "Flint",
-  date: "1957",
+  date: "1957-09-01",
   lat: 57.717,
   lon: -152.517,
   cls: "cargo",
@@ -31918,11 +32513,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 35-gross register ton, 51.9-foot (15.8 m) fishing vessel was wrecked in the Territory of Alaska on the coast of Kodiak Island outside Womens Bay (57°43′N 152°31′W / 57.717°N 152.517°W / 57.717; -152.517 (Womens Bay)) Channel.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1957"
+  ]
  },
  {
   name: "Akwe",
-  date: "1957",
+  date: "1957-09-17",
   lat: 57.9972,
   lon: -135.6097,
   cls: "cargo",
@@ -31930,11 +32527,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 15-gross register ton, 36.2-foot (11.0 m) fishing vessel was lost after she collided with an iceberg in Stephens Passage in Southeast Alaska 60 nautical miles (110 km; 69 mi) south of Juneau, Territory of Alaska, 3 nautical miles (5.6 km; 3.5 mi) south of Midway Island (57°59′50″N 135°36′35″W...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1957"
+  ]
  },
  {
   name: "Pamir",
-  date: "1957",
+  date: "1957-09-21",
   lat: 35.95,
   lon: -40.333,
   cls: "cargo",
@@ -31942,11 +32541,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "Hurricane Carrie: The barque capsized and sank in the Atlantic Ocean 600 nautical miles (1,100 km; 690 mi) west-southwest of the Azores at 35°57′N 40°20′W / 35.950°N 40.333°W / 35.950; -40.333 (Pamir) with the loss of 80 lives. There were six survivors.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1957"
+  ]
  },
  {
   name: "Belleville",
-  date: "1957",
+  date: "1957-09-24",
   lat: 41.4439,
   lon: -71.3475,
   cls: "cargo",
@@ -31954,11 +32555,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 4,946-gross register ton cargo ship ran aground in fog just west of Seal Rock at the entrance to the harbor at Newport, Rhode Island, and sank in up to 30 feet (9.1 m) of water at 41°26′38″N 071°20′51″W / 41.44389°N 71.34750°W / 41.44389; -71.34750 (Belleville).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1957"
+  ]
  },
  {
   name: "Margaret J",
-  date: "1957",
+  date: "1957-09-24",
   lat: 55.25,
   lon: -132.25,
   cls: "cargo",
@@ -31966,11 +32569,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 28-gross register ton, 49-foot (14.9 m) fishing vessel was wrecked at Sunny Cove (55°15′N 132°15′W / 55.250°N 132.250°W / 55.250; -132.250 (Sunny Cove)) in Chomley Sound (55°17′N 132°04′W / 55.283°N 132.067°W / 55.283; -132.067 (Chomley Sound)) in Southeast Alaska.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1957"
+  ]
  },
  {
   name: "Cordova Salvor",
-  date: "1957",
+  date: "1957-11-04",
   lat: 54.5972,
   lon: -164.925,
   cls: "cargo",
@@ -31978,7 +32583,9 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 180-gross register ton, 99.9-foot (30.4 m) motor cargo vessel was wrecked at Cape Sarichef (54°35′50″N 164°55′30″W / 54.59722°N 164.92500°W / 54.59722; -164.92500 (Cape Sarichef)) on the western coast of Unimak Island in the Aleutian Islands.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1957"
+  ]
  },
  {
   name: "Pioneer No. 4",
@@ -31994,7 +32601,7 @@ const INCIDENTS = [
  },
  {
   name: "USS YSD-40",
-  date: "1957",
+  date: "1957-12-27",
   lat: 41.2733,
   lon: -70.8189,
   cls: "cargo",
@@ -32002,11 +32609,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "Carrying salvage equipment, the 132-foot (40 m) floating salvage derrick sank in up to 30 feet (9.1 m) of water off Martha's Vineyard, Massachusetts, between Nomans Land and Old Man Rock at 41°16′24″N 070°49′08″W / 41.27333°N 70.81889°W / 41.27333; -70.81889 (YSD-40).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1957"
+  ]
  },
  {
   name: "Skee-Dunk",
-  date: "1958",
+  date: "1958-01-31",
   lat: 53.983,
   lon: -166.85,
   cls: "cargo",
@@ -32014,11 +32623,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 44-gross register ton, 47-foot (14 m) motor cargo vessel was wrecked at Driftwood Bay (53°59′N 166°51′W / 53.983°N 166.850°W / 53.983; -166.850 (Driftwood Bay)) near Dutch Harbor, Territory of Alaska, on Unalaska Island in the Aleutian Islands.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1958"
+  ]
  },
  {
   name: "St. Elefterio",
-  date: "1958",
+  date: "1958-02-04",
   lat: 21.9,
   lon: -61.267,
   cls: "cargo",
@@ -32026,11 +32637,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship sprang a leak. She was escorted by United States Navy destroyers with the intention of putting in to San Juan, Puerto Rico, but capsized and sank on 6 February (21°54′N 61°16′W / 21.900°N 61.267°W / 21.900; -61.267) She was on a voyage from Nuevitas, Cuba to a British port.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1958"
+  ]
  },
  {
   name: "Pan Ocean",
-  date: "1958",
+  date: "1958-04-06",
   lat: 33.25,
   lon: 27.917,
   cls: "cargo",
@@ -32038,11 +32651,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship foundered in the Mediterranean Sea 160 nautical miles (300 km) north west of Alexandria, Egypt (33°15′N 27°55′E / 33.250°N 27.917°E / 33.250; 27.917). She was on a voyage from Mormugao, India to Genoa, Italy.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1958"
+  ]
  },
  {
   name: "Playfair",
-  date: "1958",
+  date: "1958-05-17",
   lat: 55.5403,
   lon: -132.3972,
   cls: "cargo",
@@ -32050,11 +32665,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 7-gross register ton, 32-foot (9.8 m) fishing vessel was destroyed by fire in Cold Bay (55°32′25″N 132°23′50″W / 55.54028°N 132.39722°W / 55.54028; -132.39722 (Cold Bay)) off Kasaan, Territory of Alaska.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1958"
+  ]
  },
  {
   name: "Seldovia",
-  date: "1958",
+  date: "1958-06-26",
   lat: 59.167,
   lon: -151.833,
   cls: "cargo",
@@ -32062,11 +32679,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 10-gross register ton, 32.7-foot (10.0 m) fishing vessel was destroyed by fire near Elizabeth Island (59°10′N 151°50′W / 59.167°N 151.833°W / 59.167; -151.833 (Elizabeth Island)) at the mouth of Cook Inlet on the south-central coast of the Territory of Alaska.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1958"
+  ]
  },
  {
   name: "Libby 20",
-  date: "1958",
+  date: "1958-07-09",
   lat: 57.275,
   lon: -154.6917,
   cls: "cargo",
@@ -32074,7 +32693,9 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 16-gross register ton, 35.6-foot (10.9 m) fishing vessel was destroyed by fire in Bumble Bay (57°16′30″N 154°41′30″W / 57.27500°N 154.69167°W / 57.27500; -154.69167 (Bumble Bay)) on the coast of Kodiak Island in the Territory of Alaska.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1958"
+  ]
  },
  {
   name: "Jo",
@@ -32090,7 +32711,7 @@ const INCIDENTS = [
  },
  {
   name: "Max",
-  date: "1958",
+  date: "1958-08-08",
   lat: 60.05,
   lon: -148.067,
   cls: "cargo",
@@ -32098,11 +32719,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 8-gross register ton, 30.5-foot (9.3 m) fishing vessel was destroyed by fire approximately 6 nautical miles (11 km; 6.9 mi) from Port San Juan (60°03′N 148°04′W / 60.050°N 148.067°W / 60.050; -148.067 (Port San Juan)) on the south-central coast of the Territory of Alaska.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1958"
+  ]
  },
  {
   name: "Thrasher",
-  date: "1958",
+  date: "1958-08-15",
   lat: 55.1,
   lon: -131.1689,
   cls: "cargo",
@@ -32110,11 +32733,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 11-gross register ton, 38.1-foot (11.6 m) motor tug sank off Mary Island (an ambiguous reference, but most likely the Mary Island at 55°06′00″N 131°10′08″W / 55.10000°N 131.16889°W / 55.10000; -131.16889 (Mary Island)) in the Territory of Alaska.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1958"
+  ]
  },
  {
   name: "Ester",
-  date: "1958",
+  date: "1958-09-05",
   lat: 57.0083,
   lon: -135.2333,
   cls: "cargo",
@@ -32122,11 +32747,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 9-gross register ton, 34-foot (10.4 m) fishing vessel was destroyed by fire in Camp Coogan Bay (57°00′30″N 135°14′00″W / 57.00833°N 135.23333°W / 57.00833; -135.23333 (Camp Coogan Bay)) in Southeast Alaska near Sitka, Territory of Alaska.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1958"
+  ]
  },
  {
   name: "Celtic",
-  date: "1958",
+  date: "1958-09-17",
   lat: 56.9983,
   lon: -133.0908,
   cls: "cargo",
@@ -32134,11 +32761,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 8-gross register ton, 29.7-foot (9.1 m) fishing vessel was lost near Cape Strait (56°59′54″N 133°05′27″W / 56.9983333°N 133.0908333°W / 56.9983333; -133.0908333 (Cape Strait)) in Frederick Sound in the Alexander Archipelago in Southeast Alaska after she struck a log.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1958"
+  ]
  },
  {
   name: "Maxine M",
-  date: "1958",
+  date: "1958-09-24",
   lat: 55.133,
   lon: -131.75,
   cls: "cargo",
@@ -32146,7 +32775,9 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 31-gross register ton, 44.6-foot (13.6 m) fishing vessel sank near Gravina Island in the Alexander Archipelago off Dall Head (55°08′N 131°45′W / 55.133°N 131.750°W / 55.133; -131.750 (Dall Head)) in Southeast Alaska with the loss of five lives. Her sole survivor was rescued from floating debr...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1958"
+  ]
  },
  {
   name: "K S M No. 1",
@@ -32162,7 +32793,7 @@ const INCIDENTS = [
  },
  {
   name: "Marios II",
-  date: "1959",
+  date: "1959-02-19",
   lat: 38.583,
   lon: 24.35,
   cls: "cargo",
@@ -32170,11 +32801,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship sank at 38°35′N 24°21′E / 38.583°N 24.350°E / 38.583; 24.350 whilst under tow following a boiler explosion. She was on a voyage from Stratoni to Piraeus.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1959"
+  ]
  },
  {
   name: "Bluefin",
-  date: "1959",
+  date: "1959-03-14",
   lat: 56.4931,
   lon: -132.7667,
   cls: "cargo",
@@ -32182,11 +32815,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "While her owner-operator was ashore, the 48-foot (14.6 m) seiner was destroyed by fire at Station Island (56°29′35″N 132°46′00″W / 56.49306°N 132.76667°W / 56.49306; -132.76667 (Station Island)) in Sumner Strait in the Alexander Archipelago in Southeast Alaska.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1959"
+  ]
  },
  {
   name: "Point Reyes",
-  date: "1959",
+  date: "1959-03-30",
   lat: 57.3236,
   lon: -135.6667,
   cls: "cargo",
@@ -32194,11 +32829,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 44-gross register ton, 57.2-foot (17.4 m) fishing vessel was destroyed by fire 0.125 nautical miles (0.232 km; 0.144 mi) southwest of Kane Island (57°19′25″N 135°40′00″W / 57.32361°N 135.66667°W / 57.32361; -135.66667 (Kane Island)) in Salisbury Sound in Southeast Alaska.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1959"
+  ]
  },
  {
   name: "Charlotte Ann",
-  date: "1959",
+  date: "1959-04-12",
   lat: 55.083,
   lon: -162.15,
   cls: "cargo",
@@ -32206,11 +32843,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 15-gross register ton, 40.2-foot (12.3 m) fishing vessel was destroyed by fire in Belkofski Bay (55°05′N 162°09′W / 55.083°N 162.150°W / 55.083; -162.150 (Belkofski Bay)) on the south-central coast of Alaska.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1959"
+  ]
  },
  {
   name: "Fortuna",
-  date: "1959",
+  date: "1959-05-05",
   lat: 56.067,
   lon: -132.467,
   cls: "cargo",
@@ -32218,11 +32857,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 10-gross register ton, 36.1-foot (11.0 m) fishing vessel sank approximately 2 nautical miles (3.7 km; 2.3 mi) off the mouth of Burnett Inlet (56°04′N 132°28′W / 56.067°N 132.467°W / 56.067; -132.467 (Burnett Inlet)) in Southeast Alaska.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1959"
+  ]
  },
  {
   name: "Nicolas Kairis",
-  date: "1959",
+  date: "1959-05-05",
   lat: 30.5,
   lon: 129.867,
   cls: "cargo",
@@ -32230,11 +32871,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The Liberty ship ran aground at Kuchinoshima, Japan (30°30′N 129°52′E / 30.500°N 129.867°E / 30.500; 129.867) and broke in two.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1959"
+  ]
  },
  {
   name: "Lassie",
-  date: "1959",
+  date: "1959-05-09",
   lat: 57.8375,
   lon: -133.8125,
   cls: "cargo",
@@ -32242,11 +32885,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 21-gross register ton, 42-foot (12.8 m) fishing vessel sank in Stephens Passage near Midway Island (57°50′15″N 133°48′45″W / 57.83750°N 133.81250°W / 57.83750; -133.81250 (Midway Island)) in the Alexander Archipelago in Southeast Alaska.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1959"
+  ]
  },
  {
   name: "P P",
-  date: "1959",
+  date: "1959-05-11",
   lat: 57.1694,
   lon: -135.4222,
   cls: "cargo",
@@ -32254,11 +32899,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 8-gross register ton, 28-foot (8.5 m) fishing vessel was destroyed by fire approximately 200 yards (180 m) off Dog Point (57°10′10″N 135°25′20″W / 57.16944°N 135.42222°W / 57.16944; -135.42222 (Dog Point)) in Sitka Sound in Southeast Alaska.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1959"
+  ]
  },
  {
   name: "Ocean Layer",
-  date: "1959",
+  date: "1959-06-15",
   lat: 48.433,
   lon: -19.05,
   cls: "cargo",
@@ -32266,11 +32913,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cable ship caught fire in the Atlantic Ocean (48°26′N 19°03′W / 48.433°N 19.050°W / 48.433; -19.050) and was abandoned by her crew. She was taken in tow by Wotan ( West Germany), arriving at Falmouth, Cornwall on 21 June still on fire. Declared a constructive total loss and consequently scrap...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1959"
+  ]
  },
  {
   name: "Monrovia",
-  date: "1959",
+  date: "1959-06-25",
   lat: 44.5903,
   lon: -82.5533,
   cls: "cargo",
@@ -32278,11 +32927,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "During a voyage from Antwerp, Belgium, to either Chicago, Illinois, or Duluth, Minnesota (according to different sources) with a cargo of steel, the cargo ship collided in heavy fog with the steamer Royalton ( United Kingdom) in Lake Huron and was abandoned by her crew. She sank in 140 feet (43 m...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1959"
+  ]
  },
  {
   name: "Kamishak",
-  date: "1959",
+  date: "1959-07-01",
   lat: 56.65,
   lon: -157.45,
   cls: "cargo",
@@ -32290,11 +32941,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 12-gross register ton, 36.2-foot (11.0 m) fishing vessel sank at Cape Kumlik (56°39′N 157°27′W / 56.650°N 157.450°W / 56.650; -157.450 (Cape Kumlik)) on the south-central coast of Alaska.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1959"
+  ]
  },
  {
   name: "Tyee",
-  date: "1959",
+  date: "1959-07-18",
   lat: 56.1806,
   lon: -131.8847,
   cls: "cargo",
@@ -32302,11 +32955,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 16-gross register ton, 39-foot (11.9 m) fishing vessel was destroyed by fire at Anan Creek (56°10′50″N 131°53′05″W / 56.18056°N 131.88472°W / 56.18056; -131.88472 (Anan Creek)) in Ernest Sound in Southeast Alaska.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1959"
+  ]
  },
  {
   name: "National Peace",
-  date: "1959",
+  date: "1959-08-11",
   lat: 11.55,
   lon: 73.017,
   cls: "cargo",
@@ -32314,11 +32969,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The T2 tanker ran aground on Kiltan Island, in the Laccadive Islands, India (11°33′N 73°01′E / 11.550°N 73.017°E / 11.550; 73.017) and was abandoned. She was on a voyage from Bahrain to Manila, Phiippines. She was refloated in March 1962 and towed in to Bombay, India, where she was declare a cons...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1959"
+  ]
  },
  {
   name: "Micho",
-  date: "1959",
+  date: "1959-08-21",
   lat: 55.317,
   lon: -130.9,
   cls: "cargo",
@@ -32326,11 +32983,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 21-gross register ton, 34.4-foot (10.5 m) cargo vessel was destroyed by fire in Smeaton Bay (55°19′N 130°54′W / 55.317°N 130.900°W / 55.317; -130.900 (Smeaton Bay)) in Southeast Alaska.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1959"
+  ]
  },
  {
   name: "Rayland",
-  date: "1959",
+  date: "1959-10-28",
   lat: 60.883,
   lon: -146.9,
   cls: "cargo",
@@ -32338,7 +32997,9 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 34-ton motor vessel was destroyed by fire in Valdez Arm (60°53′N 146°54′W / 60.883°N 146.900°W / 60.883; -146.900 (Valdez Arm)) on the south-central coast of Alaska.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1959"
+  ]
  },
  {
   name: "Parks No. 3",
@@ -32354,7 +33015,7 @@ const INCIDENTS = [
  },
  {
   name: "Argus",
-  date: "1959",
+  date: "1959-12-13",
   lat: 57.05,
   lon: -135.333,
   cls: "cargo",
@@ -32362,11 +33023,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 30-gross register ton, 41.6-foot (12.7 m) fishing vessel was wrecked on Tilson Island (57°03′N 135°20′W / 57.050°N 135.333°W / 57.050; -135.333 (Tilson Island)) in Southeast Alaska approximately four nautical miles (7.4 km; 4.6 mi) west of Sitka, Alaska.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1959"
+  ]
  },
  {
   name: "Kimball",
-  date: "1959",
+  date: "1959-12-30",
   lat: 55.475,
   lon: -131.8,
   cls: "cargo",
@@ -32374,11 +33037,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 20-gross register ton, 37.7-foot (11.5 m) motor cargo vessel was destroyed by fire in Knudsen Cove (55°28′30″N 131°48′00″W / 55.47500°N 131.80000°W / 55.47500; -131.80000 (Knudsen Cove)) in Southeast Alaska.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1959"
+  ]
  },
  {
   name: "Oswego Transporter",
-  date: "1960",
+  date: "1960-02-22",
   lat: -10.5,
   lon: -78.683,
   cls: "cargo",
@@ -32386,11 +33051,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The T2 tanker suffered an engine failure in the Pacific Ocean (10°30′S 78°41′W / 10.500°S 78.683°W / -10.500; -78.683). She was on a voyage from Callao, Peru to Talara, Peru. She was towed in to Callao by the tanker Andromeda (Flag unknown). Oswego Transporter was declared uneconomic to repair an...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1960"
+  ]
  },
  {
   name: "Saint Christopher",
-  date: "1960",
+  date: "1960-03-27",
   lat: 57.15,
   lon: -134.833,
   cls: "cargo",
@@ -32398,11 +33065,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 11-gross register ton, 29.3-foot (8.9 m) motor vessel was wrecked in Takaze Bay (57°09′N 134°50′W / 57.150°N 134.833°W / 57.150; -134.833 (Takaze Bay)), also known as \"Takatz Bay,\" in Chatham Strait in the Alexander Archipelago in Southeast Alaska.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1960"
+  ]
  },
  {
   name: "Altamar",
-  date: "1960",
+  date: "1960-03-30",
   lat: -0.767,
   lon: -44.333,
   cls: "cargo",
@@ -32410,11 +33079,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship wrecked in the Atlantic Ocean north of São Luís, Brazil, on Manoel Luis Reef at 00°46′S 044°20′W / 0.767°S 44.333°W / -0.767; -44.333 (MV Altamar) during a voyage from Cabedelo to Belém, Brazil, with a cargo of grain.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1960"
+  ]
  },
  {
   name: "Surf Pilot",
-  date: "1960",
+  date: "1960-03-30",
   lat: 2.55,
   lon: 104.667,
   cls: "cargo",
@@ -32422,11 +33093,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The Surf-class tanker was sunk as a target off the coast of Malaya in 64 metres (210 ft) of water off Pulau Aur (2°33′N 104°40′E / 2.550°N 104.667°E / 2.550; 104.667).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1960"
+  ]
  },
  {
   name: "Aleutian I",
-  date: "1960",
+  date: "1960-04-10",
   lat: 58.1946,
   lon: -152.04,
   cls: "cargo",
@@ -32434,11 +33107,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 12-gross register ton, 29.5-foot (9.0 m) fishing vessel sank in \"King Cove\" on the coast of Alaska after striking an unidentified object. The wreck report does not make clear whether she sank at King Cove on the coast of the Alaska Peninsula or in King Cove (58°11′41″N 152°02′24″W / 58.1946...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1960"
+  ]
  },
  {
   name: "Ethel C",
-  date: "1960",
+  date: "1960-04-16",
   lat: 37.2,
   lon: -75.25,
   cls: "cargo",
@@ -32446,11 +33121,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The coaster was holed and abandoned off the coast of Virginia, United States. An explosion in her engine room blew her stern off and she sank in the Atlantic Ocean (37°12′N 75°15′W / 37.200°N 75.250°W / 37.200; -75.250). She was on a voyage from New York, United States to Rotterdam, South Holland...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1960"
+  ]
  },
  {
   name: "Hanne S",
-  date: "1960",
+  date: "1960-04-29",
   lat: 58,
   lon: -44,
   cls: "cargo",
@@ -32458,11 +33135,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The coaster was last reported at 58°N 44°W / 58°N 44°W / 58; -44. Wreckage found on 3 May by a Royal Danish Navy corvette. All fifteen crew and three passengers lost.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1960"
+  ]
  },
  {
   name: "Mary-Jo",
-  date: "1960",
+  date: "1960-06-14",
   lat: 57.333,
   lon: -135.783,
   cls: "cargo",
@@ -32470,11 +33149,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 10-gross register ton, 39-foot (11.9 m) fishing vessel was destroyed by fire in Kalinin Bay (57°20′N 135°47′W / 57.333°N 135.783°W / 57.333; -135.783 (Kalinin Bay)) on the coast of Kruzof Island in the Alexander Archipelago in Southeast Alaska.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1960"
+  ]
  },
  {
   name: "Indian Enterprise",
-  date: "1960",
+  date: "1960-06-19",
   lat: 25.517,
   lon: 35.45,
   cls: "cargo",
@@ -32482,11 +33163,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship suffered an onboard explosion and sank in the Red Sea 300 nautical miles (560 km) south of Suez, Egypt (25°31′N 35°27′E / 25.517°N 35.450°E / 25.517; 35.450).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1960"
+  ]
  },
  {
   name: "George MacDonald",
-  date: "1960",
+  date: "1960-06-27",
   lat: 32.417,
   lon: -78.833,
   cls: "cargo",
@@ -32494,11 +33177,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The T3 tanker suffered an engine room explosion 160 nautical miles (300 km) east of Savannah, Georgia. She was on a voyage from Houston, Texas to New York. She was taken in tow the next day by the tanker J. E. Dyer ( United States) but the tow parted on 29 June. She was abandoned by her crew and ...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1960"
+  ]
  },
  {
   name: "Big Dipper",
-  date: "1960",
+  date: "1960-06-29",
   lat: 60.883,
   lon: -146.9,
   cls: "cargo",
@@ -32506,11 +33191,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 13-gross register ton motor vessel sank in Valdez Arm (60°53′N 146°54′W / 60.883°N 146.900°W / 60.883; -146.900 (Valdez Arm)) on the south-central coast of Alaska.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1960"
+  ]
  },
  {
   name: "Pen 30",
-  date: "1960",
+  date: "1960-08-02",
   lat: 59.9917,
   lon: -160.575,
   cls: "cargo",
@@ -32518,11 +33205,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "A storm destroyed the 8-gross register ton 28.6-foot (8.7 m) fishing vessel at Port Moller (59°59′30″N 160°34′30″W / 59.99167°N 160.57500°W / 59.99167; -160.57500 (Port Moller)), Alaska.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1960"
+  ]
  },
  {
   name: "Halcyon Med",
-  date: "1960",
+  date: "1960-08-24",
   lat: 36.15,
   lon: -3.6,
   cls: "cargo",
@@ -32530,7 +33219,9 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship collided with the tanker Esso Switzerland ( Panama) near the Isla de Alborán in the Strait of Gibraltar with the loss of three of her 26 crew. Twenty three survivors were rescued by Esso Switzerland and transferred to USNS General LeRoy Eltinge ( United States Naval Service) and la...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1960"
+  ]
  },
  {
   name: "A T B No. 41",
@@ -32546,7 +33237,7 @@ const INCIDENTS = [
  },
  {
   name: "Ithaka",
-  date: "1960",
+  date: "1960-09-14",
   lat: 58.7783,
   lon: -93.89,
   cls: "cargo",
@@ -32554,11 +33245,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "Ithaka.The bulk ore carrier lost her rudder and both anchors in a gale and was stranded in Hudson Bay, Canada 10 nautical miles (19 km) east of Churchill, Manitoba (58°46′42″N 93°53′24″W / 58.77833°N 93.89000°W / 58.77833; -93.89000). Crew rescued by CGS Sir William Alexander ( Canada) and landed...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1960"
+  ]
  },
  {
   name: "Bonanza",
-  date: "1960",
+  date: "1960-09-29",
   lat: 55.825,
   lon: -155.7667,
   cls: "cargo",
@@ -32566,11 +33259,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 38-gross register ton, 52.4-foot (16.0 m) fishing vessel sank after striking a reef at Nagai Rock (55°49′30″N 155°46′00″W / 55.82500°N 155.76667°W / 55.82500; -155.76667 (Nagai Rock)) near Chirikof Island in the Gulf of Alaska.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1960"
+  ]
  },
  {
   name: "Pine Ridge",
-  date: "1960",
+  date: "1960-12-01",
   lat: 35.183,
   lon: -73.583,
   cls: "cargo",
@@ -32578,11 +33273,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The T2 tanker broke in two 90 nautical miles (170 km) east of Cape Hatteras, North Carolina (35°11′N 73°35′W / 35.183°N 73.583°W / 35.183; -73.583). The bow section sank. USS Valley Forge ( United States Navy) and Artemis ( Norway) went to her assistance. The stern section was towed in to Newport...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1960"
+  ]
  },
  {
   name: "HMS Anchorite",
-  date: "1960",
+  date: "1960-12-31",
   lat: -36.433,
   lon: 175.133,
   cls: "cargo",
@@ -32590,11 +33287,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The Amphion-class submarine hit an uncharted rock in the Hauraki Gulf off Auckland, New Zealand, at 36°26′S 175°8′E / 36.433°S 175.133°E / -36.433; 175.133. The rock subsequently was named Anchorite Rock.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1960"
+  ]
  },
  {
   name: "Yanix",
-  date: "1962",
+  date: "1962-02-05",
   lat: 19.067,
   lon: 120.617,
   cls: "cargo",
@@ -32602,11 +33301,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The Liberty ship sprang a leak and foundered 60 nautical miles (110 km) off Luzon Island, Philippines (19°04′N 120°37′E / 19.067°N 120.617°E / 19.067; 120.617). All 29 crew were rescued. She was on a voyage from Madras, India to Kobe, Japan.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1962"
+  ]
  },
  {
   name: "Captayannis",
-  date: "1962",
+  date: "1962-02-28",
   lat: 51.667,
   lon: 3.417,
   cls: "cargo",
@@ -32614,11 +33315,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship ran aground in the North Sea off Goeree-Overflakkee, South Holland, Netherlands (51°40′N 3°25′E / 51.667°N 3.417°E / 51.667; 3.417). She was refloated but deemed uneconomic to repair and was scrapped in April 1962.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1962"
+  ]
  },
  {
   name: "Gem",
-  date: "1962",
+  date: "1962-03-08",
   lat: 33.55,
   lon: -75.3,
   cls: "cargo",
@@ -32626,11 +33329,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The tanker broke in two in the Atlantic Ocean (33°33′N 75°18′W / 33.550°N 75.300°W / 33.550; -75.300). She was taken in tow for Jacksonville, Florida, United States. She was declared a constructive total loss and scrapped.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1962"
+  ]
  },
  {
   name: "Marconia",
-  date: "1962",
+  date: "1962-03-25",
   lat: 55.417,
   lon: -160.5,
   cls: "cargo",
@@ -32638,11 +33343,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 115-gross register ton, 74.5-foot (22.7 m) fishing vessel struck a reef and sank in Unga Strait (55°25′N 160°30′W / 55.417°N 160.500°W / 55.417; -160.500 (Unga Strait)) off the south coast of the Alaska Peninsula.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1962"
+  ]
  },
  {
   name: "Portador",
-  date: "1962",
+  date: "1962-04-13",
   lat: 51.25,
   lon: -15.567,
   cls: "cargo",
@@ -32650,11 +33357,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship caught fire in the Atlantic Ocean 250 nautical miles (460 km) off the coast of Ireland (51°15′N 15°34′W / 51.250°N 15.567°W / 51.250; -15.567) and was abandoned by her crew. She was on a voyage from Manchester, Lancashire, United Kingdom to Comeau Bay. Presumed to have subsequently...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1962"
+  ]
  },
  {
   name: "Cena",
-  date: "1962",
+  date: "1962-04-21",
   lat: 57.125,
   lon: -133.9778,
   cls: "cargo",
@@ -32662,11 +33371,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 10-gross register ton motor vessel sank near Turnabout Island (57°07′30″N 133°58′40″W / 57.12500°N 133.97778°W / 57.12500; -133.97778 (Turnabout Island)) in Frederick Sound in the Alexander Archipelago in Southeast Alaska.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1962"
+  ]
  },
  {
   name: "Hai Chang",
-  date: "1962",
+  date: "1962-06-14",
   lat: 23.633,
   lon: 119.833,
   cls: "cargo",
@@ -32674,11 +33385,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The Liberty ship foundered off the Pescadores Islands (23°38′N 119°50′E / 23.633°N 119.833°E / 23.633; 119.833).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1962"
+  ]
  },
  {
   name: "Two Brothers",
-  date: "1962",
+  date: "1962-07-18",
   lat: 60.45,
   lon: -151.4,
   cls: "cargo",
@@ -32686,11 +33399,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 24-gross register ton, 49.9-foot (15.2 m) fishing vessel sank west of Karluk Reef (60°27′N 151°24′W / 60.450°N 151.400°W / 60.450; -151.400 (Karluk Reef)) in Prince William Sound off the coast of Alaska.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1962"
+  ]
  },
  {
   name: "Elias X",
-  date: "1962",
+  date: "1962-08-04",
   lat: 12.667,
   lon: 63.983,
   cls: "cargo",
@@ -32698,11 +33413,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The Liberty ship lost her rudder in the Arabian Sea (12°40′N 63°59′E / 12.667°N 63.983°E / 12.667; 63.983). She was on a voyage from Mormugao, India to an Italian port. She was towed in to Bombay, India on 22 August. She was declared a constructive total loss.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1962"
+  ]
  },
  {
   name: "Sara B",
-  date: "1962",
+  date: "1962-08-04",
   lat: 59.917,
   lon: -149.333,
   cls: "cargo",
@@ -32710,11 +33427,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 9-gross register ton, 34.3-foot (10.5 m) fishing vessel was destroyed by fire on the west side of Renard Island (59°55′N 149°20′W / 59.917°N 149.333°W / 59.917; -149.333 (Renard Island)) approximately 15 nautical miles (28 km; 17 mi) from Seward, Alaska.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1962"
+  ]
  },
  {
   name: "Summit",
-  date: "1962",
+  date: "1962-08-04",
   lat: 56.833,
   lon: -154.167,
   cls: "cargo",
@@ -32722,11 +33441,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 9-gross register ton, 28.3-foot (8.6 m) fishing vessel sank in Alitak Bay (56°50′N 154°10′W / 56.833°N 154.167°W / 56.833; -154.167 (Alitak Bay)) on the coast of Kodiak Island.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1962"
+  ]
  },
  {
   name: "Aleutian II",
-  date: "1962",
+  date: "1962-08-08",
   lat: 53.733,
   lon: -167,
   cls: "cargo",
@@ -32734,11 +33455,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 12-gross register ton, 29.6-foot (9.0 m) fishing vessel sank near Makushin Bay (53°44′N 167°00′W / 53.733°N 167.000°W / 53.733; -167.000 (Makushin Bay)) on the coast of Unalaska Island in the Aleutian Islands.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1962"
+  ]
  },
  {
   name: "Amy D",
-  date: "1962",
+  date: "1962-08-22",
   lat: 60.2949,
   lon: -147.8178,
   cls: "cargo",
@@ -32746,11 +33469,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 23-gross register ton, 41-foot (12.5 m) fishing vessel sank in \"Mallard Bay\" on the coast of Alaska. The wreck report does not specify whether the sinking occurred in Mallard Bay (60°17′42″N 147°49′04″W / 60.2949°N 147.8178°W / 60.2949; -147.8178 (Mallard Bay)) on the coast of Knight Island...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1962"
+  ]
  },
  {
   name: "Eudora",
-  date: "1962",
+  date: "1962-08-26",
   lat: 55.3792,
   lon: -160.15,
   cls: "cargo",
@@ -32758,7 +33483,9 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 143-gross register ton, 100.6-foot (30.7 m) pleasure craft was wrecked at Cape Devine (55°22′45″N 160°09′00″W / 55.37917°N 160.15000°W / 55.37917; -160.15000 (Cape Devine)) on Korovin Island in Alaska's Shumagin Islands off the south coast of the Alaska Peninsula.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1962"
+  ]
  },
  {
   name: "D & M II",
@@ -32774,7 +33501,7 @@ const INCIDENTS = [
  },
  {
   name: "Rudakof",
-  date: "1962",
+  date: "1962-09-04",
   lat: 60.0944,
   lon: -142.8083,
   cls: "cargo",
@@ -32782,11 +33509,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "A storm destroyed the 171-gross register ton, 82.2-foot (25.1 m) motor vessel at the mouth of the Kaliakh River (60°05′40″N 142°48′30″W / 60.09444°N 142.80833°W / 60.09444; -142.80833 (Kaliakh River)) on the south-central coast of Alaska.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1962"
+  ]
  },
  {
   name: "Dixie",
-  date: "1962",
+  date: "1962-09-07",
   lat: 55.4,
   lon: -132.1,
   cls: "cargo",
@@ -32794,11 +33523,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 8-gross register ton, 30.8-foot (9.4 m) fishing vessel sank in Kasaan Bay (55°24′N 132°06′W / 55.400°N 132.100°W / 55.400; -132.100 (Kasaan Bay)) in Southeast Alaska.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1962"
+  ]
  },
  {
   name: "Sisu",
-  date: "1962",
+  date: "1962-09-14",
   lat: 58.1917,
   lon: -135.0833,
   cls: "cargo",
@@ -32806,11 +33537,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 11-gross register ton, 32.4-foot (9.9 m) fishing vessel sank in Swanson Harbor (58°11′30″N 135°05′00″W / 58.19167°N 135.08333°W / 58.19167; -135.08333 (Swanson Harbor)) in Southeast Alaska.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1962"
+  ]
  },
  {
   name: "Georges",
-  date: "1962",
+  date: "1962-09-20",
   lat: 69.867,
   lon: 61.167,
   cls: "cargo",
@@ -32818,11 +33551,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The Liberty ship was wrecked on the north coast of the Soviet Union (69°52′N 61°10′E / 69.867°N 61.167°E / 69.867; 61.167). She was on a voyage from Igarka, Soviet Union to London, United Kingdom.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1962"
+  ]
  },
  {
   name: "Mattie J",
-  date: "1962",
+  date: "1962-10-01",
   lat: 60.183,
   lon: -144.2,
   cls: "cargo",
@@ -32830,11 +33565,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 14-gross register ton, 32.6-foot (9.9 m) fishing vessel sank at Chilkat (60°11′N 144°12′W / 60.183°N 144.200°W / 60.183; -144.200 (Chilkat)), Alaska.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1962"
+  ]
  },
  {
   name: "Captain George",
-  date: "1962",
+  date: "1962-11-18",
   lat: 36.817,
   lon: -61.4,
   cls: "cargo",
@@ -32842,11 +33579,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The Liberty ship exploded and sank 300 nautical miles (560 km) north of Bermuda (36°49′N 61°24′W / 36.817°N 61.400°W / 36.817; -61.400) with the loss of all 18 crew.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1962"
+  ]
  },
  {
   name: "Ike",
-  date: "1962",
+  date: "1962-11-28",
   lat: 14.667,
   lon: 42.817,
   cls: "cargo",
@@ -32854,11 +33593,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The Liberty ship ran aground on a reef in the Red Sea (14°40′N 42°49′E / 14.667°N 42.817°E / 14.667; 42.817). Beached and abandoned, she was declared a constructive total loss.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1962"
+  ]
  },
  {
   name: "Tuscany",
-  date: "1962",
+  date: "1962-12-02",
   lat: 8.667,
   lon: 111.667,
   cls: "cargo",
@@ -32866,11 +33607,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The Liberty ship ran aground on the Ladd Reef (8°40′N 111°40′E / 8.667°N 111.667°E / 8.667; 111.667), a total loss.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1962"
+  ]
  },
  {
   name: "Aristoteles",
-  date: "1962",
+  date: "1962-12-16",
   lat: 36.8,
   lon: -14.667,
   cls: "cargo",
@@ -32878,11 +33621,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship, which had sprung a leak the day before and had been abandoned by her crew, sank 320 nautical miles (600 km) north east of Funchal, Madeira (36°48′N 14°40′W / 36.800°N 14.667°W / 36.800; -14.667). She was on a voyage from Detroit, Illinois, United States to Calcutta, India.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1962"
+  ]
  },
  {
   name: "Gwendoline Steers (or Gwendolyn Steers)",
-  date: "1962",
+  date: "1962-12-30",
   lat: 40.9547,
   lon: -73.4293,
   cls: "cargo",
@@ -32890,11 +33635,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "During a voyage from New York City to Northport, Long Island, New York, the 90-foot (27.4 m) or 96-foot (29.3 m) (sources disagree), 164-gross register ton tug sank in 40 to 55 feet (12 to 17 m) (sources disagree) of water in Long Island Sound at 40°57.282′N 073°25.758′W / 40.954700°N 73.429300°W...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/Gwendoline_Steers"
+  ]
  },
  {
   name: "Master Elias",
-  date: "1963",
+  date: "1963-03-11",
   lat: 12.817,
   lon: 123.283,
   cls: "cargo",
@@ -32902,7 +33649,9 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The Liberty ship ran aground on Buritas Island, Philippines (12°49′N 123°17′E / 12.817°N 123.283°E / 12.817; 123.283) whilst on a voyage from a Japanese port to Manila, Philippines. She was refloated on 15 March and towed in to Manila in a damaged condition. Consequently scrapped in 1965.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1963"
+  ]
  },
  {
   name: "Arctic Bear",
