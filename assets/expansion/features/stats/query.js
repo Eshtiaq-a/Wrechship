@@ -2,21 +2,27 @@
  * T6 Statistics Observatory — pure view-model helpers.
  *
  * Reads the expansion index and optional stats-summary. Never imputes Unknown
- * as zero. Does not parse `location.search`. Chart/UI code consumes the
- * returned sections; this module has no DOM or network I/O.
+ * as zero. Text casualty figures stay verbatim and are never used as numbers.
+ * Does not parse `location.search`. Chart/UI code consumes the returned
+ * sections; this module has no DOM or network I/O.
  *
  * @module assets/expansion/features/stats/query
  */
 
+import { deathsKind as sharedDeathsKind } from '../../data.js';
+import { parseDeathsRange } from '../../format.js';
+
 /** Catalogue census used until the catalogue grows. */
 export const CATALOGUE_N = 20938;
 
-/** Shared Explorer URL keys from OWNERSHIP.md. Unknown uses `unknown`. Range casualties use `deaths=range`. */
+/** Shared Explorer URL keys from OWNERSHIP.md. */
 export const DISCOVER_PATH = '/discover/';
+
+export const STATS_SUMMARY_URL = '/data/expansion/stats-summary.json';
 
 /** Known-year period buckets from DATA-AUDIT.md. Period is derived, not a conflict. */
 export const PERIODS = Object.freeze([
-  { id: 'pre-1800', label: 'pre-1800', yearFrom: null, yearTo: 1799 },
+  { id: 'pre-1800', label: 'Before 1800', yearFrom: null, yearTo: 1799 },
   { id: '1800-1869', label: '1800–1869', yearFrom: 1800, yearTo: 1869 },
   { id: '1870-1913', label: '1870–1913', yearFrom: 1870, yearTo: 1913 },
   { id: '1914-1918', label: '1914–1918', yearFrom: 1914, yearTo: 1918 },
@@ -31,10 +37,12 @@ const INTERNATIONAL_WATERS = new Set([
   'international waters',
   'international-waters',
   'international_waters',
+  'in-international-waters',
 ]);
-const RANGE_RE = /(\d[\d,]*)\s*(?:[-–—]|to)\s*(\d[\d,]*)/i;
 const GRID_DEGREES = 10;
 const DEFAULT_TOP_N = 10;
+const YEAR_FROM_KNOWN = 1200;
+const YEAR_TO_KNOWN = 2149;
 
 /**
  * @typedef {object} IndexRow
@@ -46,6 +54,7 @@ const DEFAULT_TOP_N = 10;
  * @property {number} [lon]
  * @property {string} [cls]
  * @property {number|null} [deaths]
+ * @property {string|null} [deathsKind]
  * @property {string|null} [deathsText]
  * @property {string|null} [seaId]
  * @property {string} [precision]
@@ -126,21 +135,33 @@ export function normalizeIndex(index) {
 }
 
 /**
- * Classify a casualty field. `deaths: null` is Unknown unless `deathsText`
- * is a numeric range. Recorded `0` stays a known integer.
+ * Classify a casualty field. Kinds: integer | range | text | unknown.
+ * Recorded `0` stays a known integer. Text figures are never numbers.
  *
  * @param {IndexRow} row
- * @returns {{ kind: 'integer'|'range'|'unknown', value: number|null, text: string|null }}
+ * @returns {{ kind: 'integer'|'range'|'text'|'unknown', value: number|null, text: string|null }}
  */
 export function classifyDeaths(row) {
-  if (row && typeof row.deaths === 'number' && Number.isFinite(row.deaths)) {
+  const kind = row && typeof row.deathsKind === 'string' && row.deathsKind
+    ? row.deathsKind
+    : sharedDeathsKind(row);
+  if (kind === 'integer' && row && typeof row.deaths === 'number' && Number.isFinite(row.deaths)) {
     return { kind: 'integer', value: row.deaths, text: row.deathsText ?? String(row.deaths) };
   }
-  const text = row && row.deathsText != null ? String(row.deathsText).trim() : '';
-  if (text && RANGE_RE.test(text) && !/^unknown$/i.test(text)) {
-    return { kind: 'range', value: null, text };
+  if (kind === 'integer' && row && typeof row.deaths === 'number') {
+    return { kind: 'integer', value: row.deaths, text: String(row.deaths) };
   }
-  return { kind: 'unknown', value: null, text: text || null };
+  const text = row && row.deathsText != null ? String(row.deathsText).trim() : '';
+  if (kind === 'range' || (kind !== 'text' && kind !== 'unknown' && parseDeathsRange(text))) {
+    return { kind: 'range', value: null, text: text || null };
+  }
+  if (kind === 'text') {
+    return { kind: 'text', value: null, text: text || null };
+  }
+  if (kind === 'integer' && row && Number.isFinite(Number(row.deaths))) {
+    return { kind: 'integer', value: Number(row.deaths), text: String(row.deaths) };
+  }
+  return { kind: 'unknown', value: null, text: text && !/^unknown$/i.test(text) ? text : null };
 }
 
 /**
@@ -172,14 +193,16 @@ export function periodIdFromYear(year) {
 export function regionIdFromCoords(lat, lon) {
   if (!Number.isFinite(lat) || !Number.isFinite(lon)) return 'unknown';
   if (lat >= 66.5) return 'arctic';
-  if (lat <= -60) return 'southern';
-  if (lon >= -80 && lon <= 40 && lat >= -60 && lat < 66.5) {
-    if (lat >= 30 && lat <= 46 && lon >= -6 && lon <= 36) return 'mediterranean';
-    return lat >= 0 ? 'north-atlantic' : 'south-atlantic';
+  if (lat <= -60) return 'antarctic';
+  if (lon >= -25 && lon <= 45 && lat >= 34 && lat < 66.5) return 'europe';
+  if (lon >= -20 && lon <= 52 && lat >= -36 && lat < 34) return 'africa';
+  if (lon >= -170 && lon <= -50 && lat >= 13 && lat < 66.5) return 'north-america';
+  if (lon >= -82 && lon <= -34 && lat >= -56 && lat < 13) return 'south-america';
+  if (lon > 45 && lon <= 150 && lat >= -11 && lat < 66.5) return 'asia';
+  if (((lon >= 110 && lon <= 180) || (lon >= -180 && lon <= -140)) && lat >= -50 && lat < 13) {
+    return 'oceania';
   }
-  if (lon >= 40 && lon <= 120 && lat >= -60 && lat < 30) return 'indian';
-  if (lon > 120 || lon < -80) return lat >= 0 ? 'north-pacific' : 'south-pacific';
-  return lat >= 0 ? 'north-pacific' : 'south-pacific';
+  return 'unknown';
 }
 
 /**
@@ -210,12 +233,14 @@ export function summarizeIndex(index) {
   let deathsKnown = 0;
   let deathsZero = 0;
   let deathsRanges = 0;
+  let deathsText = 0;
   let deathsUnknown = 0;
   let deathsSum = 0;
   let namedSea = 0;
   let internationalWaters = 0;
   let seaUnknown = 0;
   const rangeRecords = [];
+  const textRecords = [];
   const knownDeathRows = [];
 
   for (const row of rows) {
@@ -261,6 +286,14 @@ export function summarizeIndex(index) {
         deathsText: deaths.text,
         linkTo: discoverUrl({ deaths: 'range' }),
       });
+    } else if (deaths.kind === 'text') {
+      deathsText += 1;
+      textRecords.push({
+        slug: row.slug,
+        name: row.name || row.slug,
+        deathsText: deaths.text,
+        linkTo: discoverUrl({ deaths: 'text' }),
+      });
     } else {
       deathsUnknown += 1;
     }
@@ -272,6 +305,7 @@ export function summarizeIndex(index) {
     n: rows.length,
     year: { known: yearKnown, unknown: yearUnknown },
     periods: mapToSeries(periods, periodLabel),
+    period: Object.fromEntries(periods),
     cls: mapToSeries(classes),
     sea: {
       named: namedSea,
@@ -283,12 +317,18 @@ export function summarizeIndex(index) {
     region: { derived: true, values: mapToSeries(regions) },
     ocean: { derived: true, values: mapToSeries(oceans) },
     deaths: {
+      integer: deathsKnown,
       knownIntegers: deathsKnown,
+      recordedZero: deathsZero,
       recordedZeros: deathsZero,
+      range: deathsRanges,
       ranges: deathsRanges,
+      text: deathsText,
       unknown: deathsUnknown,
+      integerSum: deathsSum,
       sumKnownIntegers: deathsSum,
       rangeRecords,
+      textRecords,
     },
     largestKnownDeaths: knownDeathRows.slice(0, DEFAULT_TOP_N).map(eventFromRow),
     grid: { degrees: GRID_DEGREES, derived: true, values: mapToSeries(grid) },
@@ -305,7 +345,7 @@ export function summarizeIndex(index) {
  * @param {object|null|undefined} summary stats-summary.json object
  * @param {unknown} index expansion index.json
  * @param {{ topN?: number }} [options]
- * @returns {{ n: number, source: string, sections: StatsSection[], charts: Record<string, ChartPoint[]> }}
+ * @returns {{ n: number, source: string, sections: StatsSection[], charts: Record<string, ChartPoint[]>, tiles: object }}
  */
 export function statsViewModel(summary, index, options = {}) {
   const topN = Number.isFinite(options.topN) ? options.topN : DEFAULT_TOP_N;
@@ -316,6 +356,7 @@ export function statsViewModel(summary, index, options = {}) {
   const n = census.n;
   const sections = [
     totalSection(census),
+    knownYearSection(census),
     periodSection(census),
     classSection(census),
     seaSection(census),
@@ -346,6 +387,9 @@ export function statsViewModel(summary, index, options = {}) {
   return {
     n,
     source: census.source,
+    generated: census.generated || null,
+    catalogueSha256: census.catalogueSha256 || null,
+    tiles: headlineTiles(census),
     sections,
     charts,
   };
@@ -391,7 +435,12 @@ export function exportStatsCsv(viewModel) {
 
 function mergeCensus(summary, fromIndex, normalized) {
   if (fromIndex) {
-    return { ...fromIndex, source: summary ? 'index+summary' : 'index' };
+    return {
+      ...fromIndex,
+      generated: summary && summary.generated ? summary.generated : null,
+      catalogueSha256: summary && summary.catalogueSha256 ? summary.catalogueSha256 : null,
+      source: summary ? 'index+summary' : 'index',
+    };
   }
   if (summary && typeof summary === 'object') {
     return { ...normalizeSummary(summary), source: normalized.rows.length ? 'summary+partial-index' : 'summary' };
@@ -406,21 +455,41 @@ function normalizeSummary(summary) {
   const n = Number(summary.n) || 0;
   const year = summary.year || {};
   const deaths = summary.deaths || {};
-  const sea = summary.sea || {};
+  const seaSeries = asSeries(summary.sea?.values || summary.sea?.top || summary.sea);
+  const seaNamed = summary.sea && Number.isFinite(Number(summary.sea.named))
+    ? num(summary.sea.named)
+    : seaSeries.filter((item) => item.id !== 'unknown' && !isInternationalWaters(item.id))
+      .reduce((sum, item) => sum + item.value, 0);
+  const seaIntl = summary.sea && Number.isFinite(Number(summary.sea.internationalWaters ?? summary.sea.international_waters))
+    ? num(summary.sea.internationalWaters ?? summary.sea.international_waters)
+    : seaSeries.filter((item) => isInternationalWaters(item.id)).reduce((sum, item) => sum + item.value, 0);
+  const seaUnknown = summary.sea && Number.isFinite(Number(summary.sea.unknown)) && summary.sea.values
+    ? num(summary.sea.unknown)
+    : countOf(seaSeries, 'unknown');
+  const integer = num(deaths.integer ?? deaths.knownIntegers ?? deaths.known);
+  const range = num(deaths.range ?? deaths.ranges);
+  const text = num(deaths.text);
+  const unknown = num(deaths.unknown);
+  const integerSum = num(deaths.integerSum ?? deaths.sumKnownIntegers ?? deaths.sum);
+  const recordedZero = num(deaths.recordedZero ?? deaths.recordedZeros ?? deaths.zeros);
   return {
     n,
+    generated: summary.generated || null,
+    catalogueSha256: summary.catalogueSha256 || null,
     year: {
       known: num(year.known),
       unknown: num(year.unknown),
+      min: year.min ?? null,
+      max: year.max ?? null,
     },
-    periods: asSeries(summary.periods),
+    periods: asSeries(summary.periods || summary.period),
     cls: asSeries(summary.cls || summary.classes),
     sea: {
-      named: num(sea.named),
-      internationalWaters: num(sea.internationalWaters ?? sea.international_waters),
-      unknown: num(sea.unknown),
-      unique: num(sea.unique),
-      values: asSeries(sea.values || sea.top),
+      named: seaNamed,
+      internationalWaters: seaIntl,
+      unknown: seaUnknown,
+      unique: num(summary.sea?.unique) || seaSeries.length,
+      values: seaSeries,
     },
     region: {
       derived: true,
@@ -431,17 +500,28 @@ function normalizeSummary(summary) {
       values: asSeries(summary.ocean?.values || summary.oceans || summary.ocean),
     },
     deaths: {
-      knownIntegers: num(deaths.knownIntegers ?? deaths.known),
-      recordedZeros: num(deaths.recordedZeros ?? deaths.zeros),
-      ranges: num(deaths.ranges),
-      unknown: num(deaths.unknown),
-      sumKnownIntegers: num(deaths.sumKnownIntegers ?? deaths.sum),
+      integer,
+      knownIntegers: integer,
+      recordedZero,
+      recordedZeros: recordedZero,
+      range,
+      ranges: range,
+      text,
+      unknown,
+      integerSum,
+      sumKnownIntegers: integerSum,
       rangeRecords: Array.isArray(deaths.rangeRecords)
-      ? deaths.rangeRecords.map((record) => ({
-        ...record,
-        linkTo: record.linkTo || discoverUrl({ deaths: 'range' }),
-      }))
-      : [],
+        ? deaths.rangeRecords.map((record) => ({
+          ...record,
+          linkTo: record.linkTo || discoverUrl({ deaths: 'range' }),
+        }))
+        : [],
+      textRecords: Array.isArray(deaths.textRecords)
+        ? deaths.textRecords.map((record) => ({
+          ...record,
+          linkTo: record.linkTo || discoverUrl({ deaths: 'text' }),
+        }))
+        : [],
     },
     largestKnownDeaths: Array.isArray(summary.largestKnownDeaths) ? summary.largestKnownDeaths : [],
     grid: {
@@ -462,15 +542,52 @@ function emptyCensus() {
     region: { derived: true, values: [] },
     ocean: { derived: true, values: [] },
     deaths: {
+      integer: 0,
       knownIntegers: 0,
+      recordedZero: 0,
       recordedZeros: 0,
+      range: 0,
       ranges: 0,
+      text: 0,
       unknown: 0,
+      integerSum: 0,
       sumKnownIntegers: 0,
       rangeRecords: [],
+      textRecords: [],
     },
     largestKnownDeaths: [],
     grid: { degrees: GRID_DEGREES, derived: true, values: [] },
+  };
+}
+
+function headlineTiles(census) {
+  const share = census.n ? (census.year.known / census.n) * 100 : 0;
+  return {
+    records: {
+      id: 'records',
+      label: 'Catalogue records',
+      value: census.n,
+      linkTo: discoverUrl(),
+    },
+    knownYearShare: {
+      id: 'known-year-share',
+      label: 'Known-year share',
+      value: share,
+      known: census.year.known,
+      unknown: census.year.unknown,
+      linkTo: discoverUrl({ yearFrom: YEAR_FROM_KNOWN, yearTo: YEAR_TO_KNOWN }),
+    },
+    casualties: {
+      id: 'casualties',
+      label: 'Recorded casualties',
+      value: census.deaths.integerSum ?? census.deaths.sumKnownIntegers,
+      integers: census.deaths.integer ?? census.deaths.knownIntegers,
+      ranges: census.deaths.range ?? census.deaths.ranges,
+      text: census.deaths.text || 0,
+      unknown: census.deaths.unknown,
+      recordedZero: census.deaths.recordedZero ?? census.deaths.recordedZeros,
+      linkTo: discoverUrl({ deathsMin: 0 }),
+    },
   };
 }
 
@@ -489,10 +606,42 @@ function totalSection(census) {
   });
 }
 
+function knownYearSection(census) {
+  const share = census.n ? (census.year.known / census.n) * 100 : 0;
+  return section({
+    id: 'known-year-share',
+    title: 'Known-year share',
+    value: share,
+    values: [
+      {
+        id: 'known',
+        label: 'Known year',
+        value: census.year.known,
+        linkTo: discoverUrl({ yearFrom: YEAR_FROM_KNOWN, yearTo: YEAR_TO_KNOWN }),
+      },
+      {
+        id: 'unknown',
+        label: 'Unknown year',
+        value: census.year.unknown,
+        linkTo: discoverUrl({ period: 'unknown' }),
+      },
+    ],
+    knownCount: census.year.known,
+    unknownCount: census.year.unknown,
+    methodology: `Share of records with a parseable year: ${census.year.known} of ${census.n} (${share.toFixed(2)}%). ${census.year.unknown} records have no parseable year and stay Unknown. Years are never guessed.`,
+    derived: false,
+    linkTo: discoverUrl({ yearFrom: YEAR_FROM_KNOWN, yearTo: YEAR_TO_KNOWN }),
+    series: [
+      { label: 'Known year', value: census.year.known },
+      { label: 'Unknown year', value: census.year.unknown },
+    ],
+  });
+}
+
 function periodSection(census) {
   const values = withUnknownBucket(census.periods, census.year.unknown, 'unknown', 'Unknown');
-  const known = census.year.known;
-  const unknown = census.year.unknown;
+  const unknown = countOf(values, 'unknown');
+  const known = Math.max(0, census.n - unknown);
   return section({
     id: 'by-period',
     title: 'Records by period',
@@ -503,7 +652,7 @@ function periodSection(census) {
     })),
     knownCount: known,
     unknownCount: unknown,
-    methodology: 'Period is derived from a parseable year using the audit buckets (pre-1800 through 2000–2026). Records with no parseable year stay in the Unknown bucket and are not assigned a period.',
+    methodology: 'Period is derived from a parseable year using the audit buckets (Before 1800 through 2000–2026). Records with no parseable year, and parseable years outside that table, stay in the Unknown bucket and are not assigned a period.',
     derived: true,
     linkTo: discoverUrl(),
     series: values.map((item) => ({ label: item.label, value: item.value })),
@@ -537,13 +686,17 @@ function seaSection(census) {
   const named = census.sea.named;
   const intl = census.sea.internationalWaters;
   const unknown = census.sea.unknown;
+  const intlIds = (census.sea.values || [])
+    .filter((item) => isInternationalWaters(item.id))
+    .map((item) => item.id);
+  const intlSea = intlIds.length ? intlIds.join(',') : 'international-waters';
   const values = [
     { id: 'named', label: 'Named sea', value: named, linkTo: discoverUrl() },
     {
       id: 'international-waters',
       label: 'international waters',
       value: intl,
-      linkTo: discoverUrl({ sea: 'international waters' }),
+      linkTo: discoverUrl({ sea: intlSea }),
     },
   ];
   if (unknown) {
@@ -568,7 +721,7 @@ function regionSection(census) {
   const unknown = countOf(values, 'unknown');
   return section({
     id: 'by-region',
-    title: 'Records by region (derived)',
+    title: 'Records by region (Derived)',
     value: census.n - unknown,
     values: values.map((item) => ({
       ...item,
@@ -589,7 +742,7 @@ function oceanSection(census) {
   const known = Math.max(0, census.n - unknown);
   return section({
     id: 'by-ocean',
-    title: 'Records by ocean (derived)',
+    title: 'Records by ocean (Derived)',
     value: known,
     values: (values.length ? values : [{ id: 'unknown', label: 'Unknown', value: census.n }]).map((item) => ({
       ...item,
@@ -609,30 +762,41 @@ function oceanSection(census) {
 
 function casualtiesSection(census) {
   const d = census.deaths;
+  const integer = d.integer ?? d.knownIntegers;
+  const range = d.range ?? d.ranges;
+  const text = d.text || 0;
+  const integerSum = d.integerSum ?? d.sumKnownIntegers;
+  const recordedZero = d.recordedZero ?? d.recordedZeros;
   const values = [
     {
       id: 'known-integers',
       label: 'Known integer deaths',
-      value: d.knownIntegers,
+      value: integer,
       linkTo: discoverUrl({ deathsMin: 0 }),
     },
     {
       id: 'sum-known',
       label: 'Sum of known integer deaths',
-      value: d.sumKnownIntegers,
+      value: integerSum,
       linkTo: discoverUrl({ deathsMin: 0, sort: 'deaths' }),
     },
     {
       id: 'recorded-zeros',
       label: 'Recorded zero deaths',
-      value: d.recordedZeros,
+      value: recordedZero,
       linkTo: discoverUrl({ deathsMin: 0, deathsMax: 0 }),
     },
     {
       id: 'ranges',
-      label: 'Range-only casualty records',
-      value: d.ranges,
+      label: 'Range casualty records',
+      value: range,
       linkTo: discoverUrl({ deaths: 'range' }),
+    },
+    {
+      id: 'text',
+      label: 'Text casualty figures',
+      value: text,
+      linkTo: discoverUrl({ deaths: 'text' }),
     },
     {
       id: 'unknown',
@@ -644,19 +808,21 @@ function casualtiesSection(census) {
   return section({
     id: 'casualties',
     title: 'Recorded casualties',
-    value: d.sumKnownIntegers,
+    value: integerSum,
     values,
-    knownCount: d.knownIntegers + d.ranges,
+    knownCount: integer + range + text,
     unknownCount: d.unknown,
-    methodology: `Casualties use the deaths field. The sum ${d.sumKnownIntegers} adds only known integers across ${d.knownIntegers} records, including ${d.recordedZeros} recorded zeros. ${d.ranges} range values are known recorded data, listed separately, linked with deaths=range, and not converted to integers. ${d.unknown} Unknown deaths are excluded from the sum and are never treated as zero.`,
+    methodology: `Casualties use the deaths field. The sum ${integerSum} adds only known integers across ${integer} records, including ${recordedZero} recorded zeros. ${range} range values are known recorded data, listed separately, linked with deaths=range, and not converted to integers. ${text} text figures are recorded verbatim, linked with deaths=text, and never used as numbers. ${d.unknown} Unknown deaths are excluded from the sum and are never treated as zero.`,
     derived: false,
     linkTo: discoverUrl({ deathsMin: 0 }),
     series: [
-      { label: 'Known integer records', value: d.knownIntegers },
-      { label: 'Range records', value: d.ranges },
+      { label: 'Known integer records', value: integer },
+      { label: 'Range records', value: range },
+      { label: 'Text figures', value: text },
       { label: 'Unknown deaths', value: d.unknown },
     ],
     rangeRecords: d.rangeRecords,
+    textRecords: d.textRecords,
   });
 }
 
@@ -673,15 +839,18 @@ function largestSection(census, rows, topN) {
     value: event.deaths,
     slug: event.slug,
     linkTo: event.slug ? `/wreck/${event.slug}/` : discoverUrl({ deathsMin: 1, sort: 'deaths' }),
+    discoverTo: discoverUrl({ deathsMin: 1, sort: 'deaths' }),
   }));
   return section({
     id: 'largest-casualties',
     title: 'Largest recorded casualty events',
     value: values.length,
     values,
-    knownCount: census.deaths.knownIntegers + census.deaths.ranges,
+    knownCount: (census.deaths.integer ?? census.deaths.knownIntegers)
+      + (census.deaths.range ?? census.deaths.ranges)
+      + (census.deaths.text || 0),
     unknownCount: census.deaths.unknown,
-    methodology: `Top ${topN} events ranked by known integer deaths only. Range-only records are known data and are excluded from this ranking, not treated as Unknown. Unknown deaths are excluded and are not imputed. Recorded zeros may appear only if fewer than ${topN} positive values exist.`,
+    methodology: `Top ${topN} events ranked by known integer deaths only. Range and text records are known data and are excluded from this ranking, not treated as Unknown. Unknown deaths are excluded and are not imputed. Recorded zeros may appear only if fewer than ${topN} positive values exist.`,
     derived: false,
     linkTo: discoverUrl({ deathsMin: 1, sort: 'deaths' }),
     series: values.map((item) => ({ label: item.label, value: item.value })),
@@ -698,7 +867,7 @@ function geographicSection(census, rows) {
   const known = values.reduce((sum, item) => sum + item.value, 0) - unknown;
   return section({
     id: 'geographic-concentration',
-    title: 'Geographic concentration',
+    title: 'Geographic concentration (Derived)',
     value: values.filter((item) => item.id !== 'unknown').length,
     values: values.map((item) => ({
       ...item,
@@ -709,7 +878,10 @@ function geographicSection(census, rows) {
     methodology: `Counts records in ${census.grid.degrees || GRID_DEGREES}-degree latitude/longitude cells from catalogue coordinates. This is a derived concentration grid, not a country or cause map. Cells are labelled by their south-west corner.`,
     derived: true,
     linkTo: discoverUrl(),
-    series: values.slice(0, 20).map((item) => ({ label: item.label, value: item.value })),
+    series: values.filter((item) => item.id !== 'unknown').slice(0, 20).map((item) => ({
+      label: item.label,
+      value: item.value,
+    })),
   });
 }
 
@@ -796,11 +968,15 @@ function asSeries(input) {
     });
   }
   if (typeof input === 'object') {
-    return Object.entries(input).map(([id, value]) => ({
-      id,
-      label: periodLabel(id),
-      value: num(value && typeof value === 'object' ? value.value ?? value.count : value),
-    }));
+    return Object.entries(input)
+      .filter(([id]) => id !== 'derived' && id !== 'values' && id !== 'named'
+        && id !== 'internationalWaters' && id !== 'international_waters'
+        && id !== 'unique' && id !== 'top')
+      .map(([id, value]) => ({
+        id,
+        label: periodLabel(id),
+        value: num(value && typeof value === 'object' ? value.value ?? value.count : value),
+      }));
   }
   return [];
 }
