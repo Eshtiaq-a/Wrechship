@@ -25,7 +25,7 @@ Optional `data/geo/` Natural Earth 110m only after Integration accepts the licen
 
 ## UI
 
-Hub pages use `pages.css` tokens (`--bg #0a0b10`, `--accent #4fa8ff`, `--ferry #2dd4bf`). Add `assets/expansion/expansion.css` and optional `ui-kit.js`. Do not restyle the homepage taste-skill system.
+Hub pages keep `pages.css` tokens (`--bg #0a0b10`, `--accent #4fa8ff`, `--ferry #2dd4bf`). Expansion pages follow the homepage taste-skill theme (`#0a0d14`, `#5ab9fc`, Funnel) via homepage CSS plus `assets/expansion/expansion.css` and optional `ui-kit.js`. Do not restyle the homepage itself.
 
 ## Build / SEO
 
