@@ -1,5 +1,5 @@
 {
-  "next_offset": 2400,
+  "next_offset": 2800,
   "batch_size": 400,
   "milestone_every": 2000,
   "last_milestone_audited": 2000,
