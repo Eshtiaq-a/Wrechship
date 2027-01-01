@@ -1,0 +1,726 @@
+{
+  "schema": "t3-research-v1",
+  "slug": "titanic",
+  "role": "historian",
+  "accessed": "2027-01-02",
+  "catalogue": {
+    "slug": "titanic",
+    "shard_index": {
+      "chunk": 0,
+      "row": 0
+    },
+    "name": "RMS Titanic",
+    "date": "1912-04-15",
+    "lat": 41.7255,
+    "lon": -49.9469,
+    "cls": "ferry",
+    "deaths": 1500,
+    "sea": "North Atlantic, off Newfoundland",
+    "precision": "exact",
+    "desc": "The famous 'unsinkable' luxury liner struck an iceberg on her maiden voyage and sank in the early hours. With inadequate lifeboats, over 1,500 people perished in the freezing waters.",
+    "src": [
+      "https://en.wikipedia.org/wiki/Titanic",
+      "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_the_20th_century",
+      "https://www.wikidata.org/wiki/Q25173"
+    ],
+    "canonical_note": "DATA-AUDIT.md names Titanic 1500 as the canonical story row. Duplicate catalogue rows exist: titanic-2 (date Unknown, deaths Unknown) and wreck-of-the-rms-titanic.",
+    "deaths_vs_sources": "Catalogue deaths 1500. British inquiry heading: 1,490 lives. British numbers-saved table implies 2,201 − 711 = 1,490 lost. US Senate summary: 1,517 lost of 2,223 aboard. Britannica: exact number unknown; about 1,500."
+  },
+  "catalogue_items": [
+    {
+      "id": "titanic-cat-slug",
+      "kind": "catalogue",
+      "claim": "Canonical shard-index slug for the catalogue story row.",
+      "value": "titanic",
+      "sources": [
+        {
+          "title": "RMS Titanic wreck page",
+          "publisher": "Wreckship",
+          "url": "https://www.wreckship.me/wreck/titanic/",
+          "accessed": "2027-01-02",
+          "quote": "RMS Titanic is a documented passenger/ferry shipwreck from 15 April 1912 located in North Atlantic, off Newfoundland at coordinates 41.7255°N, 49.9469°W (exact position accuracy) with 1,500 recorded casualties."
+        }
+      ]
+    },
+    {
+      "id": "titanic-cat-name",
+      "kind": "catalogue",
+      "claim": "Catalogue name of the canonical row.",
+      "value": "RMS Titanic",
+      "sources": [
+        {
+          "title": "RMS Titanic wreck page",
+          "publisher": "Wreckship",
+          "url": "https://www.wreckship.me/wreck/titanic/",
+          "accessed": "2027-01-02",
+          "quote": "RMS Titanic is a documented passenger/ferry shipwreck from 15 April 1912 located in North Atlantic, off Newfoundland at coordinates 41.7255°N, 49.9469°W (exact position accuracy) with 1,500 recorded casualties."
+        }
+      ]
+    },
+    {
+      "id": "titanic-cat-date",
+      "kind": "catalogue",
+      "claim": "Catalogue date.",
+      "value": "1912-04-15",
+      "sources": [
+        {
+          "title": "RMS Titanic wreck page",
+          "publisher": "Wreckship",
+          "url": "https://www.wreckship.me/wreck/titanic/",
+          "accessed": "2027-01-02",
+          "quote": "RMS Titanic is a documented passenger/ferry shipwreck from 15 April 1912 located in North Atlantic, off Newfoundland at coordinates 41.7255°N, 49.9469°W (exact position accuracy) with 1,500 recorded casualties."
+        }
+      ]
+    },
+    {
+      "id": "titanic-cat-deaths",
+      "kind": "catalogue",
+      "claim": "Catalogue deaths figure.",
+      "value": 1500,
+      "sources": [
+        {
+          "title": "RMS Titanic wreck page",
+          "publisher": "Wreckship",
+          "url": "https://www.wreckship.me/wreck/titanic/",
+          "accessed": "2027-01-02",
+          "quote": "RMS Titanic is a documented passenger/ferry shipwreck from 15 April 1912 located in North Atlantic, off Newfoundland at coordinates 41.7255°N, 49.9469°W (exact position accuracy) with 1,500 recorded casualties."
+        }
+      ]
+    },
+    {
+      "id": "titanic-cat-coords",
+      "kind": "catalogue",
+      "claim": "Catalogue coordinates and precision.",
+      "value": {
+        "lat": 41.7255,
+        "lon": -49.9469,
+        "precision": "exact"
+      },
+      "sources": [
+        {
+          "title": "RMS Titanic wreck page",
+          "publisher": "Wreckship",
+          "url": "https://www.wreckship.me/wreck/titanic/",
+          "accessed": "2027-01-02",
+          "quote": "RMS Titanic is a documented passenger/ferry shipwreck from 15 April 1912 located in North Atlantic, off Newfoundland at coordinates 41.7255°N, 49.9469°W (exact position accuracy) with 1,500 recorded casualties."
+        }
+      ]
+    }
+  ],
+  "sourced": [
+    {
+      "id": "titanic-builder",
+      "kind": "sourced",
+      "claim": "Builder of Titanic.",
+      "value": "Harland and Wolff, Belfast",
+      "sources": [
+        {
+          "title": "British Wreck Commissioner's Inquiry — Description of the Ship",
+          "publisher": "Titanic Inquiry Project (transcript of the 1912 Board of Trade report)",
+          "url": "https://www.titanicinquiry.org/BOTInq/BOTReport/botRepTitanic.php",
+          "accessed": "2027-01-02",
+          "quote": "The \"Titanic\" was a three-screw vessel of 46,328 tons gross and 21,831 net register tons, built by Messrs. Harland and Wolff for the White Star Line service between Southampton and New York"
+        },
+        {
+          "title": "United States Senate Inquiry Report — Titanic particulars",
+          "publisher": "Titanic Inquiry Project (transcript of Senate Report No. 806, 1912)",
+          "url": "https://www.titanicinquiry.org/USInq/USReport/AmInqRep03.php",
+          "accessed": "2027-01-02",
+          "quote": "The Titanic was built by Harland and Wolff, of Belfast, Ireland. No restriction as to limit of cost was placed upon the builders. She was launched May 31, 1911."
+        }
+      ]
+    },
+    {
+      "id": "titanic-launch",
+      "kind": "sourced",
+      "claim": "Launch date.",
+      "value": "1911-05-31",
+      "sources": [
+        {
+          "title": "United States Senate Inquiry Report — Titanic particulars",
+          "publisher": "Titanic Inquiry Project (transcript of Senate Report No. 806, 1912)",
+          "url": "https://www.titanicinquiry.org/USInq/USReport/AmInqRep03.php",
+          "accessed": "2027-01-02",
+          "quote": "The Titanic was built by Harland and Wolff, of Belfast, Ireland. No restriction as to limit of cost was placed upon the builders. She was launched May 31, 1911."
+        }
+      ]
+    },
+    {
+      "id": "titanic-tonnage",
+      "kind": "sourced",
+      "claim": "Gross register tonnage as stated by the British inquiry.",
+      "value": "46,328 tons gross",
+      "sources": [
+        {
+          "title": "British Wreck Commissioner's Inquiry — Description of the Ship",
+          "publisher": "Titanic Inquiry Project (transcript of the 1912 Board of Trade report)",
+          "url": "https://www.titanicinquiry.org/BOTInq/BOTReport/botRepTitanic.php",
+          "accessed": "2027-01-02",
+          "quote": "The \"Titanic\" was a three-screw vessel of 46,328 tons gross and 21,831 net register tons, built by Messrs. Harland and Wolff for the White Star Line service between Southampton and New York"
+        }
+      ]
+    },
+    {
+      "id": "titanic-length",
+      "kind": "sourced",
+      "claim": "Length figures differ between the British registered length and the US Senate length.",
+      "value": {
+        "british_registered_ft": 852.5,
+        "us_senate_ft": 882.6,
+        "britannica_approx_ft": 882.5
+      },
+      "sources": [
+        {
+          "title": "British Wreck Commissioner's Inquiry — Description of the Ship",
+          "publisher": "Titanic Inquiry Project (transcript of the 1912 Board of Trade report)",
+          "url": "https://www.titanicinquiry.org/BOTInq/BOTReport/botRepTitanic.php",
+          "accessed": "2027-01-02",
+          "quote": "Length............................................................... 852·5 ft."
+        },
+        {
+          "title": "United States Senate Inquiry Report — Titanic particulars",
+          "publisher": "Titanic Inquiry Project (transcript of Senate Report No. 806, 1912)",
+          "url": "https://www.titanicinquiry.org/USInq/USReport/AmInqRep03.php",
+          "accessed": "2027-01-02",
+          "quote": "She was a vessel of 46,328 tons register; her length was 882.6 feet, and her breadth was 92.6 feet."
+        },
+        {
+          "title": "Titanic",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/topic/Titanic",
+          "accessed": "2027-01-02",
+          "quote": "The Titanic was approximately 882.5 feet (269 meters) long and about 92.5 feet (28.2 meters) wide at its widest point."
+        }
+      ]
+    },
+    {
+      "id": "titanic-operator-flag",
+      "kind": "sourced",
+      "claim": "Operator and registry.",
+      "value": {
+        "operator": "White Star Line",
+        "registry": "Liverpool, British steamship, official number 131,428"
+      },
+      "sources": [
+        {
+          "title": "British Wreck Commissioner's Inquiry — Description of the Ship",
+          "publisher": "Titanic Inquiry Project (transcript of the 1912 Board of Trade report)",
+          "url": "https://www.titanicinquiry.org/BOTInq/BOTReport/botRepTitanic.php",
+          "accessed": "2027-01-02",
+          "quote": "The \"Titanic\" was a three-screw vessel of 46,328 tons gross and 21,831 net register tons, built by Messrs. Harland and Wolff for the White Star Line service between Southampton and New York"
+        },
+        {
+          "title": "British Wreck Commissioner's Inquiry — Description of the Ship",
+          "publisher": "Titanic Inquiry Project (transcript of the 1912 Board of Trade report)",
+          "url": "https://www.titanicinquiry.org/BOTInq/BOTReport/botRepTitanic.php",
+          "accessed": "2027-01-02",
+          "quote": "She was registered as a British steamship at the port of Liverpool , her official number being 131,428."
+        }
+      ]
+    },
+    {
+      "id": "titanic-depart",
+      "kind": "sourced",
+      "claim": "Departure from Southampton on the maiden voyage.",
+      "value": "1912-04-10 12:15 (as stated in the US Senate report; timezone not specified on that page)",
+      "sources": [
+        {
+          "title": "United States Senate Inquiry Report — Titanic particulars",
+          "publisher": "Titanic Inquiry Project (transcript of Senate Report No. 806, 1912)",
+          "url": "https://www.titanicinquiry.org/USInq/USReport/AmInqRep03.php",
+          "accessed": "2027-01-02",
+          "quote": "The ship left Southampton Wednesday, April 10, at 12.15 p.m., with the ship's complement of officers and crew"
+        }
+      ]
+    },
+    {
+      "id": "titanic-casualties-range",
+      "kind": "sourced",
+      "claim": "Death and survivor figures given by official inquiries and Britannica; no single figure is treated as exact.",
+      "value": {
+        "catalogue": 1500,
+        "british_heading_lost": 1490,
+        "british_saved_of_aboard": "711 of 2,201",
+        "us_senate_lost_of_aboard": "1,517 of 2,223",
+        "us_senate_saved": 706,
+        "britannica": "exact number unknown; some 1,500 perished; about 705 survived",
+        "britannica_note": "hearings 1,517 and 1,503; later reports 1,500 and 1,490",
+        "noaa": "more than 1,500; 2,240 aboard"
+      },
+      "sources": [
+        {
+          "title": "British Wreck Commissioner's Inquiry — Report heading",
+          "publisher": "Titanic Inquiry Project (transcript of the 1912 Board of Trade report)",
+          "url": "https://www.titanicinquiry.org/BOTInq/BOTReport/botRep01.php",
+          "accessed": "2027-01-02",
+          "quote": "into the circumstances attending the loss of the steamship \"Titanic\" of Liverpool, and the loss of 1,490 lives in the North Atlantic Ocean, in lat. 41 deg; 46' N., long. 50 deg; 14' W. on the 15th April last."
+        },
+        {
+          "title": "British Wreck Commissioner's Inquiry — Numbers Saved",
+          "publisher": "Titanic Inquiry Project (transcript of the 1912 Board of Trade report)",
+          "url": "https://www.titanicinquiry.org/BOTInq/BOTReport/botRepSaved.php",
+          "accessed": "2027-01-02",
+          "quote": "Total on board saved 711 out of 2,201, or 32.30 percent."
+        },
+        {
+          "title": "United States Senate Inquiry Report — passenger and survivor summary",
+          "publisher": "Titanic Inquiry Project (transcript of Senate Report No. 806, 1912)",
+          "url": "https://www.titanicinquiry.org/USInq/USReport/AmInqRep03.php",
+          "accessed": "2027-01-02",
+          "quote": "Total 531 1,692 2,223 374 332 706 157 1,360 1,517 32"
+        },
+        {
+          "title": "Titanic",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/topic/Titanic",
+          "accessed": "2027-01-02",
+          "quote": "The exact number of people killed when the Titanic sank is unknown. However, it is generally believed that of the ship’s approximately 2,200 passengers and crew members, some 1,500 people perished when it sank."
+        },
+        {
+          "title": "Titanic",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/topic/Titanic",
+          "accessed": "2027-01-02",
+          "quote": "Of the some 2,200 people on board, only about 705 survived."
+        },
+        {
+          "title": "Titanic — Researcher's Note",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://kids.britannica.com/scholars/article/Titanic/72642",
+          "accessed": "2027-01-02",
+          "quote": "U.S. Senate committee: 1,517 lives lost"
+        },
+        {
+          "title": "Titanic — Researcher's Note",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://kids.britannica.com/scholars/article/Titanic/72642",
+          "accessed": "2027-01-02",
+          "quote": "British Board of Trade: 1,503 lives lost"
+        },
+        {
+          "title": "Titanic — Researcher's Note",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://kids.britannica.com/scholars/article/Titanic/72642",
+          "accessed": "2027-01-02",
+          "quote": "these reports revised the numbers to 1,500 and 1,490, respectively."
+        },
+        {
+          "title": "R.M.S Titanic — History and Significance",
+          "publisher": "National Oceanic and Atmospheric Administration",
+          "url": "https://www.noaa.gov/office-of-general-counsel/gc-international-section/rms-titanic-history-and-significance",
+          "accessed": "2027-01-02",
+          "quote": "On April 15, 1912, after striking an iceberg, Titanic broke apart and sank to the bottom of the ocean, taking with it the lives of more than 1,500 passengers and crew."
+        },
+        {
+          "title": "R.M.S Titanic — History and Significance",
+          "publisher": "National Oceanic and Atmospheric Administration",
+          "url": "https://www.noaa.gov/office-of-general-counsel/gc-international-section/rms-titanic-history-and-significance",
+          "accessed": "2027-01-02",
+          "quote": "Titanic, launched on May 31, 1911, and set sail on its maiden voyage from Southampton on April 10, 1912, with 2,240 passengers and crew on board."
+        }
+      ]
+    },
+    {
+      "id": "titanic-geo-inquiry",
+      "kind": "sourced",
+      "claim": "Casualty position given by the British inquiry (ship's reported foundering position, not the later wreck survey).",
+      "value": {
+        "lat": "41° 46' N",
+        "lon": "50° 14' W",
+        "sea": "North Atlantic Ocean"
+      },
+      "sources": [
+        {
+          "title": "British Wreck Commissioner's Inquiry — Report heading",
+          "publisher": "Titanic Inquiry Project (transcript of the 1912 Board of Trade report)",
+          "url": "https://www.titanicinquiry.org/BOTInq/BOTReport/botRep01.php",
+          "accessed": "2027-01-02",
+          "quote": "into the circumstances attending the loss of the steamship \"Titanic\" of Liverpool, and the loss of 1,490 lives in the North Atlantic Ocean, in lat. 41 deg; 46' N., long. 50 deg; 14' W. on the 15th April last."
+        },
+        {
+          "title": "British Wreck Commissioner's Inquiry — Findings of the Court",
+          "publisher": "Titanic Inquiry Project (transcript of the 1912 Board of Trade report)",
+          "url": "https://www.titanicinquiry.org/BOTInq/BOTReport/botRepFindings.php",
+          "accessed": "2027-01-02",
+          "quote": "2.20 a.m. (ship’s time) 15th April. Latitude 41° 46’ N., 50° 14’ W."
+        }
+      ]
+    },
+    {
+      "id": "titanic-geo-wreck",
+      "kind": "sourced",
+      "claim": "Wreck location statements from NOAA and the UK licensing notice; catalogue coordinates differ from the 1912 reported position.",
+      "value": {
+        "noaa": "approximately 350 nautical miles off Newfoundland; about 12,500 feet / 3,800 meters depth",
+        "britannica": "about 400 nautical miles from Newfoundland; some 12,500 feet underwater",
+        "uk_licence_centre": "41 43 84 N, 49 57 23 W (as printed on GOV.UK)",
+        "catalogue": {
+          "lat": 41.7255,
+          "lon": -49.9469
+        }
+      },
+      "sources": [
+        {
+          "title": "R.M.S Titanic — History and Significance",
+          "publisher": "National Oceanic and Atmospheric Administration",
+          "url": "https://www.noaa.gov/office-of-general-counsel/gc-international-section/rms-titanic-history-and-significance",
+          "accessed": "2027-01-02",
+          "quote": "The wreck was found approximately 350 nautical miles (nm) off the Canadian coast of Newfoundland in international waters two and a half miles below the ocean surface (depth of 12,500 feet or 3,800 meters)."
+        },
+        {
+          "title": "Titanic",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/topic/Titanic",
+          "accessed": "2027-01-02",
+          "quote": "The wreck of the Titanic is at the bottom of the Atlantic Ocean, some 12,500 feet (3,810 meters) underwater. It is about 400 nautical miles (740 km) from Newfoundland, Canada."
+        },
+        {
+          "title": "Applying for a licence to explore the wreck of RMS Titanic",
+          "publisher": "UK Department for Transport / GOV.UK",
+          "url": "https://www.gov.uk/government/publications/applying-for-a-licence-to-explore-the-wreck-of-rms-titanic/applying-for-a-licence-to-explore-the-wreck-of-rms-titanic",
+          "accessed": "2027-01-02",
+          "quote": "being centred on 41 43 84 N, 49 57 23 W"
+        },
+        {
+          "title": "RMS Titanic wreck page",
+          "publisher": "Wreckship",
+          "url": "https://www.wreckship.me/wreck/titanic/",
+          "accessed": "2027-01-02",
+          "quote": "RMS Titanic is a documented passenger/ferry shipwreck from 15 April 1912 located in North Atlantic, off Newfoundland at coordinates 41.7255°N, 49.9469°W (exact position accuracy) with 1,500 recorded casualties."
+        }
+      ]
+    },
+    {
+      "id": "titanic-carpathia-rescue",
+      "kind": "sourced",
+      "claim": "Carpathia picked up survivors from the boats.",
+      "value": "712 taken on board; one died shortly afterwards; British saved total 711",
+      "sources": [
+        {
+          "title": "British Wreck Commissioner's Inquiry — Rescue by the SS Carpathia",
+          "publisher": "Titanic Inquiry Project (transcript of the 1912 Board of Trade report)",
+          "url": "https://www.titanicinquiry.org/BOTInq/BOTReport/botRepRescue.php",
+          "accessed": "2027-01-02",
+          "quote": "From these boats he took on board 712 persons, one of them died shortly afterwards."
+        },
+        {
+          "title": "British Wreck Commissioner's Inquiry — Numbers Saved",
+          "publisher": "Titanic Inquiry Project (transcript of the 1912 Board of Trade report)",
+          "url": "https://www.titanicinquiry.org/BOTInq/BOTReport/botRepSaved.php",
+          "accessed": "2027-01-02",
+          "quote": "Total on board saved 711 out of 2,201, or 32.30 percent."
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "titanic-ev-depart",
+      "kind": "sourced",
+      "claim": "Titanic left Southampton.",
+      "value": {
+        "when": "1912-04-10 12:15",
+        "tz": "not specified in the Senate report excerpt"
+      },
+      "sources": [
+        {
+          "title": "United States Senate Inquiry Report — Titanic particulars",
+          "publisher": "Titanic Inquiry Project (transcript of Senate Report No. 806, 1912)",
+          "url": "https://www.titanicinquiry.org/USInq/USReport/AmInqRep03.php",
+          "accessed": "2027-01-02",
+          "quote": "The ship left Southampton Wednesday, April 10, at 12.15 p.m., with the ship's complement of officers and crew"
+        }
+      ],
+      "time": "1912-04-10T12:15:00"
+    },
+    {
+      "id": "titanic-ev-collision",
+      "kind": "sourced",
+      "claim": "Collision with an iceberg. The messages section gives 11.40 p.m.; findings question 15 gives about 11.45 p.m.",
+      "value": {
+        "messages": "1912-04-14 23:40",
+        "findings": "at or about 11.45 p.m.",
+        "tz": "ship's time as used in the British report"
+      },
+      "sources": [
+        {
+          "title": "British Wreck Commissioner's Inquiry — Messages Received",
+          "publisher": "Titanic Inquiry Project (transcript of the 1912 Board of Trade report)",
+          "url": "https://www.titanicinquiry.org/BOTInq/BOTReport/botRepMessages.php",
+          "accessed": "2027-01-02",
+          "quote": "At 11.40 p.m. on that day she struck an iceberg and at 2.20 a.m. on the next day she foundered."
+        },
+        {
+          "title": "British Wreck Commissioner's Inquiry — Findings of the Court, question 15",
+          "publisher": "Titanic Inquiry Project (transcript of the 1912 Board of Trade report)",
+          "url": "https://www.titanicinquiry.org/BOTInq/BOTReport/botRepFindings.php",
+          "accessed": "2027-01-02",
+          "quote": "A collision with an iceberg which pierced the starboard side of the vessel in several places below the waterline between the forepeak tank and No. 4 boiler room."
+        },
+        {
+          "title": "British Wreck Commissioner's Inquiry — Findings of the Court, question 15",
+          "publisher": "Titanic Inquiry Project (transcript of the 1912 Board of Trade report)",
+          "url": "https://www.titanicinquiry.org/BOTInq/BOTReport/botRepFindings.php",
+          "accessed": "2027-01-02",
+          "quote": "In latitude 41° 46’ N., longitude 50° 14’ W."
+        }
+      ],
+      "time": "1912-04-14T23:40:00",
+      "timezone": "ship's time"
+    },
+    {
+      "id": "titanic-ev-founder",
+      "kind": "sourced",
+      "claim": "Titanic foundered.",
+      "value": {
+        "when": "1912-04-15 02:20",
+        "tz": "ship's time"
+      },
+      "sources": [
+        {
+          "title": "British Wreck Commissioner's Inquiry — Messages Received",
+          "publisher": "Titanic Inquiry Project (transcript of the 1912 Board of Trade report)",
+          "url": "https://www.titanicinquiry.org/BOTInq/BOTReport/botRepMessages.php",
+          "accessed": "2027-01-02",
+          "quote": "At 11.40 p.m. on that day she struck an iceberg and at 2.20 a.m. on the next day she foundered."
+        },
+        {
+          "title": "British Wreck Commissioner's Inquiry — Findings of the Court",
+          "publisher": "Titanic Inquiry Project (transcript of the 1912 Board of Trade report)",
+          "url": "https://www.titanicinquiry.org/BOTInq/BOTReport/botRepFindings.php",
+          "accessed": "2027-01-02",
+          "quote": "2.20 a.m. (ship’s time) 15th April. Latitude 41° 46’ N., 50° 14’ W."
+        }
+      ],
+      "time": "1912-04-15T02:20:00",
+      "timezone": "ship's time"
+    },
+    {
+      "id": "titanic-ev-carpathia",
+      "kind": "sourced",
+      "claim": "Carpathia began picking up boats.",
+      "value": {
+        "when": "1912-04-15 04:10",
+        "tz": "as stated in the British report; first boat picked up at 4.10"
+      },
+      "sources": [
+        {
+          "title": "British Wreck Commissioner's Inquiry — Rescue by the SS Carpathia",
+          "publisher": "Titanic Inquiry Project (transcript of the 1912 Board of Trade report)",
+          "url": "https://www.titanicinquiry.org/BOTInq/BOTReport/botRepRescue.php",
+          "accessed": "2027-01-02",
+          "quote": "From these boats he took on board 712 persons, one of them died shortly afterwards."
+        }
+      ],
+      "time": "1912-04-15T04:10:00"
+    },
+    {
+      "id": "titanic-ev-inquiry-report",
+      "kind": "sourced",
+      "claim": "British Wreck Commissioner report dated.",
+      "value": "1912-07-30",
+      "sources": [
+        {
+          "title": "British Wreck Commissioner's Inquiry — Report of the Court",
+          "publisher": "Titanic Inquiry Project",
+          "url": "https://www.titanicinquiry.org/BOTInq/BOTReport/botRep01.php",
+          "accessed": "2027-01-02",
+          "quote": "Dated this 30th day of July, 1912."
+        }
+      ],
+      "time": "1912-07-30"
+    }
+  ],
+  "interpretation": [
+    {
+      "id": "titanic-int-speed",
+      "kind": "interpretation",
+      "claim": "The British Wreck Commissioner's Court found that the loss was due to collision with an iceberg brought about by excessive speed.",
+      "value": "excessive speed (finding of Lord Mersey's court, 30 July 1912)",
+      "sources": [
+        {
+          "title": "British Wreck Commissioner's Inquiry — Report of the Court",
+          "publisher": "Titanic Inquiry Project (transcript of the 1912 Board of Trade report)",
+          "url": "https://www.titanicinquiry.org/BOTInq/BOTReport/botRep01.php",
+          "accessed": "2027-01-02",
+          "quote": "the loss of the said ship was due to collision with an iceberg, brought about by the excessive speed at which the ship was being navigated."
+        }
+      ],
+      "held_by": "British Wreck Commissioner's Court (Lord Mersey)"
+    },
+    {
+      "id": "titanic-int-californian",
+      "kind": "interpretation",
+      "claim": "The British court found that the Californian could have reached Titanic if she had tried when the first rocket was seen, and that she made no attempt.",
+      "value": "Californian made no attempt (court finding)",
+      "sources": [
+        {
+          "title": "British Wreck Commissioner's Inquiry — Findings of the Court, question 24",
+          "publisher": "Titanic Inquiry Project (transcript of the 1912 Board of Trade report)",
+          "url": "https://www.titanicinquiry.org/BOTInq/BOTReport/botRepFindings.php",
+          "accessed": "2027-01-02",
+          "quote": "The \"Californian.\" She could have reached the \"Titanic\" if she had made the attempt when she saw the first rocket. She made no attempt."
+        }
+      ],
+      "held_by": "British Wreck Commissioner's Court (Lord Mersey)"
+    },
+    {
+      "id": "titanic-int-solas",
+      "kind": "interpretation",
+      "claim": "IMO and The National Archives state that the first SOLAS convention was adopted in 1914 in response to the Titanic disaster.",
+      "value": "SOLAS 1914 adopted in response to Titanic",
+      "sources": [
+        {
+          "title": "International Convention for the Safety of Life at Sea (SOLAS), 1974",
+          "publisher": "International Maritime Organization",
+          "url": "https://www.imo.org/en/about/conventions/pages/international-convention-for-the-safety-of-life-at-sea-%28solas%29%2c-1974.aspx",
+          "accessed": "2027-01-02",
+          "quote": "The first version was adopted in 1914, in response to the Titanic disaster, the second in 1929, the third in 1948, and the fourth in 1960."
+        },
+        {
+          "title": "The Convention for the Safety of Life at Sea (SOLAS)",
+          "publisher": "The National Archives (UK)",
+          "url": "https://www.nationalarchives.gov.uk/explore-the-collection/stories/the-convention-for-the-safety-of-life-at-sea/",
+          "accessed": "2027-01-02",
+          "quote": "The first Convention for the Safety of Life at Sea was prompted by the sinking of RMS Titanic."
+        }
+      ],
+      "held_by": "International Maritime Organization; The National Archives (UK)"
+    },
+    {
+      "id": "titanic-int-us-hearings",
+      "kind": "interpretation",
+      "claim": "The US Senate conducted hearings chaired by Senator William A. Smith after the disaster.",
+      "value": "US Senate Commerce subcommittee hearings, 1912",
+      "sources": [
+        {
+          "title": "Titanic Disaster Hearings",
+          "publisher": "United States Senate",
+          "url": "https://www.senate.gov/reference/reference_item/titanic.htm",
+          "accessed": "2027-01-02",
+          "quote": "The Titanic hearings were conducted by a special subcommittee of the Senate Commerce Committee and chaired by Senator William A. Smith (R-MI)."
+        }
+      ],
+      "held_by": "United States Senate"
+    }
+  ],
+  "related": [
+    {
+      "id": "titanic-rel-carpathia",
+      "kind": "catalogue",
+      "slug": "carpathia",
+      "name": "RMS Carpathia",
+      "claim": "The British inquiry states Carpathia rescued the Titanic survivors.",
+      "value": "carpathia",
+      "sources": [
+        {
+          "title": "RMS Carpathia wreck page",
+          "publisher": "Wreckship",
+          "url": "https://www.wreckship.me/wreck/carpathia/",
+          "accessed": "2027-01-02",
+          "quote": "RMS Carpathia is a documented cargo/merchant shipwreck from 17 July 1918 located off Europe at coordinates 49.4667°N, 19.7667°W (approx position accuracy)."
+        }
+      ]
+    },
+    {
+      "id": "titanic-rel-hmhs-britannic",
+      "kind": "catalogue",
+      "slug": "hmhs-britannic",
+      "name": "HMHS Britannic",
+      "claim": "Britannic is the third Olympic-class ship named by Britannica with Titanic; catalogue row exists.",
+      "value": "hmhs-britannic",
+      "sources": [
+        {
+          "title": "HMHS Britannic wreck page",
+          "publisher": "Wreckship",
+          "url": "https://www.wreckship.me/wreck/hmhs-britannic/",
+          "accessed": "2027-01-02",
+          "quote": "HMHS Britannic is a documented military shipwreck from 21 November 1916 located in Kea Channel, Aegean Sea, Greece at coordinates 37.7200°N, 24.2800°E (exact position accuracy) with 30 recorded casualties."
+        }
+      ]
+    },
+    {
+      "id": "titanic-rel-empress-of-ireland",
+      "kind": "catalogue",
+      "slug": "empress-of-ireland",
+      "name": "RMS Empress of Ireland",
+      "claim": "The National Archives notes Lord Mersey also headed the Empress of Ireland inquiry; catalogue row exists.",
+      "value": "empress-of-ireland",
+      "sources": [
+        {
+          "title": "RMS Empress of Ireland wreck page",
+          "publisher": "Wreckship",
+          "url": "https://www.wreckship.me/wreck/empress-of-ireland/",
+          "accessed": "2027-01-02",
+          "quote": "RMS Empress of Ireland is a documented passenger/ferry shipwreck from 29 May 1914 located in St. Lawrence River, Canada at coordinates 48.6250°N, 68.4083°W (exact position accuracy) with 1,012 recorded casualties."
+        }
+      ]
+    },
+    {
+      "id": "titanic-rel-titan-submersible",
+      "kind": "catalogue",
+      "slug": "titan-submersible",
+      "name": "Titan (submersible)",
+      "claim": "Catalogue row for the 2023 implosion at the Titanic wreck site.",
+      "value": "titan-submersible",
+      "sources": [
+        {
+          "title": "Titan (submersible) wreck page",
+          "publisher": "Wreckship",
+          "url": "https://www.wreckship.me/wreck/titan-submersible/",
+          "accessed": "2027-01-02",
+          "quote": "Titan (submersible) is a documented submarine shipwreck from 18 June 2023 located in North Atlantic, Titanic wreck site at coordinates 41.7300°N, 49.9500°W (exact position accuracy) with 5 recorded casualties."
+        }
+      ]
+    },
+    {
+      "id": "titanic-rel-titanic-2",
+      "kind": "catalogue",
+      "slug": "titanic-2",
+      "name": "Titanic",
+      "claim": "Duplicate catalogue name; date Unknown; deaths Unknown. Not the canonical story row.",
+      "value": "titanic-2",
+      "sources": [
+        {
+          "title": "Titanic duplicate wreck page",
+          "publisher": "Wreckship",
+          "url": "https://www.wreckship.me/wreck/titanic-2/",
+          "accessed": "2027-01-02",
+          "quote": "Titanic is a documented passenger/ferry shipwreck located in international waters at coordinates 41.7325°N, 49.9469°W (approx position accuracy)."
+        }
+      ]
+    },
+    {
+      "id": "titanic-rel-wreck-of-the-rms-titanic",
+      "kind": "catalogue",
+      "slug": "wreck-of-the-rms-titanic",
+      "name": "wreck of the RMS Titanic",
+      "claim": "Separate catalogue row for the wreck site; deaths Unknown.",
+      "value": "wreck-of-the-rms-titanic",
+      "sources": [
+        {
+          "title": "wreck of the RMS Titanic wreck page",
+          "publisher": "Wreckship",
+          "url": "https://www.wreckship.me/wreck/wreck-of-the-rms-titanic/",
+          "accessed": "2027-01-02",
+          "quote": "wreck of the RMS Titanic is a documented cargo/merchant shipwreck located in North Atlantic Ocean at coordinates 41.7325°N, 49.9469°W (approx position accuracy)."
+        }
+      ]
+    }
+  ],
+  "conflicts": [
+    "Deaths: catalogue 1500; British heading 1,490; US Senate 1,517; Britannica Researcher's Note hearings 1,517 and 1,503, later reports 1,500 and 1,490; Britannica article some 1,500 / exact unknown; NOAA more than 1,500.",
+    "Length: British registered 852.5 ft vs US Senate 882.6 ft vs Britannica about 882.5 ft.",
+    "Position: 1912 inquiry 41°46' N, 50°14' W vs catalogue wreck coordinates 41.7255, -49.9469 vs GOV.UK centre 41 43 84 N, 49 57 23 W.",
+    "Aboard/saved: British 2,201 / 711; US Senate 2,223 / 706; NOAA 2,240 aboard; Britannica about 2,200 / about 705 survived.",
+    "Collision time: British messages section 11.40 p.m.; findings question 15 about 11.45 p.m.",
+    "Distance to Newfoundland: NOAA approximately 350 nautical miles; Britannica about 400 nautical miles."
+  ],
+  "unverified": [
+    "Exact timezone offset of Titanic ship's time on 14–15 April 1912 was not copied from a fetched primary page.",
+    "A Californian catalogue slug was not found in the shard index."
+  ],
+  "factCheck": {
+    "status": "pending"
+  }
+}

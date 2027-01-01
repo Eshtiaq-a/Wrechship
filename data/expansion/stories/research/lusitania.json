@@ -1,0 +1,605 @@
+{
+  "schema": "t3-research-v1",
+  "slug": "lusitania",
+  "role": "historian",
+  "accessed": "2027-01-02",
+  "catalogue": {
+    "slug": "lusitania",
+    "shard_index": {
+      "chunk": 0,
+      "row": 127
+    },
+    "name": "RMS Lusitania",
+    "date": "1915-05-07",
+    "lat": 51.4,
+    "lon": -8.55,
+    "cls": "ferry",
+    "deaths": 1198,
+    "sea": "Celtic Sea, off Old Head of Kinsale, Ireland",
+    "precision": "exact",
+    "desc": "The British ocean liner was torpedoed by German submarine U-20 during WWI, killing 1,198 including 128 Americans. The sinking turned public opinion against Germany and helped draw the US into the war.",
+    "src": [
+      "https://en.wikipedia.org/wiki/RMS_Lusitania",
+      "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_World_War_I",
+      "https://www.wikidata.org/wiki/Q187425"
+    ],
+    "canonical_note": "DATA-AUDIT.md names Lusitania 1198 as the canonical story row. lusitania-2 is a different 1922 schooner (deaths 1199 in catalogue — likely a data error relative to its own description of 15 crew rescued). lusitania-3 is a South Atlantic dive-site row.",
+    "deaths_vs_sources": "Catalogue deaths 1198 matches the Mersey report (1,198 drowned) and Britannica (1,198 drowned). Passenger Americans: inquiry 159 Americans of whom 124 perished; Britannica 128 U.S. citizens; catalogue description 128 Americans."
+  },
+  "catalogue_items": [
+    {
+      "id": "lusitania-cat-slug",
+      "kind": "catalogue",
+      "claim": "Canonical shard-index slug.",
+      "value": "lusitania",
+      "sources": [
+        {
+          "title": "RMS Lusitania wreck page",
+          "publisher": "Wreckship",
+          "url": "https://www.wreckship.me/wreck/lusitania/",
+          "accessed": "2027-01-02",
+          "quote": "RMS Lusitania is a documented passenger/ferry shipwreck from 7 May 1915 located in Celtic Sea, off Old Head of Kinsale, Ireland at coordinates 51.4000°N, 8.5500°W (exact position accuracy) with 1,198 recorded casualties."
+        }
+      ]
+    },
+    {
+      "id": "lusitania-cat-name",
+      "kind": "catalogue",
+      "claim": "Catalogue name.",
+      "value": "RMS Lusitania",
+      "sources": [
+        {
+          "title": "RMS Lusitania wreck page",
+          "publisher": "Wreckship",
+          "url": "https://www.wreckship.me/wreck/lusitania/",
+          "accessed": "2027-01-02",
+          "quote": "RMS Lusitania is a documented passenger/ferry shipwreck from 7 May 1915 located in Celtic Sea, off Old Head of Kinsale, Ireland at coordinates 51.4000°N, 8.5500°W (exact position accuracy) with 1,198 recorded casualties."
+        }
+      ]
+    },
+    {
+      "id": "lusitania-cat-date",
+      "kind": "catalogue",
+      "claim": "Catalogue date.",
+      "value": "1915-05-07",
+      "sources": [
+        {
+          "title": "RMS Lusitania wreck page",
+          "publisher": "Wreckship",
+          "url": "https://www.wreckship.me/wreck/lusitania/",
+          "accessed": "2027-01-02",
+          "quote": "RMS Lusitania is a documented passenger/ferry shipwreck from 7 May 1915 located in Celtic Sea, off Old Head of Kinsale, Ireland at coordinates 51.4000°N, 8.5500°W (exact position accuracy) with 1,198 recorded casualties."
+        }
+      ]
+    },
+    {
+      "id": "lusitania-cat-deaths",
+      "kind": "catalogue",
+      "claim": "Catalogue deaths figure.",
+      "value": 1198,
+      "sources": [
+        {
+          "title": "RMS Lusitania wreck page",
+          "publisher": "Wreckship",
+          "url": "https://www.wreckship.me/wreck/lusitania/",
+          "accessed": "2027-01-02",
+          "quote": "RMS Lusitania is a documented passenger/ferry shipwreck from 7 May 1915 located in Celtic Sea, off Old Head of Kinsale, Ireland at coordinates 51.4000°N, 8.5500°W (exact position accuracy) with 1,198 recorded casualties."
+        }
+      ]
+    },
+    {
+      "id": "lusitania-cat-coords",
+      "kind": "catalogue",
+      "claim": "Catalogue coordinates and precision.",
+      "value": {
+        "lat": 51.4,
+        "lon": -8.55,
+        "precision": "exact"
+      },
+      "sources": [
+        {
+          "title": "RMS Lusitania wreck page",
+          "publisher": "Wreckship",
+          "url": "https://www.wreckship.me/wreck/lusitania/",
+          "accessed": "2027-01-02",
+          "quote": "RMS Lusitania is a documented passenger/ferry shipwreck from 7 May 1915 located in Celtic Sea, off Old Head of Kinsale, Ireland at coordinates 51.4000°N, 8.5500°W (exact position accuracy) with 1,198 recorded casualties."
+        }
+      ]
+    },
+    {
+      "id": "lusitania-cat-sea",
+      "kind": "catalogue",
+      "claim": "Catalogue sea label.",
+      "value": "Celtic Sea, off Old Head of Kinsale, Ireland",
+      "sources": [
+        {
+          "title": "RMS Lusitania wreck page",
+          "publisher": "Wreckship",
+          "url": "https://www.wreckship.me/wreck/lusitania/",
+          "accessed": "2027-01-02",
+          "quote": "RMS Lusitania is a documented passenger/ferry shipwreck from 7 May 1915 located in Celtic Sea, off Old Head of Kinsale, Ireland at coordinates 51.4000°N, 8.5500°W (exact position accuracy) with 1,198 recorded casualties."
+        }
+      ]
+    },
+    {
+      "id": "lusitania-cat-cls",
+      "kind": "catalogue",
+      "claim": "Catalogue class label.",
+      "value": "ferry",
+      "sources": [
+        {
+          "title": "RMS Lusitania wreck page",
+          "publisher": "Wreckship",
+          "url": "https://www.wreckship.me/wreck/lusitania/",
+          "accessed": "2027-01-02",
+          "quote": "RMS Lusitania is a documented passenger/ferry shipwreck from 7 May 1915 located in Celtic Sea, off Old Head of Kinsale, Ireland at coordinates 51.4000°N, 8.5500°W (exact position accuracy) with 1,198 recorded casualties."
+        }
+      ]
+    }
+  ],
+  "sourced": [
+    {
+      "id": "lusitania-builder",
+      "kind": "sourced",
+      "claim": "Builder, year, and operator from the Mersey report.",
+      "value": {
+        "builder": "John Brown & Co., Clydebank",
+        "built": 1907,
+        "operator": "Cunard Steamship Company"
+      },
+      "sources": [
+        {
+          "title": "Lusitania Wreck Commissioner's Inquiry — The Ship",
+          "publisher": "Titanic Inquiry Project (transcript of the 1915 Mersey report)",
+          "url": "https://www.titanicinquiry.org/Lusitania/Report/Repship.php",
+          "accessed": "2027-01-02",
+          "quote": "The \"Lusitania\" was a Turbine steamship built by John Brown & Co., of Clydebank, in 1907, for the Cunard Steamship Company."
+        }
+      ]
+    },
+    {
+      "id": "lusitania-launch",
+      "kind": "sourced",
+      "claim": "Launch date from Britannica; Mersey report gives built in 1907.",
+      "value": {
+        "britannica_launch": "1906-06-07",
+        "mersey_built": 1907
+      },
+      "sources": [
+        {
+          "title": "Lusitania",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/topic/Lusitania-British-ship",
+          "accessed": "2027-01-02",
+          "quote": "the Lusitania was launched on June 7, 1906. The liner was completed the following year, at which time it was the largest ship in the world, measuring some 787 feet (240 metres) in length and weighing approximately 31,550 tons"
+        },
+        {
+          "title": "Lusitania Wreck Commissioner's Inquiry — The Ship",
+          "publisher": "Titanic Inquiry Project (transcript of the 1915 Mersey report)",
+          "url": "https://www.titanicinquiry.org/Lusitania/Report/Repship.php",
+          "accessed": "2027-01-02",
+          "quote": "The \"Lusitania\" was a Turbine steamship built by John Brown & Co., of Clydebank, in 1907, for the Cunard Steamship Company."
+        }
+      ]
+    },
+    {
+      "id": "lusitania-dimensions",
+      "kind": "sourced",
+      "claim": "Dimensions and tonnage: Mersey report vs Britannica.",
+      "value": {
+        "mersey_length_ft": 755,
+        "mersey_gross_tons": 30395,
+        "britannica_length": "some 787 feet (240 metres)",
+        "britannica_tons": "approximately 31,550 tons"
+      },
+      "sources": [
+        {
+          "title": "Lusitania Wreck Commissioner's Inquiry — The Ship",
+          "publisher": "Titanic Inquiry Project (transcript of the 1915 Mersey report)",
+          "url": "https://www.titanicinquiry.org/Lusitania/Report/Repship.php",
+          "accessed": "2027-01-02",
+          "quote": "Her length was 755 feet, her beam 88 feet, and her depth 60 feet 4 in. Her tonnage was 30,395 gross and 12,611 net."
+        },
+        {
+          "title": "Lusitania",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/topic/Lusitania-British-ship",
+          "accessed": "2027-01-02",
+          "quote": "the Lusitania was launched on June 7, 1906. The liner was completed the following year, at which time it was the largest ship in the world, measuring some 787 feet (240 metres) in length and weighing approximately 31,550 tons"
+        }
+      ]
+    },
+    {
+      "id": "lusitania-flag",
+      "kind": "sourced",
+      "claim": "Registry implied by the inquiry title: British steamship of Liverpool.",
+      "value": "Liverpool / British",
+      "sources": [
+        {
+          "title": "Lusitania Wreck Commissioner's Inquiry — Report of the Court",
+          "publisher": "Titanic Inquiry Project (transcript of the 1915 Mersey report)",
+          "url": "https://www.titanicinquiry.org/Lusitania/Report/Rep01.php",
+          "accessed": "2027-01-02",
+          "quote": "the loss of the said ship and lives was due to damage caused to the said ship by torpedoes fired by a submarine of German nationality whereby the ship sank."
+        }
+      ]
+    },
+    {
+      "id": "lusitania-casualties",
+      "kind": "sourced",
+      "claim": "Passenger and crew losses from the Mersey report, with Britannica totals.",
+      "value": {
+        "passengers": 1257,
+        "passengers_lost": 785,
+        "passengers_saved": 472,
+        "crew": 702,
+        "crew_lost": 413,
+        "crew_saved": 289,
+        "total_lost_report": 1198,
+        "americans_on_board_inquiry": 159,
+        "american_passengers_perished_inquiry": 124,
+        "us_citizens_britannica": 128
+      },
+      "sources": [
+        {
+          "title": "Lusitania Wreck Commissioner's Inquiry — The Passengers",
+          "publisher": "Titanic Inquiry Project (transcript of the 1915 Mersey report)",
+          "url": "https://www.titanicinquiry.org/Lusitania/Report/Reppax.php",
+          "accessed": "2027-01-02",
+          "quote": "The number of passengers on board the \"Lusitania\" when she sailed was 1,257, consisting of 290 saloon, 600 second-cabin, and 367 third-cabin passengers."
+        },
+        {
+          "title": "Lusitania Wreck Commissioner's Inquiry — The Passengers",
+          "publisher": "Titanic Inquiry Project (transcript of the 1915 Mersey report)",
+          "url": "https://www.titanicinquiry.org/Lusitania/Report/Reppax.php",
+          "accessed": "2027-01-02",
+          "quote": "Of the American 124 perished, and of the remainder 77 perished. The total number lost was 785, and the total number saved was 472."
+        },
+        {
+          "title": "Lusitania Wreck Commissioner's Inquiry — Captain, Officers and Crew",
+          "publisher": "Titanic Inquiry Project (transcript of the 1915 Mersey report)",
+          "url": "https://www.titanicinquiry.org/Lusitania/Report/Repcrew.php",
+          "accessed": "2027-01-02",
+          "quote": "The total crew consisted of 702, made up of 77 in the Deck Department, 314 in the Engineering Department, 306 in the Stewards' Department and of 5 musicians."
+        },
+        {
+          "title": "Lusitania Wreck Commissioner's Inquiry — Captain, Officers and Crew",
+          "publisher": "Titanic Inquiry Project (transcript of the 1915 Mersey report)",
+          "url": "https://www.titanicinquiry.org/Lusitania/Report/Repcrew.php",
+          "accessed": "2027-01-02",
+          "quote": "Of the males, 397 were lost, and of the females, 16, making the total number lost 413. Of the males 280 were saved, and of the females, 9 making the total number saved, 289."
+        },
+        {
+          "title": "Lusitania Wreck Commissioner's Inquiry — The Torpedoing of the Ship",
+          "publisher": "Titanic Inquiry Project (transcript of the 1915 Mersey report)",
+          "url": "https://www.titanicinquiry.org/Lusitania/Report/Reptorp.php",
+          "accessed": "2027-01-02",
+          "quote": "The \"Lusitania\" on being struck took a heavy list to starboard and in less than twenty minutes she sank in deep water. Eleven hundred and ninety-eight men, women, and children were drowned."
+        },
+        {
+          "title": "Lusitania",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/topic/Lusitania-British-ship",
+          "accessed": "2027-01-02",
+          "quote": "Within 20 minutes the Lusitania had sunk, and 1,198 people were drowned. The loss of the liner and so many of its passengers, including 128 U.S. citizens, aroused a wave of indignation in the United States"
+        }
+      ]
+    },
+    {
+      "id": "lusitania-geo",
+      "kind": "sourced",
+      "claim": "Sinking distance and wreck position.",
+      "value": {
+        "inquiry_distance": "ten to fifteen miles off the Old Head of Kinsale",
+        "irish_wreck": "51° 24.7452'N, 8° 32.8698'W",
+        "irish_distance": "approximately 12 miles south of the Old Head of Kinsale",
+        "catalogue": {
+          "lat": 51.4,
+          "lon": -8.55
+        }
+      },
+      "sources": [
+        {
+          "title": "Lusitania Wreck Commissioner's Inquiry — The Torpedoing of the Ship",
+          "publisher": "Titanic Inquiry Project (transcript of the 1915 Mersey report)",
+          "url": "https://www.titanicinquiry.org/Lusitania/Report/Reptorp.php",
+          "accessed": "2027-01-02",
+          "quote": "At 2:10 p.m., when ten to fifteen miles off the Old Head of Kinsale, the weather being then clear and the sea smooth, the Captain, who was on the port side of the lower bridge, heard the call, \"There is a torpedo coming, sir,\" given by the second officer."
+        },
+        {
+          "title": "Marine Notice No. 41 of 2024 — Protected 1915 Wreck RMS Lusitania",
+          "publisher": "Irish Maritime Administration, Department of Transport",
+          "url": "https://assets.gov.ie/static/documents/protected-1915-wreck-rms-lusitania.pdf",
+          "accessed": "2027-01-02",
+          "quote": "The wreck of the RMS Lusitania is located within the restricted area at this location: 51 o 24.7452'N, 8 o 32.8698'W."
+        },
+        {
+          "title": "Marine Notice No. 41 of 2024 — Protected 1915 Wreck RMS Lusitania",
+          "publisher": "Irish Maritime Administration, Department of Transport",
+          "url": "https://assets.gov.ie/static/documents/protected-1915-wreck-rms-lusitania.pdf",
+          "accessed": "2027-01-02",
+          "quote": "The wreck is situated approximately 12 miles south of the Old Head of Kinsale, is marked on Admiralty Chart No. 1765 and is recorded within the statutory Wreck Inventory of Ireland Database as W08561."
+        },
+        {
+          "title": "RMS Lusitania wreck page",
+          "publisher": "Wreckship",
+          "url": "https://www.wreckship.me/wreck/lusitania/",
+          "accessed": "2027-01-02",
+          "quote": "RMS Lusitania is a documented passenger/ferry shipwreck from 7 May 1915 located in Celtic Sea, off Old Head of Kinsale, Ireland at coordinates 51.4000°N, 8.5500°W (exact position accuracy) with 1,198 recorded casualties."
+        }
+      ]
+    },
+    {
+      "id": "lusitania-unarmed",
+      "kind": "sourced",
+      "claim": "The court found the ship was not armed.",
+      "value": false,
+      "sources": [
+        {
+          "title": "Lusitania Wreck Commissioner's Inquiry — Findings",
+          "publisher": "Titanic Inquiry Project (transcript of the 1915 Mersey report)",
+          "url": "https://www.titanicinquiry.org/Lusitania/Report/RepFindings.php",
+          "accessed": "2027-01-02",
+          "quote": "Was the \" Lusitania \" armed? If so, how was she armed? Answer: No."
+        }
+      ]
+    },
+    {
+      "id": "lusitania-sub-unidentified",
+      "kind": "sourced",
+      "claim": "The court found the submarine was German but not identified. The catalogue description names U-20; that identity is not confirmed on the fetched findings page.",
+      "value": {
+        "inquiry": "not identified; German submarine",
+        "catalogue_description": "U-20"
+      },
+      "sources": [
+        {
+          "title": "Lusitania Wreck Commissioner's Inquiry — Findings, question 7",
+          "publisher": "Titanic Inquiry Project (transcript of the 1915 Mersey report)",
+          "url": "https://www.titanicinquiry.org/Lusitania/Report/RepFindings.php",
+          "accessed": "2027-01-02",
+          "quote": "Yes. It was not identified. It displayed no flag. It was a German submarine."
+        },
+        {
+          "title": "RMS Lusitania wreck page",
+          "publisher": "Wreckship",
+          "url": "https://www.wreckship.me/wreck/lusitania/",
+          "accessed": "2027-01-02",
+          "quote": "RMS Lusitania is a documented passenger/ferry shipwreck from 7 May 1915 located in Celtic Sea, off Old Head of Kinsale, Ireland at coordinates 51.4000°N, 8.5500°W (exact position accuracy) with 1,198 recorded casualties."
+        }
+      ]
+    },
+    {
+      "id": "lusitania-depart",
+      "kind": "sourced",
+      "claim": "Left New York on 1 May 1915.",
+      "value": "1915-05-01",
+      "sources": [
+        {
+          "title": "Lusitania Wreck Commissioner's Inquiry — Findings",
+          "publisher": "Titanic Inquiry Project",
+          "url": "https://www.titanicinquiry.org/Lusitania/Report/RepFindings.php",
+          "accessed": "2027-01-02",
+          "quote": "When the \" Lusitania \" left New York on 1 st May, 1915"
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "lusitania-ev-depart",
+      "kind": "sourced",
+      "claim": "Departed New York.",
+      "value": "1915-05-01",
+      "sources": [
+        {
+          "title": "Lusitania Wreck Commissioner's Inquiry — Findings",
+          "publisher": "Titanic Inquiry Project",
+          "url": "https://www.titanicinquiry.org/Lusitania/Report/RepFindings.php",
+          "accessed": "2027-01-02",
+          "quote": "When the \" Lusitania \" left New York on 1 st May, 1915"
+        }
+      ],
+      "time": "1915-05-01"
+    },
+    {
+      "id": "lusitania-ev-torpedo",
+      "kind": "sourced",
+      "claim": "Torpedoed off the Old Head of Kinsale.",
+      "value": {
+        "when": "1915-05-07 14:10",
+        "tz": "p.m. as stated in the report; timezone not named"
+      },
+      "sources": [
+        {
+          "title": "Lusitania Wreck Commissioner's Inquiry — The Torpedoing of the Ship",
+          "publisher": "Titanic Inquiry Project (transcript of the 1915 Mersey report)",
+          "url": "https://www.titanicinquiry.org/Lusitania/Report/Reptorp.php",
+          "accessed": "2027-01-02",
+          "quote": "At 2:10 p.m., when ten to fifteen miles off the Old Head of Kinsale, the weather being then clear and the sea smooth, the Captain, who was on the port side of the lower bridge, heard the call, \"There is a torpedo coming, sir,\" given by the second officer."
+        }
+      ],
+      "time": "1915-05-07T14:10:00"
+    },
+    {
+      "id": "lusitania-ev-sink",
+      "kind": "sourced",
+      "claim": "Sank in less than twenty minutes.",
+      "value": "less than twenty minutes after being struck",
+      "sources": [
+        {
+          "title": "Lusitania Wreck Commissioner's Inquiry — The Torpedoing of the Ship",
+          "publisher": "Titanic Inquiry Project (transcript of the 1915 Mersey report)",
+          "url": "https://www.titanicinquiry.org/Lusitania/Report/Reptorp.php",
+          "accessed": "2027-01-02",
+          "quote": "The \"Lusitania\" on being struck took a heavy list to starboard and in less than twenty minutes she sank in deep water. Eleven hundred and ninety-eight men, women, and children were drowned."
+        },
+        {
+          "title": "Lusitania Wreck Commissioner's Inquiry — Findings",
+          "publisher": "Titanic Inquiry Project (transcript of the 1915 Mersey report)",
+          "url": "https://www.titanicinquiry.org/Lusitania/Report/RepFindings.php",
+          "accessed": "2027-01-02",
+          "quote": "About 20 minutes: the inrush or water through holes made by the torpedoes."
+        }
+      ]
+    },
+    {
+      "id": "lusitania-ev-report",
+      "kind": "sourced",
+      "claim": "Mersey report dated.",
+      "value": "1915-07-17",
+      "sources": [
+        {
+          "title": "Lusitania Wreck Commissioner's Inquiry — Report of the Court",
+          "publisher": "Titanic Inquiry Project",
+          "url": "https://www.titanicinquiry.org/Lusitania/Report/Rep01.php",
+          "accessed": "2027-01-02",
+          "quote": "Dated this seventeenth day of July, 1915."
+        }
+      ],
+      "time": "1915-07-17"
+    }
+  ],
+  "interpretation": [
+    {
+      "id": "lusitania-int-intent",
+      "kind": "interpretation",
+      "claim": "Lord Mersey's court found that the attack was intended not merely to sink the ship but to destroy the lives of the people on board.",
+      "value": "intent to destroy lives (court opinion)",
+      "sources": [
+        {
+          "title": "Lusitania Wreck Commissioner's Inquiry — Report of the Court",
+          "publisher": "Titanic Inquiry Project",
+          "url": "https://www.titanicinquiry.org/Lusitania/Report/Rep01.php",
+          "accessed": "2027-01-02",
+          "quote": "In the opinion of the Court the act was done not merely with the intention of sinking the ship, but also with the intention of destroying the lives of the people on board."
+        }
+      ],
+      "held_by": "British Wreck Commissioner's Court (Lord Mersey)"
+    },
+    {
+      "id": "lusitania-int-us",
+      "kind": "interpretation",
+      "claim": "Britannica states the sinking contributed indirectly to US entry into World War I, while the US government maintained neutrality for another two years.",
+      "value": "contributed indirectly to US entry (Britannica)",
+      "sources": [
+        {
+          "title": "Lusitania",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/topic/Lusitania-British-ship",
+          "accessed": "2027-01-02",
+          "quote": "The British ocean liner's demise contributed indirectly to the United States' entry into World War I."
+        },
+        {
+          "title": "Lusitania",
+          "publisher": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/topic/Lusitania-British-ship",
+          "accessed": "2027-01-02",
+          "quote": "Within 20 minutes the Lusitania had sunk, and 1,198 people were drowned. The loss of the liner and so many of its passengers, including 128 U.S. citizens, aroused a wave of indignation in the United States"
+        }
+      ],
+      "held_by": "Encyclopaedia Britannica"
+    },
+    {
+      "id": "lusitania-int-blame",
+      "kind": "interpretation",
+      "claim": "The court found no blame attached to the master or the owners.",
+      "value": "no blame on master or owners (findings 20 and 21)",
+      "sources": [
+        {
+          "title": "Lusitania Wreck Commissioner's Inquiry — Findings",
+          "publisher": "Titanic Inquiry Project",
+          "url": "https://www.titanicinquiry.org/Lusitania/Report/RepFindings.php",
+          "accessed": "2027-01-02",
+          "quote": "Was the loss of the \" Lusitania \" and/or the loss of life caused by the wrongful act or default of the master of the \" Lusitania \" or does any blame attach to him for such loss? Answer: No."
+        }
+      ],
+      "held_by": "British Wreck Commissioner's Court (Lord Mersey)"
+    }
+  ],
+  "related": [
+    {
+      "id": "lusitania-rel-lusitania-2",
+      "kind": "catalogue",
+      "slug": "lusitania-2",
+      "name": "Lusitania",
+      "claim": "Different catalogue vessel (1922 schooner). Not the 1915 liner.",
+      "value": "lusitania-2",
+      "sources": [
+        {
+          "title": "Lusitania 1922 wreck page",
+          "publisher": "Wreckship",
+          "url": "https://www.wreckship.me/wreck/lusitania-2/",
+          "accessed": "2027-01-02",
+          "quote": "Lusitania is a documented cargo/merchant shipwreck from 16 April 1922 located in international waters at coordinates 52.4000°N, 5.1670°W (exact position accuracy) with 1,199 recorded casualties."
+        }
+      ]
+    },
+    {
+      "id": "lusitania-rel-lusitania-3",
+      "kind": "catalogue",
+      "slug": "lusitania-3",
+      "name": "SS Lusitania",
+      "claim": "Catalogue dive-site row off South Africa; not the 1915 Irish wreck.",
+      "value": "lusitania-3",
+      "sources": [
+        {
+          "title": "SS Lusitania wreck page",
+          "publisher": "Wreckship",
+          "url": "https://www.wreckship.me/wreck/lusitania-3/",
+          "accessed": "2027-01-02",
+          "quote": "SS Lusitania is a documented cargo/merchant shipwreck located in international waters at coordinates 34.3900°S, 18.4942°E (approx position accuracy)."
+        }
+      ]
+    },
+    {
+      "id": "lusitania-rel-carpathia",
+      "kind": "catalogue",
+      "slug": "carpathia",
+      "name": "RMS Carpathia",
+      "claim": "Cunard liner in the catalogue; Carpathia rescued Titanic survivors.",
+      "value": "carpathia",
+      "sources": [
+        {
+          "title": "RMS Carpathia wreck page",
+          "publisher": "Wreckship",
+          "url": "https://www.wreckship.me/wreck/carpathia/",
+          "accessed": "2027-01-02",
+          "quote": "RMS Carpathia is a documented cargo/merchant shipwreck from 17 July 1918 located off Europe at coordinates 49.4667°N, 19.7667°W (approx position accuracy)."
+        }
+      ]
+    },
+    {
+      "id": "lusitania-rel-empress-of-ireland",
+      "kind": "catalogue",
+      "slug": "empress-of-ireland",
+      "name": "RMS Empress of Ireland",
+      "claim": "National Archives notes Lord Mersey also headed the Empress of Ireland inquiry.",
+      "value": "empress-of-ireland",
+      "sources": [
+        {
+          "title": "RMS Empress of Ireland wreck page",
+          "publisher": "Wreckship",
+          "url": "https://www.wreckship.me/wreck/empress-of-ireland/",
+          "accessed": "2027-01-02",
+          "quote": "RMS Empress of Ireland is a documented passenger/ferry shipwreck from 29 May 1914 located in St. Lawrence River, Canada at coordinates 48.6250°N, 68.4083°W (exact position accuracy) with 1,012 recorded casualties."
+        }
+      ]
+    }
+  ],
+  "conflicts": [
+    "Deaths: catalogue, Mersey report, and Britannica agree on 1,198.",
+    "Americans: catalogue description and Britannica 128 US citizens; Mersey passenger table 159 Americans aboard and 124 American passengers perished.",
+    "Length/tonnage: Mersey 755 ft / 30,395 gross vs Britannica some 787 ft / approximately 31,550 tons.",
+    "Distance to shore: inquiry 10–15 miles off Old Head of Kinsale; Irish Marine Notice approximately 12 miles south of the Old Head.",
+    "Catalogue coordinates 51.4, -8.55 vs Irish wreck position 51° 24.7452'N, 8° 32.8698'W.",
+    "U-20 is named in the catalogue description; the Mersey findings say the submarine was not identified but was German. Catalogue slug u-20 is a different later wreck row, not the 1915 boat."
+  ],
+  "unverified": [
+    "The U-20 identity is widely stated but was not confirmed on the fetched Mersey findings page, which says the submarine was not identified.",
+    "Timezone of the 2:10 p.m. strike was not named on the fetched report page."
+  ],
+  "factCheck": {
+    "status": "pending"
+  }
+}
