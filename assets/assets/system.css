@@ -718,8 +718,13 @@ html:not([data-tone="dark"]) :is(.frame--cta, .frame--lit, .footer--statement) {
     display: inline-grid; place-items: center; margin-left: auto; width: 44px; height: 44px; border-radius: var(--r-btn);
     border: 1px solid var(--line-strong); background: transparent; color: var(--ink); cursor: pointer; flex: none;
   }
+  header.nav.is-open {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
   .nav.is-open .nav__links {
     display: flex; flex-direction: column; position: fixed; top: var(--nav); left: 0; right: 0; bottom: 0;
+    margin-left: 0 !important;
     padding: var(--s-4) var(--gut) calc(var(--btn-h) * 2 + 56px); background: var(--bg); overflow-y: auto; gap: 0;
   }
   .nav.is-open .nav__item { display: grid; grid-template-columns: 1fr auto; height: auto; border-bottom: 1px solid var(--line); }

@@ -248,8 +248,8 @@
     const isMobile = els.chartWrap.clientWidth < 520;
     const W = isMobile ? 420 : 920;
     const H = isMobile ? 220 : 250;
-    const padL = isMobile ? 38 : 46;
-    const padR = isMobile ? 10 : 16;
+    const padL = isMobile ? 44 : 46;
+    const padR = isMobile ? 18 : 16;
     const padT = 18;
     const padB = isMobile ? 36 : 42;
     const plotW = W - padL - padR;

@@ -430,7 +430,7 @@ export async function onRequestGet({ params, env, request, waitUntil }) {
 
   // Safe Cloudflare edge cache lookup for canonical production GETs (never cache previews/queries)
   // Versioned cache key so every SSR schema/template deploy invalidates stale edge PoP entries immediately.
-  const RENDER_CACHE_VERSION = 'v20270101-mobile1';
+  const RENDER_CACHE_VERSION = 'v20270101-mobile2';
   const reqUrl = new URL(request.url);
   const canUseEdgeCache =
     typeof caches !== 'undefined' &&
@@ -1136,6 +1136,7 @@ header.nav .nav__actions .btn--primary:hover { filter: brightness(1.1); }
 /* Editorial Wreck Hero */
 .ws-hero {
   position: relative;
+  overflow-x: clip;
   padding: clamp(32px, 4.5vw, 56px) 0 clamp(40px, 5vw, 64px);
   background:
     radial-gradient(ellipse 72% 62% at 18% 0%, rgba(var(--wreck-color-rgb), 0.16) 0%, transparent 65%),
@@ -1149,8 +1150,9 @@ header.nav .nav__actions .btn--primary:hover { filter: brightness(1.1); }
   gap: clamp(28px, 4vw, 52px);
   align-items: center;
 }
+.ws-hero__grid > * { min-width: 0; }
 @media (max-width: 960px) {
-  .ws-hero__grid { grid-template-columns: 1fr; }
+  .ws-hero__grid { grid-template-columns: minmax(0, 1fr); }
 }
 .ws-hero__badges {
   display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 16px;
