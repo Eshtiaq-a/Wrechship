@@ -1,0 +1,108 @@
+# Expansion shared JS API
+
+Owner: shared-JS (`expansion/shared/shared-js`). Plain ES modules under `assets/expansion/`. No dependencies. CSP-safe (no `eval`, no inline handlers).
+
+Consumers import published functions. Data modules receive decoded state from `readState`; they do not parse `location.search`.
+
+## Modules
+
+| File | Exports |
+|---|---|
+| `data.js` | `loadIndex`, `getBySlug`, `knownDeaths`, `deathsLabel`, `deathsKind`, `deathsBounds`, `normalizeIndex`, `rowsOf`, `clearIndexCache`, `IndexLoadError`, `CATALOGUE_N` |
+| `url-state.js` | `readState`, `writeState`, `URL_KEYS`, `DEFAULT_SCHEMA` |
+| `escape.js` | `escapeHtml`, `escapeAttr`, `safeUrl`, `escapeUrlAttr` |
+| `facets.js` | `applyFilters`, `facetCounts`, `facetValue`, `rowMatches` |
+| `format.js` | `formatNumber`, `formatYear`, `formatDate`, `formatRange`, `parseDeathsRange`, `UNKNOWN_LABEL`, `UNKNOWN_TOKEN` |
+
+## Index contract
+
+`loadIndex()` fetches `/data/expansion/meta.json` then `/data/expansion/index.json`.
+
+Accepted `index.json` shapes (normalized to `{ n, rows, meta }`):
+
+1. `{ n, rows: Row[] }` (preferred)
+2. `Row[]`
+3. `{ n, index: Row[] }`
+
+`meta.json` should include `{ n, generated }`. Session cache key: `wreckship:expansion:index:` + `meta.generated`. Cache misses, quota errors, and private-mode storage fall through to the network. Failures throw `IndexLoadError` with `code` of `network` | `http` | `parse` | `invalid` | `unsupported`.
+
+Row fields: `slug, name, year|null, date|null, lat, lon, cls, deaths|null, deathsText|null, seaId, precision, periodId, regionId, oceanId`.
+
+- `deaths: null` and no parseable range in `deathsText` → Unknown
+- `deaths: 0` → recorded zero
+- `deathsText` like `4800-7000` with `deaths: null` → known range
+
+Production `n` is 20938 until the catalogue grows. Load validates `n === rows.length` and `meta.n` when present. Fixture indexes may use a smaller `n`.
+
+## Signatures
+
+```js
+loadIndex(): Promise<Index>
+getBySlug(index, slug): Row | null
+knownDeaths(row): number | null
+deathsLabel(row): string
+readState(search, schema): object
+writeState(state, schema): string
+escapeHtml(v): string
+escapeAttr(v): string
+applyFilters(index, state): Row[]
+facetCounts(index, state, opts?): Record<facet, Record<value, number>>
+```
+
+### Casualties
+
+- `knownDeaths(row)` returns a finite integer, including `0`. Unknown and ranges return `null`.
+- `deathsKind(row)` → `'unknown' | 'zero' | 'integer' | 'range'`
+- `deathsBounds(row)` → `{ min, max }` for integers and ranges, else `null`
+- `deathsLabel(row)` → `'Unknown'`, `'0'`, `'1,500'`, or `'4,800–7,000'`
+
+Unknown is never labelled or counted as `0`.
+
+### URL state
+
+Whitelist (`URL_KEYS`, stable write order):
+
+`q, yearFrom, yearTo, year, period, cls, deathsMin, deathsMax, deaths, sea, region, ocean, sort, page, ids, a, b, difficulty, challenge`
+
+- `readState` accepts `location.search`, a query string, `URLSearchParams`, or a `URL`.
+- Returned object has a null prototype. Keys `__proto__`, `constructor`, `prototype`, and any key outside the schema are dropped.
+- Multi-value facets accept commas or repeated keys. Unknown buckets use `unknown`.
+- Integers are clamped: years 1200–2149, deaths 0–100000, page 1–10000. Inverted ranges are swapped.
+- `writeState` returns a query string without `?`. Default `page=1` is omitted.
+- Pass `{ keys: { ... } }` or a field map to restrict a page to a subset of keys. Empty / omitted schema uses `DEFAULT_SCHEMA`.
+
+T2 share links should use `yearFrom` / `yearTo` (published keys). `from` / `to` are not read.
+
+### Filters
+
+`applyFilters(index, state)`:
+
+- AND across facets, OR within a facet
+- `yearFrom` / `yearTo` exclude unknown years
+- `year=unknown` selects the unknown-year bucket
+- `deathsMin` or `deathsMax` exclude Unknown; ranges match on overlap
+- `deathsMin >= 1` excludes Unknown and recorded zero
+- `deathsMin = 0` keeps recorded zero and still excludes Unknown
+- `deaths=unknown` selects Unknown only (not zero, not ranges)
+- Does not paginate; UI slices with `page` (50 rows on T1)
+
+`facetCounts` defaults to `excludeSelf: true` (a facet’s counts ignore that facet’s own selection). Unknown buckets are keyed `unknown`. Deaths facet values are `unknown` | `known`.
+
+Sort keys: `name`, `-name`, `year`, `-year`, `deaths`, `-deaths`, `slug`. Unknown year/deaths sort last on ascending order.
+
+### Escaping
+
+- `escapeHtml` — text nodes (`& < >`)
+- `escapeAttr` — quoted attributes (`& < > " ' \``)
+- `safeUrl` — returns `''` for `javascript:`, `data:`, `vbscript:`, `file:`, `blob:`, protocol-relative URLs, and control characters
+- `escapeUrlAttr` — `escapeAttr(safeUrl(v))`
+
+Callers still assign with DOM APIs (`textContent`, `setAttribute`). Do not concatenate unescaped catalogue strings into HTML.
+
+## Tests
+
+```bash
+node tests/test_expansion_modules.mjs
+```
+
+Fixture: `tests/fixtures/expansion/{index,meta}.json` (unknown year, unknown deaths, recorded 0, ranges, XSS name).
