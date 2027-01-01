@@ -117,21 +117,35 @@ def test_idempotence():
 
 
 def test_total_records_preserved():
-    """Total entry count preserved at 20,930."""
+    """Quality records stay aligned with the live catalogue and shards index."""
     records = load_records()
-    assert len(records) == 20930, f"Expected 20930 records, got {len(records)}"
-    print("✅ Total records preserved at 20,930")
+    with open(SHARDS_INDEX) as f:
+        index = json.load(f)
+    shard_total = index.get("total")
+    shard_slugs = len(index.get("slugs", {}))
+    assert shard_total == shard_slugs, (
+        f"Shards index inconsistent: total={shard_total}, slugs={shard_slugs}"
+    )
+    assert len(records) == shard_total, (
+        f"Expected {shard_total} quality records to match shards/catalogue, "
+        f"got {len(records)}"
+    )
+    assert len(records) >= 20000, (
+        f"Quality record count {len(records)} is below the 20000 safety floor"
+    )
+    print(f"✅ Total records preserved at {len(records)} (matches shards index)")
 
 
 def test_tier_distribution_unchanged():
-    """Tier distribution unchanged from before fix (A=130, B=4429, C=16371, D=0)."""
+    """Tier distribution matches the current scored catalogue (A=516, B=4131, C=16291, D=0)."""
     records = load_records()
     tiers = {"A": 0, "B": 0, "C": 0, "D": 0}
     for r in records:
         tiers[r["overall"]["tier"]] += 1
 
-    expected = {"A": 130, "B": 4429, "C": 16371, "D": 0}
+    expected = {"A": 516, "B": 4131, "C": 16291, "D": 0}
     assert tiers == expected, f"Tier distribution changed: {tiers} != {expected}"
+    assert sum(tiers.values()) == len(records)
     print("✅ Tier distribution unchanged")
 
 

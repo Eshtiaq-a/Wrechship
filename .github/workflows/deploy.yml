@@ -46,14 +46,7 @@ jobs:
             echo "ERROR: dist/data/shards/index.json missing" >&2
             exit 1
           fi
-          python3 -c "
-          import json, sys
-          with open('dist/data/shards/index.json') as f:
-              idx = json.load(f)
-          assert idx.get('total') == 20930, f'total={idx.get(\"total\")}'
-          assert len(idx.get('slugs', {})) == 20930, f'slugs={len(idx.get(\"slugs\", {}))}'
-          print('shard index OK:', idx['total'], 'slugs,', idx['chunks'], 'chunks')
-          "
+          python3 scripts/catalogue_guard.py --shards dist/data/shards/index.json
 
       - name: Deploy dist to Cloudflare Pages
         uses: cloudflare/wrangler-action@v3

@@ -6,9 +6,10 @@ Prints PASS/FAIL lines. Run: python3 tests/test_provenance.py
 
 import sys
 import os
+from pathlib import Path
 
-# Add scripts to path
-sys.path.insert(0, "/Users/eshtiaqahmad/ship wrech /scripts")
+# Add scripts to path (repo-relative; works on any checkout)
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 
 from llm.provenance import (
     TRUST_LEVELS,

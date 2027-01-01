@@ -11,7 +11,7 @@ from datetime import datetime
 from pathlib import Path
 
 
-BASE_DIR = Path("/Users/eshtiaqahmad/ship wrech ")
+BASE_DIR = Path(__file__).resolve().parents[2]
 DEDUPED_JSON = BASE_DIR / "ingest" / "data" / "processed" / "wikidata_deduped.json"
 INGEST_SCRIPT = BASE_DIR / "scripts" / "ingest_incidents.py"
 

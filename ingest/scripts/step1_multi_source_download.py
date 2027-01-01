@@ -17,7 +17,7 @@ import requests
 from tqdm import tqdm
 
 # Configuration - use absolute paths
-BASE_DIR = Path("/Users/eshtiaqahmad/ship wrech /ingest")
+BASE_DIR = Path(__file__).resolve().parent.parent
 OUTPUT_DIR = BASE_DIR / "data" / "raw"
 PROCESSED_DIR = BASE_DIR / "data" / "processed"
 

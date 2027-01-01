@@ -38,7 +38,7 @@ def _make_fake_shards(tmp: Path, slugs, chunks) -> None:
     """Write index.json + chunk files so resolve_pilot_records succeeds."""
     tmp.mkdir(parents=True, exist_ok=True)
     (tmp / "index.json").write_text(json.dumps(
-        {"total": ep.EXPECTED_CATALOGUE_TOTAL, "slugs": slugs}))
+        {"total": len(slugs), "slugs": slugs}))
     for ci, records in chunks.items():
         (tmp / f"wrecks-{ci}.json").write_text(json.dumps(records))
 

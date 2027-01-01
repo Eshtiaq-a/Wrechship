@@ -104,7 +104,7 @@ function checkHtml(html, name, slug) {
   const cm = html.match(/<link[^>]*rel=["']canonical["'][^>]*>/i);
   const hm = cm ? cm[0].match(/href=["']([^"']+)["']/i) : null;
   r.canonical = hm ? hm[1] : null;
-  r.canonical_expected = `https://wrechship.pages.dev/wreck/${slug}/`;
+  r.canonical_expected = `https://www.wreckship.me/wreck/${slug}/`;
   r.canonical_ok = r.canonical === r.canonical_expected;
 
   r.jsonld_parsed = 0;
@@ -354,7 +354,7 @@ async function runSecurityTests(rendererMod, apiMod) {
   // 3. Alias canonical (renderer + API must agree on the resolved target)
   const aliasOut = {
     requested: SEC_ALIAS.requested,
-    expected_canonical: `https://wrechship.pages.dev/wreck/${SEC_ALIAS.target}/`,
+    expected_canonical: `https://www.wreckship.me/wreck/${SEC_ALIAS.target}/`,
   };
   try {
     const res = await callFn(rendererMod, SEC_ALIAS.requested, 'page');

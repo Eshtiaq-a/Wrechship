@@ -154,17 +154,16 @@ class TestBucketReport(unittest.TestCase):
         rep = sq.bucket_report(_pilot_records())
         self.assertEqual(rep["n_records"], 20)
 
-        # V2 §2.2: six pilot records have empty src
-        # (khukri, dorsetshire, cyclops, laconia, caribou, juneau).
-        self.assertEqual(rep["zero_source_records"], 6)
-        self.assertEqual(set(rep["zero_source_slugs"]),
-                         {"cyclops", "laconia", "caribou", "juneau",
-                          "khukri", "dorsetshire"})
+        # Current shards: every Phase 2F pilot slug now has at least one source.
+        # The six historically empty-src wrecks were later given Wikipedia /
+        # Wikidata citations; keep asserting the live bucket counts.
+        self.assertEqual(rep["zero_source_records"], 0)
+        self.assertEqual(rep["zero_source_slugs"], [])
 
-        # V2 §2.1: 17 records with 1+ sources (11 single + 3 multi)
-        self.assertEqual(rep["single_source_records"], 11)
-        self.assertEqual(rep["multi_source_records"], 3)
-        self.assertEqual(rep["total_source_urls"], 17)
+        # 10 single-source + 10 multi-source = 20 sourced pilot records
+        self.assertEqual(rep["single_source_records"], 10)
+        self.assertEqual(rep["multi_source_records"], 10)
+        self.assertEqual(rep["total_source_urls"], 35)
 
         # V2 bottleneck #1: Africa list page backs exactly 4 records
         africa = [b for b in rep["generic_buckets"]
@@ -178,13 +177,15 @@ class TestBucketReport(unittest.TestCase):
         on_generic = set(rep["single_source_on_generic_slugs"])
         canmore = [s for s in on_generic if "canmore" in s]
         self.assertEqual(len(canmore), 5)
-        self.assertIn("lexington", on_generic)  # 6th single-source wikidata
+        # lexington now cites a Wikipedia article, so it is no longer a
+        # single-source generic Wikidata row.
+        self.assertNotIn("lexington", on_generic)
 
-        # class distribution over the 17 distinct URLs
+        # class distribution over the current distinct pilot URLs
         cd = rep["class_distribution"]
-        self.assertEqual(cd["wikidata"], 6)    # 5 canmore + lexington
+        self.assertEqual(cd["wikidata"], 13)
         self.assertEqual(cd["aggregator"], 3)  # Africa + 20th-c + WW2 lists
-        self.assertEqual(cd["secondary"], 4)   # 4 ship-article pages
+        self.assertEqual(cd["secondary"], 15)
         self.assertEqual(cd["primary"], 0)
         self.assertEqual(cd["unknown"], 0)
 

@@ -13,7 +13,7 @@ This test suite validates the data pipeline components:
 ## Running the Tests
 
 ```bash
-cd "/Users/eshtiaqahmad/ship wrech "
+# From the repository root
 python -m pytest tests/pipeline_tests.py -v
 ```
 

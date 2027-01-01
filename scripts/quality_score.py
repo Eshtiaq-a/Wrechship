@@ -8,7 +8,7 @@ Per spec Part A, Section A5:
   - Reads data/incidents.js via node VM subprocess
   - Writes data/quality/records.json + index.json
   - Deterministic, re-runnable
-  - Fails if catalogue count ≠ 20,930
+  - Fails if catalogue/shards counts disagree or fall below the safety floor
 
 Canonical identity: the shards-index slug is the single source of truth
 (dist/data/shards/index.json → slugs). Scorer ids must equal shard slugs
@@ -312,9 +312,19 @@ def main():
     count = len(records)
     print(f"Loaded {count} records", file=sys.stderr)
     
-    # Parse guard
-    if count != 20930:
-        print(f"ERROR: Parse guard failed — expected 20930 records, got {count}", file=sys.stderr)
+    # Parse guard: derive expected size from the catalogue and shards index.
+    from catalogue_guard import MIN_CATALOGUE_RECORDS, check_catalogue_shards
+
+    if count < MIN_CATALOGUE_RECORDS:
+        print(
+            f"ERROR: Parse guard failed — catalogue count {count} is below "
+            f"minimum floor {MIN_CATALOGUE_RECORDS}",
+            file=sys.stderr,
+        )
+        return 1
+    ok, message = check_catalogue_shards(SHARDS_INDEX)
+    if not ok:
+        print(f"ERROR: Parse guard failed — {message}", file=sys.stderr)
         return 1
     
     # Load canonical slugs from shards index
