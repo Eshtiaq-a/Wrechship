@@ -53403,7 +53403,8 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103780874"
+   "https://www.wikidata.org/wiki/Q103780874",
+   "https://en.wikipedia.org/wiki/Taurus_KEPD_350"
   ]
  },
  {
@@ -53429,9 +53430,10 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "approx",
-  desc: "shipwreck off the Scottish coast",
+  desc: "Harriet Bradford Tiffany Stewart (June 24, 1798 – September 6, 1830) was an American missionary to the Sandwich Islands. Stewart's father died while she was very young, and she passed her youth chiefly under the guardianship of an uncle, in Albany, New York.",
   src: [
-   "https://www.wikidata.org/wiki/Q103781051"
+   "https://www.wikidata.org/wiki/Q103781051",
+   "https://en.wikipedia.org/wiki/Harriet_Bradford_Tiffany_Stewart"
   ]
  },
  {
@@ -53473,7 +53475,8 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck imported from Canmore, Nov 2020",
   src: [
-   "https://www.wikidata.org/wiki/Q103780878"
+   "https://www.wikidata.org/wiki/Q103780878",
+   "https://en.wikipedia.org/wiki/Arthur_Wellesley%2C_1st_Duke_of_Wellington"
   ]
  },
  {
@@ -53543,7 +53546,9 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103781079"
+   "https://www.wikidata.org/wiki/Q103781079",
+   "https://en.wikipedia.org/wiki/Replenishment_oiler",
+   "https://www.wikidata.org/wiki/Q162986"
   ]
  },
  {
@@ -53562,16 +53567,17 @@ const INCIDENTS = [
  },
  {
   name: "Archibald",
-  date: "Unknown",
+  date: "1912",
   lat: 54.663691,
   lon: -4.704043,
   cls: "cargo",
   deaths: "Unknown",
   sea: "international waters",
   precision: "approx",
-  desc: "shipwreck off the Scottish coast",
+  desc: "Archibald Willingham DeGraffenreid Clarendon Butt (September 26, 1865 – April 15, 1912) was an American Army officer and aide to presidents Theodore Roosevelt and William Howard Taft. He died in the sinking of the British liner Titanic in 1912.",
   src: [
-   "https://www.wikidata.org/wiki/Q103780915"
+   "https://www.wikidata.org/wiki/Q103780915",
+   "https://en.wikipedia.org/wiki/Archibald_Butt"
   ]
  },
  {
@@ -53585,7 +53591,9 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103780991"
+   "https://www.wikidata.org/wiki/Q103780991",
+   "https://en.wikipedia.org/wiki/Molly_(1778_ship)",
+   "https://www.wikidata.org/wiki/Q111169984"
   ]
  },
  {
@@ -53695,9 +53703,10 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "approx",
-  desc: "shipwreck off the Scottish coast",
+  desc: "SB Cambria is a preserved spritsail Thames sailing barge now used for sail training. Cambria is a sister to the spritsail SB Hibernia which was lost off the coast of Norfolk on the evening of 9/10 November 1937.",
   src: [
-   "https://www.wikidata.org/wiki/Q103780865"
+   "https://www.wikidata.org/wiki/Q103780865",
+   "https://en.wikipedia.org/wiki/SB_Cambria"
   ]
  },
  {
@@ -53753,7 +53762,8 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103780942"
+   "https://www.wikidata.org/wiki/Q103780942",
+   "https://en.wikipedia.org/wiki/HMS_Boomerang"
   ]
  },
  {
@@ -53772,16 +53782,18 @@ const INCIDENTS = [
  },
  {
   name: "Rose",
-  date: "Unknown",
+  date: "1545-07-19",
   lat: 54.696162,
   lon: -4.894374,
   cls: "cargo",
   deaths: "Unknown",
   sea: "international waters",
   precision: "approx",
-  desc: "shipwreck off the Scottish coast",
+  desc: "The Mary Rose was a carrack in the English Tudor navy of King Henry VIII. She led the attack on the galleys of a French invasion fleet, but sank off Spithead, the naval anchorage outside Portsmouth.",
   src: [
-   "https://www.wikidata.org/wiki/Q103781214"
+   "https://www.wikidata.org/wiki/Q103781214",
+   "https://en.wikipedia.org/wiki/Mary_Rose",
+   "https://www.wikidata.org/wiki/Q544894"
   ]
  },
  {
@@ -53823,7 +53835,9 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103780994"
+   "https://www.wikidata.org/wiki/Q103780994",
+   "https://en.wikipedia.org/wiki/USS_Nebraska_(BB-14)",
+   "https://www.wikidata.org/wiki/Q3273984"
   ]
  },
  {
@@ -53877,9 +53891,11 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "approx",
-  desc: "shipwreck off the Scottish coast",
+  desc: "RMS Corfu was a Royal Mail Ship and ocean liner operated by P&O between 1931 and 1961. On 10 July 1940 she collided with HMS Hermes in the Atlantic Ocean and was damaged and abandoned.",
   src: [
-   "https://www.wikidata.org/wiki/Q103780735"
+   "https://www.wikidata.org/wiki/Q103780735",
+   "https://en.wikipedia.org/wiki/RMS_Corfu",
+   "https://www.wikidata.org/wiki/Q1132682"
   ]
  },
  {
@@ -53891,28 +53907,30 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "approx",
-  desc: "shipwreck off the Scottish coast",
+  desc: "James Irving (15 December 1759 – 24 December 1791) was a Scottish slave trader, sea captain and surgeon. After he was freed, Irving returned to slave trading as a career and died on his next slaving voyage.",
   src: [
-   "https://www.wikidata.org/wiki/Q103780760"
+   "https://www.wikidata.org/wiki/Q103780760",
+   "https://en.wikipedia.org/wiki/James_Irving_(slave_trader)"
   ]
  },
  {
   name: "Ellen",
-  date: "Unknown",
+  date: "1881-04-08",
   lat: 54.99555,
   lon: -5.077364,
   cls: "cargo",
   deaths: "Unknown",
   sea: "international waters",
   precision: "approx",
-  desc: "shipwreck off the Scottish coast",
+  desc: "Ellen Bird (8 April 1881 – 11 September 1949) was an English-born American woman who survived the sinking of the Titanic on 15 April 1912, where she was travelling as a maid of first-class passengers Isidor and Ida Straus, who famously remained on the ship together, with Ida refusing to leave her husband as she was urged to board lifeboat 8.",
   src: [
-   "https://www.wikidata.org/wiki/Q103780600"
+   "https://www.wikidata.org/wiki/Q103780600",
+   "https://en.wikipedia.org/wiki/Ellen_Bird"
   ]
  },
  {
   name: "Betsey",
-  date: "Unknown",
+  date: "1805",
   lat: 54.826022,
   lon: -5.097198,
   cls: "cargo",
@@ -53921,7 +53939,9 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103780956"
+   "https://www.wikidata.org/wiki/Q103780956",
+   "https://en.wikipedia.org/wiki/Betsey_(schooner)",
+   "https://www.wikidata.org/wiki/Q4898226"
   ]
  },
  {
@@ -53930,12 +53950,13 @@ const INCIDENTS = [
   lat: 54.827083,
   lon: -4.945888,
   cls: "cargo",
-  deaths: "Unknown",
+  deaths: 1733,
   sea: "international waters",
   precision: "approx",
-  desc: "shipwreck off the Scottish coast",
+  desc: "Captain Robert Boyle-Walsingham (March 1736 – 5 October 1780) was a Royal Navy officer and politician. He was killed in the Great Hurricane of 1780 while serving as a commodore onboard HMS Thunderer.",
   src: [
-   "https://www.wikidata.org/wiki/Q103781195"
+   "https://www.wikidata.org/wiki/Q103781195",
+   "https://en.wikipedia.org/wiki/Robert_Boyle"
   ]
  },
  {
@@ -54047,7 +54068,9 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103781088"
+   "https://www.wikidata.org/wiki/Q103781088",
+   "https://en.wikipedia.org/wiki/Henrietta_Marie",
+   "https://www.wikidata.org/wiki/Q1606130"
   ]
  },
  {
@@ -54073,9 +54096,11 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "approx",
-  desc: "shipwreck off the Scottish coast",
+  desc: "Zebra was a three-masted ship, built in 1818. Two passengers died before the journey began.",
   src: [
-   "https://www.wikidata.org/wiki/Q103781008"
+   "https://www.wikidata.org/wiki/Q103781008",
+   "https://en.wikipedia.org/wiki/Zebra_(ship)",
+   "https://www.wikidata.org/wiki/Q8068278"
   ]
  },
  {
@@ -54103,7 +54128,9 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103780925"
+   "https://www.wikidata.org/wiki/Q103780925",
+   "https://en.wikipedia.org/wiki/HMAS_Ballarat_(FFH_155)",
+   "https://www.wikidata.org/wiki/Q5630252"
   ]
  },
  {
@@ -54136,16 +54163,17 @@ const INCIDENTS = [
  },
  {
   name: "Lapwing",
-  date: "Unknown",
+  date: "1945-03-20",
   lat: 54.83293,
   lon: -3.698876,
   cls: "cargo",
   deaths: "Unknown",
   sea: "international waters",
   precision: "approx",
-  desc: "shipwreck off the Scottish coast",
+  desc: "HMS Lapwing (U62) was a modified Black Swan-class sloop of the Royal Navy. On 20 March 1945 HMS Lapwing was escorting part of the Russian Convoy JW 65 to Murmansk, when she was torpedoed by the German submarine U-968.",
   src: [
-   "https://www.wikidata.org/wiki/Q103781159"
+   "https://www.wikidata.org/wiki/Q103781159",
+   "https://en.wikipedia.org/wiki/HMS_Lapwing_(U62)"
   ]
  },
  {
@@ -54232,7 +54260,9 @@ const INCIDENTS = [
   desc: "1934 F-class destroyer",
   src: [
    "https://en.wikipedia.org/wiki/HMS_Firedrake_(H79)",
-   "https://www.wikidata.org/wiki/Q1564709"
+   "https://www.wikidata.org/wiki/Q1564709",
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_the_mid-Atlantic_Ocean",
+   "http://www.naval-history.net/xGM-Chrono-10DD-23F-Firedrake.htm"
   ]
  },
  {
@@ -54304,7 +54334,7 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "1916 K-class submarine",
+  desc: "HMS K4 was a British K-class submarine built by Vickers in Barrow-in-Furness. She was laid down on 28 June 1915 and commissioned on 1 January 1917, one year before the end of World War I. In January 1917 HMS K4 ran aground on Walney Island.",
   src: [
    "https://en.wikipedia.org/wiki/HMS_K4",
    "https://www.wikidata.org/wiki/Q1564962"
@@ -54319,10 +54349,11 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "1922 armed merchant cruiser",
+  desc: "HMS Jervis Bay (5 November 1940): World War II: Convoy HX 84: The armed merchant cruiser was shelled and sunk in the Atlantic Ocean south west of Iceland by German cruiser Admiral Scheer with the loss of 136 of her 201 crew. Survivors were rescued by Stureholm ((Sweden)). }} {{shipwreck list item.",
   src: [
    "https://en.wikipedia.org/wiki/HMS_Jervis_Bay",
-   "https://www.wikidata.org/wiki/Q1564948"
+   "https://www.wikidata.org/wiki/Q1564948",
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_November_1940"
   ]
  },
  {
@@ -54334,7 +54365,7 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "1936 G and H-class destroyer",
+  desc: "HMS Hunter was a H-class destroyer built for the Royal Navy in the mid-1930s. Returning to action in the Norwegian Campaign, she was sunk by German destroyers during the First Battle of Narvik in April 1940.",
   src: [
    "https://en.wikipedia.org/wiki/HMS_Hunter_(H35)",
    "https://www.wikidata.org/wiki/Q1564846"
@@ -54346,7 +54377,7 @@ const INCIDENTS = [
   lat: 40.033283,
   lon: 26.316643,
   cls: "cargo",
-  deaths: "Unknown",
+  deaths: 150,
   sea: "international waters",
   precision: "exact",
   desc: "1898 Formidable-class pre-dreadnought battleship",
@@ -54379,7 +54410,7 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "1936 G and H-class destroyer",
+  desc: "HMS Hardy was the flotilla leader for the H-class destroyers, built for the Royal Navy in the mid-1930s. During the Norwegian campaign of 1940, Hardy participated in the First Battle of Narvik where she sank one German destroyer.",
   src: [
    "https://en.wikipedia.org/wiki/HMS_Hardy_(H87)",
    "https://www.wikidata.org/wiki/Q1564791"
@@ -54456,7 +54487,8 @@ const INCIDENTS = [
   desc: "1916 Courageous-class battlecruiser",
   src: [
    "https://en.wikipedia.org/wiki/HMS_Courageous_(50)",
-   "https://www.wikidata.org/wiki/Q1476031"
+   "https://www.wikidata.org/wiki/Q1476031",
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_the_Atlantic_Ocean"
   ]
  },
  {
@@ -54486,7 +54518,8 @@ const INCIDENTS = [
   desc: "1930 B-class destroyer",
   src: [
    "https://en.wikipedia.org/wiki/HMS_Boadicea_(H65)",
-   "https://www.wikidata.org/wiki/Q1468894"
+   "https://www.wikidata.org/wiki/Q1468894",
+   "http://www.naval-history.net/xGM-Chrono-10DD-15B-Boadicea.htm"
   ]
  },
  {
@@ -54528,7 +54561,7 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "1943 S-class submarine",
+  desc: "HMS Strongbow was an S-class submarine of the Royal Navy, and part of the Third Group built of that class.",
   src: [
    "https://en.wikipedia.org/wiki/HMS_Strongbow_(P235)",
    "https://www.wikidata.org/wiki/Q1484727"
@@ -54543,7 +54576,7 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "1891 Infanta Maria Teresa-class armoured cruiser",
+  desc: "Vizcaya was an Infanta Maria Teresa-class armored cruiser of the Spanish Navy. Launched in 1891, she was sunk on 3 July 1898 at the Battle of Santiago de Cuba during the Spanish–American War.",
   src: [
    "https://en.wikipedia.org/wiki/Spanish_cruiser_Vizcaya",
    "https://www.wikidata.org/wiki/Q1439929"
@@ -54558,7 +54591,7 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "1942 U-class submarine",
+  desc: "HMS Vandal (P64) was a Royal Navy U-class submarine built by Vickers-Armstrongs at Barrow-in-Furness, yard number 838. The submarine had the shortest career of any Royal Navy submarine, being lost with all 37 onboard just four days after commissioning.",
   src: [
    "https://en.wikipedia.org/wiki/HMS_Vandal",
    "https://www.wikidata.org/wiki/Q1422470"
@@ -54573,7 +54606,7 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "1912 ocean liner converted to armed merchant cruiser",
+  desc: "RMS Empress of Asia was an ocean liner built in 1912–1913 by Fairfield Shipbuilding and Engineering at Govan on the Clyde in Scotland for Canadian Pacific Steamships. She was sunk during World War II by Japanese aircraft while transiting from Bombay to Singapore.",
   src: [
    "https://en.wikipedia.org/wiki/RMS_Empress_of_Asia",
    "https://www.wikidata.org/wiki/Q1491497"
@@ -54615,10 +54648,10 @@ const INCIDENTS = [
   lat: -41.347222,
   lon: 174.838889,
   cls: "cargo",
-  deaths: "Unknown",
+  deaths: 51,
   sea: "international waters",
   precision: "approx",
-  desc: "ship Documented shipwreck/incident record.",
+  desc: "TEV Wahine was a twin-screw, turbo-electric, roll-on/roll-off passenger ferry. She ran aground on Barrett Reef, then drifted and capsized and sank in the shallow waters near Steeple Rock at the mouth of Wellington Harbour.",
   src: [
    "https://en.wikipedia.org/wiki/TEV_Wahine",
    "https://www.wikidata.org/wiki/Q1516950"
@@ -54648,7 +54681,7 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "1939 G and H-class destroyer",
+  desc: "HMS Havant was an H-class destroyer originally ordered by the Brazilian Navy with the name Javary in the late 1930s, but was bought by the Royal Navy after the beginning of World War II in September 1939. Havant was evacuating troops from Dunkirk when she was badly damaged by Junkers Ju 87 Stuka dive bombers on 1 June and had to be scuttled.",
   src: [
    "https://en.wikipedia.org/wiki/HMS_Havant_(H32)",
    "https://www.wikidata.org/wiki/Q1471525"
@@ -54678,7 +54711,7 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "1899 ocean liner",
+  desc: "SS Galeka was a steamship built in 1899 for the Union-Castle Mail Steamship Company by Harland & Wolff. On 28 October 1916 she struck a mine laid by the German U-boat UC-26 and sank.",
   src: [
    "https://en.wikipedia.org/wiki/SS_Galeka",
    "https://www.wikidata.org/wiki/Q1389657"
@@ -54686,14 +54719,14 @@ const INCIDENTS = [
  },
  {
   name: "Temple Hall",
-  date: "Unknown",
+  date: "1981",
   lat: 28.977286,
   lon: -13.523356,
   cls: "cargo",
   deaths: "Unknown",
   sea: "international waters",
   precision: "approx",
-  desc: "motor ship wreck",
+  desc: "Temple Hall was a cargo motor ship that was built in Dundee, Scotland in 1954. In 1981 Telamon sprang a leak in a storm and was beached on Lanzarote in the Canary Islands to prevent her sinking.",
   src: [
    "https://en.wikipedia.org/wiki/Temple_Hall_(ship)",
    "https://www.wikidata.org/wiki/Q1359531"
@@ -54768,7 +54801,7 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "1943 Captain-class frigate",
+  desc: "HMS Bullen (K 469) was a Captain-class frigate of the Royal Navy during World War II. The ship was sunk by a German submarine in 1944.",
   src: [
    "https://en.wikipedia.org/wiki/HMS_Bullen",
    "https://www.wikidata.org/wiki/Q1564461"
@@ -54797,7 +54830,7 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "1934 Mogami-class cruiser",
+  desc: "Mikuma (Japanese: 三隈; named after Mikuma River) was a heavy cruiser of the Imperial Japanese Navy. During World War II she participated in the Battle of Sunda Strait in February 1942 and the Battle of Midway in June 1942, and was sunk the last day of the latter engagement, on 6 June.",
   src: [
    "https://en.wikipedia.org/wiki/Japanese_cruiser_Mikuma",
    "https://www.wikidata.org/wiki/Q1536875"
@@ -54812,10 +54845,11 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "1940 Hunt-class destroyer",
+  desc: "HMS Blankney (1958): - — A Type VIIC U-boat that was sunk by HMS Blankney and USS McCalla north of Madeira, Portugal. — }}.",
   src: [
    "https://en.wikipedia.org/wiki/HMS_Blankney",
-   "https://www.wikidata.org/wiki/Q1564414"
+   "https://www.wikidata.org/wiki/Q1564414",
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_the_mid-Atlantic_Ocean"
   ]
  },
  {
@@ -54842,7 +54876,7 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "1915 Brummer-class cruiser",
+  desc: "SMS Brummer was a minelaying light cruiser of the German Kaiserliche Marine; she was the lead ship of her class. The two cruisers sank two escorting destroyers and nine of the twelve merchant ships of the convoy.",
   src: [
    "https://en.wikipedia.org/wiki/SMS_Brummer",
    "https://www.wikidata.org/wiki/Q1546204"
@@ -54872,7 +54906,7 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "1900 liner used as a hospital ship",
+  desc: "HMHS Glenart Castle (His Majesty's Hospital Ship) was a steamship originally built as Galician in 1900 for the Union-Castle Line. On 26 February 1918, she was hit and sunk by a torpedo fired from the German U-boat UC-56.",
   src: [
    "https://en.wikipedia.org/wiki/HMHS_Glenart_Castle",
    "https://www.wikidata.org/wiki/Q1530878"
@@ -54887,7 +54921,7 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "North Sea",
   precision: "exact",
-  desc: "1779 Magicienne-class fifth-rate frigate",
+  desc: "Lutine was a frigate which served in both the French Navy and the Royal Navy. She sank among the West Frisian Islands during a storm in 1799.",
   src: [
    "https://en.wikipedia.org/wiki/HMS_Lutine_(1793)",
    "https://www.wikidata.org/wiki/Q1552963"
@@ -54902,7 +54936,7 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "1939 escort carrier",
+  desc: "HMS Audacity was a British escort carrier of the Second World War and the first of her kind to serve in the Royal Navy. She was torpedoed and sunk by a German U-boat in late 1941.",
   src: [
    "https://en.wikipedia.org/wiki/HMS_Audacity",
    "https://www.wikidata.org/wiki/Q1564348"
@@ -54976,9 +55010,10 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "steamboat Documented shipwreck/incident record.",
+  desc: "Prinsesse Ragnhild (23 October 1940): (Norway) — World War II: The passenger ship travelling from Bodø for Lofoten with 90 Norwegian passengers, a crew of 50 and about 140 German soldiers on board, struck a mine and sank in the Norwegian Sea off Landegode. 54 passengers, 25 crew and 69 Germans were lost. }}.",
   src: [
-   "https://www.wikidata.org/wiki/Q250122"
+   "https://www.wikidata.org/wiki/Q250122",
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_October_1940"
   ]
  },
  {
@@ -54990,7 +55025,7 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "1912 King George V-class dreadnought battleship",
+  desc: "HMS Audacious was the fourth and last King George V-class dreadnought battleship built for the Royal Navy in the early 1910s. Audacious slowly flooded, allowing all of her crew to be rescued, and finally sank after the British were unable to tow her to shore.",
   src: [
    "https://en.wikipedia.org/wiki/HMS_Audacious_(1912)",
    "https://www.wikidata.org/wiki/Q288299"
@@ -55020,7 +55055,7 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "1899 Viper-class destroyer",
+  desc: "HMS Viper was a Viper-class torpedo boat destroyer (or \"TBD\") built for the British Royal Navy in 1899 by Hawthorn Leslie and Company at Hebburn on the River Tyne.",
   src: [
    "https://en.wikipedia.org/wiki/HMS_Viper_(1899)",
    "https://www.wikidata.org/wiki/Q245795"
@@ -55043,7 +55078,7 @@ const INCIDENTS = [
  },
  {
   name: "Sha‘ab Abū Nuhās",
-  date: "Unknown",
+  date: "1983-04-19",
   lat: 27.575,
   lon: 33.93,
   cls: "cargo",
@@ -55053,7 +55088,8 @@ const INCIDENTS = [
   desc: "Egyptian coral reef and dive site in the Straits of Gubal in the south of the Gulf of Suez",
   src: [
    "https://en.wikipedia.org/wiki/Sha%CA%BDb_Abu_Nu%C4%A7as",
-   "https://www.wikidata.org/wiki/Q335216"
+   "https://www.wikidata.org/wiki/Q335216",
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_the_Indian_Ocean"
   ]
  },
  {
@@ -55113,7 +55149,8 @@ const INCIDENTS = [
   desc: "pirate Blackbeard's ship",
   src: [
    "https://en.wikipedia.org/wiki/Queen_Anne%27s_Revenge",
-   "https://www.wikidata.org/wiki/Q247567"
+   "https://www.wikidata.org/wiki/Q247567",
+   "https://en.wikipedia.org/wiki/Queen_Anne's_Revenge"
   ]
  },
  {
@@ -55125,7 +55162,7 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "1936 Zuihō-class aircraft carrier",
+  desc: "Zuihō (瑞鳳; \"Auspicious Phoenix\" or \"Fortunate Phoenix\") was the name ship of her class of two light aircraft carriers built for the Imperial Japanese Navy. In this last engagement, she mainly served as a decoy for the main striking forces and was sunk by American aircraft.",
   src: [
    "https://en.wikipedia.org/wiki/Japanese_aircraft_carrier_Zuih%C5%8D",
    "https://www.wikidata.org/wiki/Q228680"
@@ -55155,7 +55192,7 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "1941 Type IXC submarine",
+  desc: "German submarine U-130 was a Type IXC U-boat of Nazi Germany's Kriegsmarine during World War II. She sank 21 ships, a total of 127,608 GRT and three auxiliary warships totalling 34,407 GRT in six patrols.",
   src: [
    "https://en.wikipedia.org/wiki/German_submarine_U-130_(1941)",
    "https://www.wikidata.org/wiki/Q182833"
@@ -55248,7 +55285,8 @@ const INCIDENTS = [
   desc: "1916 Brummer-class cruiser",
   src: [
    "https://en.wikipedia.org/wiki/SMS_Bremse",
-   "https://www.wikidata.org/wiki/Q176179"
+   "https://www.wikidata.org/wiki/Q176179",
+   "https://en.wikipedia.org/wiki/Bremse_(ship)"
   ]
  },
  {
@@ -55275,7 +55313,7 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "1943 Balao-class submarine",
+  desc: "USS Hackleback (SS-295), a Balao-class submarine, was a ship of the United States Navy named after the hackleback, a freshwater fish of the sturgeon family. But on this first patrol, she played a key role in the sinking of the last of Japan's super-battleships, the Yamato.",
   src: [
    "https://en.wikipedia.org/wiki/USS_Hackleback",
    "https://www.wikidata.org/wiki/Q212049"
@@ -55335,7 +55373,7 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "1932 Canadian River-class destroyer",
+  desc: "HMS Diana was a D-class destroyer of the Royal Navy. She served for just over a month with the Canadians before being sunk in a collision with a large freighter she was escorting on 22 October 1940.",
   src: [
    "https://en.wikipedia.org/wiki/HMS_Diana_(H49)",
    "https://www.wikidata.org/wiki/Q499205"
@@ -55365,7 +55403,7 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "submarine Documented shipwreck/incident record.",
+  desc: "SM U-11 was one of 329 submarines which served in the Imperial German Navy during World War I. The boat was sunk in December 1914 after hitting a naval mine off the coast of Belgium. U-11 was built at Kaiserliche Werft Danzig between 1908 and 1910.",
   src: [
    "https://en.wikipedia.org/wiki/SM_U-11_(Germany)",
    "https://www.wikidata.org/wiki/Q474800"
@@ -55463,14 +55501,14 @@ const INCIDENTS = [
  },
  {
   name: "SS America",
-  date: "Unknown",
+  date: "1994-01-18",
   lat: 28.345833,
   lon: -14.1805,
   cls: "cargo",
   deaths: "Unknown",
   sea: "international waters",
   precision: "approx",
-  desc: "American ocean liner built in 1939",
+  desc: "SS America was an ocean liner and cruise ship built in the United States in 1940 for the United States Lines and designed by the noted American naval architect William Francis Gibbs.",
   src: [
    "https://en.wikipedia.org/wiki/SS_America_(1939)",
    "https://www.wikidata.org/wiki/Q463091"
@@ -55485,7 +55523,7 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "approx",
-  desc: "warship of the Spanish Navy",
+  desc: "The galleon San Diego was built as the trading ship San Antonio before hastily being converted into a warship of the Spanish Navy. Since San Diego could not handle the extra weight of her cannons, which led to a permanent list and put the cannon portholes below sea level, she was sunk without firing a single shot in response.",
   src: [
    "https://en.wikipedia.org/wiki/San_Diego_(ship)",
    "https://www.wikidata.org/wiki/Q499961"
@@ -55500,7 +55538,7 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "cargo steamship",
+  desc: "SS Rio de Janeiro was a German cargo steamship owned by the Hamburg Südamerikanische shipping company and registered in Hamburg. En route to Bergen, it was stopped by the Polish submarine Orzeł and sunk by torpedoes.",
   src: [
    "https://en.wikipedia.org/wiki/SS_Rio_de_Janeiro",
    "https://www.wikidata.org/wiki/Q475557"
@@ -55605,7 +55643,7 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "1930 B-class destroyer",
+  desc: "HMS Brazen was a B-class destroyer built for the Royal Navy around 1930. Brazen later began escorting coastal convoys in the English Channel and was sunk in late July 1940 by German aircraft whilst doing so.",
   src: [
    "https://en.wikipedia.org/wiki/HMS_Brazen_(H80)",
    "https://www.wikidata.org/wiki/Q502757"
@@ -55650,7 +55688,7 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "Chukchi Sea",
   precision: "exact",
-  desc: "ship built in 1934",
+  desc: "SS Chelyuskin (Russian: «Челю́скин», IPA: [tɕɪˈlʲuskʲɪn]) was a Soviet steamship, reinforced to navigate through polar ice, that in 1934 became ice-bound in Arctic waters during a navigation along the Northern Maritime Route from Murmansk to Vladivostok and sank. 111 people were on board the Chelyuskin, and all but one were rescued by air.",
   src: [
    "https://en.wikipedia.org/wiki/SS_Chelyuskin",
    "https://www.wikidata.org/wiki/Q572950"
@@ -55665,7 +55703,7 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "1941 Hiyō-class aircraft carrier",
+  desc: "Hiyō (Japanese: 飛鷹; \"Flying Hawk\") was the name ship of her class of two aircraft carriers of the Imperial Japanese Navy (IJN). Hiyō was torpedoed in mid-1943 and spent three months under repair.",
   src: [
    "https://en.wikipedia.org/wiki/Japanese_aircraft_carrier_Hiy%C5%8D",
    "https://www.wikidata.org/wiki/Q543348"
@@ -55725,7 +55763,7 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "1930 B-class destroyer",
+  desc: "HMS Keith was a B-class destroyer flotilla leader built for the Royal Navy around 1930. Initially assigned to the Mediterranean Fleet, she was placed in reserve in 1937, after repairs from a collision were completed.",
   src: [
    "https://en.wikipedia.org/wiki/HMS_Keith",
    "https://www.wikidata.org/wiki/Q502558"
@@ -55740,7 +55778,7 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "German auxiliary cruiser",
+  desc: "SMS Möwe (German pronunciation: [ˈmøːvə]; German: Seagull) was a merchant raider of the Imperial German Navy which operated against Allied shipping during World War I. Disguised as a neutral cargo ship to enable it to get close to targets, the Möwe was effective at commerce raiding, sinking 40 ships in the course of the war. Built by the Joh.",
   src: [
    "https://en.wikipedia.org/wiki/SMS_M%C3%B6we_(1914)",
    "https://www.wikidata.org/wiki/Q555400"
@@ -55830,7 +55868,7 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "1915 Type UB I submarine",
+  desc: "Seiner Majestät UB-4 was a German Type UB I submarine (U-boat) in the German Imperial Navy (German: Kaiserliche Marine) during World War I. She was sunk by a British Q-ship disguised as a fishing smack in August 1915. UB-4 was ordered in October 1914 and was laid down at the Germaniawerft shipyard in Kiel in November.",
   src: [
    "https://en.wikipedia.org/wiki/SM_UB-4",
    "https://www.wikidata.org/wiki/Q824574"
@@ -55860,7 +55898,7 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "1942 S-class submarine",
+  desc: "HMS Simoom was a third-batch S-class submarine built for the Royal Navy during World War II. From there, she conducted four patrols and attacked several ships, but only sank an Italian destroyer.",
   src: [
    "https://en.wikipedia.org/wiki/HMS_Simoom_(P225)",
    "https://www.wikidata.org/wiki/Q788204"
@@ -55890,7 +55928,7 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "1938 K-class destroyer",
+  desc: "HMS Kelly (pennant number F01) was a K-class destroyer of the British Royal Navy, and flotilla leader of her class. She was lost in action in 1941 during the Battle of Crete.",
   src: [
    "https://en.wikipedia.org/wiki/HMS_Kelly",
    "https://www.wikidata.org/wiki/Q746389"
@@ -55919,7 +55957,7 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "1929 A-class destroyer",
+  desc: "HMS Codrington was the flotilla leader for the A-class destroyers built for the Royal Navy (RN) during the 1920s. She resumed her earlier duties later that month before being bombed and sunk on 27 July at Dover.",
   src: [
    "https://en.wikipedia.org/wiki/HMS_Codrington",
    "https://www.wikidata.org/wiki/Q767546"
@@ -55964,7 +56002,7 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "1780 ship, flagship of the First Fleet",
+  desc: "HMS Sirius was a 10-gun sloop-of-war of the Royal Navy, launched in 1781 as the merchant ship Berwick. Her wreck site and surviving artefacts are now protected as part of Australia’s maritime heritage.",
   src: [
    "https://en.wikipedia.org/wiki/HMS_Sirius_(1786)",
    "https://www.wikidata.org/wiki/Q744558"
@@ -55987,14 +56025,14 @@ const INCIDENTS = [
  },
  {
   name: "MV Belpamela",
-  date: "Unknown",
+  date: "1947-04-11",
   lat: 37.733333,
   lon: -53.05,
   cls: "cargo",
   deaths: "Unknown",
   sea: "international waters",
   precision: "approx",
-  desc: "heavy-lift cargo motor ship",
+  desc: "MS Belpamela was a heavy-lift ship of the Norwegian shipping company Belships. The ship sank on 11 April 1947 off Newfoundland while on passage from New York to Cherbourg, after the cargo of 17 locomotives shifted during a storm.",
   src: [
    "https://en.wikipedia.org/wiki/MS_Belpamela",
    "https://www.wikidata.org/wiki/Q816161"
@@ -56006,10 +56044,10 @@ const INCIDENTS = [
   lat: -27.283,
   lon: 153.987,
   cls: "cargo",
-  deaths: "Unknown",
+  deaths: 63,
   sea: "international waters",
   precision: "exact",
-  desc: "shipwreck in Queensland, Australia",
+  desc: "AHS Centaur was a hospital ship which was attacked and sunk by a Japanese submarine off the coast of Queensland, Australia, on 14 May 1943. Of the 332 medical personnel and civilian crew aboard, 268 died, including 63 of the 65 army personnel.",
   src: [
    "https://en.wikipedia.org/wiki/AHS_Centaur",
    "https://www.wikidata.org/wiki/Q686392"
@@ -56017,7 +56055,7 @@ const INCIDENTS = [
  },
  {
   name: "Batavia",
-  date: "Unknown",
+  date: "1629-06-04",
   lat: -28.491644,
   lon: 113.791928,
   cls: "cargo",
@@ -56069,7 +56107,7 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "sailing ship",
+  desc: "Nuestra Señora de Atocha ('Our Lady of Atocha') was a Spanish treasure galleon and the most widely known vessel of a fleet of ships that sank in a hurricane off the Florida Keys in 1622.",
   src: [
    "https://en.wikipedia.org/wiki/Nuestra_Se%C3%B1ora_de_Atocha",
    "https://www.wikidata.org/wiki/Q1572476"
@@ -56081,10 +56119,10 @@ const INCIDENTS = [
   lat: 56.133333,
   lon: -27.083333,
   cls: "cargo",
-  deaths: "Unknown",
+  deaths: 179,
   sea: "international waters",
   precision: "exact",
-  desc: "1942 M-class destroyer",
+  desc: "ORP Orkan, formerly HMS Myrmidon, was an M-class destroyer of the Polish Navy during World War II. The destroyer was sunk by the German submarine U-378 on 8 October 1943.",
   src: [
    "https://en.wikipedia.org/wiki/ORP_Orkan_(G90)",
    "https://www.wikidata.org/wiki/Q1760614"
@@ -56099,7 +56137,7 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "1907 royal yacht",
+  desc: "HMY Alexandra was a steamship built as a British royal yacht, completed in 1908. Prins Olav was sunk by German bombers on 9 June 1940, while attempting to escape to the United Kingdom as the Norwegian Campaign was coming to an end.",
   src: [
    "https://en.wikipedia.org/wiki/HMY_Alexandra",
    "https://www.wikidata.org/wiki/Q1565706"
@@ -56117,7 +56155,8 @@ const INCIDENTS = [
   desc: "1917 V and W-class destroyer",
   src: [
    "https://en.wikipedia.org/wiki/HMS_Warwick_(D25)",
-   "https://www.wikidata.org/wiki/Q1565691"
+   "https://www.wikidata.org/wiki/Q1565691",
+   "http://www.naval-history.net/xGM-Chrono-10DD-09VW-Warwick.htm"
   ]
  },
  {
@@ -56159,7 +56198,7 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "US steamboat that exploded on April 27, 1865",
+  desc: "Sultana was a commercial side-wheel steamboat which exploded and sank on the Mississippi River on April 27, 1865, killing 1,164 people in what remains the worst maritime disaster in United States history. Constructed of wood in 1863 by the John Litherbury Boatyard in Cincinnati, Ohio, Sultana was intended for the lower Mississippi cotton trade.",
   src: [
    "https://en.wikipedia.org/wiki/Sultana_(steamboat)",
    "https://www.wikidata.org/wiki/Q1753417"
@@ -56177,7 +56216,8 @@ const INCIDENTS = [
   desc: "Norwegian merchant ship sunk in controversial circumstances in 1944",
   src: [
    "https://en.wikipedia.org/wiki/SS_Irma_(1905)",
-   "https://www.wikidata.org/wiki/Q1672957"
+   "https://www.wikidata.org/wiki/Q1672957",
+   "https://en.wikipedia.org/wiki/SS_Irma"
   ]
  },
  {
@@ -56233,7 +56273,7 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "approx",
-  desc: "ship Documented shipwreck/incident record.",
+  desc: "Hilma Hooker was a cargo ship constructed in the Netherlands, launched in 1951 as Midsland. After being seized in a drug smuggling investigation, the vessel sank at Bonaire in the Caribbean Netherlands.",
   src: [
    "https://en.wikipedia.org/wiki/Hilma_Hooker",
    "https://www.wikidata.org/wiki/Q1618842"
@@ -56251,7 +56291,8 @@ const INCIDENTS = [
   desc: "1927 Type 24 torpedo boat",
   src: [
    "https://en.wikipedia.org/wiki/German_torpedo_boat_Iltis",
-   "https://www.wikidata.org/wiki/Q1659257"
+   "https://www.wikidata.org/wiki/Q1659257",
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_the_Atlantic_Ocean"
   ]
  },
  {
@@ -56260,10 +56301,10 @@ const INCIDENTS = [
   lat: 35.25,
   lon: -15.25,
   cls: "cargo",
-  deaths: "Unknown",
+  deaths: 128,
   sea: "international waters",
   precision: "exact",
-  desc: "Dutch-built ocean liner that caught fire and sank in 1963",
+  desc: "TSMS Lakonia was an ocean liner that was launched in 1929 for Netherland Line as the ocean liner Johan van Oldenbarnevelt. On 22 December 1963 she caught fire at sea and on 29 December she sank.",
   src: [
    "https://en.wikipedia.org/wiki/TSMS_Lakonia",
    "https://www.wikidata.org/wiki/Q1801182"
@@ -56278,7 +56319,7 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "approx",
-  desc: "archaeological site in the Philippines",
+  desc: "The Pandanan Shipwreck is an archaeological site which was excavated in 1995 by the Underwater Archaeology Division of the National Museum of the Philippines in Pandanan Island, in the coast of Southern Palawan. The ship was surmised to be a Southeast Asian cargo boat travelling from either Vietnam or Southern China and is one of the best preserved pre-Spanish trading ships within the jurisdiction of Philippines.",
   src: [
    "https://en.wikipedia.org/wiki/Pandanan_shipwreck",
    "https://www.wikidata.org/wiki/Q1766157"
@@ -56373,14 +56414,14 @@ const INCIDENTS = [
  },
  {
   name: "RMS Oceanic",
-  date: "Unknown",
+  date: "1914-09-08",
   lat: 60.117007,
   lon: -1.980717,
   cls: "cargo",
   deaths: "Unknown",
   sea: "international waters",
   precision: "approx",
-  desc: "1899 ocean liner",
+  desc: "RMS Oceanic was a transatlantic ocean liner built for the White Star Line. On 8 September she ran aground and was wrecked off the island of Foula, in the Shetland Islands.",
   src: [
    "https://en.wikipedia.org/wiki/RMS_Oceanic",
    "https://www.wikidata.org/wiki/Q2302040"
@@ -56409,7 +56450,7 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "ship built in 1951, sunken in 1981",
+  desc: "Ocean Monarch was a passenger steamship that was built by Vickers-Armstrongs in 1950. In the early 1980s, she was renamed Reina del Mar and refitted for further use as a cruise ship, but a fire gutted her; and she was scuttled on 1 June 1981 after another fire broke out.",
   src: [
    "https://en.wikipedia.org/wiki/SS_Ocean_Monarch_(1950)",
    "https://www.wikidata.org/wiki/Q2337625"
@@ -56424,7 +56465,7 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "1907 C-class submarine",
+  desc: "HMS C11 was one of 38 C-class submarines built for the Royal Navy in the first decade of the 20th century. The boat was lost after being rammed in 1909.",
   src: [
    "https://en.wikipedia.org/wiki/HMS_C11",
    "https://www.wikidata.org/wiki/Q2025393"
@@ -56447,14 +56488,14 @@ const INCIDENTS = [
  },
  {
   name: "HNLMS O 12",
-  date: "Unknown",
+  date: "1945-05",
   lat: 8.666667,
   lon: 111.666667,
   cls: "cargo",
   deaths: "Unknown",
   sea: "international waters",
   precision: "approx",
-  desc: "Royal Netherlands Navy submarine",
+  desc: "HNLMS O 12 was the lead ship of her class of submarines built for the Royal Netherlands Navy during the 1930s for European service. She was scuttled by the Dutch to prevent her capture, but the boat was salvaged by Nazi Germany's Kriegsmarine and taken into service as UD-2 in 1943.",
   src: [
    "https://en.wikipedia.org/wiki/HNLMS_O_12",
    "https://www.wikidata.org/wiki/Q1963602"
@@ -56483,7 +56524,7 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "1911 Type U 5 submarine",
+  desc: "SM U-8 was one of 329 U-boats which served in the Imperial German Navy during World War I. A Type U 5 submarine, she was built at Germaniawerft in Kiel between 1909 and 1911. The boat was scuttled in the English Channel in March 1915.",
   src: [
    "https://en.wikipedia.org/wiki/SM_U-8",
    "https://www.wikidata.org/wiki/Q2207366"
@@ -56513,7 +56554,7 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "approx",
-  desc: "ship built in 1995",
+  desc: "MV Fu Shan Hai (Chinese: 富山海) was a Chinese bulk carrier which on 31 May 2003 was involved in a collision with the Polish container ship Gdynia north-west of the Danish island of Bornholm in the Baltic Sea. Later the same day Fu Shan Hai sank in 69 metres (226 ft) of water.",
   src: [
    "https://en.wikipedia.org/wiki/MV_Fu_Shan_Hai",
    "https://www.wikidata.org/wiki/Q2254160"
@@ -56528,7 +56569,7 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "approx",
-  desc: "tugboat wrecked in Lake Huron",
+  desc: "Sport was a tugboat, built in 1873 and wrecked in 1920 in Lake Huron, in the United States. The wreck site, designated 20UH105, was listed on the National Register of Historic Places in 1992.",
   src: [
    "https://en.wikipedia.org/wiki/Sport_(shipwreck)",
    "https://www.wikidata.org/wiki/Q48800450"
@@ -56610,7 +56651,7 @@ const INCIDENTS = [
  },
  {
   name: "Dago",
-  date: "Unknown",
+  date: "1915",
   lat: 59.291111,
   lon: 23.354444,
   cls: "cargo",
@@ -56662,7 +56703,8 @@ const INCIDENTS = [
   precision: "approx",
   desc: "English sailing ship, shipwreck in Estonia",
   src: [
-   "https://www.wikidata.org/wiki/Q43913612"
+   "https://www.wikidata.org/wiki/Q43913612",
+   "https://en.wikipedia.org/wiki/First_aid"
   ]
  },
  {
@@ -56718,7 +56760,7 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "iron hulled Great Lakes freighter.",
+  desc: "SS Onoko was an iron-hulled Great Lakes freighter. She was launched in 1882 in Cleveland, Ohio, by the Globe shipbuilding firm, as its hull number #4, and sank on September 14, 1915, in Lake Superior near Knife River, Minnesota.",
   src: [
    "https://en.wikipedia.org/wiki/SS_Onoko",
    "https://www.wikidata.org/wiki/Q48817179"
@@ -56770,14 +56812,14 @@ const INCIDENTS = [
  },
  {
   name: "USS Philadelphia",
-  date: "Unknown",
+  date: "1776-10-11",
   lat: 38.8912,
   lon: -77.0295,
   cls: "cargo",
   deaths: "Unknown",
   sea: "international waters",
   precision: "approx",
-  desc: "American Gunboat in 1776",
+  desc: "USS Philadelphia was a 3-gun gundalow of the Continental Navy. Philadelphia was sunk during the battle on 11 October 1776.",
   src: [
    "https://en.wikipedia.org/wiki/USS_Philadelphia_(1776)",
    "https://www.wikidata.org/wiki/Q2288745"
@@ -56792,7 +56834,7 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "1916 Königsberg-class cruiser",
+  desc: "SMS Karlsruhe was a light cruiser of the Königsberg class, built for the Kaiserliche Marine (Imperial Navy) during World War I. She was named after the earlier Karlsruhe, which had sunk in November 1914, from an accidental explosion. The new cruiser was laid down in 1914 at the Kaiserliche Werft shipyard in Kiel, launched in January 1916, and commissioned into the High Seas Fleet in November 1916.",
   src: [
    "https://en.wikipedia.org/wiki/SMS_Karlsruhe_(1916)",
    "https://www.wikidata.org/wiki/Q2206962"
@@ -56857,16 +56899,18 @@ const INCIDENTS = [
  },
  {
   name: "Najaden",
-  date: "Unknown",
+  date: "1812-07-06",
   lat: 59.539778,
   lon: 24.693293,
   cls: "cargo",
   deaths: "Unknown",
   sea: "international waters",
   precision: "approx",
-  desc: "ship Documented shipwreck/incident record.",
+  desc: "HDMS Najaden was a frigate in the Royal Danish-Norwegian Navy. She served briefly during the Gunboat War only seeing action once, when on 6 July 1812 the British ship of the line HMS Dictator and the Cruizer-class brig-sloop HMS Calypso sank her during the Battle of Lyngør.",
   src: [
-   "https://www.wikidata.org/wiki/Q43965727"
+   "https://www.wikidata.org/wiki/Q43965727",
+   "https://en.wikipedia.org/wiki/HDMS_Najaden_(1811)",
+   "https://www.wikidata.org/wiki/Q4272079"
   ]
  },
  {
@@ -56899,16 +56943,18 @@ const INCIDENTS = [
  },
  {
   name: "Margaret And Jane",
-  date: "Unknown",
+  date: "1980-07-31",
   lat: 54.936362,
   lon: -4.999273,
   cls: "cargo",
   deaths: "Unknown",
   sea: "international waters",
   precision: "approx",
-  desc: "shipwreck off the Scottish coast",
+  desc: "The FV Margaret Jane was a Canadian stern trawler based out of Lunenburg, Nova Scotia. She sank in 1980 following a collision at sea with another fishing vessel.",
   src: [
-   "https://www.wikidata.org/wiki/Q103780034"
+   "https://www.wikidata.org/wiki/Q103780034",
+   "https://en.wikipedia.org/wiki/FV_Margaret_Jane",
+   "https://www.wikidata.org/wiki/Q28231483"
   ]
  },
  {
@@ -56922,7 +56968,8 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103780307"
+   "https://www.wikidata.org/wiki/Q103780307",
+   "https://en.wikipedia.org/wiki/The_Boat_That_Rocked"
   ]
  },
  {
@@ -56936,7 +56983,8 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103780056"
+   "https://www.wikidata.org/wiki/Q103780056",
+   "https://en.wikipedia.org/wiki/TIV_MPI_Resolution"
   ]
  },
  {
@@ -56950,7 +56998,9 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103780241"
+   "https://www.wikidata.org/wiki/Q103780241",
+   "https://en.wikipedia.org/wiki/USS_Harlequin",
+   "https://www.wikidata.org/wiki/Q7870016"
   ]
  },
  {
@@ -56964,7 +57014,8 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103780150"
+   "https://www.wikidata.org/wiki/Q103780150",
+   "https://en.wikipedia.org/wiki/Pesto_alla_trapanese"
   ]
  },
  {
@@ -57034,7 +57085,8 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103780225"
+   "https://www.wikidata.org/wiki/Q103780225",
+   "https://en.wikipedia.org/wiki/ST_Empire_Rosa"
   ]
  },
  {
@@ -57053,16 +57105,18 @@ const INCIDENTS = [
  },
  {
   name: "Thetis",
-  date: "Unknown",
+  date: "2014-02",
   lat: 55.104171,
   lon: -5.011863,
   cls: "cargo",
   deaths: "Unknown",
   sea: "international waters",
   precision: "approx",
-  desc: "shipwreck off the Scottish coast",
+  desc: "Lady Thetis was a Cypriot passenger ship sunk for use as a recreational dive site in the Mediterranean Sea off Limassol, Cyprus. She used to be named Reiher and was employed as a coastal passenger vessel.",
   src: [
-   "https://www.wikidata.org/wiki/Q103780333"
+   "https://www.wikidata.org/wiki/Q103780333",
+   "https://en.wikipedia.org/wiki/Lady_Thetis",
+   "https://www.wikidata.org/wiki/Q20642361"
   ]
  },
  {
@@ -57104,7 +57158,9 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103780228"
+   "https://www.wikidata.org/wiki/Q103780228",
+   "https://en.wikipedia.org/wiki/Fancy_(pirate_ship)",
+   "https://www.wikidata.org/wiki/Q5433675"
   ]
  },
  {
@@ -57186,9 +57242,10 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "approx",
-  desc: "shipwreck off the Scottish coast",
+  desc: "San Juan de Sicilia was one of the 130 ships that formed the ill-fated Spanish Armada of 1588. Over the years the true identity of the wreck was forgotten, and rumours of gold were tied to the ship.",
   src: [
-   "https://www.wikidata.org/wiki/Q103780259"
+   "https://www.wikidata.org/wiki/Q103780259",
+   "https://en.wikipedia.org/wiki/San_Juan_de_Sicilia"
   ]
  },
  {
@@ -57216,7 +57273,8 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103780078"
+   "https://www.wikidata.org/wiki/Q103780078",
+   "https://en.wikipedia.org/wiki/Flag_of_Saint_Pierre_and_Miquelon"
   ]
  },
  {
@@ -57244,7 +57302,9 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103781254"
+   "https://www.wikidata.org/wiki/Q103781254",
+   "https://en.wikipedia.org/wiki/HMS_Severn_(P282)",
+   "https://www.wikidata.org/wiki/Q5634294"
   ]
  },
  {
@@ -57300,7 +57360,8 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103780359"
+   "https://www.wikidata.org/wiki/Q103780359",
+   "https://en.wikipedia.org/wiki/Capella_(concrete_ship)"
   ]
  },
  {
@@ -57314,12 +57375,14 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103780074"
+   "https://www.wikidata.org/wiki/Q103780074",
+   "https://en.wikipedia.org/wiki/USS_Ross_(DDG-71)",
+   "https://www.wikidata.org/wiki/Q1676508"
   ]
  },
  {
   name: "Eleanor",
-  date: "Unknown",
+  date: "1941-04",
   lat: 54.857432,
   lon: -4.818499,
   cls: "cargo",
@@ -57328,7 +57391,9 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103780293"
+   "https://www.wikidata.org/wiki/Q103780293",
+   "https://en.wikipedia.org/wiki/Eleanor_(1894_ship)",
+   "https://www.wikidata.org/wiki/Q136475644"
   ]
  },
  {
@@ -57354,9 +57419,11 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "approx",
-  desc: "shipwreck off the Scottish coast",
+  desc: "Ruby was launched at Calcutta, probably in 1800 but possibly in 1797. She was probably lost in 1813, but possibly in 1818 or 1820.",
   src: [
-   "https://www.wikidata.org/wiki/Q103780142"
+   "https://www.wikidata.org/wiki/Q103780142",
+   "https://en.wikipedia.org/wiki/Ruby_(1800_ship)",
+   "https://www.wikidata.org/wiki/Q42886744"
   ]
  },
  {
@@ -57375,16 +57442,17 @@ const INCIDENTS = [
  },
  {
   name: "The Prince",
-  date: "Unknown",
+  date: "1941",
   lat: 54.979279,
   lon: -5.185803,
   cls: "cargo",
   deaths: "Unknown",
   sea: "international waters",
   precision: "approx",
-  desc: "shipwreck off the Scottish coast",
+  desc: "HMS Prince of Wales (R09) is the second Queen Elizabeth-class aircraft carrier and the Fleet Flagship of the Royal Navy. The ship's commissioning date marked the 78th anniversary of the sinking of her predecessor, a World War II era battleship which was lost in action along with HMS Repulse in 1941.",
   src: [
-   "https://www.wikidata.org/wiki/Q103780431"
+   "https://www.wikidata.org/wiki/Q103780431",
+   "https://en.wikipedia.org/wiki/HMS_Prince_of_Wales_(R09)"
   ]
  },
  {
@@ -57412,7 +57480,8 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103780539"
+   "https://www.wikidata.org/wiki/Q103780539",
+   "https://en.wikipedia.org/wiki/HMCS_Gulnare"
   ]
  },
  {
@@ -57459,7 +57528,7 @@ const INCIDENTS = [
  },
  {
   name: "Cynthia",
-  date: "Unknown",
+  date: "1941-12-07",
   lat: 54.771728,
   lon: -4.614684,
   cls: "cargo",
@@ -57468,7 +57537,8 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103780191"
+   "https://www.wikidata.org/wiki/Q103780191",
+   "https://en.wikipedia.org/wiki/SS_Cynthia_Olson"
   ]
  },
  {
@@ -57477,12 +57547,14 @@ const INCIDENTS = [
   lat: 55.000697,
   lon: -5.087165,
   cls: "cargo",
-  deaths: "Unknown",
+  deaths: 314,
   sea: "international waters",
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103780271"
+   "https://www.wikidata.org/wiki/Q103780271",
+   "https://en.wikipedia.org/wiki/Operation_Prosperity_Guardian",
+   "https://www.wikidata.org/wiki/Q123912788"
   ]
  },
  {
@@ -57524,7 +57596,8 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103780473"
+   "https://www.wikidata.org/wiki/Q103780473",
+   "https://en.wikipedia.org/wiki/Windward_and_leeward"
   ]
  },
  {
@@ -57538,7 +57611,9 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103780337"
+   "https://www.wikidata.org/wiki/Q103780337",
+   "https://en.wikipedia.org/wiki/HMS_Arethusa_(1913)",
+   "https://www.wikidata.org/wiki/Q15222443"
   ]
  },
  {
@@ -57571,16 +57646,17 @@ const INCIDENTS = [
  },
  {
   name: "Solway",
-  date: "Unknown",
+  date: "2000-01-11",
   lat: 54.83293,
   lon: -3.698876,
   cls: "cargo",
   deaths: "Unknown",
   sea: "international waters",
   precision: "approx",
-  desc: "shipwreck off the Scottish coast",
+  desc: "Solway Harvester was a scallop dredger from Kirkcudbright, Scotland, which sank off the coast of Douglas, Isle of Man, in heavy seas on 11 January 2000 with the loss of all seven crew members. Following salvage, the damaged ship was taken to Douglas, where she remained until dismantled for scrap in January 2014.",
   src: [
-   "https://www.wikidata.org/wiki/Q103780094"
+   "https://www.wikidata.org/wiki/Q103780094",
+   "https://en.wikipedia.org/wiki/Solway_Harvester"
   ]
  },
  {
@@ -57636,7 +57712,9 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103780118"
+   "https://www.wikidata.org/wiki/Q103780118",
+   "https://en.wikipedia.org/wiki/MS_Monarch",
+   "https://www.wikidata.org/wiki/Q2667937"
   ]
  },
  {
@@ -57678,7 +57756,8 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103780415"
+   "https://www.wikidata.org/wiki/Q103780415",
+   "https://en.wikipedia.org/wiki/Raul_Julia"
   ]
  },
  {
@@ -57720,7 +57799,9 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103780374"
+   "https://www.wikidata.org/wiki/Q103780374",
+   "https://en.wikipedia.org/wiki/Short_Seamew",
+   "https://www.wikidata.org/wiki/Q7501906"
   ]
  },
  {
@@ -57734,7 +57815,8 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103780512"
+   "https://www.wikidata.org/wiki/Q103780512",
+   "https://en.wikipedia.org/wiki/Bastard_sturgeon"
   ]
  },
  {
@@ -57748,21 +57830,24 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103780101"
+   "https://www.wikidata.org/wiki/Q103780101",
+   "https://en.wikipedia.org/wiki/Starship",
+   "https://www.wikidata.org/wiki/Q2003852"
   ]
  },
  {
   name: "Sir Sidney",
-  date: "Unknown",
+  date: "1812-12-21",
   lat: 54.77818,
   lon: -4.09655,
   cls: "cargo",
   deaths: "Unknown",
   sea: "international waters",
   precision: "approx",
-  desc: "shipwreck off the Scottish coast",
+  desc: "Sir Sidney Smith was a ship launched in 1802 at Dover. The valuable cargo on Sir Sidney Smith, which was totally lost, was the subject of cases in New York and London courts.",
   src: [
-   "https://www.wikidata.org/wiki/Q103780090"
+   "https://www.wikidata.org/wiki/Q103780090",
+   "https://en.wikipedia.org/wiki/Sir_Sidney_Smith_(1802_ship)"
   ]
  },
  {
@@ -57790,7 +57875,8 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103780199"
+   "https://www.wikidata.org/wiki/Q103780199",
+   "https://en.wikipedia.org/wiki/Catalina_Island_(Dominican_Republic)"
   ]
  },
  {
@@ -57860,7 +57946,9 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103780234"
+   "https://www.wikidata.org/wiki/Q103780234",
+   "https://en.wikipedia.org/wiki/Royal_George_(ship)",
+   "https://www.wikidata.org/wiki/Q60794402"
   ]
  },
  {
@@ -57888,7 +57976,9 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103780341"
+   "https://www.wikidata.org/wiki/Q103780341",
+   "https://en.wikipedia.org/wiki/Spanish_ship_Argonauta_(1798)",
+   "https://www.wikidata.org/wiki/Q5703755"
   ]
  },
  {
@@ -57944,7 +58034,9 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103780367"
+   "https://www.wikidata.org/wiki/Q103780367",
+   "https://en.wikipedia.org/wiki/John_and_James_(1792_ship)",
+   "https://www.wikidata.org/wiki/Q55615260"
   ]
  },
  {
@@ -58026,9 +58118,11 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "approx",
-  desc: "shipwreck off the Scottish coast",
+  desc: "HMS Diligence was the name ship of her class of brig-sloops of the Royal Navy. She was launched in 1795 and lost in 1800.",
   src: [
-   "https://www.wikidata.org/wiki/Q103780289"
+   "https://www.wikidata.org/wiki/Q103780289",
+   "https://en.wikipedia.org/wiki/HMS_Diligence_(1795)",
+   "https://www.wikidata.org/wiki/Q15693945"
   ]
  },
  {
@@ -58070,7 +58164,9 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103780044"
+   "https://www.wikidata.org/wiki/Q103780044",
+   "https://en.wikipedia.org/wiki/MS_Nordstjernen",
+   "https://www.wikidata.org/wiki/Q1413757"
   ]
  },
  {
@@ -58098,7 +58194,9 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103780326"
+   "https://www.wikidata.org/wiki/Q103780326",
+   "https://en.wikipedia.org/wiki/HMS_St_Vincent_(1908)",
+   "https://www.wikidata.org/wiki/Q1258630"
   ]
  },
  {
@@ -58168,7 +58266,9 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103780256"
+   "https://www.wikidata.org/wiki/Q103780256",
+   "https://en.wikipedia.org/wiki/Eug%C3%A9nie_(1793_ship)",
+   "https://www.wikidata.org/wiki/Q11712871"
   ]
  },
  {
@@ -58224,7 +58324,7 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "1936 Type I submarine",
+  desc: "German submarine U-26 was one of the two Type IA ocean-going U-boats produced by Nazi Germany's Kriegsmarine. She experienced a short, but successful combat career, sinking eleven ships.",
   src: [
    "https://en.wikipedia.org/wiki/German_submarine_U-26_(1936)",
    "https://www.wikidata.org/wiki/Q621713"
@@ -58239,7 +58339,7 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "1920 Clemson-class destroyer",
+  desc: "USS Peary (DD-226) was a Clemson-class destroyer of the United States Navy. She was commissioned in 1920 and sunk by Japanese aircraft at Darwin, Northern Territory, Australia, on 19 February 1942.",
   src: [
    "https://en.wikipedia.org/wiki/USS_Peary",
    "https://www.wikidata.org/wiki/Q648984"
@@ -58254,10 +58354,11 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "1936 I-class destroyer",
+  desc: "HMS Imperial (30 June 1937): Soviet patrol ship BK-72 — Kanchazu Island incident: The K-class gunboat was shelled and sunk in the Amur River by Imperial Japanese Army artillery. Her captain and four crewmen killed.",
   src: [
    "https://en.wikipedia.org/wiki/HMS_Imperial",
-   "https://www.wikidata.org/wiki/Q624018"
+   "https://www.wikidata.org/wiki/Q624018",
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1937"
   ]
  },
  {
@@ -58284,7 +58385,7 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "1934 E-class destroyer",
+  desc: "HMS Express was an E-class minelaying destroyer built for the Royal Navy in the early 1930s. The ship was one of five British destroyers that inadvertently entered a German minefield off the Dutch coast a few months later, leading to the sinking of two destroyers and Express having her bow blown off, incapacitating her for over a year of repairs.",
   src: [
    "https://en.wikipedia.org/wiki/HMS_Express_(H61)",
    "https://www.wikidata.org/wiki/Q615525"
@@ -58299,7 +58400,7 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "1938 Type IXA submarine",
+  desc: "German submarine U-39 was a Type IXA U-boat of the Kriegsmarine that operated from 1938 to the first few days of World War II. After the crew managed to resurface with the then sinking submarine all members were captured during the evacuation.",
   src: [
    "https://en.wikipedia.org/wiki/German_submarine_U-39_(1938)",
    "https://www.wikidata.org/wiki/Q633215"
@@ -58344,7 +58445,7 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "1418 English warship, destroyed by fire in 1439",
+  desc: "Grace Dieu was the flagship of King Henry V of England and one of the largest ships of her time. The wreck is a Protected Wreck managed by Historic England.",
   src: [
    "https://en.wikipedia.org/wiki/Grace_Dieu_(ship)",
    "https://www.wikidata.org/wiki/Q635107"
@@ -58404,7 +58505,7 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "1927 ocean liner",
+  desc: "SS Laurentic was a 18,724 GRT steam ocean liner built in 1927 by Harland and Wolff, Belfast, for White Star Line. On 3–4 November 1940, a U-boat torpedoed her off the west coast of Ireland when she was on a rescue mission for another ship that had been torpedoed.",
   src: [
    "https://en.wikipedia.org/wiki/SS_Laurentic_(1927)",
    "https://www.wikidata.org/wiki/Q601368"
@@ -58434,7 +58535,7 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "approx",
-  desc: "ship Documented shipwreck/incident record.",
+  desc: "SS Antilla (or \"ES Antilla\", with \"ES\" standing for \"Elektroschiff\" German: electric ship) was a Hamburg America Line (HAPAG) cargo ship that was launched in 1939 and scuttled in 1940. Antilla was built for trade between Germany and the Caribbean, and was named accordingly; Antilla is a city in Holguín Province in eastern Cuba.",
   src: [
    "https://en.wikipedia.org/wiki/SS_Antilla_(1939)",
    "https://www.wikidata.org/wiki/Q576959"
@@ -58452,7 +58553,8 @@ const INCIDENTS = [
   desc: "1910 Moltke-class battlecruiser",
   src: [
    "https://en.wikipedia.org/wiki/SMS_Moltke",
-   "https://www.wikidata.org/wiki/Q613128"
+   "https://www.wikidata.org/wiki/Q613128",
+   "https://en.wikipedia.org/wiki/SMS_Moltke_(1877)"
   ]
  },
  {
@@ -58472,17 +58574,18 @@ const INCIDENTS = [
  },
  {
   name: "Terra Nova",
-  date: "Unknown",
+  date: "1944-06-10",
   lat: 60.2542,
   lon: -45.9292,
   cls: "cargo",
   deaths: "Unknown",
   sea: "international waters",
   precision: "approx",
-  desc: "ship Documented shipwreck/incident record.",
+  desc: "Terra Nova was a whaler and polar expedition ship. This expedition had lost its ship America, crushed by ice, during an attempt to reach the North Pole.",
   src: [
    "https://en.wikipedia.org/wiki/Terra_Nova_(ship)",
-   "https://www.wikidata.org/wiki/Q966226"
+   "https://www.wikidata.org/wiki/Q966226",
+   "https://en.wikipedia.org/wiki/SS_Tavolara_(1910)"
   ]
  },
  {
@@ -58502,14 +58605,14 @@ const INCIDENTS = [
  },
  {
   name: "SS Valencia",
-  date: "Unknown",
+  date: "1906-01-22",
   lat: 48.705556,
   lon: -125.005833,
   cls: "cargo",
   deaths: "Unknown",
   sea: "international waters",
   precision: "approx",
-  desc: "steamboat Documented shipwreck/incident record.",
+  desc: "SS Valencia was an iron-hulled passenger steamer built for the Red D Line for service between Venezuela and New York City. As her sinking killed 100 people (including all of the women and children aboard), some classify the wreck of Valencia as the worst maritime disaster in the \"Graveyard of the Pacific\", a famously treacherous area off the southwest coast of Vancouver Island.",
   src: [
    "https://en.wikipedia.org/wiki/SS_Valencia",
    "https://www.wikidata.org/wiki/Q940184"
@@ -58554,7 +58657,7 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "approx",
-  desc: "Portuguese ship",
+  desc: "The Bom Jesus was a Portuguese nau and Indiaman that set sail from Lisbon, Portugal, on Friday, March 7, 1533. Today, the Bom Jesus is the oldest known and most valuable shipwreck ever discovered off the Western coast of Sub-Saharan Africa.",
   src: [
    "https://en.wikipedia.org/wiki/Bom_Jesus_(ship)",
    "https://www.wikidata.org/wiki/Q891716"
@@ -58657,7 +58760,7 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "approx",
-  desc: "shipwreck Documented shipwreck/incident record.",
+  desc: "The Half Moon (also known as the Germania and Exen) was a racing sailboat; it sank in 1930 near Miami, Florida, United States. The wreck is outside Bear Cut, which separates Virginia Key from Key Biscayne.",
   src: [
    "https://en.wikipedia.org/wiki/Half_Moon_(shipwreck)",
    "https://www.wikidata.org/wiki/Q880543"
@@ -58672,7 +58775,7 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "approx",
-  desc: "paddle steamer",
+  desc: "Brother Jonathan was a paddle steamer that struck an uncharted rock near Point St. George, off the coast of Crescent City, California, on July 30, 1865. Only 19 people survived, making it the deadliest shipwreck up to that time on the Pacific Coast of the United States.",
   src: [
    "https://en.wikipedia.org/wiki/Brother_Jonathan_(steamer)",
    "https://www.wikidata.org/wiki/Q990782"
@@ -58717,7 +58820,7 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "1737 first-rate ship of the line",
+  desc: "HMS Victory was a 100-gun first-rate ship of the line of the Royal Navy, built to the dimensions of the 1733 proposals of the 1719 Establishment at Portsmouth Dockyard, and launched on 23 February 1737. She sank on the night of 4 October 1744 near the Channel Islands with the loss of her entire crew of 1,150.",
   src: [
    "https://en.wikipedia.org/wiki/HMS_Victory_(1737)",
    "https://www.wikidata.org/wiki/Q839283"
@@ -58729,10 +58832,10 @@ const INCIDENTS = [
   lat: 65.821111,
   lon: 12.336111,
   cls: "cargo_merchant",
-  deaths: "Unknown",
+  deaths: 2500,
   sea: "international waters",
   precision: "exact",
-  desc: "Norwegian cargo ship, 1924-1944",
+  desc: "MS Rigel was a Norwegian vessel built in Copenhagen, Denmark, in 1924. The ship was used as a German prisoner of war (POW) transport during World War II, and was sunk by British Fleet Air Arm aircraft off Norway on 27 November 1944 with more than 2,500 dead, mostly Allied POWs.",
   src: [
    "https://en.wikipedia.org/wiki/MS_Rigel",
    "https://www.wikidata.org/wiki/Q843092"
@@ -58762,7 +58865,7 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "ship Documented shipwreck/incident record.",
+  desc: "SS Sanct Svithun was a 1,376 ton steel-hulled steamship built by the German shipyard Danziger Werft and delivered to the Norwegian Stavanger-based shipping company Det Stavangerske Dampskibsselskab on 1 July 1927. She sailed the Hurtigruten route along the coast of Norway until she was lost in an air attack on 30 September 1943 during the Second World War.",
   src: [
    "https://en.wikipedia.org/wiki/SS_Sanct_Svithun",
    "https://www.wikidata.org/wiki/Q984202"
@@ -58777,7 +58880,7 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "1923 liner converted to troopship",
+  desc: "SS California was a British 16,792 GRT steam turbine ocean liner built in Glasgow in 1923 for the Anchor Line. She was bombed and abandoned, along with the Duchess of York, west of Spain after a Luftwaffe attack in July 1943.",
   src: [
    "https://en.wikipedia.org/wiki/SS_California_(1923)",
    "https://www.wikidata.org/wiki/Q1026780"
@@ -58789,10 +58892,10 @@ const INCIDENTS = [
   lat: 55.427739,
   lon: -6.301921,
   cls: "cargo",
-  deaths: "Unknown",
+  deaths: 47,
   sea: "international waters",
   precision: "exact",
-  desc: "1913 armed merchant cruiser",
+  desc: "HMS Calgarian was an Allan Line steam turbine ocean liner, under the name SS Calgarian that was built in 1914 and converted into a Royal Navy armed merchant cruiser. The Imperial German Navy U-boat U-19 sank her off Rathlin Island, Ireland on 1 March 1918.",
   src: [
    "https://en.wikipedia.org/wiki/HMS_Calgarian",
    "https://www.wikidata.org/wiki/Q1026665"
@@ -58814,14 +58917,14 @@ const INCIDENTS = [
  },
  {
   name: "Olympic Bravery",
-  date: "Unknown",
+  date: "1976-01-24",
   lat: 48.47281,
   lon: -5.10774,
   cls: "cargo",
   deaths: "Unknown",
   sea: "international waters",
   precision: "approx",
-  desc: "ship built in 1976",
+  desc: "Olympic Bravery was an oil tanker operating under a Liberian flag of convenience. The tanker sank on 24 January 1976, on the reefs of Yuzin Bay, on the north coast of Ushant Island, Brittany.",
   src: [
    "https://en.wikipedia.org/wiki/Olympic_Bravery",
    "https://www.wikidata.org/wiki/Q1029217"
@@ -58829,14 +58932,14 @@ const INCIDENTS = [
  },
  {
   name: "MT Haven",
-  date: "Unknown",
+  date: "1991",
   lat: 44.36675,
   lon: 8.700028,
   cls: "cargo",
   deaths: "Unknown",
   sea: "international waters",
   precision: "approx",
-  desc: "crude oil carrier that sank off the coast of Genoa, Italy in 1991",
+  desc: "MT Haven, formerly Amoco Milford Haven, was a VLCC (very large crude carrier), leased to Troodos Shipping (a company run by Loucas Haji-Ioannou and his son Stelios Haji-Ioannou). In 1991, while loaded with 144,000 tonnes (1 million barrels) of crude oil, the ship exploded, caught fire and sank off the coast of Genoa, Italy, killing six Cypriot crew and flooding the Mediterranean with up to 50,000 tonnes of crude oil.",
   src: [
    "https://en.wikipedia.org/wiki/MT_Haven",
    "https://www.wikidata.org/wiki/Q959696"
@@ -58911,7 +59014,7 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "1944 W and Z-class destroyer",
+  desc: "HMS Zealous was a Z-class destroyer of the Royal Navy built in 1944 by Cammell Laird. She was sunk several months after the war by missiles launched from several small Egyptian missile boats; this made her the first vessel to be sunk by a missile boat in wartime.",
   src: [
    "https://en.wikipedia.org/wiki/HMS_Zealous_(R39)",
    "https://www.wikidata.org/wiki/Q1032114"
@@ -58941,10 +59044,11 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "1925 Nelson-class battleship",
+  desc: "HMS Nelson (pennant number: 28) was the name ship of her class of two battleships built for the Royal Navy in the 1920s. In mid-1941 Nelson escorted several convoys to Malta before being torpedoed in September.",
   src: [
    "https://en.wikipedia.org/wiki/HMS_Nelson_(28)",
-   "https://www.wikidata.org/wiki/Q1032062"
+   "https://www.wikidata.org/wiki/Q1032062",
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_Lake_Superior"
   ]
  },
  {
@@ -59001,10 +59105,11 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "1937 Chitose-class aircraft carrier",
+  desc: "Chiyoda (千代田, \"Thousandth-Generation Field\") was a light aircraft carrier of the Imperial Japanese Navy during World War II. She was sunk during the Battle of Leyte Gulf by a combination of naval bombers, cruiser shellfire and destroyer-launched torpedoes.",
   src: [
    "https://en.wikipedia.org/wiki/Japanese_aircraft_carrier_Chiyoda",
-   "https://www.wikidata.org/wiki/Q1075085"
+   "https://www.wikidata.org/wiki/Q1075085",
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_the_Pacific_Ocean"
   ]
  },
  {
@@ -59024,14 +59129,14 @@ const INCIDENTS = [
  },
  {
   name: "SS City of Rio de Janeiro",
-  date: "Unknown",
+  date: "1901-02-22",
   lat: 37.813328,
   lon: -122.489044,
   cls: "cargo",
   deaths: "Unknown",
   sea: "international waters",
   precision: "approx",
-  desc: "American passenger ship built in 1878; sank in 1901",
+  desc: "SS City of Rio de Janeiro was an iron-hulled steam-powered passenger ship, launched in 1878, which sailed between San Francisco and various Asian Pacific ports. On 22 February 1901, the vessel sank after striking a submerged reef at the entry to San Francisco Bay while inward bound from Hong Kong.",
   src: [
    "https://en.wikipedia.org/wiki/SS_City_of_Rio_de_Janeiro",
    "https://www.wikidata.org/wiki/Q1094169"
@@ -59061,7 +59166,7 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "1685 second-rate ship of the line",
+  desc: "Coronation was a 90-gun second-rate ship of the line of the English Royal Navy, built at Portsmouth Dockyard as part of the '30 great ships programme' of 1677, and launched in 1685. She was lost in a storm off Rame Head, Cornwall on 3 September 1691 and is designated under the Protection of Wrecks Act 1973.",
   src: [
    "https://en.wikipedia.org/wiki/HMS_Coronation",
    "https://www.wikidata.org/wiki/Q1134543"
@@ -59091,7 +59196,7 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "British emigrant ship wrecked in 1845",
+  desc: "Cataraqui (also called Cataraque) was a British barque which sank off the south-west coast of King Island in Bass Strait on 4 August 1845. The sinking was Australia's worst–ever maritime civil disaster incident, claiming the lives of 400 people.",
   src: [
    "https://en.wikipedia.org/wiki/Cataraqui_(ship)",
    "https://www.wikidata.org/wiki/Q1050403"
@@ -59106,7 +59211,7 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "approx",
-  desc: "1856 Blackwall frigate",
+  desc: "Cospatrick was a wooden three-masted full-rigged ship that caught fire south of the Cape of Good Hope early on 18 November 1874, while on a voyage from Gravesend, England, to Auckland, New Zealand. Of those aboard, only three survived.",
   src: [
    "https://en.wikipedia.org/wiki/Cospatrick_(ship)",
    "https://www.wikidata.org/wiki/Q1136223"
@@ -59114,14 +59219,14 @@ const INCIDENTS = [
  },
  {
   name: "MV Craigantlet",
-  date: "Unknown",
+  date: "1982-02-26",
   lat: 54.861206,
   lon: -5.145955,
   cls: "cargo",
   deaths: "Unknown",
   sea: "international waters",
   precision: "approx",
-  desc: "container ship wrecked in southwestern Scotland 1982",
+  desc: "MV Craigantlet was a German-owned, Cyprus-registered container ship operated on time-charter by Cawoods Containers Ltd of Belfast. She ran aground on 26 February 1982 at Killantringan Lighthouse in Portamaggie Bay, Wigtownshire in southwestern Scotland.",
   src: [
    "https://en.wikipedia.org/wiki/MV_Craigantlet",
    "https://www.wikidata.org/wiki/Q1138715"
@@ -59173,14 +59278,14 @@ const INCIDENTS = [
  },
  {
   name: "MV Rena",
-  date: "Unknown",
+  date: "2011-10-05",
   lat: -37.540278,
   lon: 176.429167,
   cls: "cargo",
   deaths: "Unknown",
   sea: "international waters",
   precision: "approx",
-  desc: "ship built in 1990",
+  desc: "MV Rena was a 3,351 TEU container ship owned by the Greek shipping company Costamare Inc. through one of its subsidiaries, Daina Shipping Co. On 5 October 2011, due to navigation errors near the Astrolabe Reef, the Rena ran aground near Tauranga, New Zealand, resulting in an oil spill.",
   src: [
    "https://en.wikipedia.org/wiki/MV_Rena",
    "https://www.wikidata.org/wiki/Q1137168"
@@ -60504,14 +60609,14 @@ const INCIDENTS = [
  },
  {
   name: "Dunbar",
-  date: "Unknown",
+  date: "1857",
   lat: -33.850255,
   lon: 151.288116,
   cls: "cargo",
   deaths: "Unknown",
   sea: "international waters",
   precision: "approx",
-  desc: "full-rigged ship wrecked in Sydney Harbour in 1857",
+  desc: "The Dunbar was a full-rigged ship designed and built from 1852 to 1853 by James Laing & Sons of Deptford Yard in Sunderland, England and used for maritime trade, as a troop ship and transport. The wreck of the Dunbar ranks as one of Australia's worst maritime disasters, with the event still retained in the social history of Sydney and New South Wales.",
   src: [
    "https://en.wikipedia.org/wiki/Dunbar_(1853_ship)",
    "https://www.wikidata.org/wiki/Q1265298"
@@ -60544,7 +60649,8 @@ const INCIDENTS = [
   desc: "1939 Crown Colony-class light cruiser",
   src: [
    "https://en.wikipedia.org/wiki/HMS_Fiji",
-   "https://www.wikidata.org/wiki/Q1281259"
+   "https://www.wikidata.org/wiki/Q1281259",
+   "https://en.wikipedia.org/wiki/Fiji_Football_Association"
   ]
  },
  {
@@ -60616,7 +60722,7 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "approx",
-  desc: "20th-century Danish ship",
+  desc: "MS Hans Hedtoft was a Danish cargo passenger liner that struck an iceberg and sank on 30 January 1959 on her maiden voyage off the coast of Western Greenland. The only piece of the wreckage found was a lifebelt.",
   src: [
    "https://en.wikipedia.org/wiki/MS_Hans_Hedtoft",
    "https://www.wikidata.org/wiki/Q1325413"
@@ -60643,10 +60749,10 @@ const INCIDENTS = [
   lat: 58.188223,
   lon: -6.357001,
   cls: "cargo",
-  deaths: "Unknown",
+  deaths: 200,
   sea: "international waters",
   precision: "exact",
-  desc: "1881 steam yacht",
+  desc: "HMY Iolaire was an iron-hulled steam yacht that was launched in Scotland in 1881 as Iolanthe. More than 200 people died in the disaster, including many of the young men of the isles of Lewis and Harris.",
   src: [
    "https://en.wikipedia.org/wiki/HMY_Iolaire",
    "https://www.wikidata.org/wiki/Q1281924"
@@ -60676,7 +60782,7 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "1917 V and W-class destroyer",
+  desc: "HMS Wakeful was a W-class destroyer of the Royal Navy, built under the 1916–1917 Programme in the 10th Destroyer order. Wakeful was torpedoed and sunk during Operation Dynamo by a German E-Boat on 29 May 1940.",
   src: [
    "https://en.wikipedia.org/wiki/HMS_Wakeful_(H88)",
    "https://www.wikidata.org/wiki/Q1299220"
@@ -60708,7 +60814,8 @@ const INCIDENTS = [
   desc: "ship launched in 1873",
   src: [
    "https://en.wikipedia.org/wiki/SS_Dunraven",
-   "https://www.wikidata.org/wiki/Q1266243"
+   "https://www.wikidata.org/wiki/Q1266243",
+   "https://www.tynebuiltships.co.uk/D-Ships/dunraven1873.html"
   ]
  },
  {
@@ -60720,7 +60827,7 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "1796 British East India Company ship",
+  desc: "Earl of Abergavenny was an East Indiaman launched in 1796 that was wrecked in Weymouth Bay, England in 1805. He was also her captain on her fifth voyage and lost his life when she wrecked.",
   src: [
    "https://en.wikipedia.org/wiki/Earl_of_Abergavenny_(1796_ship)",
    "https://www.wikidata.org/wiki/Q1277201"
@@ -60750,7 +60857,7 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "1936 liner converted to armed merchant cruiser",
+  desc: "HMS Dunvegan Castle was a UK ocean liner that was converted into an armed merchant cruiser (AMC) in the Second World War. In August 1940, she was torpedoed and sunk by the German submarine U-46 in the Western Approaches, killing 27 of her crew.",
   src: [
    "https://en.wikipedia.org/wiki/HMS_Dunvegan_Castle",
    "https://www.wikidata.org/wiki/Q1266305"
@@ -60765,7 +60872,7 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "1925 liner converted to merchant cruiser",
+  desc: "RMS Transylvania was a British ocean liner. On 10 August 1940, HMS Transylvania was torpedoed and sunk by the German U-boat U-56.",
   src: [
    "https://en.wikipedia.org/wiki/RMS_Transylvania",
    "https://www.wikidata.org/wiki/Q2449858"
@@ -60795,7 +60902,7 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "Indian Ocean",
   precision: "approx",
-  desc: "ship wrecked on the coast of Western Australia",
+  desc: "Zuytdorp, also Zuiddorp (meaning 'South Village', after Zuiddorpe, an extant village in the south of Zeeland in the Netherlands, near the Belgian border) was an 18th-century trading ship of the Dutch East India Company (Vereenigde Oost-Indische Compagnie, commonly abbreviated VOC).",
   src: [
    "https://en.wikipedia.org/wiki/Zuytdorp",
    "https://www.wikidata.org/wiki/Q2783708"
@@ -60877,14 +60984,14 @@ const INCIDENTS = [
  },
  {
   name: "MS Zenobia",
-  date: "Unknown",
+  date: "1980-06",
   lat: 34.8894,
   lon: 33.6508,
   cls: "cargo",
   deaths: "Unknown",
   sea: "international waters",
   precision: "approx",
-  desc: "Challenger-class RO-RO ferry which sank in June 1980",
+  desc: "MS Zenobia was a Swedish-built Challenger-class RO-RO ferry launched in 1979 that capsized and sank in the Mediterranean Sea, close to Larnaca, Cyprus, in June 1980. She now rests on her port side in approximately 42 meters (138 ft) of water and was named by The Times, and many others, as one of the top ten wreck diving sites in the world.",
   src: [
    "https://en.wikipedia.org/wiki/MS_Zenobia",
    "https://www.wikidata.org/wiki/Q2603065"
@@ -60914,7 +61021,7 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "approx",
-  desc: "seventh century BC Phoenician shipwreck near the coast of Spain",
+  desc: "The Phoenician shipwrecks of Mazarrón are two wrecks dated to the 7th century BC, found off the coast of Mazarrón, in the Region of Murcia, Spain. The shipwreck site was identified in 1988 by archaeologists from the Spanish National Museum of Maritime Archaeology and the National Center for Underwater Archaeological Research.",
   src: [
    "https://en.wikipedia.org/wiki/Phoenician_shipwrecks_of_Mazarr%C3%B3n",
    "https://www.wikidata.org/wiki/Q2884899"
@@ -60989,10 +61096,11 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "1917 C-class light cruiser",
+  desc: "HMS Curacoa, British light cruiser, WW2 Naval History Homepage and Site Search SERVICE HISTORIES of ROYAL NAVY WARSHIPS in WORLD WAR 2 by Lt Cdr Geoffrey B Mason RN (Rtd) (c) 2004 HMS CURACOA - World War 1 C-type Light Cruiser including Convoy Escort Movements Edited by Gordon Smith, Naval-History.Net HMS Curacoa ( Ships Pictures, click to enlarge) return to Contents List CERES-Class cruiser ordered in June 1916...",
   src: [
    "https://en.wikipedia.org/wiki/HMS_Curacoa_(D41)",
-   "https://www.wikidata.org/wiki/Q2623493"
+   "https://www.wikidata.org/wiki/Q2623493",
+   "https://www.naval-history.net/xGM-Chrono-06CL-Curacoa.htm"
   ]
  },
  {
@@ -61034,7 +61142,7 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "approx",
-  desc: "schooner-rigged steamship",
+  desc: "Quest was a low-powered, schooner-rigged steamship that sailed from 1917 until sinking in 1962, best known as the polar exploration vessel of the Shackleton–Rowett Expedition of 1921–1922. It was aboard this vessel that Sir Ernest Shackleton died on 5 January 1922 while in harbour in South Georgia.",
   src: [
    "https://en.wikipedia.org/wiki/Quest_(ship)",
    "https://www.wikidata.org/wiki/Q2419950"
@@ -61049,7 +61157,7 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "Indian Ocean",
   precision: "approx",
-  desc: "ship wrecked off the coast of Western Australia",
+  desc: "Vergulde Draeck (pronounced [vɛrˈɣʏldə ˈdraːk]), also spelled Vergulde Draak and Vergulde Draek (meaning Gilt Dragon), was a 38.78-metre (127.2 ft), 260 ton jacht ('yacht') bought in 1653 by the Dutch East India Company (Dutch: Vereenigde Oostindische Compagnie, commonly abbreviated to VOC).",
   src: [
    "https://en.wikipedia.org/wiki/Vergulde_Draeck",
    "https://www.wikidata.org/wiki/Q2539657"
@@ -61067,7 +61175,8 @@ const INCIDENTS = [
   desc: "Italian Shipwreck",
   src: [
    "https://en.wikipedia.org/wiki/SS_Umbria",
-   "https://www.wikidata.org/wiki/Q2478173"
+   "https://www.wikidata.org/wiki/Q2478173",
+   "https://en.wikipedia.org/wiki/Italian_cruiser_Umbria"
   ]
  },
  {
@@ -61094,9 +61203,10 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "approx",
-  desc: "Shipwreck recorded in Wikidata (Q2517397)",
+  desc: "Eliezer ben Samuel of Verona (lived about the beginning of the thirteenth century) was an Italian Jewish tosafist. He had sanctioned the second marriage of a young woman whose husband had probably, though not certainly, perished by shipwreck.",
   src: [
-   "https://www.wikidata.org/wiki/Q2517397"
+   "https://www.wikidata.org/wiki/Q2517397",
+   "https://en.wikipedia.org/wiki/Eliezer_ben_Samuel_of_Verona"
   ]
  },
  {
@@ -61123,7 +61233,7 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "1918 Wickes-class destroyer",
+  desc: "The first USS Hopewell (DD–181) was a Wickes-class destroyer in the United States Navy, entering service in 1919. Bath was torpedoed while escorting a trans-Atlantic convoy on 19 August 1941.",
   src: [
    "https://en.wikipedia.org/wiki/USS_Hopewell_(DD-181)",
    "https://www.wikidata.org/wiki/Q3377463"
@@ -61138,10 +61248,12 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "1940 Kagerō-class destroyer",
+  desc: "Tanikaze (谷風; Valley Wind) was one of 19 Kagerō-class destroyers built for the Imperial Japanese Navy during the 1930s, which saw extensive action throughout World War II, spending her early war career operating alongside Japanese aircraft carriers. Tanikaze was eventually torpedoed and sunk by the submarine USS Harder on 9 June 1944.",
   src: [
    "https://en.wikipedia.org/wiki/Japanese_destroyer_Tanikaze_(1940)",
-   "https://www.wikidata.org/wiki/Q2990150"
+   "https://www.wikidata.org/wiki/Q2990150",
+   "https://en.wikipedia.org/wiki/Japanese_destroyer_Tanikaze",
+   "https://www.wikidata.org/wiki/Q56291513"
   ]
  },
  {
@@ -61153,7 +61265,7 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "1697 second-rate ship of the line",
+  desc: "Association was a 90-gun second-rate ship of the line of the Royal Navy, launched at Portsmouth Dockyard in 1697. She served with distinction at the capture of Gibraltar, and was lost in 1707 by grounding on the Isles of Scilly in the greatest maritime disaster of the age.",
   src: [
    "https://en.wikipedia.org/wiki/HMS_Association",
    "https://www.wikidata.org/wiki/Q3024668"
@@ -61168,7 +61280,7 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "1944 Balao-class submarine",
+  desc: "USS Dentuda (SS-335) was a Balao-class submarine of the United States Navy in service from 1944 to 1946. From 29 May to 29 July, she conducted her first war patrol in the East China Sea and the Taiwan Straits, damaging a large freighter, and on 18 June 1945 sinking two patrol craft: Reiko Maru and Heiwa Maru.",
   src: [
    "https://en.wikipedia.org/wiki/USS_Dentuda",
    "https://www.wikidata.org/wiki/Q3544016"
@@ -61243,10 +61355,11 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "1962 Daphné-class submarine",
+  desc: "Minerve (1958): - — French submarine Minerve S647 — A Daphné submarine which sank in of water in the Gulf of Lion approximately from Toulon, France.",
   src: [
    "https://en.wikipedia.org/wiki/French_submarine_Minerve_(S647)",
-   "https://www.wikidata.org/wiki/Q3314902"
+   "https://www.wikidata.org/wiki/Q3314902",
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_the_Atlantic_Ocean"
   ]
  },
  {
@@ -61287,7 +61400,7 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "1916 E-class submarine",
+  desc: "HMS E39 was a British E-class submarine launched by Palmers Shipbuilding and Iron Company in 1916 and was completed by Armstrong Whitworth. HMS E39 was sold on 13 October 1921, and in December 1922 she foundered in Watwick Bay at the entrance to Milford Haven, Pembrokeshire, while on tow to the shipbreakers.",
   src: [
    "https://en.wikipedia.org/wiki/HMS_E39",
    "https://www.wikidata.org/wiki/Q3204678"
@@ -61368,7 +61481,7 @@ const INCIDENTS = [
  },
  {
   name: "wreck of the RMS Titanic",
-  date: "Unknown",
+  date: "1912",
   lat: 41.7325,
   lon: -49.946944,
   cls: "cargo",
@@ -61402,10 +61515,10 @@ const INCIDENTS = [
   lat: 42.45,
   lon: -9.35,
   cls: "cargo_merchant",
-  deaths: "Unknown",
+  deaths: 31,
   sea: "international waters",
   precision: "exact",
-  desc: "cargo ship built in 1969",
+  desc: "Cason (until 1978 Finn-Leonhardt) was a cargo ship, under a Panamanian flag, carrying 1,100 tonnes of various toxic and flammable chemicals. On 5 December 1987 the ship caught fire off the coast of Galicia, Spain.",
   src: [
    "https://en.wikipedia.org/wiki/Cason",
    "https://www.wikidata.org/wiki/Q3394332"
@@ -61420,7 +61533,7 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "1902 A-class submarine",
+  desc: "HMS A1 was the Royal Navy's first British-designed submarine, and their first to suffer fatal casualties. She was actually sunk twice: first in 1904 when she became the first submarine casualty, with the loss of all hands; however, she was recovered, but sank again in 1911, this time when she was unmanned.",
   src: [
    "https://en.wikipedia.org/wiki/HMS_A1",
    "https://www.wikidata.org/wiki/Q3492947"
@@ -61443,14 +61556,14 @@ const INCIDENTS = [
  },
  {
   name: "SS Oria",
-  date: "Unknown",
+  date: "1944-02-12",
   lat: 37.65,
   lon: 23.983333,
   cls: "cargo",
   deaths: "Unknown",
   sea: "international waters",
   precision: "approx",
-  desc: "Norwegian steam ship sunk in WWII",
+  desc: "SS Oria was a Norwegian steamer that sank on 12 February 1944, causing the death of some 4,095 Italian prisoners of war, 21 Greeks and 15 Germans. It was one of the worst maritime disasters in history, and the worst maritime disaster caused by the sinking of a single ship in the Mediterranean Sea.",
   src: [
    "https://en.wikipedia.org/wiki/SS_Oria_(1920)",
    "https://www.wikidata.org/wiki/Q3020144"
@@ -61479,7 +61592,7 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "approx",
-  desc: "ocean liner and hospital ship",
+  desc: "SS Maheno was an ocean liner belonging to the Union Company of New Zealand that operated in the Tasman Sea, crossing between New Zealand and Australia, from 1905 until 1935. She was washed ashore on K'gari (Fraser Island) by a cyclone in 1935 where the disintegrating wreck remains as a popular tourist attraction.",
   src: [
    "https://en.wikipedia.org/wiki/SS_Maheno",
    "https://www.wikidata.org/wiki/Q3460059"
@@ -61509,7 +61622,7 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "approx",
-  desc: "historic site in New South Wales, Australia",
+  desc: "M24 Japanese Midget Submarine wreck site is a heritage-listed former midget submarine and now archaeological site located in unincorporated waters off Sydney's Northern Beaches in New South Wales, Australia. The Ko-hyoteki-class midget submarine (also known as a Type A midget submarine) was designed by the Imperial Japanese Navy and built from 1941 to 1942 by Kure Naval Yard or Ourazaki Naval Yard.",
   src: [
    "https://en.wikipedia.org/wiki/M24_Japanese_Midget_Submarine_wreck_site",
    "https://www.wikidata.org/wiki/Q55621541"
@@ -61599,7 +61712,7 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "approx",
-  desc: "cargo ship built in 1937",
+  desc: "The Panagiotis (Greek: Παναγιώτης) is a shipwreck lying in the white sands of an exposed cove on the coast of Zakynthos, which is among the southernmost of the Ionian Islands of Greece. Navagio (\"Shipwreck\"), the spot where she lies, is a tourist attraction on the north-western side of the island, with thousands of visitors each year.",
   src: [
    "https://en.wikipedia.org/wiki/MV_Panagiotis",
    "https://www.wikidata.org/wiki/Q3841717"
@@ -61607,14 +61720,14 @@ const INCIDENTS = [
  },
  {
   name: "SS Robert Wallace",
-  date: "Unknown",
+  date: "1902-11-17",
   lat: 46.847283,
   lon: -91.728933,
   cls: "cargo",
   deaths: "Unknown",
   sea: "Lake Superior",
   precision: "approx",
-  desc: "wooden steamship wrecked in Lake Superior in 1902",
+  desc: "SS Robert Wallace was a wooden-hulled American bulk freighter that served on the Great Lakes of North America from her construction in 1882 to her sinking in 1902 on Lake Superior near the town of Palmers, St. Louis County, Minnesota, United States. On November 17, 1902, shortly after leaving Superior, Wisconsin, with a cargo of iron ore, Robert Wallace sprang a leak and sank.",
   src: [
    "https://en.wikipedia.org/wiki/SS_Robert_Wallace",
    "https://www.wikidata.org/wiki/Q52162203"
@@ -61629,7 +61742,7 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "1889 Sharpshooter-class torpedo gunboat",
+  desc: "HMS Seagull was a Sharpshooter-class torpedo gunboat of the British Royal Navy. Seagull was sunk in a collision with a merchant ship on 30 September 1918.",
   src: [
    "https://en.wikipedia.org/wiki/HMS_Seagull_(1889)",
    "https://www.wikidata.org/wiki/Q55063321"
@@ -61682,14 +61795,14 @@ const INCIDENTS = [
  },
  {
   name: "SS Lakeland",
-  date: "Unknown",
+  date: "1924-12-03",
   lat: 44.789,
   lon: -87.188667,
   cls: "cargo",
   deaths: "Unknown",
   sea: "international waters",
   precision: "approx",
-  desc: "steel ship wrecked in Lake Michigan",
+  desc: "SS Lakeland was an early steel-hulled Great Lakes freighter that sank on December 3, 1924, into 205 feet (62 m) of water on Lake Michigan near Sturgeon Bay, Door County, Wisconsin, United States, after she sprang a leak. On July 7, 2015, the wreck of the Lakeland was added to the National Register of Historic Places.",
   src: [
    "https://en.wikipedia.org/wiki/SS_Lakeland",
    "https://www.wikidata.org/wiki/Q52278610"
@@ -61777,15 +61890,16 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "1892 Alarm-class torpedo gunboat",
+  desc: "HMS Jason was an Alarm-class torpedo gunboat of the British Royal Navy. Jason was sunk by a German mine on 7 April 1917.",
   src: [
    "https://en.wikipedia.org/wiki/HMS_Jason_(1892)",
-   "https://www.wikidata.org/wiki/Q55613214"
+   "https://www.wikidata.org/wiki/Q55613214",
+   "https://en.wikipedia.org/wiki/Jason_(1881_ship)"
   ]
  },
  {
   name: "SS Ben Dearg",
-  date: "Unknown",
+  date: "1956-04-14",
   lat: -35.010442,
   lon: 118.051666,
   cls: "cargo",
@@ -61822,7 +61936,7 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "Lake Michigan",
   precision: "approx",
-  desc: "wooden hulled Great Lakes steamer",
+  desc: "SS Atlanta was a wooden-hulled Great Lakes steamer that sank in Lake Michigan off the coast of Cedar Grove, Wisconsin, United States, after a failed attempt of her being towed to shore ultimately killing five out of her seven crew members on board. Her wreckage still remains at the bottom of the lake, and on November 6, 2017, the wreck of the Atlanta was listed on the National Register of Historic Places.",
   src: [
    "https://en.wikipedia.org/wiki/SS_Atlanta",
    "https://www.wikidata.org/wiki/Q52279228"
@@ -61830,14 +61944,14 @@ const INCIDENTS = [
  },
  {
   name: "May Flower (shipwreck)",
-  date: "Unknown",
+  date: "1891-06-02",
   lat: 46.802,
   lon: -92.006667,
   cls: "cargo",
   deaths: "Unknown",
   sea: "Lake Superior",
   precision: "approx",
-  desc: "wooden hulled scow schooner that sank in Lake Superior",
+  desc: "Mayflower was a wooden hulled scow-schooner that sank on June 2, 1891, in Lake Superior near Duluth, Minnesota, United States, after capsizing with a load of sandstone blocks. In 2012 the shipwreck site was added to the National Register of Historic Places.",
   src: [
    "https://en.wikipedia.org/wiki/Mayflower_(scow-schooner)",
    "https://www.wikidata.org/wiki/Q52279261"
@@ -61852,7 +61966,7 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "1814 Conway-class post ship",
+  desc: "HMS Conway was a Royal Navy sixth-rate post ship launched in 1814 as the lead ship of her class. She was lost in 1838 off Baja California while well into her third whaling voyage.",
   src: [
    "https://en.wikipedia.org/wiki/HMS_Conway_(1814)",
    "https://www.wikidata.org/wiki/Q55647861"
@@ -61860,14 +61974,14 @@ const INCIDENTS = [
  },
  {
   name: "SS Senator",
-  date: "Unknown",
+  date: "1929",
   lat: 43.383987,
   lon: -87.451679,
   cls: "cargo",
   deaths: "Unknown",
   sea: "Lake Michigan",
   precision: "approx",
-  desc: "shipwreck in Wisconsin, USA",
+  desc: "SS Senator was a steel-hulled Great Lakes freighter that sank on Lake Michigan with the loss of nine lives and 268 Nash automobiles, on Halloween of 1929 after she was rammed in heavy fog by the bulk carrier Marquette. She lies in 450 feet (140 m) of water 16 miles northeast of Port Washington, Wisconsin.",
   src: [
    "https://en.wikipedia.org/wiki/SS_Senator",
    "https://www.wikidata.org/wiki/Q52278536"
@@ -61882,7 +61996,7 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "1941 O and P-class destroyer",
+  desc: "HMS Partridge was a P-class destroyer of the Royal Navy. She was torpedoed and sunk by the German submarine U-565 west of Oran on 18 December 1942.",
   src: [
    "https://en.wikipedia.org/wiki/HMS_Partridge_(G30)",
    "https://www.wikidata.org/wiki/Q3782118"
@@ -61890,14 +62004,14 @@ const INCIDENTS = [
  },
  {
   name: "Eliza Battle",
-  date: "Unknown",
+  date: "1858-03-01",
   lat: 32.2436,
   lon: -88.0124,
   cls: "cargo",
-  deaths: "Unknown",
+  deaths: 60,
   sea: "international waters",
   precision: "approx",
-  desc: "former Tombigbee River steamboat",
+  desc: "The Eliza Battle was a Tombigbee River steamboat that ran a route between Columbus, Mississippi, and Mobile, Alabama, in the United States during the 1850s. It was the greatest maritime disaster in Tombigbee River history, with an estimated 33 people killed, out of roughly 60 passengers and a crew of 45.",
   src: [
    "https://en.wikipedia.org/wiki/Eliza_Battle",
    "https://www.wikidata.org/wiki/Q5362100"
@@ -61912,7 +62026,7 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "approx",
-  desc: "historic site in Jervis Bay Territory, Australia",
+  desc: "The Hive Shipwreck is a heritage-listed shipwreck site of the Hive, a former convict transportation ship located approximately 40 metres (130 ft) off Bherwerre Beach, Jervis Bay Territory, Australia. It was added to the New South Wales State Heritage Register on 1 April 2010.",
   src: [
    "https://en.wikipedia.org/wiki/Hive_shipwreck",
    "https://www.wikidata.org/wiki/Q55613821"
@@ -61942,7 +62056,7 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "1916 E-class submarine",
+  desc: "HMS E49 was an E-class submarine built by Swan Hunter, Wallsend for the Royal Navy. E49 was mined off the Shetland Islands on 12 March 1917.",
   src: [
    "https://en.wikipedia.org/wiki/HMS_E49",
    "https://www.wikidata.org/wiki/Q3557598"
@@ -61950,14 +62064,14 @@ const INCIDENTS = [
  },
  {
   name: "Urca de Lima",
-  date: "Unknown",
+  date: "1715",
   lat: 27.505278,
   lon: -80.299167,
   cls: "cargo",
   deaths: "Unknown",
   sea: "international waters",
   precision: "approx",
-  desc: "archaeological site in St. Lucie County, United States of America",
+  desc: "Urca de Lima is a Spanish shipwreck (which sank in 1715) near Fort Pierce, Florida, United States. She was part of the 1715 Treasure Fleet, one of the numerous Spanish treasure fleets sailing between Spain and its colonies in the Americas.",
   src: [
    "https://en.wikipedia.org/wiki/Urca_de_Lima",
    "https://www.wikidata.org/wiki/Q3552255"
@@ -61965,14 +62079,14 @@ const INCIDENTS = [
  },
  {
   name: "SS Choctaw",
-  date: "Unknown",
+  date: "2017-05-23",
   lat: 45.534269,
   lon: -83.509269,
   cls: "cargo",
   deaths: "Unknown",
   sea: "international waters",
   precision: "approx",
-  desc: "unique semi-whaleback steamship ship wrecked in Lake Huron in 1915",
+  desc: "SS Choctaw was a steel-hulled American freighter in service between 1892 and 1915, on the Great Lakes of North America. Although Choctaw sank in only 17 minutes, her crew of 22 escaped, and was picked up by Wahcondah.",
   src: [
    "https://en.wikipedia.org/wiki/SS_Choctaw",
    "https://www.wikidata.org/wiki/Q50962189"
@@ -61980,7 +62094,7 @@ const INCIDENTS = [
  },
  {
   name: "El Gran Grifón",
-  date: "Unknown",
+  date: "1588-09-27",
   lat: 59.5159,
   lon: -1.6277,
   cls: "cargo",
@@ -62061,9 +62175,11 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "approx",
-  desc: "1857 paddle steamer shipwrecked in 1885",
+  desc: "Steam schooner Salama is a Finnish cargo and passenger ship that sank in 1898, was raised in 1971, and is now open to the public as a museum ship. The word \"salama\" is Finnish for lightning.",
   src: [
-   "https://www.wikidata.org/wiki/Q5393296"
+   "https://www.wikidata.org/wiki/Q5393296",
+   "https://en.wikipedia.org/wiki/SS_Salama",
+   "https://www.wikidata.org/wiki/Q18346684"
   ]
  },
  {
@@ -62089,7 +62205,7 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "approx",
-  desc: "shipwreck located off the coast of Plum Island, Wisconsin",
+  desc: "The Grape Shot is a shipwreck located off the coast of Plum Island, Wisconsin. The Grape Shot was a 130-foot, two masted centerboard schooner.",
   src: [
    "https://en.wikipedia.org/wiki/Grape_Shot_(shipwreck)",
    "https://www.wikidata.org/wiki/Q56277179"
@@ -62148,7 +62264,9 @@ const INCIDENTS = [
   precision: "approx",
   desc: "ship wrecked off the coast of Western Australia",
   src: [
-   "https://www.wikidata.org/wiki/Q55762800"
+   "https://www.wikidata.org/wiki/Q55762800",
+   "https://en.wikipedia.org/wiki/South_African_Navy",
+   "https://www.wikidata.org/wiki/Q1652708"
   ]
  },
  {
@@ -62181,16 +62299,18 @@ const INCIDENTS = [
  },
  {
   name: "Daisy",
-  date: "Unknown",
+  date: "2017",
   lat: -31.942434,
   lon: 115.913039,
   cls: "cargo",
   deaths: "Unknown",
   sea: "Swan River",
   precision: "approx",
-  desc: "abandoned craft in Swan River, Western Australia",
+  desc: "MV Stellar Daisy was a South Korean-owned very large ore carrier (VLOC) that sank on March 31, 2017 in the South Atlantic off the coast of Uruguay while on a voyage from Brazil to China. She was the largest ship, by a factor of nearly 2 on gross tonnage, to be lost at sea.",
   src: [
-   "https://www.wikidata.org/wiki/Q55739613"
+   "https://www.wikidata.org/wiki/Q55739613",
+   "https://en.wikipedia.org/wiki/Stellar_Daisy",
+   "https://www.wikidata.org/wiki/Q29076262"
   ]
  },
  {
@@ -62230,9 +62350,10 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "Indian Ocean",
   precision: "approx",
-  desc: "ship wrecked off the coast of Western Australia",
+  desc: "The oceanic whitetip shark (Carcharhinus longimanus) is a large requiem shark inhabiting the pelagic zone of tropical and warm temperate seas. Though slow-moving, the shark is opportunistic and aggressive, and is reputed to be dangerous to shipwreck survivors.",
   src: [
-   "https://www.wikidata.org/wiki/Q55781474"
+   "https://www.wikidata.org/wiki/Q55781474",
+   "https://en.wikipedia.org/wiki/Oceanic_whitetip_shark"
   ]
  },
  {
@@ -62251,16 +62372,18 @@ const INCIDENTS = [
  },
  {
   name: "Hannah",
-  date: "Unknown",
+  date: "1849",
   lat: 53.4128,
   lon: -4.69249,
   cls: "cargo",
   deaths: "Unknown",
   sea: "international waters",
   precision: "approx",
-  desc: "Shipwreck Documented shipwreck/incident record.",
+  desc: "Hannah was a brig, launched at Norton, New Brunswick, Canada in 1826. She is known for the terrible circumstances of her 1849 shipwreck, in which the captain and two officers left the sinking ship aboard the only lifeboat, leaving passengers and the rest of the crew to fend for themselves.",
   src: [
-   "https://www.wikidata.org/wiki/Q56187470"
+   "https://www.wikidata.org/wiki/Q56187470",
+   "https://en.wikipedia.org/wiki/Hannah_(brig)",
+   "https://www.wikidata.org/wiki/Q5648774"
   ]
  },
  {
@@ -62286,7 +62409,7 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "Shipwreck off the Scottish Coast, imported from Canmore Nov 2020",
+  desc: "The Blessing of Burntisland was a wooden ferry that carried people and goods 5 miles (8 km) across the Firth of Forth, Scotland, between Burntisland and Leith in the early 17th century. It sank in 1633 carrying a large amount of royal treasure.",
   src: [
    "https://en.wikipedia.org/wiki/Blessing_of_Burntisland",
    "https://www.wikidata.org/wiki/Q56064080"
@@ -62303,12 +62426,14 @@ const INCIDENTS = [
   precision: "approx",
   desc: "ship wrecked off the coast of Western Australia",
   src: [
-   "https://www.wikidata.org/wiki/Q55762962"
+   "https://www.wikidata.org/wiki/Q55762962",
+   "https://en.wikipedia.org/wiki/Emma_M%C3%A6rsk",
+   "https://www.wikidata.org/wiki/Q477173"
   ]
  },
  {
   name: "Clan Mackinlay",
-  date: "Unknown",
+  date: "1940",
   lat: 58.534354,
   lon: -2.884971,
   cls: "cargo",
@@ -62317,7 +62442,8 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103771057"
+   "https://www.wikidata.org/wiki/Q103771057",
+   "https://en.wikipedia.org/wiki/SS_Clan_Mackinlay_(1945)"
   ]
  },
  {
@@ -62513,7 +62639,8 @@ const INCIDENTS = [
   precision: "approx",
   desc: "ship scuttled off the coast of Western Australia",
   src: [
-   "https://www.wikidata.org/wiki/Q55845968"
+   "https://www.wikidata.org/wiki/Q55845968",
+   "https://en.wikipedia.org/wiki/26th_Gemini_Awards"
   ]
  },
  {
@@ -62658,7 +62785,7 @@ const INCIDENTS = [
  },
  {
   name: "Wave",
-  date: "Unknown",
+  date: "1848",
   lat: -34.594518,
   lon: 118.751646,
   cls: "cargo",
@@ -62667,7 +62794,9 @@ const INCIDENTS = [
   precision: "approx",
   desc: "ship wrecked off the coast of Western Australia",
   src: [
-   "https://www.wikidata.org/wiki/Q55759110"
+   "https://www.wikidata.org/wiki/Q55759110",
+   "https://en.wikipedia.org/wiki/Wave_(brig)",
+   "https://www.wikidata.org/wiki/Q22570359"
   ]
  },
  {
@@ -62709,7 +62838,9 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck Documented shipwreck/incident record.",
   src: [
-   "https://www.wikidata.org/wiki/Q103771095"
+   "https://www.wikidata.org/wiki/Q103771095",
+   "https://en.wikipedia.org/wiki/HMS_Doris_(1795)",
+   "https://www.wikidata.org/wiki/Q5632171"
   ]
  },
  {
@@ -62807,7 +62938,8 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103771023"
+   "https://www.wikidata.org/wiki/Q103771023",
+   "https://en.wikipedia.org/wiki/Char_Aznable"
   ]
  },
  {
@@ -62840,7 +62972,7 @@ const INCIDENTS = [
  },
  {
   name: "North America",
-  date: "Unknown",
+  date: "1840-07-08",
   lat: -33.326667,
   lon: 115.648333,
   cls: "cargo",
@@ -62917,9 +63049,10 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "Indian Ocean",
   precision: "approx",
-  desc: "ship wrecked off the coast of Western Australia",
+  desc: "Lively was launched at Saint-Malo in 1765 as Duchesse d'Aiguillon. She was lost c.1808 on her seventh voyage.",
   src: [
-   "https://www.wikidata.org/wiki/Q55739453"
+   "https://www.wikidata.org/wiki/Q55739453",
+   "https://en.wikipedia.org/wiki/Lively_(1796_ship)"
   ]
  },
  {
@@ -63003,7 +63136,9 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103770991"
+   "https://www.wikidata.org/wiki/Q103770991",
+   "https://en.wikipedia.org/wiki/HMS_Swiftsure_(1903)",
+   "https://www.wikidata.org/wiki/Q4346852"
   ]
  },
  {
@@ -63036,7 +63171,7 @@ const INCIDENTS = [
  },
  {
   name: "Zedora",
-  date: "Unknown",
+  date: "1875-03-31",
   lat: -32.084397,
   lon: 115.637008,
   cls: "cargo",
@@ -63045,7 +63180,8 @@ const INCIDENTS = [
   precision: "approx",
   desc: "ship wrecked off the coast of Western Australia",
   src: [
-   "https://www.wikidata.org/wiki/Q55764005"
+   "https://www.wikidata.org/wiki/Q55764005",
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_March_1875"
   ]
  },
  {
@@ -63059,7 +63195,8 @@ const INCIDENTS = [
   precision: "approx",
   desc: "ship wrecked off the coast of Western Australia",
   src: [
-   "https://www.wikidata.org/wiki/Q55844458"
+   "https://www.wikidata.org/wiki/Q55844458",
+   "https://en.wikipedia.org/wiki/Allis-Chalmers"
   ]
  },
  {
@@ -63078,7 +63215,7 @@ const INCIDENTS = [
  },
  {
   name: "Rapid",
-  date: "Unknown",
+  date: "1841-01-14",
   lat: -22.739438,
   lon: 113.692643,
   cls: "cargo",
@@ -63087,7 +63224,9 @@ const INCIDENTS = [
   precision: "approx",
   desc: "ship wrecked off the coast of Western Australia",
   src: [
-   "https://www.wikidata.org/wiki/Q55739396"
+   "https://www.wikidata.org/wiki/Q55739396",
+   "https://en.wikipedia.org/wiki/Rapid_(ship)",
+   "https://www.wikidata.org/wiki/Q20642490"
   ]
  },
  {
@@ -63129,7 +63268,8 @@ const INCIDENTS = [
   precision: "approx",
   desc: "ship wrecked off the coast of Western Australia",
   src: [
-   "https://www.wikidata.org/wiki/Q55739606"
+   "https://www.wikidata.org/wiki/Q55739606",
+   "https://en.wikipedia.org/wiki/Line_5_Eglinton"
   ]
  },
  {
@@ -63148,16 +63288,17 @@ const INCIDENTS = [
  },
  {
   name: "Eva",
-  date: "Unknown",
+  date: "1905-01-31",
   lat: -32.032568,
   lon: 115.760638,
   cls: "cargo",
   deaths: "Unknown",
   sea: "Swan River",
   precision: "approx",
-  desc: "barge wrecked in Swan River, Western Australia",
+  desc: "Eva Miriam Hart (31 January 1905 – 14 February 1996) was an English Titanic survivor and one of the last remaining passengers to recall the sinking of RMS Titanic on 15 April 1912. She was seven years old at the time of the disaster, travelling as a second-class passenger with her parents, Benjamin and Esther Hart.",
   src: [
-   "https://www.wikidata.org/wiki/Q55813248"
+   "https://www.wikidata.org/wiki/Q55813248",
+   "https://en.wikipedia.org/wiki/Eva_Hart"
   ]
  },
  {
@@ -63227,7 +63368,9 @@ const INCIDENTS = [
   precision: "approx",
   desc: "ship wrecked off the coast of Western Australia",
   src: [
-   "https://www.wikidata.org/wiki/Q55743601"
+   "https://www.wikidata.org/wiki/Q55743601",
+   "https://en.wikipedia.org/wiki/James_(ship)",
+   "https://www.wikidata.org/wiki/Q17151898"
   ]
  },
  {
@@ -63239,9 +63382,11 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "Indian Ocean",
   precision: "approx",
-  desc: "ship wrecked off the coast of Western Australia",
+  desc: "MV Monte Cervantes was a 500 ft (150 m) German passenger liner that sailed the South American route from Buenos Aires to Puerto Madryn (Chubut) to Punta Arenas to Ushuaia and return to Buenos Aires. After only two years of service she sank at the beginning of 1930 near Tierra del Fuego.",
   src: [
-   "https://www.wikidata.org/wiki/Q55759080"
+   "https://www.wikidata.org/wiki/Q55759080",
+   "https://en.wikipedia.org/wiki/MV_Monte_Cervantes",
+   "https://www.wikidata.org/wiki/Q880540"
   ]
  },
  {
@@ -63269,7 +63414,8 @@ const INCIDENTS = [
   precision: "approx",
   desc: "ship scuttled off the coast of Western Australia",
   src: [
-   "https://www.wikidata.org/wiki/Q55808082"
+   "https://www.wikidata.org/wiki/Q55808082",
+   "https://en.wikipedia.org/wiki/The_Sea_Hunters%3A_True_Adventures_with_Famous_Shipwrecks"
   ]
  },
  {
@@ -63401,7 +63547,7 @@ const INCIDENTS = [
  },
  {
   name: "Avro Shackleton",
-  date: "Unknown",
+  date: "1971-03",
   lat: 56.506769,
   lon: -5.756872,
   cls: "cargo",
@@ -63410,7 +63556,9 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103771462"
+   "https://www.wikidata.org/wiki/Q103771462",
+   "https://en.wikipedia.org/wiki/Avro_Shackleton",
+   "https://www.wikidata.org/wiki/Q791508"
   ]
  },
  {
@@ -63508,7 +63656,8 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103771259"
+   "https://www.wikidata.org/wiki/Q103771259",
+   "https://en.wikipedia.org/wiki/RMS_Empress_of_Japan_(1929)"
   ]
  },
  {
@@ -63576,9 +63725,11 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "approx",
-  desc: "shipwreck off the Scottish coast",
+  desc: "HMS Setter was an R-class destroyer which served with the Royal Navy during the First World War. The damage was critical and the crew were evacuated to Sylph as Setter sank with no loss of life.",
   src: [
-   "https://www.wikidata.org/wiki/Q103771250"
+   "https://www.wikidata.org/wiki/Q103771250",
+   "https://en.wikipedia.org/wiki/HMS_Setter",
+   "https://www.wikidata.org/wiki/Q105626503"
   ]
  },
  {
@@ -63648,7 +63799,9 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103777430"
+   "https://www.wikidata.org/wiki/Q103777430",
+   "https://en.wikipedia.org/wiki/USS_Lapwing_(AM-1)",
+   "https://www.wikidata.org/wiki/Q7871153"
   ]
  },
  {
@@ -63704,7 +63857,8 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103771703"
+   "https://www.wikidata.org/wiki/Q103771703",
+   "https://en.wikipedia.org/wiki/REMUS_(vehicle)"
   ]
  },
  {
@@ -63760,7 +63914,8 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103777289"
+   "https://www.wikidata.org/wiki/Q103777289",
+   "https://en.wikipedia.org/wiki/William_Lowell_Hill"
   ]
  },
  {
@@ -63774,7 +63929,9 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103771173"
+   "https://www.wikidata.org/wiki/Q103771173",
+   "https://en.wikipedia.org/wiki/USNS_Dalton_Victory",
+   "https://www.wikidata.org/wiki/Q7866536"
   ]
  },
  {
@@ -63956,7 +64113,9 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck Documented shipwreck/incident record.",
   src: [
-   "https://www.wikidata.org/wiki/Q103777421"
+   "https://www.wikidata.org/wiki/Q103777421",
+   "https://en.wikipedia.org/wiki/Golden_Fleece_(clipper)",
+   "https://www.wikidata.org/wiki/Q5579398"
   ]
  },
  {
@@ -63970,7 +64129,9 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103777375"
+   "https://www.wikidata.org/wiki/Q103777375",
+   "https://en.wikipedia.org/wiki/International_maritime_signal_flags",
+   "https://www.wikidata.org/wiki/Q1671640"
   ]
  },
  {
@@ -63984,7 +64145,9 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103771140"
+   "https://www.wikidata.org/wiki/Q103771140",
+   "https://en.wikipedia.org/wiki/SM_UC-55",
+   "https://www.wikidata.org/wiki/Q7391727"
   ]
  },
  {
@@ -64017,16 +64180,18 @@ const INCIDENTS = [
  },
  {
   name: "Ethel",
-  date: "Unknown",
+  date: "2026-01-31",
   lat: 55.286657,
   lon: -5.580152,
   cls: "cargo",
   deaths: "Unknown",
   sea: "international waters",
   precision: "approx",
-  desc: "shipwreck off the Scottish coast",
+  desc: "Ethel von Brixham was a Brixham trawler built in 1890 in Brixham, Devon, England, the oldest Brixham trawler in the world before her loss in 2026. On 31 January 2026, during her transportation back to the UK, she ran aground off Cuxhaven, Germany and subsequently broke in two during salvage operations in February 2026.",
   src: [
-   "https://www.wikidata.org/wiki/Q103777407"
+   "https://www.wikidata.org/wiki/Q103777407",
+   "https://en.wikipedia.org/wiki/Ethel_von_Brixham",
+   "https://www.wikidata.org/wiki/Q15808727"
   ]
  },
  {
@@ -64080,9 +64245,10 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "approx",
-  desc: "shipwreck off the Scottish coast",
+  desc: "John Chadwick, (21 May 1920 – 24 November 1998) was an English linguist and classical scholar who was most notable for the decipherment, with Michael Ventris, of Linear B. John Chadwick was born at 18 Christ Church Road, Mortlake, Surrey, on 21 May 1920, the younger son of Margaret Pamela (née Bray) and Fred Chadwick, civil servant.",
   src: [
-   "https://www.wikidata.org/wiki/Q103771100"
+   "https://www.wikidata.org/wiki/Q103771100",
+   "https://en.wikipedia.org/wiki/John_Chadwick"
   ]
  },
  {
@@ -64166,7 +64332,8 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103771414"
+   "https://www.wikidata.org/wiki/Q103771414",
+   "https://en.wikipedia.org/wiki/Stroma%2C_Scotland"
   ]
  },
  {
@@ -64180,7 +64347,9 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103771365"
+   "https://www.wikidata.org/wiki/Q103771365",
+   "https://en.wikipedia.org/wiki/Eamont_(schooner)",
+   "https://www.wikidata.org/wiki/Q11713192"
   ]
  },
  {
@@ -64241,16 +64410,18 @@ const INCIDENTS = [
  },
  {
   name: "Jane",
-  date: "Unknown",
+  date: "1853-09-28",
   lat: 60.641054,
   lon: -0.94352,
   cls: "cargo",
   deaths: "Unknown",
   sea: "international waters",
   precision: "approx",
-  desc: "shipwreck off the Scottish coast",
+  desc: "Annie Jane was a ship carrying 450 people that sank on 28 September 1853 en route from Liverpool to Montreal, Canada, after breaking up on rocks in a storm off Vatersay in the Outer Hebrides, while attempting to reach the island of Barra. Three hundred fifty passengers died in the sinking, while over 100 survivors floated to shore on pieces of wreckage.",
   src: [
-   "https://www.wikidata.org/wiki/Q103771103"
+   "https://www.wikidata.org/wiki/Q103771103",
+   "https://en.wikipedia.org/wiki/Annie_Jane",
+   "https://www.wikidata.org/wiki/Q103775242"
   ]
  },
  {
@@ -64348,21 +64519,24 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck Documented shipwreck/incident record.",
   src: [
-   "https://www.wikidata.org/wiki/Q103777297"
+   "https://www.wikidata.org/wiki/Q103777297",
+   "https://en.wikipedia.org/wiki/Argo",
+   "https://www.wikidata.org/wiki/Q317932"
   ]
  },
  {
   name: "Harald",
-  date: "Unknown",
+  date: "1914-12-05",
   lat: 55.578613,
   lon: -6.279214,
   cls: "cargo",
   deaths: "Unknown",
   sea: "international waters",
   precision: "approx",
-  desc: "shipwreck Documented shipwreck/incident record.",
+  desc: "Harald Sigurdsson (Old Norse: Haraldr Sigurðarson; c. Olaf sought to reclaim the Norwegian throne, which he had lost to Danish king Cnut two years previously.",
   src: [
-   "https://www.wikidata.org/wiki/Q103771167"
+   "https://www.wikidata.org/wiki/Q103771167",
+   "https://en.wikipedia.org/wiki/Harald_Kristian_Dannevig"
   ]
  },
  {
@@ -64390,7 +64564,8 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103771679"
+   "https://www.wikidata.org/wiki/Q103771679",
+   "https://en.wikipedia.org/wiki/Kotta_mara"
   ]
  },
  {
@@ -64460,7 +64635,8 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103771285"
+   "https://www.wikidata.org/wiki/Q103771285",
+   "https://en.wikipedia.org/wiki/Navarre%2C_Florida"
   ]
  },
  {
@@ -64528,9 +64704,10 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "approx",
-  desc: "shipwreck off the Scottish coast",
+  desc: "Henry Clay was an American side paddle wheel steamboat. Built in 1851, it caught fire while on a run on the Hudson River between Albany, New York and New York City on July 28, 1852.",
   src: [
-   "https://www.wikidata.org/wiki/Q103771180"
+   "https://www.wikidata.org/wiki/Q103771180",
+   "https://en.wikipedia.org/wiki/Henry_Clay_1852_Steamboat_Disaster"
   ]
  },
  {
@@ -64572,7 +64749,8 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103771120"
+   "https://www.wikidata.org/wiki/Q103771120",
+   "https://en.wikipedia.org/wiki/Enid_Sinclair"
   ]
  },
  {
@@ -64628,7 +64806,9 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103777275"
+   "https://www.wikidata.org/wiki/Q103777275",
+   "https://en.wikipedia.org/wiki/USS_General_Stuart_Heintzelman",
+   "https://www.wikidata.org/wiki/Q7869654"
   ]
  },
  {
@@ -64712,12 +64892,14 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103777597"
+   "https://www.wikidata.org/wiki/Q103777597",
+   "https://en.wikipedia.org/wiki/Santa_Claus_(clipper)",
+   "https://www.wikidata.org/wiki/Q116056297"
   ]
  },
  {
   name: "Enda",
-  date: "Unknown",
+  date: "1985",
   lat: 54.690647,
   lon: -4.973406,
   cls: "cargo",
@@ -64726,7 +64908,8 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103777649"
+   "https://www.wikidata.org/wiki/Q103777649",
+   "https://en.wikipedia.org/wiki/Enda_O'Coineen"
   ]
  },
  {
@@ -64829,16 +65012,18 @@ const INCIDENTS = [
  },
  {
   name: "Baltic",
-  date: "Unknown",
+  date: "1912-04",
   lat: 55.509667,
   lon: -5.082533,
   cls: "cargo",
   deaths: "Unknown",
   sea: "international waters",
   precision: "approx",
-  desc: "shipwreck off the Scottish coast",
+  desc: "RMS Baltic was an ocean liner of the White Star Line that sailed between 1904 and 1932. She distinguished herself especially in 1909 when she came to the aid of the Republic and the SS Florida that had collided with each other.",
   src: [
-   "https://www.wikidata.org/wiki/Q103777525"
+   "https://www.wikidata.org/wiki/Q103777525",
+   "https://en.wikipedia.org/wiki/RMS_Baltic",
+   "https://www.wikidata.org/wiki/Q805686"
   ]
  },
  {
@@ -64857,35 +65042,39 @@ const INCIDENTS = [
  },
  {
   name: "Ben Doran",
-  date: "Unknown",
+  date: "1930-03-29",
   lat: 60.37334,
   lon: -1.816867,
   cls: "cargo",
   deaths: "Unknown",
   sea: "international waters",
   precision: "approx",
-  desc: "shipwreck off the Scottish coast",
+  desc: "SS Ben Doran was a steam fishing trawler that operated out of Aberdeen, Scotland. Its wrecking has been called \"the most tragic wreck in all Shetland's history\".",
   src: [
-   "https://www.wikidata.org/wiki/Q103777621"
+   "https://www.wikidata.org/wiki/Q103777621",
+   "https://en.wikipedia.org/wiki/SS_Ben_Doran",
+   "https://www.wikidata.org/wiki/Q96403900"
   ]
  },
  {
   name: "Duke Of Lancaster",
-  date: "Unknown",
+  date: "1931-11-27",
   lat: 55.242669,
   lon: -5.844649,
   cls: "cargo",
   deaths: "Unknown",
   sea: "international waters",
   precision: "approx",
-  desc: "shipwreck off the Scottish coast",
+  desc: "RMS Duke of Lancaster was a steam turbine passenger ship operated by the London Midland and Scottish Railway from 1928 to 1956 between England and Northern Ireland across the Irish Sea. In May 1929 she sustained slight damage after a collision with her sister ship Duke of Rothesay.",
   src: [
-   "https://www.wikidata.org/wiki/Q103777934"
+   "https://www.wikidata.org/wiki/Q103777934",
+   "https://en.wikipedia.org/wiki/RMS_Duke_of_Lancaster",
+   "https://www.wikidata.org/wiki/Q7277077"
   ]
  },
  {
   name: "Cormoran",
-  date: "Unknown",
+  date: "1917-04-07",
   lat: 55.744924,
   lon: -6.493405,
   cls: "cargo",
@@ -64894,7 +65083,9 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103777902"
+   "https://www.wikidata.org/wiki/Q103777902",
+   "https://en.wikipedia.org/wiki/Scuttling_of_SMS_Cormoran",
+   "https://www.wikidata.org/wiki/Q7439615"
   ]
  },
  {
@@ -64906,9 +65097,10 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "approx",
-  desc: "shipwreck Documented shipwreck/incident record.",
+  desc: "Elizabeth Annie Grierson-Kerswell (née Franklin; 27 February 1865 – 9 October 1914), better known under the name Annie Robinson, was a British woman who was a stewardess aboard the RMS Titanic during its ill-fated maiden voyage. She died in 1914 after jumping off a ship.",
   src: [
-   "https://www.wikidata.org/wiki/Q103777510"
+   "https://www.wikidata.org/wiki/Q103777510",
+   "https://en.wikipedia.org/wiki/Annie_Robinson"
   ]
  },
  {
@@ -64936,7 +65128,8 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103777868"
+   "https://www.wikidata.org/wiki/Q103777868",
+   "https://www.wikidata.org/wiki/Q103909815"
   ]
  },
  {
@@ -64964,21 +65157,24 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103777536"
+   "https://www.wikidata.org/wiki/Q103777536",
+   "https://en.wikipedia.org/wiki/Islamic_Republic_of_Iran_Army_branch_insignia"
   ]
  },
  {
   name: "Brothers",
-  date: "Unknown",
+  date: "1823-02-11",
   lat: 55.423269,
   lon: -5.121729,
   cls: "cargo",
   deaths: "Unknown",
   sea: "international waters",
   precision: "approx",
-  desc: "shipwreck off the Scottish coast",
+  desc: "Two Brothers was a Nantucket whaleship that sank on the night of February 11, 1823, off the French Frigate Shoals. The ship's captain was George Pollard, Jr., former captain of the famous whaleship Essex.",
   src: [
-   "https://www.wikidata.org/wiki/Q103777544"
+   "https://www.wikidata.org/wiki/Q103777544",
+   "https://en.wikipedia.org/wiki/Two_Brothers_(ship)",
+   "https://www.wikidata.org/wiki/Q7858862"
   ]
  },
  {
@@ -65020,7 +65216,8 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103777646"
+   "https://www.wikidata.org/wiki/Q103777646",
+   "https://en.wikipedia.org/wiki/Eidsiva_Rederi"
   ]
  },
  {
@@ -65062,7 +65259,9 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103777498"
+   "https://www.wikidata.org/wiki/Q103777498",
+   "https://en.wikipedia.org/wiki/HMS_Lyra_(1808)",
+   "https://www.wikidata.org/wiki/Q117272968"
   ]
  },
  {
@@ -65102,23 +65301,25 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "approx",
-  desc: "shipwreck off the Scottish coast",
+  desc: "The Ocean ships were a class of sixty cargo ships built in the United States by Todd Shipyards Corporation during the Second World War for the British Ministry of War Transport under contracts let by the British Purchasing Commission. Eighteen were lost to enemy action and eight to accidents; survivors were sold postwar into merchant service.",
   src: [
-   "https://www.wikidata.org/wiki/Q103777788"
+   "https://www.wikidata.org/wiki/Q103777788",
+   "https://en.wikipedia.org/wiki/Ocean_ship"
   ]
  },
  {
   name: "May Island",
-  date: "Unknown",
+  date: "1939-09-18",
   lat: 60.815864,
   lon: -0.758987,
   cls: "cargo",
   deaths: "Unknown",
   sea: "international waters",
   precision: "approx",
-  desc: "shipwreck off the Scottish coast",
+  desc: "May Island (18 September 1939): Sola — (United Kingdom) — World War II: The, 226-ton steam fishing trawler was bombed and damaged resulting in her sinking in the Atlantic Ocean north east of May Island, Firth of Forth. }} {{shipwreck list item.",
   src: [
-   "https://www.wikidata.org/wiki/Q103777906"
+   "https://www.wikidata.org/wiki/Q103777906",
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_September_1939"
   ]
  },
  {
@@ -65193,7 +65394,7 @@ const INCIDENTS = [
  },
  {
   name: "Thomas",
-  date: "Unknown",
+  date: "1907-12-14",
   lat: 55.671602,
   lon: -6.522985,
   cls: "cargo",
@@ -65202,7 +65403,9 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103777793"
+   "https://www.wikidata.org/wiki/Q103777793",
+   "https://en.wikipedia.org/wiki/Thomas_W._Lawson_(ship)",
+   "https://www.wikidata.org/wiki/Q1751745"
   ]
  },
  {
@@ -65230,7 +65433,8 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103777495"
+   "https://www.wikidata.org/wiki/Q103777495",
+   "https://en.wikipedia.org/wiki/Leven_Brown"
   ]
  },
  {
@@ -65272,7 +65476,9 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103777662"
+   "https://www.wikidata.org/wiki/Q103777662",
+   "https://en.wikipedia.org/wiki/SS_Faith",
+   "https://www.wikidata.org/wiki/Q7393693"
   ]
  },
  {
@@ -65286,12 +65492,14 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103777685"
+   "https://www.wikidata.org/wiki/Q103777685",
+   "https://en.wikipedia.org/wiki/Maritime_pilot",
+   "https://www.wikidata.org/wiki/Q475604"
   ]
  },
  {
   name: "Vivid",
-  date: "Unknown",
+  date: "1893",
   lat: 55.993526,
   lon: -6.257558,
   cls: "cargo",
@@ -65300,21 +65508,25 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103777502"
+   "https://www.wikidata.org/wiki/Q103777502",
+   "https://en.wikipedia.org/wiki/HMS_Vivid_(1891)",
+   "https://www.wikidata.org/wiki/Q16224143"
   ]
  },
  {
   name: "Mary B Mitchell",
-  date: "Unknown",
+  date: "1944",
   lat: 54.799382,
   lon: -4.117897,
   cls: "cargo",
   deaths: "Unknown",
   sea: "international waters",
   precision: "approx",
-  desc: "shipwreck off the Scottish coast",
+  desc: "Mary B Mitchell was a British schooner completed in 1892 that served as a Q-ship during the First World War. She had several encounters with German U-boats in her career, and was credited with the destruction of two, though post-war analysis established that no U-boats were sunk.",
   src: [
-   "https://www.wikidata.org/wiki/Q103777689"
+   "https://www.wikidata.org/wiki/Q103777689",
+   "https://en.wikipedia.org/wiki/Mary_B_Mitchell_(Q-ship)",
+   "https://www.wikidata.org/wiki/Q6778988"
   ]
  },
  {
@@ -65328,7 +65540,9 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103777860"
+   "https://www.wikidata.org/wiki/Q103777860",
+   "https://en.wikipedia.org/wiki/Tobago_(1793_ship)",
+   "https://www.wikidata.org/wiki/Q28136550"
   ]
  },
  {
@@ -65342,7 +65556,8 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103777775"
+   "https://www.wikidata.org/wiki/Q103777775",
+   "https://en.wikipedia.org/wiki/SS_Perelle"
   ]
  },
  {
@@ -65368,9 +65583,11 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "approx",
-  desc: "shipwreck off the Scottish coast",
+  desc: "HMS Tartar was a 32-gun fifth-rate Narcissus-class frigate of the Royal Navy, built at Frindsbury and launched in 1801. She captured privateers on the Jamaica station and fought in the Gunboat War and elsewhere in the Baltic Sea before being lost to grounding off Estonia in 1811.",
   src: [
-   "https://www.wikidata.org/wiki/Q103777896"
+   "https://www.wikidata.org/wiki/Q103777896",
+   "https://en.wikipedia.org/wiki/HMS_Tartar_(1801)",
+   "https://www.wikidata.org/wiki/Q3004117"
   ]
  },
  {
@@ -65426,7 +65643,9 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103777577"
+   "https://www.wikidata.org/wiki/Q103777577",
+   "https://en.wikipedia.org/wiki/Red_Dragon_(ship)",
+   "https://www.wikidata.org/wiki/Q7304058"
   ]
  },
  {
@@ -65494,9 +65713,10 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "approx",
-  desc: "shipwreck off the Scottish coast",
+  desc: "The Neo-Assyrian Empire was the fourth and penultimate stage of ancient Assyrian history. The early Neo-Assyrian kings were chiefly concerned with restoring Assyrian control over much of northern Mesopotamia, eastern Anatolia and Levant, since significant portions of the preceding Middle Assyrian Empire (1365–1050 BCE) had been lost during the late 11th century BCE.",
   src: [
-   "https://www.wikidata.org/wiki/Q103777871"
+   "https://www.wikidata.org/wiki/Q103777871",
+   "https://en.wikipedia.org/wiki/Neo-Assyrian_Empire"
   ]
  },
  {
@@ -65524,7 +65744,8 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103777945"
+   "https://www.wikidata.org/wiki/Q103777945",
+   "https://en.wikipedia.org/wiki/USLHT_Arbutus_(1933_ship)"
   ]
  },
  {
@@ -65550,9 +65771,10 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "approx",
-  desc: "shipwreck off the Scottish coast",
+  desc: "HSwMS Bris was a Komet-class torpedo boat of the Swedish Navy. She was decommissioned in 1937 due to excessive wear, and sunk as a target in 1938.",
   src: [
-   "https://www.wikidata.org/wiki/Q103777449"
+   "https://www.wikidata.org/wiki/Q103777449",
+   "https://en.wikipedia.org/wiki/HSwMS_Bris"
   ]
  },
  {
@@ -65566,7 +65788,9 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103777701"
+   "https://www.wikidata.org/wiki/Q103777701",
+   "https://en.wikipedia.org/wiki/USS_Chimaera",
+   "https://www.wikidata.org/wiki/Q7868320"
   ]
  },
  {
@@ -65580,7 +65804,8 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103777802"
+   "https://www.wikidata.org/wiki/Q103777802",
+   "https://en.wikipedia.org/wiki/USS_Ranger_(CV-61)"
   ]
  },
  {
@@ -65650,7 +65875,9 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103777909"
+   "https://www.wikidata.org/wiki/Q103777909",
+   "https://en.wikipedia.org/wiki/MV_Loch_Buie",
+   "https://www.wikidata.org/wiki/Q6719742"
   ]
  },
  {
@@ -65762,7 +65989,8 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103777437"
+   "https://www.wikidata.org/wiki/Q103777437",
+   "https://en.wikipedia.org/wiki/Victor_Vescovo"
   ]
  },
  {
@@ -65781,7 +66009,7 @@ const INCIDENTS = [
  },
  {
   name: "Islay",
-  date: "Unknown",
+  date: "1942-06-28",
   lat: 55.354985,
   lon: -5.804424,
   cls: "cargo",
@@ -65790,21 +66018,24 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103777837"
+   "https://www.wikidata.org/wiki/Q103777837",
+   "https://en.wikipedia.org/wiki/HMT_Islay"
   ]
  },
  {
   name: "Harmonie",
-  date: "Unknown",
+  date: "1797-03-17",
   lat: 56.586746,
   lon: -6.609247,
   cls: "cargo",
   deaths: "Unknown",
   sea: "international waters",
   precision: "approx",
-  desc: "shipwreck off the Scottish coast",
+  desc: "Harmonie was a 40-gun Virginie-class frigate of the French Navy. Her crew scuttled her on 17 March 1797 to avoid having the Royal Navy capture her.",
   src: [
-   "https://www.wikidata.org/wiki/Q103777924"
+   "https://www.wikidata.org/wiki/Q103777924",
+   "https://en.wikipedia.org/wiki/French_frigate_Harmonie",
+   "https://www.wikidata.org/wiki/Q5502183"
   ]
  },
  {
@@ -65832,7 +66063,9 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103777485"
+   "https://www.wikidata.org/wiki/Q103777485",
+   "https://en.wikipedia.org/wiki/SS_Eugene_T._Chamberlain",
+   "https://www.wikidata.org/wiki/Q42896869"
   ]
  },
  {
@@ -65846,7 +66079,8 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103777741"
+   "https://www.wikidata.org/wiki/Q103777741",
+   "https://en.wikipedia.org/wiki/Limelight"
   ]
  },
  {
@@ -65902,7 +66136,9 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103777756"
+   "https://www.wikidata.org/wiki/Q103777756",
+   "https://en.wikipedia.org/wiki/Mercury-Redstone_Launch_Vehicle",
+   "https://www.wikidata.org/wiki/Q2915676"
   ]
  },
  {
@@ -65916,7 +66152,9 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103779265"
+   "https://www.wikidata.org/wiki/Q103779265",
+   "https://en.wikipedia.org/wiki/AG_Vulcan_Stettin",
+   "https://www.wikidata.org/wiki/Q292745"
   ]
  },
  {
@@ -66042,7 +66280,9 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103779276"
+   "https://www.wikidata.org/wiki/Q103779276",
+   "https://en.wikipedia.org/wiki/HMS_Sutlej_(1899)",
+   "https://www.wikidata.org/wiki/Q5399188"
   ]
  },
  {
@@ -66068,9 +66308,11 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "approx",
-  desc: "shipwreck off the Scottish coast",
+  desc: "Louisa was launched in France in 1794, probably under another name. She was lost in 1804 on the coast of Africa on her sixth voyage.",
   src: [
-   "https://www.wikidata.org/wiki/Q103779379"
+   "https://www.wikidata.org/wiki/Q103779379",
+   "https://en.wikipedia.org/wiki/Louisa_(1798_ship)",
+   "https://www.wikidata.org/wiki/Q114434503"
   ]
  },
  {
@@ -66084,7 +66326,9 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103779187"
+   "https://www.wikidata.org/wiki/Q103779187",
+   "https://en.wikipedia.org/wiki/HMS_St_George_(1840)",
+   "https://www.wikidata.org/wiki/Q4040240"
   ]
  },
  {
@@ -66098,7 +66342,8 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103779211"
+   "https://www.wikidata.org/wiki/Q103779211",
+   "https://en.wikipedia.org/wiki/Thal%C3%ADa"
   ]
  },
  {
@@ -66112,7 +66357,8 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103778981"
+   "https://www.wikidata.org/wiki/Q103778981",
+   "https://en.wikipedia.org/wiki/Kingfisher"
   ]
  },
  {
@@ -66138,9 +66384,10 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "approx",
-  desc: "shipwreck off the Scottish coast",
+  desc: "HMS Conway was a naval training school or \"school ship\", founded in 1859 and housed for most of her life aboard a 19th-century wooden ship of the line. While being towed back to Birkenhead for a refit in 1953, she ran aground and was wrecked, and later burned.",
   src: [
-   "https://www.wikidata.org/wiki/Q103779145"
+   "https://www.wikidata.org/wiki/Q103779145",
+   "https://en.wikipedia.org/wiki/HMS_Conway_(school_ship)"
   ]
  },
  {
@@ -66154,7 +66401,8 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103778965"
+   "https://www.wikidata.org/wiki/Q103778965",
+   "https://en.wikipedia.org/wiki/Norse%E2%80%93Gaels"
   ]
  },
  {
@@ -66238,7 +66486,8 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103779027"
+   "https://www.wikidata.org/wiki/Q103779027",
+   "https://en.wikipedia.org/wiki/USS_Calypso_(SP-632)"
   ]
  },
  {
@@ -66252,7 +66501,9 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103779092"
+   "https://www.wikidata.org/wiki/Q103779092",
+   "https://en.wikipedia.org/wiki/Vivo_X300_Pro",
+   "https://www.wikidata.org/wiki/Q137800735"
   ]
  },
  {
@@ -66378,7 +66629,8 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103779373"
+   "https://www.wikidata.org/wiki/Q103779373",
+   "https://en.wikipedia.org/wiki/Alloa_Swing_Bridge"
   ]
  },
  {
@@ -66420,7 +66672,9 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103779175"
+   "https://www.wikidata.org/wiki/Q103779175",
+   "https://en.wikipedia.org/wiki/HMS_Rook",
+   "https://www.wikidata.org/wiki/Q5634093"
   ]
  },
  {
@@ -66462,7 +66716,8 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103779197"
+   "https://www.wikidata.org/wiki/Q103779197",
+   "https://en.wikipedia.org/wiki/HMS_Stirling_Castle_(M01)"
   ]
  },
  {
@@ -66476,7 +66731,8 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103779176"
+   "https://www.wikidata.org/wiki/Q103779176",
+   "https://en.wikipedia.org/wiki/Rosslyn_Wemyss%2C_1st_Baron_Wester_Wemyss"
   ]
  },
  {
@@ -66602,7 +66858,8 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103779386"
+   "https://www.wikidata.org/wiki/Q103779386",
+   "https://en.wikipedia.org/wiki/Marianne_Faithfull"
   ]
  },
  {
@@ -66672,7 +66929,8 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck Documented shipwreck/incident record.",
   src: [
-   "https://www.wikidata.org/wiki/Q103779115"
+   "https://www.wikidata.org/wiki/Q103779115",
+   "https://en.wikipedia.org/wiki/Grenadiers_(fish)"
   ]
  },
  {
@@ -66728,7 +66986,9 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103779189"
+   "https://www.wikidata.org/wiki/Q103779189",
+   "https://en.wikipedia.org/wiki/USS_Sanda",
+   "https://www.wikidata.org/wiki/Q7873810"
   ]
  },
  {
@@ -66798,7 +67058,9 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103779064"
+   "https://www.wikidata.org/wiki/Q103779064",
+   "https://en.wikipedia.org/wiki/MS_Midas",
+   "https://www.wikidata.org/wiki/Q15622495"
   ]
  },
  {
@@ -66882,7 +67144,9 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103779402"
+   "https://www.wikidata.org/wiki/Q103779402",
+   "https://en.wikipedia.org/wiki/Commodore_(rank)",
+   "https://www.wikidata.org/wiki/Q506249"
   ]
  },
  {
@@ -66896,7 +67160,8 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103779104"
+   "https://www.wikidata.org/wiki/Q103779104",
+   "https://en.wikipedia.org/wiki/USS_Kitty_Hawk_(CV-63)"
   ]
  },
  {
@@ -66938,7 +67203,9 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103779173"
+   "https://www.wikidata.org/wiki/Q103779173",
+   "https://en.wikipedia.org/wiki/German_submarine_U-722",
+   "https://www.wikidata.org/wiki/Q2472416"
   ]
  },
  {
@@ -67008,7 +67275,8 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck Documented shipwreck/incident record.",
   src: [
-   "https://www.wikidata.org/wiki/Q103778949"
+   "https://www.wikidata.org/wiki/Q103778949",
+   "https://en.wikipedia.org/wiki/Flashlight"
   ]
  },
  {
@@ -67022,7 +67290,9 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103779393"
+   "https://www.wikidata.org/wiki/Q103779393",
+   "https://en.wikipedia.org/wiki/MS_Queen_Victoria",
+   "https://www.wikidata.org/wiki/Q587594"
   ]
  },
  {
@@ -67050,7 +67320,9 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103779113"
+   "https://www.wikidata.org/wiki/Q103779113",
+   "https://en.wikipedia.org/wiki/MV_Glen_Rosa",
+   "https://www.wikidata.org/wiki/Q48799944"
   ]
  },
  {
@@ -67092,7 +67364,8 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103778945"
+   "https://www.wikidata.org/wiki/Q103778945",
+   "https://en.wikipedia.org/wiki/Exit_scam"
   ]
  },
  {
@@ -67204,7 +67477,8 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103779201"
+   "https://www.wikidata.org/wiki/Q103779201",
+   "https://en.wikipedia.org/wiki/Telephone"
   ]
  },
  {
@@ -67258,9 +67532,10 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "approx",
-  desc: "shipwreck off the Scottish coast",
+  desc: "Fly was a ship launched in 1772 in Liverpool. Missing volumes of Lloyd's Register (LR) and missing pages in extant volumes mean that Fly first appeared in LR in 1776.",
   src: [
-   "https://www.wikidata.org/wiki/Q103781804"
+   "https://www.wikidata.org/wiki/Q103781804",
+   "https://en.wikipedia.org/wiki/Fly_(1772_ship)"
   ]
  },
  {
@@ -67302,7 +67577,8 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103781536"
+   "https://www.wikidata.org/wiki/Q103781536",
+   "https://en.wikipedia.org/wiki/Shannon_(2009_ship)"
   ]
  },
  {
@@ -67356,14 +67632,15 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "approx",
-  desc: "shipwreck off the Scottish coast",
+  desc: "Gordon Meredith Lightfoot Jr. (November 17, 1938 – May 1, 2023) was a Canadian singer-songwriter who achieved worldwide success and helped define the singer-songwriter era of the 1970s. He topped the US Hot 100 or Adult Contemporary (AC) chart with \"If You Could Read My Mind\" (1970), \"Sundown\" (1974); \"Carefree Highway\" (1974), \"Rainy Day People\" (1975), and \"The Wreck of the Edmund Fitzgerald\" (1976).",
   src: [
-   "https://www.wikidata.org/wiki/Q103781829"
+   "https://www.wikidata.org/wiki/Q103781829",
+   "https://en.wikipedia.org/wiki/Gordon_Lightfoot"
   ]
  },
  {
   name: "Estrella De Chile",
-  date: "Unknown",
+  date: "1888-11-25",
   lat: 54.74332,
   lon: -3.679573,
   cls: "cargo",
@@ -67372,7 +67649,9 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103781788"
+   "https://www.wikidata.org/wiki/Q103781788",
+   "https://en.wikipedia.org/wiki/Estrella_de_Chile_(ship)",
+   "https://www.wikidata.org/wiki/Q21469594"
   ]
  },
  {
@@ -67428,7 +67707,8 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103781386"
+   "https://www.wikidata.org/wiki/Q103781386",
+   "https://en.wikipedia.org/wiki/Breakwater_(structure)"
   ]
  },
  {
@@ -67447,30 +67727,34 @@ const INCIDENTS = [
  },
  {
   name: "St Michael",
-  date: "Unknown",
+  date: "1762-11-29",
   lat: 54.764561,
   lon: -4.928868,
   cls: "cargo",
-  deaths: "Unknown",
+  deaths: 750,
   sea: "international waters",
   precision: "approx",
-  desc: "shipwreck off the Scottish coast",
+  desc: "HMS St Michael was a 90-gun second rate ship of the line of the Royal Navy, built by John Tippetts of Portsmouth Dockyard and launched in 1669. Under his command, St Michael took part in the action of 12 March 1672, an indecisive engagement against the Dutch Republic; she lost 34 killed and 56 wounded.",
   src: [
-   "https://www.wikidata.org/wiki/Q103781588"
+   "https://www.wikidata.org/wiki/Q103781588",
+   "https://en.wikipedia.org/wiki/HMS_St_Michael",
+   "https://www.wikidata.org/wiki/Q4040244"
   ]
  },
  {
   name: "Elbe",
-  date: "Unknown",
+  date: "1895-01-30",
   lat: 54.81245,
   lon: -3.869333,
   cls: "cargo",
   deaths: "Unknown",
   sea: "international waters",
   precision: "approx",
-  desc: "shipwreck off the Scottish coast",
+  desc: "SS Elbe was a transatlantic ocean liner built in the Govan Shipyard of John Elder & Company Ltd., Glasgow, in 1881 for the Norddeutscher Lloyd of Bremen. She foundered on the night of 30 January 1895 following a collision in the North Sea with the steamship Crathie, resulting in the loss of 334 lives.",
   src: [
-   "https://www.wikidata.org/wiki/Q103781733"
+   "https://www.wikidata.org/wiki/Q103781733",
+   "https://en.wikipedia.org/wiki/SS_Elbe_(1881)",
+   "https://www.wikidata.org/wiki/Q1325107"
   ]
  },
  {
@@ -67484,7 +67768,9 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103781853"
+   "https://www.wikidata.org/wiki/Q103781853",
+   "https://en.wikipedia.org/wiki/Lucy_(1799_ship)",
+   "https://www.wikidata.org/wiki/Q115518412"
   ]
  },
  {
@@ -67545,16 +67831,17 @@ const INCIDENTS = [
  },
  {
   name: "Viken",
-  date: "Unknown",
+  date: "1941-03-07",
   lat: 54.631121,
   lon: -4.869555,
   cls: "cargo",
   deaths: "Unknown",
   sea: "international waters",
   precision: "approx",
-  desc: "shipwreck off the Scottish coast",
+  desc: "MV Terje Viken was a British whaler that was torpedoed and sunk on 7 March 1941 by the German submarine U-99 in the Atlantic Ocean, southeast of Iceland, while she was travelling in Convoy OB 293 from Glasgow, United Kingdom to Curaçao in ballast, resulting in the loss of two lives.",
   src: [
-   "https://www.wikidata.org/wiki/Q103781905"
+   "https://www.wikidata.org/wiki/Q103781905",
+   "https://en.wikipedia.org/wiki/MV_Terje_Viken_(1936)"
   ]
  },
  {
@@ -67568,7 +67855,9 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103781617"
+   "https://www.wikidata.org/wiki/Q103781617",
+   "https://en.wikipedia.org/wiki/Peggy_Stewart_(ship)",
+   "https://www.wikidata.org/wiki/Q7160743"
   ]
  },
  {
@@ -67582,7 +67871,8 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103781743"
+   "https://www.wikidata.org/wiki/Q103781743",
+   "https://en.wikipedia.org/wiki/Cryptanalysis_of_the_Enigma"
   ]
  },
  {
@@ -67610,7 +67900,8 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103781795"
+   "https://www.wikidata.org/wiki/Q103781795",
+   "https://en.wikipedia.org/wiki/My_Favorite_Wife"
   ]
  },
  {
@@ -67638,7 +67929,8 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103781606"
+   "https://www.wikidata.org/wiki/Q103781606",
+   "https://en.wikipedia.org/wiki/Vale_S.A."
   ]
  },
  {
@@ -67694,7 +67986,9 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103780017"
+   "https://www.wikidata.org/wiki/Q103780017",
+   "https://en.wikipedia.org/wiki/HMS_Aimwell",
+   "https://www.wikidata.org/wiki/Q19876333"
   ]
  },
  {
@@ -67708,7 +68002,8 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103781364"
+   "https://www.wikidata.org/wiki/Q103781364",
+   "https://en.wikipedia.org/wiki/Mary_A._Bell"
   ]
  },
  {

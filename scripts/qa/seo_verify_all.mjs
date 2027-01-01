@@ -12,7 +12,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '../..');
 const DIST = path.join(ROOT, 'dist');
 const SITE = 'https://www.wreckship.me';
-const EXPECTED_CATALOGUE_SHA = '2bab4415265f735a8860ddf4341353c1cbd98142b36335eb0ee5128a5c6e59aa';
+const EXPECTED_CATALOGUE_SHA = 'e0fdad9b108a6b71fd2b702ec423de60e0cb2d260b04c38f8cdf798e6d2e85a6';
 
 let passed = 0;
 let failed = 0;
@@ -80,15 +80,37 @@ function resolveDistHtmlPath(urlPath) {
   return candidates.find((p) => fs.existsSync(p) && fs.statSync(p).isFile()) || null;
 }
 
+let _ssrSlugSet = null;
+function getSsrSlugSet() {
+  if (_ssrSlugSet === null) {
+    try {
+      const idx = JSON.parse(fs.readFileSync(path.join(DIST, 'data', 'shards', 'index.json'), 'utf8'));
+      _ssrSlugSet = new Set(Object.keys(idx.slugs || {}));
+    } catch {
+      _ssrSlugSet = new Set();
+    }
+  }
+  return _ssrSlugSet;
+}
+
+function isFile(p) {
+  return fs.existsSync(p) && fs.statSync(p).isFile();
+}
+
 function urlExistsInDist(urlPath) {
   const clean = urlPath.split('#')[0].split('?')[0];
-  if (clean === '/' || clean === '') return fs.existsSync(path.join(DIST, 'index.html'));
+  if (clean === '/' || clean === '') return isFile(path.join(DIST, 'index.html'));
   const rel = clean.replace(/^\/+/, '').replace(/\/+$/, '');
-  return (
-    fs.existsSync(path.join(DIST, rel, 'index.html')) ||
-    fs.existsSync(path.join(DIST, rel)) ||
-    fs.existsSync(path.join(DIST, `${rel}.html`))
-  );
+  if (
+    isFile(path.join(DIST, rel, 'index.html')) ||
+    isFile(path.join(DIST, rel)) ||
+    isFile(path.join(DIST, `${rel}.html`))
+  ) {
+    return true;
+  }
+  const m = rel.match(/^wreck\/([^/]+)$/);
+  if (m && getSsrSlugSet().has(m[1])) return true;
+  return false;
 }
 
 async function createMockAssets() {
@@ -160,6 +182,8 @@ async function main() {
     ['explore/index.html', `${SITE}/explore/`, ['CollectionPage', 'BreadcrumbList']],
     ['wrecks/index.html', `${SITE}/wrecks/`, ['CollectionPage', 'BreadcrumbList']],
     ['globe/index.html', `${SITE}/globe/`, ['WebSite', 'WebApplication', 'BreadcrumbList']],
+    ['year/index.html', `${SITE}/year/`, ['CollectionPage', 'BreadcrumbList']],
+    ['category/index.html', `${SITE}/category/`, ['CollectionPage', 'BreadcrumbList']],
     ['year/1912/index.html', `${SITE}/year/1912/`, ['CollectionPage', 'BreadcrumbList']],
     ['category/ferry/index.html', `${SITE}/category/ferry/`, ['CollectionPage', 'BreadcrumbList']],
   ];
@@ -288,6 +312,9 @@ async function main() {
       !ssr404Cc.includes(';'),
     `200="${ssr200Cc}", 404="${ssr404Cc}"`
   );
+  const ssrHrefs = [...ssr200Html.matchAll(/href=["'](\/[^"'#?]+)/g)].map((m) => m[1]);
+  const ssrBroken = [...new Set(ssrHrefs)].filter((h) => !h.startsWith('/api/wreck/') && !urlExistsInDist(h));
+  check('SSR 200 internal links resolve to actual files (zero 404 directories)', ssrBroken.length === 0, ssrBroken.length ? `broken: ${ssrBroken.join(', ')}` : `${ssrHrefs.length} links checked`);
 
   console.log('\n=== 5. CLOUDFLARE PAGES FREE LIMITS ===');
   let fileCount = 0;
@@ -308,10 +335,10 @@ async function main() {
   check('dist/ file count < 20,000 Cloudflare Free limit', fileCount < 20000, `${fileCount} files`);
   check('max single asset < 25 MiB Cloudflare Free limit', maxFile.size < 25 * 1024 * 1024, `${maxMiB} MiB (${maxFile.path})`);
 
-  console.log('\n=== 6. SITEMAP-PAGES.XML FULL AUDIT (ALL 22 URLS) ===');
+  console.log('\n=== 6. SITEMAP-PAGES.XML FULL AUDIT (ALL 24 URLS) ===');
   const pagesSitemapXml = readDist('sitemap-pages.xml');
   const pageLocs = [...pagesSitemapXml.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
-  check('dist/sitemap-pages.xml has 22 URLs', pageLocs.length === 22, `${pageLocs.length} URLs`);
+  check('dist/sitemap-pages.xml has 24 URLs', pageLocs.length === 24, `${pageLocs.length} URLs`);
 
   for (const loc of pageLocs) {
     const pathname = decodeURIComponent(new URL(loc).pathname);
