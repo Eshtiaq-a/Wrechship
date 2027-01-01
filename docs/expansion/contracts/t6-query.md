@@ -104,11 +104,12 @@ Unknown buckets use `unknown`. Examples:
 - Unknown year: `/discover/?period=unknown`
 - Known deaths including zeros: `/discover/?deathsMin=0`
 - Unknown deaths: `/discover/?deaths=unknown`
+- Range-only casualties: `/discover/?deaths=range`
 - Class: `/discover/?cls=cargo`
 
 Largest-event rows may link to `/wreck/<slug>/`.
 
-Range-only casualty records currently share `/discover/?deaths=unknown` because the published key set has no range flag. T1 should keep ranges out of integer min/max filters.
+A recorded range is known data. Range records must never be linked or counted as Unknown.
 
 ## Exports
 
@@ -119,7 +120,7 @@ Range-only casualty records currently share `/discover/?deaths=unknown` because 
 ## Honesty rules
 
 1. Do not sum Unknown deaths as 0.
-2. Do not convert ranges to integers or midpoints.
+2. Do not convert ranges to integers or midpoints. Do not link or count a range record as Unknown.
 3. Keep recorded zeros in the known-integer count.
 4. Keep Unknown year in its own bucket.
 5. Label region, ocean, period, grid, and trends as derived.

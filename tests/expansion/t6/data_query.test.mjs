@@ -51,7 +51,7 @@ describe('T6 stats query honesty', () => {
     assert.equal(summary.deaths.sumKnownIntegers, sum);
     assert.equal(summary.deaths.recordedZeros, zeros);
     assert.equal(casualties.value, sum);
-    assert.equal(casualties.knownCount, known.length);
+    assert.equal(casualties.knownCount, known.length + ranges.length);
     assert.equal(casualties.unknownCount, unknown.length);
     assert.match(casualties.methodology, /never treated as zero/i);
     assert.notEqual(sum, sum + unknown.length);
@@ -91,7 +91,38 @@ describe('T6 stats query honesty', () => {
     );
     assert.ok(!largest.values.some((item) => item.id === 'range-loss'));
     assert.ok(!largest.values.some((item) => item.id === 'unknown-loss'));
-    assert.match(largest.methodology, /Unknown deaths and range-only records are excluded/);
+    assert.match(largest.methodology, /Range-only records are known data/);
+  });
+
+  it('never links or counts a range record as Unknown', () => {
+    const index = honestyIndexFixture();
+    const vm = statsViewModel(summarizeIndex(index), index);
+    const casualties = section(vm, 'casualties');
+    const ranges = casualties.values.find((item) => item.id === 'ranges');
+    const unknown = casualties.values.find((item) => item.id === 'unknown');
+    const rangeRows = index.rows.filter((row) => classifyDeaths(row).kind === 'range');
+
+    assert.ok(rangeRows.length > 0);
+    assert.equal(ranges.linkTo, '/discover/?deaths=range');
+    assert.equal(unknown.linkTo, '/discover/?deaths=unknown');
+    assert.notEqual(ranges.linkTo, unknown.linkTo);
+    assert.equal(casualties.unknownCount, index.rows.filter((row) => classifyDeaths(row).kind === 'unknown').length);
+    assert.ok(!String(casualties.unknownCount).includes('range'));
+
+    const rangeLinks = [
+      ranges.linkTo,
+      ...(casualties.rangeRecords || []).map((record) => record.linkTo),
+    ];
+    for (const href of rangeLinks) {
+      assert.equal(href, '/discover/?deaths=range');
+      assert.doesNotMatch(href, /deaths=unknown/);
+    }
+    for (const record of casualties.rangeRecords || []) {
+      assert.ok(rangeRows.some((row) => row.slug === record.slug));
+      assert.notEqual(record.linkTo, '/discover/?deaths=unknown');
+    }
+    assert.equal(section(vm, 'largest-casualties').unknownCount, casualties.unknownCount);
+    assert.ok(!section(vm, 'largest-casualties').values.some((item) => item.id === 'range-loss'));
   });
 });
 
@@ -146,6 +177,42 @@ describe('T6 catalogue-scale summary cross-check', () => {
     assert.equal(summary.sea.internationalWaters, 20006);
     const periodSum = Object.values(AUDIT.periods).reduce((a, b) => a + b, 0);
     assert.equal(periodSum + (summary.year.known - periodSum), summary.year.known);
+  });
+
+  it('keeps the unknown-year bucket at the audit count', () => {
+    const summary = catalogueSummaryFixture();
+    const vm = statsViewModel(summary, { n: summary.n, rows: [] });
+    const periods = section(vm, 'by-period');
+    const trends = section(vm, 'trends');
+    const unknownBucket = periods.values.find((item) => item.id === 'unknown');
+
+    assert.equal(summary.year.unknown, AUDIT.yearUnknown);
+    assert.equal(AUDIT.yearUnknown, 16602);
+    assert.equal(unknownBucket.value, AUDIT.yearUnknown);
+    assert.equal(periods.unknownCount, AUDIT.yearUnknown);
+    assert.equal(unknownBucket.linkTo, '/discover/?period=unknown');
+    assert.equal(trends.unknownCount, AUDIT.yearUnknown);
+    assert.equal(trends.series.reduce((acc, point) => acc + point.value, 0), AUDIT.yearKnown);
+    assert.equal(AUDIT.yearKnown + AUDIT.yearUnknown, AUDIT.n);
+  });
+
+  it('reports the international waters share from the audit census', () => {
+    const summary = catalogueSummaryFixture();
+    const vm = statsViewModel(summary, { n: summary.n, rows: [] });
+    const sea = section(vm, 'by-sea');
+    const intl = sea.values.find((item) => item.id === 'international-waters');
+    const named = sea.values.find((item) => item.id === 'named');
+    const share = (AUDIT.seaInternational / AUDIT.n) * 100;
+
+    assert.equal(summary.sea.internationalWaters, AUDIT.seaInternational);
+    assert.equal(AUDIT.seaInternational, 20006);
+    assert.equal(AUDIT.seaNamed, 932);
+    assert.equal(intl.value, AUDIT.seaInternational);
+    assert.equal(named.value, AUDIT.seaNamed);
+    assert.equal(intl.value + named.value, AUDIT.n);
+    assert.equal(share.toFixed(2), '95.55');
+    assert.match(sea.methodology, /international waters/);
+    assert.equal(intl.linkTo, '/discover/?sea=international+waters');
   });
 });
 

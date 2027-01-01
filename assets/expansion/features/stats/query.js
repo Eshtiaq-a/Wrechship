@@ -11,7 +11,7 @@
 /** Catalogue census used until the catalogue grows. */
 export const CATALOGUE_N = 20938;
 
-/** Shared Explorer URL keys from OWNERSHIP.md. Unknown uses `unknown`. */
+/** Shared Explorer URL keys from OWNERSHIP.md. Unknown uses `unknown`. Range casualties use `deaths=range`. */
 export const DISCOVER_PATH = '/discover/';
 
 /** Known-year period buckets from DATA-AUDIT.md. Period is derived, not a conflict. */
@@ -259,6 +259,7 @@ export function summarizeIndex(index) {
         slug: row.slug,
         name: row.name || row.slug,
         deathsText: deaths.text,
+        linkTo: discoverUrl({ deaths: 'range' }),
       });
     } else {
       deathsUnknown += 1;
@@ -435,7 +436,12 @@ function normalizeSummary(summary) {
       ranges: num(deaths.ranges),
       unknown: num(deaths.unknown),
       sumKnownIntegers: num(deaths.sumKnownIntegers ?? deaths.sum),
-      rangeRecords: Array.isArray(deaths.rangeRecords) ? deaths.rangeRecords : [],
+      rangeRecords: Array.isArray(deaths.rangeRecords)
+      ? deaths.rangeRecords.map((record) => ({
+        ...record,
+        linkTo: record.linkTo || discoverUrl({ deaths: 'range' }),
+      }))
+      : [],
     },
     largestKnownDeaths: Array.isArray(summary.largestKnownDeaths) ? summary.largestKnownDeaths : [],
     grid: {
@@ -626,7 +632,7 @@ function casualtiesSection(census) {
       id: 'ranges',
       label: 'Range-only casualty records',
       value: d.ranges,
-      linkTo: discoverUrl({ deaths: 'unknown' }),
+      linkTo: discoverUrl({ deaths: 'range' }),
     },
     {
       id: 'unknown',
@@ -640,9 +646,9 @@ function casualtiesSection(census) {
     title: 'Recorded casualties',
     value: d.sumKnownIntegers,
     values,
-    knownCount: d.knownIntegers,
+    knownCount: d.knownIntegers + d.ranges,
     unknownCount: d.unknown,
-    methodology: `Casualties use the deaths field. The sum ${d.sumKnownIntegers} adds only known integers across ${d.knownIntegers} records, including ${d.recordedZeros} recorded zeros. ${d.ranges} range values are listed separately and are not converted to integers. ${d.unknown} Unknown deaths are excluded from the sum and are never treated as zero.`,
+    methodology: `Casualties use the deaths field. The sum ${d.sumKnownIntegers} adds only known integers across ${d.knownIntegers} records, including ${d.recordedZeros} recorded zeros. ${d.ranges} range values are known recorded data, listed separately, linked with deaths=range, and not converted to integers. ${d.unknown} Unknown deaths are excluded from the sum and are never treated as zero.`,
     derived: false,
     linkTo: discoverUrl({ deathsMin: 0 }),
     series: [
@@ -673,9 +679,9 @@ function largestSection(census, rows, topN) {
     title: 'Largest recorded casualty events',
     value: values.length,
     values,
-    knownCount: census.deaths.knownIntegers,
-    unknownCount: census.deaths.unknown + census.deaths.ranges,
-    methodology: `Top ${topN} events ranked by known integer deaths only. Unknown deaths and range-only records are excluded and are not imputed. Recorded zeros may appear only if fewer than ${topN} positive values exist.`,
+    knownCount: census.deaths.knownIntegers + census.deaths.ranges,
+    unknownCount: census.deaths.unknown,
+    methodology: `Top ${topN} events ranked by known integer deaths only. Range-only records are known data and are excluded from this ranking, not treated as Unknown. Unknown deaths are excluded and are not imputed. Recorded zeros may appear only if fewer than ${topN} positive values exist.`,
     derived: false,
     linkTo: discoverUrl({ deathsMin: 1, sort: 'deaths' }),
     series: values.map((item) => ({ label: item.label, value: item.value })),
