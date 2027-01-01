@@ -81,7 +81,7 @@
   async function ensureLoaded() {
     if (dataset || loading) return;
     loading = true;
-    if (els.summary) els.summary.textContent = 'Loading 20,930 shipwreck records…';
+    if (els.summary) els.summary.textContent = 'Loading 20,938 shipwreck records…';
     try {
       const res = await fetch('/data/wreck-graph.json', { cache: 'force-cache' });
       if (!res.ok) throw new Error('HTTP ' + res.status);

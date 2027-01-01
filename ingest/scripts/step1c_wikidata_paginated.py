@@ -18,7 +18,7 @@ from pathlib import Path
 
 import requests
 
-BASE_DIR = Path("/Users/eshtiaqahmad/ship wrech ")
+BASE_DIR = Path(__file__).resolve().parents[2]
 QUERY_PATH = BASE_DIR / "sparql" / "shipwreck_atlas.rq"
 OUTPUT_DIR = BASE_DIR / "ingest" / "data" / "raw"
 PROCESSED_DIR = BASE_DIR / "ingest" / "data" / "processed"

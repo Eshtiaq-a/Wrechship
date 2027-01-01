@@ -21,7 +21,7 @@ from typing import Any
 from collections import defaultdict
 
 
-BASE_DIR = Path("/Users/eshtiaqahmad/ship wrech ")
+BASE_DIR = Path(__file__).resolve().parents[2]
 NEW_RECORDS_JSON = BASE_DIR / "ingest" / "data" / "processed" / "wikidata_mapped.json"
 EXISTING_INCIDENTS_JS = BASE_DIR / "data" / "incidents.js"
 EXISTING_EMODNET = BASE_DIR / "data" / "emodnet_all.json"

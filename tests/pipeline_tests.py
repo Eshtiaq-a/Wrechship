@@ -19,8 +19,8 @@ from pathlib import Path
 from typing import Any
 from unittest.mock import patch, MagicMock
 
-# Add the ingest scripts to path
-BASE_DIR = Path("/Users/eshtiaqahmad/ship wrech ")
+# Add the ingest scripts to path (repo-relative)
+BASE_DIR = Path(__file__).resolve().parent.parent
 INGEST_DIR = BASE_DIR / "ingest" / "scripts"
 sys.path.insert(0, str(INGEST_DIR))
 

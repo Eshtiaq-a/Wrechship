@@ -83,7 +83,7 @@ jobs:
           next_milestone = last_audited + milestone_every
           total = int(cursor["total_catalogue"])
           if offset >= total:
-              print("All 20,930 records processed!")
+              print(f"All {total} records processed!")
               sys.exit(0)
 
           # Cap at next_milestone (unless force_run) so every 2,000-record audit lands cleanly

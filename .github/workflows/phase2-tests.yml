@@ -67,19 +67,12 @@ jobs:
       - name: Step 1 full gates
         run: python3 tests/verify_step1.py
 
-      - name: Deterministic quality score (expect 20930 records)
+      - name: Deterministic quality score (catalogue/shards consistency)
         run: |
           python3 scripts/quality_score.py
-          # Parse guard: the catalogue baked into dist/ must still hold exactly
-          # 20930 records (same invariant deploy.yml asserts on the shard index).
-          python3 -c "
-          import json
-          with open('dist/data/shards/index.json') as f:
-              idx = json.load(f)
-          assert idx.get('total') == 20930, f\"total={idx.get('total')}\"
-          assert len(idx.get('slugs', {})) == 20930, f\"slugs={len(idx.get('slugs', {}))}\"
-          print('quality-score parse guard OK:', idx['total'], 'records')
-          "
+          # Parse guard: catalogue size is derived from data/incidents.js and
+          # must match the shards index, with a minimum floor against truncation.
+          python3 scripts/catalogue_guard.py --shards dist/data/shards/index.json
 
       - name: Enrich pilot offline dry-run (no network, no secrets)
         run: python3 scripts/enrich_pilot.py --dry-run

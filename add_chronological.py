@@ -2,11 +2,18 @@ import pdfplumber
 import re
 import os
 
+_ROOT = os.path.dirname(os.path.abspath(__file__))
 pdf_files = [
-    '/Users/eshtiaqahmad/Downloads/shipwrecks_1901_to_1975_collected.pdf',
-    '/Users/eshtiaqahmad/Downloads/shipwrecks_1976_to_2026_collected.pdf'
+    os.environ.get(
+        'WRECKSHIP_PDF_1901_1975',
+        '/Users/eshtiaqahmad/Downloads/shipwrecks_1901_to_1975_collected.pdf',
+    ),
+    os.environ.get(
+        'WRECKSHIP_PDF_1976_2026',
+        '/Users/eshtiaqahmad/Downloads/shipwrecks_1976_to_2026_collected.pdf',
+    ),
 ]
-html_file = '/Users/eshtiaqahmad/Downloads/ship wrech /index.html'
+html_file = os.environ.get('WRECKSHIP_INDEX_HTML', os.path.join(_ROOT, 'index.html'))
 
 def parse_coords(c_str):
     if not c_str: return None, None

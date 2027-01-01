@@ -44,7 +44,14 @@ RESULTS_FILE = PILOT_DIR / "pilot_results.json"
 SUMMARY_FILE = PILOT_DIR / "pilot_summary.json"
 EXEC_LOG = PILOT_DIR / "pilot_execution.log"
 
-EXPECTED_CATALOGUE_TOTAL = 20930   # parse guard (spec)
+# Parse guard floor: catch a truncated catalogue/index without pinning a
+# frozen published count. Live expected size is derived from the shards
+# index (total == slug count) and, for the real dist/ shards, from
+# data/incidents.js via scripts/catalogue_guard.py.
+MIN_CATALOGUE_RECORDS = 20000
+# Kept for older tests/docs that still import the name; production checks
+# no longer require this exact published count.
+EXPECTED_CATALOGUE_TOTAL = MIN_CATALOGUE_RECORDS
 
 # Environment
 ENV_BASE_URL = "WRECKSHIP_LLM_BASE_URL"
@@ -283,11 +290,30 @@ def resolve_pilot_records(
         return {}, [f"shards index not found: {SHARDS_DIR/'index.json'}"], None
 
     total = index.get("total")
-    if total != EXPECTED_CATALOGUE_TOTAL:
+    slugs_map_preview = index.get("slugs", {})
+    if not isinstance(total, int) or not isinstance(slugs_map_preview, dict):
         return {}, [], (
-            f"parse guard failed: shards index total={total}, expected "
-            f"{EXPECTED_CATALOGUE_TOTAL} — rebuild dist/ first"
+            "parse guard failed: shards index missing integer total or slugs map"
         )
+    if total != len(slugs_map_preview):
+        return {}, [], (
+            f"parse guard failed: shards index total={total} != "
+            f"slugs={len(slugs_map_preview)}"
+        )
+    using_default_shards = SHARDS_DIR.resolve() == (ROOT / "dist" / "data" / "shards").resolve()
+    if using_default_shards:
+        if total < MIN_CATALOGUE_RECORDS:
+            return {}, [], (
+                f"parse guard failed: shards index total={total} is below "
+                f"minimum floor {MIN_CATALOGUE_RECORDS}"
+            )
+        try:
+            from catalogue_guard import check_catalogue_shards
+        except ImportError:
+            from scripts.catalogue_guard import check_catalogue_shards
+        ok, message = check_catalogue_shards(SHARDS_DIR / "index.json")
+        if not ok:
+            return {}, [], f"parse guard failed: {message} — rebuild dist/ first"
 
     slugs_map = index.get("slugs", {})
     records: Dict[str, Dict[str, Any]] = {}

@@ -169,5 +169,7 @@ Cross-referencing ${overlaps.length} overlapping records between \`incidents.js\
 `;
 
 fs.writeFileSync('COORDINATE_ACCURACY_REPORT.md', md);
-fs.writeFileSync('/Users/eshtiaqahmad/.gemini/antigravity/brain/d1b07796-38ed-408c-b717-d0ed4e3e66cb/COORDINATE_ACCURACY_REPORT.md', md);
+if (process.env.WRECKSHIP_REPORT_COPY) {
+  fs.writeFileSync(process.env.WRECKSHIP_REPORT_COPY, md);
+}
 console.log("COORDINATE_ACCURACY_REPORT.md generated successfully in workspace and artifacts!");
