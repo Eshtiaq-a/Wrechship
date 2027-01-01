@@ -196,17 +196,29 @@ function generateSchemaOrg(wreck, slug, categoryColor, base, imageUrl, photo = n
     wreckPlace.sameAs = verifiedSources;
   }
 
+  const photoArtist = photo && photo.artist ? String(photo.artist).trim() : '';
+  const photoLicenseText = photo && photo.license ? String(photo.license).trim() : '';
+  const isWikimediaImg = Boolean(photo && /^https:\/\/upload\.wikimedia\.org\//.test(imageUrl));
   const imageObj = {
     '@type': 'ImageObject',
     url: imageUrl,
+    creator: photoArtist
+      ? { '@type': 'Organization', name: photoArtist }
+      : { '@type': 'Organization', name: 'Wreckship' },
+    copyrightNotice: isWikimediaImg
+      ? `${photoArtist || 'Wikimedia Commons contributor'} (${photoLicenseText || 'Public Domain / CC BY-SA 4.0'})`
+      : '© 2026 Wreckship — Open Maritime History Archive',
+    license: 'https://creativecommons.org/licenses/by-sa/4.0/',
+    acquireLicensePage: (photo && photo.commons_url && isSafeHttpUrl(photo.commons_url))
+      ? photo.commons_url
+      : `${base}/attribution/`,
+    creditText: photoArtist || (isWikimediaImg ? 'Wikimedia Commons' : 'Wreckship'),
   };
   if (photo) {
     if (photo.width) imageObj.width = Number(photo.width);
     if (photo.height) imageObj.height = Number(photo.height);
     const cleanCap = sanitizeCaption(photo.caption);
     if (cleanCap) imageObj.caption = cleanCap;
-    if (photo.artist) imageObj.creditText = photo.artist;
-    if (photo.commons_url && isSafeHttpUrl(photo.commons_url)) imageObj.acquireLicensePage = photo.commons_url;
   }
 
   const pageNode = {
