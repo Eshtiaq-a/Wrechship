@@ -17,7 +17,7 @@ Row: slug from shard index; `year`/`deaths` null if unknown; recorded `0` stays 
 
 Budget: index ≤ 1.8 MB raw / ≤ 450 KB gzip. Prototype was ~411–462 KB gzip. Lazy-load only on expansion pages. Cache in `sessionStorage` by `meta.generated`.
 
-Optional `data/geo/` Natural Earth 110m only after Integration accepts the license note. Until then ocean is named-`sea` or Unknown; country stays the seven `/places/` hubs.
+Natural Earth 110m is accepted for the T5 tile-free map (`docs/expansion/T5-SECURITY.md`). It is public domain. Ocean and country fields on the catalogue index stay named-`sea` or Unknown; country stays the seven `/places/` hubs.
 
 ## JS (`assets/expansion/`)
 
