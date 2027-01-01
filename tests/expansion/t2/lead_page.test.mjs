@@ -49,7 +49,21 @@ test("shell mounts #timeline-root and links related hubs", () => {
 
 test("WWII chip copy is a period label", () => {
   assert.equal(TIMELINE_COPY.wwiiChip, "1939–1945 (Second World War years)");
-  assert.match(html, /1939–1945 \(Second World War years\)/);
+});
+
+test("production shell has no fixture fallback or hardcoded census counts", () => {
+  const query = readFileSync(join(ROOT, "assets/expansion/features/timeline/query.js"), "utf8");
+  const copy = readFileSync(join(ROOT, "assets/expansion/features/timeline/copy.js"), "utf8");
+  assert.equal(html.includes("createTimelineFixture"), false);
+  assert.equal(query.includes("createTimelineFixture"), false);
+  assert.equal(html.includes("Fixture wreck"), false);
+  assert.equal(html.includes("4,336"), false);
+  assert.equal(html.includes("16,602"), false);
+  assert.equal(html.includes("20,938"), false);
+  assert.equal(copy.includes("4,336"), false);
+  assert.equal(TIMELINE_COPY.loadError, "The catalogue index could not be loaded.");
+  assert.match(html, /renderError/);
+  assert.equal((html.match(/Unknown years are never guessed/g) || []).length, 1);
 });
 
 test("no per-year HTML is shipped beside the shell", () => {

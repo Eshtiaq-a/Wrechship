@@ -17,7 +17,9 @@ Row fields: `slug, name, year|null, date|null, lat, lon, cls, deaths|null, death
 - `deaths: 0` → recorded zero.
 - `deathsText` may hold a catalogue range string. A range without an integer `deaths` is not a known integer.
 
-Until `/data/expansion/index.json` lands, the page shell may call `createTimelineFixture()`. That fixture is not a census.
+If `/data/expansion/index.json` (or shared `loadIndex()`) fails, the page shows a short error and hub links. It never renders test fixture rows. The 12-row fixture lives only under `tests/expansion/t2/fixtures/`.
+
+Catalogue counts on the page come from index/meta at runtime (`censusFromMeta`).
 
 ## State
 
@@ -128,8 +130,8 @@ mountTimeline(root, viewModel, handlers): void
   periods: PERIODS,
   state: TimelineState,
   result: { dated, undated, significant },
-  source: "index" | "fixture",
-  census: { n: 20938, knownYear: 4336, unknownYear: 16602 }
+  source: "index",
+  census: { n, knownYear, unknownYear }  // from index/meta at runtime
 }
 ```
 

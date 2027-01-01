@@ -6,9 +6,6 @@
  * Recorded deaths === 0 stays 0.
  */
 
-export const CATALOGUE_N = 20938;
-export const KNOWN_YEAR_COUNT = 4336;
-export const UNKNOWN_YEAR_COUNT = 16602;
 export const UNDATED_PAGE_SIZE = 50;
 
 /** Known-integer deaths at or above this value qualify as significant. */
@@ -138,6 +135,45 @@ export function rowsOf(index) {
   if (Array.isArray(index)) return index;
   if (index && Array.isArray(index.rows)) return index.rows;
   return [];
+}
+
+function firstNumber(...values) {
+  for (const value of values) {
+    if (typeof value === "number" && Number.isFinite(value)) return value;
+  }
+  return null;
+}
+
+/**
+ * Catalogue counts from index/meta at runtime. Never uses hardcoded census figures.
+ * Accepts shared meta.json shapes when they land.
+ */
+export function censusFromMeta(index, meta) {
+  const rows = rowsOf(index);
+  const n = firstNumber(meta && meta.n, meta && meta.total, index && index.n, rows.length);
+  let knownYearCount = firstNumber(
+    meta && meta.knownYear,
+    meta && meta.yearKnown,
+    meta && meta.known_year,
+    index && index.knownYear
+  );
+  let unknownYearCount = firstNumber(
+    meta && meta.unknownYear,
+    meta && meta.yearUnknown,
+    meta && meta.unknown_year,
+    index && index.unknownYear
+  );
+  if (knownYearCount == null || unknownYearCount == null) {
+    let known = 0;
+    let unknown = 0;
+    for (const row of rows) {
+      if (knownYear(row) == null) unknown += 1;
+      else known += 1;
+    }
+    if (knownYearCount == null) knownYearCount = known;
+    if (unknownYearCount == null) unknownYearCount = unknown;
+  }
+  return { n, knownYear: knownYearCount, unknownYear: unknownYearCount };
 }
 
 function asSet(value) {
@@ -325,210 +361,5 @@ export function timelineQuery(index, state) {
       count: significantRows.length,
       rows: significantRows,
     },
-  };
-}
-
-/**
- * Realistic fixture for shell/dev until /data/expansion/index.json lands.
- * Values follow published catalogue/hub figures; this is not a census.
- */
-export function createTimelineFixture() {
-  return {
-    n: 12,
-    fixture: true,
-    rows: [
-      {
-        slug: "titanic",
-        name: "RMS Titanic",
-        year: 1912,
-        date: "1912-04-15",
-        lat: 41.7255,
-        lon: -49.9469,
-        cls: "ferry",
-        deaths: 1500,
-        deathsText: null,
-        seaId: "north-atlantic",
-        precision: "exact",
-        periodId: "1870-1913",
-        regionId: null,
-        oceanId: null,
-      },
-      {
-        slug: "lusitania",
-        name: "Lusitania",
-        year: 1915,
-        date: "1915-05-07",
-        lat: 51.4167,
-        lon: -8.55,
-        cls: "ferry",
-        deaths: 1198,
-        deathsText: null,
-        seaId: null,
-        precision: "approx",
-        periodId: "1914-1918",
-        regionId: null,
-        oceanId: null,
-      },
-      {
-        slug: "wilhelm-gustloff",
-        name: "Wilhelm Gustloff",
-        year: 1945,
-        date: "1945-01-30",
-        lat: null,
-        lon: null,
-        cls: "ferry",
-        deaths: 9343,
-        deathsText: null,
-        seaId: null,
-        precision: "approx",
-        periodId: "1939-1945",
-        regionId: null,
-        oceanId: null,
-      },
-      {
-        slug: "estonia",
-        name: "Estonia",
-        year: 1994,
-        date: "1994-09-28",
-        lat: null,
-        lon: null,
-        cls: "ferry",
-        deaths: 852,
-        deathsText: null,
-        seaId: null,
-        precision: "approx",
-        periodId: "1946-1999",
-        regionId: null,
-        oceanId: null,
-      },
-      {
-        slug: "dona-paz",
-        name: "MV Doña Paz",
-        year: 1987,
-        date: "1987-12-20",
-        lat: null,
-        lon: null,
-        cls: "ferry",
-        deaths: 4386,
-        deathsText: null,
-        seaId: null,
-        precision: "approx",
-        periodId: "1946-1999",
-        regionId: null,
-        oceanId: null,
-      },
-      {
-        slug: "fixture-unknown-deaths-1912",
-        name: "Fixture wreck with unknown deaths",
-        year: 1912,
-        date: "1912",
-        lat: null,
-        lon: null,
-        cls: "cargo",
-        deaths: null,
-        deathsText: null,
-        seaId: null,
-        precision: "approx",
-        periodId: "1870-1913",
-        regionId: null,
-        oceanId: null,
-      },
-      {
-        slug: "fixture-recorded-zero",
-        name: "Fixture wreck with recorded zero deaths",
-        year: 1901,
-        date: "1901",
-        lat: null,
-        lon: null,
-        cls: "cargo",
-        deaths: 0,
-        deathsText: null,
-        seaId: null,
-        precision: "approx",
-        periodId: "1870-1913",
-        regionId: null,
-        oceanId: null,
-      },
-      {
-        slug: "fixture-range-deaths",
-        name: "Fixture wreck with range-only casualties",
-        year: 1944,
-        date: "1944",
-        lat: null,
-        lon: null,
-        cls: "military",
-        deaths: null,
-        deathsText: "100-200",
-        seaId: null,
-        precision: "approx",
-        periodId: "1939-1945",
-        regionId: null,
-        oceanId: null,
-      },
-      {
-        slug: "fixture-undated-unknown-deaths",
-        name: "Fixture undated wreck",
-        year: null,
-        date: null,
-        lat: null,
-        lon: null,
-        cls: "cargo",
-        deaths: null,
-        deathsText: null,
-        seaId: null,
-        precision: "approx",
-        periodId: null,
-        regionId: null,
-        oceanId: null,
-      },
-      {
-        slug: "fixture-undated-known-deaths",
-        name: "Fixture undated wreck with known deaths",
-        year: null,
-        date: "Unknown",
-        lat: null,
-        lon: null,
-        cls: "cargo",
-        deaths: 12,
-        deathsText: null,
-        seaId: null,
-        precision: "approx",
-        periodId: null,
-        regionId: null,
-        oceanId: null,
-      },
-      {
-        slug: "gribshunden",
-        name: "Gribshunden",
-        year: 1495,
-        date: "1495",
-        lat: null,
-        lon: null,
-        cls: "military",
-        deaths: null,
-        deathsText: null,
-        seaId: null,
-        precision: "approx",
-        periodId: "pre-1800",
-        regionId: null,
-        oceanId: null,
-      },
-      {
-        slug: "fixture-modern-cargo",
-        name: "Fixture 21st-century cargo wreck",
-        year: 2004,
-        date: "2004",
-        lat: null,
-        lon: null,
-        cls: "cargo",
-        deaths: 3,
-        deathsText: null,
-        seaId: null,
-        precision: "approx",
-        periodId: "2000-2026",
-        regionId: null,
-        oceanId: null,
-      },
-    ],
   };
 }

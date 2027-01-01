@@ -4,9 +4,12 @@
  * Run: node tests/expansion/t2/lead_query.test.mjs
  */
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 import {
   timelineQuery,
-  createTimelineFixture,
+  censusFromMeta,
   knownDeaths,
   deathsLabel,
   decadeOf,
@@ -14,14 +17,16 @@ import {
   SIGNIFICANT_DEATHS_MIN,
 } from "../../../assets/expansion/features/timeline/query.js";
 
+const fixture = JSON.parse(
+  readFileSync(join(dirname(fileURLToPath(import.meta.url)), "fixtures/timeline-index.json"), "utf8")
+);
+
 let passed = 0;
 function test(name, fn) {
   fn();
   passed += 1;
   console.log(`ok  ${name}`);
 }
-
-const fixture = createTimelineFixture();
 
 test("Titanic falls in the 1910s decade bucket", () => {
   const result = timelineQuery(fixture, {});
@@ -141,6 +146,15 @@ test("yearFrom/yearTo aliases work", () => {
   const slugs = result.dated.decades.flatMap((d) => d.years.flatMap((y) => y.rows.map((r) => r.slug)));
   assert.ok(slugs.includes("titanic"));
   assert.equal(result.dated.total, 2);
+});
+
+test("census counts come from meta or the loaded index, not hardcoded constants", () => {
+  const fromMeta = censusFromMeta(fixture, { n: 12, knownYear: 10, unknownYear: 2 });
+  assert.deepEqual(fromMeta, { n: 12, knownYear: 10, unknownYear: 2 });
+  const fromRows = censusFromMeta(fixture, null);
+  assert.equal(fromRows.n, 12);
+  assert.equal(fromRows.knownYear, 10);
+  assert.equal(fromRows.unknownYear, 2);
 });
 
 console.log(`\n${passed} passed`);
