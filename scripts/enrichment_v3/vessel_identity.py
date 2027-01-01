@@ -190,8 +190,10 @@ def assess_source_identity(
             return {"match_score": 0.05, "status": "MISMATCH", "reasons": [f"non_maritime_page:{disq}"]}
 
     # Disqualify Wikipedia ship/vessel/warship set-index disambiguation pages, paintings, cities, companies, sieges
+    if source.structured_facts.get("is_disambiguation"):
+        return {"match_score": 0.05, "status": "MISMATCH", "reasons": ["wikipedia_disambiguation_page"]}
     lead_260 = passage_low[:260]
-    if re.search(r"\b(?:(?:ships?|vessels?|warships?|submarines?|steamers?|boats?)\s+(?:of\s+[^.]{0,40}\s+)?(?:have been named|have borne the name)|following ships|may refer to|is a song\b|folk song|ballad by|is a bay of|ship class|oil painting|painting by|cruise line|is a (?:city|town|village|municipality)|was an? (?:american|british|french|german) (?:author|writer|stewardess|nurse))\b", lead_260):
+    if re.search(r"\b(?:(?:ships?|vessels?|warships?|submarines?|steamers?|boats?)\s+(?:of\s+[^.]{0,40}\s+)?(?:have been named|have borne the name)|following ships|(?:may|can|might|most commonly|usually|often)\s+refer(?:s)?\s+to|is a song\b|folk song|ballad by|is a bay of|ship class|oil painting|painting by|cruise line|is a (?:city|town|village|municipality)|was an? (?:american|british|french|german) (?:author|writer|stewardess|nurse))\b", lead_260):
         return {"match_score": 0.06, "status": "MISMATCH", "reasons": ["set_index_or_non_vessel_lead"]}
     if title_low.startswith(("siege of ", "the raft of ")):
         return {"match_score": 0.05, "status": "MISMATCH", "reasons": ["non_vessel_title_prefix"]}
@@ -220,10 +222,13 @@ def assess_source_identity(
             else:
                 return {"match_score": 0.12, "status": "MISMATCH", "reasons": ["extreme_geo_offset_gt_1000km"]}
 
-    # Reject obvious vessel-type clash (e.g. passenger ferry record matched to a nuclear battlecruiser)
+    # Reject obvious vessel-type clash (e.g. passenger ferry record matched to a nuclear battlecruiser, or fishing trawler matched to an oil tanker)
     rec_cls = str(record.get("cls") or "").lower()
+    rec_desc_low = str(record.get("desc") or "").lower()
     if rec_cls == "ferry" and re.search(r"\b(?:nuclear[- ]powered|kirov-class|guided[- ]missile|battlecruiser|aircraft carrier)\b", f"{title_low} {lead_260}"):
         return {"match_score": 0.10, "status": "MISMATCH", "reasons": ["ferry_vs_modern_warship_clash"]}
+    if re.search(r"\b(?:trawler|fishing vessel|fishing boat|scallop|prawn)\b", rec_desc_low) and re.search(r"\b(?:oil tanker|crude oil tanker|supertanker|vlcc|suezmax|aframax|chemical tanker)\b", f"{title_low} {lead_260}"):
+        return {"match_score": 0.10, "status": "MISMATCH", "reasons": ["trawler_vs_oil_tanker_clash"]}
 
     # 2. Maritime domain verification
     maritime_hits = sum(1 for kw in MARITIME_KEYWORDS if kw in combined)

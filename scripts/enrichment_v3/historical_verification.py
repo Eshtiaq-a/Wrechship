@@ -143,7 +143,7 @@ def extract_all_dates_from_passage(passage: str, *, strict_loss_only: bool = Fal
         re.I,
     )
     non_loss_cue = re.compile(
-        r"\b(ordered|keel|launched|laid down|built in|completed|christened|commissioned|decommissioned|recommissioned|entered service|transferred to|discovered|found in|excavated|raised in|recovered in|salvaged|hijacked|seized|patrol|voyage|departed|sailed from|set sail|refit|renamed|scrapped|broken up)\b",
+        r"\b(ordered|keel|launched|laid down|built in|completed|christened|commissioned|decommissioned|recommissioned|entered service|transferred to|discovered|found in|excavated|raised in|recovered in|salvaged|hijacked|seized|patrol|voyage|departed|sailed from|set sail|refit|renamed|scrapped|broken up|published|report published|issued on|last updated|updated on|released on)\b",
         re.I,
     )
     active_sink_other = re.compile(
@@ -241,9 +241,9 @@ def extract_all_casualties_from_passage(passage: str, *, target_year: Optional[i
         kept_sents.append(sent)
     filtered = " ".join(kept_sents)
 
-    # Mask survivor/rescued, wounded/injured, AND equipment/aircraft losses (e.g. "46 aircraft lost")
+    # Mask survivor/rescued, wounded/injured, reported-missing, AND equipment/aircraft losses (e.g. "46 aircraft lost")
     masked = re.sub(
-        r"\b(?:only\s+)?\d[\d,]*\s+(?:people|passengers|crew(?:\s+members)?|sailors|men|persons|souls|others|aboard)?\s*(?:were\s+)?(?:survived|survivors|saved|rescued|picked up|wounded|injured|hurt|hospitalized|made it ashore|reached shore)\b",
+        r"\b(?:only\s+|around\s+|about\s+|approximately\s+|over\s+|up to\s+)?\d[\d,]*\s+(?:people|passengers|crew(?:\s+members)?|sailors|men|persons|souls|others|aboard)?\s*(?:were\s+|are\s+)?(?:reported\s+)?(?:survived|survivors|saved|rescued|picked up|wounded|injured|hurt|hospitalized|made it ashore|reached shore|missing)\b",
         " ",
         filtered,
         flags=re.I,

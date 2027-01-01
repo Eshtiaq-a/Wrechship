@@ -248,5 +248,93 @@ def test_non_wikipedia_maib_and_rss_extractors() -> None:
     assert RSS_WRECK_CUE_RE.search("Bulk carrier MV Rubymar sinks in the Red Sea after missile strike")
     assert not RSS_WRECK_CUE_RE.search("Container freight rates rise 4% on Asia-Europe lane")
 
+
+def test_parser_bug_regressions() -> None:
+    from scripts.discovery_v1.sources import extract_sea_from_text, infer_vessel_class, normalize_sea_name
+    from scripts.discovery_v1.validator_bridge import build_canonical_incident_record
+    from scripts.enrichment_v3.contracts import RetrievedSource
+    from scripts.enrichment_v3.historical_verification import (
+        extract_all_casualties_from_passage,
+        extract_all_dates_from_passage,
+    )
+    from scripts.enrichment_v3.vessel_identity import assess_source_identity
+
+    # 1. Disambiguation ("most commonly refers to") rejected
+    disambig_src = RetrievedSource(
+        url="https://en.wikipedia.org/wiki/Steuben",
+        title="Steuben",
+        source_tier=3,
+        source_type="wikipedia",
+        retrieved_at="2027-01-01T00:00:00Z",
+        http_status=200,
+        ok=True,
+        passage="Steuben or Von Steuben most commonly refers to Friedrich Wilhelm von Steuben (1730–1794), a Prussian military officer.",
+    )
+    id_res = assess_source_identity({"name": "Steuben", "date": "1945-02-10", "cls": "ferry"}, disambig_src)
+    assert id_res["status"] == "MISMATCH"
+
+    # 2. Trawler vs oil tanker collision rejected (Kairos vs MT Kairos)
+    tanker_src = RetrievedSource(
+        url="https://en.wikipedia.org/wiki/MT_Kairos",
+        title="MT Kairos",
+        source_tier=3,
+        source_type="wikipedia",
+        retrieved_at="2027-01-01T00:00:00Z",
+        http_status=200,
+        ok=True,
+        passage="MT Kairos is a crude oil tanker built in 2018.",
+    )
+    id_kairos = assess_source_identity(
+        {"name": "Kairos", "date": "2015", "cls": "cargo", "desc": "Loss of the prawn trawler Kairos off the Isles of Scilly."},
+        tanker_src,
+    )
+    assert id_kairos["status"] == "MISMATCH"
+    assert "trawler_vs_oil_tanker_clash" in id_kairos["reasons"]
+
+    # 3. MAIB report publication date is NOT extracted as a sinking date
+    maib_dates = extract_all_dates_from_passage(
+        "Published 23 June 2022. Report on the investigation of the capsize and sinking of Nicola Faith on 27 January 2021.",
+        strict_loss_only=False,
+    )
+    isos = [d["iso"] for d in maib_dates]
+    assert "2021-01-27" in isos
+    assert "2022-06-23" not in isos
+
+    # 4. Missing vs died separation (Bayelsa: 50 died, 300 missing -> 50, NOT 300)
+    cas = extract_all_casualties_from_passage(
+        "At least 50 people died, while around 300 are reported missing after the boat capsized."
+    )
+    assert cas and cas[0] == 50
+    assert 300 not in cas
+
+    # 5. Sea normalization & prefix water-body extraction ("Lake Kariba", "the Isles of Scilly/")
+    assert normalize_sea_name("the Isles of Scilly/") == "Isles of Scilly"
+    assert extract_sea_from_text("On 24 March 2026, a ferry capsized on Lake Kariba in Zimbabwe. At least 97 people died.") == "Lake Kariba"
+
+    # 6. Passenger boat disaster classified as ferry
+    assert infer_vessel_class("2026 Bayelsa boat disaster", "A passenger boat carrying mourners capsized.") == "ferry"
+
+    # 7. Validator bridge recovers deaths + sea from desc when v3 left them unknown
+    rec = build_canonical_incident_record(
+        {"name": "2026 Lake Kariba ferry accident", "date": "2026-03-24", "lat": -16.8, "lon": 28.4, "cls": "ferry", "sea": "international waters"},
+        {
+            "after_values": {
+                "name": "2026 Lake Kariba ferry accident",
+                "date": "2026-03-24",
+                "lat": -16.8,
+                "lon": 28.4,
+                "cls": "ferry",
+                "deaths": None,
+                "sea": "international waters",
+                "desc": "On 24 March 2026, an overloaded ferry capsized on Lake Kariba in Zimbabwe. At least 97 people died.",
+                "src": ["https://en.wikipedia.org/wiki/2026_Lake_Kariba_ferry_accident"],
+            },
+            "geo": {"precision": "exact"},
+        },
+    )
+    assert rec["deaths"] == 97
+    assert rec["sea"] == "Lake Kariba"
+
+
     nm = NEWS_VESSEL_NAME_RE.search("Coast Guard rescues crew after MV Ocean Horizon sank off Crete")
     assert nm and nm.group(0) == "MV Ocean Horizon"

@@ -434,7 +434,9 @@ def build_grounded_description(
             continue
         if not (s.ok and s.source_tier <= 3 and not s.is_circular_mirror and len(s.passage) >= 80):
             continue
-        if re.search(r"\b(?:(?:ships?|vessels?|warships?|submarines?|steamers?|boats?)\s+(?:of\s+[^.]{0,40}\s+)?(?:have been named|have borne the name)|following ships|may refer to|oil painting|painting by|cruise line|was an? (?:american|british) author)\b", s.passage[:260], re.I):
+        if s.structured_facts.get("is_disambiguation"):
+            continue
+        if re.search(r"\b(?:(?:ships?|vessels?|warships?|submarines?|steamers?|boats?)\s+(?:of\s+[^.]{0,40}\s+)?(?:have been named|have borne the name)|following ships|(?:may|can|might|most commonly|usually|often)\s+refer(?:s)?\s+to|oil painting|painting by|cruise line|was an? (?:american|british) author)\b", s.passage[:260], re.I):
             continue
         best_src = s
         break
@@ -459,8 +461,18 @@ def build_grounded_description(
 
     concise = " ".join(chosen).strip()
     if len(concise) > 420:
-        # Trim cleanly at last sentence or word boundary without breaking mid-abbreviation
-        concise = concise[:417].rsplit(" ", 1)[0].rstrip(",;:") + "..."
+        # Prefer ending cleanly at the last complete sentence within 420 chars (never truncate mid-sentence if avoidable)
+        fit_sents: list[str] = []
+        for s_item in chosen:
+            candidate = " ".join(fit_sents + [s_item]).strip()
+            if len(candidate) <= 420:
+                fit_sents.append(s_item)
+            else:
+                break
+        if fit_sents and len(" ".join(fit_sents)) >= 60:
+            concise = " ".join(fit_sents).strip()
+        else:
+            concise = concise[:417].rsplit(" ", 1)[0].rstrip(",;:") + "..."
 
     if len(orig_desc) < 80 and len(concise) >= 60:
         return concise, best_src.url

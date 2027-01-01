@@ -285,6 +285,24 @@ class SourceRetrievalAgent:
         page_url = data.get("content_urls", {}).get("desktop", {}).get("page") or canonical_url
         extract = str(data.get("extract") or "").strip()
         desc = str(data.get("description") or "").strip()
+        is_disambig = (
+            str(data.get("type") or "").lower() == "disambiguation"
+            or "disambiguation" in desc.lower()
+            or bool(re.search(r"\b(?:may|can|might|most commonly|usually|often)\s+refer(?:s)?\s+to\b", extract[:260], re.I))
+        )
+        if is_disambig:
+            return RetrievedSource(
+                url=page_url,
+                title=str(data.get("title") or title),
+                source_tier=tier,
+                source_type="wikipedia",
+                retrieved_at=env.get("retrieved_at", _utcnow_iso()),
+                http_status=env.get("status", 200),
+                ok=False,
+                error="wikipedia_disambiguation_page",
+                is_circular_mirror=is_mirror,
+                structured_facts={"is_disambiguation": True},
+            )
         coords = data.get("coordinates")
         structured: dict[str, Any] = {}
         if desc:
@@ -433,8 +451,15 @@ class SourceRetrievalAgent:
                 clean = re.sub(r"''+", "", clean)
                 clean = re.sub(r"\b(?:ship|flag|desc|ref)\s*=", " ", clean, flags=re.I)
                 clean = re.sub(r"^\|\s*|\s*\|\|\s*|\|", " — ", clean)
+                clean = re.sub(r"\(\s*\)", "", clean)
+                clean = re.sub(r"(?:\s*[—–]\s*){2,}", " — ", clean)
+                clean = re.sub(r"\s+([,.;:])", r"\1", clean)
                 clean = re.sub(r"\s+", " ", clean).strip(" —|")
+                # Strip redundant leading vessel name so we don't emit "Teia Maru (date): Teia Maru — ..."
+                clean = re.sub(rf"^(?:{re.escape(vessel_name)}|{re.escape(clean_vessel)})\s*(?:[—–:-]+\s*)?", "", clean, flags=re.I).strip(" —|")
                 if len(clean) >= 25:
+                    if not clean.endswith((".", "!", "?")):
+                        clean += "."
                     if cur_day and year_part:
                         date_prefix = f"{cur_day} {year_part}"
                     elif cur_month and year_part:

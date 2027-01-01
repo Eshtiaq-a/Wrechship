@@ -43,7 +43,7 @@ CLS_KEYWORDS: list[tuple[str, re.Pattern[str]]] = [
     ("submarine", re.compile(r"\b(submarine|u-boat|submersible|mini-sub)\b", re.I)),
     ("military", re.compile(r"\b(warship|battleship|cruiser|destroyer|frigate|corvette|minesweeper|patrol boat|naval|navy|gunboat|aircraft carrier|landing ship|amphibious|torpedo boat|hms |uss |ijn |sms |ara )\b", re.I)),
     ("enviro", re.compile(r"\b(oil tanker|oil spill|chemical tanker|crude carrier|vlcc|supertanker|drilling rig|oil platform)\b", re.I)),
-    ("ferry", re.compile(r"\b(ferry|passenger ship|cruise ship|ocean liner|passenger boat|tour boat|tourist boat|pleasure boat|migrant boat|wooden boat carrying|dhows?|water taxi|riverboat|yacht|schooner|superyacht)\b", re.I)),
+    ("ferry", re.compile(r"\b(ferry|passenger ship|cruise ship|ocean liner|passenger boat|tour boat|tourist boat|pleasure boat|migrant boat|wooden boat carrying|commuter boat|boat disaster|ferry accident|dhows?|water taxi|riverboat|yacht|schooner|superyacht)\b", re.I)),
     ("cargo", re.compile(r"\b(cargo ship|container ship|bulk carrier|freighter|merchant ship|tugboat|trawler|fishing vessel|fishing boat|barge|coaster|dredger|ro-ro|car carrier|tanker|general cargo|supply vessel)\b", re.I)),
 ]
 
@@ -129,15 +129,44 @@ def extract_date_from_text(text: str, fallback_year: Optional[int] = None) -> st
     return m3.group(1) if m3 else ""
 
 
+def normalize_sea_name(raw: str) -> str:
+    """Clean extracted water-body names: strip leading 'the ', trailing '/', punctuation, and collapse spaces."""
+    s = re.sub(r"\s+", " ", str(raw or "")).strip(" ,.;:/-")
+    s = re.sub(r"^the\s+", "", s, flags=re.I).strip(" ,.;:/-")
+    return s
+
+
 def extract_sea_from_text(text: str) -> str:
     head = (text or "")[:700]
+    # Named prefix water bodies ("Lake Kariba", "Gulf of Aden", "Bay of Biscay", "Strait of Hormuz", "Sea of Japan")
+    m_pre = re.search(
+        r"\b(?:in|off|near|across|on)\s+(?:the\s+)?((?:Lake|Gulf of|Bay of|Strait of|Sea of|Coast of)\s+[A-Z][A-Za-z'-]+(?:\s+[A-Z][A-Za-z'-]+){0,2})\b",
+        head,
+    )
+    if m_pre:
+        return normalize_sea_name(m_pre.group(1))
     m = re.search(
         r"\b(?:in|off|near|across|on)\s+(?:the\s+)?([A-Z][A-Za-z\s'-]{2,45}?(?:Sea|Ocean|Gulf|Bay|Strait|Channel|River|Lake|Sound|Harbour|Harbor|Coast|Islands?|Peninsula|Reef|Atoll))\b",
         head,
     )
     if m:
-        return re.sub(r"\s+", " ", m.group(1)).strip()
+        return normalize_sea_name(m.group(1))
     return ""
+
+
+def _trim_clean_sentence(text: str, max_len: int = 340) -> str:
+    """Trim text cleanly at a sentence boundary without mid-sentence truncation."""
+    s = re.sub(r"\s+", " ", str(text or "")).strip()
+    if len(s) <= max_len:
+        return s
+    window = s[:max_len]
+    m_end = None
+    for m in re.finditer(r"[.!?](?:\s|$)", window):
+        if m.end() >= 60:
+            m_end = m
+    if m_end:
+        return window[: m_end.start() + 1].strip()
+    return window.rsplit(" ", 1)[0].rstrip(",;:") + "..."
 
 
 def clean_vessel_title(title: str) -> str:
@@ -234,7 +263,7 @@ def discover_from_wikipedia_categories(
             date_str = extract_date_from_text(extract, fallback_year=cat_year)
             sea = extract_sea_from_text(extract)
             cls = infer_vessel_class(title, extract)
-            desc = extract[:340].rsplit(".", 1)[0] + "." if "." in extract[:340] else extract[:300]
+            desc = _trim_clean_sentence(extract, 340)
 
             candidates.append({
                 "name": clean_vessel_title(title),
@@ -463,12 +492,14 @@ def discover_from_uk_maib(
         raw_sea = loc_m.group(1).strip() if loc_m else (extract_sea_from_text(title) or "United Kingdom waters")
         # Strip leading nautical-distance bearings ("1.2nm south east of Southend Pier" -> "Southend Pier")
         # so Nominatim / v3 Geo Intelligence can geocode the coastal landmark cleanly.
-        sea = re.sub(
-            r"^(?:approximately\s+|approx\.?\s+|about\s+|near\s+)?\d+(?:\.\d+)?\s*(?:nm|nautical\s+miles?|miles?|km)\s+(?:(?:north|south|east|west|north-?east|north-?west|south-?east|south-?west|ne|nw|se|sw)\s+)+(?:of\s+)?",
-            "",
-            raw_sea,
-            flags=re.I,
-        ).strip(" ,.-") or raw_sea
+        sea = normalize_sea_name(
+            re.sub(
+                r"^(?:approximately\s+|approx\.?\s+|about\s+|near\s+)?\d+(?:\.\d+)?\s*(?:nm|nautical\s+miles?|miles?|km)\s+(?:(?:north|south|east|west|north-?east|north-?west|south-?east|south-?west|ne|nw|se|sw)\s+)+(?:of\s+)?",
+                "",
+                raw_sea,
+                flags=re.I,
+            )
+        ) or normalize_sea_name(raw_sea)
 
         # Do NOT substitute GOV.UK report public_timestamp for the actual sinking date;
         # leave blank when not in title/description so v3 extracts the true incident date from the report page.
@@ -536,7 +567,7 @@ def _parse_rss_feed(
 
         date_str = extract_date_from_text(combined) or _parse_rfc2822_date(pub_date)
         sea = extract_sea_from_text(combined) or "Unknown"
-        desc = summary[:320] if len(summary) >= 50 else f"{title}. {summary}".strip()
+        desc = _trim_clean_sentence(summary, 320) if len(summary) >= 50 else _trim_clean_sentence(f"{title}. {summary}".strip(), 320)
 
         candidates.append({
             "name": clean_vessel_title(vessel_name),

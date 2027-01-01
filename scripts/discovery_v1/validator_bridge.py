@@ -20,9 +20,11 @@ from scripts.enrichment_v3.contracts import (
     validate_v3_record_contract,
 )
 from scripts.enrichment_v3.geo_intelligence import is_valid_coord
+from scripts.enrichment_v3.historical_verification import extract_casualties_from_passage
 from scripts.enrichment_v3.pipeline import AutonomousEnrichmentPipeline
 
 from .dedup_filter import CatalogueDedupIndex, extract_year
+from .sources import extract_sea_from_text, normalize_sea_name
 
 VALID_CLASSES = {"military", "ferry", "submarine", "cargo", "enviro", "submersible", "other"}
 VALID_PRECISIONS = {"exact", "approximate", "region", "unknown"}
@@ -70,9 +72,15 @@ def build_canonical_incident_record(
     else:
         deaths = None
 
-    sea = str(after.get("sea") or candidate.get("sea") or "international waters").strip()
-    if not sea or sea.lower() == "unknown":
-        sea = "international waters"
+    desc = str(after.get("desc") or candidate.get("desc") or "").strip()
+
+    if deaths is None and desc:
+        deaths = extract_casualties_from_passage(desc)
+
+    sea = normalize_sea_name(str(after.get("sea") or candidate.get("sea") or ""))
+    if not sea or sea.lower() in ("unknown", "international waters"):
+        inferred_sea = extract_sea_from_text(desc)
+        sea = inferred_sea or "international waters"
 
     precision = str(
         geo_info.get("precision")
@@ -81,8 +89,6 @@ def build_canonical_incident_record(
     ).strip().lower()
     if precision not in VALID_PRECISIONS:
         precision = "approximate" if _is_non_zero_valid_coord(lat, lon) else "unknown"
-
-    desc = str(after.get("desc") or candidate.get("desc") or "").strip()
 
     # Merge & deduplicate verified HTTP/HTTPS source URLs
     raw_srcs: list[str] = []
