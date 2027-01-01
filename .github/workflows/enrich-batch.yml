@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       force_run:
-        description: "Run even if paused at a 2,000-record audit milestone"
+        description: "Run even if paused at a 3,000-record audit milestone"
         type: boolean
         default: false
 
@@ -69,13 +69,14 @@ jobs:
 
           force = "${{ github.event.inputs.force_run }}" == "true"
           if cursor.get("paused_for_audit") and not force:
-              print("Paused at 2,000-record milestone awaiting agent audit. Exiting cleanly.")
+              print("Paused at 3,000-record milestone awaiting agent audit. Exiting cleanly.")
               sys.exit(0)
 
           offset = int(cursor["next_offset"])
           target_batch = 1000
           cursor["batch_size"] = target_batch
-          milestone_every = int(cursor.get("milestone_every", 2000))
+          milestone_every = 3000
+          cursor["milestone_every"] = milestone_every
           last_audited = int(cursor.get("last_milestone_audited", 2000))
           next_milestone = last_audited + milestone_every
           total = int(cursor["total_catalogue"])
