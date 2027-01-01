@@ -126,9 +126,13 @@ def build_card(w: dict) -> str:
         </div>"""
 
     if img and img.get("card_url"):
+        card_src = str(img["card_url"])
+        if "upload.wikimedia.org/" in card_src and "/thumb/" in card_src:
+            card_src = re.sub(r"/\d+px-([^/]+)$", r"/480px-\1", card_src)
+        img_loading = 'loading="eager" fetchpriority="high"' if rank == 1 else 'loading="lazy"'
         media_html = f"""
       <div class="nw-card__media">
-        <img class="nw-card__img" src="{escape(img['card_url'])}" alt="{escape(name)} historical photograph" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+        <img class="nw-card__img" src="{escape(card_src)}" alt="{escape(name)} historical photograph" width="480" height="300" {img_loading} decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
         <div class="nw-fallback" style="display:none;--cat-c:{cat_color};">
           <div class="nw-fallback__grid" aria-hidden="true"></div>
           <div class="nw-fallback__meta">
@@ -546,12 +550,17 @@ header.nav .nav__actions .btn--primary:hover {{ filter: brightness(1.1); }}
   border: 1px solid rgba(125, 167, 201, 0.16);
   border-radius: 16px;
   overflow: hidden;
+  content-visibility: auto;
+  contain-intrinsic-size: 0 460px;
   transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), border-color 200ms ease, box-shadow 220ms ease;
 }}
-.nw-card:hover {{
-  transform: translateY(-4px);
-  border-color: rgba(90, 185, 252, 0.44);
-  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.48), 0 0 0 1px rgba(90, 185, 252, 0.12);
+@media (hover: hover) and (pointer: fine) {{
+  .nw-card:hover {{
+    transform: translateY(-4px);
+    border-color: rgba(90, 185, 252, 0.44);
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.48), 0 0 0 1px rgba(90, 185, 252, 0.12);
+  }}
+  .nw-card:hover .nw-card__img {{ transform: scale(1.06); }}
 }}
 .nw-card.is-hidden {{ display: none; }}
 .nw-card__link-wrap {{
@@ -568,7 +577,6 @@ header.nav .nav__actions .btn--primary:hover {{ filter: brightness(1.1); }}
   width: 100%; height: 100%; object-fit: cover; display: block;
   transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
 }}
-.nw-card:hover .nw-card__img {{ transform: scale(1.06); }}
 .nw-card__scrim {{
   position: absolute; inset: 0; pointer-events: none;
   background: linear-gradient(180deg, rgba(7, 11, 20, 0.42) 0%, rgba(7, 11, 20, 0.0) 40%, rgba(11, 16, 28, 0.92) 100%);
@@ -718,6 +726,23 @@ footer.footer .closing__links {{ padding-top: 28px; border-top: 1px solid rgba(1
 footer.footer .closing__links .grid {{ align-items: start; }}
 footer.footer .footer__col {{ align-self: start; margin-top: 0; padding-top: 0; }}
 footer.footer .footer__col h4 {{ margin-top: 0; }}
+
+@media (max-width: 1023px) {{
+  .nw-toolbar-wrap {{ position: relative; top: auto; padding: 12px 0; }}
+}}
+@media (max-width: 639px) {{
+  header.nav .nav__bar {{ min-height: 56px; gap: 12px; }}
+  .nw-hero {{ padding: 28px 0 24px; }}
+  .nw-input, .nw-select {{ font-size: 16px; height: 44px; }}
+  .nw-photo-toggle {{ height: 44px; }}
+  .nw-pills {{
+    flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px;
+    -webkit-overflow-scrolling: touch; width: 100%;
+  }}
+  .nw-pills::-webkit-scrollbar {{ display: none; }}
+  .nw-pill {{ flex: 0 0 auto; white-space: nowrap; height: 40px; padding: 0 14px; }}
+  .nw-btn-story, .nw-btn-globe {{ height: 44px; }}
+}}
 </style>
 </head>
 <body data-page-type="directory">
@@ -916,7 +941,11 @@ footer.footer .footer__col h4 {{ margin-top: 0; }}
     }});
   }});
 
-  searchEl.addEventListener('input', applyFilters);
+  let _searchTimer = null;
+  searchEl.addEventListener('input', () => {{
+    clearTimeout(_searchTimer);
+    _searchTimer = setTimeout(applyFilters, 80);
+  }});
   eraEl.addEventListener('change', applyFilters);
   sortEl.addEventListener('change', applyFilters);
   photoEl.addEventListener('change', applyFilters);
