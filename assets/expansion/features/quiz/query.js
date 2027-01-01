@@ -5,7 +5,17 @@
  * Questions use known index fields only. Unknown year/deaths stay unused.
  * Region answers are derived from coordinates and labelled as derived.
  * Browser callers may setQuizBank(bank) so curated bank.json items can mix in.
+ *
+ * Index rows come from the shared `normalizeIndex` (columns-v1, `{ rows }`,
+ * or `Row[]`). Casualty questions use `deathsKind(row) === "integer"` only.
  */
+
+import {
+  deathsKind,
+  knownDeaths,
+  normalizeIndex as expandSharedIndex,
+  rowsOf,
+} from "../../data.js";
 
 export const QUIZ_LENGTH = 10;
 
@@ -114,7 +124,22 @@ export function getQuizBank() {
 export function normalizeIndex(index) {
   if (!index) return [];
   if (Array.isArray(index)) return index.filter(Boolean);
-  if (Array.isArray(index.rows)) return index.rows.filter(Boolean);
+  if (typeof index !== "object") return [];
+  if (index.format === "columns-v1") {
+    try {
+      return rowsOf(expandSharedIndex(index)).filter(Boolean);
+    } catch {
+      return [];
+    }
+  }
+  if (Array.isArray(index.rows) || Array.isArray(index.index)) {
+    try {
+      return rowsOf(expandSharedIndex(index)).filter(Boolean);
+    } catch {
+      const rows = Array.isArray(index.rows) ? index.rows : index.index;
+      return rows.filter(Boolean);
+    }
+  }
   if (Array.isArray(index.wrecks)) return index.wrecks.filter(Boolean);
   return [];
 }
@@ -170,19 +195,10 @@ export function knownYear(row) {
 
 export function knownIntegerDeaths(row) {
   if (!row) return null;
-  if (typeof row.deaths === "number" && Number.isInteger(row.deaths)) {
-    return row.deaths;
-  }
-  if (typeof row.deaths === "string" && /^-?\d+$/.test(row.deaths.trim())) {
-    return Number(row.deaths.trim());
-  }
-  const text = row.deathsText == null ? "" : String(row.deathsText).trim();
-  if (!text) return null;
-  if (/unknown/i.test(text)) return null;
-  if (/[-–—to]/i.test(text) && /\d/.test(text) && !/^-?\d+$/.test(text)) {
-    return null;
-  }
-  return null;
+  if (deathsKind(row) !== "integer") return null;
+  const deaths = knownDeaths(row);
+  if (deaths == null || !Number.isInteger(deaths)) return null;
+  return deaths;
 }
 
 export function seaValue(row) {
@@ -577,6 +593,13 @@ export function verifyQuestionAgainstIndex(index, question) {
     const fact = (question.facts || []).find((item) => item.field === "deaths");
     if (!fact || String(fact.value) !== String(answer)) {
       errors.push("deaths answer does not match fact");
+    }
+    const row = fact ? rowBySlug(index, fact.slug) : null;
+    if (!row || deathsKind(row) !== "integer" || knownIntegerDeaths(row) == null) {
+      errors.push("deaths question requires integer deathsKind");
+    }
+    if (!/^-?\d+$/.test(String(answer))) {
+      errors.push("deaths answer is not an integer");
     }
   }
   if (question.type === "sea") {
