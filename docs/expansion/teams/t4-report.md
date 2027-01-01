@@ -1,9 +1,9 @@
 # T4 Compare — team report
 
 Role: T4 dev / team lead  
-Branch: `expansion/t4/dev`  
+Branch: `expansion/t4-dev` (requested `expansion/t4/dev`; Git cannot store both `expansion/t4` and `expansion/t4/dev`)  
 Base: `expansion/integration` (`3bc769fb7`)  
-Commit: `a359d59ffd1818445a3bcac64690dc5bb6f979da`
+Commit: `d1061cf610d0f3d0b35f5b5a14e8162f4077f506` (feature `a359d59ffd1818445a3bcac64690dc5bb6f979da`)
 
 ## Files changed
 
@@ -74,11 +74,11 @@ Catalogue SHA-256 unchanged: `1657f9cd9412ddebbc75b0e8e9f61c1695ddba4bde943535cd
 - Significance and derived country appear only when the index row carries those flags. The shared index schema may omit them; the page then shows Unavailable.
 - UI kit (`ui-kit.js`, `expansion.css`) is linked/ready to wire after `expansion/shared/*` merges into `expansion/integration`.
 - Test specialist branch `expansion/t4/test` is not merged yet.
-- Git cannot store both `expansion/t4` and `expansion/t4/dev` as local refs at once. The team branch is pushed from the integration tip; the PR targets `expansion/t4`.
+- Git cannot store both `expansion/t4` and `expansion/t4/dev`. Sibling teams already use hyphen specialist branches (`expansion/t1-data`, `expansion/t6-data`). This work is on `expansion/t4-dev` and the PR targets `expansion/t4`.
 
 ## Handoff to lead
 
-Dev work is on `expansion/t4/dev`. After the test specialist finishes, merge `expansion/t4/test` into `expansion/t4`. When shared PRs land, merge `expansion/integration` into this branch and switch boot to the published modules.
+Dev work is on `expansion/t4-dev`. After the test specialist finishes, merge their branch into `expansion/t4`. When shared PRs land, merge `expansion/integration` into this branch and switch boot to the published modules.
 
 Specialist branches merged: none yet  
 Page wired: yes, against contracts + fixture  
