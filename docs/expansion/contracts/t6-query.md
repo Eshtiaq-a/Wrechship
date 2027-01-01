@@ -41,12 +41,14 @@ Minimum fields T6 reads (aliases in parentheses):
   region: { values: [...] } | [...],
   ocean: { values: [...] } | [...],
   deaths: {
-    knownIntegers (known),
-    recordedZeros (zeros),
-    ranges,
+    integer (knownIntegers, known),
+    integerSum (sumKnownIntegers, sum),
+    recordedZero (recordedZeros, zeros),
+    range (ranges),
+    text,
     unknown,
-    sumKnownIntegers (sum),
-    rangeRecords?
+    rangeRecords?,
+    textRecords?
   },
   largestKnownDeaths?: [{ slug, name, deaths, year }],
   grid?: { degrees, values: [{ id, label, value }] }
@@ -105,6 +107,7 @@ Unknown buckets use `unknown`. Examples:
 - Known deaths including zeros: `/discover/?deathsMin=0`
 - Unknown deaths: `/discover/?deaths=unknown`
 - Range-only casualties: `/discover/?deaths=range`
+- Text casualty figures: `/discover/?deaths=text`
 - Class: `/discover/?cls=cargo`
 
 Largest-event rows may link to `/wreck/<slug>/`.
@@ -120,7 +123,7 @@ A recorded range is known data. Range records must never be linked or counted as
 ## Honesty rules
 
 1. Do not sum Unknown deaths as 0.
-2. Do not convert ranges to integers or midpoints. Do not link or count a range record as Unknown.
+2. Do not convert ranges or text figures to integers or midpoints. Do not link or count a range or text record as Unknown. Text figures link with `deaths=text`.
 3. Keep recorded zeros in the known-integer count.
 4. Keep Unknown year in its own bucket.
 5. Label region, ocean, period, grid, and trends as derived.
@@ -133,7 +136,7 @@ When the census is the live catalogue, the view model must be able to show:
 
 - n = 20938
 - year known 4336 / unknown 16602
-- deaths: 248 known integers, 20 recorded zeros, 13 ranges, 20677 unknown, integer sum 209222
+- deaths: 248 known integers, 20 recorded zeros, 8 ranges, 5 text figures, 20677 unknown, integer sum 209222
 - cls cargo 20699
 - sea: 932 named, 20006 `international waters`
 

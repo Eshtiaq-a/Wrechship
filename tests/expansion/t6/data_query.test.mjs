@@ -31,6 +31,8 @@ describe('T6 stats query honesty', () => {
     assert.equal(classifyDeaths({ deaths: 0 }).value, 0);
     assert.equal(classifyDeaths({ deaths: null, deathsText: 'Unknown' }).kind, 'unknown');
     assert.equal(classifyDeaths({ deaths: null, deathsText: '100-200' }).kind, 'range');
+    assert.equal(classifyDeaths({ deaths: null, deathsText: '470 (est. 1600)' }).kind, 'text');
+    assert.equal(classifyDeaths({ deaths: null, deathsKind: 'text', deathsText: '500+' }).kind, 'text');
   });
 
   it('derives small-index casualty totals without imputing Unknown or ranges', () => {
@@ -41,17 +43,22 @@ describe('T6 stats query honesty', () => {
 
     const known = index.rows.filter((row) => classifyDeaths(row).kind === 'integer');
     const ranges = index.rows.filter((row) => classifyDeaths(row).kind === 'range');
+    const texts = index.rows.filter((row) => classifyDeaths(row).kind === 'text');
     const unknown = index.rows.filter((row) => classifyDeaths(row).kind === 'unknown');
     const sum = known.reduce((acc, row) => acc + row.deaths, 0);
     const zeros = known.filter((row) => row.deaths === 0).length;
 
     assert.equal(summary.deaths.knownIntegers, known.length);
+    assert.equal(summary.deaths.integer, known.length);
     assert.equal(summary.deaths.ranges, ranges.length);
+    assert.equal(summary.deaths.range, ranges.length);
+    assert.equal(summary.deaths.text, texts.length);
     assert.equal(summary.deaths.unknown, unknown.length);
     assert.equal(summary.deaths.sumKnownIntegers, sum);
+    assert.equal(summary.deaths.integerSum, sum);
     assert.equal(summary.deaths.recordedZeros, zeros);
     assert.equal(casualties.value, sum);
-    assert.equal(casualties.knownCount, known.length + ranges.length);
+    assert.equal(casualties.knownCount, known.length + ranges.length + texts.length);
     assert.equal(casualties.unknownCount, unknown.length);
     assert.match(casualties.methodology, /never treated as zero/i);
     assert.notEqual(sum, sum + unknown.length);
@@ -67,10 +74,11 @@ describe('T6 stats query honesty', () => {
     const knownYears = index.rows.length - unknownYears;
 
     assert.equal(periodIdFromYear(null), 'unknown');
-    assert.equal(periods.unknownCount, unknownYears);
-    assert.equal(periods.knownCount, knownYears);
     const unknownBucket = periods.values.find((item) => item.id === 'unknown');
     assert.equal(unknownBucket.value, unknownYears);
+    assert.equal(periods.unknownCount, unknownBucket.value);
+    assert.equal(periods.knownCount + periods.unknownCount, index.rows.length);
+    assert.equal(periods.knownCount, knownYears);
     assert.equal(trends.knownCount, knownYears);
     assert.equal(trends.series.reduce((acc, point) => acc + point.value, 0), knownYears);
     assert.match(trends.methodology, /catalogue coverage, not true historical wreck frequency/);
@@ -90,8 +98,9 @@ describe('T6 stats query honesty', () => {
       known.slice(0, 3).map((row) => row.slug),
     );
     assert.ok(!largest.values.some((item) => item.id === 'range-loss'));
+    assert.ok(!largest.values.some((item) => item.id === 'text-loss'));
     assert.ok(!largest.values.some((item) => item.id === 'unknown-loss'));
-    assert.match(largest.methodology, /Range-only records are known data/);
+    assert.match(largest.methodology, /Range and text records are known data/);
   });
 
   it('never links or counts a range record as Unknown', () => {
@@ -99,13 +108,19 @@ describe('T6 stats query honesty', () => {
     const vm = statsViewModel(summarizeIndex(index), index);
     const casualties = section(vm, 'casualties');
     const ranges = casualties.values.find((item) => item.id === 'ranges');
+    const texts = casualties.values.find((item) => item.id === 'text');
     const unknown = casualties.values.find((item) => item.id === 'unknown');
     const rangeRows = index.rows.filter((row) => classifyDeaths(row).kind === 'range');
+    const textRows = index.rows.filter((row) => classifyDeaths(row).kind === 'text');
 
     assert.ok(rangeRows.length > 0);
+    assert.ok(textRows.length > 0);
     assert.equal(ranges.linkTo, '/discover/?deaths=range');
+    assert.equal(texts.linkTo, '/discover/?deaths=text');
     assert.equal(unknown.linkTo, '/discover/?deaths=unknown');
     assert.notEqual(ranges.linkTo, unknown.linkTo);
+    assert.notEqual(texts.linkTo, unknown.linkTo);
+    assert.notEqual(texts.linkTo, ranges.linkTo);
     assert.equal(casualties.unknownCount, index.rows.filter((row) => classifyDeaths(row).kind === 'unknown').length);
     assert.ok(!String(casualties.unknownCount).includes('range'));
 
@@ -121,6 +136,11 @@ describe('T6 stats query honesty', () => {
       assert.ok(rangeRows.some((row) => row.slug === record.slug));
       assert.notEqual(record.linkTo, '/discover/?deaths=unknown');
     }
+    for (const record of casualties.textRecords || []) {
+      assert.equal(record.linkTo, '/discover/?deaths=text');
+      assert.ok(textRows.some((row) => row.slug === record.slug));
+      assert.equal(record.deathsText, '470 (est. 1600)');
+    }
     assert.equal(section(vm, 'largest-casualties').unknownCount, casualties.unknownCount);
     assert.ok(!section(vm, 'largest-casualties').values.some((item) => item.id === 'range-loss'));
   });
@@ -133,9 +153,18 @@ describe('T6 catalogue-scale summary cross-check', () => {
 
     assert.equal(summary.n, AUDIT.n);
     assert.equal(summary.year.known + summary.year.unknown, summary.n);
-    assert.equal(summary.deaths.knownIntegers + summary.deaths.ranges + summary.deaths.unknown, summary.n);
-    assert.equal(summary.cls.reduce((acc, item) => acc + item.value, 0), summary.n);
-    assert.equal(summary.sea.named + summary.sea.internationalWaters + summary.sea.unknown, summary.n);
+    assert.equal(
+      summary.deaths.integer + summary.deaths.range + summary.deaths.text + summary.deaths.unknown,
+      summary.n,
+    );
+    const classSum = Object.entries(summary.cls)
+      .filter(([id]) => id !== 'unknown')
+      .reduce((acc, [, value]) => acc + value, 0);
+    assert.equal(classSum, summary.n);
+    const seaNamed = Object.entries(summary.sea)
+      .filter(([id]) => id !== 'unknown' && id !== 'international-waters')
+      .reduce((acc, [, value]) => acc + value, 0);
+    assert.equal(seaNamed + summary.sea['international-waters'] + summary.sea.unknown, summary.n);
 
     const total = section(vm, 'total');
     const periods = section(vm, 'by-period');
@@ -147,20 +176,21 @@ describe('T6 catalogue-scale summary cross-check', () => {
     assert.equal(total.value, summary.n);
     assert.equal(periods.knownCount, summary.year.known);
     assert.equal(periods.unknownCount, summary.year.unknown);
-    assert.equal(classes.values.find((item) => item.id === 'cargo').value, summary.cls[0].value);
-    assert.equal(sea.values.find((item) => item.id === 'named').value, summary.sea.named);
-    assert.equal(sea.values.find((item) => item.id === 'international-waters').value, summary.sea.internationalWaters);
-    assert.equal(casualties.value, summary.deaths.sumKnownIntegers);
-    assert.equal(casualties.values.find((item) => item.id === 'known-integers').value, summary.deaths.knownIntegers);
-    assert.equal(casualties.values.find((item) => item.id === 'ranges').value, summary.deaths.ranges);
+    assert.equal(classes.values.find((item) => item.id === 'cargo').value, summary.cls.cargo);
+    assert.equal(sea.values.find((item) => item.id === 'named').value, AUDIT.seaNamed);
+    assert.equal(sea.values.find((item) => item.id === 'international-waters').value, summary.sea['international-waters']);
+    assert.equal(casualties.value, summary.deaths.integerSum);
+    assert.equal(casualties.values.find((item) => item.id === 'known-integers').value, summary.deaths.integer);
+    assert.equal(casualties.values.find((item) => item.id === 'ranges').value, summary.deaths.range);
+    assert.equal(casualties.values.find((item) => item.id === 'text').value, summary.deaths.text);
     assert.equal(casualties.values.find((item) => item.id === 'unknown').value, summary.deaths.unknown);
-    assert.equal(casualties.values.find((item) => item.id === 'recorded-zeros').value, summary.deaths.recordedZeros);
+    assert.equal(casualties.values.find((item) => item.id === 'recorded-zeros').value, summary.deaths.recordedZero);
     assert.equal(trends.knownCount, summary.year.known);
 
-    const cargoShare = (summary.cls[0].value / summary.n) * 100;
+    const cargoShare = (summary.cls.cargo / summary.n) * 100;
     assert.equal(cargoShare.toFixed(2), '98.86');
     assert.match(classes.methodology, /98\.86%/);
-    assert.match(classes.methodology, new RegExp(String(summary.cls[0].value)));
+    assert.match(classes.methodology, new RegExp(String(summary.cls.cargo)));
   });
 
   it('cross-checks the fixture against published DATA-AUDIT numbers', () => {
@@ -168,13 +198,14 @@ describe('T6 catalogue-scale summary cross-check', () => {
     assert.equal(summary.n, 20938);
     assert.equal(summary.year.known, 4336);
     assert.equal(summary.year.unknown, 16602);
-    assert.equal(summary.deaths.knownIntegers, 248);
-    assert.equal(summary.deaths.recordedZeros, 20);
-    assert.equal(summary.deaths.ranges, 13);
+    assert.equal(summary.deaths.integer, 248);
+    assert.equal(summary.deaths.recordedZero, 20);
+    assert.equal(summary.deaths.range, 8);
+    assert.equal(summary.deaths.text, 5);
     assert.equal(summary.deaths.unknown, 20677);
-    assert.equal(summary.deaths.sumKnownIntegers, 209222);
-    assert.equal(summary.sea.named, 932);
-    assert.equal(summary.sea.internationalWaters, 20006);
+    assert.equal(summary.deaths.integerSum, 209222);
+    assert.equal(AUDIT.seaNamed, 932);
+    assert.equal(summary.sea['international-waters'], 20006);
     const periodSum = Object.values(AUDIT.periods).reduce((a, b) => a + b, 0);
     assert.equal(periodSum + (summary.year.known - periodSum), summary.year.known);
   });
@@ -204,7 +235,7 @@ describe('T6 catalogue-scale summary cross-check', () => {
     const named = sea.values.find((item) => item.id === 'named');
     const share = (AUDIT.seaInternational / AUDIT.n) * 100;
 
-    assert.equal(summary.sea.internationalWaters, AUDIT.seaInternational);
+    assert.equal(summary.sea['international-waters'], AUDIT.seaInternational);
     assert.equal(AUDIT.seaInternational, 20006);
     assert.equal(AUDIT.seaNamed, 932);
     assert.equal(intl.value, AUDIT.seaInternational);
@@ -212,7 +243,7 @@ describe('T6 catalogue-scale summary cross-check', () => {
     assert.equal(intl.value + named.value, AUDIT.n);
     assert.equal(share.toFixed(2), '95.55');
     assert.match(sea.methodology, /international waters/);
-    assert.equal(intl.linkTo, '/discover/?sea=international+waters');
+    assert.match(intl.linkTo, /\/discover\/\?sea=international-waters/);
   });
 });
 
@@ -221,7 +252,7 @@ describe('T6 sections, links, derived labels, exports', () => {
     const vm = statsViewModel(catalogueSummaryFixture(), { n: 20938, rows: [] });
     const ids = vm.sections.map((item) => item.id);
     for (const id of [
-      'total', 'by-period', 'by-class', 'by-sea', 'by-region', 'by-ocean',
+      'total', 'known-year-share', 'by-period', 'by-class', 'by-sea', 'by-region', 'by-ocean',
       'casualties', 'largest-casualties', 'geographic-concentration', 'trends',
       'cause-unavailable', 'conflict-unavailable', 'country-unavailable',
     ]) {
@@ -252,7 +283,8 @@ describe('T6 sections, links, derived labels, exports', () => {
     assert.equal(section(vm, 'by-class').values.find((item) => item.id === 'cargo').linkTo, '/discover/?cls=cargo');
     assert.equal(section(vm, 'casualties').values.find((item) => item.id === 'unknown').linkTo, '/discover/?deaths=unknown');
     assert.equal(section(vm, 'casualties').linkTo, '/discover/?deathsMin=0');
-    assert.equal(discoverUrl({ sea: 'international waters' }), '/discover/?sea=international+waters');
+    assert.equal(discoverUrl({ sea: 'international-waters' }), '/discover/?sea=international-waters');
+    assert.equal(section(vm, 'casualties').values.find((item) => item.id === 'text').linkTo, '/discover/?deaths=text');
     assert.equal(section(vm, 'largest-casualties').linkTo, '/discover/?deathsMin=1&sort=deaths');
   });
 
