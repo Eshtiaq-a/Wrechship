@@ -22,7 +22,13 @@ const sessions = new WeakMap();
 function sessionOf(root) {
   let state = sessions.get(root);
   if (!state) {
-    state = { decade: null, year: null, significantOnly: false };
+    state = {
+      decade: null,
+      year: null,
+      significantOnly: false,
+      didDefaultScroll: false,
+      axisScroll: 0,
+    };
     sessions.set(root, state);
   }
   return state;
@@ -79,6 +85,64 @@ function formatCount(value) {
   const sign = n < 0 ? "-" : "";
   const digits = String(Math.trunc(Math.abs(n)));
   return sign + digits.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+}
+
+function intOrNull(value) {
+  if (typeof value === "number" && Number.isInteger(value)) return value;
+  if (typeof value === "string" && /^-?\d+$/.test(value.trim())) return Number(value.trim());
+  return null;
+}
+
+function isApproxYear(row) {
+  if (!row || typeof row !== "object") return false;
+  return row.yearApprox === true || row.yearApprox === 1 || row.approx === true;
+}
+
+function isBceYear(year, row) {
+  if (year < 0) return true;
+  const era = row && (row.era || row.yearEra);
+  return era === "BCE" || era === "BC";
+}
+
+function formatOneYear(year, row) {
+  const core = isBceYear(year, row) ? `${Math.abs(year)} BCE` : String(year);
+  return isApproxYear(row) ? `~${core}` : core;
+}
+
+/** Display a catalogue year, BCE era, approximate mark, or recorded range. */
+export function formatCatalogueYear(rowOrYear) {
+  if (rowOrYear == null) return "Unknown";
+  if (typeof rowOrYear === "number" || typeof rowOrYear === "string") {
+    const y = intOrNull(rowOrYear);
+    return y == null ? "Unknown" : formatOneYear(y, null);
+  }
+  const row = rowOrYear;
+  const from = intOrNull(row.yearFrom);
+  const to = intOrNull(row.yearTo);
+  if (from != null && to != null && from !== to) {
+    const left = formatOneYear(from, row);
+    const right = formatOneYear(to, { ...row, yearApprox: false, approx: false });
+    return `${left}–${right}`;
+  }
+  const y = intOrNull(row.year);
+  if (y == null) return "Unknown";
+  return formatOneYear(y, row);
+}
+
+export function barScale(count, peak) {
+  const min = 0.22;
+  const n = Number(count);
+  const p = Number(peak);
+  if (!Number.isFinite(n) || n <= 0) return min;
+  if (!Number.isFinite(p) || p <= 0) return min;
+  return Math.max(min, Math.sqrt(n) / Math.sqrt(p));
+}
+
+function decadeDisplayLabel(decade) {
+  if (decade && typeof decade.label === "string" && decade.label) return decade.label;
+  const d = decade && decade.decade;
+  if (!Number.isInteger(d)) return "";
+  return d < 0 ? `${Math.abs(d)}s BCE` : `${d}s`;
 }
 
 function kindOf(row, handlers) {
@@ -178,13 +242,14 @@ function maxCount(items) {
 function wreckList(rows, handlers, headingId) {
   const list = el("ul", { class: "wx-results tl-wrecks", "aria-labelledby": headingId });
   for (const row of rows) {
-    const yearText = row.year == null ? "Unknown" : String(row.year);
+    const yearText = formatCatalogueYear(row);
+    const unknownYear = yearText === "Unknown";
     list.appendChild(
       el("li", null, [
         el("article", { class: "wx-card" }, [
           el("h4", { class: "wx-card-title" }, [wreckLink(row, handlers)]),
           el("div", { class: "wx-card-meta" }, [
-            row.year == null
+            unknownYear
               ? el("span", { class: "wx-badge wx-badge-unknown", text: "Unknown year" })
               : el("span", { text: yearText }),
             casualtyNode(row, handlers),
@@ -221,9 +286,13 @@ export function mountTimeline(root, viewModel, handlers) {
   };
   const census = vm.census || {};
   const ui = sessionOf(root);
+  ui.significantOnly = Boolean(state.sig);
   const slugs = significantSlugs(result);
   const reduced = prefersReducedMotion();
   const h = handlers && typeof handlers === "object" ? handlers : {};
+
+  const prevAxis = root.querySelector(".tl-axis");
+  if (prevAxis) ui.axisScroll = prevAxis.scrollLeft || prevAxis.scrollTop || 0;
 
   root.replaceChildren();
   root.classList.add("tl-root");
@@ -295,7 +364,7 @@ export function mountTimeline(root, viewModel, handlers) {
       name: "from",
       type: "number",
       inputmode: "numeric",
-      min: "1200",
+      min: "-3000",
       max: "2149",
       value: state.from == null ? "" : String(state.from),
     }),
@@ -308,7 +377,7 @@ export function mountTimeline(root, viewModel, handlers) {
       name: "to",
       type: "number",
       inputmode: "numeric",
-      min: "1200",
+      min: "-3000",
       max: "2149",
       value: state.to == null ? "" : String(state.to),
     }),
@@ -406,7 +475,7 @@ export function mountTimeline(root, viewModel, handlers) {
       const expanded = ui.decade === decade.decade;
       if (expanded) openDecade = decade;
       const item = el("div", { class: "tl-decade", role: "listitem" });
-      const scale = Math.max(0.08, decade.count / peak);
+      const scale = barScale(decade.count, peak);
       const bar = el("span", {
         class: "tl-bar",
         "aria-hidden": "true",
@@ -423,7 +492,7 @@ export function mountTimeline(root, viewModel, handlers) {
         },
         [
           el("span", { class: "tl-bar-track" }, [bar]),
-          el("span", { class: "tl-decade-label", text: decade.label }),
+          el("span", { class: "tl-decade-label", text: decadeDisplayLabel(decade) }),
           el("span", { class: "tl-decade-count", text: formatCount(decade.count) }),
         ]
       );
@@ -439,7 +508,7 @@ export function mountTimeline(root, viewModel, handlers) {
       panel.appendChild(
         el("h3", {
           class: "wx-panel-title",
-          text: `${openDecade.label} · ${formatCount(openDecade.count)} records`,
+          text: `${decadeDisplayLabel(openDecade)} · ${formatCount(openDecade.count)} records`,
         })
       );
       const yearList = el("div", { class: "tl-years", role: "list" });
@@ -455,7 +524,7 @@ export function mountTimeline(root, viewModel, handlers) {
               "aria-expanded": yearOpen ? "true" : "false",
               "aria-controls": `tl-year-${year.year}`,
               "data-year": String(year.year),
-              text: `${year.year} (${formatCount(year.count)})`,
+              text: `${formatCatalogueYear(year.rows[0] || year.year)} (${formatCount(year.count)})`,
             }),
           ])
         );
@@ -465,8 +534,9 @@ export function mountTimeline(root, viewModel, handlers) {
         const yearHeadId = `tl-year-heading-${openYear.year}`;
         const href = yearLink(openYear.year, h);
         const heading = el("h3", { class: "wx-section-title tl-year-heading", id: yearHeadId });
-        if (href) heading.appendChild(el("a", { href, text: String(openYear.year) }));
-        else heading.appendChild(document.createTextNode(String(openYear.year)));
+        const yearTitle = formatCatalogueYear(openYear.rows[0] || openYear.year);
+        if (href) heading.appendChild(el("a", { href, text: yearTitle }));
+        else heading.appendChild(document.createTextNode(yearTitle));
         heading.appendChild(document.createTextNode(` · ${formatCount(openYear.count)} records`));
         const yearPanel = el("div", {
           class: "tl-year-panel",
@@ -584,6 +654,37 @@ export function mountTimeline(root, viewModel, handlers) {
   layout.appendChild(results);
   root.appendChild(layout);
 
+  const axisEl = root.querySelector(".tl-axis");
+  if (axisEl) {
+    const applyScroll = () => {
+      if (!ui.didDefaultScroll && !ui.decade) {
+        const start =
+          axisEl.querySelector('[data-decade="1800"]') ||
+          [...axisEl.querySelectorAll("[data-decade]")].find(
+            (node) => Number(node.getAttribute("data-decade")) >= 1800
+          );
+        if (start) {
+          const axisBox = axisEl.getBoundingClientRect();
+          const startBox = start.getBoundingClientRect();
+          if (axisEl.scrollWidth > axisEl.clientWidth + 4) {
+            axisEl.scrollLeft += startBox.left - axisBox.left;
+          } else if (axisEl.scrollHeight > axisEl.clientHeight + 4) {
+            axisEl.scrollTop += startBox.top - axisBox.top;
+          } else if (typeof start.scrollIntoView === "function") {
+            start.scrollIntoView({ inline: "start", block: "nearest", behavior: "instant" });
+          }
+        }
+        ui.didDefaultScroll = true;
+        ui.axisScroll = axisEl.scrollLeft || axisEl.scrollTop || 0;
+        return;
+      }
+      if (axisEl.scrollWidth > axisEl.clientWidth + 4) axisEl.scrollLeft = ui.axisScroll;
+      else axisEl.scrollTop = ui.axisScroll;
+    };
+    applyScroll();
+    if (typeof requestAnimationFrame === "function") requestAnimationFrame(applyScroll);
+  }
+
   function announce(message) {
     live.textContent = message;
   }
@@ -597,6 +698,8 @@ export function mountTimeline(root, viewModel, handlers) {
       h.onFilter({
         from: Number.isInteger(from) ? from : null,
         to: Number.isInteger(to) ? to : null,
+        yearFrom: Number.isInteger(from) ? from : null,
+        yearTo: Number.isInteger(to) ? to : null,
         period: state.period || null,
       });
     }
@@ -612,7 +715,17 @@ export function mountTimeline(root, viewModel, handlers) {
     ui.year = null;
     ui.significantOnly = false;
     if (typeof h.onFilter === "function") {
-      h.onFilter({ from: null, to: null, period: null, cls: null, deathsMin: null, deathsMax: null });
+      h.onFilter({
+        from: null,
+        to: null,
+        yearFrom: null,
+        yearTo: null,
+        period: null,
+        cls: null,
+        deathsMin: null,
+        deathsMax: null,
+        sig: false,
+      });
     }
   });
 
@@ -628,8 +741,8 @@ export function mountTimeline(root, viewModel, handlers) {
   sigToggle.querySelector("input").addEventListener("change", (event) => {
     ui.significantOnly = Boolean(event.target.checked);
     ui.year = null;
-    mountTimeline(root, viewModel, handlers);
-    announce(ui.significantOnly ? "Showing significant records only." : "Showing all matching records.");
+    if (typeof h.onFilter === "function") h.onFilter({ sig: ui.significantOnly });
+    else mountTimeline(root, viewModel, handlers);
   });
 
   root.querySelectorAll(".tl-decade-btn").forEach((btn) => {

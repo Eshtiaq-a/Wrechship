@@ -27,6 +27,22 @@
   overflow-x: auto;
   padding: var(--s-3, 12px) 0 var(--s-4, 16px);
   scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in oklab, var(--p-ink) 28%, transparent) var(--p-bg);
+}
+
+.tl-axis::-webkit-scrollbar {
+  height: 8px;
+}
+
+.tl-axis::-webkit-scrollbar-track {
+  background: var(--p-bg);
+  border-radius: 999px;
+}
+
+.tl-axis::-webkit-scrollbar-thumb {
+  background: color-mix(in oklab, var(--p-ink) 28%, transparent);
+  border-radius: 999px;
 }
 
 .tl-decade {
@@ -81,7 +97,7 @@
   height: 100%;
   border-radius: var(--r-sm, 4px) var(--r-sm, 4px) 0 0;
   background: var(--p-accent);
-  transform: scaleY(var(--tl-scale, 0.08));
+  transform: scaleY(var(--tl-scale, 0.22));
   transform-origin: bottom center;
   transition: transform var(--dur, 180ms) var(--ease, cubic-bezier(.2, .8, .2, 1)),
               opacity var(--dur, 180ms) var(--ease, cubic-bezier(.2, .8, .2, 1));
@@ -184,7 +200,7 @@
   .tl-bar {
     height: 12px;
     width: 100%;
-    transform: scaleX(var(--tl-scale, 0.08));
+    transform: scaleX(var(--tl-scale, 0.22));
     transform-origin: left center;
     border-radius: var(--r-sm, 4px);
   }

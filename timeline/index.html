@@ -197,6 +197,14 @@
       return {
         onFilter(nextState) {
           state = { ...state, ...nextState, page: 1 };
+          if (state.from != null) state.yearFrom = state.from;
+          if (state.to != null) state.yearTo = state.to;
+          if (nextState && Object.prototype.hasOwnProperty.call(nextState, "from")) {
+            state.yearFrom = nextState.from;
+          }
+          if (nextState && Object.prototype.hasOwnProperty.call(nextState, "to")) {
+            state.yearTo = nextState.to;
+          }
           const q = writeTimelineState(state);
           history.replaceState(null, "", q ? `/timeline/?${q}` : "/timeline/");
           render();

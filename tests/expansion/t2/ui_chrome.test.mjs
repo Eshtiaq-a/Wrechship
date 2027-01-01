@@ -227,6 +227,38 @@ async function smoke(cdp, origin, width, shotName) {
       })()`
     );
     assert.ok(initial.decades.includes("1910"), "1910s decade missing");
+    assert.ok(initial.decades.some((d) => Number(d) < 1800), "pre-1800 decades stay on the axis");
+    const defaultView = await evalJson(
+      cdp,
+      sessionId,
+      `(() => {
+        const axis = document.querySelector(".tl-axis");
+        const start = axis && (axis.querySelector('[data-decade="1800"]') || [...axis.querySelectorAll("[data-decade]")].find((n) => Number(n.getAttribute("data-decade")) >= 1800));
+        if (!axis || !start) return { ok: false };
+        const a = axis.getBoundingClientRect();
+        const s = start.getBoundingClientRect();
+        const horizontal = axis.scrollWidth > axis.clientWidth + 4;
+        if (!horizontal) {
+          return { ok: s.top < window.innerHeight && s.bottom > 0, scroll: window.scrollY, horizontal: false };
+        }
+        return {
+          ok: s.left >= a.left - 8 && s.left <= a.left + 120,
+          scroll: axis.scrollLeft,
+          horizontal: true,
+        };
+      })()`
+    );
+    assert.equal(defaultView.ok, true, "default axis view starts at the 1800s");
+    if (defaultView.horizontal) {
+      assert.ok(defaultView.scroll > 0, "earlier decades remain reachable by scroll");
+    }
+    const scales = await evalJson(
+      cdp,
+      sessionId,
+      `[...document.querySelectorAll(".tl-bar")].map((n) => Number(getComputedStyle(n).getPropertyValue("--tl-scale")))`
+    );
+    assert.ok(scales.every((n) => n >= 0.22), "decade bars keep a minimum visible scale");
+    assert.ok(new Set(scales.map((n) => n.toFixed(3))).size > 1, "decade bars are not all the same height");
     assert.equal(initial.axisHasUnknownYear, false);
     assert.match(initial.undatedHeading, /Year unknown \(16,602\)/);
     assert.match(initial.census, /16,602/);
@@ -284,8 +316,8 @@ describe("timeline production smoke", () => {
     await smoke(chrome.cdp, origin, 390, "t2-timeline-390.png");
   });
 
-  test("URL round-trip restores from/to/period", async () => {
-    await withPage(chrome.cdp, `${origin}/timeline/?from=1910&to=1919&period=1870-1913`, 1440, async ({ sessionId, errors }) => {
+  test("URL round-trip restores yearFrom/yearTo/period/sig", async () => {
+    await withPage(chrome.cdp, `${origin}/timeline/?yearFrom=1910&yearTo=1919&period=1870-1913&sig=1`, 1440, async ({ sessionId, errors }) => {
       await waitFor(chrome.cdp, sessionId, `Boolean(document.querySelector("[data-decade]"))`, 20000);
       const restored = await evalJson(
         chrome.cdp,
@@ -297,14 +329,17 @@ describe("timeline production smoke", () => {
           search: location.search,
           decades: [...document.querySelectorAll("[data-decade]")].map((n) => n.getAttribute("data-decade")),
           undatedHidden: document.getElementById("tl-undated").textContent.includes("hides the year-unknown list"),
+          sig: document.getElementById("tl-significant").checked,
         }))()`
       );
       assert.equal(restored.from, "1910");
       assert.equal(restored.to, "1919");
       assert.equal(restored.period, "true");
-      assert.match(restored.search, /from=1910/);
-      assert.match(restored.search, /to=1919/);
+      assert.equal(restored.sig, true);
+      assert.match(restored.search, /yearFrom=1910/);
+      assert.match(restored.search, /yearTo=1919/);
       assert.match(restored.search, /period=1870-1913/);
+      assert.match(restored.search, /sig=1/);
       assert.deepEqual(restored.decades, ["1910"]);
       assert.equal(restored.undatedHidden, true);
       await screenshot(chrome.cdp, sessionId, "t2-timeline-url-roundtrip.png");
@@ -322,6 +357,8 @@ describe("timeline production smoke", () => {
       );
       const written = await evalJson(chrome.cdp, sessionId, `location.search`);
       assert.match(written, /period=1939-1945/);
+      assert.match(written, /yearFrom=1910/);
+      assert.equal(written.includes("from="), false);
       assert.deepEqual(errors, [], errors.join(" | "));
     });
   });

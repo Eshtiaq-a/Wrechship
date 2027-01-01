@@ -114,6 +114,12 @@ export function decadeOf(year) {
   return Math.floor(year / 10) * 10;
 }
 
+export function decadeLabel(decade) {
+  if (!Number.isInteger(decade)) return "";
+  if (decade < 0) return `${Math.abs(decade)}s BCE`;
+  return `${decade}s`;
+}
+
 export function periodIdForYear(year) {
   if (!Number.isInteger(year)) return "unknown";
   if (year < 1800) return "pre-1800";
@@ -274,7 +280,7 @@ function bucketDated(rows) {
           return { year, count: yearRows.length, rows: yearRows };
         });
       const count = years.reduce((sum, y) => sum + y.count, 0);
-      return { decade, label: `${decade}s`, count, years };
+      return { decade, label: decadeLabel(decade), count, years };
     });
   return decades;
 }

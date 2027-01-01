@@ -7,7 +7,8 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, test } from "node:test";
-import { formatCount, YEAR_HUBS, mountTimeline } from "../../../assets/expansion/features/timeline/ui.js";
+import { formatCount, YEAR_HUBS, mountTimeline, barScale, formatCatalogueYear } from "../../../assets/expansion/features/timeline/ui.js";
+import { writeTimelineState, readTimelineState } from "../../../assets/expansion/features/timeline/url.js";
 import { TIMELINE_COPY } from "../../../assets/expansion/features/timeline/copy.js";
 import { deathsKind, deathsLabel } from "../../../assets/expansion/data.js";
 
@@ -49,6 +50,24 @@ describe("timeline UI contract", () => {
     assert.equal(formatCount(16602), "16,602");
     assert.equal(YEAR_HUBS.has(1912), true);
     assert.equal(YEAR_HUBS.has(1911), true);
+  });
+
+  test("sqrt bar scale keeps a minimum visible height", () => {
+    assert.ok(barScale(1, 1100) >= 0.22);
+    assert.ok(barScale(1100, 1100) === 1);
+    assert.ok(barScale(100, 1100) > barScale(1, 1100));
+  });
+
+  test("BCE, approximate, and range years render without inventing a year", () => {
+    assert.equal(formatCatalogueYear({ year: -1200 }), "1200 BCE");
+    assert.equal(formatCatalogueYear({ year: 1495, yearApprox: true }), "~1495");
+    assert.equal(formatCatalogueYear({ year: null, yearFrom: 1910, yearTo: 1912 }), "1910–1912");
+    assert.equal(formatCatalogueYear({ year: null }), "Unknown");
+  });
+
+  test("share URL writes yearFrom/yearTo and sig=1", () => {
+    assert.equal(writeTimelineState({ from: 1910, to: 1919, sig: true }), "yearFrom=1910&yearTo=1919&sig=1");
+    assert.equal(readTimelineState("?yearFrom=1910&sig=1").sig, true);
   });
 
   test("page CSS uses kit tokens, transform/opacity motion, and reduced-motion", () => {
