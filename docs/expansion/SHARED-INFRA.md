@@ -17,7 +17,7 @@ Row: slug from shard index; `year`/`deaths` null if unknown; recorded `0` stays 
 
 Budget: index ≤ 1.8 MB raw / ≤ 450 KB gzip. Prototype was ~411–462 KB gzip. Lazy-load only on expansion pages. Cache in `sessionStorage` by `meta.generated`.
 
-Optional `data/geo/` Natural Earth 110m only after Integration accepts the license note. Until then ocean is named-`sea` or Unknown; country stays the seven `/places/` hubs.
+Natural Earth 110m is accepted for the T5 tile-free map (`docs/expansion/T5-SECURITY.md`). It is public domain. Ocean and country fields on the catalogue index stay named-`sea` or Unknown; country stays the seven `/places/` hubs.
 
 ## JS (`assets/expansion/`)
 
@@ -25,7 +25,7 @@ Optional `data/geo/` Natural Earth 110m only after Integration accepts the licen
 
 ## UI
 
-Hub pages use `pages.css` tokens (`--bg #0a0b10`, `--accent #4fa8ff`, `--ferry #2dd4bf`). Add `assets/expansion/expansion.css` and optional `ui-kit.js`. Do not restyle the homepage taste-skill system.
+Hub pages keep `pages.css` tokens (`--bg #0a0b10`, `--accent #4fa8ff`, `--ferry #2dd4bf`). Expansion pages follow the homepage taste-skill theme (`#0a0d14`, `#5ab9fc`, Funnel) via homepage CSS plus `assets/expansion/expansion.css` and optional `ui-kit.js`. Do not restyle the homepage itself.
 
 ## Build / SEO
 

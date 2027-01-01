@@ -349,6 +349,18 @@ self.addEventListener('fetch', e => {
     stdio: 'inherit',
   });
 
+  // Expansion catalogue index and stats. Slugs come from dist/data/shards/index.json.
+  console.log('Generating expansion catalogue index...');
+  execFileSync('python3', [path.join(ROOT, 'scripts', 'generate_expansion_index.py')], {
+    cwd: ROOT,
+    stdio: 'inherit',
+  });
+  console.log('Generating expansion stats summary...');
+  execFileSync('python3', [path.join(ROOT, 'scripts', 'generate_expansion_stats.py')], {
+    cwd: ROOT,
+    stdio: 'inherit',
+  });
+
   // Generate compact Wreck Graph dataset into dist/data/wreck-graph.json
   console.log('Generating wreck graph dataset...');
   execFileSync('node', [path.join(ROOT, 'scripts', 'generate_wreck_graph.mjs')], {

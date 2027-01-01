@@ -33,11 +33,11 @@ test("JSON-LD is WebPage/CollectionPage only", () => {
   assert.equal(html.includes("CollectionPage"), true);
 });
 
-test("boot order lists pages.css before expansion.css before page.css", () => {
-  const pages = html.indexOf('href="/pages.css"');
+test("boot order lists homepage CSS before expansion.css before page.css", () => {
+  const system = html.indexOf('href="/assets/assets/system.css"');
   const expansion = html.indexOf('href="/assets/expansion/expansion.css"');
   const page = html.indexOf('href="/assets/expansion/features/timeline/page.css"');
-  assert.ok(pages >= 0 && expansion > pages && page > expansion);
+  assert.ok(system >= 0 && expansion > system && page > expansion);
 });
 
 test("shell mounts #timeline-root and links related hubs", () => {

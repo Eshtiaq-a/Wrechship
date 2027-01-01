@@ -32,12 +32,18 @@ test("rejects unknown period ids", () => {
   assert.equal(state.period, null);
 });
 
-test("writes from/to rather than yearFrom/yearTo", () => {
-  const q = writeTimelineState({ from: 1910, to: 1919, period: "1870-1913", yearFrom: 1800 });
-  assert.equal(q.includes("from=1910"), true);
-  assert.equal(q.includes("to=1919"), true);
-  assert.equal(q.includes("yearFrom"), false);
+test("writes yearFrom/yearTo rather than from/to", () => {
+  const q = writeTimelineState({ from: 1910, to: 1919, period: "1870-1913", yearFrom: 1910, yearTo: 1919 });
+  assert.equal(q.includes("yearFrom=1910"), true);
+  assert.equal(q.includes("yearTo=1919"), true);
+  assert.equal(q.includes("from="), false);
   assert.equal(timelineHref({ period: "1939-1945" }), "/timeline/?period=1939-1945");
+});
+
+test("writes sig=1 when the significant toggle is on", () => {
+  assert.equal(writeTimelineState({ sig: true }), "sig=1");
+  assert.equal(readTimelineState("?sig=1").sig, true);
+  assert.equal(readTimelineState("").sig, false);
 });
 
 test("omits page=1 from the share URL", () => {
