@@ -21,6 +21,7 @@ import {
   knownDeaths,
   loadIndex,
   normalizeIndex,
+  slugifyName,
 } from '../assets/expansion/data.js';
 import { escapeAttr, escapeHtml, escapeUrlAttr, safeUrl } from '../assets/expansion/escape.js';
 import { applyFilters, facetCounts, facetValue, rowMatches } from '../assets/expansion/facets.js';
@@ -38,7 +39,68 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const FIXTURE_DIR = join(ROOT, 'tests/fixtures/expansion');
 const indexFixture = JSON.parse(readFileSync(join(FIXTURE_DIR, 'index.json'), 'utf8'));
 const metaFixture = JSON.parse(readFileSync(join(FIXTURE_DIR, 'meta.json'), 'utf8'));
+const textFixture = JSON.parse(readFileSync(join(FIXTURE_DIR, 'deaths-text.json'), 'utf8'));
 const index = normalizeIndex(indexFixture, metaFixture);
+const textIndex = normalizeIndex(textFixture, { n: 5 });
+
+const TEXT_FIGURES = [
+  '470 (est. 1600)',
+  '1547 (est. 1800)',
+  '1500 (est.)',
+  '500+',
+  '58 (53 children)',
+];
+
+const DICT_FIELDS = ['cls', 'precision', 'seaId', 'periodId', 'regionId', 'oceanId'];
+const COL_FIELDS = [
+  'name',
+  'year',
+  'date',
+  'lat',
+  'lon',
+  'cls',
+  'deaths',
+  'deathsText',
+  'seaId',
+  'precision',
+  'periodId',
+  'regionId',
+  'oceanId',
+];
+
+function packColumnsV1(rows) {
+  const dicts = Object.fromEntries(DICT_FIELDS.map((field) => [field, []]));
+  const offsets = Object.fromEntries(DICT_FIELDS.map((field) => [field, new Map()]));
+  const columns = Object.fromEntries(COL_FIELDS.map((field) => [field, []]));
+  const slugExceptions = {};
+  rows.forEach((row, i) => {
+    if (row.slug !== slugifyName(row.name)) slugExceptions[String(i)] = row.slug;
+    for (const field of COL_FIELDS) {
+      const value = row[field];
+      if (DICT_FIELDS.includes(field)) {
+        if (value == null) {
+          columns[field].push(null);
+        } else {
+          if (!offsets[field].has(value)) {
+            offsets[field].set(value, dicts[field].length);
+            dicts[field].push(value);
+          }
+          columns[field].push(offsets[field].get(value));
+        }
+      } else {
+        columns[field].push(value);
+      }
+    }
+  });
+  return {
+    n: rows.length,
+    format: 'columns-v1',
+    fields: ['slug', ...COL_FIELDS],
+    dicts,
+    columns,
+    slugExceptions,
+  };
+}
 
 let passed = 0;
 let failed = 0;
@@ -109,7 +171,7 @@ eq(knownDeaths(row('titanic')), 1500, 'knownDeaths Titanic');
 eq(knownDeaths(row('recorded-zero-demo')), 0, 'knownDeaths recorded zero is 0');
 eq(knownDeaths(row('unknown-year-unknown-deaths')), null, 'knownDeaths unknown is null');
 eq(knownDeaths(row('range-deaths-demo')), null, 'knownDeaths range is not a single integer');
-eq(deathsKind(row('recorded-zero-demo')), 'zero', 'deathsKind zero');
+eq(deathsKind(row('recorded-zero-demo')), 'integer', 'deathsKind recorded zero is integer');
 eq(deathsKind(row('unknown-year-unknown-deaths')), 'unknown', 'deathsKind unknown');
 eq(deathsKind(row('range-deaths-demo')), 'range', 'deathsKind range');
 eq(deathsKind(row('unknown-sea-demo')), 'unknown', 'deathsText Unknown is unknown');
@@ -133,6 +195,27 @@ try {
   threw = err instanceof IndexLoadError;
 }
 assert(threw, 'normalizeIndex rejects n mismatch');
+
+const packed = packColumnsV1(indexFixture.rows);
+const expanded = normalizeIndex(packed, metaFixture);
+eq(expanded.n, 12, 'columns-v1 expands to fixture n');
+eq(expanded.rows[0].slug, 'titanic', 'columns-v1 slugify name');
+eq(getBySlug(expanded, 'dona-paz').name, 'MV Doña Paz', 'columns-v1 keeps unicode name');
+eq(expanded.rows[0].cls, 'ferry', 'columns-v1 resolves dict cls');
+eq(normalizeIndex(packed, metaFixture).rows, expanded.rows, 'columns-v1 expansion is cached');
+eq(slugifyName('MV Doña Paz'), 'mv-dona-paz', 'slugify strips combining marks');
+
+for (const figure of TEXT_FIGURES) {
+  const textRow = textIndex.rows.find((item) => item.deathsText === figure);
+  assert(textRow != null, `text fixture contains ${figure}`);
+  eq(deathsKind(textRow), 'text', `deathsKind text for ${figure}`);
+  eq(knownDeaths(textRow), null, `knownDeaths stays null for ${figure}`);
+  eq(deathsBounds(textRow), null, `deathsBounds stays null for ${figure}`);
+  eq(deathsLabel(textRow), figure, `deathsLabel verbatim for ${figure}`);
+}
+eq(parseDeathsRange('470 (est. 1600)'), null, 'est. figure is not a range');
+eq(parseDeathsRange('500+'), null, 'plus figure is not a range');
+eq(parseDeathsRange('100-200'), { min: 100, max: 200 }, 'true numeric range parses');
 
 // --- loadIndex cache + errors ---
 const storage = new MemoryStorage();
@@ -291,6 +374,15 @@ assert(!unknownDeaths.some((r) => r.slug === 'range-deaths-demo'), 'range is not
 const rangeDeaths = applyFilters(index, readState('deaths=range'));
 eq(rangeDeaths.map((r) => r.slug), ['range-deaths-demo'], 'deaths=range selects range rows only');
 assert(!rangeDeaths.some((r) => deathsKind(r) === 'unknown'), 'deaths=range excludes Unknown');
+assert(!applyFilters(textIndex, { deaths: ['range'] }).length, 'deaths=range excludes text figures');
+
+const textDeaths = applyFilters(textIndex, readState('deaths=text'));
+eq(textDeaths.map((r) => r.deathsText), TEXT_FIGURES, 'deaths=text selects the five recorded figures');
+assert(textDeaths.every((r) => deathsKind(r) === 'text'), 'deaths=text kind is text');
+assert(!applyFilters(index, { deaths: ['text'] }).some((r) => r.slug === 'range-deaths-demo'), 'deaths=text excludes true ranges');
+assert(!applyFilters(textIndex, { deaths: ['unknown'] }).length, 'text figures are not Unknown');
+assert(!applyFilters(textIndex, { deathsMin: 1 }).length, 'deathsMin>=1 excludes text figures');
+eq(facetCounts(textIndex, {}).deaths.text, 5, 'text facet count');
 
 const zeroBucket = applyFilters(index, { deaths: ['0'] });
 eq(zeroBucket.map((r) => r.slug), ['recorded-zero-demo'], 'deaths=0 is recorded zero only');

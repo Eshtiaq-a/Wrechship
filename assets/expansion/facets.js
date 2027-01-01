@@ -3,8 +3,9 @@
  *
  * Facets combine with AND. Values inside one facet combine with OR.
  * Unknown year / deaths / period / sea / region / ocean use the `unknown`
- * bucket. `deaths=range` selects recorded-range rows only. `deathsMin >= 1`
- * excludes Unknown. Recorded 0 is a known value.
+ * bucket. `deaths=range` selects true ranges only. `deaths=text` selects
+ * recorded non-range figures. `deathsMin >= 1` excludes Unknown and text.
+ * Recorded 0 is an integer. Text figures are never used numerically.
  *
  * @module assets/expansion/facets
  */
@@ -62,6 +63,7 @@ export function facetValue(row, facet) {
     const kind = deathsKind(row);
     if (kind === 'unknown') return UNKNOWN_TOKEN;
     if (kind === 'range') return 'range';
+    if (kind === 'text') return 'text';
     return 'known';
   }
   const field = FACET_FIELDS[facet];
@@ -133,7 +135,8 @@ function matchesDeaths(row, state) {
       const ok = knownBuckets.some((bucket) => {
         if (bucket === 'known') return true;
         if (bucket === 'range') return kind === 'range';
-        if (bucket === '0' || bucket === 'zero') return kind === 'zero';
+        if (bucket === 'text') return kind === 'text';
+        if (bucket === '0' || bucket === 'zero') return kind === 'integer' && row.deaths === 0;
         const n = Number(bucket);
         return Number.isInteger(n) && bounds != null && bounds.min <= n && n <= bounds.max;
       });
@@ -142,7 +145,7 @@ function matchesDeaths(row, state) {
   }
 
   if (rangeActive) {
-    if (kind === 'unknown') return false;
+    if (kind === 'unknown' || kind === 'text') return false;
     const bounds = deathsBounds(row);
     if (!bounds) return false;
     if (min != null && bounds.max < min) return false;

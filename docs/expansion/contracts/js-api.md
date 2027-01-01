@@ -20,17 +20,19 @@ Consumers import published functions. Data modules receive decoded state from `r
 
 Accepted `index.json` shapes (normalized to `{ n, rows, meta }`):
 
-1. `{ n, rows: Row[] }` (preferred)
-2. `Row[]`
-3. `{ n, index: Row[] }`
+1. `columns-v1` as emitted by data-index (`format`, `fields`, `dicts`, `columns`, `slugExceptions`). Expanded to row objects once and cached.
+2. `{ n, rows: Row[] }` for fixtures
+3. `Row[]`
+4. `{ n, index: Row[] }`
 
 `meta.json` should include `{ n, generated }`. Session cache key: `wreckship:expansion:index:` + `meta.generated`. Cache misses, quota errors, and private-mode storage fall through to the network. Failures throw `IndexLoadError` with `code` of `network` | `http` | `parse` | `invalid` | `unsupported`.
 
 Row fields: `slug, name, year|null, date|null, lat, lon, cls, deaths|null, deathsText|null, seaId, precision, periodId, regionId, oceanId`.
 
-- `deaths: null` and no parseable range in `deathsText` → Unknown
-- `deaths: 0` → recorded zero
-- `deathsText` like `4800-7000` with `deaths: null` → known range
+- `deaths: null` and empty / `Unknown` `deathsText` → Unknown
+- `deaths: 0` → recorded zero (`deathsKind` = `integer`)
+- `deathsText` like `4800-7000` or `100-200` with `deaths: null` → `range`
+- other recorded `deathsText` (`470 (est. 1600)`, `1547 (est. 1800)`, `1500 (est.)`, `500+`, `58 (53 children)`) → `text`, shown verbatim, never used numerically
 
 Production `n` is 20938 until the catalogue grows. Load validates `n === rows.length` and `meta.n` when present. Fixture indexes may use a smaller `n`.
 
@@ -51,10 +53,10 @@ facetCounts(index, state, opts?): Record<facet, Record<value, number>>
 
 ### Casualties
 
-- `knownDeaths(row)` returns a finite integer, including `0`. Unknown and ranges return `null`.
-- `deathsKind(row)` → `'unknown' | 'zero' | 'integer' | 'range'`
-- `deathsBounds(row)` → `{ min, max }` for integers and ranges, else `null`
-- `deathsLabel(row)` → `'Unknown'`, `'0'`, `'1,500'`, or `'4,800–7,000'`
+- `knownDeaths(row)` returns a finite integer, including `0`. Unknown, ranges, and text return `null`.
+- `deathsKind(row)` → `'integer' | 'range' | 'text' | 'unknown'`
+- `deathsBounds(row)` → `{ min, max }` for integers and true ranges, else `null`
+- `deathsLabel(row)` → `'Unknown'`, `'0'`, `'1,500'`, `'4,800–7,000'`, or the verbatim text figure
 
 Unknown is never labelled or counted as `0`.
 
@@ -83,11 +85,13 @@ T2 share links should use `yearFrom` / `yearTo` (published keys). `from` / `to` 
 - `deathsMin` or `deathsMax` exclude Unknown; ranges match on overlap
 - `deathsMin >= 1` excludes Unknown and recorded zero
 - `deathsMin = 0` keeps recorded zero and still excludes Unknown
-- `deaths=unknown` selects Unknown only (not zero, not ranges)
-- `deaths=range` selects recorded-range rows only
+- `deaths=unknown` selects Unknown only (not zero, not ranges, not text)
+- `deaths=range` selects true numeric ranges only
+- `deaths=text` selects recorded non-range figures only
+- `deathsMin` / `deathsMax` exclude Unknown and text
 - Does not paginate; UI slices with `page` (50 rows on T1)
 
-`facetCounts` defaults to `excludeSelf: true` (a facet’s counts ignore that facet’s own selection). Unknown buckets are keyed `unknown`. Deaths facet values are `unknown` | `range` | `known`.
+`facetCounts` defaults to `excludeSelf: true` (a facet’s counts ignore that facet’s own selection). Unknown buckets are keyed `unknown`. Deaths facet values are `unknown` | `range` | `text` | `known`.
 
 Sort keys: `name`, `-name`, `year`, `-year`, `deaths`, `-deaths`, `slug`. Unknown year/deaths sort last on ascending order.
 
@@ -106,4 +110,4 @@ Callers still assign with DOM APIs (`textContent`, `setAttribute`). Do not conca
 node tests/test_expansion_modules.mjs
 ```
 
-Fixture: `tests/fixtures/expansion/{index,meta}.json` (unknown year, unknown deaths, recorded 0, ranges, XSS name).
+Fixture: `tests/fixtures/expansion/{index,meta,deaths-text}.json` (unknown year, unknown deaths, recorded 0, ranges, text figures, XSS name).

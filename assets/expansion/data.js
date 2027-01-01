@@ -1,8 +1,9 @@
 /**
  * Expansion index loader and casualty honesty helpers.
  *
- * `deaths: null` is Unknown. `deaths: 0` is a recorded zero. Ranges live in
- * `deathsText` and are known casualties, not Unknown.
+ * Production `index.json` is `columns-v1` and is expanded to row objects once.
+ * `deaths: null` is Unknown unless `deathsText` holds a range or other recorded
+ * figure. `deaths: 0` is a recorded zero. Text figures are never used numerically.
  *
  * @module assets/expansion/data
  */
@@ -67,6 +68,28 @@ let memoryCache = null;
 /** @type {WeakMap<object, Map<string, Row>>} */
 const slugMaps = new WeakMap();
 
+/** @type {WeakMap<object, Index>} */
+const expandedColumns = new WeakMap();
+
+const ROW_FIELDS = Object.freeze([
+  'slug',
+  'name',
+  'year',
+  'date',
+  'lat',
+  'lon',
+  'cls',
+  'deaths',
+  'deathsText',
+  'seaId',
+  'precision',
+  'periodId',
+  'regionId',
+  'oceanId',
+]);
+
+const DICT_FIELDS = Object.freeze(['cls', 'precision', 'seaId', 'periodId', 'regionId', 'oceanId']);
+
 /**
  * Drop the in-memory index cache. Tests call this between cases.
  *
@@ -100,18 +123,31 @@ function isFiniteNumber(value) {
  * Classify recorded casualties without treating Unknown as zero.
  *
  * @param {Row|null|undefined} row
- * @returns {'unknown'|'zero'|'integer'|'range'}
+ * @returns {'integer'|'range'|'text'|'unknown'}
  */
 export function deathsKind(row) {
   if (!row || typeof row !== 'object') return 'unknown';
-  if (isFiniteNumber(row.deaths)) return row.deaths === 0 ? 'zero' : 'integer';
+  if (isFiniteNumber(row.deaths)) return 'integer';
   if (parseDeathsRange(row.deathsText)) return 'range';
+  if (isRecordedDeathsText(row.deathsText)) return 'text';
   return 'unknown';
 }
 
 /**
- * Single known integer, including recorded 0. Unknown and ranges return null.
- * Ranges are known casualties; use `deathsKind` / `deathsBounds` for those.
+ * @param {unknown} text
+ * @returns {boolean}
+ */
+function isRecordedDeathsText(text) {
+  if (text == null) return false;
+  const raw = String(text).trim();
+  if (!raw) return false;
+  const lower = raw.toLowerCase();
+  return lower !== 'unknown' && lower !== 'none' && lower !== 'n/a';
+}
+
+/**
+ * Single known integer, including recorded 0. Unknown, ranges, and text
+ * figures return null. Text is recorded data and is never used numerically.
  *
  * @param {Row|null|undefined} row
  * @returns {number|null}
@@ -136,7 +172,7 @@ export function deathsBounds(row) {
 }
 
 /**
- * Human label: `Unknown`, `0`, `1,500`, or `4,800–7,000`.
+ * Human label: `Unknown`, `0`, `1,500`, `4,800–7,000`, or a verbatim text figure.
  *
  * @param {Row|null|undefined} row
  * @returns {string}
@@ -148,8 +184,82 @@ export function deathsLabel(row) {
     const range = parseDeathsRange(row && row.deathsText);
     return range ? formatRange(range.min, range.max) : UNKNOWN_LABEL;
   }
+  if (kind === 'text') return String(row.deathsText).trim();
   const n = knownDeaths(row);
   return n == null ? UNKNOWN_LABEL : formatNumber(n);
+}
+
+/**
+ * Match the data-index slug rule: NFKD, strip combining marks, lowercase,
+ * non-alnum to hyphen.
+ *
+ * @param {unknown} text
+ * @returns {string}
+ */
+export function slugifyName(text) {
+  const folded = String(text || '')
+    .normalize('NFKD')
+    .replace(/\p{M}/gu, '');
+  const slug = folded
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+  return slug || 'unknown';
+}
+
+/**
+ * Expand a columns-v1 document to contract row objects.
+ *
+ * @param {Record<string, unknown>} doc
+ * @returns {Row[]}
+ */
+function expandColumnsV1(doc) {
+  const n = isFiniteNumber(doc.n) ? doc.n : NaN;
+  const columns = doc.columns;
+  const dicts = doc.dicts;
+  if (!Number.isInteger(n) || n < 1) {
+    throw new IndexLoadError('columns-v1 index is missing n', 'invalid');
+  }
+  if (!columns || typeof columns !== 'object' || !dicts || typeof dicts !== 'object') {
+    throw new IndexLoadError('columns-v1 index is missing columns or dicts', 'invalid');
+  }
+  const col = /** @type {Record<string, unknown[]>} */ (columns);
+  const tables = /** @type {Record<string, unknown[]>} */ (dicts);
+  const exceptions =
+    doc.slugExceptions && typeof doc.slugExceptions === 'object'
+      ? /** @type {Record<string, string>} */ (doc.slugExceptions)
+      : {};
+
+  /** @type {Row[]} */
+  const rows = [];
+  for (let i = 0; i < n; i += 1) {
+    const nameCol = col.name;
+    if (!Array.isArray(nameCol) || nameCol.length !== n) {
+      throw new IndexLoadError('columns-v1 name column length does not match n', 'invalid');
+    }
+    const name = nameCol[i];
+    const slug = exceptions[String(i)] || slugifyName(name);
+    /** @type {Record<string, unknown>} */
+    const row = { slug, name };
+    for (const field of ROW_FIELDS) {
+      if (field === 'slug' || field === 'name') continue;
+      const series = col[field];
+      if (!Array.isArray(series) || series.length !== n) {
+        throw new IndexLoadError('columns-v1 column ' + field + ' length does not match n', 'invalid');
+      }
+      let value = series[i];
+      if (DICT_FIELDS.includes(field) && value != null) {
+        const table = tables[field];
+        if (!Array.isArray(table) || table[/** @type {number} */ (value)] == null) {
+          throw new IndexLoadError('columns-v1 dict miss for ' + field, 'invalid');
+        }
+        value = table[/** @type {number} */ (value)];
+      }
+      row[field] = value;
+    }
+    rows.push(/** @type {Row} */ (row));
+  }
+  return rows;
 }
 
 /**
@@ -168,12 +278,29 @@ export function normalizeIndex(raw, meta) {
     n = raw.length;
   } else if (raw && typeof raw === 'object') {
     const obj = /** @type {Record<string, unknown>} */ (raw);
-    if (Array.isArray(obj.rows)) rows = /** @type {Row[]} */ (obj.rows);
-    else if (Array.isArray(obj.index)) rows = /** @type {Row[]} */ (obj.index);
-    else {
+    if (obj.format === 'columns-v1') {
+      const cached = expandedColumns.get(obj);
+      if (cached) {
+        if (meta && isFiniteNumber(meta.n) && meta.n !== cached.n) {
+          throw new IndexLoadError('meta.n does not match index n', 'invalid');
+        }
+        return {
+          n: cached.n,
+          rows: cached.rows,
+          meta: meta && typeof meta === 'object' ? meta : cached.meta,
+        };
+      }
+      rows = expandColumnsV1(obj);
+      n = isFiniteNumber(obj.n) ? obj.n : rows.length;
+    } else if (Array.isArray(obj.rows)) {
+      rows = /** @type {Row[]} */ (obj.rows);
+      n = isFiniteNumber(obj.n) ? obj.n : rows.length;
+    } else if (Array.isArray(obj.index)) {
+      rows = /** @type {Row[]} */ (obj.index);
+      n = isFiniteNumber(obj.n) ? obj.n : rows.length;
+    } else {
       throw new IndexLoadError('index.json is missing a rows array', 'invalid');
     }
-    n = isFiniteNumber(obj.n) ? obj.n : rows.length;
   } else {
     throw new IndexLoadError('index.json is not an object or array', 'invalid');
   }
@@ -185,11 +312,15 @@ export function normalizeIndex(raw, meta) {
     throw new IndexLoadError('meta.n does not match index n', 'invalid');
   }
 
-  return {
+  const index = {
     n,
     rows,
     meta: meta && typeof meta === 'object' ? meta : {},
   };
+  if (raw && typeof raw === 'object' && !Array.isArray(raw) && /** @type {Record<string, unknown>} */ (raw).format === 'columns-v1') {
+    expandedColumns.set(/** @type {object} */ (raw), index);
+  }
+  return index;
 }
 
 /**
