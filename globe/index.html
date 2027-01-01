@@ -2327,7 +2327,7 @@ type: funnel (Funnel Display / Funnel Sans + DM Mono)
 
         refreshUI();
         if (typeof animateRotation === 'function' && typeof globeGroup !== 'undefined' && globeGroup) {
-          animateRotation(0.3, 0, 13);
+          animateRotation(0.3, 0, DEFAULT_CAMERA_Z);
         }
       }
 
@@ -2774,7 +2774,7 @@ type: funnel (Funnel Display / Funnel Sans + DM Mono)
         buildList();
         if (typeof animateRotation === 'function' && globeGroup) {
           if (resetToDefault) {
-            animateRotation(0.3, 0, 13);
+            animateRotation(0.3, 0, DEFAULT_CAMERA_Z);
           } else {
             animateRotation(globeGroup.rotation.x, globeGroup.rotation.y, preFlyZoom);
           }
@@ -2875,12 +2875,14 @@ type: funnel (Funnel Display / Funnel Sans + DM Mono)
       /* ============================================================================
          THREE.JS GLOBE — Exact Original Scene, Earth, Moon, Ship SVG Icons & Controls
          ============================================================================ */
+      const DEFAULT_CAMERA_Z = IS_MOBILE_GLOBE ? 20 : 13;
+      const MAX_CAMERA_Z = IS_MOBILE_GLOBE ? 28 : 25;
       let scene, camera, renderer, globeGroup, markerObjects = [];
       let dragging = false, lastX = 0, lastY = 0, downX = 0, downY = 0, velX = 0, velY = 0;
       let draggingMoon = false, lastMoonX = 0, lastMoonY = 0;
       let preFlyRotationX = 0.3;
       let preFlyRotationY = 0;
-      let preFlyZoom = 13;
+      let preFlyZoom = DEFAULT_CAMERA_Z;
       let preFlyAutoRotate = true;
       let autoRotate = !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
       let userManuallyStoppedRotation = false;
@@ -2975,8 +2977,8 @@ type: funnel (Funnel Display / Funnel Sans + DM Mono)
           if (fromLanding) sessionStorage.removeItem('wreckship_globe_enter');
         } catch (_) {}
         const shouldCinematicZoom = !reducedMotion && (fromLanding || !window.location.search);
-        // On mobile, start further back so the full globe is fully visible on first load
-      camera.position.z = shouldCinematicZoom ? (IS_MOBILE_GLOBE ? 20 : 25.5) : 13;
+        const introStartZ = IS_MOBILE_GLOBE ? 28 : 25.5;
+        camera.position.z = shouldCinematicZoom ? introStartZ : DEFAULT_CAMERA_Z;
 
         if (shouldCinematicZoom) {
           // Seamless dark-space dissolve veil matching landing page #060b16
@@ -2994,8 +2996,8 @@ type: funnel (Funnel Display / Funnel Sans + DM Mono)
           });
           const startTime = performance.now();
           const duration = 1250;
-          const startZ = 25.5;
-          const endZ = 13;
+          const startZ = introStartZ;
+          const endZ = DEFAULT_CAMERA_Z;
           const stepEntrance = (now) => {
             const t = Math.min(1, (now - startTime) / duration);
             // Smooth ease-out-quintic descent from space into Earth orbit
@@ -3017,8 +3019,7 @@ type: funnel (Funnel Display / Funnel Sans + DM Mono)
           requestAnimationFrame(stepEntrance);
         }
 
-        renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: IS_MOBILE_GLOBE ? false : true, alpha: true, powerPreference: 'high-performance' });
-      renderer.domElement.style.touchAction = 'pinch-zoom';
+        renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: !IS_MOBILE_GLOBE, alpha: true, powerPreference: 'high-performance' });
         renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, IS_MOBILE_GLOBE ? 1.5 : 2));
         renderer.setSize(stage.w, stage.h);
 
@@ -3040,8 +3041,7 @@ type: funnel (Funnel Display / Funnel Sans + DM Mono)
         const starTex = makeStarTexture();
 
         (function buildStarfield() {
-          // Mobile: fewer stars for performance; Desktop keeps full 2800
-      // Actually set count based on IS_MOBILE_GLOBE below; using 500 on mobile for speed
+          const count = IS_MOBILE_GLOBE ? 500 : 2800;
           const pos = new Float32Array(count * 3);
           for (let i = 0; i < count; i++) {
             const r = 55 + Math.random() * 140;
@@ -3201,12 +3201,12 @@ type: funnel (Funnel Display / Funnel Sans + DM Mono)
         canvas.addEventListener('pointerup', onUp);
         canvas.addEventListener('pointercancel', onUp);
         canvas.addEventListener('wheel', onWheel, { passive: false });
-        canvas.addEventListener('dblclick', () => { camera.position.z = 13; globeGroup.rotation.x = 0.3; globeGroup.rotation.y = 0; updateMarkerSizes(); });
+        canvas.addEventListener('dblclick', () => { camera.position.z = DEFAULT_CAMERA_Z; globeGroup.rotation.x = 0.3; globeGroup.rotation.y = 0; updateMarkerSizes(); });
         window.addEventListener('resize', onResize);
 
         document.getElementById('zoomInBtn').onclick = () => { camera.position.z = Math.max(camera.position.z - 1, 6.5); updateMarkerSizes(); };
-        document.getElementById('zoomOutBtn').onclick = () => { camera.position.z = Math.min(camera.position.z + 1, 25); updateMarkerSizes(); };
-        document.getElementById('resetBtn').onclick = () => { camera.position.z = 13; globeGroup.rotation.x = 0.3; globeGroup.rotation.y = 0; updateMarkerSizes(); };
+        document.getElementById('zoomOutBtn').onclick = () => { camera.position.z = Math.min(camera.position.z + 1, MAX_CAMERA_Z); updateMarkerSizes(); };
+        document.getElementById('resetBtn').onclick = () => { camera.position.z = DEFAULT_CAMERA_Z; globeGroup.rotation.x = 0.3; globeGroup.rotation.y = 0; updateMarkerSizes(); };
         const autoRotateBtn = document.getElementById('autoRotateBtn');
         if (autoRotateBtn) {
           autoRotateBtn.classList.toggle('on', autoRotate);
@@ -3321,7 +3321,7 @@ type: funnel (Funnel Display / Funnel Sans + DM Mono)
 
       const activePointers = new Map();
       let pinchStartDist = 0;
-      let pinchStartZoom = 13;
+      let pinchStartZoom = DEFAULT_CAMERA_Z;
 
       function getPinchDistance() {
         const pts = Array.from(activePointers.values());
@@ -3380,7 +3380,7 @@ type: funnel (Funnel Display / Funnel Sans + DM Mono)
           const curDist = getPinchDistance();
           if (pinchStartDist > 10 && curDist > 10) {
             const scale = pinchStartDist / curDist;
-            camera.position.z = Math.max(6.5, Math.min(25, pinchStartZoom * scale));
+            camera.position.z = Math.max(6.5, Math.min(MAX_CAMERA_Z, pinchStartZoom * scale));
             updateMarkerSizes();
           }
           return;
@@ -3491,7 +3491,7 @@ type: funnel (Funnel Display / Funnel Sans + DM Mono)
       function onWheel(e) {
         e.preventDefault();
         camera.position.z += e.deltaY * 0.01;
-        camera.position.z = Math.max(6.5, Math.min(25, camera.position.z));
+        camera.position.z = Math.max(6.5, Math.min(MAX_CAMERA_Z, camera.position.z));
         updateMarkerSizes();
       }
 
@@ -3499,7 +3499,7 @@ type: funnel (Funnel Display / Funnel Sans + DM Mono)
         if (!markerObjects.length || !camera) return;
         const z = camera.position.z;
         const near = 6.5;
-        const far = 25;
+        const far = MAX_CAMERA_Z;
         const zoomT = Math.max(0, Math.min(1, (far - z) / (far - near)));
         const zoomSize = 0.18 + 0.42 * zoomT;
 
