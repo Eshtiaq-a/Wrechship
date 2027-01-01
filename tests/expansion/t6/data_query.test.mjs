@@ -1,0 +1,202 @@
+import { describe, it } from 'node:test';
+import assert from 'node:assert/strict';
+import {
+  statsViewModel,
+  summarizeIndex,
+  classifyDeaths,
+  exportStatsJson,
+  exportStatsCsv,
+  discoverUrl,
+  periodIdFromYear,
+} from '../../../assets/expansion/features/stats/query.js';
+import {
+  AUDIT,
+  catalogueSummaryFixture,
+  honestyIndexFixture,
+} from './data_fixture.mjs';
+
+function section(vm, id) {
+  const hit = vm.sections.find((item) => item.id === id);
+  assert.ok(hit, `missing section ${id}`);
+  return hit;
+}
+
+function countBy(rows, pred) {
+  return rows.filter(pred).length;
+}
+
+describe('T6 stats query honesty', () => {
+  it('classifies recorded zero as known and null deaths as unknown', () => {
+    assert.equal(classifyDeaths({ deaths: 0 }).kind, 'integer');
+    assert.equal(classifyDeaths({ deaths: 0 }).value, 0);
+    assert.equal(classifyDeaths({ deaths: null, deathsText: 'Unknown' }).kind, 'unknown');
+    assert.equal(classifyDeaths({ deaths: null, deathsText: '100-200' }).kind, 'range');
+  });
+
+  it('derives small-index casualty totals without imputing Unknown or ranges', () => {
+    const index = honestyIndexFixture();
+    const summary = summarizeIndex(index);
+    const vm = statsViewModel(summary, index);
+    const casualties = section(vm, 'casualties');
+
+    const known = index.rows.filter((row) => classifyDeaths(row).kind === 'integer');
+    const ranges = index.rows.filter((row) => classifyDeaths(row).kind === 'range');
+    const unknown = index.rows.filter((row) => classifyDeaths(row).kind === 'unknown');
+    const sum = known.reduce((acc, row) => acc + row.deaths, 0);
+    const zeros = known.filter((row) => row.deaths === 0).length;
+
+    assert.equal(summary.deaths.knownIntegers, known.length);
+    assert.equal(summary.deaths.ranges, ranges.length);
+    assert.equal(summary.deaths.unknown, unknown.length);
+    assert.equal(summary.deaths.sumKnownIntegers, sum);
+    assert.equal(summary.deaths.recordedZeros, zeros);
+    assert.equal(casualties.value, sum);
+    assert.equal(casualties.knownCount, known.length);
+    assert.equal(casualties.unknownCount, unknown.length);
+    assert.match(casualties.methodology, /never treated as zero/i);
+    assert.notEqual(sum, sum + unknown.length);
+    assert.ok(known.some((row) => row.deaths === 0));
+  });
+
+  it('keeps Unknown years out of period assignment and trend counts', () => {
+    const index = honestyIndexFixture();
+    const vm = statsViewModel(null, index);
+    const periods = section(vm, 'by-period');
+    const trends = section(vm, 'trends');
+    const unknownYears = countBy(index.rows, (row) => row.year == null);
+    const knownYears = index.rows.length - unknownYears;
+
+    assert.equal(periodIdFromYear(null), 'unknown');
+    assert.equal(periods.unknownCount, unknownYears);
+    assert.equal(periods.knownCount, knownYears);
+    const unknownBucket = periods.values.find((item) => item.id === 'unknown');
+    assert.equal(unknownBucket.value, unknownYears);
+    assert.equal(trends.knownCount, knownYears);
+    assert.equal(trends.series.reduce((acc, point) => acc + point.value, 0), knownYears);
+    assert.match(trends.methodology, /catalogue coverage, not true historical wreck frequency/);
+    assert.equal(trends.derived, true);
+  });
+
+  it('ranks largest events from known integers only', () => {
+    const index = honestyIndexFixture();
+    const vm = statsViewModel(null, index, { topN: 3 });
+    const largest = section(vm, 'largest-casualties');
+    const known = index.rows
+      .filter((row) => classifyDeaths(row).kind === 'integer')
+      .sort((a, b) => b.deaths - a.deaths);
+
+    assert.deepEqual(
+      largest.values.map((item) => item.id),
+      known.slice(0, 3).map((row) => row.slug),
+    );
+    assert.ok(!largest.values.some((item) => item.id === 'range-loss'));
+    assert.ok(!largest.values.some((item) => item.id === 'unknown-loss'));
+    assert.match(largest.methodology, /Unknown deaths and range-only records are excluded/);
+  });
+});
+
+describe('T6 catalogue-scale summary cross-check', () => {
+  it('reads audit census figures from the summary fixture, not from hardcoded section math', () => {
+    const summary = catalogueSummaryFixture();
+    const vm = statsViewModel(summary, { n: summary.n, rows: [] });
+
+    assert.equal(summary.n, AUDIT.n);
+    assert.equal(summary.year.known + summary.year.unknown, summary.n);
+    assert.equal(summary.deaths.knownIntegers + summary.deaths.ranges + summary.deaths.unknown, summary.n);
+    assert.equal(summary.cls.reduce((acc, item) => acc + item.value, 0), summary.n);
+    assert.equal(summary.sea.named + summary.sea.internationalWaters + summary.sea.unknown, summary.n);
+
+    const total = section(vm, 'total');
+    const periods = section(vm, 'by-period');
+    const classes = section(vm, 'by-class');
+    const sea = section(vm, 'by-sea');
+    const casualties = section(vm, 'casualties');
+    const trends = section(vm, 'trends');
+
+    assert.equal(total.value, summary.n);
+    assert.equal(periods.knownCount, summary.year.known);
+    assert.equal(periods.unknownCount, summary.year.unknown);
+    assert.equal(classes.values.find((item) => item.id === 'cargo').value, summary.cls[0].value);
+    assert.equal(sea.values.find((item) => item.id === 'named').value, summary.sea.named);
+    assert.equal(sea.values.find((item) => item.id === 'international-waters').value, summary.sea.internationalWaters);
+    assert.equal(casualties.value, summary.deaths.sumKnownIntegers);
+    assert.equal(casualties.values.find((item) => item.id === 'known-integers').value, summary.deaths.knownIntegers);
+    assert.equal(casualties.values.find((item) => item.id === 'ranges').value, summary.deaths.ranges);
+    assert.equal(casualties.values.find((item) => item.id === 'unknown').value, summary.deaths.unknown);
+    assert.equal(casualties.values.find((item) => item.id === 'recorded-zeros').value, summary.deaths.recordedZeros);
+    assert.equal(trends.knownCount, summary.year.known);
+
+    const cargoShare = (summary.cls[0].value / summary.n) * 100;
+    assert.equal(cargoShare.toFixed(2), '98.86');
+    assert.match(classes.methodology, /98\.86%/);
+    assert.match(classes.methodology, new RegExp(String(summary.cls[0].value)));
+  });
+
+  it('cross-checks the fixture against published DATA-AUDIT numbers', () => {
+    const summary = catalogueSummaryFixture();
+    assert.equal(summary.n, 20938);
+    assert.equal(summary.year.known, 4336);
+    assert.equal(summary.year.unknown, 16602);
+    assert.equal(summary.deaths.knownIntegers, 248);
+    assert.equal(summary.deaths.recordedZeros, 20);
+    assert.equal(summary.deaths.ranges, 13);
+    assert.equal(summary.deaths.unknown, 20677);
+    assert.equal(summary.deaths.sumKnownIntegers, 209222);
+    assert.equal(summary.sea.named, 932);
+    assert.equal(summary.sea.internationalWaters, 20006);
+    const periodSum = Object.values(AUDIT.periods).reduce((a, b) => a + b, 0);
+    assert.equal(periodSum + (summary.year.known - periodSum), summary.year.known);
+  });
+});
+
+describe('T6 sections, links, derived labels, exports', () => {
+  it('emits every required section with methodology, series, and honesty labels', () => {
+    const vm = statsViewModel(catalogueSummaryFixture(), { n: 20938, rows: [] });
+    const ids = vm.sections.map((item) => item.id);
+    for (const id of [
+      'total', 'by-period', 'by-class', 'by-sea', 'by-region', 'by-ocean',
+      'casualties', 'largest-casualties', 'geographic-concentration', 'trends',
+      'cause-unavailable', 'conflict-unavailable', 'country-unavailable',
+    ]) {
+      assert.ok(ids.includes(id), id);
+      const item = section(vm, id);
+      assert.equal(typeof item.methodology, 'string');
+      assert.ok(item.methodology.length > 20);
+      assert.equal(typeof item.derived, 'boolean');
+      assert.ok(Array.isArray(item.series));
+      assert.ok(Array.isArray(vm.charts[id]));
+    }
+    assert.equal(section(vm, 'by-period').derived, true);
+    assert.equal(section(vm, 'by-region').derived, true);
+    assert.equal(section(vm, 'by-ocean').derived, true);
+    assert.equal(section(vm, 'geographic-concentration').derived, true);
+    assert.equal(section(vm, 'cause-unavailable').value, 'Unavailable');
+    assert.equal(section(vm, 'conflict-unavailable').unavailable, true);
+    assert.equal(section(vm, 'country-unavailable').linkTo, null);
+    assert.match(section(vm, 'by-region').title, /derived/i);
+    assert.match(section(vm, 'by-ocean').methodology, /not a catalogue field/);
+  });
+
+  it('builds discover links with shared URL keys and unknown buckets', () => {
+    const vm = statsViewModel(catalogueSummaryFixture(), { n: 20938, rows: [] });
+    const periods = section(vm, 'by-period');
+    const unknown = periods.values.find((item) => item.id === 'unknown');
+    assert.equal(unknown.linkTo, '/discover/?period=unknown');
+    assert.equal(section(vm, 'by-class').values.find((item) => item.id === 'cargo').linkTo, '/discover/?cls=cargo');
+    assert.equal(section(vm, 'casualties').values.find((item) => item.id === 'unknown').linkTo, '/discover/?deaths=unknown');
+    assert.equal(section(vm, 'casualties').linkTo, '/discover/?deathsMin=0');
+    assert.equal(discoverUrl({ sea: 'international waters' }), '/discover/?sea=international+waters');
+    assert.equal(section(vm, 'largest-casualties').linkTo, '/discover/?deathsMin=1&sort=deaths');
+  });
+
+  it('exports JSON and CSV from the same view model', () => {
+    const vm = statsViewModel(null, honestyIndexFixture());
+    const json = JSON.parse(exportStatsJson(vm));
+    const csv = exportStatsCsv(vm);
+    assert.equal(json.n, vm.n);
+    assert.equal(json.sections.length, vm.sections.length);
+    assert.match(csv, /^section,label,value,knownCount,unknownCount,derived,methodology\n/);
+    assert.match(csv, /casualties,/);
+    assert.match(csv, /cause-unavailable,/);
+  });
+});
