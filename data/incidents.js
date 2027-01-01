@@ -39217,7 +39217,7 @@ const INCIDENTS = [
  },
  {
   name: "Southern Viking",
-  date: "1987",
+  date: "1987-06-11",
   lat: 57.333,
   lon: -153.367,
   cls: "cargo",
@@ -39225,11 +39225,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The fish tender sank after striking a rock off Sutwick Island (57°20′N 153°22′W / 57.333°N 153.367°W / 57.333; -153.367 (Sutwick Island)) in the Kodiak Archipelago. Her crew of four abandoned ship wearing survival suits and were rescued by a fish processing vessel.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1987"
+  ]
  },
  {
   name: "Miss Universe",
-  date: "1987",
+  date: "1987-06-16",
   lat: 56.8853,
   lon: -154.1217,
   cls: "cargo",
@@ -39237,11 +39239,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 85-foot (25.9 m) fishing vessel foundered during a voyage from Chignik Lagoon, Alaska, on the coast of the Alaska Peninsula to Alitak Bay (56°53′07″N 154°07′18″W / 56.8853°N 154.1217°W / 56.8853; -154.1217 (Alitak Bay)) on the southern end of Kodiak Island. A United States Coast Guard search ...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1987"
+  ]
  },
  {
   name: "Raketeer",
-  date: "1987",
+  date: "1987-07-22",
   lat: 56.833,
   lon: -154.167,
   cls: "cargo",
@@ -39249,11 +39253,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The vessel was abandoned after she ran aground in Alitak Bay (56°50′N 154°10′W / 56.833°N 154.167°W / 56.833; -154.167 (Alitak Bay)) on the south end of Kodiak Island in the Kodiak Archipelago. A United States Coast Guard helicopter rescued her crew of four.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1987"
+  ]
  },
  {
   name: "Marge",
-  date: "1987",
+  date: "1987-07-29",
   lat: 54.9708,
   lon: -132.8625,
   cls: "cargo",
@@ -39261,11 +39267,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 36-foot (11.0 m) fishing vessel sank at Grand Island (54°58′15″N 132°51′45″W / 54.97083°N 132.86250°W / 54.97083; -132.86250 (Grand Island)) in Southeast Alaska, southeast of Ketchikan, Alaska.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1987"
+  ]
  },
  {
   name: "Unidentified tank barge",
-  date: "1987",
+  date: "1987-08-17",
   lat: 39.625,
   lon: -74.0235,
   cls: "cargo",
@@ -39273,11 +39281,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The retired 250-foot (76.2 m) tank barge was scuttled as an artificial reef in the North Atlantic Ocean 6.5 nautical miles (12.0 km; 7.5 mi) off Harvey Cedars, New Jersey, in 80 feet (24 m) of water at 39°37.498′N 074°01.412′W / 39.624967°N 74.023533°W / 39.624967; -74.023533 (Molasses Barge). He...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1987"
+  ]
  },
  {
   name: "Coney Island",
-  date: "1987",
+  date: "1987-09-10",
   lat: 40.1048,
   lon: -73.6894,
   cls: "cargo",
@@ -39285,11 +39295,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The retired 250-foot (76.2 m) sludge tanker was scuttled as an artificial reef in 125 feet (38 m) of water in the North Atlantic Ocean off New Jersey at 40°06.285′N 073°41.365′W / 40.104750°N 73.689417°W / 40.104750; -73.689417 (Coney Island).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1987"
+  ]
  },
  {
   name: "Swenson II",
-  date: "1987",
+  date: "1987-09-16",
   lat: 40.1217,
   lon: -73.9481,
   cls: "cargo",
@@ -39297,11 +39309,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The retired 130-foot (39.6 m) barge was scuttled as an artificial reef in the North Atlantic Ocean 3.6 nautical miles (6.7 km; 4.1 mi) off Sea Girt, New Jersey, at 40°07.305′N 073°56.885′W / 40.121750°N 73.948083°W / 40.121750; -73.948083 (Swenson II).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1987"
+  ]
  },
  {
   name: "Aqua II",
-  date: "1987",
+  date: "1987-11-07",
   lat: 39.6246,
   lon: -74.0203,
   cls: "cargo",
@@ -39309,11 +39323,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The retired 110-foot (33.5 m) water barge was scuttled as an artificial reef in the North Atlantic Ocean 6.5 nautical miles (12.0 km; 7.5 mi) off Harvey Cedars, New Jersey, in 80 feet (24 m) of water at 39°37.474′N 074°01.217′W / 39.624567°N 74.020283°W / 39.624567; -74.020283 (Aqua II).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1987"
+  ]
  },
  {
   name: "Peggy Diana",
-  date: "1987",
+  date: "1987-11-14",
   lat: 38.8472,
   lon: -74.7085,
   cls: "cargo",
@@ -39321,11 +39337,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The retired 56-foot (17.1 m) LCM-6-class landing craft mechanized was scuttled as an artificial reef in the North Atlantic Ocean off Cape May, New Jersey, at 38°50.830′N 074°42.510′W / 38.847167°N 74.708500°W / 38.847167; -74.708500 (Peggy Diana).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1987"
+  ]
  },
  {
   name: "Vitautas Putna",
-  date: "1987",
+  date: "1987-12-08",
   lat: 45.067,
   lon: -8.15,
   cls: "cargo",
@@ -39333,11 +39351,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The factory ship caught fire at 45°04′N 8°09′W / 45.067°N 8.150°W / 45.067; -8.150 and abandoned by her crew with the loss of two lives.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1987"
+  ]
  },
  {
   name: "Sierra Madre",
-  date: "1988",
+  date: "1988-01-08",
   lat: 56.0028,
   lon: -134.1333,
   cls: "cargo",
@@ -39345,11 +39365,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 58-foot (17.7 m) fishing vessel sank off Cape Decision (56°00′10″N 134°08′00″W / 56.00278°N 134.13333°W / 56.00278; -134.13333 (Cape Decision)) on Kuiu Island in the Alexander Archipelago in Southeast Alaska. The fishing vessel Rachael Pauline ( United States) rescued all three people on board.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1988"
+  ]
  },
  {
   name: "Cape Karluk",
-  date: "1988",
+  date: "1988-01-12",
   lat: 56.75,
   lon: -153.883,
   cls: "cargo",
@@ -39357,7 +39379,9 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 32-foot (9.8 m) fishing vessel was destroyed by a storm in Geese Island Channel (56°45′N 153°53′W / 56.750°N 153.883°W / 56.750; -153.883 (Geese Island Channel)) at the southern end of Alaska′s Kodiak Island with the loss of all three men on board.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1988"
+  ]
  },
  {
   name: "Car Float No. 52",
@@ -39373,7 +39397,7 @@ const INCIDENTS = [
  },
  {
   name: "Alaska Star",
-  date: "1988",
+  date: "1988-02-28",
   lat: 52.9583,
   lon: -168.9,
   cls: "cargo",
@@ -39381,11 +39405,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 153-foot (46.6 m) processing vessel was wrecked during a blizzard on a rock in Nikolski Bay (52°57′30″N 168°54′00″W / 52.95833°N 168.90000°W / 52.95833; -168.90000 (Nikolski Bay)) 100 yards (91 m) off the coast of Umnak Island in the Aleutian Islands. The fishing vessel Neahkahnie ( United St...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1988"
+  ]
  },
  {
   name: "George W",
-  date: "1988",
+  date: "1988-03-17",
   lat: 57.8,
   lon: -154.067,
   cls: "cargo",
@@ -39393,11 +39419,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 58-foot (17.7 m) fishing trawler was sighted for the last time in Uyak Bay (57°48′N 154°04′W / 57.800°N 154.067°W / 57.800; -154.067 (Uyak Bay)) on the coast of Kodiak Island in Alaska′s Kodiak Archipelago. She subsequently disappeared with the loss of all three men on board. The fishing vess...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1988"
+  ]
  },
  {
   name: "Sandra J",
-  date: "1988",
+  date: "1988-05-24",
   lat: 59.917,
   lon: -148.633,
   cls: "cargo",
@@ -39405,11 +39433,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The halibut-fishing vessel sank near Cape Junken (59°55′N 148°38′W / 59.917°N 148.633°W / 59.917; -148.633 (Cape Junken)) off south-central Alaska. Another fishing vessel rescued her crew.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1988"
+  ]
  },
  {
   name: "Rhino",
-  date: "1988",
+  date: "1988-05-27",
   lat: 39.5615,
   lon: -74.1021,
   cls: "cargo",
@@ -39417,11 +39447,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The retired 50-foot (15.2 m) crew boat was scuttled as an artificial reef in the North Atlantic Ocean 5.1 nautical miles (9.4 km; 5.9 mi) off Spray Beach, New Jersey, in 65 feet (20 m) of water at 39°33.693′N 074°06.123′W / 39.561550°N 74.102050°W / 39.561550; -74.102050 (Rhino).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1988"
+  ]
  },
  {
   name: "Morania 180",
-  date: "1988",
+  date: "1988-06-06",
   lat: 40.105,
   lon: -73.9571,
   cls: "cargo",
@@ -39429,11 +39461,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The retired 230-foot (70.1 m) barge was scuttled as an artificial reef in the North Atlantic Ocean 3.6 nautical miles (6.7 km; 4.1 mi) off Sea Girt, New Jersey, in 75 feet (23 m) of water at 40°06.301′N 073°57.424′W / 40.105017°N 73.957067°W / 40.105017; -73.957067 (Morania 180).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1988"
+  ]
  },
  {
   name: "Trish",
-  date: "1988",
+  date: "1988-06-23",
   lat: 55.6694,
   lon: -132.3861,
   cls: "cargo",
@@ -39441,11 +39475,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "After taking a large wave over her stern, the 40-foot (12.2 m) troller-gillnetter-longliner capsized off Tolstoi Point (55°40′10″N 132°23′10″W / 55.66944°N 132.38611°W / 55.66944; -132.38611 (Tolstoi Point)) in Clarence Strait in the Alexander Archipelago in Southeast Alaska. All three crew membe...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1988"
+  ]
  },
  {
   name: "Singa Sea",
-  date: "1988",
+  date: "1988-07-04",
   lat: -35,
   lon: 106,
   cls: "cargo",
@@ -39453,11 +39489,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The bulk carrier broke in two and sank in the Indian Ocean, position approximately 35°00′S 106°00′E / 35.000°S 106.000°E / -35.000; 106.000, with the loss of 19 crew.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1988"
+  ]
  },
  {
   name: "Abbondanza",
-  date: "1988",
+  date: "1988-10-01",
   lat: 57.617,
   lon: -152.167,
   cls: "cargo",
@@ -39465,11 +39503,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 90-foot (27.4 m) fishing trawler sank without loss of life off Cape Chiniak (57°37′N 152°10′W / 57.617°N 152.167°W / 57.617; -152.167 (Cape Chiniak)) on the coast of Alaska′s Kodiak Island.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1988"
+  ]
  },
  {
   name: "Sarah Marie",
-  date: "1988",
+  date: "1988-10-03",
   lat: 56.333,
   lon: -134.833,
   cls: "cargo",
@@ -39477,11 +39517,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 42-foot (12.8 m) longline fishing vessel was wrecked on rocks in Big Branch Bay (56°20′N 134°50′W / 56.333°N 134.833°W / 56.333; -134.833 (Big Branch Bay)) on the southwest shore of Baranof Island in the Alexander Archipelago in Southeast Alaska. Only one crewman managed to put on a survival ...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1988"
+  ]
  },
  {
   name: "Skylo",
-  date: "1988",
+  date: "1988-10-04",
   lat: 57.9167,
   lon: -136.5583,
   cls: "cargo",
@@ -39489,11 +39531,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 42-foot (12.8 m) longline fishing vessel sank 2 nautical miles (3.7 km; 2.3 mi) south of Cape Cross (57°55′00″N 136°33′30″W / 57.91667°N 136.55833°W / 57.91667; -136.55833 (Cape Cross)) off Southeast Alaska after a set of 42-foot (13 m) waves struck her stern and swamped her. All three member...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1988"
+  ]
  },
  {
   name: "Fatuk",
-  date: "1988",
+  date: "1988-10-27",
   lat: 39.6268,
   lon: -74.0173,
   cls: "cargo",
@@ -39501,11 +39545,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "After the United States Customs Service confiscated her for attempting to smuggle 2,000 pounds (907 kg) of marijuana into the United States, the 90-foot (27.4 m) longline fishing vessel was scuttled as an artificial reef in the North Atlantic Ocean 6.5 nautical miles (12.0 km; 7.5 mi) off Harvey ...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1988"
+  ]
  },
  {
   name: "Alaska Constructor",
-  date: "1988",
+  date: "1988-11-02",
   lat: 60.917,
   lon: -151.583,
   cls: "cargo",
@@ -39513,11 +39559,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 113-foot (34.4 m) supply barge was destroyed by fire off Trading Bay (60°55′N 151°35′W / 60.917°N 151.583°W / 60.917; -151.583 (Trading Bay)) in upper Cook Inlet on the south-central coast of Alaska after a tank truck containing 3,000 US gallons (11,000 L; 2,500 imp gal) of gasoline on her de...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1988"
+  ]
  },
  {
   name: "Valerie G",
-  date: "1988",
+  date: "1988-11-27",
   lat: 55.1569,
   lon: -131.7958,
   cls: "cargo",
@@ -39525,11 +39573,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The fishing vessel ran aground on the southwest side of Gravina Island at the head of Nehenta Bay (55°09′25″N 131°47′45″W / 55.15694°N 131.79583°W / 55.15694; -131.79583 (Nehenta Bay)) in the Alexander Archipelago in Southeast Alaska during a storm in the Clarence Strait with 60-knot (110 km/h) w...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1988"
+  ]
  },
  {
   name: "Miss In Soo",
-  date: "1988",
+  date: "1988-11-30",
   lat: 57.425,
   lon: -152.3333,
   cls: "cargo",
@@ -39537,11 +39587,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 85-foot (25.9 m) fishing vessel disappeared after her crew of four abandoned her in the Gulf of Alaska approximately 3 nautical miles (5.6 km; 3.5 mi) south-southwest of Narrow Cape (57°25′30″N 152°20′00″W / 57.42500°N 152.33333°W / 57.42500; -152.33333 (Narrow Cape)) on the coast of Kodiak I...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1988"
+  ]
  },
  {
   name: "Opty",
-  date: "1988",
+  date: "1988-12-03",
   lat: 52.7292,
   lon: 174.075,
   cls: "cargo",
@@ -39549,11 +39601,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 139-foot (42.4 m) fishing vessel was wrecked without loss of life in bad weather on the northwest point of Alcan Harbor (52°43′45″N 174°04′30″E / 52.72917°N 174.07500°E / 52.72917; 174.07500 (Alcan Harbor)) on the northwest coast of Shemya Island in the western Aleutian Islands.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1988"
+  ]
  },
  {
   name: "Aoyagi Maru",
-  date: "1988",
+  date: "1988-12-10",
   lat: 54.2292,
   lon: -165.6083,
   cls: "cargo",
@@ -39561,11 +39615,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 288-foot (87.8 m) refrigerated cargo ship lost power and ran aground without loss of life on a reef in Lost Harbor (54°13′45″N 165°36′30″W / 54.22917°N 165.60833°W / 54.22917; -165.60833 (Lost Harbor)) on the west coast of Akun Island in the Aleutian Islands. Her wreck was burned in January 1...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1988"
+  ]
  },
  {
   name: "Boleslaw Krzywousty",
-  date: "1990",
+  date: "1990-01-04",
   lat: 16.383,
   lon: 39.2,
   cls: "cargo",
@@ -39573,11 +39629,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "Eritrean War of Independence: The cargo ship was hit by rockets fired by Eritrean rebels and either sank or was beached (16°23′N 39°12′E / 16.383°N 39.200°E / 16.383; 39.200). Later declared a constructive total loss, lending credence to the possibility that she was beached.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1990"
+  ]
  },
  {
   name: "Cobra",
-  date: "1990",
+  date: "1990-02-22",
   lat: 58.1917,
   lon: -135.0833,
   cls: "cargo",
@@ -39585,11 +39643,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 58-foot (17.7 m) fishing vessel flooded and was abandoned in Swanson Harbor (58°11′30″N 135°05′00″W / 58.19167°N 135.08333°W / 58.19167; -135.08333 (Swanson Harbor)) in Southeast Alaska. The fishing vessel Jenny ( United States) rescued her crew of four.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1990"
+  ]
  },
  {
   name: "K T",
-  date: "1990",
+  date: "1990-03-09",
   lat: 54.7917,
   lon: -131.9542,
   cls: "cargo",
@@ -39597,11 +39657,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 65-foot (19.8 m) fishing vessel became disabled and sank at McLean Point (54°47′30″N 131°57′15″W / 54.79167°N 131.95417°W / 54.79167; -131.95417 (McLean Point)) in Southeast Alaska. The tug Simpson ( United States) rescued her entire crew of three.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1990"
+  ]
  },
  {
   name: "Deborah D",
-  date: "1990",
+  date: "1990-04-26",
   lat: 59.533,
   lon: -153.667,
   cls: "cargo",
@@ -39609,11 +39671,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 99-foot (30.2 m) fish tender ran aground and sank while at anchor in Ursus Cove (59°32′N 153°40′W / 59.533°N 153.667°W / 59.533; -153.667 (Ursus Cove)) on the south-central coast of Alaska.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1990"
+  ]
  },
  {
   name: "Troy",
-  date: "1990",
+  date: "1990-04-27",
   lat: 39.2548,
   lon: -74.2343,
   cls: "cargo",
@@ -39621,11 +39685,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The retired 90-foot (27.4 m) tug was scuttled as an artificial reef in 75 feet (23 m) of water in the North Atlantic Ocean east of Ocean City, New Jersey, at 39°15.290′N 074°14.060′W / 39.254833°N 74.234333°W / 39.254833; -74.234333 (Troy).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1990"
+  ]
  },
  {
   name: "Buzzard",
-  date: "1990",
+  date: "1990-04-29",
   lat: 60.667,
   lon: -147.417,
   cls: "cargo",
@@ -39633,11 +39699,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 25-foot (7.6 m) fishing vessel sank off Naked Island (60°40′N 147°25′W / 60.667°N 147.417°W / 60.667; -147.417 (Naked Island)) in Prince William Sound on the south-central coast of Alaska. The fishing vessel Breaker ( United States) rescued her crew of three.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1990"
+  ]
  },
  {
   name: "Little Ann",
-  date: "1990",
+  date: "1990-05-01",
   lat: 58.3333,
   lon: -150.5,
   cls: "cargo",
@@ -39645,11 +39713,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 90-foot (27.4 m) longline halibut-fishing vessel sank on Portlock Bank (58°20′00″N 150°30′00″W / 58.33333°N 150.50000°W / 58.33333; -150.50000 (Portlock Bank)) in the Gulf of Alaska 60 nautical miles (110 km; 69 mi) east of Kodiak, Alaska. The fishing vessel Sandra Su ( United States) rescued...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1990"
+  ]
  },
  {
   name: "Captain Henry",
-  date: "1990",
+  date: "1990-05-06",
   lat: 38.8533,
   lon: -74.7047,
   cls: "cargo",
@@ -39657,11 +39727,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The retired 56-foot (17.1 m) LCM-6-class landing craft mechanized was scuttled as an artificial reef in the North Atlantic Ocean off Cape May, New Jersey, at 38°51.200′N 074°42.280′W / 38.853333°N 74.704667°W / 38.853333; -74.704667 (Captain Henry).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1990"
+  ]
  },
  {
   name: "Foxfire",
-  date: "1990",
+  date: "1990-05-27",
   lat: 60.8042,
   lon: -148.3458,
   cls: "cargo",
@@ -39669,11 +39741,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 30-foot (9.1 m) fishing vessel burned and sank in Prince William Sound off Point Pigot (60°48′15″N 148°20′45″W / 60.80417°N 148.34583°W / 60.80417; -148.34583 (Point Pigot)) on the south-central coast of Alaska. The vessel Azuma Searay ( United States) rescued the only person aboard.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1990"
+  ]
  },
  {
   name: "Va-Sea-Lees",
-  date: "1990",
+  date: "1990-06-06",
   lat: 60.4,
   lon: -146.05,
   cls: "cargo",
@@ -39681,11 +39755,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 40-foot (12.2 m) fiberglass longline halibut fishing vessel was destroyed by an engine room fire and sank off the south-central coast of Alaska in Prince William Sound outside of Strawberry Channel (60°24′N 146°03′W / 60.400°N 146.050°W / 60.400; -146.050 (Strawberry Channel)).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1990"
+  ]
  },
  {
   name: "Coho",
-  date: "1990",
+  date: "1990-06-07",
   lat: 59.4,
   lon: -151.9056,
   cls: "cargo",
@@ -39693,11 +39769,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 29-foot (8.8 m) longline halibut-fishing vessel capsized and sank on the south-central coast of Alaska in Cook Inlet off Dangerous Cape (59°24′00″N 151°54′20″W / 59.40000°N 151.90556°W / 59.40000; -151.90556 (Dangerous Cape)) after she took water over her stern while heavily loaded with fish.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1990"
+  ]
  },
  {
   name: "Hana Cove",
-  date: "1990",
+  date: "1990-06-19",
   lat: 61.0542,
   lon: -146.675,
   cls: "cargo",
@@ -39705,11 +39783,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 50-foot (15.2 m) fish tender sank in Valdez Narrows (61°03′15″N 146°40′30″W / 61.05417°N 146.67500°W / 61.05417; -146.67500 (Valdez Narrows)) on the south-central coast of Alaska after she lost steering and struck a rock. Her crew of four swam to shore in survival suits and survived.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1990"
+  ]
  },
  {
   name: "Justy",
-  date: "1990",
+  date: "1990-06-20",
   lat: 57.3042,
   lon: -133.4806,
   cls: "cargo",
@@ -39717,11 +39797,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 30-foot (9.1 m) fishing vessel sank near Robert Island (57°18′15″N 133°28′50″W / 57.30417°N 133.48056°W / 57.30417; -133.48056 (Robert Island)) in Southeast Alaska. The fishing vessel Alaska Dawn ( United States) rescued her crew of two.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1990"
+  ]
  },
  {
   name: "Lady Louise",
-  date: "1990",
+  date: "1990-07-14",
   lat: 57.1625,
   lon: -134.8,
   cls: "cargo",
@@ -39729,11 +39811,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 49-foot (14.9 m) salmon troller struck a rock and sank at Point Turbot (57°09′45″N 134°48′00″W / 57.16250°N 134.80000°W / 57.16250; -134.80000 (Point Turbot)) in Southeast Alaska. A private helicopter rescued her crew.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1990"
+  ]
  },
  {
   name: "Carol Moran",
-  date: "1990",
+  date: "1990-07-17",
   lat: 39.2575,
   lon: -74.2362,
   cls: "cargo",
@@ -39741,11 +39825,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The retired 100-foot (30.5 m) tug was scuttled as an artificial reef in 90 feet (27 m) of water in the North Atlantic Ocean east of Ocean City, New Jersey, at 39°15.449′N 074°14.173′W / 39.257483°N 74.236217°W / 39.257483; -74.236217 (Carol Moran).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1990"
+  ]
  },
  {
   name: "Diosa del Mar",
-  date: "1990",
+  date: "1990-07-30",
   lat: 33.4628,
   lon: -118.4919,
   cls: "cargo",
@@ -39753,11 +39839,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The schooner ran aground on Ship Rock, Catalina Island, California (33°27′46″N 118°29′31″W / 33.46278°N 118.49194°W / 33.46278; -118.49194) whilst avoiding a collision with a powerboat and sank.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1990"
+  ]
  },
  {
   name: "Makaka",
-  date: "1990",
+  date: "1990-08-03",
   lat: 55.4917,
   lon: -133.2639,
   cls: "cargo",
@@ -39765,11 +39853,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 152-foot (46.3 m) fish tender was wrecked without loss of life on Fern Reef (55°29′30″N 133°15′50″W / 55.49167°N 133.26389°W / 55.49167; -133.26389 (Fern Reef)) off San Fernando Island (55°30′51″N 133°21′25″W / 55.5141667°N 133.3569444°W / 55.5141667; -133.3569444 (San Fernando Island)) in So...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1990"
+  ]
  },
  {
   name: "Lisa Michelle",
-  date: "1990",
+  date: "1990-08-08",
   lat: 38.8918,
   lon: -74.6679,
   cls: "cargo",
@@ -39777,11 +39867,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The retired 110-foot (33.5 m) barge was scuttled as an artificial reef in the North Atlantic Ocean off Cape May, New Jersey, at 38°53.505′N 074°40.075′W / 38.891750°N 74.667917°W / 38.891750; -74.667917 (Lisa Michelle).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1990"
+  ]
  },
  {
   name: "Karen Lee",
-  date: "1990",
+  date: "1990-08-19",
   lat: 57.5083,
   lon: -134.8333,
   cls: "cargo",
@@ -39789,11 +39881,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 58-foot (17.7 m) salmon gillnetter capsized suddenly and sank off Peninsular Point (57°30′30″N 134°50′00″W / 57.50833°N 134.83333°W / 57.50833; -134.83333 (Peninsular Point)) in Chatham Strait in the Alexander Archipelago in Southeast Alaska. The fishing vessel Polar Lady ( United States) res...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1990"
+  ]
  },
  {
   name: "Verma",
-  date: "1990",
+  date: "1990-08-24",
   lat: 56.283,
   lon: -132.95,
   cls: "cargo",
@@ -39801,11 +39895,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 46-foot (14.0 m) wooden salmon fishing vessel sank with the loss of one crew member after colliding with the tug John Brix ( United States) in Snow Pass (56°17′N 132°57′W / 56.283°N 132.950°W / 56.283; -132.950 (Snow Pass)) in Southeast Alaska. The fishing vessel Viking Serenade ( United Stat...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1990"
+  ]
  },
  {
   name: "Kanatee",
-  date: "1990",
+  date: "1990-09-13",
   lat: 56.717,
   lon: -134.233,
   cls: "cargo",
@@ -39813,11 +39909,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 38-foot (11.6 m) fishing vessel flooded at Beauchamp Island (56°43′N 134°14′W / 56.717°N 134.233°W / 56.717; -134.233 (Beauchamp Island)) in Southeast Alaska southeast of Sitka, Alaska. Her crew of two abandoned ship in a skiff and was rescued from the beach by a United States Coast Guard hel...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1990"
+  ]
  },
  {
   name: "Ku Sun K",
-  date: "1990",
+  date: "1990-09-14",
   lat: 53.7083,
   lon: -166.7917,
   cls: "cargo",
@@ -39825,11 +39923,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 32-foot (9.8 m) fishing vessel ran aground in Cannery Bay (53°42′30″N 166°47′30″W / 53.70833°N 166.79167°W / 53.70833; -166.79167 (Cannery Bay)) on the northern coast of Unalaska Island in the Aleutian Islands after a wave struck her. The only person aboard survived.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1990"
+  ]
  },
  {
   name: "Sanda",
-  date: "1990",
+  date: "1990-09-16",
   lat: 60.55,
   lon: -148.033,
   cls: "cargo",
@@ -39837,11 +39937,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 44-foot (13.4 m) longline halibut-fishing vessel dragged her anchor, ran aground, and broke up in the surf in Main Bay (60°33′N 148°02′W / 60.550°N 148.033°W / 60.550; -148.033 (Main Bay)) on the south-central coast of Alaska. Her two-man crew survived and was rescued by the fishing vessel Ra...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1990"
+  ]
  },
  {
   name: "Joy Seas",
-  date: "1990",
+  date: "1990-10-19",
   lat: 60.625,
   lon: -147.4083,
   cls: "cargo",
@@ -39849,11 +39951,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 32-foot (9.8 m) fishing vessel ran aground and was lost in Bass Harbor (60°37′30″N 147°24′30″W / 60.62500°N 147.40833°W / 60.62500; -147.40833 (Bass Harbor)) in Prince William Sound on the south-central coast of Alaska. A United States Coast Guard helicopter rescued her crew of five.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1990"
+  ]
  },
  {
   name: "Margaret Nancy",
-  date: "1990",
+  date: "1990-10-30",
   lat: 39.2529,
   lon: -74.2316,
   cls: "cargo",
@@ -39861,11 +39965,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The retired 75-foot (22.9 m) fishing trawler and clam dredger was scuttled as an artificial reef in the North Atlantic Ocean east of Ocean City, New Jersey, at 39°15.177′N 074°13.898′W / 39.252950°N 74.231633°W / 39.252950; -74.231633 (Margaret Nancy).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1990"
+  ]
  },
  {
   name: "Mary C",
-  date: "1990",
+  date: "1990-10-30",
   lat: 39.6195,
   lon: -74.0287,
   cls: "cargo",
@@ -39873,11 +39979,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The retired 240-foot (73.2 m) tank barge was scuttled as an artificial reef in the North Atlantic Ocean 6.5 nautical miles (12.0 km; 7.5 mi) off Harvey Cedars, New Jersey, in 80 feet (24 m) of water at 39°37.168′N 074°01.720′W / 39.619467°N 74.028667°W / 39.619467; -74.028667 (Mary C).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1990"
+  ]
  },
  {
   name: "Becca Dawn",
-  date: "1990",
+  date: "1990-11-09",
   lat: 59.2083,
   lon: -151.7833,
   cls: "cargo",
@@ -39885,11 +39993,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 52-foot (15.8 m) longline halibut-fishing vessel rolled over sank with the loss of one life near Port Chatham (59°12′30″N 151°47′00″W / 59.20833°N 151.78333°W / 59.20833; -151.78333 (Port Chatham)) on the south-central coast of Alaska. A United States Coast Guard helicopter rescued her three ...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1990"
+  ]
  },
  {
   name: "Jessica B",
-  date: "1990",
+  date: "1990-12-28",
   lat: 53.4806,
   lon: -167.175,
   cls: "cargo",
@@ -39897,11 +40007,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 77-foot (23.5 m) fishing vessel was wrecked without loss of life in Kashega Bay (53°28′50″N 167°10′30″W / 53.48056°N 167.17500°W / 53.48056; -167.17500 (Kashega Bay)) on the coast of Unalaska Island in the Aleutian Islands.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1990"
+  ]
  },
  {
   name: "Transformer",
-  date: "1990",
+  date: "1990-12-31",
   lat: 59.95,
   lon: -148.35,
   cls: "cargo",
@@ -39909,11 +40021,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 32-foot (9.8 m) fishing vessel was destroyed by fire in Prince William Sound near Port Bainbridge (59°57′N 148°21′W / 59.950°N 148.350°W / 59.950; -148.350 (Port Bainbridge)), Alaska. The only person aboard survived and was rescued by the fishing vessel Serenity ( United States).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1990"
+  ]
  },
  {
   name: "Massacre Bay",
-  date: "1993",
+  date: "1993-01-16",
   lat: 56.833,
   lon: -154.167,
   cls: "cargo",
@@ -39921,11 +40035,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 86-foot (26.2 m) crab-fishing vessel ran aground and sank with the loss of three lives in Alitak Bay (56°50′N 154°10′W / 56.833°N 154.167°W / 56.833; -154.167 (Alitak Bay)) on the southwest coast of Kodiak Island, Alaska, during a storm. There was one survivor.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1993"
+  ]
  },
  {
   name: "Alaskan Pride",
-  date: "1993",
+  date: "1993-02-07",
   lat: 54.5972,
   lon: -164.925,
   cls: "cargo",
@@ -39933,7 +40049,9 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 461-gross ton, 111.5-foot (34.0 m) or 120-foot (36.6 m) crab-fishing vessel sank in the Bering Sea 90 nautical miles (170 km; 100 mi) northwest of Cape Sarichef (54°35′50″N 164°55′30″W / 54.59722°N 164.92500°W / 54.59722; -164.92500 (Cape Sarichef)) on Unimak Island in the Aleutian Islands. T...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1993"
+  ]
  },
  {
   name: "YCF-17 (or \"The Salt Barge\")",
@@ -39949,7 +40067,7 @@ const INCIDENTS = [
  },
  {
   name: "Response",
-  date: "1993",
+  date: "1993-05-13",
   lat: 57.617,
   lon: -152.167,
   cls: "cargo",
@@ -39957,11 +40075,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 130-foot (39.6 m) longline cod-fishing vessel burned and sank in the Gulf of Alaska off Cape Chiniak (57°37′N 152°10′W / 57.617°N 152.167°W / 57.617; -152.167 (Cape Chiniak)) on Kodiak Island near Kodiak, Alaska. Her entire crew of 14 survived.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1993"
+  ]
  },
  {
   name: "Demetra M",
-  date: "1993",
+  date: "1993-07-01",
   lat: 60.9542,
   lon: -147.0333,
   cls: "cargo",
@@ -39969,11 +40089,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 34-foot (10.4 m) longline halibut-fishing vessel rolled over and sank while at anchor in Emerald Cove (60°57′15″N 147°02′00″W / 60.95417°N 147.03333°W / 60.95417; -147.03333 (Emerald Cove)) in Columbia Bay (60°58′54″N 147°04′51″W / 60.9816°N 147.0807°W / 60.9816; -147.0807 (Columbia Bay)) on ...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1993"
+  ]
  },
  {
   name: "Onondaga",
-  date: "1993",
+  date: "1993-07-19",
   lat: 38.8962,
   lon: -74.6663,
   cls: "cargo",
@@ -39981,11 +40103,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The retired 205-foot (62.5 m) barge was scuttled as an artificial reef in the North Atlantic Ocean off Cape May, New Jersey, in 65 feet (20 m) of water at 38°53.770′N 074°39.975′W / 38.896167°N 74.666250°W / 38.896167; -74.666250 (Onondaga).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1993"
+  ]
  },
  {
   name: "Frances Lee",
-  date: "1993",
+  date: "1993-07-22",
   lat: 56.9,
   lon: -153.583,
   cls: "cargo",
@@ -39993,11 +40117,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 107-foot (32.6 m) crab-fishing vessel was stranded at Knoll Point (56°54′N 153°35′W / 56.900°N 153.583°W / 56.900; -153.583 (Knoll Point)) off Kodiak Island in Alaska′s Kodiak Archipelago. The fishing vessel Macanaw ( United States) rescued her crew of six. She was refloated and taken under t...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1993"
+  ]
  },
  {
   name: "Sunrise",
-  date: "1993",
+  date: "1993-08-03",
   lat: 60.333,
   lon: -146.25,
   cls: "cargo",
@@ -40005,11 +40131,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 40-foot (12.2 m) salmon seiner burned to the waterline and sank off Hook Point (60°20′N 146°15′W / 60.333°N 146.250°W / 60.333; -146.250 (Hook point)) on the south-central coast of Alaska. The only person on board survived.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1993"
+  ]
  },
  {
   name: "Ronde Joyce II",
-  date: "1993",
+  date: "1993-08-05",
   lat: 40.1081,
   lon: -73.9537,
   cls: "cargo",
@@ -40017,11 +40145,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The retired 62-foot (18.9 m) tug was scuttled as an artificial reef in the North Atlantic Ocean 3.6 nautical miles (6.7 km; 4.1 mi) off Sea Girt, New Jersey, in 65 feet (20 m) of water at 40°06.486′N 073°57.224′W / 40.108100°N 73.953733°W / 40.108100; -73.953733 (Ronde Joyce II).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1993"
+  ]
  },
  {
   name: "Barconi",
-  date: "1993",
+  date: "1993-08-07",
   lat: 59.3292,
   lon: -151.9958,
   cls: "cargo",
@@ -40029,11 +40159,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 44-foot (13.4 m) salmon seiner burned to the waterline and sank off Flat Island (59°19′45″N 151°59′45″W / 59.32917°N 151.99583°W / 59.32917; -151.99583 (Flat Island)) near Seldovia, Alaska. Her crew of three survived.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1993"
+  ]
  },
  {
   name: "Preston Brooks",
-  date: "1993",
+  date: "1993-08-07",
   lat: 58.95,
   lon: -152.25,
   cls: "cargo",
@@ -40041,7 +40173,9 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 90-foot (27.4 m) fish tender sank in the Barren Islands (58°57′N 152°15′W / 58.950°N 152.250°W / 58.950; -152.250 (Barren Islands)) off the south-central coast of Alaska. Her captain died of hypothermia because of a tear in his survival suit, but her other two crew members survived.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1993"
+  ]
  },
  {
   name: "Cecilia J. Brown",
@@ -40057,7 +40191,7 @@ const INCIDENTS = [
  },
  {
   name: "Lily Marlene",
-  date: "1993",
+  date: "1993-08-30",
   lat: 56.3,
   lon: -158.4,
   cls: "cargo",
@@ -40065,11 +40199,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 37-foot (11.3 m) fishing vessel was destroyed by fire in Chignik Bay (56°18′N 158°24′W / 56.300°N 158.400°W / 56.300; -158.400 (Chignik Bay)) on the south coast of the Alaska Peninsula.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1993"
+  ]
  },
  {
   name: "Lisa Denise",
-  date: "1993",
+  date: "1993-09-07",
   lat: 60.667,
   lon: -147.417,
   cls: "cargo",
@@ -40077,11 +40213,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 31-foot (9.4 m) fishing vessel burned and sank at Naked Island (60°40′N 147°25′W / 60.667°N 147.417°W / 60.667; -147.417 (Naked Island)) in Prince William Sound on the south-central coast of Alaska. Her crew of three survived.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1993"
+  ]
  },
  {
   name: "USCGC Cape Strait",
-  date: "1993",
+  date: "1993-09-09",
   lat: 38.851,
   lon: -74.7021,
   cls: "cargo",
@@ -40089,11 +40227,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "Lashed to the buoy tender Johnny Buoy, the decommissioned 95-foot (29 m) Cape-class cutter was scuttled as an artificial reef in the North Atlantic Ocean off Cape May, New Jersey, in 65 feet (20 m) of water at 38°51.060′N 074°42.125′W / 38.851000°N 74.702083°W / 38.851000; -74.702083 (USCGC Cape ...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1993"
+  ]
  },
  {
   name: "Johnny Buoy",
-  date: "1993",
+  date: "1993-09-09",
   lat: 38.851,
   lon: -74.7021,
   cls: "cargo",
@@ -40101,11 +40241,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "Lashed to the cutter USCGC Cape Strait, the decommissioned 46-foot (14 m) buoy tender was scuttled as an artificial reef in the North Atlantic Ocean off Cape May, New Jersey, in 65 feet (20 m) of water at 38°51.060′N 074°42.125′W / 38.851000°N 74.702083°W / 38.851000; -74.702083 (USCGC Cape Strai...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1993"
+  ]
  },
  {
   name: "Merrie Colleen",
-  date: "1993",
+  date: "1993-09-11",
   lat: 55.167,
   lon: -132.983,
   cls: "cargo",
@@ -40113,11 +40255,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 58-foot (17.7 m) salmon seiner burned to the waterline and sank near Nichols Island (55°10′N 132°59′W / 55.167°N 132.983°W / 55.167; -132.983 (Nichols Island)) in Southeast Alaska. Her four-person crew abandoned ship in a 10-foot (3.0 m) skiff and was rescued by the 22-foot (6.7 m) research v...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1993"
+  ]
  },
  {
   name: "Arctic Dream",
-  date: "1993",
+  date: "1993-09-18",
   lat: 58.067,
   lon: -153.25,
   cls: "cargo",
@@ -40125,11 +40269,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 50-foot (15.2 m) vessel was wrecked in Onion Bay (58°04′N 153°15′W / 58.067°N 153.250°W / 58.067; -153.250 (Onion Bay)) on the coast of Raspberry Island in Alaska′s Kodiak Archipelago.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1993"
+  ]
  },
  {
   name: "United States lightship Boston",
-  date: "1994",
+  date: "1994-01-28",
   lat: 39.2574,
   lon: -74.2334,
   cls: "cargo",
@@ -40137,11 +40283,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The decommissioned 128-foot (39 m) lightship was scuttled as an artificial reef in 85 feet (26 m) of water in the North Atlantic Ocean east of Ocean City, New Jersey, at 39°15.444′N 074°14.004′W / 39.257400°N 74.233400°W / 39.257400; -74.233400 (Boston Lightship).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1994"
+  ]
  },
  {
   name: "All Hands",
-  date: "1994",
+  date: "1994-02-13",
   lat: 58.4125,
   lon: -134.9542,
   cls: "cargo",
@@ -40149,11 +40297,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "Suffering from icing, the 36-foot (11.0 m) fishing vessel capsized and was lost without loss of life when a wave hit her broadside off Point Retreat (58°24′45″N 134°57′15″W / 58.41250°N 134.95417°W / 58.41250; -134.95417 (Point Retreat)) in Southeast Alaska, 14 nautical miles (26 km; 16 mi) west ...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1994"
+  ]
  },
  {
   name: "Angela Marie",
-  date: "1994",
+  date: "1994-02-15",
   lat: 57.833,
   lon: -136.45,
   cls: "cargo",
@@ -40161,11 +40311,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 49-foot (14.9 m) crab-fishing vessel sank in bad weather in Lisianski Inlet (57°50′N 136°27′W / 57.833°N 136.450°W / 57.833; -136.450 (Lisianski Inlet)) in Southeast Alaska 7 nautical miles (13 km; 8.1 mi) north of Sitka, Alaska. A United States Coast Guard helicopter rescued her crew of five.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1994"
+  ]
  },
  {
   name: "Westerly",
-  date: "1994",
+  date: "1994-02-15",
   lat: 57.7389,
   lon: -135.1792,
   cls: "cargo",
@@ -40173,11 +40325,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 65-foot (20 m) crab-fishing vessel capsized and sank in 222 feet (68 m) of water in southern Glacier Bay just south of Strawberry Island (57°44′20″N 135°10′45″W / 57.7389°N 135.1792°W / 57.7389; -135.1792 (Strawberry Island)) in Southeast Alaska after her crab pots shifted, causing her to flo...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1994"
+  ]
  },
  {
   name: "Chevak",
-  date: "1994",
+  date: "1994-02-22",
   lat: 57.767,
   lon: -152.45,
   cls: "cargo",
@@ -40185,11 +40339,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 117.4-foot (35.8 m) crab-fishing vessel ran aground near Reef Point (57°46′N 152°27′W / 57.767°N 152.450°W / 57.767; -152.450 (Reef Point)) at the entrance to the harbor at St. Paul on Saint Paul Island in the Pribilof Islands and broke up. A launch from the high endurance cutter USCGC Hamilt...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1994"
+  ]
  },
  {
   name: "Jim",
-  date: "1994",
+  date: "1994-03-04",
   lat: 60.0958,
   lon: -149.3667,
   cls: "cargo",
@@ -40197,11 +40353,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The tug was scuttled in deep water near Seward, Alaska, just south of Fourth of July Creek (60°05′45″N 149°22′00″W / 60.09583°N 149.36667°W / 60.09583; -149.36667 (Fourth of July Creek)).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1994"
+  ]
  },
  {
   name: "Starcraft",
-  date: "1994",
+  date: "1994-05-11",
   lat: 39.5588,
   lon: -74.1051,
   cls: "cargo",
@@ -40209,11 +40367,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The retired 150-foot (45.7 m) barge was scuttled as an artificial reef in the North Atlantic Ocean 5.1 nautical miles (9.4 km; 5.9 mi) off Spray Beach, New Jersey, at 39°33.528′N 074°06.309′W / 39.558800°N 74.105150°W / 39.558800; -74.105150 (Starcraft).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1994"
+  ]
  },
  {
   name: "Maia D",
-  date: "1994",
+  date: "1994-05-16",
   lat: 58.783,
   lon: -152.4,
   cls: "cargo",
@@ -40221,11 +40381,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 34-foot (10.4 m) salmon troller sank in Stevenson Entrance (58°47′N 152°24′W / 58.783°N 152.400°W / 58.783; -152.400 (Stevenson Entrance)) on the south-central coast of Alaska. Her crew of two survived and was rescued by the United States Coast Guard.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1994"
+  ]
  },
  {
   name: "Blue Crown",
-  date: "1994",
+  date: "1994-06-10",
   lat: 39.2356,
   lon: -74.206,
   cls: "cargo",
@@ -40233,11 +40395,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The retired 205-foot (62.5 m) cargo ship was scuttled as an artificial reef in 100 feet (30 m) of water in the North Atlantic Ocean east of Ocean City, New Jersey, at 39°14.138′N 074°12.357′W / 39.235633°N 74.205950°W / 39.235633; -74.205950 (Blue Crown).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1994"
+  ]
  },
  {
   name: "Black and Blue",
-  date: "1994",
+  date: "1994-06-11",
   lat: 60.8069,
   lon: -148.5556,
   cls: "cargo",
@@ -40245,11 +40409,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 26-foot (7.9 m) longline fishing vessel was wrecked at Trinity Point (60°48′25″N 148°33′20″W / 60.80694°N 148.55556°W / 60.80694; -148.55556 (Trinity Point)) on the south-central coast of Alaska northeast of Whittier. Her crew of three survived.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1994"
+  ]
  },
  {
   name: "Destiny",
-  date: "1994",
+  date: "1994-06-22",
   lat: 55.9917,
   lon: -160.575,
   cls: "cargo",
@@ -40257,11 +40423,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 32-foot (9.8 m) gillnet fishing vessel burned and sank at Port Moller (55°59′30″N 160°34′30″W / 55.99167°N 160.57500°W / 55.99167; -160.57500 (Port Moller)), Alaska. Another fishing vessel rescued her crew of four.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1994"
+  ]
  },
  {
   name: "Explorer",
-  date: "1994",
+  date: "1994-06-26",
   lat: 41.4312,
   lon: -71.2998,
   cls: "cargo",
@@ -40269,11 +40437,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 62-foot (19 m) fishing trawler sank in 90 feet (27 m) of water without loss of life 2 nautical miles (3.7 km; 2.3 mi) south of Sheep Point, Newport, Rhode Island, at 41°25.87′N 071°17.99′W / 41.43117°N 71.29983°W / 41.43117; -71.29983 (Explorer) after striking a floating object that pierced h...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1994"
+  ]
  },
  {
   name: "Captain Etzel",
-  date: "1994",
+  date: "1994-07-06",
   lat: 40.1318,
   lon: -73.9361,
   cls: "cargo",
@@ -40281,11 +40451,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The retired 110-foot (33.5 m) barge was scuttled as an artificial reef in the North Atlantic Ocean 3.6 nautical miles (6.7 km; 4.1 mi) off Sea Girt, New Jersey, at 40°07.910′N 073°56.168′W / 40.131833°N 73.936133°W / 40.131833; -73.936133 (Captain Etzel).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1994"
+  ]
  },
  {
   name: "Dylan’s Dream",
-  date: "1994",
+  date: "1994-08-04",
   lat: 58.183,
   lon: -152.25,
   cls: "cargo",
@@ -40293,11 +40465,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The five-member crew of the 50-foot (15.2 m) salmon seiner abandoned her after she caught fire in Izhut Bay (58°11′N 152°15′W / 58.183°N 152.250°W / 58.183; -152.250 (Izhut Bay)) on the coast of Afognak Island in Alaska′s Kodiak Archipelago. The fishing vessel Cape Lookout ( United States) rescue...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1994"
+  ]
  },
  {
   name: "Castle Cape",
-  date: "1994",
+  date: "1994-08-11",
   lat: 60,
   lon: -148.05,
   cls: "cargo",
@@ -40305,11 +40479,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 135-foot (10.7 m) salmon seiner sank after colliding in fog with the fishing vessel Capelin ( United States) off Elrington Island (60°00′N 148°03′W / 60.000°N 148.050°W / 60.000; -148.050 (Elrington Island)) on the south-central coast of Alaska. The United States Coast Guard rescued her crew ...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1994"
+  ]
  },
  {
   name: "Sonar",
-  date: "1994",
+  date: "1994-08-21",
   lat: 55.1097,
   lon: -133.2417,
   cls: "cargo",
@@ -40317,11 +40493,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 46-foot (14 m) salmon seiner ran aground and sank at Entrance Island (55°06′35″N 133°14′30″W / 55.10972°N 133.24167°W / 55.10972; -133.24167 (Entrance Island)) near Sea Otter Harbor (55°06′45″N 133°12′55″W / 55.11250°N 133.21528°W / 55.11250; -133.21528 (Sea Otter Harbor)) in Southeast Alaska...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1994"
+  ]
  },
  {
   name: "Mystic Lady",
-  date: "1994",
+  date: "1994-09-09",
   lat: 58.1917,
   lon: -152.35,
   cls: "cargo",
@@ -40329,11 +40507,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "While no one was on board, the 40-foot (12.2 m) fishing vessel burned to the waterline in Kitoi Bay (58°11′30″N 152°21′00″W / 58.19167°N 152.35000°W / 58.19167; -152.35000 (Kitoi Bay)) on the coast of Kodiak Island near Kodiak, Alaska, after a fire began in her stove.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1994"
+  ]
  },
  {
   name: "Pacific Mist",
-  date: "1994",
+  date: "1994-09-09",
   lat: 58.1917,
   lon: -136.3917,
   cls: "cargo",
@@ -40341,11 +40521,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 54-foot (16.5 m) fishing vessel was wrecked at Granite Cove (58°11′30″N 136°23′30″W / 58.19167°N 136.39167°W / 58.19167; -136.39167 (Cape Edward)) on George Island in Cross Sound in the Alexander Archipelago in Southeast Alaska. Her crew of two survived.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1994"
+  ]
  },
  {
   name: "Anna Da",
-  date: "1994",
+  date: "1994-09-14",
   lat: 55.083,
   lon: -131.7,
   cls: "cargo",
@@ -40353,11 +40535,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 27-foot (8.2 m) salmon gillnetter sank in bad weather in Nichols Passage (55°05′N 131°42′W / 55.083°N 131.700°W / 55.083; -131.700 (Nichols Passage)) in Southeast Alaska. Another fishing vessel rescued her crew of two.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1994"
+  ]
  },
  {
   name: "Roughneck",
-  date: "1994",
+  date: "1994-09-18",
   lat: 56.55,
   lon: -154.333,
   cls: "cargo",
@@ -40365,11 +40549,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 46-foot (14.0 m) crab-fishing vessel sank in the Gulf of Alaska south of the Trinity Islands (56°33′N 154°20′W / 56.550°N 154.333°W / 56.550; -154.333 (Trinity Islands)). A United States Coast Guard helicopter rescued her two crew members from a life raft.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1994"
+  ]
  },
  {
   name: "Wagners Point",
-  date: "1994",
+  date: "1994-09-29",
   lat: 39.6283,
   lon: -74.0186,
   cls: "cargo",
@@ -40377,11 +40563,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The retired 97-foot (29.6 m) tug was scuttled as an artificial reef in the North Atlantic Ocean 6.5 nautical miles (12.0 km; 7.5 mi) off Harvey Cedars, New Jersey, in 80 feet (24 m) of water at 39°37.697′N 074°01.113′W / 39.628283°N 74.018550°W / 39.628283; -74.018550 (Wagners Point).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1994"
+  ]
  },
  {
   name: "Holgate I",
-  date: "1994",
+  date: "1994-10-25",
   lat: 39.5567,
   lon: -74.1075,
   cls: "cargo",
@@ -40389,11 +40577,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The retired 65-foot (19.8 m) fishing trawler and clam dredger was scuttled as an artificial reef in the North Atlantic Ocean 5.1 nautical miles (9.4 km; 5.9 mi) off Spray Beach, New Jersey, in 60 feet (18 m) of water at 39°33.404′N 074°06.452′W / 39.556733°N 74.107533°W / 39.556733; -74.107533 (H...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1994"
+  ]
  },
  {
   name: "Apache",
-  date: "1994",
+  date: "1994-11-18",
   lat: 57.1083,
   lon: -133.3167,
   cls: "cargo",
@@ -40401,11 +40591,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 85-foot (25.9 m) crab-fishing schooner struck an iceberg and sank 1.5 nautical miles (2.8 km; 1.7 mi) off Bay Point (57°06′30″N 133°19′00″W / 57.10833°N 133.31667°W / 57.10833; -133.31667 (Bay Point)) in Farragut Bay (57°06′37″N 133°14′28″W / 57.1103°N 133.2412°W / 57.1103; -133.2412 (Farragu...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1994"
+  ]
  },
  {
   name: "Mariscos Express I",
-  date: "1996",
+  date: "1996-01-02",
   lat: 24.183,
   lon: -92.167,
   cls: "cargo",
@@ -40413,11 +40605,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The offshore supply vessel capsized and sank in the Indian Ocean (24°11′N 92°10′W / 24.183°N 92.167°W / 24.183; -92.167). Her ten crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1996"
+  ]
  },
  {
   name: "Bianka Prima",
-  date: "1996",
+  date: "1996-01-04",
   lat: -3.833,
   lon: 107.317,
   cls: "cargo",
@@ -40425,11 +40619,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship foundered in the Karimata Strait (3°50′S 107°19′E / 3.833°S 107.317°E / -3.833; 107.317). Nine of her crew were reported missing.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1996"
+  ]
  },
  {
   name: "Covasna",
-  date: "1996",
+  date: "1996-01-06",
   lat: 41.6,
   lon: -18.083,
   cls: "cargo",
@@ -40437,11 +40633,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship suffered an engine failure in the Atlantic Ocean 200 nautical miles (370 km) north of Portugal (41°36′N 18°05′W / 41.600°N 18.083°W / 41.600; -18.083). Presumed to have subsequently foundered.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1996"
+  ]
  },
  {
   name: "Kathleen D.",
-  date: "1996",
+  date: "1996-01-07",
   lat: 27.667,
   lon: -85.85,
   cls: "cargo",
@@ -40449,11 +40647,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship foundered in the Gulf of Mexico 150 nautical miles (280 km) west of Tampa, Florida, United States (27°40′N 85°51′W / 27.667°N 85.850°W / 27.667; -85.850). Her eight crew were reported missing.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1996"
+  ]
  },
  {
   name: "Cape Chacon",
-  date: "1996",
+  date: "1996-01-10",
   lat: 55.8875,
   lon: -132.5958,
   cls: "cargo",
@@ -40461,11 +40661,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 33-foot (10.1 m) fishing vessel ran aground and sank at Ratz Harbor (55°53′15″N 132°35′45″W / 55.88750°N 132.59583°W / 55.88750; -132.59583 (Ratz Harbor)) off the northeast coast of Prince of Wales Island in the Alexander Archipelago in Southeast Alaska. Her crew of two abandoned ship in a sk...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1996"
+  ]
  },
  {
   name: "Kaptan Manolis I",
-  date: "1996",
+  date: "1996-01-10",
   lat: 37.367,
   lon: 11,
   cls: "cargo",
@@ -40473,11 +40675,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship foundered in the Mediterranean Sea off Sicily, Italy (37°22′N 11°00′E / 37.367°N 11.000°E / 37.367; 11.000). Her thirteen crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1996"
+  ]
  },
  {
   name: "Sisafino-2",
-  date: "1996",
+  date: "1996-01-11",
   lat: 46.45,
   lon: 141.817,
   cls: "cargo",
@@ -40485,11 +40689,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The fishing vessel capsized and sank off Sakhalin Island (46°27′N 141°49′E / 46.450°N 141.817°E / 46.450; 141.817) with the loss of two of her nine crew. Three people were reported missing.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1996"
+  ]
  },
  {
   name: "Seeadler-H",
-  date: "1996",
+  date: "1996-01-12",
   lat: 54.75,
   lon: 13.517,
   cls: "cargo",
@@ -40497,11 +40703,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship collided with Scotfield (Flag unknown) and sank in the Baltic Sea (54°45′N 13°31′E / 54.750°N 13.517°E / 54.750; 13.517). Her four crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1996"
+  ]
  },
  {
   name: "Tomfield",
-  date: "1996",
+  date: "1996-01-13",
   lat: 51.8,
   lon: -8.25,
   cls: "cargo",
@@ -40509,11 +40717,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship was driven ashore at the Roche's Point Lighthouse, County Cork, Ireland (51°48′N 8°15′W / 51.800°N 8.250°W / 51.800; -8.250). Her six crew were rescued. Declared a constructive total loss, she was scapped in situ.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1996"
+  ]
  },
  {
   name: "Daydreamer",
-  date: "1996",
+  date: "1996-01-14",
   lat: 58.0499,
   lon: -152.7603,
   cls: "cargo",
@@ -40521,11 +40731,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 39-foot (11.9 m) fishing vessel was wrecked on a reef near Hog Island in Alaska′s Kodiak Archipelago outside of Afognak Bay (58°03′00″N 152°45′37″W / 58.0499°N 152.7603°W / 58.0499; -152.7603 (Afognak Bay)). All four people aboard survived.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1996"
+  ]
  },
  {
   name: "Carreira",
-  date: "1996",
+  date: "1996-01-16",
   lat: 47.333,
   lon: -5.667,
   cls: "cargo",
@@ -40533,11 +40745,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The fishing vessel was reported 60 nautical miles (110 km) south west of Penmarc'h, Finistère, France (47°20′N 5°40′W / 47.333°N 5.667°W / 47.333; -5.667). Presumed foundered; her ten crew were reported missing.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1996"
+  ]
  },
  {
   name: "Wisselvalligheid",
-  date: "1996",
+  date: "1996-01-16",
   lat: 52.233,
   lon: 3.15,
   cls: "cargo",
@@ -40545,11 +40759,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The fishing vessel collided with Baltic Stone (Flag unknown) and sank in the North Sea (52°14′N 3°09′E / 52.233°N 3.150°E / 52.233; 3.150). Her crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1996"
+  ]
  },
  {
   name: "Mini Lunar",
-  date: "1996",
+  date: "1996-01-17",
   lat: 15.833,
   lon: -82.317,
   cls: "cargo",
@@ -40557,11 +40773,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship was wrecked at Cayo Gorda, Honduras (15°50′N 82°19′W / 15.833°N 82.317°W / 15.833; -82.317).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1996"
+  ]
  },
  {
   name: "Plougasnou",
-  date: "1996",
+  date: "1996-01-18",
   lat: 48.717,
   lon: -3.8,
   cls: "cargo",
@@ -40569,11 +40787,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The bulk carrier struck a rock and sank off Plougasnou, Finistère (48°43′N 3°48′W / 48.717°N 3.800°W / 48.717; -3.800). Her crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1996"
+  ]
  },
  {
   name: "Gurita",
-  date: "1996",
+  date: "1996-01-18",
   lat: 5.767,
   lon: 95.383,
   cls: "cargo",
@@ -40581,11 +40801,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The ferry ran aground and sank in the Strait of Malacca off Aceh (5°46′N 95°23′E / 5.767°N 95.383°E / 5.767; 95.383) with the loss of 55 lives; 283 people were reported missing.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1996"
+  ]
  },
  {
   name: "Yannis",
-  date: "1996",
+  date: "1996-01-21",
   lat: 26.283,
   lon: -43.883,
   cls: "cargo",
@@ -40593,11 +40815,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship was abandoned in the Atlantic Ocean (26°17′N 43°53′W / 26.283°N 43.883°W / 26.283; -43.883). Her crew were rescued. Presumed subsequently foundered.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1996"
+  ]
  },
  {
   name: "Otoyo",
-  date: "1996",
+  date: "1996-01-25",
   lat: 40.433,
   lon: -9.517,
   cls: "cargo",
@@ -40605,11 +40829,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The fishing vessel foundered in the Atlantic Ocean (40°26′N 9°31′W / 40.433°N 9.517°W / 40.433; -9.517). Her nine crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1996"
+  ]
  },
  {
   name: "Verkenner I",
-  date: "1996",
+  date: "1996-01-25",
   lat: -25.567,
   lon: 13.783,
   cls: "cargo",
@@ -40617,11 +40843,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The fishing vessel ran aground and sank in the Atlantic Ocean (25°34′S 13°47′E / 25.567°S 13.783°E / -25.567; 13.783).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1996"
+  ]
  },
  {
   name: "Anis Rose",
-  date: "1996",
+  date: "1996-01-30",
   lat: 40.75,
   lon: 10.617,
   cls: "cargo",
@@ -40629,7 +40857,9 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship foundered in the Mediterranean Sea 40 nautical miles (74 km) south east of Olbia, Sardinia, Italy (40°45′N 10°37′E / 40.750°N 10.617°E / 40.750; 10.617) with the loss of two of her three crew. One person was reported missing.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1996"
+  ]
  },
  {
   name: "L'Ebauche",
@@ -40645,7 +40875,7 @@ const INCIDENTS = [
  },
  {
   name: "Ambition",
-  date: "1996",
+  date: "1996-02-07",
   lat: 54.4,
   lon: -165.6,
   cls: "cargo",
@@ -40653,11 +40883,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 83-foot (25.3 m) fishing trawler sank in Unimak Pass in the Aleutian Islands (54°24′N 165°36′W / 54.400°N 165.600°W / 54.400; -165.600). Her crew of five abandoned ship wearing survival suits and was rescued by the fishing vessel Lone Star ( United States).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1996"
+  ]
  },
  {
   name: "Innovator",
-  date: "1996",
+  date: "1996-02-09",
   lat: 18.133,
   lon: 108.55,
   cls: "cargo",
@@ -40665,11 +40897,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The bulk carrier foundered 25 nautical miles (46 km) south of Hainan Island, China (18°08′N 108°33′E / 18.133°N 108.550°E / 18.133; 108.550). Her 24 crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1996"
+  ]
  },
  {
   name: "Flipper",
-  date: "1996",
+  date: "1996-02-13",
   lat: 17.167,
   lon: -16.7,
   cls: "cargo",
@@ -40677,11 +40911,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The fishing vessel sprang a leak and foundered in the Atlantic Ocean (17°10′N 16°42′W / 17.167°N 16.700°W / 17.167; -16.700). Her eigteen crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1996"
+  ]
  },
  {
   name: "Pan",
-  date: "1996",
+  date: "1996-02-15",
   lat: 36.267,
   lon: -5.267,
   cls: "cargo",
@@ -40689,11 +40925,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship ran aground off Gibraltar (36°16′N 5°16′W / 36.267°N 5.267°W / 36.267; -5.267). She was later refloated and taken in to Algecíras, Spain. Declared a constructive total loss, she was consequently scrapped.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1996"
+  ]
  },
  {
   name: "Seafaith",
-  date: "1996",
+  date: "1996-02-17",
   lat: 26.05,
   lon: 122.85,
   cls: "cargo",
@@ -40701,11 +40939,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The bulk carrier foundered in the East China Sea 60 nautical miles (110 km) north of Taiwan (26°03′N 122°51′E / 26.050°N 122.850°E / 26.050; 122.850). Eleven of her 30 crew were rescued, the rest were reported missing.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1996"
+  ]
  },
  {
   name: "Romy",
-  date: "1996",
+  date: "1996-02-18",
   lat: 15.267,
   lon: -74.433,
   cls: "cargo",
@@ -40713,11 +40953,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship foundered in the Caribbean Sea (15°16′N 74°26′W / 15.267°N 74.433°W / 15.267; -74.433).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1996"
+  ]
  },
  {
   name: "Gu Cheng",
-  date: "1996",
+  date: "1996-02-19",
   lat: 25.5,
   lon: 120.5,
   cls: "cargo",
@@ -40725,11 +40967,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The container ship foundered 50 nautical miles (93 km) west of Tamsui (25°30′N 120°30′E / 25.500°N 120.500°E / 25.500; 120.500). Her 30 crew were reported missing.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1996"
+  ]
  },
  {
   name: "Ocean Ruby",
-  date: "1996",
+  date: "1996-02-20",
   lat: 18.333,
   lon: 120.167,
   cls: "cargo",
@@ -40737,11 +40981,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship capsized and sank off Cape Bojeador, Philippines (18°20′N 120°10′E / 18.333°N 120.167°E / 18.333; 120.167). Two of her eighteen crew were reported missing.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1996"
+  ]
  },
  {
   name: "Tatsu Maru No.2",
-  date: "1996",
+  date: "1996-02-25",
   lat: 33.6,
   lon: 132.317,
   cls: "cargo",
@@ -40749,11 +40995,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The bulk carrier collided with the tanker Torinitsa ( Bahamas) off Ikata. She sank the next day (approximately 33°36′N 132°19′E / 33.600°N 132.317°E / 33.600; 132.317).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1996"
+  ]
  },
  {
   name: "Michael DePalma",
-  date: "1996",
+  date: "1996-02-27",
   lat: 38.9495,
   lon: -74.689,
   cls: "cargo",
@@ -40761,11 +41009,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The retired 70-foot (21.3 m) barge was scuttled as an artificial reef in the North Atlantic Ocean off Wildwood, New Jersey, at 38°56.970′N 074°41.337′W / 38.949500°N 74.688950°W / 38.949500; -74.688950 (Michael DePalma).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1996"
+  ]
  },
  {
   name: "Yom Bun Jin",
-  date: "1996",
+  date: "1996-02-27",
   lat: 38.75,
   lon: 131.35,
   cls: "cargo",
@@ -40773,11 +41023,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship foundered 190 nautical miles (350 km) off Hungnam (38°45′N 131°21′E / 38.750°N 131.350°E / 38.750; 131.350) with the loss of two of her 37 crew. Thirty-three people were reported missing.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1996"
+  ]
  },
  {
   name: "Nedlloyd Recife",
-  date: "1996",
+  date: "1996-03-02",
   lat: -26.183,
   lon: -48.483,
   cls: "cargo",
@@ -40785,11 +41037,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The container ship ran aground off São Francisco do Sul, Brazil (26°11′S 48°29′W / 26.183°S 48.483°W / -26.183; -48.483). She was scrapped in situ.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1996"
+  ]
  },
  {
   name: "Shamrock Uno",
-  date: "1996",
+  date: "1996-03-14",
   lat: 25.833,
   lon: 120.667,
   cls: "cargo",
@@ -40797,11 +41051,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The tanker collided with the tanker Colmar ( France) and sank in the South China Sea (25°50′N 120°40′E / 25.833°N 120.667°E / 25.833; 120.667). Her sixteen crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1996"
+  ]
  },
  {
   name: "Cheng Da",
-  date: "1996",
+  date: "1996-03-19",
   lat: 24.7,
   lon: 119.733,
   cls: "cargo",
@@ -40809,11 +41065,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship foundered in the Taiwan Strait (24°42′N 119°44′E / 24.700°N 119.733°E / 24.700; 119.733. Nine of her 24 crew were resuced, the rest were reported missing.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1996"
+  ]
  },
  {
   name: "Bom Re",
-  date: "1996",
+  date: "1996-03-25",
   lat: 32.667,
   lon: -17.117,
   cls: "cargo",
@@ -40821,11 +41079,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The dredger foundered south west of Madeira (32°40′N 17°07′W / 32.667°N 17.117°W / 32.667; -17.117) with the loss of one of her seven crew.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1996"
+  ]
  },
  {
   name: "Desiree C",
-  date: "1996",
+  date: "1996-04-04",
   lat: 57.7,
   lon: -152.333,
   cls: "cargo",
@@ -40833,11 +41093,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 38-foot (11.6 m) fishing vessel capsized and was lost in 25-foot (7.6 m) seas in Chiniak Bay (57°42′N 152°20′W / 57.700°N 152.333°W / 57.700; -152.333 (Chiniak Bay)) off Kodiak Island in Alaska′s Kodiak Archipelago. The two men aboard lost their lives.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1996"
+  ]
  },
  {
   name: "Harran",
-  date: "1996",
+  date: "1996-04-13",
   lat: 11.867,
   lon: 114.317,
   cls: "cargo",
@@ -40845,11 +41107,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship was abandoned in the South China Sea (11°52′N 114°19′E / 11.867°N 114.317°E / 11.867; 114.317). Her 26 crew were rescued. Presumed to have subsequently foundered.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1996"
+  ]
  },
  {
   name: "Pauline Pearl",
-  date: "1996",
+  date: "1996-04-16",
   lat: 42.467,
   lon: -69.117,
   cls: "cargo",
@@ -40857,11 +41121,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The fishing vessel capsized and sank in the Atlantic Ocean (42°28′N 69°07′W / 42.467°N 69.117°W / 42.467; -69.117). Her three crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1996"
+  ]
  },
  {
   name: "Antares",
-  date: "1996",
+  date: "1996-04-19",
   lat: 39.7511,
   lon: -74.0315,
   cls: "cargo",
@@ -40869,11 +41135,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The retired 41-foot (12.5 m) steel-hulled sailboat was scuttled as an artificial reef in the North Atlantic Ocean 3.1 nautical miles (5.7 km; 3.6 mi) off Barnegat, New Jersey, at 39°45.067′N 074°01.892′W / 39.751117°N 74.031533°W / 39.751117; -74.031533 (Antares).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1996"
+  ]
  },
  {
   name: "Hope",
-  date: "1996",
+  date: "1996-04-19",
   lat: 34.9,
   lon: 129,
   cls: "cargo",
@@ -40881,11 +41149,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship collided with Do Nam No.6 ( South Korea) and sank 2.5 nautical miles (4.6 km) east of \"Bughyeongji Do\" (34°54′N 129°00′E / 34.900°N 129.000°E / 34.900; 129.000). Her crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1996"
+  ]
  },
  {
   name: "Saronic Trader",
-  date: "1996",
+  date: "1996-05-12",
   lat: 15.683,
   lon: 115.367,
   cls: "cargo",
@@ -40893,11 +41163,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The container ship caught fire in the South China Sea (15°41′N 115°22′E / 15.683°N 115.367°E / 15.683; 115.367). She was towed in to Manila, Philippines on 7 June. Declared a constructive total loss, she departed under tow for Alang, India on 21 June for scrapping.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1996"
+  ]
  },
  {
   name: "Heikyu Maru No.35",
-  date: "1996",
+  date: "1996-06-02",
   lat: 43.55,
   lon: 140.867,
   cls: "cargo",
@@ -40905,11 +41177,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The fishing vessel collided with Hokubei Maru No.37 ( Japan) and sank in the Sea of Japan (43°33′N 140°52′E / 43.550°N 140.867°E / 43.550; 140.867).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1996"
+  ]
  },
  {
   name: "Okavango",
-  date: "1996",
+  date: "1996-06-03",
   lat: 17.033,
   lon: -62.533,
   cls: "cargo",
@@ -40917,11 +41191,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship capsized and sank in the Atlantic Ocean (17°02′N 62°32′W / 17.033°N 62.533°W / 17.033; -62.533).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1996"
+  ]
  },
  {
   name: "Tamanlar II",
-  date: "1996",
+  date: "1996-06-11",
   lat: 37.8,
   lon: 9.833,
   cls: "cargo",
@@ -40929,11 +41205,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship collided with another vessel and sank in the Mediterranean Sea off Bizerta, Algeria (37°48′N 9°50′E / 37.800°N 9.833°E / 37.800; 9.833). Seven of her ten crew were reported missing.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1996"
+  ]
  },
  {
   name: "Anna Spiratou",
-  date: "1996",
+  date: "1996-06-15",
   lat: 34.65,
   lon: 128.917,
   cls: "cargo",
@@ -40941,11 +41219,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The bulk carrier collided with the bulk carrier Polydefkis P. ( Greece) and sank off Pusan, South Korea (34°39′N 128°55′E / 34.650°N 128.917°E / 34.650; 128.917). Her 26 crew were reported missing.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1996"
+  ]
  },
  {
   name: "Dolwen",
-  date: "1996",
+  date: "1996-06-19",
   lat: 20.817,
   lon: 71.317,
   cls: "cargo",
@@ -40953,11 +41233,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The ship foundered in the Indian Ocean (20°49′N 71°19′E / 20.817°N 71.317°E / 20.817; 71.317). Her nine crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1996"
+  ]
  },
  {
   name: "Prime VIII",
-  date: "1996",
+  date: "1996-06-19",
   lat: 20.733,
   lon: 72.667,
   cls: "cargo",
@@ -40965,11 +41247,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship foundered in the Indian Ocean off Hazira, India (20°44′N 72°40′E / 20.733°N 72.667°E / 20.733; 72.667) during a cyclone with the loss of three of her twelve crew. One person was reported missing.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1996"
+  ]
  },
  {
   name: "Million Hope",
-  date: "1996",
+  date: "1996-06-20",
   lat: 28.05,
   lon: 34.433,
   cls: "cargo",
@@ -40977,11 +41261,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The bulk carrier ran aground and sank off Sharm el Sheik, Egypt (28°03′N 34°26′E / 28.050°N 34.433°E / 28.050; 34.433). Her crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1996"
+  ]
  },
  {
   name: "Starlite",
-  date: "1996",
+  date: "1996-06-20",
   lat: 60.333,
   lon: -146.833,
   cls: "cargo",
@@ -40989,11 +41275,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 35-foot (10.7 m) salmon gillnetter was destroyed by a stack fire and sank in Prince William Sound near Hinchinbrook Entrance (60°20′N 146°50′W / 60.333°N 146.833°W / 60.333; -146.833 (Hinchinbrook Entrance)) on the south-central coast of Alaska. The only person aboard survived.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1996"
+  ]
  },
  {
   name: "Subaru II",
-  date: "1996",
+  date: "1996-06-20",
   lat: 7.0319,
   lon: 110.0514,
   cls: "cargo",
@@ -41001,11 +41289,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The refrigerated cargo ship foundered in the South China Sea (7°01′55″N 110°03′05″E / 7.03194°N 110.05139°E / 7.03194; 110.05139). Her fifteen crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1996"
+  ]
  },
  {
   name: "William Shakespear",
-  date: "1996",
+  date: "1996-06-28",
   lat: 14.483,
   lon: 59.367,
   cls: "cargo",
@@ -41013,11 +41303,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The bulk carrier foundered in the Indian Ocean (14°29′N 59°22′E / 14.483°N 59.367°E / 14.483; 59.367). Her seventeen crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1996"
+  ]
  },
  {
   name: "Golden Unite",
-  date: "1996",
+  date: "1996-07-01",
   lat: 35.85,
   lon: 125.833,
   cls: "cargo",
@@ -41025,11 +41317,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship collided with the chemical tanker Hang Chang No.8 (Flag unknown) and sank off Kunsan, South Korea (35°51′N 125°50′E / 35.850°N 125.833°E / 35.850; 125.833) with the loss of a crew member.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1996"
+  ]
  },
  {
   name: "Kamishak Queen",
-  date: "1996",
+  date: "1996-07-02",
   lat: 59.2,
   lon: -150.9583,
   cls: "cargo",
@@ -41037,11 +41331,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 76-foot (23.2 m) fishing vessel sank off Gore Point (59°12′00″N 150°57′30″W / 59.20000°N 150.95833°W / 59.20000; -150.95833 (Gore Point)) on Nuka Island off the Kenai Peninsula on the south-central coast of Alaska. Both crew were rescued by helicopter.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1996"
+  ]
  },
  {
   name: "Amphion",
-  date: "1996",
+  date: "1996-07-03",
   lat: 21.633,
   lon: 72.3,
   cls: "cargo",
@@ -41049,11 +41345,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The bulk carrier collided with the bulk carrier Mike K. ( Cyprus) at Bhavnagar, India. She subsequently came ashore (21°38′N 72°18′E / 21.633°N 72.300°E / 21.633; 72.300). Declared a constructive total loss, she was later refloated and taken to Alang, India for scrapping.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1996"
+  ]
  },
  {
   name: "Inganess Bay",
-  date: "1996",
+  date: "1996-07-09",
   lat: 18.3678,
   lon: -64.5019,
   cls: "cargo",
@@ -41061,11 +41359,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "Hurricane Bertha: The cargo ship was driven ashore at Road Harbour, Tortola. Declared a constructive total loss, she was later refloated and scuttled in the Caribbean Sea (18°22′04″N 64°30′07″W / 18.36778°N 64.50194°W / 18.36778; -64.50194.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1996"
+  ]
  },
  {
   name: "Csav Tolten",
-  date: "1996",
+  date: "1996-07-11",
   lat: 49.483,
   lon: -3.483,
   cls: "cargo",
@@ -41073,11 +41373,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship caught fire in the English Channel off Start Point, Devon, United Kingdom (49°29′N 3°29′W / 49.483°N 3.483°W / 49.483; -3.483). A salvage tug assisted in fighting the fire and towed her to Rotterdam, South Holland, Netherlands. Declared a constructive total loss, she arrived at Ali...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1996"
+  ]
  },
  {
   name: "MS Fortune",
-  date: "1996",
+  date: "1996-07-16",
   lat: 56.4,
   lon: -160.15,
   cls: "cargo",
@@ -41085,11 +41387,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 38-foot (11.6 m) fishing vessel was destroyed by fire in the Bering Sea at Cape Seniavin (56°24′N 160°09′W / 56.400°N 160.150°W / 56.400; -160.150 (Cape Seniavin)) on the north coast of the Alaska Peninsula.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1996"
+  ]
  },
  {
   name: "Amelie",
-  date: "1996",
+  date: "1996-07-19",
   lat: 8.917,
   lon: -59.5,
   cls: "cargo",
@@ -41097,11 +41401,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship foundered 150 nautical miles (280 km) east south east of Trinidad (8°55′N 59°30′W / 8.917°N 59.500°W / 8.917; -59.500). Her ten crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1996"
+  ]
  },
  {
   name: "Sundance",
-  date: "1996",
+  date: "1996-07-23",
   lat: 7.0017,
   lon: 54.7853,
   cls: "cargo",
@@ -41109,11 +41415,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship foundered in the Indian Ocean (7°00′06″N 54°47′07″E / 7.00167°N 54.78528°E / 7.00167; 54.78528). Two of her 29 crew were reported missing.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1996"
+  ]
  },
  {
   name: "Estella",
-  date: "1996",
+  date: "1996-07-25",
   lat: 57.233,
   lon: -135.6,
   cls: "cargo",
@@ -41121,11 +41429,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 58-foot (17.7 m) fishing vessel ran aground and sank in Sukoi Inlet (57°14′N 135°36′W / 57.233°N 135.600°W / 57.233; -135.600 (Sukoi Inlet)) in Southeast Alaska. All six people aboard survived.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1996"
+  ]
  },
  {
   name: "Gas Luck",
-  date: "1996",
+  date: "1996-07-27",
   lat: 31.35,
   lon: 125.867,
   cls: "cargo",
@@ -41133,11 +41443,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The LPG tanker foundered in the East China Sea (31°21′N 125°52′E / 31.350°N 125.867°E / 31.350; 125.867). Her sixteen crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1996"
+  ]
  },
  {
   name: "Vulcan de Tamia",
-  date: "1996",
+  date: "1996-07-31",
   lat: 36.25,
   lon: -3.85,
   cls: "cargo",
@@ -41145,11 +41457,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The ro-ro ship collided with the container ship Ever Reach ( Panama) and sank in the Mediterranean Sea 45 nautical miles (83 km) south of Nerja (36°15′N 3°51′W / 36.250°N 3.850°W / 36.250; -3.850). One of her nineteen crew was reported missing.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1996"
+  ]
  },
  {
   name: "Colleen",
-  date: "1996",
+  date: "1996-08-03",
   lat: 40.0466,
   lon: -73.9892,
   cls: "cargo",
@@ -41157,11 +41471,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The retired 92-foot (28.0 m), 150-gross register ton Erie Canal tug was scuttled as an artificial reef in the North Atlantic Ocean 2 nautical miles (3.7 km; 2.3 mi) off Mantoloking, New Jersey, in 80 feet (24 m) of water at 40°02.794′N 073°59.350′W / 40.046567°N 73.989167°W / 40.046567; -73.98916...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1996"
+  ]
  },
  {
   name: "Ceibe Un",
-  date: "1996",
+  date: "1996-08-04",
   lat: 2.383,
   lon: 1.1,
   cls: "cargo",
@@ -41169,11 +41485,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The fishing vessel foundered in the Atlantic Ocean (2°23′N 1°06′E / 2.383°N 1.100°E / 2.383; 1.100). Her seventeen crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1996"
+  ]
  },
  {
   name: "California Hermes",
-  date: "1996",
+  date: "1996-08-10",
   lat: 43.15,
   lon: 156.2,
   cls: "cargo",
@@ -41181,11 +41499,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The container ship caught fire 16.5 nautical miles (30.6 km) off Cape Nosappu, Japan (43°09′N 156°12′E / 43.150°N 156.200°E / 43.150; 156.200). She was towed in to Yokohama, Japan on 1 September. Declared a constructive total loss, she departed for Shanghai, China on 8 October for scrapping.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1996"
+  ]
  },
  {
   name: "Xin Tai",
-  date: "1996",
+  date: "1996-08-10",
   lat: 34.683,
   lon: 122.633,
   cls: "cargo",
@@ -41193,11 +41513,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship collided with the chemical tanker Kyung Yang ( South Korea) and sank in the East China Sea (34°41′N 122°38′E / 34.683°N 122.633°E / 34.683; 122.633). Two of her 35 crew were reported missing.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1996"
+  ]
  },
  {
   name: "Herceg Novi",
-  date: "1996",
+  date: "1996-08-18",
   lat: 1.15,
   lon: 103.783,
   cls: "cargo",
@@ -41205,11 +41527,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship collided with Ming Galaxy ( China) and sank 3.3 nautical miles (6.1 km) east of the Raffles Lighthouse, Singapore (01°09′N 103°47′E / 1.150°N 103.783°E / 1.150; 103.783). Her 32 crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1996"
+  ]
  },
  {
   name: "USS YOGN-8",
-  date: "1996",
+  date: "1996-08-20",
   lat: 39.6261,
   lon: -74.0224,
   cls: "cargo",
@@ -41217,11 +41541,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The decommissioned 165-foot (50.3 m) non-self-propelled gasoline barge was scuttled as an artificial reef in the North Atlantic Ocean 6.5 nautical miles (12.0 km; 7.5 mi) off Harvey Cedars, New Jersey, in 80 feet (24 m) of water at 39°37.564′N 074°01.341′W / 39.626067°N 74.022350°W / 39.626067; -...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1996"
+  ]
  },
  {
   name: "Ocean Beauty",
-  date: "1996",
+  date: "1996-08-25",
   lat: 59.9917,
   lon: -160.575,
   cls: "cargo",
@@ -41229,11 +41555,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 30-foot (9.1 m) fishing vessel was wrecked at Port Moller (59°59′30″N 160°34′30″W / 59.99167°N 160.57500°W / 59.99167; -160.57500 (Port Moller)), Alaska. Her crew of two survived.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1996"
+  ]
  },
  {
   name: "Uniceb",
-  date: "1996",
+  date: "1996-08-29",
   lat: -5.2,
   lon: 65.317,
   cls: "cargo",
@@ -41241,11 +41569,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship caught fire in the Indian Ocean (5°12′S 65°19′E / 5.200°S 65.317°E / -5.200; 65.317). Presumed foundered with the loss of one of her 55 crew.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1996"
+  ]
  },
  {
   name: "Sky Seal",
-  date: "1996",
+  date: "1996-08-30",
   lat: 18.5,
   lon: -65.75,
   cls: "cargo",
@@ -41253,11 +41583,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The research vessel foundered in the Atlantic Ocean (18°30′N 65°45′W / 18.500°N 65.750°W / 18.500; -65.750). Her crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1996"
+  ]
  },
  {
   name: "Fair Leader",
-  date: "1996",
+  date: "1996-09-01",
   lat: 33.717,
   lon: 131.8,
   cls: "cargo",
@@ -41265,11 +41597,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship collided with the barge Yukikaze No.2 ( Japan) and sank in the Sea of Izo (33°43′N 131°48′E / 33.717°N 131.800°E / 33.717; 131.800). One of her eight crew was reported missing.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1996"
+  ]
  },
  {
   name: "North Wind",
-  date: "1996",
+  date: "1996-09-02",
   lat: 52.15,
   lon: -128.0217,
   cls: "cargo",
@@ -41277,11 +41611,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The fishing vessel ran aground and sank in Fancy Cove on the coast of British Columbia, Canada (52°09′00″N 128°01′18″W / 52.15000°N 128.02167°W / 52.15000; -128.02167). Her five crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1996"
+  ]
  },
  {
   name: "Thomas W",
-  date: "1996",
+  date: "1996-09-02",
   lat: 57.7792,
   lon: -152.4444,
   cls: "cargo",
@@ -41289,11 +41625,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 35-foot (10.7 m) vessel sank in Gibson Cove (57°46′45″N 152°26′40″W / 57.77917°N 152.44444°W / 57.77917; -152.44444 (Gibson Cove)) in Alaska. No one was aboard her at the time.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1996"
+  ]
  },
  {
   name: "Kira",
-  date: "1996",
+  date: "1996-09-09",
   lat: 36.4,
   lon: 21.35,
   cls: "cargo",
@@ -41301,11 +41639,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The chemical tanker foundered in the Mediterranean Sea 18 nautical miles (33 km) off the Pelponnese, Greece (36°24′N 21°21′E / 36.400°N 21.350°E / 36.400; 21.350). Her eighteen crew were reported missing.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1996"
+  ]
  },
  {
   name: "Sea Lion",
-  date: "1996",
+  date: "1996-09-12",
   lat: 60.167,
   lon: -144.617,
   cls: "cargo",
@@ -41313,11 +41653,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 32-foot (9.8 m) fishing vessel was wrecked at Fox Island (60°10′N 144°37′W / 60.167°N 144.617°W / 60.167; -144.617 (Fox Island)) near Katalla, Alaska.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1996"
+  ]
  },
  {
   name: "Iolcos Victory",
-  date: "1996",
+  date: "1996-09-14",
   lat: -35.95,
   lon: 24.633,
   cls: "cargo",
@@ -41325,11 +41667,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The bulk carrier foundered in the Atlantic Ocean 107 nautical miles (198 km) south of Cape St. Francis, South Africa (35°57′S 24°38′E / 35.950°S 24.633°E / -35.950; 24.633) with the loss of five of her 25 crew.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1996"
+  ]
  },
  {
   name: "Bien Dong No.08",
-  date: "1996",
+  date: "1996-09-17",
   lat: 16.483,
   lon: 108.783,
   cls: "cargo",
@@ -41337,11 +41681,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship foundered off Da Nang (16°29′N 108°47′E / 16.483°N 108.783°E / 16.483; 108.783) with the loss of thre of her twenty crew. Three people were reported missing.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1996"
+  ]
  },
  {
   name: "Golden Pacific",
-  date: "1996",
+  date: "1996-09-19",
   lat: 5.433,
   lon: 153.45,
   cls: "cargo",
@@ -41349,11 +41695,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The refrigerated cargo ship ran aground off Kutu Island, Micronesia (5°26′N 153°27′E / 5.433°N 153.450°E / 5.433; 153.450). Her fifteen crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1996"
+  ]
  },
  {
   name: "Aldebaran",
-  date: "1996",
+  date: "1996-09-24",
   lat: 31.367,
   lon: 135.667,
   cls: "cargo",
@@ -41361,11 +41709,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship collided with the bulk carrier United Confidence ( Cyprus) and sank off Mokpo, South Korea (31°22′N 135°40′E / 31.367°N 135.667°E / 31.367; 135.667). Four of her crew were reported missing.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1996"
+  ]
  },
  {
   name: "Grom",
-  date: "1996",
+  date: "1996-09-24",
   lat: 60.433,
   lon: -146.65,
   cls: "cargo",
@@ -41373,11 +41723,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 39-foot (11.9 m) gillnet salmon-fishing vessel was wrecked in Shelter Bay (60°26′N 146°39′W / 60.433°N 146.650°W / 60.433; -146.650 (Shelter Bay)) in Prince William Sound on the south-central coast of Alaska.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1996"
+  ]
  },
  {
   name: "Estornino",
-  date: "1996",
+  date: "1996-09-27",
   lat: 49.467,
   lon: -10.717,
   cls: "cargo",
@@ -41385,11 +41737,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The fishing vessel foundered in the Atlantic Ocean (49°28′N 10°43′W / 49.467°N 10.717°W / 49.467; -10.717). Her ten crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1996"
+  ]
  },
  {
   name: "Gypsy",
-  date: "1996",
+  date: "1996-09-27",
   lat: 58,
   lon: -152.1,
   cls: "cargo",
@@ -41397,11 +41751,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 33-foot (10.1 m) vessel sank in Marmot Bay (58°00′N 152°06′W / 58.000°N 152.100°W / 58.000; -152.100 (Marmot Bay)) in Alaska′s Kodiak Archipelago.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1996"
+  ]
  },
  {
   name: "Tracy",
-  date: "1996",
+  date: "1996-10-04",
   lat: 57.7792,
   lon: -152.4444,
   cls: "cargo",
@@ -41409,11 +41765,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The vessel was wrecked on rocks in Gibson Cove (57°46′45″N 152°26′40″W / 57.77917°N 152.44444°W / 57.77917; -152.44444 (Gibson Cove)) on the coast of Kodiak Island near Kodiak, Alaska. Her owner burned the wreck after stripping it.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1996"
+  ]
  },
  {
   name: "Alaska Dawn",
-  date: "1996",
+  date: "1996-10-05",
   lat: 56.333,
   lon: -160.167,
   cls: "cargo",
@@ -41421,11 +41779,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 90-foot (27.4 m) fishing vessel was wrecked on the north coast of Andronica Island in Alaska′s Shumagin Islands off the south coast of the Alaska Peninsula 56°20′N 160°10′W / 56.333°N 160.167°W / 56.333; -160.167) after her captain fell asleep at her helm. Her crew of four abandoned ship and ...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1996"
+  ]
  },
  {
   name: "Jia Xiu Shan",
-  date: "1996",
+  date: "1996-10-12",
   lat: 22.4,
   lon: 115.1,
   cls: "cargo",
@@ -41433,11 +41793,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship in the South China Sea (22°24′N 115°06′E / 22.400°N 115.100°E / 22.400; 115.100). Her eleven crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1996"
+  ]
  },
  {
   name: "Matt Turecamo",
-  date: "1996",
+  date: "1996-10-17",
   lat: 40.1252,
   lon: -73.9411,
   cls: "cargo",
@@ -41445,11 +41807,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The retired 86-foot (26.2 m) tug was scuttled as an artificial reef in the North Atlantic Ocean 3.6 nautical miles (6.7 km; 4.1 mi) off Sea Girt, New Jersey, in 80 feet (24 m) of water at 40°07.514′N 073°56.465′W / 40.125233°N 73.941083°W / 40.125233; -73.941083 (Matt Turecamo). Her main deck is ...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1996"
+  ]
  },
  {
   name: "Balkanstar 2",
-  date: "1996",
+  date: "1996-10-24",
   lat: 43.233,
   lon: -28.767,
   cls: "cargo",
@@ -41457,11 +41821,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship foudered i the Black Sea 8.1 nautical miles (15 km) off Cape Kaliakra, Bulgaria (43°14′N 28°46′W / 43.233°N 28.767°W / 43.233; -28.767). One of her crew was reported missing.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1996"
+  ]
  },
  {
   name: "Rebecca B",
-  date: "1996",
+  date: "1996-10-24",
   lat: 51.6083,
   lon: -177.9167,
   cls: "cargo",
@@ -41469,11 +41835,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 77-foot (23.5 m) longline fishing vessel was wrecked on a shoal 50 feet (15 meters) off the coast at Cape Sasmik (51°36′30″N 177°55′00″W / 51.60833°N 177.91667°W / 51.60833; -177.91667 (Cape Sasmik)) on Tanaga Island in the western Andreanof Islands in the southwestern Aleutian Islands. A Uni...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1996"
+  ]
  },
  {
   name: "Ning Hai",
-  date: "1996",
+  date: "1996-11-02",
   lat: 47.3,
   lon: 152.517,
   cls: "cargo",
@@ -41481,11 +41849,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The bulk carrier ran aground in the Sea of Okhotsk (47°18′N 152°31′E / 47.300°N 152.517°E / 47.300; 152.517). She sank on 10 November. Her crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1996"
+  ]
  },
  {
   name: "Bristol Storm",
-  date: "1996",
+  date: "1996-11-04",
   lat: 56.833,
   lon: -162.567,
   cls: "cargo",
@@ -41493,7 +41863,9 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 117-foot (35.7 m) crab-fishing vessel sank in heavy weather in 228 feet (69 m) of water in the Bering Sea northwest of Port Moller (56°50′N 162°34′W / 56.833°N 162.567°W / 56.833; -162.567 (Port Moller)), Alaska, after uncontrollable flooding began in her pump room. The fishing vessel New Ven...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1996"
+  ]
  },
  {
   name: "Capt. Enrico",
@@ -41509,7 +41881,7 @@ const INCIDENTS = [
  },
  {
   name: "Guernsey Express",
-  date: "1996",
+  date: "1996-11-09",
   lat: 13.033,
   lon: 144.017,
   cls: "cargo",
@@ -41517,11 +41889,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "Typhoon Dale: The cargo ship foundered 32 nautical miles (60 km) off Guam (13°02′N 144°01′E / 13.033°N 144.017°E / 13.033; 144.017). Her crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1996"
+  ]
  },
  {
   name: "Cordigliera",
-  date: "1996",
+  date: "1996-11-13",
   lat: -31.35,
   lon: 30.017,
   cls: "cargo",
@@ -41529,11 +41903,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship foundered 7 nautical miles (13 km) off the mouth of the Mbhasha River, South Africa (31°21′S 30°01′E / 31.350°S 30.017°E / -31.350; 30.017) with the loss of five of her 29 crew. The rest were reported missing.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1996"
+  ]
  },
  {
   name: "Pulsar",
-  date: "1996",
+  date: "1996-11-15",
   lat: 43.75,
   lon: 138.733,
   cls: "cargo",
@@ -41541,11 +41917,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship capsized and sank off Hokkaido, Japan (43°45′N 138°44′E / 43.750°N 138.733°E / 43.750; 138.733) with the loss of two of her 24 crew.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1996"
+  ]
  },
  {
   name: "Kuo Lie",
-  date: "1996",
+  date: "1996-11-18",
   lat: 24.667,
   lon: 120.767,
   cls: "cargo",
@@ -41553,11 +41931,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship ran aground in the South China Sea (24°40′N 120°46′E / 24.667°N 120.767°E / 24.667; 120.767). Her crew survived. She was declared a constructive total loss.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1996"
+  ]
  },
  {
   name: "Halstenbek",
-  date: "1996",
+  date: "1996-11-22",
   lat: 54.517,
   lon: 14.967,
   cls: "cargo",
@@ -41565,11 +41945,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship foundered in the Baltic Sea 40 nautical miles (74 km) off Niechorze, Poland (54°31′N 14°58′E / 54.517°N 14.967°E / 54.517; 14.967) with the loss of one of her five crew.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1996"
+  ]
  },
  {
   name: "Tamra Dawn",
-  date: "1996",
+  date: "1996-11-26",
   lat: 55.133,
   lon: -131.75,
   cls: "cargo",
@@ -41577,11 +41959,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 29-foot (8.8 m) sea cucumber and sea urchin dive boat sank off Dall Head (55°08′N 131°45′W / 55.133°N 131.750°W / 55.133; -131.750 (Dall Head)) southwest of Ketchikan in Southeast Alaska during a diving expedition for sea cucumbers. Her entire crew of three perished.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1996"
+  ]
  },
  {
   name: "Deann",
-  date: "1996",
+  date: "1996-12-03",
   lat: 55.4889,
   lon: -133.1708,
   cls: "cargo",
@@ -41589,11 +41973,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 25-foot (7.6 m) fishing vessel sank off Fish Egg Island (55°29′20″N 133°10′15″W / 55.48889°N 133.17083°W / 55.48889; -133.17083 (Fish Egg Island)) in Southeast Alaska. All three people aboard survived.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1996"
+  ]
  },
  {
   name: "Moon Jin",
-  date: "1996",
+  date: "1996-12-03",
   lat: 34.267,
   lon: 130.45,
   cls: "cargo",
@@ -41601,11 +41987,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship caught fire, exploded and sank 20 nautical miles (37 km) west north west of the Futaishima Lighthouse, Japan (34°16′N 130°27′E / 34.267°N 130.450°E / 34.267; 130.450).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1996"
+  ]
  },
  {
   name: "Bristol",
-  date: "1996",
+  date: "1996-07-22",
   lat: 46.167,
   lon: 141.25,
   cls: "cargo",
@@ -41613,11 +42001,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The fishing vessel ran aground and sank off Moneron Island (46°10′N 141°15′E / 46.167°N 141.250°E / 46.167; 141.250). Her twenty crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1996"
+  ]
  },
  {
   name: "El Dan",
-  date: "1996",
+  date: "1996-12-05",
   lat: 57.5681,
   lon: -156.0375,
   cls: "cargo",
@@ -41625,11 +42015,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 61.3-foot (18.7 m) crab-fishing vessel capsized and sank in Portage Bay (57°34′05″N 156°02′15″W / 57.56806°N 156.03750°W / 57.56806; -156.03750 (Portage Bay)) on the south coast of the Alaska Peninsula just west of Kanatak, Alaska, during a storm. Wearing survival suits, her crew of five aban...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1996"
+  ]
  },
  {
   name: "Jin Peng",
-  date: "1996",
+  date: "1996-12-08",
   lat: 38.517,
   lon: 128.817,
   cls: "cargo",
@@ -41637,11 +42029,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship in the East China Sea (38°31′N 128°49′E / 38.517°N 128.817°E / 38.517; 128.817). Her nine crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1996"
+  ]
  },
  {
   name: "Blue Sky II",
-  date: "1996",
+  date: "1996-12-22",
   lat: 30.8,
   lon: 124.617,
   cls: "cargo",
@@ -41649,11 +42043,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The chemical tanker foundered in the East China Sea (30°48′N 124°37′E / 30.800°N 124.617°E / 30.800; 124.617).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1996"
+  ]
  },
  {
   name: "Mister Bill",
-  date: "1996",
+  date: "1996-12-24",
   lat: 11.217,
   lon: 165.417,
   cls: "cargo",
@@ -41661,11 +42057,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "Tropical Storm Fern: The offshore supply vessel foundered 85 nautical miles (157 km) off Yap Island, Caroline Islands (11°13′N 165°25′E / 11.217°N 165.417°E / 11.217; 165.417). Her eight crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1996"
+  ]
  },
  {
   name: "Kargat",
-  date: "1996",
+  date: "1996-12-30",
   lat: 38.9,
   lon: 132.65,
   cls: "cargo",
@@ -41673,11 +42071,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The fishing vessel caught fire and sank in the Sea of Okhotsk (38°54′N 132°39′E / 38.900°N 132.650°E / 38.900; 132.650). Four of her 71 crew were reported missing.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1996"
+  ]
  },
  {
   name: "Nakhodla",
-  date: "1997",
+  date: "1997-01-02",
   lat: 37.133,
   lon: 133.917,
   cls: "cargo",
@@ -41685,11 +42085,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The tanker broke in two 57 nautical miles (106 km) north east of the Oki Islands, Japan. (37°08′N 133°55′E / 37.133°N 133.917°E / 37.133; 133.917). The bow section came ashore, the stern section sank.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1997"
+  ]
  },
  {
   name: "Prvic",
-  date: "1997",
+  date: "1997-01-07",
   lat: 36.783,
   lon: 2.85,
   cls: "cargo",
@@ -41697,11 +42099,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship suffered an engine failure in the Mediterranean Sea (36°47′N 2°51′E / 36.783°N 2.850°E / 36.783; 2.850). She came ashore on 9 January. Subsequently scrapped in situ.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1997"
+  ]
  },
  {
   name: "Onur K.",
-  date: "1997",
+  date: "1997-01-08",
   lat: 38.817,
   lon: 11,
   cls: "cargo",
@@ -41709,11 +42113,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship foundered in the Mediterranean Sea 85 nautical miles (157 km) off Cagliari, Sardinia, Italy (38°49′N 11°00′E / 38.817°N 11.000°E / 38.817; 11.000) with the loss of four of her eleven crew. One person was reported missing.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1997"
+  ]
  },
  {
   name: "Sun Richie 3",
-  date: "1997",
+  date: "1997-01-08",
   lat: 28.4,
   lon: 123.967,
   cls: "cargo",
@@ -41721,11 +42127,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship sprang a leakd and foundered in the East China Sea (28°24′N 123°58′E / 28.400°N 123.967°E / 28.400; 123.967). Her crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1997"
+  ]
  },
  {
   name: "Lawas Mewah",
-  date: "1997",
+  date: "1997-01-10",
   lat: 1.783,
   lon: 108.283,
   cls: "cargo",
@@ -41733,11 +42141,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship foundered in the South China Sea (1°47′N 108°17′E / 1.783°N 108.283°E / 1.783; 108.283). Her sixteen crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1997"
+  ]
  },
  {
   name: "Moussaillon",
-  date: "1997",
+  date: "1997-01-16",
   lat: 61.233,
   lon: 2.2,
   cls: "cargo",
@@ -41745,11 +42155,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The fishing vessel caught fire in the North Sea (61°14′N 2°12′E / 61.233°N 2.200°E / 61.233; 2.200). Her eighteen crew were rescued. She was towed in to Bergen, Norway on 18 January. Declared a constructive total loss and scrapped.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1997"
+  ]
  },
  {
   name: "Pacific Alliance",
-  date: "1997",
+  date: "1997-01-16",
   lat: 50.2,
   lon: -130.65,
   cls: "cargo",
@@ -41757,11 +42169,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The fishing vessel foundered in the Pacific Ocean 60 nautical miles (110 km)) off Cape Scott, Vancouver Island, Canada (50°12′N 130°39′W / 50.200°N 130.650°W / 50.200; -130.650) with the loss of one of her four crew. The other three were reported missing.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1997"
+  ]
  },
  {
   name: "Trinity",
-  date: "1997",
+  date: "1997-01-16",
   lat: 40.033,
   lon: -71.867,
   cls: "cargo",
@@ -41769,11 +42183,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The fishing vessel foundered in the Atlantic Ocean (40°02′N 71°52′W / 40.033°N 71.867°W / 40.033; -71.867). Her cew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1997"
+  ]
  },
  {
   name: "Chestnut Hill",
-  date: "1997",
+  date: "1997-01-17",
   lat: 44.767,
   lon: -143.217,
   cls: "cargo",
@@ -41781,11 +42197,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The tanker suffered a machinery failure in the Pacific Ocean 750 nautical miles (1,390 km) off the coast of Oregon (44°46′N 143°13′W / 44.767°N 143.217°W / 44.767; -143.217). She was towed to Honolulu, Hawaii. Declared a constructive total loss, she arrived at Chittagong, Bangladesh on 25 April f...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1997"
+  ]
  },
  {
   name: "Meratus Mas",
-  date: "1997",
+  date: "1997-01-28",
   lat: -5.733,
   lon: 103.15,
   cls: "cargo",
@@ -41793,11 +42211,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship foundered in the Java Sea off Bawean (5°44′S 103°09′E / 5.733°S 103.150°E / -5.733; 103.150). Her 23 crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1997"
+  ]
  },
  {
   name: "Rosie G",
-  date: "1997",
+  date: "1997-01-30",
   lat: 54.183,
   lon: -166.933,
   cls: "cargo",
@@ -41805,11 +42225,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 80-foot (24.4 m) crab-fishing vessel sank due to a leaking crab tank in the Bering Sea approximately 14 nautical miles (26 km) northwest of Unalaska, Alaska (54°11′N 166°56′W / 54.183°N 166.933°W / 54.183; -166.933). The fishing vessel Handler ( United States) rescued her entire crew of six f...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1997"
+  ]
  },
  {
   name: "Toshin",
-  date: "1997",
+  date: "1997-01-31",
   lat: 40.133,
   lon: 121.75,
   cls: "cargo",
@@ -41817,11 +42239,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship was holed by ice and sank in the Yellow Sea (40°08′N 121°45′E / 40.133°N 121.750°E / 40.133; 121.750). Her nine crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1997"
+  ]
  },
  {
   name: "Long Tong",
-  date: "1997",
+  date: "1997-02-02",
   lat: 24.133,
   lon: 118.1,
   cls: "cargo",
@@ -41829,11 +42253,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship collided with Min Da (Flag unknown) and sank in the South China Sea (24°08′N 118°06′E / 24.133°N 118.100°E / 24.133; 118.100).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1997"
+  ]
  },
  {
   name: "Leros Strength",
-  date: "1997",
+  date: "1997-02-08",
   lat: 58.9,
   lon: 4.633,
   cls: "cargo",
@@ -41841,11 +42267,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The bulk carrier foundered in the North Sea 30 nautical miles (56 km) west of Stavanger, Norway (58°54′N 4°38′E / 58.900°N 4.633°E / 58.900; 4.633). Her twenty crew were reported missing.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1997"
+  ]
  },
  {
   name: "Jessie C",
-  date: "1997",
+  date: "1997-02-12",
   lat: 39.475,
   lon: -74.1938,
   cls: "cargo",
@@ -41853,11 +42281,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The retired 65-foot (19.8 m) crew boat was scuttled as an artificial reef in the North Atlantic Ocean four nautical miles (7.4 km; 4.6 mi) off Holgate, New Jersey, at 39°28.501′N 074°11.631′W / 39.475017°N 74.193850°W / 39.475017; -74.193850 (Jessie C).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1997"
+  ]
  },
  {
   name: "Albion Two",
-  date: "1997",
+  date: "1997-02-18",
   lat: 48.3,
   lon: -6.133,
   cls: "cargo",
@@ -41865,11 +42295,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The bulk carrier foundered 40 nautical miles (74 km) west south west of Ouessant, Finistère, France (48°18′N 6°08′W / 48.300°N 6.133°W / 48.300; -6.133). Her 25 crew were reported missing.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1997"
+  ]
  },
  {
   name: "Rajah Mas",
-  date: "1997",
+  date: "1997-02-18",
   lat: 2.167,
   lon: 111.15,
   cls: "cargo",
@@ -41877,11 +42309,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The passenger ship ran aground off Sarawak (2°10′N 111°09′E / 2.167°N 111.150°E / 2.167; 111.150). She capsized and sank with the loss of two of the 22 people on board.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1997"
+  ]
  },
  {
   name: "Lisa Jo",
-  date: "1997",
+  date: "1997-02-19",
   lat: 54.25,
   lon: -165.5,
   cls: "cargo",
@@ -41889,11 +42323,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 82-foot (25.0 m) fishing vessel ran aground, capsized, and sank without loss of life in Akun Bay (54°15′N 165°30′W / 54.250°N 165.500°W / 54.250; -165.500 (Akun Bay)) on the coast of Akun Island in the Aleutian Islands after her operator – who was the only person on board – fell asleep at her...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1997"
+  ]
  },
  {
   name: "Avatapu",
-  date: "1997",
+  date: "1997-02-21",
   lat: -17.367,
   lon: -162.983,
   cls: "cargo",
@@ -41901,11 +42337,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The fishing vessel caught fire in the Pacific Ocean (17°22′S 162°59′W / 17.367°S 162.983°W / -17.367; -162.983) and was presumed to have foundered. All on board were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1997"
+  ]
  },
  {
   name: "Rig",
-  date: "1997",
+  date: "1997-02-24",
   lat: 12.6,
   lon: 44.717,
   cls: "cargo",
@@ -41913,11 +42351,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The tug caught fire in the Indian Ocean. She was taken in tow, but capsized and sank (12°36′N 44°43′E / 12.600°N 44.717°E / 12.600; 44.717).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1997"
+  ]
  },
  {
   name: "Jennie D",
-  date: "1997",
+  date: "1997-02-28",
   lat: 58.3056,
   lon: -153.0583,
   cls: "cargo",
@@ -41925,11 +42365,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 35-foot (10.7 m) herring-fishing vessel ran aground and sank at Cape Paramanof (58°18′20″N 153°03′30″W / 58.30556°N 153.05833°W / 58.30556; -153.05833 (Cape Paramanof)) on the coast of Afognak Island in Alaska's Kodiak Archipelago after her engine failed. Her crew of two abandoned ship in a s...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1997"
+  ]
  },
  {
   name: "Kangson",
-  date: "1997",
+  date: "1997-02-28",
   lat: 31.05,
   lon: 122.517,
   cls: "cargo",
@@ -41937,11 +42379,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship collided with the bulk carrierMei Gui Hai ( China) and sank at the mouth of the Yangtze (31°03′N 122°31′E / 31.050°N 122.517°E / 31.050; 122.517). Three of her 41 crew were reported missing.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1997"
+  ]
  },
  {
   name: "Vikartindur",
-  date: "1997",
+  date: "1997-03-05",
   lat: 63.717,
   lon: -20.867,
   cls: "cargo",
@@ -41949,11 +42393,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The container ship was beached on the south coast of Iceland 100 nautical miles (190 km) south east of Reykjavík (63°43′N 20°52′W / 63.717°N 20.867°W / 63.717; -20.867). Declared a constructive total loss, she was scrapped in situ..",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1997"
+  ]
  },
  {
   name: "Disarfell",
-  date: "1997",
+  date: "1997-03-09",
   lat: 62.783,
   lon: -13.483,
   cls: "cargo",
@@ -41961,11 +42407,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship capsized and sank 100 nautical miles (190 km) south east of Hornafjörður, Iceland (62°47′N 13°29′W / 62.783°N 13.483°W / 62.783; -13.483) with the loss of two of her twelve crew.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1997"
+  ]
  },
  {
   name: "Thorsteinn",
-  date: "1997",
+  date: "1997-03-10",
   lat: 63.817,
   lon: -22.2,
   cls: "cargo",
@@ -41973,11 +42421,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The fishing vessel was driven ashore at Krisuvikurbjarg (63°49′N 22°12′W / 63.817°N 22.200°W / 63.817; -22.200). Her ten crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1997"
+  ]
  },
  {
   name: "Shahib",
-  date: "1997",
+  date: "1997-03-21",
   lat: 20.75,
   lon: 69.983,
   cls: "cargo",
@@ -41985,11 +42435,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship foundered in the Indian Ocean (20°45′N 69°59′E / 20.750°N 69.983°E / 20.750; 69.983). Her crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1997"
+  ]
  },
  {
   name: "Myo Hyang San",
-  date: "1997",
+  date: "1997-03-25",
   lat: 33.7,
   lon: 129.717,
   cls: "cargo",
@@ -41997,11 +42449,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship sprang a leak and sank in the Tsushima Strait off Iki Island, Japan (33°42′N 129°43′E / 33.700°N 129.717°E / 33.700; 129.717). Her 22 crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1997"
+  ]
  },
  {
   name: "Perwira",
-  date: "1997",
+  date: "1997-03-31",
   lat: -6.067,
   lon: 106.867,
   cls: "cargo",
@@ -42009,11 +42463,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The tanker capsized and sank at Tanjung Priok (6°04′S 106°52′E / 6.067°S 106.867°E / -6.067; 106.867). She was later refloated and scrapped.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1997"
+  ]
  },
  {
   name: "Gulf's Stream",
-  date: "1997",
+  date: "1997-04-19",
   lat: 11.283,
   lon: -65.233,
   cls: "cargo",
@@ -42021,11 +42477,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The tanker foundered 23 nautical miles (43 km) north of La Tortuga Island, Venezuela (11°17′N 65°14′W / 11.283°N 65.233°W / 11.283; -65.233. One of her 26 crew was reported missing.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1997"
+  ]
  },
  {
   name: "Tahir Kiran",
-  date: "1997",
+  date: "1997-04-20",
   lat: 27.6,
   lon: 33.967,
   cls: "cargo",
@@ -42033,11 +42491,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The bulk carrier caught fire in the Gulf of Suez (27°36′N 33°58′E / 27.600°N 33.967°E / 27.600; 33.967). She was towed into Suez, Egypt. Declared a constructive total loss, she arrived at Gadani Beach, Pakistan on 29 September for scrapping.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1997"
+  ]
  },
  {
   name: "Cheuk Yang",
-  date: "1997",
+  date: "1997-04-27",
   lat: 34.317,
   lon: 126.117,
   cls: "cargo",
@@ -42045,11 +42505,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The LPG tanker capsized off \"Chindo\" (34°19′N 126°07′E / 34.317°N 126.117°E / 34.317; 126.117). She was reported to have founder on 4 May with the loss of one of her eleven crew. Nine people were reported missing.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1997"
+  ]
  },
  {
   name: "Salvia",
-  date: "1997",
+  date: "1997-05-03",
   lat: -19.917,
   lon: 11.8,
   cls: "cargo",
@@ -42057,11 +42519,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The fishing vessel caught fire in the Atlantic Ocean (19°55′S 11°48′E / 19.917°S 11.800°E / -19.917; 11.800). Although the fire was extinguished that day, she foundered on 5 May (19°49′S 11°32′E / 19.817°S 11.533°E / -19.817; 11.533).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1997"
+  ]
  },
  {
   name: "Ming Hui",
-  date: "1997",
+  date: "1997-05-07",
   lat: 21.9,
   lon: 113.767,
   cls: "cargo",
@@ -42069,11 +42533,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The chemical tanker collided with Soon Li Fa ( Sierra Leone) in the South China Sea (21°54′N 113°46′E / 21.900°N 113.767°E / 21.900; 113.767). She caught fire and sank. Her eight crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1997"
+  ]
  },
  {
   name: "Beluga",
-  date: "1997",
+  date: "1997-05-09",
   lat: 59.767,
   lon: -149.517,
   cls: "cargo",
@@ -42081,11 +42547,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 17-foot (5.2 m) pleasure craft was stranded on boulders on the coast of Cheval Island (59°46′N 149°31′W / 59.767°N 149.517°W / 59.767; -149.517 (Cheval Island)) in Resurrection Bay on the south-central coast of Alaska. The four people aboard abandoned her and were rescued by a United States C...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1997"
+  ]
  },
  {
   name: "Jang Yung Lotus",
-  date: "1997",
+  date: "1997-05-14",
   lat: 34.967,
   lon: 129.167,
   cls: "cargo",
@@ -42093,11 +42561,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship collided with Lucky Star (Flag unknown) and sank off Pusan (34°58′N 129°10′E / 34.967°N 129.167°E / 34.967; 129.167). Her crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1997"
+  ]
  },
  {
   name: "Jain Hong 201",
-  date: "1997",
+  date: "1997-05-15",
   lat: 6.5,
   lon: 62.217,
   cls: "cargo",
@@ -42105,11 +42575,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The fishing vessel caught fire in the Indian Ocean (6°30′N 62°13′E / 6.500°N 62.217°E / 6.500; 62.217). She was taken in tow but subsequently foundered.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1997"
+  ]
  },
  {
   name: "Towing Witch",
-  date: "1997",
+  date: "1997-06-04",
   lat: 33.467,
   lon: -33.167,
   cls: "cargo",
@@ -42117,11 +42589,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The tug caught fire in the Atlantic Ocean 33°28′N 33°10′W / 33.467°N 33.167°W / 33.467; -33.167). She was towed in to Ponta Delgada, Azores on 10 June. Declared a constructive total loss, she arrived at Vigo, Spain on 5 August for scrapping.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1997"
+  ]
  },
  {
   name: "Rothenbach I",
-  date: "1997",
+  date: "1997-06-11",
   lat: 38.8895,
   lon: -74.6633,
   cls: "cargo",
@@ -42129,11 +42603,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The retired 165-foot (50.3 m) barge – previously the United States Navy non-self-propelled fuel oil barge YON-97 – was scuttled as an artificial reef in the North Atlantic Ocean off Cape May, New Jersey, at 38°53.368′N 074°39.800′W / 38.889467°N 74.663333°W / 38.889467; -74.663333 (Rothenbach I).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1997"
+  ]
  },
  {
   name: "Libra",
-  date: "1997",
+  date: "1997-06-12",
   lat: 39.18,
   lon: -74.5457,
   cls: "cargo",
@@ -42141,11 +42617,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The retired 195-foot (59.4 m) gravel barge was scuttled as an artificial reef in the North Atlantic Ocean 4.5 nautical miles (8.3 km) off Ocean City, New Jersey, at 39°10.801′N 074°32.741′W / 39.180017°N 74.545683°W / 39.180017; -74.545683 (Libra).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1997"
+  ]
  },
  {
   name: "Arcadia Pride",
-  date: "1997",
+  date: "1997-06-19",
   lat: 18.867,
   lon: 72.667,
   cls: "cargo",
@@ -42153,7 +42631,9 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship capsized and sank 7 nautical miles (13 km) west of the Prong's Lighthouse (18°52′N 72°40′E / 18.867°N 72.667°E / 18.867; 72.667) with the loss of six of her 33 crew. Eighteen people were reported missing.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1997"
+  ]
  },
  {
   name: "Kathy & Maria",
@@ -42169,7 +42649,7 @@ const INCIDENTS = [
  },
  {
   name: "Bifuku Maru",
-  date: "1997",
+  date: "1997-07-11",
   lat: 35.433,
   lon: 140.733,
   cls: "cargo",
@@ -42177,11 +42657,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship collided with the tanker Showa Maru (Flag unknown) and sank in Tokyo Bay (35°26′N 140°44′E / 35.433°N 140.733°E / 35.433; 140.733).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1997"
+  ]
  },
  {
   name: "Miss Mari",
-  date: "1997",
+  date: "1997-07-20",
   lat: 60,
   lon: -148.05,
   cls: "cargo",
@@ -42189,11 +42671,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 28-foot (8.5 m) longline fishing vessel sank southwest of Elrington Island (60°00′N 148°03′W / 60.000°N 148.050°W / 60.000; -148.050 (Elrington Island)) in Prince William Sound on the south-central coast of Alaska. The fishing vessel Coho II ( United States) rescued the only person on board.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1997"
+  ]
  },
  {
   name: "Pasqualle",
-  date: "1997",
+  date: "1997-07-20",
   lat: 58.8083,
   lon: -137.9458,
   cls: "cargo",
@@ -42201,11 +42685,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 32-foot (9.8 m) fishing vessel sank in the Gulf of Alaska west of Cape Fairweather (58°48′30″N 137°56′45″W / 58.80833°N 137.94583°W / 58.80833; -137.94583 (Cape Fairweather)) on the coast of Southeast Alaska after gear shifted and caused her to flood. The only person aboard survived.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1997"
+  ]
  },
  {
   name: "USS Stoddard",
-  date: "1997",
+  date: "1997-07-22",
   lat: 22.7942,
   lon: -160.6114,
   cls: "cargo",
@@ -42213,11 +42699,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The decommissioned Fletcher-class destroyer was sunk in the Pacific Ocean 64 nautical miles (119 km; 74 mi) north-northwest of Kauai, Hawaii at 22°47′39.2″N 160°36′41″W / 22.794222°N 160.61139°W / 22.794222; -160.61139 (\"USS Stoddard (DD-566)) by explosive charges planted by SEAL Team One.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1997"
+  ]
  },
  {
   name: "Bianca N",
-  date: "1997",
+  date: "1997-07-26",
   lat: 16.75,
   lon: 53.567,
   cls: "cargo",
@@ -42225,11 +42713,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship ran aground in the Indian Ocean (16°45′N 53°34′E / 16.750°N 53.567°E / 16.750; 53.567). She subsequently broke in three and sank.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1997"
+  ]
  },
  {
   name: "San Eduardo",
-  date: "1997",
+  date: "1997-08-02",
   lat: 49.5,
   lon: -9.817,
   cls: "cargo",
@@ -42237,11 +42727,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The fishing vessel caught fire in the Atlantic Ocean (49°30′N 9°49′W / 49.500°N 9.817°W / 49.500; -9.817). Her crew were rescued She was towed in to Ondarroa on 5 August. Declared a constructive total loss, she was scrapped.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1997"
+  ]
  },
  {
   name: "Sea Empress",
-  date: "1997",
+  date: "1997-08-02",
   lat: 18.767,
   lon: 72.75,
   cls: "cargo",
@@ -42249,11 +42741,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship foundered in the Indian Ocean 5 nautical miles (9.3 km) off Mandwa, India (18°46′N 72°45′E / 18.767°N 72.750°E / 18.767; 72.750).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1997"
+  ]
  },
  {
   name: "USS Southerland",
-  date: "1997",
+  date: "1997-08-02",
   lat: 34.95,
   lon: -122.133,
   cls: "cargo",
@@ -42261,11 +42755,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The decommissioned Gearing-class destroyer was sunk as a missile target in the Pacific Ocean off the coast of California at 34°57′N 122°08′W / 34.950°N 122.133°W / 34.950; -122.133 (\"USS Southerland (DD-743)).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1997"
+  ]
  },
  {
   name: "ST-18",
-  date: "1997",
+  date: "1997-08-07",
   lat: 40.1322,
   lon: -73.9324,
   cls: "cargo",
@@ -42273,11 +42769,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "Secured to the sunken wreck of the tug Rockland County by a heavy hawser, the retired 242-foot (73.8 m) tanker barge was scuttled with demolition charges as an artificial reef in the North Atlantic Ocean 3.6 nautical miles (6.7 km) off Sea Girt, New Jersey, in 70 feet (21 m) of water at 40°07.930...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1997"
+  ]
  },
  {
   name: "Anatoli I",
-  date: "1997",
+  date: "1997-08-19",
   lat: 29.2,
   lon: 126.417,
   cls: "cargo",
@@ -42285,11 +42783,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship foudered in the Pacific Ocean 250 nautical miles (460 km) west of Kagoshima, Japan (approximately 29°12′N 126°25′E / 29.200°N 126.417°E / 29.200; 126.417) with the loss of one of her nineteen crew. Four people were reported missing.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1997"
+  ]
  },
  {
   name: "Meridian",
-  date: "1997",
+  date: "1997-08-26",
   lat: 8.2,
   lon: 105.533,
   cls: "cargo",
@@ -42297,11 +42797,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship foundered in the South China Sea (8°12′N 105°32′E / 8.200°N 105.533°E / 8.200; 105.533). Her crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1997"
+  ]
  },
  {
   name: "Gino",
-  date: "1997",
+  date: "1997-08-28",
   lat: 44.867,
   lon: -8.583,
   cls: "cargo",
@@ -42309,11 +42811,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship was presumed to have foundered in the Bay of Biscay approximately 100 nautical miles (190 km) north of A Coruña, Spain (44°52′N 8°35′W / 44.867°N 8.583°W / 44.867; -8.583).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1997"
+  ]
  },
  {
   name: "Liberta",
-  date: "1997",
+  date: "1997-08-28",
   lat: 39.167,
   lon: 3.183,
   cls: "cargo",
@@ -42321,11 +42825,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship foundered in the Atlantic Ocean (39°10′N 3°11′E / 39.167°N 3.183°E / 39.167; 3.183). Her crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1997"
+  ]
  },
  {
   name: "Ronny",
-  date: "1997",
+  date: "1997-09-10",
   lat: 55.667,
   lon: -159.833,
   cls: "cargo",
@@ -42333,11 +42839,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "With no one on board, the 46-foot (14.0 m) salmon seiner ran aground and sank in Stepovak Bay (55°40′N 159°50′W / 55.667°N 159.833°W / 55.667; -159.833 (Stepovak Bay)) on the Gulf of Alaska coast of the Alaska Peninsula in Alaska.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1997"
+  ]
  },
  {
   name: "Inharrime",
-  date: "1997",
+  date: "1997-09-12",
   lat: -25.967,
   lon: 32.467,
   cls: "cargo",
@@ -42345,11 +42853,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship suffered an engine failure at Maputo. She was anchored at 25°58′S 32°28′E / 25.967°S 32.467°E / -25.967; 32.467. Subsequently foundered.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1997"
+  ]
  },
  {
   name: "Luabo",
-  date: "1997",
+  date: "1997-09-12",
   lat: -25.967,
   lon: 32.467,
   cls: "cargo",
@@ -42357,11 +42867,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The tanker suffered an engine failure at Maputo. She was anchored at 25°58′S 32°28′E / 25.967°S 32.467°E / -25.967; 32.467. Subsequently foundered.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1997"
+  ]
  },
  {
   name: "Macuse",
-  date: "1997",
+  date: "1997-09-12",
   lat: -25.967,
   lon: 32.467,
   cls: "cargo",
@@ -42369,11 +42881,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The tanker suffered an engine failure at Maputo. She was anchored at 25°58′S 32°28′E / 25.967°S 32.467°E / -25.967; 32.467. Subsequently foundered.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1997"
+  ]
  },
  {
   name: "Jerry",
-  date: "1997",
+  date: "1997-09-15",
   lat: 39.6293,
   lon: -74.0138,
   cls: "cargo",
@@ -42381,11 +42895,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The retired 42-foot (12.8 m) tug was scuttled as an artificial reef in the North Atlantic Ocean 6.5 nautical miles (12.0 km) off Harvey Cedars, New Jersey, in 80 feet (24 m) of water at 39°37.757′N 074°00.828′W / 39.629283°N 74.013800°W / 39.629283; -74.013800 (Jerry).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1997"
+  ]
  },
  {
   name: "Corriente",
-  date: "1997",
+  date: "1997-09-24",
   lat: 20.4,
   lon: 136.1,
   cls: "cargo",
@@ -42393,11 +42909,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The bulk carrier ran aground on Okinotori, Japan (20°24′N 136°06′E / 20.400°N 136.100°E / 20.400; 136.100).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1997"
+  ]
  },
  {
   name: "Nilgiri",
-  date: "1997",
+  date: "1997-09-24",
   lat: 6.817,
   lon: 79.8,
   cls: "cargo",
@@ -42405,11 +42923,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The offshore supply vessel capsized and sank in the Indian Ocean (6°49′N 79°48′E / 6.817°N 79.800°E / 6.817; 79.800). Her crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1997"
+  ]
  },
  {
   name: "ICL Vikraman",
-  date: "1997",
+  date: "1997-09-26",
   lat: 2.3,
   lon: 101.85,
   cls: "cargo",
@@ -42417,11 +42937,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The bulk carrier collided with the ore-bulk-oil carrier Mount I (Flag unknown) off Port Dickson, Malaysia (2°18′N 101°51′E / 2.300°N 101.850°E / 2.300; 101.850). She broke in two and sank with the loss of two of her 34 crew. Twenty-seven people were reported misisng.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1997"
+  ]
  },
  {
   name: "Nina T",
-  date: "1997",
+  date: "1997-09-27",
   lat: 42.5689,
   lon: -70.6754,
   cls: "cargo",
@@ -42429,11 +42951,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 70-foot (21 m) fishing trawler was scuttled sometime in September in 100 feet (30 m) of water off Eastern Point in Gloucester, Massachusetts, at 42°34.133′N 070°40.522′W / 42.568883°N 70.675367°W / 42.568883; -70.675367 (Nina T).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1997"
+  ]
  },
  {
   name: "Janet",
-  date: "1997",
+  date: "1997-10-01",
   lat: 30.25,
   lon: -86.383,
   cls: "cargo",
@@ -42441,11 +42965,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 85-foot (26 m) decommissioned tugboat was scuttled as an artificial reef in 93 feet (28 m) of water off Destin, Florida (30°15′N 86°23′W / 30.250°N 86.383°W / 30.250; -86.383) in the Gulf of Mexico.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1997"
+  ]
  },
  {
   name: "USS YON-81",
-  date: "1997",
+  date: "1997-10-08",
   lat: 40.0305,
   lon: -73.9946,
   cls: "cargo",
@@ -42453,11 +42979,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "Loaded with discarded tires, the decommissioned 165-foot (50 m) non-self-propelled fuel oil barge was scuttled as an artificial reef in the North Atlantic Ocean 2 nautical miles (3.7 km) off Mantoloking, New Jersey, at 40°01.832′N 073°59.677′W / 40.030533°N 73.994617°W / 40.030533; -73.994617 (US...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1997"
+  ]
  },
  {
   name: "USS YON-84",
-  date: "1997",
+  date: "1997-10-08",
   lat: 40.0098,
   lon: -73.9899,
   cls: "cargo",
@@ -42465,11 +42993,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "Loaded with discarded tires, the decommissioned 174-foot (53 m) non-self-propelled fuel oil barge was scuttled as an artificial reef in the North Atlantic Ocean 2 nautical miles (3.7 km) off Mantoloking, New Jersey, at 40°00.587′N 073°59.391′W / 40.009783°N 73.989850°W / 40.009783; -73.989850 (US...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1997"
+  ]
  },
  {
   name: "Black Sea T",
-  date: "1997",
+  date: "1997-10-20",
   lat: 38.15,
   lon: 25.917,
   cls: "cargo",
@@ -42477,11 +43007,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship foundered in the Mediterranean Sea 4 nautical miles (7.4 km) off Cape Mastikho, Chios, Greece (38°09′N 25°55′E / 38.150°N 25.917°E / 38.150; 25.917). One of her 24 crew was reported missing.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1997"
+  ]
  },
  {
   name: "Corrinte",
-  date: "1997",
+  date: "1997-10-20",
   lat: 20.4,
   lon: 136.1,
   cls: "cargo",
@@ -42489,11 +43021,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "Typhoon Joan: The bulk carrier sank at Okinotori, Japan (20°24′N 136°06′E / 20.400°N 136.100°E / 20.400; 136.100).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1997"
+  ]
  },
  {
   name: "Northern Voyager",
-  date: "1997",
+  date: "1997-11-02",
   lat: 42.5742,
   lon: -70.6049,
   cls: "cargo",
@@ -42501,11 +43035,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "While undergoing sea trials after a refit, the 120-foot (36.6 m), 196-gross ton fishing vessel sank without loss of life in 175 feet (53 m) of water in the Atlantic Ocean off Gloucester, Massachusetts, 2.5 nautical miles (4.6 km) east of Eastern Point Light at 42°34.451′N 070°36.295′W / 42.574183...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1997"
+  ]
  },
  {
   name: "Chu Hai",
-  date: "1997",
+  date: "1997-11-11",
   lat: 33.933,
   lon: 130.95,
   cls: "cargo",
@@ -42513,11 +43049,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship collided with the ro-ro ship Asian Hibiscus ( Indonesia) and sank in the Kanmon Strait (33°56′N 130°57′E / 33.933°N 130.950°E / 33.933; 130.950) with the loss of two of her 24 crew.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1997"
+  ]
  },
  {
   name: "Don Ricardo",
-  date: "1997",
+  date: "1997-11-12",
   lat: 37.667,
   lon: 24.217,
   cls: "cargo",
@@ -42525,11 +43063,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship collided with Muhieddiene VII ( Syria) and foundered in the Mediterranean Sea off Kea, Greece (37°40′N 24°13′E / 37.667°N 24.217°E / 37.667; 24.217) Five of her crew were reported missing.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1997"
+  ]
  },
  {
   name: "Seiun Maru No.20",
-  date: "1997",
+  date: "1997-11-15",
   lat: 39.9,
   lon: 142.033,
   cls: "cargo",
@@ -42537,11 +43077,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship collided with Sumiho Maru No.75 ( Japan). She capsized and sank 4.9 nautical miles (9 km) off Tanohata (39°54′N 142°02′E / 39.900°N 142.033°E / 39.900; 142.033) with the loss of one of her five crew. Three people were reported missing.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1997"
+  ]
  },
  {
   name: "Green Lily",
-  date: "1997",
+  date: "1997-11-19",
   lat: 59.917,
   lon: -0.817,
   cls: "cargo",
@@ -42549,11 +43091,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship ran aground at Bressay, Shetland Islands, United Kingdom (59°55′N 0°49′W / 59.917°N 0.817°W / 59.917; -0.817) after her engine failed in a storm. All fifteen crew were rescued by the Lerwick lifeboat and a helicopter, although the winchman of the helicopter was killed after his win...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1997"
+  ]
  },
  {
   name: "September Song",
-  date: "1997",
+  date: "1997-11-20",
   lat: 58.95,
   lon: -152.25,
   cls: "cargo",
@@ -42561,11 +43105,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 33-foot (10 m) longline cod-fishing vessel flooded and sank in the Gulf of Alaska off Southeast Alaska southwest of Baranof Island (58°57′N 152°15′W / 58.950°N 152.250°W / 58.950; -152.250 (Barren Islands)) after her scuppers became clogged with fish. Both crew members survived.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1997"
+  ]
  },
  {
   name: "Apanchanit No.5",
-  date: "1997",
+  date: "1997-11-22",
   lat: 34.8,
   lon: 129.683,
   cls: "cargo",
@@ -42573,11 +43119,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: ".The LPG tanker capsized and sank 12 nautical miles (22 km) north east of the Mitsujima Lighthouse, Japan (34°48′N 129°41′E / 34.800°N 129.683°E / 34.800; 129.683).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1997"
+  ]
  },
  {
   name: "Abdelrahman",
-  date: "1997",
+  date: "1997-11-23",
   lat: 32.717,
   lon: 20.95,
   cls: "cargo",
@@ -42585,11 +43133,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship ran aground at Tulmaytha, Libya (32°43′N 20°57′E / 32.717°N 20.950°E / 32.717; 20.950). She subsequently broke in two and was a total loss.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1997"
+  ]
  },
  {
   name: "MSC Carla",
-  date: "1997",
+  date: "1997-11-24",
   lat: 39.517,
   lon: -25.017,
   cls: "cargo",
@@ -42597,11 +43147,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The container ship broke in two in the Atlantic Ocean (39°31′N 25°01′W / 39.517°N 25.017°W / 39.517; -25.017). the bow section sank on 30 November. The stern section was towed to Gijón, Spain. Subsequently sold for scrapping.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1997"
+  ]
  },
  {
   name: "Equator Joy",
-  date: "1997",
+  date: "1997-12-13",
   lat: 3.2,
   lon: 108.933,
   cls: "cargo",
@@ -42609,11 +43161,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship in the South China Sea (3°12′N 108°56′E / 3.200°N 108.933°E / 3.200; 108.933). Her eighteen crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1997"
+  ]
  },
  {
   name: "HMAS Swan",
-  date: "1997",
+  date: "1997-12-14",
   lat: -33.5506,
   lon: 115.1006,
   cls: "cargo",
@@ -42621,11 +43175,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The decommissioned River-class destroyer escort was scuttled in the Indian Ocean approximately 1.3 nautical miles (2.4 km) from Point Picquet near Dunsborough, Western Australia, at 33°33′02″S 115°06′02″E / 33.55056°S 115.10056°E / -33.55056; 115.10056 to serve as a recreational dive site.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1997"
+  ]
  },
  {
   name: "Golden Eagle",
-  date: "1997",
+  date: "1997-12-19",
   lat: 40.1365,
   lon: -73.935,
   cls: "cargo",
@@ -42633,11 +43189,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The retired 80-foot (24.4 m) fishing trawler was scuttled as an artificial reef in the North Atlantic Ocean 3.6 nautical miles (6.7 km) off Sea Girt, New Jersey, at 40°08.190′N 073°56.100′W / 40.136500°N 73.935000°W / 40.136500; -73.935000 (Golden Eagle).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1997"
+  ]
  },
  {
   name: "Restorer",
-  date: "1997",
+  date: "1997-12-19",
   lat: 40.1334,
   lon: -73.9338,
   cls: "cargo",
@@ -42645,11 +43203,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "While under tow with the retired fishing trawler Golden Eagle ( United States) to a location 3.6 nautical miles (6.7 km) off Sea Girt, New Jersey, to be scuttled as an artificial reef, the retired 62-foot (18.9 m) tug sank unexpectedly in the North Atlantic Ocean at 40°08.005′N 073°56.025′W / 40....",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1997"
+  ]
  },
  {
   name: "Anjana",
-  date: "1997",
+  date: "1997-12-20",
   lat: 57.133,
   lon: 5,
   cls: "cargo",
@@ -42657,11 +43217,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship foundered in the North Sea (57°08′N 5°00′E / 57.133°N 5.000°E / 57.133; 5.000). Her eleven crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1997"
+  ]
  },
  {
   name: "Morning Dew",
-  date: "1997",
+  date: "1997-12-29",
   lat: 32.817,
   lon: -79.917,
   cls: "cargo",
@@ -42669,11 +43231,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 34-foot (10.4 m) sailboat struck the rock jetty in the shipping channel of Charleston Harbor 32°49′N 79°55′W / 32.817°N 79.917°W / 32.817; -79.917 (Charleston Harbor). All four people aboard died.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1997"
+  ]
  },
  {
   name: "Happy Hooker II",
-  date: "1997",
+  date: "1997-12-30",
   lat: 56.833,
   lon: -154.167,
   cls: "cargo",
@@ -42681,11 +43245,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 28-foot (8.5 m) dive boat iced up, dragged her anchor, and sank in Alitak Bay 56°50′N 154°10′W / 56.833°N 154.167°W / 56.833; -154.167 (Alitak Bay) on the coast of Alaska's Kodiak Island. All three people aboard survived.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1997"
+  ]
  },
  {
   name: "Altnes",
-  date: "1998",
+  date: "1998-01-13",
   lat: 56.733,
   lon: 11.867,
   cls: "cargo",
@@ -42693,11 +43259,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The bulk carrier collided with Shannon (Flag unknown) in the Kattegat (56°44′N 11°52′E / 56.733°N 11.867°E / 56.733; 11.867). She capsized, sinking on 15 January. Her seventeen crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1998"
+  ]
  },
  {
   name: "New Baron",
-  date: "1998",
+  date: "1998-01-15",
   lat: 35.367,
   lon: 129.367,
   cls: "cargo",
@@ -42705,11 +43273,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship ran aground and sank off Ulsan, South Korea (35°22′N 129°22′E / 35.367°N 129.367°E / 35.367; 129.367). Five of her crew were killed, twelve were reported missing. She was refloated on 20 August. Declared a constructive total loss, she was towed to Pusan, South Korea for scrapping.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1998"
+  ]
  },
  {
   name: "Agios Panteleimon",
-  date: "1998",
+  date: "1998-01-17",
   lat: 38.833,
   lon: 7.983,
   cls: "cargo",
@@ -42717,11 +43287,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship foundered in the Mediterranean Sea south west of Sardinia, Italy (38°50′N 7°59′E / 38.833°N 7.983°E / 38.833; 7.983) with the loss of two of her nine crew. Five people were reported missing.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1998"
+  ]
  },
  {
   name: "Audacious II",
-  date: "1998",
+  date: "1998-01-19",
   lat: 57.4,
   lon: -13.767,
   cls: "cargo",
@@ -42729,11 +43301,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The fishing vessel foundered in the Atlantic Ocean (57°24′N 13°46′W / 57.400°N 13.767°W / 57.400; -13.767). Her crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1998"
+  ]
  },
  {
   name: "Dominion",
-  date: "1998",
+  date: "1998-01-26",
   lat: 57.5861,
   lon: -154.5139,
   cls: "cargo",
@@ -42741,11 +43315,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 66-foot (20.1 m) salmon seiner capsized and sank in the Shelikof Strait off Cape Karluk (57°35′10″N 154°30′50″W / 57.58611°N 154.51389°W / 57.58611; -154.51389 (Cape Karluk)) on the coast of Alaska's Kodiak Island after her catch shifted. Her crew of three survived.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1998"
+  ]
  },
  {
   name: "Yu Hwa No.2",
-  date: "1998",
+  date: "1998-01-29",
   lat: 34.767,
   lon: 127.767,
   cls: "cargo",
@@ -42753,11 +43329,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The LPG tanker sank at Yeosu, South Korea (34°46′N 127°46′E / 34.767°N 127.767°E / 34.767; 127.767). A crew member was reported missing. She was refloated on 3 February. Declared a constructive total loss, she arrived at Pusan, South Korean under tow on 25 February for scrapping.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1998"
+  ]
  },
  {
   name: "Vegas",
-  date: "1998",
+  date: "1998-02-01",
   lat: 59.25,
   lon: 22.3,
   cls: "cargo",
@@ -42765,11 +43343,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The fishing vessel was sunk by ice in the Baltic Sea (59°15′N 22°18′E / 59.250°N 22.300°E / 59.250; 22.300). Three of her five crew were reported missing.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1998"
+  ]
  },
  {
   name: "Delfin del Mediterra",
-  date: "1998",
+  date: "1998-02-02",
   lat: 35.567,
   lon: -13.067,
   cls: "cargo",
@@ -42777,11 +43357,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship foundered in the Mediterranean Sea (35°34′N 13°04′W / 35.567°N 13.067°W / 35.567; -13.067) with the loss of one of her fourteen crew.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1998"
+  ]
  },
  {
   name: "Dogruyollar IV",
-  date: "1998",
+  date: "1998-02-02",
   lat: 38.717,
   lon: 9.85,
   cls: "cargo",
@@ -42789,11 +43371,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship foundered in the Mediterranean Sea off Cape Carbonara, Sicily, Italy (38°43′N 9°51′E / 38.717°N 9.850°E / 38.717; 9.850). Her eleven crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1998"
+  ]
  },
  {
   name: "Antelope",
-  date: "1998",
+  date: "1998-02-05",
   lat: 34.3,
   lon: 137.417,
   cls: "cargo",
@@ -42801,11 +43385,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship capsized and sank 28 nautical miles (52 km) south of Cape Irago, Japan (34°18′N 137°25′E / 34.300°N 137.417°E / 34.300; 137.417) with the loss of four of her eight crew. One person was reported missing.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1998"
+  ]
  },
  {
   name: "Mansei Maru No.21",
-  date: "1998",
+  date: "1998-02-05",
   lat: 50.033,
   lon: 156.4,
   cls: "cargo",
@@ -42813,11 +43399,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The fishing vessel collided with Taian Maru No.128 ( Japan) and sank in the Pacific Ocean (50°02′N 156°24′E / 50.033°N 156.400°E / 50.033; 156.400).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1998"
+  ]
  },
  {
   name: "Fei Cui Hai",
-  date: "1998",
+  date: "1998-02-07",
   lat: 9.517,
   lon: 110.55,
   cls: "cargo",
@@ -42825,11 +43413,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The bulk carrier foundered in the South China Sea (9°31′N 110°33′E / 9.517°N 110.550°E / 9.517; 110.550). Four of her 34 crew were rescued. The rest were reported missing.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1998"
+  ]
  },
  {
   name: "Ha Thanh",
-  date: "1998",
+  date: "1998-02-08",
   lat: 33.967,
   lon: 130.9,
   cls: "cargo",
@@ -42837,11 +43427,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship ran aground off Shimonoseki, Japan (33°58′N 130°54′E / 33.967°N 130.900°E / 33.967; 130.900). Her 21 crew were rescued by helicopter. She was refloated on 29 March. Declared a constructive total loss, she ws taken to Wakamatsu, Japan for scrapping.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1998"
+  ]
  },
  {
   name: "Kamiji",
-  date: "1998",
+  date: "1998-02-11",
   lat: 34.033,
   lon: 134.467,
   cls: "cargo",
@@ -42849,11 +43441,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The ro-ro ship foundered in the Pacific Ocean (34°02′N 134°28′E / 34.033°N 134.467°E / 34.033; 134.467).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1998"
+  ]
  },
  {
   name: "Geir Peder",
-  date: "1998",
+  date: "1998-02-15",
   lat: 70.817,
   lon: 30.95,
   cls: "cargo",
@@ -42861,11 +43455,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The fishing vessel foundered in the Barents Sea 27 nautical miles (50 km) north north west of Vardo (70°49′N 30°57′E / 70.817°N 30.950°E / 70.817; 30.950) with the loss of one of her twelve crew.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1998"
+  ]
  },
  {
   name: "Marie Bouanga",
-  date: "1998",
+  date: "1998-02-17",
   lat: 53.8,
   lon: 6.35,
   cls: "cargo",
@@ -42873,11 +43469,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship collided with Zircone ( Italy) near Borkum Riff, Germany (53°48′N 6°21′E / 53.800°N 6.350°E / 53.800; 6.350). She was declared a constructive total loss and subsequently scrapped at Ghent, East Flanders, Belgium.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1998"
+  ]
  },
  {
   name: "Adria",
-  date: "1998",
+  date: "1998-02-22",
   lat: 34.717,
   lon: -7.183,
   cls: "cargo",
@@ -42885,11 +43483,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship caught fire in the Mediterranean Sea off Casablanca, Morocco (34°43′N 7°11′W / 34.717°N 7.183°W / 34.717; -7.183) with the loss of three of her sixteen crew. She was towed in to Cádiz, Spain, then to Puerto de Santa Maria, where she arrived on 26 February. Declared a constructive t...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1998"
+  ]
  },
  {
   name: "Platon",
-  date: "1998",
+  date: "1998-02-22",
   lat: -34.4,
   lon: 25.55,
   cls: "cargo",
@@ -42897,11 +43497,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The bulk carrier collided with Trust 38 ( Singapore) in the Indian Ocean (34°24′S 25°33′E / 34.400°S 25.550°E / -34.400; 25.550). Platon put in to Port Elizabeth, South Africa, where she was declared a constructive total loss. She arrived at Alang, India under tow on 31 December for scrapping.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1998"
+  ]
  },
  {
   name: "Sundari",
-  date: "1998",
+  date: "1998-02-25",
   lat: 20.033,
   lon: 72.6,
   cls: "cargo",
@@ -42909,11 +43511,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship foundered 4 nautical miles (7.4 km) off the mouth of the Dhanu River, Bangladesh (20°02′N 72°36′E / 20.033°N 72.600°E / 20.033; 72.600).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1998"
+  ]
  },
  {
   name: "Florida Seahorse",
-  date: "1998",
+  date: "1998-02-26",
   lat: 29,
   lon: -90.567,
   cls: "cargo",
@@ -42921,11 +43525,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The tug foundered in the Atlantic Ocean (29°00′N 90°34′W / 29.000°N 90.567°W / 29.000; -90.567). Her five crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1998"
+  ]
  },
  {
   name: "Golden Union",
-  date: "1998",
+  date: "1998-03-10",
   lat: -31.683,
   lon: 29.567,
   cls: "cargo",
@@ -42933,11 +43539,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship sprang a leak off Port St. Johns, South Africa (31°41′S 29°34′E / 31.683°S 29.567°E / -31.683; 29.567). Her 33 crew were rescued. She was towed in to Cape Town, South Africa on 28 March. Declared a constructive total loss, she arrived at Alang, India on 14 February 1999 for scrapping.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1998"
+  ]
  },
  {
   name: "Soho Maru Noo.31",
-  date: "1998",
+  date: "1998-03-10",
   lat: 44.45,
   lon: 147.983,
   cls: "cargo",
@@ -42945,11 +43553,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The fishing vessel foundered in the Pacific Ocean (44°27′N 147°59′E / 44.450°N 147.983°E / 44.450; 147.983).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1998"
+  ]
  },
  {
   name: "Peix Del Mar Seite",
-  date: "1998",
+  date: "1998-03-17",
   lat: 30.917,
   lon: -10.25,
   cls: "cargo",
@@ -42957,11 +43567,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The fishing vessel capsized and sank in the Atlantic Ocean 38 nautical miles (70 km) off Agadir, Morocco (30°55′N 10°15′W / 30.917°N 10.250°W / 30.917; -10.250). Five of her fifteen crew were rescued, the rest were reported missing.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1998"
+  ]
  },
  {
   name: "Dahlia",
-  date: "1998",
+  date: "1998-03-21",
   lat: -34.7,
   lon: 18.133,
   cls: "cargo",
@@ -42969,11 +43581,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The fishing vessel foundered in the Atlantic Ocean 27 nautical miles (50 km) south of Cape Point (34°42′S 18°08′E / 34.700°S 18.133°E / -34.700; 18.133). Her crew survived.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1998"
+  ]
  },
  {
   name: "Demetrios II",
-  date: "1998",
+  date: "1998-03-23",
   lat: 34.783,
   lon: 32.383,
   cls: "cargo",
@@ -42981,11 +43595,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "Demetrios II aground The cargo ship ran aground 3 nautical miles (5.6 km) off the Paphos Lighthouse, Greece (34°47′N 32°23′E / 34.783°N 32.383°E / 34.783; 32.383) in bad weather. All eight crew were rescued by helicopter. She was a total loss.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1998"
+  ]
  },
  {
   name: "Autobahn",
-  date: "1998",
+  date: "1998-03-26",
   lat: 36.517,
   lon: 22.117,
   cls: "cargo",
@@ -42993,11 +43609,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The ro-ro ship lost her rudder in the Mediterranean Sea (36°31′N 22°07′E / 36.517°N 22.117°E / 36.517; 22.117). She was towed in to Piraeus, Greece on 29 March. Declared a constructive total loss, She arrived at Aliağa, Turkey on 17 April for scrapping.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1998"
+  ]
  },
  {
   name: "Kubanskiy Rybak",
-  date: "1998",
+  date: "1998-03-29",
   lat: 74.483,
   lon: 18.75,
   cls: "cargo",
@@ -43005,11 +43623,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The fishing vessel ran aground on Bear Island, Norway (74°29′N 18°45′E / 74.483°N 18.750°E / 74.483; 18.750). Her 30 crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1998"
+  ]
  },
  {
   name: "Kol-181",
-  date: "1998",
+  date: "1998-03-31",
   lat: 54.95,
   lon: 15.5,
   cls: "cargo",
@@ -43017,11 +43637,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The fishing vessel collided with the ferry Kaunas ( Panama) and sank 13 nautical miles (24 km) east of Bornholm, Denmark (54°57′N 15°30′E / 54.950°N 15.500°E / 54.950; 15.500). Her eight crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1998"
+  ]
  },
  {
   name: "Ocean Way",
-  date: "1998",
+  date: "1998-04-04",
   lat: 47.917,
   lon: -52.967,
   cls: "cargo",
@@ -43029,11 +43651,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The fishing vessel foundered in the Atlantic Ocean (47°55′N 52°58′W / 47.917°N 52.967°W / 47.917; -52.967). Her ten crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1998"
+  ]
  },
  {
   name: "USS Hull",
-  date: "1998",
+  date: "1998-04-07",
   lat: 32.5836,
   lon: -120.5334,
   cls: "cargo",
@@ -43041,11 +43665,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The decommissioned Forrest Sherman-class destroyer was sunk as a target in the Pacific Ocean off the United States West Coast at 32°35′00.9″N 120°32′00.3″W / 32.583583°N 120.533417°W / 32.583583; -120.533417 (\"USS Hull (DD-945)\").",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1998"
+  ]
  },
  {
   name: "Faithful III",
-  date: "1998",
+  date: "1998-04-08",
   lat: 57.367,
   lon: -14.9,
   cls: "cargo",
@@ -43053,11 +43679,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The fishing vessel collided with the fishing trawler Challenge II ( United Kingdom) and sank in the Atlantic Ocean off Rockall (57°22′N 14°54′W / 57.367°N 14.900°W / 57.367; -14.900). Her six crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1998"
+  ]
  },
  {
   name: "Chian Mariner",
-  date: "1998",
+  date: "1998-04-10",
   lat: -16.9761,
   lon: 9.1083,
   cls: "cargo",
@@ -43065,11 +43693,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The bulk carrier foundered in the Atlantic Ocean 160 nautical miles (300 km) off the coast of Angola (16°58′34″S 9°06′30″E / 16.97611°S 9.10833°E / -16.97611; 9.10833). Her 25 crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1998"
+  ]
  },
  {
   name: "Don Mario",
-  date: "1998",
+  date: "1998-04-10",
   lat: 36.767,
   lon: -0.233,
   cls: "cargo",
@@ -43077,11 +43707,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship foundered in the Atlantic Ocean 300 nautical miles (560 km) off Gibraltar (36°46′N 0°14′W / 36.767°N 0.233°W / 36.767; -0.233). Fourteen of her crew were rescued, three were reported missing.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1998"
+  ]
  },
  {
   name: "Lyn",
-  date: "1998",
+  date: "1998-04-15",
   lat: 42.533,
   lon: -9.383,
   cls: "cargo",
@@ -43089,11 +43721,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship foundered in the Bay of Biscay 60 nautical miles (110 km) off A Coruña, Spain (42°32′N 9°23′W / 42.533°N 9.383°W / 42.533; -9.383). Her crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1998"
+  ]
  },
  {
   name: "Rema",
-  date: "1998",
+  date: "1998-04-25",
   lat: 54.7,
   lon: -0.133,
   cls: "cargo",
@@ -43101,11 +43735,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship foundered in the North Sea (54°42′N 0°08′W / 54.700°N 0.133°W / 54.700; -0.133). Her five crew were reported missing.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1998"
+  ]
  },
  {
   name: "Evanick",
-  date: "1998",
+  date: "1998-04-26",
   lat: 54.783,
   lon: -156.283,
   cls: "cargo",
@@ -43113,11 +43749,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "After the 36-gross ton, 50-foot (15.2 m) fishing vessel's EPIRB sent a distress signal, a United States Coast Guard helicopter found her capsized south of the Shelikof Strait near the south coast of the Alaska Peninsula in Alaska 17 nautical miles (31 km; 20 mi) east-southeast of Cape Providence ...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1998"
+  ]
  },
  {
   name: "Elisa B.",
-  date: "1998",
+  date: "1998-02-06",
   lat: 33.71,
   lon: -7.975,
   cls: "cargo",
@@ -43125,11 +43763,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The ro-ro ship foundered in the Atlantic Ocean (33°42′36″N 7°58′30″W / 33.71000°N 7.97500°W / 33.71000; -7.97500).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1998"
+  ]
  },
  {
   name: "Riptide",
-  date: "1998",
+  date: "1998-05-07",
   lat: 57.2083,
   lon: -153.1917,
   cls: "cargo",
@@ -43137,11 +43777,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 8-gross ton, 32-foot (9.8 m) longline cod-fishing vessel burned and sank in Amee Bay (57°12′30″N 153°11′30″W / 57.20833°N 153.19167°W / 57.20833; -153.19167 (Amee Bay)) near Old Harbor, Alaska. The fishing vessel Sarah M ( United States) rescued all three members of her crew.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1998"
+  ]
  },
  {
   name: "Lorvon",
-  date: "1998",
+  date: "1998-05-16",
   lat: 53.5639,
   lon: -168,
   cls: "cargo",
@@ -43149,11 +43791,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 50-foot (15.2 m) longline halibut-fishing vessel sank in the Bering Sea northeast of Umnak Island in the Aleutian Islands 2 nautical miles (3.7 km; 2.3 mi) east of Cape Tanak (53°33′50″N 168°00′00″W / 53.56389°N 168.00000°W / 53.56389; -168.00000 (Cape Tanak)). The fishing vessel Heritage ( U...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1998"
+  ]
  },
  {
   name: "Wanda",
-  date: "1998",
+  date: "1998-05-20",
   lat: 55.233,
   lon: 15.65,
   cls: "cargo",
@@ -43161,11 +43805,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The fishing vessel foundered in the Baltic Sea (55°14′N 15°39′E / 55.233°N 15.650°E / 55.233; 15.650). Her three crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1998"
+  ]
  },
  {
   name: "Caytrans Caribe",
-  date: "1998",
+  date: "1998-05-23",
   lat: 15.4733,
   lon: -72.5033,
   cls: "cargo",
@@ -43173,11 +43819,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship sprang a leak in the Caribbean Sea (15°28′24″N 72°30′12″W / 15.47333°N 72.50333°W / 15.47333; -72.50333). Her crew were rescued and she was presumed to have subsequently foundered.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1998"
+  ]
  },
  {
   name: "Merit",
-  date: "1998",
+  date: "1998-05-28",
   lat: 60.55,
   lon: -148.1625,
   cls: "cargo",
@@ -43185,11 +43833,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 32-foot (9.8 m) salmon gillnet fishing vessel was destroyed by fire in Prince William Sound on the south-central coast of Alaska near Port Nellie Juan (60°33′00″N 148°09′45″W / 60.55000°N 148.16250°W / 60.55000; -148.16250 (Port Nellie Juan)). Her crew of two survived.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1998"
+  ]
  },
  {
   name: "Manuel Belgrano",
-  date: "1998",
+  date: "1998-05-30",
   lat: 21.833,
   lon: 72.467,
   cls: "cargo",
@@ -43197,11 +43847,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The LPG tanker ran aground in the Indian Ocean (21°50′N 72°28′E / 21.833°N 72.467°E / 21.833; 72.467) and became hogged. She was a total loss.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1998"
+  ]
  },
  {
   name: "Sea Star",
-  date: "1998",
+  date: "1998-06-03",
   lat: 11.683,
   lon: -74.883,
   cls: "cargo",
@@ -43209,11 +43861,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship collided with the fishing vessel Masayoshi Maru No.8 ( Japan) and sank in the Caribbean Sea (11°41′N 74°53′W / 11.683°N 74.883°W / 11.683; -74.883). Two of her seven crew were reported missing.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1998"
+  ]
  },
  {
   name: "Sudur Havid",
-  date: "1998",
+  date: "1998-06-06",
   lat: -53.9167,
   lon: -41.4,
   cls: "cargo",
@@ -43221,11 +43875,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The longline-fishing vessel was lost 160 nautical miles (300 km)) west of South Georgia (53°55′00″S 41°24′00″W / 53.91667°S 41.40000°W / -53.91667; -41.40000) when pumps were unable to keep up with water that swept over the ship in a storm. Twenty-one Survivors were picked up by other vessels but...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1998"
+  ]
  },
  {
   name: "Golden Harvest",
-  date: "1998",
+  date: "1998-06-09",
   lat: 21.35,
   lon: 68.3,
   cls: "cargo",
@@ -43233,11 +43889,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The bulk carrier foundered in the Indian Ocean (21°21′N 68°18′E / 21.350°N 68.300°E / 21.350; 68.300) in a cyclone. Her 21 crew were reported missing.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1998"
+  ]
  },
  {
   name: "Indian Courier",
-  date: "1998",
+  date: "1998-06-11",
   lat: 20.983,
   lon: 71.567,
   cls: "cargo",
@@ -43245,11 +43903,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The container ship ran aground off Pipavav (20°59′N 71°34′E / 20.983°N 71.567°E / 20.983; 71.567). She was a total loss.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1998"
+  ]
  },
  {
   name: "Mert",
-  date: "1998",
+  date: "1998-06-11",
   lat: 17.433,
   lon: 55.267,
   cls: "cargo",
@@ -43257,11 +43917,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship ran aground in the Indian Ocean (17°26′N 55°16′E / 17.433°N 55.267°E / 17.433; 55.267).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1998"
+  ]
  },
  {
   name: "Alimad",
-  date: "1998",
+  date: "1998-06-13",
   lat: 14.517,
   lon: 49.133,
   cls: "cargo",
@@ -43269,11 +43931,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship capsized and sank off Mukalla, Yemen (14°31′N 49°08′E / 14.517°N 49.133°E / 14.517; 49.133). Her nineteen crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1998"
+  ]
  },
  {
   name: "Silvery Sea",
-  date: "1998",
+  date: "1998-06-14",
   lat: 55.417,
   lon: 7.45,
   cls: "cargo",
@@ -43281,11 +43945,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The fishing vessel collided with Merkur (Flag unknown) and sank in the North Sea 30 nautical miles (56 km) east of Esbjerg, Denmark (55°25′N 7°27′E / 55.417°N 7.450°E / 55.417; 7.450). Her five crew were reported missing.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1998"
+  ]
  },
  {
   name: "World Peace",
-  date: "1998",
+  date: "1998-06-28",
   lat: 11.433,
   lon: 62.85,
   cls: "cargo",
@@ -43293,11 +43959,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship foundered in the Indian Ocean (11°26′N 62°51′E / 11.433°N 62.850°E / 11.433; 62.850). Her 21 crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1998"
+  ]
  },
  {
   name: "Wooyang Honey",
-  date: "1998",
+  date: "1998-06-29",
   lat: 23,
   lon: 116.583,
   cls: "cargo",
@@ -43305,11 +43973,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship foundered in the South China Sea (23°00′N 116°35′E / 23.000°N 116.583°E / 23.000; 116.583). Her sixteen crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1998"
+  ]
  },
  {
   name: "Rothenbach II",
-  date: "1998",
+  date: "1998-07-10",
   lat: 39.2416,
   lon: -74.3581,
   cls: "cargo",
@@ -43317,11 +43987,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The retired 165-foot (50.3 m) gasoline barge was scuttled as an artificial reef in the North Atlantic Ocean 7.2 nautical miles (13.3 km; 8.3 mi) off Atlantic City, New Jersey, at 39°14.498′N 074°21.483′W / 39.241633°N 74.358050°W / 39.241633; -74.358050 (Rothenbach II).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1998"
+  ]
  },
  {
   name: "Rautz",
-  date: "1998",
+  date: "1998-07-13",
   lat: 35.117,
   lon: -9.283,
   cls: "cargo",
@@ -43329,11 +44001,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship foundered in the Atlantic Ocean 120 nautical miles (220 km) north of Cape St. Vincent, Portugal (35°07′N 9°17′W / 35.117°N 9.283°W / 35.117; -9.283). Six of her ten crew were rescued, the rest were reported missing.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1998"
+  ]
  },
  {
   name: "USS YW-127",
-  date: "1998",
+  date: "1998-07-16",
   lat: 40.107,
   lon: -73.691,
   cls: "cargo",
@@ -43341,11 +44015,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The decommissioned 165-foot (50.3 m) water barge was scuttled as an artificial reef in 125 feet (38 m) of water in the North Atlantic Ocean off New Jersey at 40°06.419′N 073°41.460′W / 40.106983°N 73.691000°W / 40.106983; -73.691000 (YW-127). Her wreck was named \"Mako Mania.\"",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1998"
+  ]
  },
  {
   name: "Louanna",
-  date: "1998",
+  date: "1998-07-22",
   lat: -23.733,
   lon: 14.067,
   cls: "cargo",
@@ -43353,11 +44029,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The fishing vessel foundered in the Atlantic Ocean (23°44′S 14°04′E / 23.733°S 14.067°E / -23.733; 14.067). Her thirteen crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1998"
+  ]
  },
  {
   name: "USS Somers",
-  date: "1998",
+  date: "1998-07-22",
   lat: 22.35,
   lon: -160.967,
   cls: "cargo",
@@ -43365,11 +44043,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "After use as a target for two AGM-142 Have Nap missiles fired by two United States Air Force B-52 Stratofortress aircraft the previous day during the RIMPAC 98 exercise, the decommissioned Forrest Sherman-class destroyer was sunk in the Pacific Ocean northwest of Kauai, Hawaii, at 22°21′N 160°58′...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1998"
+  ]
  },
  {
   name: "Dong Yeong No.310",
-  date: "1998",
+  date: "1998-07-29",
   lat: -49.0978,
   lon: -45.1167,
   cls: "cargo",
@@ -43377,11 +44057,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The fishing vessel caught fire and sank in the Atlantic Ocean (49°05′52″S 45°07′00″W / 49.09778°S 45.11667°W / -49.09778; -45.11667). Her 33 crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1998"
+  ]
  },
  {
   name: "Denisse Marie",
-  date: "1998",
+  date: "1998-08-04",
   lat: 12.175,
   lon: -69.9633,
   cls: "cargo",
@@ -43389,11 +44071,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship ran aground in Puerto Escondido Bay (12°10′30″N 69°57′48″W / 12.17500°N 69.96333°W / 12.17500; -69.96333) and was abandoned by her crew. She was a total loss.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1998"
+  ]
  },
  {
   name: "Unnamed tanker",
-  date: "1998",
+  date: "1998-08-08",
   lat: 40.1292,
   lon: -73.9391,
   cls: "cargo",
@@ -43401,11 +44085,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 85-foot (25.9 m) bow section of the incomplete tanker was scuttled as an artificial reef in the North Atlantic Ocean 3.6 nautical miles (6.7 km; 4.1 mi) off Sea Girt, New Jersey, in 70 feet (21 m) of water at 40°07.750′N 073°56.345′W / 40.129167°N 73.939083°W / 40.129167; -73.939083 (\"Ocean ...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1998"
+  ]
  },
  {
   name: "Melanie M.",
-  date: "1998",
+  date: "1998-08-09",
   lat: 18.967,
   lon: 13.25,
   cls: "cargo",
@@ -43413,11 +44099,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship sprang a leak in the Red Sea (18°58′N 13°15′E / 18.967°N 13.250°E / 18.967; 13.250). Her crew were resued. She was presumed to have subsequently foundered.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1998"
+  ]
  },
  {
   name: "Perseus",
-  date: "1998",
+  date: "1998-08-11",
   lat: 12.55,
   lon: 47.783,
   cls: "cargo",
@@ -43425,11 +44113,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship, which had caught fire on 4 August, foundered in the Indian Ocean (12°33′N 47°47′E / 12.550°N 47.783°E / 12.550; 47.783). Her 25 crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1998"
+  ]
  },
  {
   name: "Jackie-R",
-  date: "1998",
+  date: "1998-08-18",
   lat: 57.9778,
   lon: -134.7625,
   cls: "cargo",
@@ -43437,11 +44127,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 49-foot (14.9 m) salmon seiner capsized and sank in Square Cove (57°58′40″N 134°45′45″W / 57.97778°N 134.76250°W / 57.97778; -134.76250 (Square Cove)) on the west coast of Admiralty Island in Chatham Strait in the Alexander Archipelago in Southeast Alaska when fish on her deck shifted during ...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1998"
+  ]
  },
  {
   name: "Sea Prospect",
-  date: "1998",
+  date: "1998-08-26",
   lat: 24.483,
   lon: 130.617,
   cls: "cargo",
@@ -43449,11 +44141,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The bulk carrier capsized and sank off Okinawa, Japan (24°29′N 130°37′E / 24.483°N 130.617°E / 24.483; 130.617). Eleven of her 21 crew were rescued, the rest were reported missing.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1998"
+  ]
  },
  {
   name: "Fighter I",
-  date: "1998",
+  date: "1998-09-01",
   lat: 35.317,
   lon: 31.717,
   cls: "cargo",
@@ -43461,11 +44155,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship sprang a leak in the Mediterranean Sea 40 nautical miles (74 km) south west of Paphos, Cyprus (35°19′N 31°43′E / 35.317°N 31.717°E / 35.317; 31.717). Her ten crew were rescued. She was towed in to Latchi, Cyprus on 4 September. Declared a constructive total loss, she arrived at Ali...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1998"
+  ]
  },
  {
   name: "Skarvoy",
-  date: "1998",
+  date: "1998-09-06",
   lat: 15.75,
   lon: -23.75,
   cls: "cargo",
@@ -43473,11 +44169,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The fishing vessel foundered in the Atlantic Ocean (15°45′N 23°45′W / 15.750°N 23.750°W / 15.750; -23.750). Her crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1998"
+  ]
  },
  {
   name: "Enso Kodiak II",
-  date: "1998",
+  date: "1998-09-07",
   lat: 29.283,
   lon: -89.05,
   cls: "cargo",
@@ -43485,11 +44183,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The offshore supply vessel capsized and sank in the Gulf of Mexico approximately 180 nautical miles (330 km) south of New Orleans, Louisiana (29°17′N 89°03′W / 29.283°N 89.050°W / 29.283; -89.050). Her seventeen crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1998"
+  ]
  },
  {
   name: "Rosemount",
-  date: "1998",
+  date: "1998-09-07",
   lat: 59.333,
   lon: 1.4,
   cls: "cargo",
@@ -43497,11 +44197,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The fishing vessel sank in the North Sea 170 nautical miles (310 km) north east of Aberdeen (59°20′N 1°24′E / 59.333°N 1.400°E / 59.333; 1.400). Her seven crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1998"
+  ]
  },
  {
   name: "Shelagh K.",
-  date: "1998",
+  date: "1998-09-22",
   lat: 42.383,
   lon: -70.067,
   cls: "cargo",
@@ -43509,11 +44211,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The fishing vessel capsized and sank in the Atlantic Ocean 19 nautical miles (35 km) east of Provincetown, Massachusetts (42°23′N 70°04′W / 42.383°N 70.067°W / 42.383; -70.067). Her four crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1998"
+  ]
  },
  {
   name: "USS Belknap",
-  date: "1998",
+  date: "1998-09-24",
   lat: 36.5168,
   lon: -71.9668,
   cls: "cargo",
@@ -43521,11 +44225,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The decommissioned Belknap-class guided-missile cruiser was sunk as a target in the Atlantic Ocean at 36°31′00.3″N 071°58′00.5″W / 36.516750°N 71.966806°W / 36.516750; -71.966806 (\"USS Belknap (CG-266)\").",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1998"
+  ]
  },
  {
   name: "Spika",
-  date: "1998",
+  date: "1998-10-02",
   lat: 43.217,
   lon: 145.783,
   cls: "cargo",
@@ -43533,11 +44239,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The fishing vessel foundered in the Sea of Okhotsk off Shiashkotan (43°13′N 145°47′E / 43.217°N 145.783°E / 43.217; 145.783). Her eight crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1998"
+  ]
  },
  {
   name: "Dong Won No.259",
-  date: "1998",
+  date: "1998-10-05",
   lat: -47.117,
   lon: 168.217,
   cls: "cargo",
@@ -43545,11 +44253,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The fishing vessel ran aground on Breaksea Island, New Zealand (47°07′S 168°13′E / 47.117°S 168.217°E / -47.117; 168.217). She sank on 8 October. Her 39 crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1998"
+  ]
  },
  {
   name: "Chun Il",
-  date: "1998",
+  date: "1998-10-15",
   lat: 32.885,
   lon: 132.4567,
   cls: "cargo",
@@ -43557,11 +44267,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship ran aground off Sukumo, Japan (32°53′06″N 132°27′24″E / 32.88500°N 132.45667°E / 32.88500; 132.45667) and was abandoned by her crew. She broke in two on 17 October and sank on 19 October.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1998"
+  ]
  },
  {
   name: "Aster",
-  date: "1998",
+  date: "1998-10-16",
   lat: 56.083,
   lon: 7.983,
   cls: "cargo",
@@ -43569,11 +44281,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship capsized and sank in the North Sea (56°05′N 7°59′E / 56.083°N 7.983°E / 56.083; 7.983) with the loss of three of her eleven crew. Three people were reported missing.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1998"
+  ]
  },
  {
   name: "Burgundy Clipper",
-  date: "1998",
+  date: "1998-10-16",
   lat: 41.583,
   lon: -9.317,
   cls: "cargo",
@@ -43581,11 +44295,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship foundered in the Atlantic Ocean (41°35′N 9°19′W / 41.583°N 9.317°W / 41.583; -9.317). Her crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1998"
+  ]
  },
  {
   name: "H. H. A.",
-  date: "1998",
+  date: "1998-10-16",
   lat: 25.117,
   lon: 121.217,
   cls: "cargo",
@@ -43593,11 +44309,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "Typhoon Zeb: The tanker sank off Tamsui, Taiwan(25°07′N 121°13′E / 25.117°N 121.217°E / 25.117; 121.217) with the loss of two of her fourteen crew. Five people were reported missing.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1998"
+  ]
  },
  {
   name: "Mandy Ray",
-  date: "1998",
+  date: "1998-10-16",
   lat: 40.8022,
   lon: -72.475,
   cls: "cargo",
@@ -43605,11 +44323,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The retired 126-foot (38.4 m) fishing trawler was scuttled as an artificial reef in the North Atlantic Ocean south of Long Island off Shinnecock Inlet, New York, at 40°48.133′N 072°28.500′W / 40.802217°N 72.475000°W / 40.802217; -72.475000 (Mandy Ray).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1998"
+  ]
  },
  {
   name: "Cantik",
-  date: "1998",
+  date: "1998-10-19",
   lat: 19.3,
   lon: 114.317,
   cls: "cargo",
@@ -43617,11 +44337,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship foundered in the South China Sea (19°18′N 114°19′E / 19.300°N 114.317°E / 19.300; 114.317). Twenty-five of her 27 crew were rescued. The other two were reported missing.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1998"
+  ]
  },
  {
   name: "Ocean Hope I",
-  date: "1998",
+  date: "1998-10-29",
   lat: 57.5861,
   lon: -154.5139,
   cls: "cargo",
@@ -43629,11 +44351,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 92-foot (28.0 m) cod trawler capsized and sank in the Shelikof Strait off Cape Karluk (57°35′10″N 154°30′50″W / 57.58611°N 154.51389°W / 57.58611; -154.51389 (Cape Karluk)) on Kodiak Island. Her crew of four survived.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1998"
+  ]
  },
  {
   name: "Ochakov",
-  date: "1998",
+  date: "1998-11-02",
   lat: 47.15,
   lon: 152.233,
   cls: "cargo",
@@ -43641,11 +44365,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The fishing vessel ran aground off Shimushir, Kuril Islands (47°09′N 152°14′E / 47.150°N 152.233°E / 47.150; 152.233). Her crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1998"
+  ]
  },
  {
   name: "Pescalanza",
-  date: "1998",
+  date: "1998-11-02",
   lat: 50.3,
   lon: -10.933,
   cls: "cargo",
@@ -43653,11 +44379,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The fishing vessel capsized and sank in the Atlantic Ocean 50°18′N 10°56′W / 50.300°N 10.933°W / 50.300; -10.933) with the loss of four of her twelve crew. Two people were reported missing.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1998"
+  ]
  },
  {
   name: "Atlantic Prize",
-  date: "1998",
+  date: "1998-11-06",
   lat: 44.0117,
   lon: -52.4767,
   cls: "cargo",
@@ -43665,11 +44393,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The fishing vessel foundered in the Atlantic Ocean (44°00′42″N 52°28′36″W / 44.01167°N 52.47667°W / 44.01167; -52.47667). Her six crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1998"
+  ]
  },
  {
   name: "Camisard",
-  date: "1998",
+  date: "1998-11-13",
   lat: 51.217,
   lon: 1.7,
   cls: "cargo",
@@ -43677,11 +44407,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The fishing vessel foundered in the Strait of Dover (51°13′N 1°42′E / 51.217°N 1.700°E / 51.217; 1.700). Her seven crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1998"
+  ]
  },
  {
   name: "Jing Shui Quan",
-  date: "1998",
+  date: "1998-11-18",
   lat: 24.15,
   lon: 118.533,
   cls: "cargo",
@@ -43689,11 +44421,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The container ship foundered off Xiamen (24°09′N 118°32′E / 24.150°N 118.533°E / 24.150; 118.533).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1998"
+  ]
  },
  {
   name: "Miyahata",
-  date: "1998",
+  date: "1998-11-18",
   lat: 24.933,
   lon: 120.1,
   cls: "cargo",
@@ -43701,11 +44435,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship foundered off the coast of Taiwan (24°56′N 120°06′E / 24.933°N 120.100°E / 24.933; 120.100). Seven of her seventeen crew were rescued, the rest were reported missing.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1998"
+  ]
  },
  {
   name: "Sonnodd",
-  date: "1998",
+  date: "1998-11-22",
   lat: 58.283,
   lon: 8.583,
   cls: "cargo",
@@ -43713,11 +44449,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship ran aground and sank at Haakallen (58°17′N 8°35′E / 58.283°N 8.583°E / 58.283; 8.583) with the loss of one of her four crew.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1998"
+  ]
  },
  {
   name: "Sputnik",
-  date: "1998",
+  date: "1998-09-25",
   lat: 46.533,
   lon: 141.233,
   cls: "cargo",
@@ -43725,11 +44463,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The fishing vessel was sunk by ice off Sakhalin (46°32′N 141°14′E / 46.533°N 141.233°E / 46.533; 141.233). Her eighteen crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1998"
+  ]
  },
  {
   name: "Pixy Marzo",
-  date: "1998",
+  date: "1998-12-07",
   lat: 23.283,
   lon: 117.95,
   cls: "cargo",
@@ -43737,11 +44477,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship was reported in distress in the South China Sea (23°17′N 117°57′E / 23.283°N 117.950°E / 23.283; 117.950). She was on a voyage from Hong Kong to Keelung, Taiwan. No further trace.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1998"
+  ]
  },
  {
   name: "Saleh F.",
-  date: "1998",
+  date: "1998-12-07",
   lat: 20.6,
   lon: 59.4,
   cls: "cargo",
@@ -43749,11 +44491,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The refrigerated cargo ship caught fire in the Indian Ocean (20°36′N 59°24′E / 20.600°N 59.400°E / 20.600; 59.400). Her nineteen crew were rescued. She sank on 13 December.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1998"
+  ]
  },
  {
   name: "Star Sun",
-  date: "1998",
+  date: "1998-11-20",
   lat: -5.7,
   lon: 151.767,
   cls: "cargo",
@@ -43761,11 +44505,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship sank in the Bismarck Sea (5°42′S 151°46′E / 5.700°S 151.767°E / -5.700; 151.767). Her 38 crew were rescued. She was under tow from Wasum Bay to Rabaul, Papua New Guinea.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1998"
+  ]
  },
  {
   name: "Sejati",
-  date: "1998",
+  date: "1998-12-10",
   lat: 1.283,
   lon: 124.433,
   cls: "cargo",
@@ -43773,11 +44519,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The ro-ro ship was reported in a sinking condition 20 nautical miles (37 km) west of Manado. Her crew were rescued. She capsized and sank on 17 December (1°17′N 124°26′E / 1.283°N 124.433°E / 1.283; 124.433).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1998"
+  ]
  },
  {
   name: "Maria Madra",
-  date: "1998",
+  date: "1998-12-15",
   lat: 36.95,
   lon: 13.25,
   cls: "cargo",
@@ -43785,11 +44533,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship foundered in the Mediterranean Sea (36°57′N 13°15′E / 36.950°N 13.250°E / 36.950; 13.250).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1998"
+  ]
  },
  {
   name: "Bikdon",
-  date: "1998",
+  date: "1998-12-16",
   lat: 33.9733,
   lon: 130.77,
   cls: "cargo",
@@ -43797,11 +44547,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship ran aground 2.9 nautical miles (5.4 km) off the Shira-su Lighthouse, Japan. She was refloated but sank later that day (33°58′24″N 130°46′12″E / 33.97333°N 130.77000°E / 33.97333; 130.77000). Her sixteen crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1998"
+  ]
  },
  {
   name: "Sea Dog",
-  date: "1998",
+  date: "1998-12-16",
   lat: 53.683,
   lon: -13.817,
   cls: "cargo",
@@ -43809,11 +44561,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The fishing vessel sank in the Atlantic Ocean (53°41′N 13°49′W / 53.683°N 13.817°W / 53.683; -13.817). Her eighteen crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1998"
+  ]
  },
  {
   name: "Hong Chang",
-  date: "1998",
+  date: "1998-12-24",
   lat: 22.583,
   lon: 120.983,
   cls: "cargo",
@@ -43821,11 +44575,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship ran aground off the coast of Taiwan (22°35′N 120°59′E / 22.583°N 120.983°E / 22.583; 120.983). Her crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1998"
+  ]
  },
  {
   name: "Emily Brooke",
-  date: "1998",
+  date: "1998-12-26",
   lat: 55.3444,
   lon: -131.6547,
   cls: "cargo",
@@ -43833,11 +44589,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "With no one on board, the 36-foot (11.0 m) sea cucumber and sea urchin dive boat was destroyed at Bar Harbor (55°20′40″N 131°39′17″W / 55.3444356°N 131.6546628°W / 55.3444356; -131.6546628 (Bar Harbor)) at Ketchikan, Alaska, by a fire that began in her galley stove.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1998"
+  ]
  },
  {
   name: "Miintinta",
-  date: "1998",
+  date: "1998-12-28",
   lat: -36.95,
   lon: 150.7,
   cls: "cargo",
@@ -43845,11 +44603,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "1998 Sydney to Hobart Yacht Race: The badly damaged sailing yacht's crew abandoned ship in a life raft in the Tasman Sea in the vicinity of Bass Strait during a storm and were rescued without loss of life by the fishing trawler Josephine Jean. Josephine Jean took Miintinta under tow, but Miintint...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1998"
+  ]
  },
  {
   name: "Delilah",
-  date: "1999",
+  date: "1999-01-15",
   lat: 38.6757,
   lon: -74.7326,
   cls: "cargo",
@@ -43857,11 +44617,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The retired 86-foot (26.2 m) tug was scuttled as an artificial reef in the North Atlantic Ocean off the coast of Delaware in 75 feet (22.9 m) of water at 38°40.540′N 074°43.957′W / 38.675667°N 74.732617°W / 38.675667; -74.732617 (Delilah).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1999"
+  ]
  },
  {
   name: "Kae Chuck Jin",
-  date: "1999",
+  date: "1999-01-15",
   lat: 33.5,
   lon: 129.667,
   cls: "cargo",
@@ -43869,11 +44631,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The dredger sank in the East China Sea (33°30′N 129°40′E / 33.500°N 129.667°E / 33.500; 129.667) with the loss of six of her thirteen crew.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1999"
+  ]
  },
  {
   name: "Carolines",
-  date: "1999",
+  date: "1999-01-16",
   lat: 17.6617,
   lon: 132.9717,
   cls: "cargo",
@@ -43881,11 +44645,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship sprang a leak in the Pacific Ocean and was abandoned by her 23 crew. She foundered the next day (17°39′42″N 132°58′18″E / 17.66167°N 132.97167°E / 17.66167; 132.97167).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1999"
+  ]
  },
  {
   name: "Manuela Cervera",
-  date: "1999",
+  date: "1999-01-20",
   lat: -23.183,
   lon: -11.8,
   cls: "cargo",
@@ -43893,11 +44659,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The fishing vessel foundered in the Atlantic Ocean (23°11′S 11°48′W / 23.183°S 11.800°W / -23.183; -11.800). Her sixteen crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1999"
+  ]
  },
  {
   name: "Pulau Baai II",
-  date: "1999",
+  date: "1999-01-27",
   lat: -3.883,
   lon: 102.283,
   cls: "cargo",
@@ -43905,11 +44673,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship ran aground in Pulau Baai (3°53′S 102°17′E / 3.883°S 102.283°E / -3.883; 102.283). She was a total loss.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1999"
+  ]
  },
  {
   name: "Atlantos",
-  date: "1999",
+  date: "1999-01-30",
   lat: 59.7417,
   lon: -149.4667,
   cls: "cargo",
@@ -43917,11 +44687,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 38-foot (11.6 m) cod-fishing vessel iced up, capsized, and sank in Blying Sound on the south-central coast of Alaska south of Pilot Rock (59°44′30″N 149°28′00″W / 59.74167°N 149.46667°W / 59.74167; -149.46667 (Pilot Rock)). The fishing vessels Dolphin and Iceberg ( United States) rescued her ...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1999"
+  ]
  },
  {
   name: "Carcinta",
-  date: "1999",
+  date: "1999-01-30",
   lat: 19.5561,
   lon: -74.115,
   cls: "cargo",
@@ -43929,11 +44701,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The fishing vessel sprang a leak and foundered in the Atlantic Ocean (19°33′22″N 74°06′54″W / 19.55611°N 74.11500°W / 19.55611; -74.11500) Her thirteen crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1999"
+  ]
  },
  {
   name: "Kavkaz",
-  date: "1999",
+  date: "1999-01-30",
   lat: 59.425,
   lon: -151.8833,
   cls: "cargo",
@@ -43941,11 +44715,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 36-foot (11.0 m) longline cod-fishing vessel iced up and capsized 1.5 nautical miles (2.8 km; 1.7 mi) off Point Pogibshi (59°25′30″N 151°53′00″W / 59.42500°N 151.88333°W / 59.42500; -151.88333 (Point Pogibshi)) on the south-central coast of Alaska, trapping her crew of two brothers underneath...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1999"
+  ]
  },
  {
   name: "Northern Aurora",
-  date: "1999",
+  date: "1999-02-03",
   lat: 59.983,
   lon: -149.383,
   cls: "cargo",
@@ -43953,11 +44729,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 30-foot (9.1 m) longline cod-fishing vessel capsized due to icing 150 yards (140 meters) off Caines Head Beach (59°59′N 149°23′W / 59.983°N 149.383°W / 59.983; -149.383 (Caines Head Beach)) in the Caines Head State Recreation Area on the south-central coast of Alaska and washed ashore on the ...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1999"
+  ]
  },
  {
   name: "Mersinia",
-  date: "1999",
+  date: "1999-02-04",
   lat: 22.383,
   lon: -17.083,
   cls: "cargo",
@@ -43965,11 +44743,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship caught fire in the Atlantic Ocean (22°23′N 17°05′W / 22.383°N 17.083°W / 22.383; -17.083). Her crew were rescued. She was towed in to Las Palmas, Canary Islands. Declared a constructive total loss, she arrived at Santander, Spain under tow on 21 January 2000 for scrapping.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1999"
+  ]
  },
  {
   name: "Petit Folmer",
-  date: "1999",
+  date: "1999-02-05",
   lat: 55.15,
   lon: 7.233,
   cls: "cargo",
@@ -43977,11 +44757,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship foundered in the North Sea 50 nautical miles (93 km) west of Esbjerg (55°09′N 7°14′E / 55.150°N 7.233°E / 55.150; 7.233 with the loss of two of her five crew. Two people were reported missing.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1999"
+  ]
  },
  {
   name: "Express Yuso",
-  date: "1999",
+  date: "1999-02-10",
   lat: 25.417,
   lon: 121.883,
   cls: "cargo",
@@ -43989,11 +44771,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship ran aground 19 nautical miles (35 km) off Keelung, Taiwan (25°25′N 121°53′E / 25.417°N 121.883°E / 25.417; 121.883). Declared a constructive total loss, she was broken up in situ.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1999"
+  ]
  },
  {
   name: "Alexa von Mercurius",
-  date: "1999",
+  date: "1999-02-11",
   lat: 39.45,
   lon: 25.683,
   cls: "cargo",
@@ -44001,11 +44785,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship was abandoned 20 nautical miles (37 km) north east of Lesbos, Greece (39°27′N 25°41′E / 39.450°N 25.683°E / 39.450; 25.683). She subsequently came ashore on Bozcaada Island, Turkey (39°33′36″N 25°44′40″E / 39.56000°N 25.74444°E / 39.56000; 25.74444). She was a total loss.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1999"
+  ]
  },
  {
   name: "Sea Quail",
-  date: "1999",
+  date: "1999-02-18",
   lat: 57.933,
   lon: -152.833,
   cls: "cargo",
@@ -44013,11 +44799,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "With her helmsman asleep at the wheel, the 74-foot (22.6 m) fishing vessel struck Ikognak Rock (57°56′N 152°50′W / 57.933°N 152.833°W / 57.933; -152.833 (Ikognak Rock)) in Whale Passage near Kodiak, Alaska, and sank. Her crew of four was rescued from a life raft by the fishing vessel Midnight Sun...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1999"
+  ]
  },
  {
   name: "Goitume Primero",
-  date: "1999",
+  date: "1999-02-21",
   lat: 20.717,
   lon: -17.267,
   cls: "cargo",
@@ -44025,11 +44813,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The fishing vessel foundered in the Atlantic Ocean (20°43′N 17°16′W / 20.717°N 17.267°W / 20.717; -17.267). Her eighteen crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1999"
+  ]
  },
  {
   name: "Kestrel",
-  date: "1999",
+  date: "1999-02-24",
   lat: 59.583,
   lon: 1.883,
   cls: "cargo",
@@ -44037,7 +44827,9 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The fishing vessel foundered in the North Sea (59°35′N 1°53′E / 59.583°N 1.883°E / 59.583; 1.883). her six crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1999"
+  ]
  },
  {
   name: "Nicolas I. K.",
@@ -44053,7 +44845,7 @@ const INCIDENTS = [
  },
  {
   name: "Kondovyy",
-  date: "1999",
+  date: "1999-02-28",
   lat: 50.75,
   lon: 156.2,
   cls: "cargo",
@@ -44061,11 +44853,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The fishing vessel ran aground in the Kuril Islands (50°45′N 156°12′E / 50.750°N 156.200°E / 50.750; 156.200. Her seventeen crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1999"
+  ]
  },
  {
   name: "Arizona 1981",
-  date: "1999",
+  date: "1999-03-04",
   lat: 18.4983,
   lon: 119.3833,
   cls: "cargo",
@@ -44073,11 +44867,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship sprang a leak in the South China Sea (18°29′54″N 119°23′00″E / 18.49833°N 119.38333°E / 18.49833; 119.38333) and subsequently foundered. Her seventeen crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1999"
+  ]
  },
  {
   name: "Playa da Coba",
-  date: "1999",
+  date: "1999-03-21",
   lat: -50.367,
   lon: -61.4,
   cls: "cargo",
@@ -44085,11 +44881,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The fishing vessel caught fire in the Atlantic Ocean She capsized and sank the next day (50°22′S 61°24′W / 50.367°S 61.400°W / -50.367; -61.400). Her 28 crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1999"
+  ]
  },
  {
   name: "Qi Yun 881",
-  date: "1999",
+  date: "1999-03-23",
   lat: 22.15,
   lon: 114.183,
   cls: "cargo",
@@ -44097,11 +44895,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The LPG tanker collided with the container ship Qing Chun Men (Flag unknown) and sank 2.5 nautical miles (4.6 km) off Hong Kong (22°09′N 114°11′E / 22.150°N 114.183°E / 22.150; 114.183). Her fifteen crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1999"
+  ]
  },
  {
   name: "Nueva Luz Del Cantabrico",
-  date: "1999",
+  date: "1999-04-13",
   lat: 44.2,
   lon: -2.667,
   cls: "cargo",
@@ -44109,11 +44909,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The fishing vessel sprang a leak and foundered in the Bay of Biscay 50 nautical miles (93 km) north of Cape Machichaco (44°12′N 2°40′W / 44.200°N 2.667°W / 44.200; -2.667). Her twelve crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1999"
+  ]
  },
  {
   name: "Golden England",
-  date: "1999",
+  date: "1999-04-19",
   lat: 7.117,
   lon: 126.617,
   cls: "cargo",
@@ -44121,11 +44923,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship collided with the refrigerated cargo ship EW Rainier ( Panama) and sank off Davao (7°07′N 126°37′E / 7.117°N 126.617°E / 7.117; 126.617). Her 21 crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1999"
+  ]
  },
  {
   name: "Han Doo No.202",
-  date: "1999",
+  date: "1999-04-21",
   lat: -46.7,
   lon: -60.533,
   cls: "cargo",
@@ -44133,11 +44937,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The fishing vessel foundered in the Atlantic Ocean (46°42′S 60°32′W / 46.700°S 60.533°W / -46.700; -60.533) with the loss of two of her 33 crew. Two people were reported missing.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1999"
+  ]
  },
  {
   name: "Chang Shun",
-  date: "1999",
+  date: "1999-04-29",
   lat: 19.6283,
   lon: 110.9917,
   cls: "cargo",
@@ -44145,11 +44951,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship ran aground off Hainan, China (19°37′42″N 110°59′30″E / 19.62833°N 110.99167°E / 19.62833; 110.99167). Her fifteen crew were rescued. She sank the next day.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1999"
+  ]
  },
  {
   name: "Feliz Trader",
-  date: "1999",
+  date: "1999-04-29",
   lat: 19.7858,
   lon: 113.6358,
   cls: "cargo",
@@ -44157,11 +44965,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship foundered in the South China Sea (19°47′09″N 113°38′09″E / 19.78583°N 113.63583°E / 19.78583; 113.63583) with the loss of one of her 21 crew. Thirteen people were reported missing.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1999"
+  ]
  },
  {
   name: "Controller Bay",
-  date: "1999",
+  date: "1999-05-08",
   lat: 54.7861,
   lon: -164.6167,
   cls: "cargo",
@@ -44169,11 +44979,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "After her captain fell asleep at her wheel with the self-steering gear on, the 78-foot (23.8 m) fishing vessel ran onto rocks near Cave Point (54°47′10″N 164°37′00″W / 54.78611°N 164.61667°W / 54.78611; -164.61667 (Cave Point)) on Cape Mordvinof on Unimak Island in the Aleutian Islands. She broke...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1999"
+  ]
  },
  {
   name: "Margona",
-  date: "1999",
+  date: "1999-05-13",
   lat: 60.117,
   lon: 3.45,
   cls: "cargo",
@@ -44181,11 +44993,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The fishing vessel sprang a leak and sank in the North Sea 60°07′N 3°27′E / 60.117°N 3.450°E / 60.117; 3.450). Her crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1999"
+  ]
  },
  {
   name: "Denisovo",
-  date: "1999",
+  date: "1999-05-16",
   lat: 44.7,
   lon: 147.333,
   cls: "cargo",
@@ -44193,11 +45007,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The fishing vessel ran aground and sank near Iturup Island (44°42′N 147°20′E / 44.700°N 147.333°E / 44.700; 147.333). Her crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1999"
+  ]
  },
  {
   name: "Acor",
-  date: "1999",
+  date: "1999-05-22",
   lat: -10.6467,
   lon: 40.8089,
   cls: "cargo",
@@ -44205,11 +45021,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The container ship collided with the container ship Salango (Flag unknown) in the Mozambique Channel (10°38′48″S 40°48′32″E / 10.64667°S 40.80889°E / -10.64667; 40.80889). She sank the next day with the loss of two of her fourteen crew. One person was reported missing.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1999"
+  ]
  },
  {
   name: "Noualig",
-  date: "1999",
+  date: "1999-06-06",
   lat: 19.5,
   lon: -16.95,
   cls: "cargo",
@@ -44217,11 +45035,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The fishing vessel foundered in the Atlantic Ocean 30 nautical miles (56 km) west of Cape Timiris (19°30′N 16°57′W / 19.500°N 16.950°W / 19.500; -16.950). Her eighteen crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1999"
+  ]
  },
  {
   name: "Basari",
-  date: "1999",
+  date: "1999-06-09",
   lat: 25.8681,
   lon: 31.1022,
   cls: "cargo",
@@ -44229,11 +45049,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship foundered in the Mediterranean Sea (25°52′05″N 31°06′08″E / 25.86806°N 31.10222°E / 25.86806; 31.10222). Her ten crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1999"
+  ]
  },
  {
   name: "Nordic Dancer",
-  date: "1999",
+  date: "1999-06-17",
   lat: 57.8208,
   lon: -152.3333,
   cls: "cargo",
@@ -44241,11 +45063,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The charter vessel sank in the Gulf of Alaska off Kodiak Island near the tip of Spruce Cape (57°49′15″N 152°20′00″W / 57.82083°N 152.33333°W / 57.82083; -152.33333 (Spruce Cape)) northeast of Kodiak, Alaska.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1999"
+  ]
  },
  {
   name: "David T",
-  date: "1999",
+  date: "1999-07-07",
   lat: 55.4,
   lon: -131.75,
   cls: "cargo",
@@ -44253,11 +45077,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "While no one was aboard, the 32-foot (9.8 m) salmon-fishing vessel was destroyed in Refuge Cove (55°24′N 131°45′W / 55.400°N 131.750°W / 55.400; -131.750 (Refuge Cove)) in Southeast Alaska by a fire that began in her galley stove.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1999"
+  ]
  },
  {
   name: "Irene",
-  date: "1999",
+  date: "1999-07-07",
   lat: 56.3136,
   lon: -133.3281,
   cls: "cargo",
@@ -44265,11 +45091,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 37-foot (11.3 m) charter fishing vessel sank near the entrance to Cook Inlet on the south-central coast of Alaska, 8 nautical miles (15 km; 9.2 mi) south of Flat Island (56°18′49″N 133°19′41″W / 56.3136111°N 133.3280556°W / 56.3136111; -133.3280556 (Flat Island)). United States Coast Guard he...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1999"
+  ]
  },
  {
   name: "Arktis Queen",
-  date: "1999",
+  date: "1999-07-09",
   lat: -13.383,
   lon: 67.083,
   cls: "cargo",
@@ -44277,11 +45105,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship ship foundered in the South China Sea (13°23′S 67°05′E / 13.383°S 67.083°E / -13.383; 67.083). Three of her crew were rescued, five were reported missing.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1999"
+  ]
  },
  {
   name: "Excelsior Glory",
-  date: "1999",
+  date: "1999-07-09",
   lat: 16.533,
   lon: 119.617,
   cls: "cargo",
@@ -44289,11 +45119,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship struck a submerged object and sank 40 nautical miles (74 km) west of Burgos, Philippines (16°32′N 119°37′E / 16.533°N 119.617°E / 16.533; 119.617). Her 22 crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1999"
+  ]
  },
  {
   name: "Kastri",
-  date: "1999",
+  date: "1999-07-10",
   lat: 40.917,
   lon: 12.25,
   cls: "cargo",
@@ -44301,11 +45133,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship ran aground off Palmarola, Italy (40°55′N 12°15′E / 40.917°N 12.250°E / 40.917; 12.250). Her crew were rescued. She was refloated on 15 July and taken in to Gaeta. Declared a constructive total loss, she was subsequently scrapped.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1999"
+  ]
  },
  {
   name: "Humu",
-  date: "1999",
+  date: "1999-07-14",
   lat: 4.4,
   lon: 4.333,
   cls: "cargo",
@@ -44313,11 +45147,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The ship sprang a leak in the Atlantic Ocean (4°24′N 4°20′E / 4.400°N 4.333°E / 4.400; 4.333) and was presumed to have foundered. All 243 people on board were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1999"
+  ]
  },
  {
   name: "Mastropetros",
-  date: "1999",
+  date: "1999-07-14",
   lat: 37.8714,
   lon: 24.7467,
   cls: "cargo",
@@ -44325,11 +45161,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship ran aground and sank in the Aegean Sea off Andros, Greece (37°52′17″N 24°44′48″E / 37.87139°N 24.74667°E / 37.87139; 24.74667). Her crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1999"
+  ]
  },
  {
   name: "Belle-Tech",
-  date: "1999",
+  date: "1999-07-19",
   lat: 54.85,
   lon: -130.9417,
   cls: "cargo",
@@ -44337,11 +45175,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 38-foot (11.6 m) salmon-fishing vessel was wrecked on the Gilanta Rocks (54°51′00″N 130°56′30″W / 54.85000°N 130.94167°W / 54.85000; -130.94167 (Gilanta Rocks)) in Dixon Entrance in Southeast Alaska. Her crew of two abandoned ship in a small boat and was rescued by the cutter USCGC Liberty ( ...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1999"
+  ]
  },
  {
   name: "Irish Sea",
-  date: "1999",
+  date: "1999-07-24",
   lat: -52.383,
   lon: -73.667,
   cls: "cargo",
@@ -44349,11 +45189,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The refrigerated cargo ship ran aground on Bedwell Island, Western Australia (52°23′S 73°40′W / 52.383°S 73.667°W / -52.383; -73.667). She was refloated on 31 July and towed to Talcahuano, Chile, arriving on 23 August. Declared a constructive total loss, she arrived at Alang, India on 26 January ...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1999"
+  ]
  },
  {
   name: "Pelmariner",
-  date: "1999",
+  date: "1999-07-26",
   lat: 39.8,
   lon: 25.85,
   cls: "cargo",
@@ -44361,11 +45203,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The container ship collided with the container ship Pelranger (Flag unknown) and sank in the Mediterranean Sea (39°48′N 25°51′E / 39.800°N 25.850°E / 39.800; 25.850) with the loss of a crew member.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1999"
+  ]
  },
  {
   name: "Rofayda",
-  date: "1999",
+  date: "1999-07-28",
   lat: 34.7,
   lon: 34,
   cls: "cargo",
@@ -44373,11 +45217,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship exploded and sank in the Mediterranean Sea 30 nautical miles (56 km) off Cape Greco, Cyprus (34°42′N 34°00′E / 34.700°N 34.000°E / 34.700; 34.000). Six of her crew were rescued, two were reported missing.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1999"
+  ]
  },
  {
   name: "Havbas",
-  date: "1999",
+  date: "1999-07-29",
   lat: 61.917,
   lon: 4.617,
   cls: "cargo",
@@ -44385,11 +45231,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The fishing vessel collided with the cruise ship Saga Rose ( Bahamas) and sank 6 nautical miles (11 km) off Bremangerlandet (61°55′N 4°37′E / 61.917°N 4.617°E / 61.917; 4.617). Her ten crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1999"
+  ]
  },
  {
   name: "Lady Bella",
-  date: "1999",
+  date: "1999-08-08",
   lat: 33.9,
   lon: -174.4,
   cls: "cargo",
@@ -44397,11 +45245,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship caught fire in the Pacific Ocean 1,200 nautical miles (2,200 km) off Hawaii, United States (33°54′N 174°24′W / 33.900°N 174.400°W / 33.900; -174.400). Her crew were rescued by the bulk carrier Alicahue (Flag unknown). Lady Bella was towed to Oahu, Hawaii. Declared a constructive to...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1999"
+  ]
  },
  {
   name: "Crest",
-  date: "1999",
+  date: "1999-08-14",
   lat: 55.2806,
   lon: -132.025,
   cls: "cargo",
@@ -44409,11 +45259,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 48-foot (14.6 m) salmon seiner capsized and sank in 360 feet (110 m) of water off Chasina Point (55°16′50″N 132°01′30″W / 55.28056°N 132.02500°W / 55.28056; -132.02500 (Chasina Point)) in Clarence Strait in the Alexander Archipelago in Southeast Alaska. Her crew of five abandoned ship in a sk...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1999"
+  ]
  },
  {
   name: "Gerda Maria",
-  date: "1999",
+  date: "1999-08-18",
   lat: 53.467,
   lon: 2.917,
   cls: "cargo",
@@ -44421,11 +45273,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The fishing vessel caught fire in the North Sea (53°28′N 2°55′E / 53.467°N 2.917°E / 53.467; 2.917) and was abandoned by her crew. She was towed in to IJmuiden, North Holland, Netherlands on 20 August. She was declared a total loss. She arrived at Gdynia, Poland for scrapping on 31 March 2000.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1999"
+  ]
  },
  {
   name: "Iris I",
-  date: "1999",
+  date: "1999-08-29",
   lat: 41.7,
   lon: -9.7,
   cls: "cargo",
@@ -44433,11 +45287,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship foundered in the Atlantic Ocean (41°42′N 9°42′W / 41.700°N 9.700°W / 41.700; -9.700), Her eight crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1999"
+  ]
  },
  {
   name: "Sonja",
-  date: "1999",
+  date: "1999-09-01",
   lat: 50.6333,
   lon: -1.0675,
   cls: "cargo",
@@ -44445,11 +45301,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship sprang a leak in the English Channel (50°38′00″N 1°04′03″W / 50.63333°N 1.06750°W / 50.63333; -1.06750) She was towed in to Southampton, Hampshire, United Kingdom on 3 September. Declared a constructive total loss, she departed for Gijón, Spain for scrapping on 29 December.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1999"
+  ]
  },
  {
   name: "Kristina",
-  date: "1999",
+  date: "1999-09-03",
   lat: 44.333,
   lon: 33.5,
   cls: "cargo",
@@ -44457,11 +45315,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship ran aground and sank in the Black Sea (44°20′N 33°30′E / 44.333°N 33.500°E / 44.333; 33.500).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1999"
+  ]
  },
  {
   name: "Well Speeder",
-  date: "1999",
+  date: "1999-09-05",
   lat: -20.383,
   lon: 56.433,
   cls: "cargo",
@@ -44469,11 +45329,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The bulk carrier foundered in the Indian Ocean (20°23′S 56°26′E / 20.383°S 56.433°E / -20.383; 56.433). Her crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1999"
+  ]
  },
  {
   name: "Slebech Two",
-  date: "1999",
+  date: "1999-09-06",
   lat: 51.9,
   lon: -14.317,
   cls: "cargo",
@@ -44481,11 +45343,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The fishing vessel foundered in the Atlantic Ocean (51°54′N 14°19′W / 51.900°N 14.317°W / 51.900; -14.317).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1999"
+  ]
  },
  {
   name: "Jasper III",
-  date: "1999",
+  date: "1999-09-10",
   lat: 58.967,
   lon: -0.833,
   cls: "cargo",
@@ -44493,11 +45357,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The fishing vessel sprang a leak and foundered in the North Sea (58°58′N 0°50′W / 58.967°N 0.833°W / 58.967; -0.833). Her six crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1999"
+  ]
  },
  {
   name: "USCGC Red Oak",
-  date: "1999",
+  date: "1999-09-13",
   lat: 38.8854,
   lon: -74.6803,
   cls: "cargo",
@@ -44505,11 +45371,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The decommissioned coastal buoy tender was scuttled as an artificial reef in the North Atlantic Ocean off Cape May, New Jersey, in 65 feet (20 m) of water at 38°53.125′N 74°40.816′W / 38.885417°N 74.680267°W / 38.885417; -74.680267 (USCGC Red Oak).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1999"
+  ]
  },
  {
   name: "Northern Traveler",
-  date: "1999",
+  date: "1999-09-23",
   lat: 58.6,
   lon: -159.967,
   cls: "cargo",
@@ -44517,11 +45385,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "While no one was on board, the 29-foot (8.8 m) longline halibut-fishing vessel sank at Round Island (58°36′N 159°58′W / 58.600°N 159.967°W / 58.600; -159.967 (Round Island)) in Bristol Bay off the coast of Alaska.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1999"
+  ]
  },
  {
   name: "Sea Hope",
-  date: "1999",
+  date: "1999-09-24",
   lat: 34.033,
   lon: 131.767,
   cls: "cargo",
@@ -44529,11 +45399,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "Typhoon Bart: The cargo ship was driven ashore on Honshū, Japan (34°02′N 131°46′E / 34.033°N 131.767°E / 34.033; 131.767). Declared a total loss, she was broken up in situ.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1999"
+  ]
  },
  {
   name: "Sanaga",
-  date: "1999",
+  date: "1999-10-11",
   lat: -27.8511,
   lon: 43.5672,
   cls: "cargo",
@@ -44541,11 +45413,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The bulk carrier sprang a leak in the Indian Ocean 700 nautical miles (1,300 km) east north east of Durban, South Africa and was abandoned by her crew (27°51′04″S 43°34′02″E / 27.85111°S 43.56722°E / -27.85111; 43.56722). Presumed subsequently foundered.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1999"
+  ]
  },
  {
   name: "Ecowas Trader II",
-  date: "1999",
+  date: "1999-10-15",
   lat: 12.6667,
   lon: -19.8847,
   cls: "cargo",
@@ -44553,11 +45427,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship foundered in the Atlantic Ocean 100 nautical miles (190 km) off the coast of Guinea-Bissau (12°40′00″N 19°53′05″W / 12.66667°N 19.88472°W / 12.66667; -19.88472). Her seventeen crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1999"
+  ]
  },
  {
   name: "Courage",
-  date: "1999",
+  date: "1999-10-19",
   lat: 40.65,
   lon: -8.75,
   cls: "cargo",
@@ -44565,11 +45441,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship was driven ashore at São Jacinto, Portugal (40°39′N 8°45′W / 40.650°N 8.750°W / 40.650; -8.750). Her eighteen crew were rescued She broke in two on 22 October.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1999"
+  ]
  },
  {
   name: "Marva Anne",
-  date: "1999",
+  date: "1999-10-21",
   lat: 56.883,
   lon: -134.35,
   cls: "cargo",
@@ -44577,11 +45455,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 58-foot (17.7 m) longline halibut-fishing vessel sank in Stephens Passage in the Alexander Archipelago in Southeast Alaska 2.5 nautical miles (4.6 km; 2.9 mi) west of Security Bay (56°53′N 134°21′W / 56.883°N 134.350°W / 56.883; -134.350 (Security Bay)). Her crew of two put on survival suits ...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1999"
+  ]
  },
  {
   name: "Dubai Oasis",
-  date: "1999",
+  date: "1999-10-29",
   lat: 16.6,
   lon: 87.6,
   cls: "cargo",
@@ -44589,11 +45469,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship was abandoned in the Indian Ocean (16°36′N 87°36′E / 16.600°N 87.600°E / 16.600; 87.600). Her crew were rescued by the chemical tanker Jo Clipper ( Netherlands).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1999"
+  ]
  },
  {
   name: "Fixed Star",
-  date: "1999",
+  date: "1999-11-03",
   lat: 23.1597,
   lon: -82.3536,
   cls: "cargo",
@@ -44601,11 +45483,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship ran aground at Havana, Cuba (23°09′35″N 82°21′13″W / 23.15972°N 82.35361°W / 23.15972; -82.35361). She was refloated on 23 November. Declared a constructive total loss. She arrived at Veracruz, Mexico for scrapping on 31 December.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1999"
+  ]
  },
  {
   name: "Mistress",
-  date: "1999",
+  date: "1999-11-03",
   lat: 57.183,
   lon: -133.55,
   cls: "cargo",
@@ -44613,11 +45497,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 42-foot (12.8 m) crab-fishing vessel capsized and sank in bad weather in the vicinity of Cape Fanshaw (57°11′N 133°33′W / 57.183°N 133.550°W / 57.183; -133.550 (Cape Fanshaw)) near Petersburg, Alaska. All three people on board – a man and his son and daughter – perished.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1999"
+  ]
  },
  {
   name: "Bajorai",
-  date: "1999",
+  date: "1999-11-05",
   lat: 55.05,
   lon: 15.133,
   cls: "cargo",
@@ -44625,11 +45511,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The fishing vessel was driven ashore on Bornholm, Denmark (55°03′N 15°08′E / 55.050°N 15.133°E / 55.050; 15.133). She was a total loss.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1999"
+  ]
  },
  {
   name: "Dolly",
-  date: "1999",
+  date: "1999-11-05",
   lat: 14.6744,
   lon: -60.8536,
   cls: "cargo",
@@ -44637,11 +45525,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship sprang a leak and foundered in the Atlantic Ocean (14°40′28″N 60°51′13″W / 14.67444°N 60.85361°W / 14.67444; -60.85361). Her six crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1999"
+  ]
  },
  {
   name: "Mitrofania",
-  date: "1999",
+  date: "1999-11-05",
   lat: 57.067,
   lon: -53.483,
   cls: "cargo",
@@ -44649,11 +45539,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The fishing vessel was driven ashore on Cape Kasiak, Alaska (57°04′N 53°29′W / 57.067°N 53.483°W / 57.067; -53.483). She was refloated and beached at Kodiak, Alaska. She was a total loss.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1999"
+  ]
  },
  {
   name: "Chil Bosan",
-  date: "1999",
+  date: "1999-11-09",
   lat: 60.45,
   lon: 169.5,
   cls: "cargo",
@@ -44661,11 +45553,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The fishing vessel ran aground in the Bering Sea (60°27′N 169°30′E / 60.450°N 169.500°E / 60.450; 169.500). Her crew were rescued. She was a total loss.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1999"
+  ]
  },
  {
   name: "Young Chemi",
-  date: "1999",
+  date: "1999-11-09",
   lat: 34.9,
   lon: 129.033,
   cls: "cargo",
@@ -44673,11 +45567,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The chemical tanker foundered in the East China Sea (34°54′N 129°02′E / 34.900°N 129.033°E / 34.900; 129.033) with the loss of a crew member and two reported missing.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1999"
+  ]
  },
  {
   name: "Eliza",
-  date: "1999",
+  date: "1999-11-25",
   lat: 10.3525,
   lon: 84.2167,
   cls: "cargo",
@@ -44685,11 +45581,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship caught fire and exploded and sank in the Indian Ocean (10°21′09″N 84°13′00″E / 10.35250°N 84.21667°E / 10.35250; 84.21667). Her crew were rescued by the tanker Rabindranath Tagore ( India).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1999"
+  ]
  },
  {
   name: "Emma Jane",
-  date: "1999",
+  date: "1999-11-26",
   lat: 58.1842,
   lon: -0.4858,
   cls: "cargo",
@@ -44697,11 +45595,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The fishing vessel foundered in the North Sea (58°11′03″N 0°29′09″W / 58.18417°N 0.48583°W / 58.18417; -0.48583) Her six crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1999"
+  ]
  },
  {
   name: "Havsoki",
-  date: "1999",
+  date: "1999-11-27",
   lat: 55.133,
   lon: 8.4,
   cls: "cargo",
@@ -44709,11 +45609,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The fishing vessel ran aground in the North Sea (55°08′N 8°24′E / 55.133°N 8.400°E / 55.133; 8.400). She was refloated but consequently sank. Her four crew were rescued. The wreck was refloated in April 2000 and scrapped at Esbjerg, Denmark.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1999"
+  ]
  },
  {
   name: "Avacha-101",
-  date: "1999",
+  date: "1999-12-03",
   lat: 48.7739,
   lon: 144.0386,
   cls: "cargo",
@@ -44721,11 +45623,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The fishing vessel ran aground off East Sakhalin Island (48°46′26″N 144°02′19″E / 48.77389°N 144.03861°E / 48.77389; 144.03861) and caught fire. Her crew were rescued. She was a total loss.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1999"
+  ]
  },
  {
   name: "Waldorf",
-  date: "1999",
+  date: "1999-12-03",
   lat: 39.4797,
   lon: -74.1847,
   cls: "cargo",
@@ -44733,7 +45637,9 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The retired 110-foot (33.5 m) crane barge was scuttled as an artificial reef in the North Atlantic Ocean 4 nautical miles (7.4 km; 4.6 mi) off Holgate, New Jersey, at 39°28.780′N 074°11.084′W / 39.479667°N 74.184733°W / 39.479667; -74.184733 (Waldorf).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1999"
+  ]
  },
  {
   name: "Anyo Maru #1",
@@ -44749,7 +45655,7 @@ const INCIDENTS = [
  },
  {
   name: "Hatafulu Maru No.58",
-  date: "1999",
+  date: "1999-12-09",
   lat: 34.383,
   lon: 134.017,
   cls: "cargo",
@@ -44757,11 +45663,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The dredger collided with Alice (Flag unknown) and sank in the Indian Ocean (34°23′N 134°01′E / 34.383°N 134.017°E / 34.383; 134.017). Four crew were rescued, one was reported missing. She was subsequently refloated, and was scrapped at Etajima in July 2000.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1999"
+  ]
  },
  {
   name: "Violet Ocean",
-  date: "1999",
+  date: "1999-12-15",
   lat: 22.817,
   lon: 117.3,
   cls: "cargo",
@@ -44769,11 +45677,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship foundered in the South China Sea (22°49′N 117°18′E / 22.817°N 117.300°E / 22.817; 117.300). Her crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1999"
+  ]
  },
  {
   name: "Capricorn",
-  date: "1999",
+  date: "1999-12-16",
   lat: 15.65,
   lon: -71.183,
   cls: "cargo",
@@ -44781,11 +45691,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship capsized and sank in the Caribbean Sea 90 nautical miles (170 km) north west of Aruba (15°39′N 71°11′W / 15.650°N 71.183°W / 15.650; -71.183) with the loss of one of her twelve crew.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1999"
+  ]
  },
  {
   name: "Donal Paraic",
-  date: "1999",
+  date: "1999-12-16",
   lat: 43.5842,
   lon: -9.2847,
   cls: "cargo",
@@ -44793,11 +45705,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship foundered in the Atlantic Ocean 36 nautical miles (67 km) north west of A Coruña, Spain (43°35′03″N 9°17′05″W / 43.58417°N 9.28472°W / 43.58417; -9.28472) with the loss of two of her six crew. One person was reported missing.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1999"
+  ]
  },
  {
   name: "Xin Zhu Jiang",
-  date: "1999",
+  date: "1999-12-21",
   lat: 23.667,
   lon: 119.983,
   cls: "cargo",
@@ -44805,11 +45719,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The bulk carrier foundered in the South China Sea (23°40′N 119°59′E / 23.667°N 119.983°E / 23.667; 119.983). Twenty-eight of her crew were rescued, one was reported missing.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1999"
+  ]
  },
  {
   name: "Barde Team",
-  date: "1999",
+  date: "1999-12-24",
   lat: -6.017,
   lon: 78.633,
   cls: "cargo",
@@ -44817,11 +45733,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship sprang a leak and foundered in the South China Sea (6°01′S 78°38′E / 6.017°S 78.633°E / -6.017; 78.633). Her crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1999"
+  ]
  },
  {
   name: "Hedlo",
-  date: "1999",
+  date: "1999-12-25",
   lat: 59.35,
   lon: 5.017,
   cls: "cargo",
@@ -44829,11 +45747,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship was driven ashore on Urter Island, Norway (59°21′N 5°01′E / 59.350°N 5.017°E / 59.350; 5.017). Her seven crew were rescued. She was a total loss.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_1999"
+  ]
  },
  {
   name: "Raduga",
-  date: "2000",
+  date: "2000-01-04",
   lat: 57.617,
   lon: -152.167,
   cls: "cargo",
@@ -44841,11 +45761,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 35-foot (11 m) longline cod-fishing vessel capsized and sank in the Gulf of Alaska approximately 5 nautical miles (9.3 km; 5.8 mi) off Cape Chiniak (57°37′N 152°10′W / 57.617°N 152.167°W / 57.617; -152.167 (Cape Chiniak)) on Kodiak Island after her fiberglass hull fractured. Her three-man cre...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2000"
+  ]
  },
  {
   name: "Grand Arabella",
-  date: "2000",
+  date: "2000-01-10",
   lat: 15.9,
   lon: 53.4,
   cls: "cargo",
@@ -44853,11 +45775,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The ro-ro ship foundered in the Indian Ocean (15°54′N 53°24′E / 15.900°N 53.400°E / 15.900; 53.400). Her seventeen crew were rescued by the container ship Kota Perdana (Flag unknown).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2000"
+  ]
  },
  {
   name: "Otliv",
-  date: "2000",
+  date: "2000-01-10",
   lat: 46.233,
   lon: 141.9,
   cls: "cargo",
@@ -44865,11 +45789,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The fishing vessel ran aground in the Strait of Tartary (46°14′N 141°54′E / 46.233°N 141.900°E / 46.233; 141.900). She was a total loss.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2000"
+  ]
  },
  {
   name: "Halgafelli",
-  date: "2000",
+  date: "2000-01-11",
   lat: 69.1,
   lon: 15.75,
   cls: "cargo",
@@ -44877,11 +45803,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship ran aground north of the Anda Lighthouse, Norway and was abandoned by her seven crew. She floated off later that day and sank west of Nordmela (69°06′N 15°45′E / 69.100°N 15.750°E / 69.100; 15.750)",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2000"
+  ]
  },
  {
   name: "Ross Alcedo",
-  date: "2000",
+  date: "2000-01-16",
   lat: 50.417,
   lon: -6.933,
   cls: "cargo",
@@ -44889,11 +45817,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The fishing vessel caught fire in the Atlantic Ocean (50°25′N 6°56′W / 50.417°N 6.933°W / 50.417; -6.933. She was towed in to Falmouth, Cornwall the next day. Declared a total loss, she was consequently scrapped.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2000"
+  ]
  },
  {
   name: "Yu Tai No.6",
-  date: "2000",
+  date: "2000-01-20",
   lat: 24.95,
   lon: 120.5,
   cls: "cargo",
@@ -44901,11 +45831,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship foundered in the South China Sea (24°57′N 120°30′E / 24.950°N 120.500°E / 24.950; 120.500) with the loss of all but one of her crew.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2000"
+  ]
  },
  {
   name: "Phoenix Seven",
-  date: "2000",
+  date: "2000-01-27",
   lat: 25.283,
   lon: 121.7,
   cls: "cargo",
@@ -44913,11 +45845,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship foundered in the Taiwan Strait (25°17′N 121°42′E / 25.283°N 121.700°E / 25.283; 121.700). Her crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2000"
+  ]
  },
  {
   name: "Rui Da",
-  date: "2000",
+  date: "2000-01-27",
   lat: 11.783,
   lon: 109.9,
   cls: "cargo",
@@ -44925,11 +45859,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship foundered in the South China Sea (11°47′N 109°54′E / 11.783°N 109.900°E / 11.783; 109.900). Her 25 crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2000"
+  ]
  },
  {
   name: "Yiaw Yang",
-  date: "2000",
+  date: "2000-01-28",
   lat: 15.517,
   lon: 117.05,
   cls: "cargo",
@@ -44937,11 +45873,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship foundered in the South China Sea (15°31′N 117°03′E / 15.517°N 117.050°E / 15.517; 117.050). Her crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2000"
+  ]
  },
  {
   name: "Zafir",
-  date: "2000",
+  date: "2000-02-13",
   lat: 38.567,
   lon: 16.7,
   cls: "cargo",
@@ -44949,11 +45887,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship collided with Espresso Catania ( Italy) and sank 7 nautical miles (13 km) off Punta Stilo, Italy (38°34′N 16°42′E / 38.567°N 16.700°E / 38.567; 16.700). Three of her crew died, ten were reported missing.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2000"
+  ]
  },
  {
   name: "Dae Woong No.5",
-  date: "2000",
+  date: "2000-02-16",
   lat: -49.6,
   lon: -61.267,
   cls: "cargo",
@@ -44961,11 +45901,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The fishing vessel collided with the fishing vessel Shinwoo No.111 ( South Korea) and sank in the Atlantic Ocean (49°36′S 61°16′W / 49.600°S 61.267°W / -49.600; -61.267). Her 29 crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2000"
+  ]
  },
  {
   name: "Thor Emilie",
-  date: "2000",
+  date: "2000-02-17",
   lat: 37.533,
   lon: 2.183,
   cls: "cargo",
@@ -44973,11 +45915,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship exploded, caught fire and sank in the Mediterranean Sea (37°32′N 2°11′E / 37.533°N 2.183°E / 37.533; 2.183). Six of her seven crew were reported missing.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2000"
+  ]
  },
  {
   name: "Lam Son 04",
-  date: "2000",
+  date: "2000-02-18",
   lat: 20.667,
   lon: 106.817,
   cls: "cargo",
@@ -44985,11 +45929,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship collided with Palembang Caraka Jaya Niaga III-37 ( Indonesia) and sank 20 nautical miles (37 km) off Hòn Dáu Island (20°40′N 106°49′E / 20.667°N 106.817°E / 20.667; 106.817). Three of her crew were reported missing.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2000"
+  ]
  },
  {
   name: "Lina Star",
-  date: "2000",
+  date: "2000-02-21",
   lat: 36.5,
   lon: 23.017,
   cls: "cargo",
@@ -44997,11 +45943,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship foundered in Vatika Bay (36°30′N 23°01′E / 36.500°N 23.017°E / 36.500; 23.017). Her eight crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2000"
+  ]
  },
  {
   name: "Stavraetos",
-  date: "2000",
+  date: "2000-02-28",
   lat: 6.767,
   lon: 91.25,
   cls: "cargo",
@@ -45009,11 +45957,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "cargo ship caught fire in the Indian Ocean (6°46′N 91°15′E / 6.767°N 91.250°E / 6.767; 91.250). She was taken in tow, arriving at Singapore on 13 March. Declared a constructive total loss, she arrived at Xinhui, China for scrapping on 5 June.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2000"
+  ]
  },
  {
   name: "Golden Dragon",
-  date: "2000",
+  date: "2000-03-01",
   lat: 21,
   lon: 118,
   cls: "cargo",
@@ -45021,11 +45971,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship was presumed to have foundered in the Taiwan Strait (21°00′N 118°00′E / 21.000°N 118.000°E / 21.000; 118.000) on this date. Sixteen of her 22 crew were rescued. Four died and two were reported missing.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2000"
+  ]
  },
  {
   name: "Iugo",
-  date: "2000",
+  date: "2000-03-04",
   lat: 52.2169,
   lon: 3.5,
   cls: "cargo",
@@ -45033,11 +45985,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship foundered in the North Sea (52°13′01″N 3°30′00″E / 52.21694°N 3.50000°E / 52.21694; 3.50000). All ten people on board were rescued. The wreck was subsequently cut up and removed.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2000"
+  ]
  },
  {
   name: "Seafresh 1",
-  date: "2000",
+  date: "2000-03-09",
   lat: -43.333,
   lon: -176.75,
   cls: "cargo",
@@ -45045,11 +45999,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The fishing vessel caught fire in the Pacific Ocean (43°20′S 176°45′W / 43.333°S 176.750°W / -43.333; -176.750). the fire was extinguished and she was taken in tow for the Chatham Islands, where she sank on 17 March.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2000"
+  ]
  },
  {
   name: "Kastor Too",
-  date: "2000",
+  date: "2000-03-10",
   lat: 13,
   lon: -53.217,
   cls: "cargo",
@@ -45057,11 +46013,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The bulk carrier suffered an engine room fire and sank in the Indian Ocean (13°00′N 53°13′W / 13.000°N 53.217°W / 13.000; -53.217). Her eighteen crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2000"
+  ]
  },
  {
   name: "Ana Mercedes",
-  date: "2000",
+  date: "2000-03-19",
   lat: 14.25,
   lon: -68.767,
   cls: "cargo",
@@ -45069,11 +46027,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship sprang a leak and sank in the Atlantic Ocean (14°15′N 68°46′W / 14.250°N 68.767°W / 14.250; -68.767). Her ten crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2000"
+  ]
  },
  {
   name: "Annandale",
-  date: "2000",
+  date: "2000-03-23",
   lat: 60.1,
   lon: -0.633,
   cls: "cargo",
@@ -45081,11 +46041,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The fishing vessel was abandoned in the North Sea. Her crew were rescued by the fishing vessel Endeavour ( United Kingdom), which took her in tow. Annandale subsequently foundered (60°06′N 0°38′W / 60.100°N 0.633°W / 60.100; -0.633).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2000"
+  ]
  },
  {
   name: "Leader L.",
-  date: "2000",
+  date: "2000-03-23",
   lat: 35.717,
   lon: -58.233,
   cls: "cargo",
@@ -45093,11 +46055,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The bulk carrier foundered in the Atlantic Ocean 360 nautical miles (670 km) north east of Bermuda (35°43′N 58°14′W / 35.717°N 58.233°W / 35.717; -58.233). Of her 31 crew, six died, twelve were reported missing and thirteen survived.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2000"
+  ]
  },
  {
   name: "Martina",
-  date: "2000",
+  date: "2000-03-28",
   lat: 56.267,
   lon: 12.417,
   cls: "cargo",
@@ -45105,11 +46069,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The chemical tanker collided with Werder Bremen ( Antigua and Barbuda) off the Hoganas Peninsula, Sweden (56°16′N 12°25′E / 56.267°N 12.417°E / 56.267; 12.417 and sank with the loss of five of her 20 crew.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2000"
+  ]
  },
  {
   name: "USCGC Point Swift",
-  date: "2000",
+  date: "2000-03-30",
   lat: 38.8603,
   lon: -74.6767,
   cls: "cargo",
@@ -45117,11 +46083,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The decommissioned 83-foot (25.3 m) Point-class cutter was scuttled as an artificial reef in the North Atlantic Ocean off Cape May, New Jersey, at 38°51.620′N 074°40.600′W / 38.860333°N 74.676667°W / 38.860333; -74.676667 (Point Swift).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2000"
+  ]
  },
  {
   name: "Bu Il",
-  date: "2000",
+  date: "2000-04-14",
   lat: 32.6178,
   lon: 125.6517,
   cls: "cargo",
@@ -45129,11 +46097,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The chemical tanker collided with Sunyang Chemi I ( Panama) and capsized off Cheju Island (32°37′04″N 125°39′06″E / 32.61778°N 125.65167°E / 32.61778; 125.65167). She sank on 17 April. Her thirteen crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2000"
+  ]
  },
  {
   name: "Sun Bird",
-  date: "2000",
+  date: "2000-04-16",
   lat: 13.067,
   lon: -69.85,
   cls: "cargo",
@@ -45141,11 +46111,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The research vessel foundered in the Atlantic Ocean (13°04′N 69°51′W / 13.067°N 69.850°W / 13.067; -69.850). Her thirteen crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2000"
+  ]
  },
  {
   name: "Mera I",
-  date: "2000",
+  date: "2000-04-22",
   lat: 49.833,
   lon: -11.4,
   cls: "cargo",
@@ -45153,11 +46125,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The fishing vessel foundered in the Atlantic Ocean (49°50′N 11°24′W / 49.833°N 11.400°W / 49.833; -11.400). Her thirteen crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2000"
+  ]
  },
  {
   name: "Progress",
-  date: "2000",
+  date: "2000-05-01",
   lat: 57,
   lon: 0.517,
   cls: "cargo",
@@ -45165,11 +46139,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The fishing vessel foundered in the North Sea (57°00′N 0°31′E / 57.000°N 0.517°E / 57.000; 0.517). Her crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2000"
+  ]
  },
  {
   name: "Chwan Yi No.1",
-  date: "2000",
+  date: "2000-05-14",
   lat: -37.1903,
   lon: 8.055,
   cls: "cargo",
@@ -45177,11 +46153,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The fishing vessel foundered in the Atlantic Ocean (37°11′25″S 8°03′18″E / 37.19028°S 8.05500°E / -37.19028; 8.05500). Her 23 crew and two ship's dogs were rescued by the bulk carrier Rahmi Pak (Flag unknown).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2000"
+  ]
  },
  {
   name: "Skryplyov",
-  date: "2000",
+  date: "2000-05-15",
   lat: 43.05,
   lon: 134.333,
   cls: "cargo",
@@ -45189,11 +46167,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship foundered in Valentine Bay (43°03′N 134°20′E / 43.050°N 134.333°E / 43.050; 134.333). Her fourteen crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2000"
+  ]
  },
  {
   name: "Evelyn",
-  date: "2000",
+  date: "2000-05-19",
   lat: 12.983,
   lon: 47.967,
   cls: "cargo",
@@ -45201,11 +46181,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The bulk carrier caught fire east of Aden and sank (12°59′N 47°58′E / 12.983°N 47.967°E / 12.983; 47.967). Her nineteen crew were rescued by Stolt Vestland ( Liberia).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2000"
+  ]
  },
  {
   name: "Orsay",
-  date: "2000",
+  date: "2000-05-27",
   lat: 37.467,
   lon: 16.1,
   cls: "cargo",
@@ -45213,11 +46195,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship foundered in the Mediterranean Sea 20 nautical miles (37 km) south east of Cape Spartivento, Sardinia, Italy (37°28′N 16°06′E / 37.467°N 16.100°E / 37.467; 16.100). Her crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2000"
+  ]
  },
  {
   name: "Nordfrakt",
-  date: "2000",
+  date: "2000-05-29",
   lat: 38.617,
   lon: -9.683,
   cls: "cargo",
@@ -45225,11 +46209,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship collided with the container ship Hyundai Emperor ( United Kingdom) and sank off Lisbon, Portugal (38°37′N 9°41′W / 38.617°N 9.683°W / 38.617; -9.683). Her six crew were reported missing.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2000"
+  ]
  },
  {
   name: "Trylam No.7",
-  date: "2000",
+  date: "2000-05-30",
   lat: -34.4875,
   lon: -48.4014,
   cls: "cargo",
@@ -45237,11 +46223,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The fishing vessel foundered in the Atlantic Ocean 34°29′15″S 48°24′05″W / 34.48750°S 48.40139°W / -34.48750; -48.40139). Her nineteen crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2000"
+  ]
  },
  {
   name: "Hai Rong",
-  date: "2000",
+  date: "2000-06-02",
   lat: 38.067,
   lon: 122.383,
   cls: "cargo",
@@ -45249,11 +46237,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "the cargo ship collided with Joint Miriam (Flag unknown) and sank in the Yellow Sea (38°04′N 122°23′E / 38.067°N 122.383°E / 38.067; 122.383). Her crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2000"
+  ]
  },
  {
   name: "Spring Breeze",
-  date: "2000",
+  date: "2000-06-03",
   lat: 6.183,
   lon: 93.467,
   cls: "cargo",
@@ -45261,11 +46251,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship foundered in the Indian Ocean (6°11′N 93°28′E / 6.183°N 93.467°E / 6.183; 93.467). Her 23 crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2000"
+  ]
  },
  {
   name: "Swordsman I",
-  date: "2000",
+  date: "2000-06-05",
   lat: 27.833,
   lon: -175.833,
   cls: "cargo",
@@ -45273,7 +46265,9 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The fishing vessel ran agroun on the Pearl and Hermes Atoll (27°50′N 175°50′W / 27.833°N 175.833°W / 27.833; -175.833). She was subsequently refloated and scuttled.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2000"
+  ]
  },
  {
   name: "USNS General Hugh J. Gaffey",
@@ -45289,7 +46283,7 @@ const INCIDENTS = [
  },
  {
   name: "Linkuva",
-  date: "2000",
+  date: "2000-06-20",
   lat: 15.05,
   lon: -103.483,
   cls: "cargo",
@@ -45297,11 +46291,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "Hurricane Carlotta: The refrigerated cargo ship ws presumed to have foundered 220 nautical miles (410 km) south west of Acapulco, Mexico (15°03′N 103°29′W / 15.050°N 103.483°W / 15.050; -103.483). Her eighteen crew were posted missing.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2000"
+  ]
  },
  {
   name: "No News",
-  date: "2000",
+  date: "2000-06-22",
   lat: 58.2094,
   lon: -133.3589,
   cls: "cargo",
@@ -45309,11 +46305,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "While headed up the Whiting River in Southeast Alaska bound for Crescent Lake (58°12′34″N 133°21′32″W / 58.209446°N 133.358887°W / 58.209446; -133.358887 (Crescent Lake)), the 20-foot (6.1 m) boat capsized and was lost. A United States Coast Guard helicopter rescued both people who had been aboard.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2000"
+  ]
  },
  {
   name: "Yong Fa",
-  date: "2000",
+  date: "2000-07-02",
   lat: 33.917,
   lon: 127.7,
   cls: "cargo",
@@ -45321,11 +46319,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship collided with the fish carrier Moon Chang No.205 ( China) and ran aground off Yosu, South Korea (33°55′N 127°42′E / 33.917°N 127.700°E / 33.917; 127.700). She broke into four on 16 September during Typhoon Saomai.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2000"
+  ]
  },
  {
   name: "Trang An",
-  date: "2000",
+  date: "2000-07-08",
   lat: 29.183,
   lon: 122.483,
   cls: "cargo",
@@ -45333,11 +46333,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship foundered in the East China Sea (29°11′N 122°29′E / 29.183°N 122.483°E / 29.183; 122.483).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2000"
+  ]
  },
  {
   name: "Karapiperis 8",
-  date: "2000",
+  date: "2000-07-12",
   lat: 37.967,
   lon: 23.533,
   cls: "cargo",
@@ -45345,11 +46347,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The tug foundered in the Mediterranean Sea (37°58′N 23°32′E / 37.967°N 23.533°E / 37.967; 23.533). Her four crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2000"
+  ]
  },
  {
   name: "Force Five",
-  date: "2000",
+  date: "2000-07-13",
   lat: 55.9917,
   lon: -160.575,
   cls: "cargo",
@@ -45357,11 +46361,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 32-foot (9.8 m) salmon-fishing vessel was destroyed near Port Moller (55°59′30″N 160°34′30″W / 55.99167°N 160.57500°W / 55.99167; -160.57500 (Port Moller)), Alaska, by a fire that started in her engine room. Her crew of two survived.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2000"
+  ]
  },
  {
   name: "Kemar",
-  date: "2000",
+  date: "2000-07-17",
   lat: 58.6681,
   lon: -159.3292,
   cls: "cargo",
@@ -45369,11 +46375,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 32-foot (9.8 m) salmon-fishing vessel was destroyed near Etolin Point (58°40′05″N 159°19′45″W / 58.66806°N 159.32917°W / 58.66806; -159.32917 (Etolin Point)) on the Bristol Bay coast of Alaska by a fire that started when her engine manifold overheated.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2000"
+  ]
  },
  {
   name: "Hasat",
-  date: "2000",
+  date: "2000-08-01",
   lat: 36.433,
   lon: 18.667,
   cls: "cargo",
@@ -45381,11 +46389,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship exploded, caught fire and sank in the Mediterranean Sea off Sicily, Italy (36°26′N 18°40′E / 36.433°N 18.667°E / 36.433; 18.667). Her 22 crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2000"
+  ]
  },
  {
   name: "Valea Asre",
-  date: "2000",
+  date: "2000-08-01",
   lat: 15.75,
   lon: 52.967,
   cls: "cargo",
@@ -45393,11 +46403,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship foundered in the Indian Ocean (15°45′N 52°58′E / 15.750°N 52.967°E / 15.750; 52.967). Two of her crew were reported missing.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2000"
+  ]
  },
  {
   name: "Wooyang Blue",
-  date: "2000",
+  date: "2000-08-08",
   lat: 36.4,
   lon: 129.833,
   cls: "cargo",
@@ -45405,11 +46417,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship collided with Jin Ju ( China) and sank in the East China Sea (approximately 36°24′N 129°50′E / 36.400°N 129.833°E / 36.400; 129.833). Her twelve crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2000"
+  ]
  },
  {
   name: "Kursk",
-  date: "2000",
+  date: "2000-08-12",
   lat: 69.667,
   lon: 37.583,
   cls: "cargo",
@@ -45417,11 +46431,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The Oscar II-class submarine suffered an on-board explosion and sank in the Barents Sea at 69°40′N 37°35′E / 69.667°N 37.583°E / 69.667; 37.583 with the loss of all 118 crew.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2000"
+  ]
  },
  {
   name: "Ms. Tracie",
-  date: "2000",
+  date: "2000-08-16",
   lat: 55.0972,
   lon: -131.6069,
   cls: "cargo",
@@ -45429,11 +46445,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 60-foot (18.3 m) salmon-fishing vessel sank off Cedar Point (55°05′50″N 131°36′25″W / 55.09722°N 131.60694°W / 55.09722; -131.60694 (Cedar Point)) at Metlakatla, Alaska. Her crew of six abandoned ship in a skiff and was rescued by the fishing vessel Island Dancer ( United States).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2000"
+  ]
  },
  {
   name: "Frisco",
-  date: "2000",
+  date: "2000-08-21",
   lat: 56.3889,
   lon: -132.625,
   cls: "cargo",
@@ -45441,11 +46459,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 50-foot (15.2 m) salmon-fishing vessel sank off South Craig Point (56°23′20″N 132°37′30″W / 56.38889°N 132.62500°W / 56.38889; -132.62500 (South Craig Point)) on the coast of Zarembo Island in the Alexander Archipelago in Southeast Alaska. Her crew of four abandoned ship in her seine skiff an...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2000"
+  ]
  },
  {
   name: "Tamora",
-  date: "2000",
+  date: "2000-08-25",
   lat: 57.333,
   lon: -135.783,
   cls: "cargo",
@@ -45453,11 +46473,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 36-foot (11.0 m) salmon troller dragged her anchor, ran aground, capsized, and was lost in Kalinin Bay (57°20′N 135°47′W / 57.333°N 135.783°W / 57.333; -135.783 (Kalinin Bay)) in Southeast Alaska. The only person on board survived.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2000"
+  ]
  },
  {
   name: "Olivus",
-  date: "2000",
+  date: "2000-08-28",
   lat: 55.6,
   lon: -131.917,
   cls: "cargo",
@@ -45465,11 +46487,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 35-foot (10.7 m) salmon troller sank in dense fog in Helm Bay (55°36′N 131°55′W / 55.600°N 131.917°W / 55.600; -131.917 (Helm Bay)) in Southeast Alaska, northwest of Ketchikan, Alaska, with the loss of one life. There was one survivor.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2000"
+  ]
  },
  {
   name: "Eurobulker IV",
-  date: "2000",
+  date: "2000-09-08",
   lat: 39.2167,
   lon: 8.3339,
   cls: "cargo",
@@ -45477,11 +46501,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The bulk carrier was driven onto rocks at Portovesme, Sardinia, Italy (39°13′00″N 8°20′02″E / 39.21667°N 8.33389°E / 39.21667; 8.33389). Her crew were rescued. She broke in two and sank on 3 October.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2000"
+  ]
  },
  {
   name: "Ryuho Maru No.5",
-  date: "2000",
+  date: "2000-09-11",
   lat: 41.883,
   lon: 142.783,
   cls: "cargo",
@@ -45489,7 +46515,9 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The fishing vessel capsized and sank 30 nautical miles (56 km) south of Urakawa (41°53′N 142°47′E / 41.883°N 142.783°E / 41.883; 142.783). Her fourteen crew were reported missing.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2000"
+  ]
  },
  {
   name: "Patrick J. McHugh",
@@ -45505,7 +46533,7 @@ const INCIDENTS = [
  },
  {
   name: "Il Shin",
-  date: "2000",
+  date: "2000-09-16",
   lat: 35.0686,
   lon: 128.7167,
   cls: "cargo",
@@ -45513,11 +46541,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "Typhoon Saomai: The bulk carrier was driven onto rocks off Sodogo Island (35°04′07″N 128°43′00″E / 35.06861°N 128.71667°E / 35.06861; 128.71667). She was declared a compromised total loss. Removal of the wreck commenced on 10 November.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2000"
+  ]
  },
  {
   name: "Madona",
-  date: "2000",
+  date: "2000-09-18",
   lat: -9.617,
   lon: 99.283,
   cls: "cargo",
@@ -45525,11 +46555,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The bulk carrier foundered 200 nautical miles (370 km) north of the Cocos Islands (9°37′S 99°17′E / 9.617°S 99.283°E / -9.617; 99.283). Her 25 crew were rescued by Danny F II ( Saint Vincent and the Grenadines).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2000"
+  ]
  },
  {
   name: "Polanco",
-  date: "2000",
+  date: "2000-09-23",
   lat: 43.433,
   lon: -7.117,
   cls: "cargo",
@@ -45537,11 +46569,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "the cargo ship caught fire and sank in the Atlantic Ocean 24 nautical miles (44 km) off Punta de Estaca de Bares (43°26′N 7°07′W / 43.433°N 7.117°W / 43.433; -7.117). Her six crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2000"
+  ]
  },
  {
   name: "Maju Karsa Perdana",
-  date: "2000",
+  date: "2000-09-25",
   lat: -12.267,
   lon: 106.3,
   cls: "cargo",
@@ -45549,11 +46583,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship foundered off Bangka Island (12°16′S 106°18′E / 12.267°S 106.300°E / -12.267; 106.300). One of her eighteen crew was reported missing.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2000"
+  ]
  },
  {
   name: "Express Samina",
-  date: "2000",
+  date: "2000-09-26",
   lat: 34.083,
   lon: 25.1,
   cls: "cargo",
@@ -45561,11 +46597,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The roll-on/roll-off passenger ferry hit rocks off the island of Paros and subsequently sank 34°05′N 25°06′E / 34.083°N 25.100°E / 34.083; 25.100). Ninety-one of the 534 people on board died.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2000"
+  ]
  },
  {
   name: "Geta",
-  date: "2000",
+  date: "2000-09-29",
   lat: 55.933,
   lon: 15.733,
   cls: "cargo",
@@ -45573,11 +46611,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship collided with Graneborg ( Germany) in the Baltic Sea 10 nautical miles (19 km) south of the Utklippan Lighthouse, Sweden. Her six crew were rescued; three by Graneborg. Geta sank later that day (55°56′N 15°44′E / 55.933°N 15.733°E / 55.933; 15.733).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2000"
+  ]
  },
  {
   name: "Alejandra",
-  date: "2000",
+  date: "2000-10-03",
   lat: 17.833,
   lon: -68.667,
   cls: "cargo",
@@ -45585,11 +46625,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship foundered in the Atlantic Ocean (17°50′N 68°40′W / 17.833°N 68.667°W / 17.833; -68.667). Her fourteen crew were rescued by Longavi ( Liberia).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2000"
+  ]
  },
  {
   name: "Keta V",
-  date: "2000",
+  date: "2000-10-03",
   lat: 44.0439,
   lon: -64.6608,
   cls: "cargo",
@@ -45597,11 +46639,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The tug ran aground near Liverpool, Nova Scotia. Her seven crew were rescued. She sank on 7 October (44°02′38″N 64°39′39″W / 44.04389°N 64.66083°W / 44.04389; -64.66083).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2000"
+  ]
  },
  {
   name: "YC-1479",
-  date: "2000",
+  date: "2000-10-20",
   lat: 38.6757,
   lon: -74.7326,
   cls: "cargo",
@@ -45609,11 +46653,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The decommissioned 110-foot (34 m) open lighter was scuttled as an artificial reef in the North Atlantic Ocean off the coast of Delaware at 38°40.540′N 074°43.957′W / 38.675667°N 74.732617°W / 38.675667; -74.732617 (YC-1479).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2000"
+  ]
  },
  {
   name: "Bonea",
-  date: "2000",
+  date: "2000-10-26",
   lat: 6.5,
   lon: -22.167,
   cls: "cargo",
@@ -45621,11 +46667,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The offshore supply vessel sank in the Atlantic Ocean (6°30′N 22°10′W / 6.500°N 22.167°W / 6.500; -22.167). Her crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2000"
+  ]
  },
  {
   name: "Ievoli Sun",
-  date: "2000",
+  date: "2000-10-31",
   lat: 49.867,
   lon: -2.4,
   cls: "cargo",
@@ -45633,11 +46681,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The chemical tanker sank in the English Channel (49°52′N 2°24′W / 49.867°N 2.400°W / 49.867; -2.400) off the Casquets. All fourteen crew were rescued by a Marine Nationale helicopter.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2000"
+  ]
  },
  {
   name: "Manila Spirit",
-  date: "2000",
+  date: "2000-11-01",
   lat: 25.0678,
   lon: 121.8836,
   cls: "cargo",
@@ -45645,11 +46695,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "Typhoon Xangsane: The bulk carrier was driven onto rocks at Juifang, Taiwan (25°04′04″N 121°53′01″E / 25.06778°N 121.88361°E / 25.06778; 121.88361) and subsequently sank. One person was rescued, 23 people were reported missing.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2000"
+  ]
  },
  {
   name: "Towa",
-  date: "2000",
+  date: "2000-11-02",
   lat: 24.9681,
   lon: 119.3011,
   cls: "cargo",
@@ -45657,11 +46709,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The tanker foundered in the Indian Ocean (24°58′05″N 119°18′04″E / 24.96806°N 119.30111°E / 24.96806; 119.30111). Her crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2000"
+  ]
  },
  {
   name: "Peter Madsen",
-  date: "2000",
+  date: "2000-11-05",
   lat: 54.5006,
   lon: 12.0839,
   cls: "cargo",
@@ -45669,11 +46723,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The dredger sank in the Baltic Sea (54°30′02″N 12°05′02″E / 54.50056°N 12.08389°E / 54.50056; 12.08389). Her three crew were rescued. She was subsequently refloated and taken in to Gedser, where she arrived on 16 November.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2000"
+  ]
  },
  {
   name: "Cheramie Bo-Truc No.26",
-  date: "2000",
+  date: "2000-11-06",
   lat: 22.1,
   lon: -91.667,
   cls: "cargo",
@@ -45681,11 +46737,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The offshore supply vessel foundered 78 nautical miles (144 km) south of Marsh Island, Washington (22°06′N 91°40′W / 22.100°N 91.667°W / 22.100; -91.667). Four of her crew were rescued, two were reported missing.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2000"
+  ]
  },
  {
   name: "Ryazan",
-  date: "2000",
+  date: "2000-11-06",
   lat: 62.4,
   lon: 178.417,
   cls: "cargo",
@@ -45693,11 +46751,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship in the Bering Sea off Cape Navarin (62°24′N 178°25′E / 62.400°N 178.417°E / 62.400; 178.417). Her crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2000"
+  ]
  },
  {
   name: "Chukotskiy Bereg",
-  date: "2000",
+  date: "2000-11-15",
   lat: 20.617,
   lon: 116.883,
   cls: "cargo",
@@ -45705,11 +46765,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The fishing vessel was driven ashore on Pratas Island, Taiwan (20°37′N 116°53′E / 20.617°N 116.883°E / 20.617; 116.883). Salvage was subsequently abandoned and she was a total loss.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2000"
+  ]
  },
  {
   name: "Rui Xiang",
-  date: "2000",
+  date: "2000-11-26",
   lat: 19.733,
   lon: 112.183,
   cls: "cargo",
@@ -45717,11 +46779,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship foundered in the South China Sea (19°44′N 112°11′E / 19.733°N 112.183°E / 19.733; 112.183). Her crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2000"
+  ]
  },
  {
   name: "Sky Prima",
-  date: "2000",
+  date: "2000-12-02",
   lat: 39.917,
   lon: 131.05,
   cls: "cargo",
@@ -45729,11 +46793,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship foundered in the Sea of Japan (39°55′N 131°03′E / 39.917°N 131.050°E / 39.917; 131.050). Her seventeen crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2000"
+  ]
  },
  {
   name: "Steinfalk",
-  date: "2000",
+  date: "2000-12-14",
   lat: 60.483,
   lon: 4.817,
   cls: "cargo",
@@ -45741,11 +46807,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship was presumed to have foundered in the North Sea (60°29′N 4°49′E / 60.483°N 4.817°E / 60.483; 4.817). Three of her crew were reported missing.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2000"
+  ]
  },
  {
   name: "Jia Ding Guan",
-  date: "2000",
+  date: "2000-12-28",
   lat: 20.817,
   lon: 113.733,
   cls: "cargo",
@@ -45753,11 +46821,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship was abandoned by her crew in the Indian Ocean. Her 27 crew were rescued by Dolphin Hope (Flag unknown). Jia Ding Guan foundered the next day (20°49′N 113°44′E / 20.817°N 113.733°E / 20.817; 113.733).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2000"
+  ]
  },
  {
   name: "Miss Maria",
-  date: "2001",
+  date: "2001-01-19",
   lat: 53.733,
   lon: -167,
   cls: "cargo",
@@ -45765,11 +46835,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "After she sprang a leak, the 49-foot (14.9 m) longline cod-fishing vessel′s crew beached her in Makushin Bay (53°44′N 167°00′W / 53.733°N 167.000°W / 53.733; -167.000 (Makushin Bay)) on Unalaska Island in the Aleutian Islands, where she sank in shallow water. Her crew of four abandoned ship in a ...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2001"
+  ]
  },
  {
   name: "Lady L",
-  date: "2001",
+  date: "2001-01-20",
   lat: 59.2,
   lon: -150.9583,
   cls: "cargo",
@@ -45777,11 +46849,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 80-foot (24.4 m) crab-fishing vessel sank 8 nautical miles (15 km; 9.2 mi) south of Gore Point (59°12′00″N 150°57′30″W / 59.20000°N 150.95833°W / 59.20000; -150.95833 (Gore Point)) on the Kenai Peninsula on the south-central coast of Alaska. A United States Coast Guard helicopter rescued her ...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2001"
+  ]
  },
  {
   name: "Iliamna",
-  date: "2001",
+  date: "2001-05-05",
   lat: 57.7,
   lon: -152.333,
   cls: "cargo",
@@ -45789,11 +46863,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 29-foot (8.8 m) cod-fishing vessel sank in Chiniak Bay (57°42′N 152°20′W / 57.700°N 152.333°W / 57.700; -152.333 (Chiniak Bay)) on the coast of Kodiak Island about 12 nautical miles (22 km; 14 mi) south of Kodiak, Alaska. The fishing vessel Tina Marie ( United States) rescued the only person ...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2001"
+  ]
  },
  {
   name: "Belize Queen",
-  date: "2001",
+  date: "2001-05-30",
   lat: 30.133,
   lon: -86.667,
   cls: "cargo",
@@ -45801,11 +46877,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The out of service 85-foot (26 m), 110-ton tugboat was sunk as an artificial reef in 112 feet (34 m) of water south of Destin, Florida (30°08′N 86°40′W / 30.133°N 86.667°W / 30.133; -86.667) in the Gulf of Mexico.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2001"
+  ]
  },
  {
   name: "USS Reeves",
-  date: "2001",
+  date: "2001-05-31",
   lat: -26.4481,
   lon: 155.4075,
   cls: "cargo",
@@ -45813,11 +46891,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "USS Reeves being sunkThe decommissioned Leahy-class guided-missile cruiser was sunk as a target in the Coral Sea off the coast of Queensland, Australia, at 26°26′53.0″S 155°24′27.0″E / 26.448056°S 155.407500°E / -26.448056; 155.407500 (\"USS Reeves (CG-24)).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2001"
+  ]
  },
  {
   name: "Exciter",
-  date: "2001",
+  date: "2001-07-06",
   lat: 55.9917,
   lon: -160.575,
   cls: "cargo",
@@ -45825,11 +46905,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 40-foot (12.2 m) gillnet fishing vessel was wrecked on the north coast of the Alaska Peninsula approximately 35 nautical miles (65 km; 40 mi) northeast of Port Moller (55°59′30″N 160°34′30″W / 55.99167°N 160.57500°W / 55.99167; -160.57500 (Port Moller)), Alaska. The fishing vessel Finner ( Un...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2001"
+  ]
  },
  {
   name: "Dry Heat",
-  date: "2001",
+  date: "2001-07-22",
   lat: 55.4778,
   lon: -132.1375,
   cls: "cargo",
@@ -45837,11 +46919,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 32-foot (9.8 m) pleasure craft burned and sank in 1,200 feet (370 m) of water off Streets Island (55°28′40″N 132°08′15″W / 55.47778°N 132.13750°W / 55.47778; -132.13750 (Streets Island)) in Southeast Alaska, 10 nautical miles (19 km; 12 mi) west of Ketchikan, Alaska. The vessels Sheltered Sea...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2001"
+  ]
  },
  {
   name: "Excursion",
-  date: "2001",
+  date: "2001-07-26",
   lat: 55.9917,
   lon: -160.575,
   cls: "cargo",
@@ -45849,7 +46933,9 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 70-foot (21.3 m) fish tender burned and sank in Bristol Bay near Port Moller (55°59′30″N 160°34′30″W / 55.99167°N 160.57500°W / 55.99167; -160.57500 (Port Moller)), Alaska, 80 nautical miles (150 km; 92 mi) northeast of Cold Bay, Alaska. Her crew of four abandoned ship in a life raft and was ...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2001"
+  ]
  },
  {
   name: "Vanguard",
@@ -45867,7 +46953,7 @@ const INCIDENTS = [
  },
  {
   name: "Ben B",
-  date: "2001",
+  date: "2001-07-27",
   lat: 56.2775,
   lon: -132.9497,
   cls: "cargo",
@@ -45875,11 +46961,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 86-foot (26.2 m) fish tender burned and sank in Snow Passage (56°16′39″N 132°56′59″W / 56.277500°N 132.949722°W / 56.277500; -132.949722 (Snow Passage)) near Shrubby Island (56°13′N 132°58′W / 56.217°N 132.967°W / 56.217; -132.967 (Shrubby Island)) in Southeast Alaska 30 nautical miles (56 km...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2001"
+  ]
  },
  {
   name: "Rhonda Renee",
-  date: "2001",
+  date: "2001-08-06",
   lat: 60.6833,
   lon: -146.625,
   cls: "cargo",
@@ -45887,11 +46975,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 34-foot (10.4 m) bowpicker struck a rock off Knowles Head (60°41′00″N 146°37′30″W / 60.68333°N 146.62500°W / 60.68333; -146.62500 (Knowles Head)) in Prince William Sound on the south-central coast of Alaska and began to leak. Her hull was patched, but she sank on the way to Homer, Alaska, aft...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2001"
+  ]
  },
  {
   name: "Helen Marie",
-  date: "2001",
+  date: "2001-08-16",
   lat: 56.9444,
   lon: -154.1667,
   cls: "cargo",
@@ -45899,11 +46989,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 42-foot (12.8 m) seiner was destroyed by an engine room fire in Lazy Bay (56°56′40″N 154°10′00″W / 56.94444°N 154.16667°W / 56.94444; -154.16667 (Lazy Bay)) at Akhiok on the southern end of Kodiak Island in Alaska's Kodiak Archipelago. Her crew of three abandoned ship in a skiff. Her melted h...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2001"
+  ]
  },
  {
   name: "Sea Gull",
-  date: "2001",
+  date: "2001-08-19",
   lat: 58.0583,
   lon: -134.8069,
   cls: "cargo",
@@ -45911,11 +47003,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 30-foot (9.1 m) fishing vessel was swamped and capsized while hauling her nets at Point Marsden (58°03′30″N 134°48′25″W / 58.05833°N 134.80694°W / 58.05833; -134.80694 (Point Marsden)) near Hawk Inlet on Admiralty Island in the Alexander Archipelago in Southeast Alaska. The fishing vessel Ste...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2001"
+  ]
  },
  {
   name: "Revenge II",
-  date: "2001",
+  date: "2001-08-24",
   lat: 56.1667,
   lon: -134.6722,
   cls: "cargo",
@@ -45923,11 +47017,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "After a large wave broke over her stern, the 86-foot (26.2 m) fish tender capsized and sank in the Gulf of Alaska 4.15 nautical miles (7.69 km; 4.78 mi) west by southwest of Cape Ommaney (56°10′00″N 134°40′20″W / 56.16667°N 134.67222°W / 56.16667; -134.67222 (Cape Ommaney)) in Southeast Alaska an...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2001"
+  ]
  },
  {
   name: "Heritage",
-  date: "2001",
+  date: "2001-08-25",
   lat: 58.1278,
   lon: -134.7542,
   cls: "cargo",
@@ -45935,11 +47031,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 49-foot (14.9 m) seiner was wrecked in Hawk Inlet (58°07′40″N 134°45′15″W / 58.12778°N 134.75417°W / 58.12778; -134.75417 (Hawk Inlet)) in Southeast Alaska after her captain went into diabetic shock while at her wheel. He died, but the other four members of her crew and a dog abandoned ship i...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2001"
+  ]
  },
  {
   name: "Heritage Hull",
-  date: "2001",
+  date: "2001-09-20",
   lat: 38.8635,
   lon: -74.6765,
   cls: "cargo",
@@ -45947,11 +47045,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 120-foot (36.6 m) prototype cutter hull – rejected by the United States Coast Guard and still lacking engines and fuel tanks – was scuttled as an artificial reef in the North Atlantic Ocean about 9 nautical miles (17 km; 10 mi) off Cape May, New Jersey, at the north end of Cape May Reef in 65...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2001"
+  ]
  },
  {
   name: "Pacific",
-  date: "2001",
+  date: "2001-01-30",
   lat: 53.9,
   lon: -166.5,
   cls: "cargo",
@@ -45959,11 +47059,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 40-foot (12.2 m) longline cod-fishing vessel was wrecked near Priest Rock in Iliuliuk Bay (53°54′N 166°30′W / 53.900°N 166.500°W / 53.900; -166.500 (Iliuliuk Bay)) on the coast of Unalaska Island in the Aleutian Islands after her helmsman fell asleep at the wheel. Her crew of three survived.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2001"
+  ]
  },
  {
   name: "USS Guam",
-  date: "2001",
+  date: "2001-10-16",
   lat: 31.2394,
   lon: -71.2764,
   cls: "cargo",
@@ -45971,11 +47073,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The decommissioned Iwo Jima-class amphibious assault ship was sunk as a target by aircraft from the aircraft carrier USS John F. Kennedy ( United States Navy) in the Atlantic Ocean off Virginia at 031°14′22″N 071°16′35″W / 31.23944°N 71.27639°W / 31.23944; -71.27639 (\"USS Guam (LPH-9)\").",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2001"
+  ]
  },
  {
   name: "Ocean Sunrise",
-  date: "2001",
+  date: "2001-10-28",
   lat: 55.283,
   lon: -132.067,
   cls: "cargo",
@@ -45983,11 +47087,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 42-foot (12.8 m) shrimp-fishing vessel sank in high seas in Cholmondeley Sound (55°17′N 132°04′W / 55.283°N 132.067°W / 55.283; -132.067 (Cholmondeley Sound)) in Southeast Alaska, 19 nautical miles (35 km; 22 mi) west of Ketchikan, Alaska. A man on board died; the only other person aboard – h...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2001"
+  ]
  },
  {
   name: "Brooklyn",
-  date: "2001",
+  date: "2001-10-30",
   lat: 40.0565,
   lon: -73.9925,
   cls: "cargo",
@@ -45995,11 +47101,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The retired 86-foot (26.2 m) tug was scuttled as an artificial reef in the North Atlantic Ocean 2 nautical miles (3.7 km; 2.3 mi) off Mantoloking, New Jersey, at 40°03.390′N 073°59.550′W / 40.056500°N 73.992500°W / 40.056500; -73.992500 (Brooklyn).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2001"
+  ]
  },
  {
   name: "E-13",
-  date: "2001",
+  date: "2001-10-30",
   lat: 40.064,
   lon: -73.993,
   cls: "cargo",
@@ -46007,7 +47115,9 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The retired 178-foot (54.3 m) barge was scuttled as an artificial reef in the North Atlantic Ocean 2 nautical miles (3.7 km; 2.3 mi) off Mantoloking, New Jersey, at 40°03.840′N 073°59.580′W / 40.064000°N 73.993000°W / 40.064000; -73.993000 (E-13).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2001"
+  ]
  },
  {
   name: "Lewis F. Boyer",
@@ -46023,7 +47133,7 @@ const INCIDENTS = [
  },
  {
   name: "Sunrunner",
-  date: "2003",
+  date: "2003-01-11",
   lat: 56.9,
   lon: -153.583,
   cls: "cargo",
@@ -46031,11 +47141,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 58-foot (17.7 m) longline cod-fishing vessel sank off Twoheaded Island (56°54′N 153°35′W / 56.900°N 153.583°W / 56.900; -153.583 (Twoheaded Island)) in the Kodiak Archipelago. A United States Coast Guard helicopter and the fishing vessel Heritage ( United States) rescued her entire crew of five.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2003"
+  ]
  },
  {
   name: "Combine",
-  date: "2003",
+  date: "2003-01-24",
   lat: 57.7667,
   lon: -152.4028,
   cls: "cargo",
@@ -46043,11 +47155,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 41-foot (12 m) longline cod-fishing vessel struck a pinnacle off Popof Island (57°46′00″N 152°24′10″W / 57.76667°N 152.40278°W / 57.76667; -152.40278 (Popof Island)) in the Kodiak Archipelago about 5 nautical miles (9.3 km) east of Kodiak, Alaska. The fishing vessel Highliner ( United States)...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2003"
+  ]
  },
  {
   name: "Myra Jean",
-  date: "2003",
+  date: "2003-02-18",
   lat: 60.8917,
   lon: -147.475,
   cls: "cargo",
@@ -46055,11 +47169,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 42-foot (13 m) Alaska pollock trawler struck a rock, capsized and sank at the head of Wells Bay (60°53′30″N 147°28′30″W / 60.89167°N 147.47500°W / 60.89167; -147.47500 (Wells Bay)) in Prince William Sound on the south-central coast of Alaska. The fishing vessel Anna Lee ( United States) rescu...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2003"
+  ]
  },
  {
   name: "New Viking",
-  date: "2003",
+  date: "2003-03-24",
   lat: 58.9633,
   lon: -135.3224,
   cls: "cargo",
@@ -46067,11 +47183,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 52-foot (15.8 m) crab-fishing vessel sank in Southeast Alaska near Sullivan Island State Marine Park (58°57′48″N 135°19′21″W / 58.9633°N 135.3224°W / 58.9633; -135.3224 (Sullivan Island State Marine Park)) 15 nautical miles (28 km) southwest of Eldred Rock. The only person aboard abandoned sh...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2003"
+  ]
  },
  {
   name: "Brittany Kaye",
-  date: "2003",
+  date: "2003-04-29",
   lat: 58.817,
   lon: -159.733,
   cls: "cargo",
@@ -46079,11 +47197,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 29-foot (8.8 m) herring gillnetter struck a rock and sank in Kulukak Bay (58°49′N 159°44′W / 58.817°N 159.733°W / 58.817; -159.733 (Kulukak Bay)) on the south-central coast of Alaska, 60 nautical miles (110 km) southeast of Togiak. Her crew of two survived. At low tide she was seen to be sitt...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2003"
+  ]
  },
  {
   name: "Racona II",
-  date: "2003",
+  date: "2003-05-30",
   lat: 57.8208,
   lon: -152.3333,
   cls: "cargo",
@@ -46091,11 +47211,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 72-foot (22 m) vessel sank in the Gulf of Alaska 2 nautical miles (3.7 km) off Spruce Cape (57°49′15″N 152°20′00″W / 57.82083°N 152.33333°W / 57.82083; -152.33333 (Spruce Cape)) near Kodiak, Alaska. The fishing vessel Compromise ( United States) rescued her two-man crew.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2003"
+  ]
  },
  {
   name: "Mohawk Chief",
-  date: "2003",
+  date: "2003-06-23",
   lat: 30.133,
   lon: -86.717,
   cls: "cargo",
@@ -46103,11 +47225,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 93-foot (28 m) tugboat was scuttled as an artificial reef south of Destin, Florida (30°08′N 86°43′W / 30.133°N 86.717°W / 30.133; -86.717) in 125 feet (38 m) of water in the Gulf of Mexico.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2003"
+  ]
  },
  {
   name: "Four Daughters",
-  date: "2003",
+  date: "2003-07-17",
   lat: 39.991,
   lon: -73.1875,
   cls: "cargo",
@@ -46115,11 +47239,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 86-foot (26.2 m) fishing trawler and clam dredger sank on her maiden voyage in 130 feet (40 m) of water in the North Atlantic Ocean 52 nautical miles (96 km) southeast of Sandy Hook, New Jersey, at 39°59.46′N 073°11.25′W / 39.99100°N 73.18750°W / 39.99100; -73.18750 (Lady Gertrude).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2003"
+  ]
  },
  {
   name: "USS Dixon",
-  date: "2003",
+  date: "2003-07-21",
   lat: 31.2716,
   lon: -73.9628,
   cls: "cargo",
@@ -46127,11 +47253,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The decommissioned L. Y. Spear-class submarine tender was sunk as a target in the Atlantic Ocean southeast of Charleston, South Carolina, at 31°16′17.9″N 073°57′46.2″W / 31.271639°N 73.962833°W / 31.271639; -73.962833 (\"USS Dixon (AS-37)).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2003"
+  ]
  },
  {
   name: "USS Samuel Gompers",
-  date: "2003",
+  date: "2003-07-22",
   lat: 31.283,
   lon: -73.85,
   cls: "cargo",
@@ -46139,11 +47267,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The decommissioned Samuel Gompers-class destroyer tender sank in the Atlantic Ocean off North Carolina at 31°17′N 073°51′W / 31.283°N 73.850°W / 31.283; -73.850 (\"USS Samuel Gompers (AD-37)) after being used as a target for Harpoon missiles and aerial bombs the previous day.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2003"
+  ]
  },
  {
   name: "USS Downes",
-  date: "2003",
+  date: "2003-08-15",
   lat: 31.1669,
   lon: -119.8008,
   cls: "cargo",
@@ -46151,11 +47281,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The decommissioned Knox-class frigate was sunk as a target near Mare Island, California, at 31°10′01″N 119°48′03″W / 31.16694°N 119.80083°W / 31.16694; -119.80083 (\"USS Downes (FF-1070)\").",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2003"
+  ]
  },
  {
   name: "Donna Ann",
-  date: "2003",
+  date: "2003-08-20",
   lat: 57.575,
   lon: -154.4917,
   cls: "cargo",
@@ -46163,11 +47295,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 47-gross ton, 49.7-or-58-foot (15.1 or 17.7 m) fishing vessel dragged her anchor and was stranded on the beach in Tanglefoot Bay (57°34′30″N 154°29′30″W / 57.57500°N 154.49167°W / 57.57500; -154.49167 (Tanglefoot Bay)) near Karluk, Alaska. Her crew survived.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2003"
+  ]
  },
  {
   name: "North Star",
-  date: "2003",
+  date: "2003-08-28",
   lat: 42.383,
   lon: -70.35,
   cls: "cargo",
@@ -46175,7 +47309,9 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 55-foot (17 m) scallop trawler capsized and sank in the Atlantic Ocean in 100 feet (30 m) of water in the Stellwagen Bank National Marine Sanctuary (42°23′N 70°21′W / 42.383°N 70.350°W / 42.383; -70.350). The two crew members were picked up by Half Fast.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2003"
+  ]
  },
  {
   name: "A. J. McAllister",
@@ -46191,7 +47327,7 @@ const INCIDENTS = [
  },
  {
   name: "Diver's Abyss",
-  date: "2003",
+  date: "2003-09-25",
   lat: 38.9664,
   lon: -74.1795,
   cls: "cargo",
@@ -46199,11 +47335,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The retired 104-foot (32 m) tug was scuttled as an artificial reef in the North Atlantic Ocean east of Cape May, New Jersey, at 38°57.984′N 074°10.771′W / 38.966400°N 74.179517°W / 38.966400; -74.179517 (Diver′s Abyss).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2003"
+  ]
  },
  {
   name: "Rocknes",
-  date: "2004",
+  date: "2004-01-19",
   lat: 60.367,
   lon: 5.017,
   cls: "cargo",
@@ -46211,11 +47349,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "Rocknes The bulk carrier struck rocks and capsized at Bergen, Norway (60°22′N 05°1′E / 60.367°N 5.017°E / 60.367; 5.017) with the loss of eighteen of her thirty-one crew. Salvage of the wreck began on 17 March and ended on 29 March. The ship was towed to Poland for repairs and returned to service...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2004"
+  ]
  },
  {
   name: "Georgia Moran",
-  date: "2004",
+  date: "2004-03-26",
   lat: 38.8578,
   lon: -74.7003,
   cls: "cargo",
@@ -46223,11 +47363,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The retired 100-foot (30.5 m) tug was scuttled as an artificial reef in the North Atlantic Ocean off Cape May, New Jersey, in 70 feet (21 m) of water at 38°51.465′N 074°42.016′W / 38.857750°N 74.700267°W / 38.857750; -74.700267 (Georgia Moran).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2004"
+  ]
  },
  {
   name: "Kings Point",
-  date: "2004",
+  date: "2004-03-26",
   lat: 38.8579,
   lon: -74.7005,
   cls: "cargo",
@@ -46235,11 +47377,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The retired 100-foot (30.5 m) tug was scuttled as an artificial reef in the North Atlantic Ocean off Cape May, New Jersey, in 70 feet (21 m) of water at 38°51.475′N 074°42.029′W / 38.857917°N 74.700483°W / 38.857917; -74.700483 (Kings Point).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2004"
+  ]
  },
  {
   name: "Lady Dee",
-  date: "2004",
+  date: "2004-03-26",
   lat: 38.9569,
   lon: -74.6917,
   cls: "cargo",
@@ -46247,11 +47391,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The retired 85-foot (25.9 m) fishing trawler was scuttled as an artificial reef in the North Atlantic Ocean off Wildwood, New Jersey, at 38°57.414′N 074°41.500′W / 38.956900°N 74.691667°W / 38.956900; -74.691667 (Lady Dee).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2004"
+  ]
  },
  {
   name: "HMS Scylla",
-  date: "2004",
+  date: "2004-03-27",
   lat: 50.3276,
   lon: -4.2527,
   cls: "cargo",
@@ -46259,11 +47405,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "Wreckage of Scylla on 30 May 2015.The decommissioned Leander-class frigate was sunk to form an artificial reef for diving in Whitsand Bay off Cornwall, England, at 50°19.655′N 4°15.162′W / 50.327583°N 4.252700°W / 50.327583; -4.252700.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2004"
+  ]
  },
  {
   name: "Ena 2",
-  date: "2004",
+  date: "2004-06-28",
   lat: 53.533,
   lon: 9.9,
   cls: "cargo",
@@ -46271,11 +47419,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 62.48-metre (205 ft 0 in) sulfuric acid tanker was damaged in a collision with Pudong Senator ( Germany) off Hamburg, Germany (53°32′N 09°54′E / 53.533°N 9.900°E / 53.533; 9.900). She started taking on water and capsized at dock in Hamburg. She was uprighted on 3 July 2004.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2004"
+  ]
  },
  {
   name: "USS Decatur",
-  date: "2004",
+  date: "2004-07-22",
   lat: 22.95,
   lon: -159.9183,
   cls: "cargo",
@@ -46283,11 +47433,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The decommissioned Forrest Sherman-class guided-missile destroyer was sunk as a target in the Pacific Ocean off Hawaii at 22°57′00″N 159°55′06″W / 22.95000°N 159.91833°W / 22.95000; -159.91833 (\"USS Decatur (DDG-31)\") by aircraft and submarines during RIMPAC 04.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2004"
+  ]
  },
  {
   name: "Sharon W",
-  date: "2004",
+  date: "2004-07-24",
   lat: 58.125,
   lon: -152.2722,
   cls: "cargo",
@@ -46295,11 +47447,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 52-foot (16 m) longline fishing vessel capsized and sank in Marmot Bay off Peril Cape (58°07′30″N 152°16′20″W / 58.12500°N 152.27222°W / 58.12500; -152.27222 (Peril Cape)) on Kodiak Island. The fishing vessel Kathleen K rescued her four-person crew from a skiff.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2004"
+  ]
  },
  {
   name: "Java",
-  date: "2004",
+  date: "2004-08-08",
   lat: 57.8,
   lon: -154.067,
   cls: "cargo",
@@ -46307,11 +47461,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 39-foot (11.9 m) fishing vessel capsized and sank in the Shelikof Strait near Uyak Bay (57°48′N 154°04′W / 57.800°N 154.067°W / 57.800; -154.067 (Uyak Bay)) on the coast of Kodiak Island in Alaska′s Kodiak Archipelago. Her crew abandoned ship in a skiff and was rescued by the fishing vessel L...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2004"
+  ]
  },
  {
   name: "Samoke",
-  date: "2004",
+  date: "2004-08-20",
   lat: 56.825,
   lon: -135.45,
   cls: "cargo",
@@ -46319,11 +47475,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "SamokeThe 45-foot (13.7 m) fish tender was destroyed off Legma Island (56°49′30″N 135°27′00″W / 56.82500°N 135.45000°W / 56.82500; -135.45000 (Legma Island)) in Southeast Alaska south of Sitka and west of Goddard by a fire that started in a stove. Her two-man crew reached shore safely and was res...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2004"
+  ]
  },
  {
   name: "Fallen Friends",
-  date: "2004",
+  date: "2004-08-23",
   lat: 38.9618,
   lon: -74.6832,
   cls: "cargo",
@@ -46331,11 +47489,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The retired 40-foot (12.2 m) barge was scuttled as an artificial reef in the North Atlantic Ocean off Wildwood, New Jersey, at 38°57.710′N 074°40.990′W / 38.961833°N 74.683167°W / 38.961833; -74.683167 (Fallen Friends).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2004"
+  ]
  },
  {
   name: "Golden Stream",
-  date: "2004",
+  date: "2004-08-25",
   lat: 55.4264,
   lon: -131.85,
   cls: "cargo",
@@ -46343,11 +47503,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 38-foot (11.6 m) fishing vessel was destroyed off Vallenar Point (55°25′35″N 131°51′00″W / 55.42639°N 131.85000°W / 55.42639; -131.85000 (Vallenar Point)) on the coast of Gravina Island in the Alexander Archipelago in Southeast Alaska by a fire that began in her galley stove. Her crew of thre...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2004"
+  ]
  },
  {
   name: "Arcata",
-  date: "2004",
+  date: "2004-10-02",
   lat: 33.17,
   lon: -120.9517,
   cls: "cargo",
@@ -46355,11 +47517,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The Natick-class tugboat was sunk as a target in the Pacific Ocean in 7,890 feet (2,400 m) of water 240 nautical miles (440 km) west of San Diego, California (33°10′12″N 120°57′06″W / 33.17000°N 120.95167°W / 33.17000; -120.95167 (\"Arcata\")).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2004"
+  ]
  },
  {
   name: "Blue Fin",
-  date: "2004",
+  date: "2004-10-31",
   lat: 55.25,
   lon: -131.417,
   cls: "cargo",
@@ -46367,11 +47531,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 42-foot (12.8 m) longline fishing vessel capsized near Ketchikan, Alaska, 2 nautical miles (3.7 km) south of Bold Island (55°15′N 131°25′W / 55.250°N 131.417°W / 55.250; -131.417 (Bold Island)) in Southeast Alaska. The vessel Hall Point ( United States) rescued her crew of two from her overtu...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2004"
+  ]
  },
  {
   name: "Kelsey Dawn",
-  date: "2004",
+  date: "2004-11-05",
   lat: 57.4056,
   lon: -135.6333,
   cls: "cargo",
@@ -46379,11 +47545,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 38-foot (11.6 m) troller ran aground and sank at the eastern entrance to Sergius Narrows (57°24′20″N 135°38′00″W / 57.40556°N 135.63333°W / 57.40556; -135.63333 (Sergius Narrows)) in Southeast Alaska. All four people on board abandoned ship in a skiff and reached shore safely.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2004"
+  ]
  },
  {
   name: "Captain Bill",
-  date: "2004",
+  date: "2004-11-10",
   lat: 40.0517,
   lon: -73.9881,
   cls: "cargo",
@@ -46391,11 +47559,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The retired 110-foot (33.5 m), 199-gross register ton tug was scuttled as an artificial reef in the North Atlantic Ocean 2 nautical miles (3.7 km; 2.3 mi) off Mantoloking, New Jersey, in 75 feet (23 m) of water at 40°03.104′N 073°59.283′W / 40.051733°N 73.988050°W / 40.051733; -73.988050 (Captain...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2004"
+  ]
  },
  {
   name: "Eastern Challenger",
-  date: "2004",
+  date: "2004-11-14",
   lat: 22.583,
   lon: 116.417,
   cls: "cargo",
@@ -46403,11 +47573,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 105.88-metre (347 ft 5 in) cargo ship was damaged in a collision with Rithi Bhum ( Germany) in the Taiwan Straits (22°35′N 116°25′E / 22.583°N 116.417°E / 22.583; 116.417). Rithi Bhum rescued her crew after they left the ship. She eventually sank after drifting about 9 miles (14 km).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2004"
+  ]
  },
  {
   name: "Julie K",
-  date: "2004",
+  date: "2004-11-20",
   lat: 58.2542,
   lon: -134.725,
   cls: "cargo",
@@ -46415,11 +47587,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 26-foot (7.9 m) cabin cruiser capsized and was lost approximately 200 yards (180 m) off Horse Island (58°15′15″N 134°43′30″W / 58.25417°N 134.72500°W / 58.25417; -134.72500 (Horse Island)) in Southeast Alaska west of Juneau, Alaska. The two men and two dogs on board perished.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2004"
+  ]
  },
  {
   name: "USS Inchon",
-  date: "2004",
+  date: "2004-12-05",
   lat: 36.7083,
   lon: -71.6667,
   cls: "cargo",
@@ -46427,11 +47601,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The decommissioned Iwo Jima-class amphibious assault ship was sunk as a target in the Atlantic Ocean 207 nautical miles (383 km) east of Virginia Beach, Virginia, at 36°42′30″N 071°40′00″W / 36.70833°N 71.66667°W / 36.70833; -71.66667 (\"USS Inchon (LPH-12)\").",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2004"
+  ]
  },
  {
   name: "Selendang Ayu",
-  date: "2004",
+  date: "2004-12-08",
   lat: 53.6333,
   lon: -167.0417,
   cls: "cargo",
@@ -46439,11 +47615,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "Selendang Ayu Two days after losing power while in Unimak Pass during a voyage from Seattle, Washington, to Xiamen, China with a cargo of 60,200 tonnes (66,400 short tons) of soybeans and 1,000 tonnes (1,100 short tons) of fuel oil and a crew of 26, the 738-foot (225 m) bulk carrier ran aground n...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2004"
+  ]
  },
  {
   name: "Julius",
-  date: "2004",
+  date: "2004-12-16",
   lat: 53.883,
   lon: 9.167,
   cls: "cargo",
@@ -46451,11 +47629,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 15.9-metre (52 ft 2 in) harbor tug capsized when fouled by a towline, and foundered in the Elbe (53°53′N 09°10′E / 53.883°N 9.167°E / 53.883; 9.167) with the loss of her master. The ship was raised on 19–20 December.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2004"
+  ]
  },
  {
   name: "Bay King",
-  date: "2005",
+  date: "2005-01-09",
   lat: 40.0531,
   lon: -73.9881,
   cls: "cargo",
@@ -46463,11 +47643,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The retired 96-foot (29.3 m) tug was scuttled as an artificial reef in the North Atlantic Ocean 2 nautical miles (3.7 km; 2.3 mi) off Mantoloking, New Jersey, in 80 feet (24 m) of water at 40°03.187′N 073°59.283′W / 40.053117°N 73.988050°W / 40.053117; -73.988050 (Bay King).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2005"
+  ]
  },
  {
   name: "Megan Sue",
-  date: "2005",
+  date: "2005-01-09",
   lat: 40.053,
   lon: -73.9885,
   cls: "cargo",
@@ -46475,11 +47657,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The retired 75-foot (22.9 m) tug was scuttled as an artificial reef in the North Atlantic Ocean 2 nautical miles (3.7 km; 2.3 mi) off Mantoloking, New Jersey, in 80 feet (24 m) of water at 40°03.181′N 073°59.310′W / 40.053017°N 73.988500°W / 40.053017; -73.988500 (Megan Sue).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2005"
+  ]
  },
  {
   name: "Adriana",
-  date: "2005",
+  date: "2005-02-09",
   lat: 56.7472,
   lon: -154.1417,
   cls: "cargo",
@@ -46487,11 +47671,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "After her reduction gear failed, the 50-foot (15.2 m) salmon seiner drifted ashore and was broken to pieces by the surf approximately 50 yards (46 m) off Cape Trinity (56°44′50″N 154°08′30″W / 56.74722°N 154.14167°W / 56.74722; -154.14167 (Cape Trinity)) on the south end of Alaska′s Kodiak Island...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2005"
+  ]
  },
  {
   name: "Rocky Pass",
-  date: "2005",
+  date: "2005-03-15",
   lat: 57.2982,
   lon: -134.8658,
   cls: "cargo",
@@ -46499,11 +47685,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 19-foot (5.8 m) troller disappeared during a voyage from Kelp Bay (57°17′54″N 134°51′57″W / 57.2982°N 134.8658°W / 57.2982; -134.8658 (Kelp Bay)) to Angoon, Alaska. The bodies of her two crewmen were found at Point Wilson (57°08′05″N 134°38′00″W / 57.13472°N 134.63333°W / 57.13472; -134.63333...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2005"
+  ]
  },
  {
   name: "Almirante Lattore",
-  date: "2005",
+  date: "2005-04-11",
   lat: -35.967,
   lon: -77.367,
   cls: "cargo",
@@ -46511,11 +47699,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The decommissioned County-class destroyer sank in the southeastern Pacific Ocean off the coast of Chile at 35°58′S 077°22′W / 35.967°S 77.367°W / -35.967; -77.367 (Almirante Lattore) while under tow to the shipbreakers.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2005"
+  ]
  },
  {
   name: "Maelstrom",
-  date: "2005",
+  date: "2005-04-16",
   lat: 38.9569,
   lon: -74.6891,
   cls: "cargo",
@@ -46523,11 +47713,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The retired 71-foot (21.6 m) lobster-fishing boat was scuttled as an artificial reef in the North Atlantic Ocean off Wildwood, New Jersey, at 38°57.412′N 074°41.346′W / 38.956867°N 74.689100°W / 38.956867; -74.689100 (Maelstrom).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2005"
+  ]
  },
  {
   name: "Tania Dee",
-  date: "2005",
+  date: "2005-04-22",
   lat: 56.1667,
   lon: -134.6722,
   cls: "cargo",
@@ -46535,11 +47727,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 38-foot (11.6 m) longline halibut-fishing vessel sank in the Gulf of Alaska off Cape Ommaney (56°10′00″N 134°40′20″W / 56.16667°N 134.67222°W / 56.16667; -134.67222 (Cape Ommaney)) in Southeast Alaska. Her two-man crew abandoned ship in survival suits; one was rescued by the fishing vessel Ch...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2005"
+  ]
  },
  {
   name: "Lollipop",
-  date: "2005",
+  date: "2005-05-04",
   lat: 39.561,
   lon: -74.1034,
   cls: "cargo",
@@ -46547,11 +47741,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The retired 62-foot (18.9 m) excursion boat was scuttled as an artificial reef in the North Atlantic Ocean 5.1 nautical miles (9.4 km; 5.9 mi) off Spray Beach, New Jersey, at 39°33.661′N 074°06.204′W / 39.561017°N 74.103400°W / 39.561017; -74.103400 (Lollipop).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2005"
+  ]
  },
  {
   name: "USS America",
-  date: "2005",
+  date: "2005-05-14",
   lat: 33.1525,
   lon: -71.6519,
   cls: "cargo",
@@ -46559,11 +47755,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "After four weeks of use as a target for weapons testing, the decommissioned Kitty Hawk-class aircraft carrier was scuttled about 250 nautical miles (460 kilometres) southeast of Cape Hatteras, North Carolina, at 33°09′09″N 071°39′07″W / 33.15250°N 71.65194°W / 33.15250; -71.65194 (\"USS America (...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2005"
+  ]
  },
  {
   name: "Heather Kay",
-  date: "2005",
+  date: "2005-05-15",
   lat: 57.6319,
   lon: -152.1583,
   cls: "cargo",
@@ -46571,11 +47769,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 24-gross ton, 43.9-foot (13.4 m) longline halibut-fishing vessel was destroyed by fire in the Gulf of Alaska east-southeast of Ugak Island (57°37′55″N 152°09′30″W / 57.6319°N 152.1583°W / 57.6319; -152.1583 (Ugak Island)) in the Kodiak Archipelago, approximately 52 nautical miles (96 km; 60 m...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2005"
+  ]
  },
  {
   name: "USS YO-153",
-  date: "2005",
+  date: "2005-05-17",
   lat: 39.6309,
   lon: -74.0164,
   cls: "cargo",
@@ -46583,11 +47783,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The decommissioned 156-foot (47.5 m), 1,000-displacement ton yard fuel oil barge was scuttled as an artificial reef in the North Atlantic Ocean 6.5 nautical miles (12.0 km; 7.5 mi) off Harvey Cedars, New Jersey, in 80 feet (24 m) of water at 39°37.856′N 074°00.986′W / 39.630933°N 74.016433°W / 39...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2005"
+  ]
  },
  {
   name: "Seehund 1",
-  date: "2005",
+  date: "2005-08-09",
   lat: 54.033,
   lon: 8.567,
   cls: "cargo",
@@ -46595,11 +47797,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 18.25-metre (59 ft 11 in) pleasure vessel, a former passenger vessel, sprung a leak and sank in the North Sea off Eiderstedt, Germany (54°02′N 08°34′E / 54.033°N 8.567°E / 54.033; 8.567). The wreck was raised and scrapped.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2005"
+  ]
  },
  {
   name: "Pair of Kings",
-  date: "2005",
+  date: "2005-08-10",
   lat: 38.9672,
   lon: -74.6842,
   cls: "cargo",
@@ -46607,11 +47811,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The retired 132-foot (40.2 m) barge was scuttled as an artificial reef in the North Atlantic Ocean off Wildwood, New Jersey, at 38°58.030′N 074°41.050′W / 38.967167°N 74.684167°W / 38.967167; -74.684167 (Pair of Kings).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2005"
+  ]
  },
  {
   name: "USS Briscoe",
-  date: "2005",
+  date: "2005-08-25",
   lat: 34.817,
   lon: -72.517,
   cls: "cargo",
@@ -46619,11 +47825,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The decommissioned Spruance-class destroyer was sunk as a target in the Atlantic Ocean at 34°49′N 072°31′W / 34.817°N 72.517°W / 34.817; -72.517 (\"USS Briscoe (DD-977)).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2005"
+  ]
  },
  {
   name: "Cory B",
-  date: "2005",
+  date: "2005-08-26",
   lat: 58.2056,
   lon: -157.4375,
   cls: "cargo",
@@ -46631,11 +47839,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 32-foot (9.8 m) gillnet fishing vessel disappeared sometime around 28 August. She presumably sank in a storm in Bristol Bay near Coffee Point (58°12′20″N 157°26′15″W / 58.20556°N 157.43750°W / 58.20556; -157.43750 (Coffee Point)) on the coast of Alaska. Searchers sighted debris floating 2–4 n...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2005"
+  ]
  },
  {
   name: "Jet Trader",
-  date: "2005",
+  date: "2005-09-02",
   lat: 39.2308,
   lon: -74.2085,
   cls: "cargo",
@@ -46643,11 +47853,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The retired 156-foot (47.5 m) fuel oil barge was scuttled as an artificial reef in the North Atlantic Ocean east of Ocean City, New Jersey, at 39°13.850′N 074°12.510′W / 39.230833°N 74.208500°W / 39.230833; -74.208500 (Jet Trader).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2005"
+  ]
  },
  {
   name: "Hustler",
-  date: "2005",
+  date: "2005-11-12",
   lat: 58.183,
   lon: -152.25,
   cls: "cargo",
@@ -46655,11 +47867,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 56-foot (17.1 m) landing craft sank near Afognak Island in Alaska′s Kodiak Archipelago 3 nautical miles (5.6 km; 3.5 mi) south of Izhut Bay (58°11′N 152°15′W / 58.183°N 152.250°W / 58.183; -152.250 (Izhut Bay)). Her crew of two clung to wreckage until rescued by a United States Coast Guard he...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2005"
+  ]
  },
  {
   name: "Bay Jack",
-  date: "2005",
+  date: "2005-11-13",
   lat: 39.1075,
   lon: -74.6003,
   cls: "cargo",
@@ -46667,11 +47881,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The retired 56-foot (17.1 m) tug was scuttled as an artificial reef in the North Atlantic Ocean off Townsends Inlet, New Jersey, in 60 feet (18.3 m) of water at 39°06.450′N 074°36.020′W / 39.107500°N 74.600333°W / 39.107500; -74.600333 (Bay Jack).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2005"
+  ]
  },
  {
   name: "Jill Adventure",
-  date: "2005",
+  date: "2005-12-20",
   lat: 39.106,
   lon: -74.605,
   cls: "cargo",
@@ -46679,11 +47895,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The retired 82-foot (25.0 m) fishing trawler was scuttled as an artificial reef in the North Atlantic Ocean off Townsends Inlet, New Jersey, in 60 feet (18 m) of water at 39°06.360′N 074°36.300′W / 39.106000°N 74.605000°W / 39.106000; -74.605000 (Jill Adventure).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2005"
+  ]
  },
  {
   name: "Horizon",
-  date: "2006",
+  date: "2006-01-16",
   lat: 57.0828,
   lon: -153.1769,
   cls: "cargo",
@@ -46691,11 +47909,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 30-gross ton, 42-foot (12.8 m) longline fishing vessel sank in the Gulf of Alaska 12 nautical miles (22 km; 14 mi) southeast of Sitkalidak Island in Alaska′s Kodiak Archipelago. The fishing vessels Competition and Last One (both United States) rescued her crew of three. Her wreck was later se...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2006"
+  ]
  },
  {
   name: "Snug Harbor",
-  date: "2006",
+  date: "2006-01-28",
   lat: 40.0575,
   lon: -73.9998,
   cls: "cargo",
@@ -46703,11 +47923,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The retired 65-foot (19.8 m) fishing trawler was scuttled as an artificial reef in the North Atlantic Ocean 2 nautical miles (3.7 km; 2.3 mi) off Mantoloking, New Jersey, in 80 feet (24 m) of water at 40°03.452′N 073°59.985′W / 40.057533°N 73.999750°W / 40.057533; -73.999750 (Snug Harbor).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2006"
+  ]
  },
  {
   name: "Hermes II",
-  date: "2006",
+  date: "2006-01-31",
   lat: 56.0028,
   lon: -134.1333,
   cls: "cargo",
@@ -46715,11 +47937,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 44.1-foot (13.4 m) fishing trawler sank in Table Bay (56°00′10″N 134°08′00″W / 56.00278°N 134.13333°W / 56.00278; -134.13333 (Table Bay)) in Southeast Alaska 5 nautical miles (9.3 km; 5.8 mi) northeast of Cape Decision after a large wave struck her and damaged her hull. A United States Coast ...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2006"
+  ]
  },
  {
   name: "Impressive",
-  date: "2006",
+  date: "2006-02-18",
   lat: 54.85,
   lon: -131.567,
   cls: "cargo",
@@ -46727,11 +47951,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 28-foot (8.5 m) dive boat sank at Bees Rocks (54°51′N 131°34′W / 54.850°N 131.567°W / 54.850; -131.567 (Bees Rocks)) in Clarence Strait near Hassler Reef (54°51′27″N 131°35′20″W / 54.8575°N 131.5888889°W / 54.8575; -131.5888889 (Hassler Reef)) and Duke Island in the Gravina Islands of the Ale...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2006"
+  ]
  },
  {
   name: "Northern Dawn",
-  date: "2006",
+  date: "2006-02-23",
   lat: 53.8444,
   lon: -167.15,
   cls: "cargo",
@@ -46739,11 +47965,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 50-foot (15.2 m) crab-fishing vessel disappeared with the loss of both men on board in the Bering Sea near Cape Kovrizhka (53°50′40″N 167°09′00″W / 53.84444°N 167.15000°W / 53.84444; -167.15000 (Cape Kovrizhka)) on the northwest coast of Unalaska Island in the Aleutian Islands.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2006"
+  ]
  },
  {
   name: "Slayer",
-  date: "2006",
+  date: "2006-03-12",
   lat: 57.017,
   lon: -134.617,
   cls: "cargo",
@@ -46751,11 +47979,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "During a voyage from Kake to Sitka, Alaska, the 32-foot (9.8 m) troller sank after sending a distress signal 4.5 nautical miles (8.3 km; 5.2 mi) south of Point Gardner (57°01′N 134°37′W / 57.017°N 134.617°W / 57.017; -134.617 (Point Gardner)) in Southeast Alaska. Both men aboard her were lost.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2006"
+  ]
  },
  {
   name: "Calico Dog",
-  date: "2006",
+  date: "2006-05-06",
   lat: 54.0089,
   lon: -166.375,
   cls: "cargo",
@@ -46763,11 +47993,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 10-gross ton, 32-foot (9.8 m) cod-fishing vessel capsized with the loss of one life off Priest Rock (54°00′32″N 166°22′30″W / 54.00889°N 166.37500°W / 54.00889; -166.37500 (Priest Rock)) near the entrance to Unalaska Bay on the coast of Unalaska Island in the Aleutian Islands after a series o...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2006"
+  ]
  },
  {
   name: "Heavy Metal",
-  date: "2006",
+  date: "2006-07-18",
   lat: 39.1051,
   lon: -74.6078,
   cls: "cargo",
@@ -46775,11 +48007,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The retired 30-foot (9.1 m) tow boat was scuttled as an artificial reef in the North Atlantic Ocean off Townsends Inlet, New Jersey, at 39°06.306′N 074°36.471′W / 39.105100°N 74.607850°W / 39.105100; -74.607850 (Heavy Metal).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2006"
+  ]
  },
  {
   name: "AC Wescoat 2",
-  date: "2006",
+  date: "2006-07-26",
   lat: 39.1649,
   lon: -74.5718,
   cls: "cargo",
@@ -46787,11 +48021,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The retired 60-foot (18.3 m) barge was scuttled as an artificial reef in the North Atlantic Ocean 4.5 nautical miles (8.3 km; 5.2 mi) off Ocean City, New Jersey, at 39°09.891′N 074°34.310′W / 39.164850°N 74.571833°W / 39.164850; -74.571833 (AC Wescoat 2).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2006"
+  ]
  },
  {
   name: "Echo",
-  date: "2006",
+  date: "2006-08-03",
   lat: 57.8,
   lon: -154.067,
   cls: "cargo",
@@ -46799,11 +48035,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 64-foot (19.5 m) fishing vessel sank in the Shelikof Strait outside Uyak Bay (57°48′N 154°04′W / 57.800°N 154.067°W / 57.800; -154.067 (Uyak Bay)) on the coast of Alaska′s Kodiak Island after water coming over her bow flooded her through an open hatch cover. Her crew of three abandoned ship i...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2006"
+  ]
  },
  {
   name: "Prince William",
-  date: "2006",
+  date: "2006-08-28",
   lat: 60.3556,
   lon: -147.3917,
   cls: "cargo",
@@ -46811,11 +48049,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 44-foot (13.4 m) seiner was wrecked on Applegate Rock (60°21′20″N 147°23′30″W / 60.35556°N 147.39167°W / 60.35556; -147.39167 (Applegate Rock)) in Montague Strait on the south-central coast of Alaska. Her crew of five was rescued from a skiff by the fishing vessel Orion ( United States).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2006"
+  ]
  },
  {
   name: "Cleanwater 12",
-  date: "2006",
+  date: "2006-10-03",
   lat: 40.0615,
   lon: -73.9861,
   cls: "cargo",
@@ -46823,11 +48063,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The retired 178-foot (54.3 m) tanker barge was scuttled as an artificial reef in the North Atlantic Ocean 2 nautical miles (3.7 km; 2.3 mi) off Mantoloking, New Jersey, in 80 feet (24 m) of water at 40°03.689′N 073°59.165′W / 40.061483°N 73.986083°W / 40.061483; -73.986083 (Cleanwater 12). Her wr...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2006"
+  ]
  },
  {
   name: "Hail Mary II",
-  date: "2006",
+  date: "2006-11-04",
   lat: 40.044,
   lon: -73.987,
   cls: "cargo",
@@ -46835,11 +48077,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The retired 65-foot (19.8 m), 79-gross register ton fishing trawler was scuttled as an artificial reef in the North Atlantic Ocean 2 nautical miles (3.7 km; 2.3 mi) off Mantoloking, New Jersey, at 40°02.641′N 073°59.218′W / 40.044017°N 73.986967°W / 40.044017; -73.986967 (Hail Mary II).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2006"
+  ]
  },
  {
   name: "Hoheweg",
-  date: "2006",
+  date: "2006-11-08",
   lat: 53.917,
   lon: 8.033,
   cls: "cargo",
@@ -46847,11 +48091,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 26.6-metre (87 ft 3 in) fishing vessel sank of Weser River, Germany (53°55′N 08°02′E / 53.917°N 8.033°E / 53.917; 8.033) with the loss of all four crew. The wreck was raised and scrapped.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2006"
+  ]
  },
  {
   name: "Hunter",
-  date: "2007",
+  date: "2007-01-07",
   lat: 57.433,
   lon: -156.017,
   cls: "cargo",
@@ -46859,11 +48105,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "After suffering heavy icing, the 58-foot (17.7 m) fishing vessel capsized and sank in 10 minutes in the Shelikof Strait 2 nautical miles (3.7 km; 2.3 mi) east of Cape Igvak (57°26′N 156°01′W / 57.433°N 156.017°W / 57.433; -156.017 (Cape Igvak)) on the south coast of the Alaska Peninsula in Alaska...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2007"
+  ]
  },
  {
   name: "Illusion",
-  date: "2007",
+  date: "2007-02-10",
   lat: 53.733,
   lon: -167,
   cls: "cargo",
@@ -46871,11 +48119,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 42-foot (12.8 m) fishing vessel sank in Makushin Bay (53°44′N 167°00′W / 53.733°N 167.000°W / 53.733; -167.000 (Makushin Bay)) on the coast of Unalaska Island in the Aleutian Islands. A United States Coast Guard helicopter rescued her crew of four from a life raft.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2007"
+  ]
  },
  {
   name: "Star Trek",
-  date: "2007",
+  date: "2007-03-07",
   lat: 57.5556,
   lon: -155.8333,
   cls: "cargo",
@@ -46883,11 +48133,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 35-foot (10.7 m) cod–fishing vessel was wrecked in Island Bay (57°33′20″N 155°50′00″W / 57.55556°N 155.83333°W / 57.55556; -155.83333 (Island Bay)) off of Jute Bay (57°32′32″N 155°51′00″W / 57.54222°N 155.85000°W / 57.54222; -155.85000 (Jute Bay)) on the southern coast of the Alaska Peninsula...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2007"
+  ]
  },
  {
   name: "Long Bay",
-  date: "2007",
+  date: "2007-04-10",
   lat: 39.1079,
   lon: -74.6078,
   cls: "cargo",
@@ -46895,11 +48147,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The retired 77-foot (23.5 m) fishing trawler was scuttled as an artificial reef in the North Atlantic Ocean off Townsends Inlet, New Jersey, in 60 feet (18 m) of water at 39°06.476′N 074°36.471′W / 39.107933°N 74.607850°W / 39.107933; -74.607850 (Long Bay).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2007"
+  ]
  },
  {
   name: "Caterina D",
-  date: "2007",
+  date: "2007-04-24",
   lat: 40.0275,
   lon: -73.9958,
   cls: "cargo",
@@ -46907,11 +48161,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The retired 70-foot (21.3 m) fishing trawler was scuttled as an artificial reef in the North Atlantic Ocean 2 nautical miles (3.7 km; 2.3 mi) off Mantoloking, New Jersey, in 80 feet (24 m) of water at 40°01.650′N 073°59.747′W / 40.027500°N 73.995783°W / 40.027500; -73.995783 (Caterina D).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2007"
+  ]
  },
  {
   name: "Sea Bear",
-  date: "2007",
+  date: "2007-04-26",
   lat: 57.633,
   lon: -136.1,
   cls: "cargo",
@@ -46919,11 +48175,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "Sea BearThe fishing vessel was stranded near Klag Bay (57°38′N 136°06′W / 57.633°N 136.100°W / 57.633; -136.100 (Klag Bay)) on Chichagof Island in the Alexander Archipelago in Southeast Alaska. The three-man crew abandoned ship in a skiff, and a United States Coast Guard helicopter rescued all th...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2007"
+  ]
  },
  {
   name: "Sulzer",
-  date: "2007",
+  date: "2007-05-25",
   lat: 39.1672,
   lon: -74.5668,
   cls: "cargo",
@@ -46931,11 +48189,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The retired 100-foot (30.5 m) barge was scuttled as an artificial reef in the North Atlantic Ocean 4.5 nautical miles (8.3 km; 5.2 mi) off Ocean City, New Jersey, at 39°10.032′N 074°34.008′W / 39.167200°N 74.566800°W / 39.167200; -74.566800 (Sulzer).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2007"
+  ]
  },
  {
   name: "USS Sailfish",
-  date: "2007",
+  date: "2007-05-25",
   lat: 47.0964,
   lon: -127.3856,
   cls: "cargo",
@@ -46943,11 +48203,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The decommissioned Sailfish-class submarine was sunk as a target at 47°05′47″N 127°23′08″W / 47.09639°N 127.38556°W / 47.09639; -127.38556 (\"USS Sailfiish (SS-572)) off the coast of Washington by a Mark 48 ADCAP torpedo fired by the submarine USS Topeka ( United States Navy).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2007"
+  ]
  },
  {
   name: "Magnum",
-  date: "2007",
+  date: "2007-06-23",
   lat: 57.433,
   lon: -156.017,
   cls: "cargo",
@@ -46955,11 +48217,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 56-foot (17.1 m) salmon seiner sank near Cape Igvak (57°26′N 156°01′W / 57.433°N 156.017°W / 57.433; -156.017 (Cape Igvak)) on the coast of the Alaska Peninsula in Alaska. Her four crew members – all members of the same family – abandoned ship in a life raft and were rescued in the Shelikof S...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2007"
+  ]
  },
  {
   name: "IX-523",
-  date: "2007",
+  date: "2007-06-25",
   lat: 38.667,
   lon: -74.717,
   cls: "cargo",
@@ -46967,11 +48231,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The decommissioned 174-foot (53 m) miscellaneous auxiliary, a former gasoline barge, was scuttled as an artificial reef in the North Atlantic Ocean off the coast of Delaware at 38°40′N 074°43′W / 38.667°N 74.717°W / 38.667; -74.717 (IX-523).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2007"
+  ]
  },
  {
   name: "Margaret",
-  date: "2007",
+  date: "2007-06-28",
   lat: 38.6757,
   lon: -74.7326,
   cls: "cargo",
@@ -46979,11 +48245,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The retired 97-foot (29.6 m) tug was scuttled as an artificial reef in the North Atlantic Ocean off the coast of Delaware at 38°40.540′N 074°43.957′W / 38.675667°N 74.732617°W / 38.675667; -74.732617 (Margaret).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2007"
+  ]
  },
  {
   name: "Miss Doxsee",
-  date: "2007",
+  date: "2007-08-13",
   lat: 39.1101,
   lon: -74.603,
   cls: "cargo",
@@ -46991,11 +48259,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The retired 80-foot (24.4 m) fishing trawler was scuttled as an artificial reef in the North Atlantic Ocean off Townsends Inlet, New Jersey, in 60 feet (18.3 m) of water at 39°06.605′N 074°36.177′W / 39.110083°N 74.602950°W / 39.110083; -74.602950 (Miss Doxsee).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2007"
+  ]
  },
  {
   name: "Golden Girls",
-  date: "2007",
+  date: "2007-08-20",
   lat: 57.417,
   lon: -152.583,
   cls: "cargo",
@@ -47003,11 +48273,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "While her crew was attempting to haul a large number of fish aboard, the 20-gross ton, 42.5-foot (13.0 m) salmon seiner capsized and sank in Ugak Bay (57°25′N 152°35′W / 57.417°N 152.583°W / 57.417; -152.583 (Ugak Bay)) on the coast of Kodiak Island in Alaska′s Kodiak Archipelago. The fishing ves...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2007"
+  ]
  },
  {
   name: "Kepala",
-  date: "2007",
+  date: "2007-09-11",
   lat: 60.883,
   lon: -146.717,
   cls: "cargo",
@@ -47015,11 +48287,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "Kepala burning.The 50-foot (15.2 m) fishing vessel was destroyed by fire and drifted ashore near Black Point (60°53′N 146°43′W / 60.883°N 146.717°W / 60.883; -146.717 (Black Point)) in Tatitlek Narrows in Prince William Sound on the south-central coast of Alaska. Her crew of three abandoned ship ...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2007"
+  ]
  },
  {
   name: "Hazel Louise",
-  date: "2007",
+  date: "2007-11-08",
   lat: 57.2494,
   lon: -135.4522,
   cls: "cargo",
@@ -47027,11 +48301,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "While anchored in Nakwasina Passage (57°14′58″N 135°27′08″W / 57.2494°N 135.4522°W / 57.2494; -135.4522 (Nakwasina Passage)) near the northern end of Halleck Island (57°13′18″N 135°26′51″W / 57.2217°N 135.4475°W / 57.2217; -135.4475 (Halleck Island)) in Southeast Alaska north of Sitka, Alaska, th...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2007"
+  ]
  },
  {
   name: "Kovel",
-  date: "2007",
+  date: "2007-11-12",
   lat: 45.15,
   lon: 36.55,
   cls: "cargo",
@@ -47039,11 +48315,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship, carrying 2,100 tonnes (2,100 long tons; 2,300 short tons) of sulphur sank during the storm in the middle of the shipping channel of the Kerch Strait (45°09′N 36°33′E / 45.150°N 36.550°E / 45.150; 36.550). The vessel lies at a depth of 9.3 metres (30 ft 6 in).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2007"
+  ]
  },
  {
   name: "Nakhitchevan",
-  date: "2007",
+  date: "2007-11-12",
   lat: 45.183,
   lon: 36.5,
   cls: "cargo",
@@ -47051,11 +48329,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship, carrying 2,365 tonnes (2,328 long tons; 2,607 short tons) of sulphur, broke up in the 18-foot (5.5 m) waves and sank at 45°11′N 36°30′E / 45.183°N 36.500°E / 45.183; 36.500 at a depth of 9.5 metres (31 ft).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2007"
+  ]
  },
  {
   name: "Volnogorsk",
-  date: "2007",
+  date: "2007-11-12",
   lat: 45.183,
   lon: 36.517,
   cls: "cargo",
@@ -47063,11 +48343,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship, carrying 2,436 tonnes (2,398 long tons; 2,685 short tons) of sulphur sank during the storm and lies at a depth of 10.6 metres (35 ft). The wreck is located at 45°11′N 36°31′E / 45.183°N 36.517°E / 45.183; 36.517.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2007"
+  ]
  },
  {
   name: "Lady Blackie",
-  date: "2007",
+  date: "2007-11-26",
   lat: 57.367,
   lon: -156.183,
   cls: "cargo",
@@ -47075,11 +48357,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "While towing the fish tender barge Fort Yukon ( United States), the 90-foot (27.4 m) fishing vessel ran aground on shoals and sank in Wide Bay (57°22′N 156°11′W / 57.367°N 156.183°W / 57.367; -156.183 (Wide Bay)) on the south coast of the Alaska Peninsula off the Shelikof Strait after she lost po...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2007"
+  ]
  },
  {
   name: "Fort Yukon",
-  date: "2007",
+  date: "2007-11-26",
   lat: 57.367,
   lon: -156.183,
   cls: "cargo",
@@ -47087,11 +48371,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "Cast adrift the previous day when her towline parted when her towing vessel, the fishing vessel Lady Blackie ( United States), sank in Wide Bay (57°22′N 156°11′W / 57.367°N 156.183°W / 57.367; -156.183 (Wide Bay)) on the south coast of the Alaska Peninsula off the Shelikof Strait, the 1,403-ton, ...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2007"
+  ]
  },
  {
   name: "Gregory Poole",
-  date: "2007",
+  date: "2007-12-10",
   lat: 38.515,
   lon: -74.51,
   cls: "cargo",
@@ -47099,11 +48385,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 184-foot (56.1 m) fishing vessel – formerly the Admirable-class minesweeper USS Cruise ( United States Navy) – was scuttled in the Atlantic Ocean off the coast of Delaware in 120 feet (37 m) of water at 38°30.9′N 74°30.6′W / 38.5150°N 74.5100°W / 38.5150; -74.5100 (MV Gregory Poole) to form p...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2007"
+  ]
  },
  {
   name: "Miss Beth",
-  date: "2008",
+  date: "2008-01-29",
   lat: 38.8873,
   lon: -74.6757,
   cls: "cargo",
@@ -47111,11 +48399,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The retired 80-foot (24.4 m) fishing trawler was scuttled as an artificial reef in the North Atlantic Ocean off Cape May, New Jersey, at 38°53.237′N 074°40.545′W / 38.887283°N 74.675750°W / 38.887283; -74.675750 (Miss Beth).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2008"
+  ]
  },
  {
   name: "Velocity",
-  date: "2008",
+  date: "2008-02-09",
   lat: 57.825,
   lon: -152.3417,
   cls: "cargo",
@@ -47123,11 +48413,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "Rescuers working to save the trapped crew of the capsized Velocity.The fishing vessel capsized 200 yards (180 m) off Mill Bay Beach (57°49′30″N 152°20′30″W / 57.82500°N 152.34167°W / 57.82500; -152.34167 (Mill Bay Beach)) near Kodiak, Alaska, then washed ashore with her two-man crew trapped insid...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2008"
+  ]
  },
  {
   name: "Turmoil",
-  date: "2008",
+  date: "2008-03-08",
   lat: 55.217,
   lon: -162,
   cls: "cargo",
@@ -47135,11 +48427,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "During a voyage in Alaska from King Cove to Belkofski Bay, the fishing vessel was destroyed by fire in Volcano Bay (55°13′N 162°00′W / 55.217°N 162.000°W / 55.217; -162.000 (Volcano Bay)) on the southwest end of the Alaska Peninsula 28 miles (45 km) east of Cold Bay. All three of her crewmen reac...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2008"
+  ]
  },
  {
   name: "Miss Sonya",
-  date: "2008",
+  date: "2008-03-25",
   lat: 42.5461,
   lon: -70.6677,
   cls: "cargo",
@@ -47147,11 +48441,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "While returning to Gloucester, Massachusetts, from a fishing trip to Stellwagen Bank, the 43-foot (13 m) fishing dragger took on water, capsized, and sank in 160 feet (49 m) of water off Gloucester, 3 nautical miles (5.6 km; 3.5 mi) south of Eastern Point at 42°32.767′N 070°40.062′W / 42.546117°N...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2008"
+  ]
  },
  {
   name: "Hillman III",
-  date: "2008",
+  date: "2008-05-29",
   lat: 40.0495,
   lon: -73.9895,
   cls: "cargo",
@@ -47159,11 +48455,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The retired 100-foot (30.5 m) barge was scuttled as an artificial reef in the North Atlantic Ocean 2 nautical miles (3.7 km) off Mantoloking, New Jersey, in 80 feet (24 m) of water at 40°02.970′N 073°59.370′W / 40.049500°N 73.989500°W / 40.049500; -73.989500 (Hillman III).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2008"
+  ]
  },
  {
   name: "Cittie Point",
-  date: "2008",
+  date: "2008-06-02",
   lat: 38.6757,
   lon: -74.7326,
   cls: "cargo",
@@ -47171,11 +48469,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The retired 95-foot (29.0 m) tug was scuttled as an artificial reef in the North Atlantic Ocean off the coast of Delaware at 38°40.540′N 074°43.957′W / 38.675667°N 74.732617°W / 38.675667; -74.732617 (Cittie Point).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2008"
+  ]
  },
  {
   name: "Fells Point",
-  date: "2008",
+  date: "2008-06-02",
   lat: 38.6757,
   lon: -74.7326,
   cls: "cargo",
@@ -47183,7 +48483,9 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The retired 110-foot (33.5 m) tug was scuttled as an artificial reef in the North Atlantic Ocean off the coast of Delaware at 38°40.540′N 074°43.957′W / 38.675667°N 74.732617°W / 38.675667; -74.732617 (Fells Point).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2008"
+  ]
  },
  {
   name: "William C. Snow",
@@ -47199,7 +48501,7 @@ const INCIDENTS = [
  },
  {
   name: "Andromeda",
-  date: "2008",
+  date: "2008-06-05",
   lat: 55,
   lon: -163.383,
   cls: "cargo",
@@ -47207,11 +48509,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 11-gross ton, 34.6-foot (10.5 m) salmon gillnetter sank in Bechevin Bay (55°00′N 163°23′W / 55.000°N 163.383°W / 55.000; -163.383 (Bechevin Bay)) at the southwest tip of the Alaska Peninsula near False Pass, Alaska, after a wave struck her. A United States Coast Guard helicopter rescued her c...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2008"
+  ]
  },
  {
   name: "Smoke II",
-  date: "2008",
+  date: "2008-08-08",
   lat: 40.1305,
   lon: -73.9397,
   cls: "cargo",
@@ -47219,11 +48523,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The retired 52-foot (15.8 m) Fire Department of New York fireboat was scuttled as an artificial reef in the North Atlantic Ocean 3.6 nautical miles (6.7 km; 4.1 mi) off Sea Girt, New Jersey, at 40°07.829′N 073°56.379′W / 40.130483°N 73.939650°W / 40.130483; -73.939650 (Smoke II).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2008"
+  ]
  },
  {
   name: "American Way",
-  date: "2009",
+  date: "2009-01-04",
   lat: 56.167,
   lon: -156.783,
   cls: "cargo",
@@ -47231,11 +48537,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "After her propulsion failed, the 38.6-foot (11.8 m) fishing vessel drifted onto rocks on the coast of Aghiyuk Island (56°10′N 156°47′W / 56.167°N 156.783°W / 56.167; -156.783 (Aghiyuk Island)) at the north end of the Semidi Islands southwest of Alaska's Kodiak Island. Her crew of two abandoned sh...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2009"
+  ]
  },
  {
   name: "Taube",
-  date: "2009",
+  date: "2009-01-20",
   lat: 34.267,
   lon: -6.683,
   cls: "cargo",
@@ -47243,11 +48551,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 8.25-metre (27 ft 1 in) sailing yacht capsized due to heavy swells at the mouth of Sebou River, Morocco (34°16′N 06°41′W / 34.267°N 6.683°W / 34.267; -6.683) later sinking with the loss of six of seven crew.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2009"
+  ]
  },
  {
   name: "Bay Tide",
-  date: "2009",
+  date: "2009-01-30",
   lat: 38.6757,
   lon: -74.7326,
   cls: "cargo",
@@ -47255,11 +48565,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The retired 110-foot (33.5 m) tug was scuttled as an artificial reef in the North Atlantic Ocean off the coast of Delaware at 38°40.540′N 074°43.957′W / 38.675667°N 74.732617°W / 38.675667; -74.732617 (Bay Tide).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2009"
+  ]
  },
  {
   name: "Crazy Horse",
-  date: "2009",
+  date: "2009-01-30",
   lat: 38.6757,
   lon: -74.7326,
   cls: "cargo",
@@ -47267,11 +48579,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The retired 77-foot (23.5 m) fishing trawler was scuttled as an artificial reef in the North Atlantic Ocean off the coast of Delaware at 38°40.540′N 074°43.957′W / 38.675667°N 74.732617°W / 38.675667; -74.732617 (Crazy Horse).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2009"
+  ]
  },
  {
   name: "Lady Mary",
-  date: "2009",
+  date: "2009-03-24",
   lat: 40.4273,
   lon: -73.8522,
   cls: "cargo",
@@ -47279,11 +48593,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 71-foot (21.6 m) fishing trawler and scallop dredger sank in 210 feet (64 m) of water in the Atlantic Ocean 65 miles (105 km; 56 nmi) off Cape May, New Jersey, at 40°25.641′N 073°51.135′W / 40.427350°N 73.852250°W / 40.427350; -73.852250 (Lady Mary) with a loss of six lives when her lazarette...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2009"
+  ]
  },
  {
   name: "Seafarer",
-  date: "2009",
+  date: "2009-04-17",
   lat: 55.7917,
   lon: -132.475,
   cls: "cargo",
@@ -47291,11 +48607,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 58-foot (18 m) purse seiner rolled on her side and sank in Clarence Strait in the Alexander Archipelago in Southeast Alaska near Narrow Point (55°47′30″N 132°28′30″W / 55.79167°N 132.47500°W / 55.79167; -132.47500 (Narrow Point)), about 7 nautical miles (13 km; 8.1 mi) north of Thorne Bay, Al...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2009"
+  ]
  },
  {
   name: "Patty J",
-  date: "2009",
+  date: "2009-08-08",
   lat: 57.9778,
   lon: -134.7625,
   cls: "cargo",
@@ -47303,7 +48621,9 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The wreck of Patty J.The 59-foot (18.0 m) fishing vessel rolled over and sank after running aground on a reef just outside Square Cove (57°58′40″N 134°45′45″W / 57.97778°N 134.76250°W / 57.97778; -134.76250 (Square Cove)) near Juneau, Alaska. All five members of her crew abandoned ship in a skiff...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2009"
+  ]
  },
  {
   name: "S. Gabriel",
@@ -47315,11 +48635,14 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 100.6-metre (330 ft 1 in) cargo ship ran aground 5 nautical miles (9.3 km; 5.8 mi) east of Ponta Delgada, the Azores (37°43′N 25°32′W / 37.717°N 25.533°W / 37.717; -25.533). Refloated on 7 December 2009 and taken to Ponta Delgada where she was declared a constructive total loss.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/S%C3%A3o_Gabriel_(ship)",
+   "https://www.wikidata.org/wiki/Q383217"
+  ]
  },
  {
   name: "Ortegal Uno",
-  date: "2010",
+  date: "2010-01-13",
   lat: 52.333,
   lon: -14.383,
   cls: "cargo",
@@ -47327,11 +48650,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 29.36-metre (96 ft 4 in) fishing vessel developed a list in heavy weather on 12 January, capsized in the Atlantic Ocean and sank west of Ireland (52°20′N 14°23′W / 52.333°N 14.383°W / 52.333; -14.383) the next day. Her crew was rescued by Ortegal Tres ( Germany).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2010"
+  ]
  },
  {
   name: "Atlantic Mist",
-  date: "2010",
+  date: "2010-01-16",
   lat: 38.5177,
   lon: -74.5045,
   cls: "cargo",
@@ -47339,11 +48664,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 185-foot (56.4 m) fishing vessel – a former PCE-842-class patrol craft – was scuttled as an artificial reef in 100 feet (30 m) of water in the North Atlantic Ocean at 38°31.063′N 074°30.271′W / 38.517717°N 74.504517°W / 38.517717; -74.504517 (Atlantic Mist), approximately 26 nautical miles (4...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2010"
+  ]
  },
  {
   name: "Frieda Marie",
-  date: "2010",
+  date: "2010-01-16",
   lat: 38.6757,
   lon: -74.7326,
   cls: "cargo",
@@ -47351,11 +48678,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The retired 77-foot (23.5 m), 78-foot (23.8 m), or 85-foot (25.9 m) (sources disagree) fishing trawler – a shrimper – was scuttled as an artificial reef in the North Atlantic Ocean off the coast of Delaware at 38°40.540′N 074°43.957′W / 38.675667°N 74.732617°W / 38.675667; -74.732617 (William C. ...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2010"
+  ]
  },
  {
   name: "Sandy Point",
-  date: "2010",
+  date: "2010-03-10",
   lat: 38.6757,
   lon: -74.7326,
   cls: "cargo",
@@ -47363,11 +48692,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The retired 85-foot (25.9 m) tug was scuttled as an artificial reef in the North Atlantic Ocean off the coast of Delaware at 38°40.540′N 074°43.957′W / 38.675667°N 74.732617°W / 38.675667; -74.732617 (Sandy Point).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2010"
+  ]
  },
  {
   name: "Northern Belle",
-  date: "2010",
+  date: "2010-04-20",
   lat: 59.167,
   lon: -146.783,
   cls: "cargo",
@@ -47375,11 +48706,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The fishing vessel sank at 59°10′N 146°47′W / 59.167°N 146.783°W / 59.167; -146.783 (FV Northern Belle), approximately 50 miles (80 km) south of Montague Island in the Gulf of Alaska. The captain died of hypothermia and his pet Cocker Spaniel went down with the ship, but the other three crewmen s...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2010"
+  ]
  },
  {
   name: "Bright Century",
-  date: "2010",
+  date: "2010-05-02",
   lat: 37.633,
   lon: 123.067,
   cls: "cargo",
@@ -47387,11 +48720,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship collided with Sea Success ( Liberia) 23 nautical miles (43 km; 26 mi) east of the Shangdong Peninsula (37°38′N 123°04′E / 37.633°N 123.067°E / 37.633; 123.067) and sank. All 23 crew members were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2010"
+  ]
  },
  {
   name: "McGinty",
-  date: "2010",
+  date: "2010-05-07",
   lat: 40.0581,
   lon: -73.9891,
   cls: "cargo",
@@ -47399,11 +48734,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The retired 65-foot (19.8 m) fishing trawler was scuttled as an artificial reef in the North Atlantic Ocean 2 nautical miles (3.7 km; 2.3 mi) off Mantoloking, New Jersey, in 80 feet (24 m) of water at 40°03.486′N 073°59.344′W / 40.058100°N 73.989067°W / 40.058100; -73.989067 (McGinty).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2010"
+  ]
  },
  {
   name: "Howard Bahnsen",
-  date: "2010",
+  date: "2010-06-12",
   lat: 39.1091,
   lon: -74.6042,
   cls: "cargo",
@@ -47411,11 +48748,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The retired 90-foot (27.4 m) barge was scuttled as an artificial reef in the North Atlantic Ocean off Townsends Inlet, New Jersey, at 39°06.543′N 074°36.249′W / 39.109050°N 74.604150°W / 39.109050; -74.604150 (Howard Bahnsen).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2010"
+  ]
  },
  {
   name: "Ocean Blue",
-  date: "2010",
+  date: "2010-09-23",
   lat: 17.1175,
   lon: -69.8333,
   cls: "cargo",
@@ -47423,11 +48762,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship foundered in the Caribbean Sea south of the Dominican Republic (17°07′03″N 69°50′00″W / 17.11750°N 69.83333°W / 17.11750; -69.83333). Her seven crew were rescued by Adrian ( Liberia).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2010"
+  ]
  },
  {
   name: "Izzy B",
-  date: "2010",
+  date: "2010-12-08",
   lat: 55.283,
   lon: -133.45,
   cls: "cargo",
@@ -47435,11 +48776,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 34-foot (10.4 m) vessel burned to the waterline at Port Santa Cruz (55°17′N 133°27′W / 55.283°N 133.450°W / 55.283; -133.450 (Port Santa Cruz)) in Southeast Alaska. The vessel BJ ( United States) rescued her crew of two.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2010"
+  ]
  },
  {
   name: "Terrigail",
-  date: "2011",
+  date: "2011-02-08",
   lat: 53.433,
   lon: -167.35,
   cls: "cargo",
@@ -47447,11 +48790,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 58-foot (17.7 m) longline fishing vessel was wrecked in Alimuda Bay (53°26′N 167°21′W / 53.433°N 167.350°W / 53.433; -167.350 (Alimuda Bay)) on Unalaska Island in the Aleutian Islands. A United States Coast Guard helicopter rescued all five crew members.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2011"
+  ]
  },
  {
   name: "Midnight Sun",
-  date: "2011",
+  date: "2011-02-10",
   lat: 58.3056,
   lon: -153.0583,
   cls: "cargo",
@@ -47459,11 +48804,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 68-foot (20.7 m) fishing vessel was wrecked at Cape Paramanof (58°18′20″N 153°03′30″W / 58.30556°N 153.05833°W / 58.30556; -153.05833 (Cape Paramanof)) on the west side of Afognak Island in the Kodiak Archipelago. A United States Coast Guard helicopter rescued her entire crew of five.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2011"
+  ]
  },
  {
   name: "Capt’N Andrew",
-  date: "2011",
+  date: "2011-03-06",
   lat: 55.025,
   lon: -162.25,
   cls: "cargo",
@@ -47471,11 +48818,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 58-foot (17.7 m) fishing vessel ran aground at Bold Cape (55°01′30″N 162°15′00″W / 55.02500°N 162.25000°W / 55.02500; -162.25000 (Bold Cape)) on the south coast of the Alaska Peninsula. The crew of the fishing vessel Just in Case ( United States) borrowed a skiff from the harbormaster at King...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2011"
+  ]
  },
  {
   name: "USS Arthur W. Radford",
-  date: "2011",
+  date: "2011-08-10",
   lat: 38.5142,
   lon: -74.5109,
   cls: "cargo",
@@ -47483,11 +48832,14 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The Spruance-class destroyer was scuttled as an artificial reef in the Atlantic Ocean off the coast of Delaware in 130 feet (40 m) of water at 38°30.850′N 074°30.656′W / 38.514167°N 74.510933°W / 38.514167; -74.510933 (USS Arthur W. Radford).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/USS_Arthur_W._Radford",
+   "https://www.wikidata.org/wiki/Q3428537"
+  ]
  },
  {
   name: "Magul",
-  date: "2011",
+  date: "2011-12-16",
   lat: 47.633,
   lon: -3.2,
   cls: "cargo",
@@ -47495,11 +48847,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The pilot boat, a former Tree-class trawler, was driven ashore and wrecked near Belz, Morbihan, France (47°38′N 3°12′W / 47.633°N 3.200°W / 47.633; -3.200).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2011"
+  ]
  },
  {
   name: "Kimberly",
-  date: "2012",
+  date: "2012-01-24",
   lat: 57.5417,
   lon: -151.85,
   cls: "cargo",
@@ -47507,11 +48861,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 61-gross ton, 58-foot (17.7 m) fishing vessel ran aground in Jute Bay (57°32′30″N 151°51′00″W / 57.54167°N 151.85000°W / 57.54167; -151.85000 (Jute Bay)) on the coast of Kodiak Island in Alaska's Kodiak Archipelago during a gale. A United States Coast Guard helicopter rescued her crew of four...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2012"
+  ]
  },
  {
   name: "Cyclone",
-  date: "2012",
+  date: "2012-02-15",
   lat: 57.617,
   lon: -152.167,
   cls: "cargo",
@@ -47519,11 +48875,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The fishing vessel sank 6 nautical miles (11 km; 6.9 mi) east of Cape Chiniak (57°37′N 152°10′W / 57.617°N 152.167°W / 57.617; -152.167 (Cape Chiniak)) on the coast of Alaska's Kodiak Island after her lazarette flooded. Her crew of three abandoned ship wearing survival suits and was rescued by th...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2012"
+  ]
  },
  {
   name: "MSC Flaminia",
-  date: "2012",
+  date: "2012-07-14",
   lat: 47.867,
   lon: -30.733,
   cls: "cargo",
@@ -47531,11 +48889,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The damaged MSC Flaminia The container ship suffered an onboard explosion and fire in the Atlantic Ocean (47°52′N 30°44′W / 47.867°N 30.733°W / 47.867; -30.733) with the loss of two of her crew of 23. Survivors abandoned ship and were rescued by DS Crown ( Bahamas).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2012"
+  ]
  },
  {
   name: "Evening Star",
-  date: "2012",
+  date: "2012-08-02",
   lat: 57.567,
   lon: -136.05,
   cls: "cargo",
@@ -47543,11 +48903,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 35-gross ton, 50-foot (15.2 m) purse-seine fishing vessel capsized and sank in Slocum Arm (57°34′N 136°03′W / 57.567°N 136.050°W / 57.567; -136.050 (Slocum Arm)) in Southeast Alaska just after hauling a large set of pink salmon aboard, dumping four members of her five-person crew into the wat...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2012"
+  ]
  },
  {
   name: "Two unidentified barges",
-  date: "2012",
+  date: "2012-08-30",
   lat: 40.0598,
   lon: -73.9899,
   cls: "cargo",
@@ -47555,11 +48917,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The two retired 50-foot (15.2 m) barges were scuttled in the North Atlantic Ocean 2 nautical miles (3.7 km; 2.3 mi) off Mantoloking, New Jersey, in 80 feet (24 m) of water at 40°03.585′N 073°59.391′W / 40.059750°N 73.989850°W / 40.059750; -73.989850 (Swensen Barge) both to serve as an artificial ...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2012"
+  ]
  },
  {
   name: "Amurskaya",
-  date: "2012",
+  date: "2012-10-28",
   lat: 54.6772,
   lon: 135.8417,
   cls: "cargo",
@@ -47567,11 +48931,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship was presumed to have foundered in the Sea of Okhotsk off the Shantar Islands (54°40′38″N 135°50′30″E / 54.67722°N 135.84167°E / 54.67722; 135.84167). An EPIRB from the vessel was activated. Nine crew perished.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2012"
+  ]
  },
  {
   name: "Asian Lily",
-  date: "2012",
+  date: "2012-12-24",
   lat: -8.9,
   lon: 151.083,
   cls: "cargo",
@@ -47579,11 +48945,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The refrigerated cargo ship ran aground on Kwaiawata Island, Marshall Bennett Islands (8°54′S 151°5′E / 8.900°S 151.083°E / -8.900; 151.083). She was still aground on 4 January 2013.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2012"
+  ]
  },
  {
   name: "Peace",
-  date: "2014",
+  date: "2014-01-01",
   lat: -17.667,
   lon: 54.467,
   cls: "cargo",
@@ -47591,11 +48959,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship issued a distress signal in the Indian Ocean. Another was issued the next day when the vessel was 225 nautical miles (417 km) north west of Mauritius (17°40′S 54°28′E / 17.667°S 54.467°E / -17.667; 54.467). She was subsequently abandoned with the loss of a crew member. Nine survivo...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2014"
+  ]
  },
  {
   name: "Cheeki Rafiki",
-  date: "2014",
+  date: "2014-05-16",
   lat: 38.6167,
   lon: -48.1117,
   cls: "cargo",
@@ -47603,11 +48973,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "Close-up of capsized hull of Cheeki Rafiki.After a final communication from approximately 38°37.0′N 048°06.7′W / 38.6167°N 48.1117°W / 38.6167; -48.1117 (Cheeki Rafiki) during a voyage from English Harbour, Antigua, to Southampton in the United Kingdom, the 11.92-metre (39 ft 1 in) 15.54-gross re...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2014"
+  ]
  },
  {
   name: "Pentalina-B",
-  date: "2014",
+  date: "2014-06-05",
   lat: 15.0239,
   lon: -23.4392,
   cls: "cargo",
@@ -47615,11 +48987,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "While operating as a ro-ro vehicle ferry in the Cape Verde islands, the ship ran aground in a storm near the settlement of Móia Móia on the island of Santiago (15°1′26″N 23°26′21″W / 15.02389°N 23.43917°W / 15.02389; -23.43917); there were no casualties. A causeway was built out to the ship so th...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2014"
+  ]
  },
  {
   name: "Viet Long",
-  date: "2014",
+  date: "2014-06-09",
   lat: 4.55,
   lon: 73.55,
   cls: "cargo",
@@ -47627,11 +49001,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship ran aground off Summer Island, Maldives (4°33′N 73°33′E / 4.550°N 73.550°E / 4.550; 73.550). Her twenty crew were evacuated on 10 June. During salvage operations on 3 July she broke in two and sank.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2014"
+  ]
  },
  {
   name: "Galuh Pusaka",
-  date: "2014",
+  date: "2014-06-18",
   lat: 3.8208,
   lon: 106.5556,
   cls: "cargo",
@@ -47639,11 +49015,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The tanker was discovered derelict and abandoned in the South China Sea (3°49′15″N 106°33′20″E / 3.82083°N 106.55556°E / 3.82083; 106.55556) by an Indonesian Navy ship. She was towed into Terempa Navy Base.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2014"
+  ]
  },
  {
   name: "Ponton 1",
-  date: "2014",
+  date: "2014-08-13",
   lat: 54.483,
   lon: 12.45,
   cls: "cargo",
@@ -47651,11 +49029,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 28.28-metre (92 ft 9 in) tow barge sprung a leak, capsized in the Baltic Sea and sank north of Barber Ort (54°29′N 12°27′E / 54.483°N 12.450°E / 54.483; 12.450). Her crew was rescued. Refloated, repaired and returned to service.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2014"
+  ]
  },
  {
   name: "Anugerah 89",
-  date: "2014",
+  date: "2014-08-24",
   lat: -9.267,
   lon: 115.383,
   cls: "cargo",
@@ -47663,11 +49043,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The fish research ship sank 39 nautical miles (72 km) south of Denpasr (9°16′S 115°23′E / 9.267°S 115.383°E / -9.267; 115.383. Three of her fourteen crew were rescued by Safmarine Nomazwe ( Hong Kong).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2014"
+  ]
  },
  {
   name: "Alisa K",
-  date: "2014",
+  date: "2014-10-15",
   lat: 55.55,
   lon: -132.283,
   cls: "cargo",
@@ -47675,11 +49057,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 38-foot (11.6 m) fishing vessel dragged her anchor and was wrecked on rocks in Lyman Anchorage (55°33′N 132°17′W / 55.550°N 132.283°W / 55.550; -132.283 (Lyman Anchorage)) in Clarence Strait in the Alexander Archipelago in Southeast Alaska. The United States Coast Guard rescued the only perso...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2014"
+  ]
  },
  {
   name: "Zander",
-  date: "2014",
+  date: "2014-11-24",
   lat: 53.783,
   lon: 7.2,
   cls: "cargo",
@@ -47687,7 +49071,9 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 26.93-metre (88 ft 4 in) inland grabber dredge sprung a leak and sank 5 nautical miles (9.3 km; 5.8 mi) north of Norderny in the North Sea (53°47′N 07°12′E / 53.783°N 7.200°E / 53.783; 7.200). Her two-man crew was lost.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2014"
+  ]
  },
  {
   name: "G.B. Corrado",
@@ -47703,7 +49089,7 @@ const INCIDENTS = [
  },
  {
   name: "Better Trans",
-  date: "2015",
+  date: "2015-01-02",
   lat: 19.417,
   lon: 127.667,
   cls: "cargo",
@@ -47711,11 +49097,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship sprang a leak and foundered in the Philippine Sea (19°25′N 127°40′E / 19.417°N 127.667°E / 19.417; 127.667) with the loss of one of her nineteen crew.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2015"
+  ]
  },
  {
   name: "Helene Rickmers",
-  date: "2015",
+  date: "2015-01-02",
   lat: -10.367,
   lon: 150.983,
   cls: "cargo",
@@ -47723,11 +49111,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The container ship ran aground in the Solomon Sea (10°22′S 150°59′E / 10.367°S 150.983°E / -10.367; 150.983). She was on a voyage from Port Moresby to Alotau, Papua New Guinea.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2015"
+  ]
  },
  {
   name: "KMP Titian Mubarak",
-  date: "2015",
+  date: "2015-06-09",
   lat: 1.117,
   lon: 118.717,
   cls: "cargo",
@@ -47735,11 +49125,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The ferry sank in the Makassar Strait (1°07′N 118°43′E / 1.117°N 118.717°E / 1.117; 118.717). Of the 97 people on board, 65 were rescued by USS Rushmore ( United States Navy) and five by a fishing boat.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2015"
+  ]
  },
  {
   name: "Sabuk Nusantara 34",
-  date: "2015",
+  date: "2015-08-24",
   lat: -7.7,
   lon: 130.933,
   cls: "cargo",
@@ -47747,11 +49139,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The ferry ran aground off Pulau Ngolin Island (7°42′S 130°56′E / 7.700°S 130.933°E / -7.700; 130.933). Her 171 passengers were evacuated.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2015"
+  ]
  },
  {
   name: "Shearwater",
-  date: "2015",
+  date: "2015-12-11",
   lat: 38.5277,
   lon: -74.5101,
   cls: "cargo",
@@ -47759,11 +49153,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The retired 166-foot (50.6 m) purse seiner was scuttled as an artificial reef in 120 feet (37 m) of water in the North Atlantic Ocean off the coast of Delaware at 38°31.661′N 074°30.607′W / 38.527683°N 74.510117°W / 38.527683; -74.510117 (Shearwater).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2015"
+  ]
  },
  {
   name: "Ocean Eagle",
-  date: "2017",
+  date: "2017-03-01",
   lat: 56.3811,
   lon: -133.6983,
   cls: "cargo",
@@ -47771,11 +49167,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "Ocean Eagle and her barge aground.While towing a barge through Sumner Strait in the Alexander Archipelago in Southeast Alaska, the 102-foot (31 m) tug ran aground on Mariposa Reef (56°22′52″N 133°41′54″W / 56.3811°N 133.6983°W / 56.3811; -133.6983 (Mariposa Reef)) near Sitka, Alaska, and was hole...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2017"
+  ]
  },
  {
   name: "Powhatan",
-  date: "2017",
+  date: "2017-04-19",
   lat: 57.1362,
   lon: -135.3811,
   cls: "cargo",
@@ -47783,11 +49181,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 30-metre (98 ft) tug sank in 15 metres (49 ft) of water at her berth in Starrigavan Bay (57°08′10″N 135°22′52″W / 57.1362°N 135.3811°W / 57.1362; -135.3811 (Starrigavan Bay)) near Sitka, Alaska. She later slid into deeper water, settling in 60 metres (200 ft) of water.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2017"
+  ]
  },
  {
   name: "USCGC Tamaroa",
-  date: "2017",
+  date: "2017-05-10",
   lat: 38.5191,
   lon: -74.5125,
   cls: "cargo",
@@ -47795,11 +49195,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The decommissioned United States Coast Guard Cutter was scuttled in the Atlantic Ocean 33 nautical miles (61 km) off Cape May, New Jersey, at 38°31.144′N 074°30.747′W / 38.519067°N 74.512450°W / 38.519067; -74.512450 (USCGC Tamaroa) to form an artificial reef.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2017"
+  ]
  },
  {
   name: "Fisherman's Dream",
-  date: "2017",
+  date: "2017-05-30",
   lat: 39.1083,
   lon: -74.605,
   cls: "cargo",
@@ -47807,11 +49209,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The retired 87-foot (26.5 m) fishing trawler was scuttled as an artificial reef in the North Atlantic Ocean off Townsends Inlet, New Jersey, in 60 feet (18.3 m) of water at 39°06.500′N 074°36.300′W / 39.108333°N 74.605000°W / 39.108333; -74.605000 (Fisherman's Dream).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2017"
+  ]
  },
  {
   name: "Rama 2",
-  date: "2017",
+  date: "2017-06-26",
   lat: 13.833,
   lon: 55.883,
   cls: "cargo",
@@ -47819,11 +49223,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The tanker capsized and sank in the Gulf of Aden (13°50′N 55°53′E / 13.833°N 55.883°E / 13.833; 55.883) with the loss of one of her fourteen crew. Survivors were rescued by Sea Power ( Marshall Islands), Soyo ( Bahamas) and Tortola ( Singapore). She was on a voyage from Mogadishu, Somalia to Al H...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2017"
+  ]
  },
  {
   name: "Mt. Sinai",
-  date: "2017",
+  date: "2017-06-27",
   lat: 40.083,
   lon: -73.9902,
   cls: "cargo",
@@ -47831,11 +49237,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The retired 87-foot (26.5 m) fishing trawler was scuttled as an artificial reef in the North Atlantic Ocean off Point Pleasant Beach, New Jersey, in 75 feet (23 m) of water at 40°04.980′N 073°59.410′W / 40.083000°N 73.990167°W / 40.083000; -73.990167 (Mt. Sinai).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2017"
+  ]
  },
  {
   name: "Fugang 1",
-  date: "2017",
+  date: "2017-07-21",
   lat: 38.3,
   lon: 118.033,
   cls: "cargo",
@@ -47843,11 +49251,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship foundered in the Bohai Sea (38°18′N 118°02′E / 38.300°N 118.033°E / 38.300; 118.033). Her crew were rescued by the tugs Bin Hai 261 and Hai Yang Shin You 615 (both China).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2017"
+  ]
  },
  {
   name: "Duc Cuong 06",
-  date: "2017",
+  date: "2017-08-06",
   lat: 19.267,
   lon: 105.85,
   cls: "cargo",
@@ -47855,11 +49265,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship foundered in the Gulf of Tonkin (19°16′N 105°51′E / 19.267°N 105.850°E / 19.267; 105.850). Her ten crew were rescued by fishing vessels. She was on a voyage from Nghi Son to Ho Chi Minh City.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2017"
+  ]
  },
  {
   name: "Yangtze Harmony",
-  date: "2017",
+  date: "2017-08-21",
   lat: 10.417,
   lon: 110.5,
   cls: "cargo",
@@ -47867,11 +49279,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The bulk carrier was abandoned in the South China Sea (10°25′N 110°30′E / 10.417°N 110.500°E / 10.417; 110.500).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2017"
+  ]
  },
  {
   name: "Star of Sawara",
-  date: "2017",
+  date: "2017-08-29",
   lat: 54.467,
   lon: 12.183,
   cls: "cargo",
@@ -47879,11 +49293,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship ran aground off Falster, Denmark (54°28′N 12°11′E / 54.467°N 12.183°E / 54.467; 12.183).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2017"
+  ]
  },
  {
   name: "Dharma Kencana II",
-  date: "2017",
+  date: "2017-10-29",
   lat: -5.067,
   lon: 109.9,
   cls: "cargo",
@@ -47891,11 +49307,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The ferry caught fire in the Java Sea (05°04′S 109°54′E / 5.067°S 109.900°E / -5.067; 109.900). All on board were rescued by Kirana I Kumai ( Indonesia). Dharma Kencana II was extensively damaged.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2017"
+  ]
  },
  {
   name: "Sheng Hai",
-  date: "2017",
+  date: "2017-12-04",
   lat: 37.117,
   lon: 123.883,
   cls: "cargo",
@@ -47903,11 +49321,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship sank in the Yellow Sea (37°07′N 123°53′E / 37.117°N 123.883°E / 37.117; 123.883). Three crew were reported missing, seven were rescued by South Korean Coast Guard helicopters.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2017"
+  ]
  },
  {
   name: "Star Centurion",
-  date: "2019",
+  date: "2019-01-13",
   lat: 1.367,
   lon: 104.583,
   cls: "cargo",
@@ -47915,11 +49335,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The pipelayer capsized and sank after a collision with Antea ( Hong Kong) 10 nautical miles (19 km) north of Berakit, Bintan Island, in the Singapore Strait (01°22′N 104°35′E / 1.367°N 104.583°E / 1.367; 104.583).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2019"
+  ]
  },
  {
   name: "Diego Star 3",
-  date: "2019",
+  date: "2019-04-30",
   lat: -20.15,
   lon: 57.467,
   cls: "cargo",
@@ -47927,11 +49349,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The out-of-service longline fishing vessel sank off Port Louis, Mauritius, (20°09′S 57°28′E / 20.150°S 57.467°E / -20.150; 57.467) where she had been anchored since June 2018 and heavily damaged by fire on 3 March 2019.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2019"
+  ]
  },
  {
   name: "Tenn Ming Yang No.268",
-  date: "2019",
+  date: "2019-05-07",
   lat: -34.9,
   lon: 41.833,
   cls: "cargo",
@@ -47939,11 +49363,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The tuna fishing vessel caught fire in the Indian Ocean (34°54′S 41°50′E / 34.900°S 41.833°E / -34.900; 41.833) 630 nautical miles (1,170 km; 720 mi) east of Durban, South Africa. The vessel was abandoned by her crew in a sinking condition.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2019"
+  ]
  },
  {
   name: "Phuong Nam 09",
-  date: "2019",
+  date: "2019-05-09",
   lat: 20.217,
   lon: 106.833,
   cls: "cargo",
@@ -47951,11 +49377,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship sank in the Gulf of Tonkin (20°13′N 106°50′E / 20.217°N 106.833°E / 20.217; 106.833) south of Haiphong, Vietnam. All crewmen rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2019"
+  ]
  },
  {
   name: "Locar V",
-  date: "2019",
+  date: "2019-05-18",
   lat: -29.033,
   lon: -47.567,
   cls: "cargo",
@@ -47963,11 +49391,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The barge partially sank 50 nautical miles (93 km; 58 mi) southeast of Paranaguá, Brazil (29°02′S 47°34′W / 29.033°S 47.567°W / -29.033; -47.567).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2019"
+  ]
  },
  {
   name: "Feng Kuo 568",
-  date: "2019",
+  date: "2019-07-03",
   lat: -33.45,
   lon: 35.75,
   cls: "cargo",
@@ -47975,11 +49405,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The longliner caught fire in the Indian Ocean 1,400 nautical miles (2,600 km) south of Mauritius (33°27′S 35°45′E / 33.450°S 35.750°E / -33.450; 35.750) and was abandoned to her fate by her crew. Crew rescued by Feng Kuo 669 ( Taiwan). Was still adrift and burning on 4 July.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2019"
+  ]
  },
  {
   name: "Ji Shun 16",
-  date: "2019",
+  date: "2019-09-06",
   lat: 30.183,
   lon: 122.483,
   cls: "cargo",
@@ -47987,11 +49419,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "Typhoon Lingling: The container ship sank 20 nautical miles (37 km; 23 mi) north east of Zhoushan, China in the East China Sea (30°11′N 122°29′E / 30.183°N 122.483°E / 30.183; 122.483).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2019"
+  ]
  },
  {
   name: "Vaishnav Devi Mata",
-  date: "2019",
+  date: "2019-10-27",
   lat: 18.667,
   lon: 71,
   cls: "cargo",
@@ -47999,11 +49433,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "Cyclone Kyarr: The fishing vessel sank in the cyclone in the Arabian Sea at (18°40′N 71°00′E / 18.667°N 71.000°E / 18.667; 71.000). All 17 crewmen rescued by INS Teg ( Indian Navy).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2019"
+  ]
  },
  {
   name: "Citra Hasil",
-  date: "2019",
+  date: "2019-12-03",
   lat: 0.333,
   lon: 106.333,
   cls: "cargo",
@@ -48011,11 +49447,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship sank in the South China Sea (00°20′N 106°20′E / 0.333°N 106.333°E / 0.333; 106.333) west of Ebeling Reef. The crew of ten were reported in the water.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2019"
+  ]
  },
  {
   name: "Elpida",
-  date: "2019",
+  date: "2019-12-07",
   lat: 34.95,
   lon: 33.683,
   cls: "cargo",
@@ -48023,11 +49461,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 63-metre (207 ft) cargo ship was sunk as an artificial reef in 28 metres (92 ft) of water off the coast of Oroklini in the Oroklini marine protected area (34°57′N 33°41′E / 34.950°N 33.683°E / 34.950; 33.683), Cyprus.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2019"
+  ]
  },
  {
   name: "Lef1",
-  date: "2019",
+  date: "2019-12-10",
   lat: 34.95,
   lon: 33.667,
   cls: "cargo",
@@ -48035,11 +49475,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 15-metre (49 ft) vessel was sunk as an artificial reef in 15 metres (49 ft) of water off the coast of Oroklini in the Oroklini marine protected area (34°57′N 33°40′E / 34.950°N 33.667°E / 34.950; 33.667), Cyprus.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2019"
+  ]
  },
  {
   name: "Duc Minh 555",
-  date: "2020",
+  date: "2020-03-05",
   lat: 18.2,
   lon: 106.267,
   cls: "cargo",
@@ -48047,11 +49489,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship went ashore in rough weather with strong winds and high seas in the Gulf of Tonkin (18°12′N 106°16′E / 18.200°N 106.267°E / 18.200; 106.267) and was partially sunk with waves battering her.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2020"
+  ]
  },
  {
   name: "KM Surya Express",
-  date: "2020",
+  date: "2020-03-20",
   lat: -0.667,
   lon: 133.333,
   cls: "cargo",
@@ -48059,11 +49503,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The cargo ship sank off north east coast of Papua New Guinea (00°40′S 133°20′E / 0.667°S 133.333°E / -0.667; 133.333). 17 crew were rescued, 1 other was reported missing.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2020"
+  ]
  },
  {
   name: "Brian Davis",
-  date: "2020",
+  date: "2020-07-24",
   lat: 34.1586,
   lon: -77.4297,
   cls: "cargo",
@@ -48071,11 +49517,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 180-foot (55 m) memorial vessel — formerly the decommissioned buoy tender USCGC Salvia ( United States Coast Guard) — was scuttled in southern Onslow Bay off Topsail Beach, North Carolina, about 15 nautical miles (28 km) from Topsail Inlet and 18 nautical miles (33 km) from Masonboro Inlet at...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2020"
+  ]
  },
  {
   name: "Reedville",
-  date: "2020",
+  date: "2020-08-13",
   lat: 38.6737,
   lon: -74.7382,
   cls: "cargo",
@@ -48083,7 +49531,9 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 180-foot (55 m) menhaden-fishing boat — was scuttled in the Atlantic Ocean in 87 feet (27 m) of water 16 nautical miles (30 km) off the coast of Delaware at 38°40.423′N 074°44.295′W / 38.673717°N 74.738250°W / 38.673717; -74.738250 (Reedville) to form part of an artificial reef system.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2020"
+  ]
  },
  {
   name: "John S. Dempster Jr.",
@@ -48099,7 +49549,7 @@ const INCIDENTS = [
  },
  {
   name: "PL 94-9301",
-  date: "2021",
+  date: "2021-05-07",
   lat: 30.15,
   lon: -86.567,
   cls: "cargo",
@@ -48107,11 +49557,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 93-foot (28 m) surplus water training vessel was sunk as an artificial reef 14 nautical miles (26 km; 16 mi) south-west of Destin, Florida in 104 feet (32 m) of water in the Gulf of Mexico (30°09′N 86°34′W / 30.150°N 86.567°W / 30.150; -86.567). The reef was nicknamed \"Big Dawg.\"",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2021"
+  ]
  },
  {
   name: "Freyja",
-  date: "2021",
+  date: "2021-09-18",
   lat: 54.6,
   lon: 8.483,
   cls: "cargo",
@@ -48119,11 +49571,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The anchored 17.35-metre (56 ft 11 in) fishing vessel suffered a fire in her engine room in the evening of 17 September in the Wadden Sea south east of Amrum Island. She burned out and sank in shallow water (54°36′N 08°29′E / 54.600°N 8.483°E / 54.600; 8.483) at 02:45 on 18 September. Her two cre...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2021"
+  ]
  },
  {
   name: "Tropic Breeze",
-  date: "2021",
+  date: "2021-12-23",
   lat: 25.283,
   lon: -77.617,
   cls: "cargo",
@@ -48131,11 +49585,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 159 feet (48 m) product tanker sank in 9,300 feet (2,800 m) of water after a collision with the megayacht Utopia IV ( United States) 15 nautical miles (28 km) north northwest of New Providence Island, the Bahamas (25°17′N 77°37′W / 25.283°N 77.617°W / 25.283; -77.617). The crew were rescued b...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2021"
+  ]
  },
  {
   name: "Ever Forward",
-  date: "2022",
+  date: "2022-03-13",
   lat: 39.111,
   lon: -76.3919,
   cls: "cargo",
@@ -48143,11 +49599,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "During a voyage from Baltimore, Maryland, to Norfolk, Virginia, the 1,095-foot (334 m), 117,340-gross ton container ship ran aground in the Chesapeake Bay off Gibson Island, Maryland, at (39°06′39″N 76°23′31″W / 39.11097°N 076.39191°W / 39.11097; -076.39191). The vessel was refloated on 17 April.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2022"
+  ]
  },
  {
   name: "Texas Star",
-  date: "2022",
+  date: "2022-06-29",
   lat: 38.6749,
   lon: -74.7311,
   cls: "cargo",
@@ -48155,11 +49613,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 180-foot (55 m) vessel — a former floating casino later used as a commercial scallop-fishing and -processing boat — was scuttled in the Atlantic Ocean in 86 feet (26 m) of water 16 nautical miles (30 km; 18 mi) off the coast of Delaware at 38°40.494′N 074°43.868′W / 38.674900°N 74.731133°W / ...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2022"
+  ]
  },
  {
   name: "Hong Pu 6",
-  date: "2023",
+  date: "2023-01-10",
   lat: 35.367,
   lon: 120.733,
   cls: "cargo",
@@ -48167,11 +49627,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The tanker broke in two in the Yellow Sea (35°22′N 120°44′E / 35.367°N 120.733°E / 35.367; 120.733) after an explosion. The forward section possibly sank. Fifteen crew were rescued and two were reported missing.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2023"
+  ]
  },
  {
   name: "Manta",
-  date: "2023",
+  date: "2023-01-15",
   lat: 30.133,
   lon: -86.65,
   cls: "cargo",
@@ -48179,11 +49641,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 180-foot (55 m) retired oil and gas research vessel was sunk as an artificial reef in 100 feet (30 m) of water 16 miles (26 km) south of Destin, Florida in the Gulf of Mexico (30°08′N 86°39′W / 30.133°N 86.650°W / 30.133; -86.650).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2023"
+  ]
  },
  {
   name: "WB Wood",
-  date: "2023",
+  date: "2023-01-16",
   lat: 29.9,
   lon: -89.917,
   cls: "cargo",
@@ -48191,11 +49655,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 135-foot (41 m), 134-ton non self-propelled dredging vessel capsized and partially sank near Mile Marker 85 in the Mississippi River (29°54′N 89°55′W / 29.900°N 89.917°W / 29.900; -89.917) 10 miles (16 km) below New Orleans, Louisiana. The tugboat Omaha rescued the only crewman onboard. WB Wo...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2023"
+  ]
  },
  {
   name: "Dolphin",
-  date: "2023",
+  date: "2023-03-15",
   lat: 30.117,
   lon: -86.4,
   cls: "cargo",
@@ -48203,11 +49669,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 190-foot (58 m) retired oil and gas research vessel was sunk as an artificial reef in 200 feet (61 m) of water 16 nautical miles (30 km; 18 mi) south of Destin, Florida in the Gulf of Mexico (30°07′N 86°24′W / 30.117°N 86.400°W / 30.117; -86.400).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2023"
+  ]
  },
  {
   name: "RMS Cyclops",
-  date: "2023",
+  date: "2023-04-18",
   lat: 30.333,
   lon: -86.433,
   cls: "cargo",
@@ -48215,11 +49683,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The retired 102-foot (31 m) offshore supply vessel was sunk as an artificial reef eight miles (13 km) south of East Pass, Destin, Florida (30°20′N 86°26′W / 30.333°N 86.433°W / 30.333; -86.433).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2023"
+  ]
  },
  {
   name: "RMS Atlantis",
-  date: "2023",
+  date: "2023-06-29",
   lat: 30.233,
   lon: -86.5,
   cls: "cargo",
@@ -48227,11 +49697,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The retired 125-foot (38 m) offshore supply vessel was sunk as an artificial reef eight point one four miles (13.10 km) south of East Pass, Destin, Florida (30°14′N 86°30′W / 30.233°N 86.500°W / 30.233; -86.500) in 78 feet (24 m) of water. Prior to being sunk she was aground in Santa Rosa Sound o...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2023"
+  ]
  },
  {
   name: "Flying Eagle",
-  date: "2023",
+  date: "2023-10-30",
   lat: 30.133,
   lon: -86.55,
   cls: "cargo",
@@ -48239,11 +49711,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The sailing vessel (a.k.a. Blackbeard Pirate Ship) was sunk as an artificial reef sixteen miles (26 km) south of East Pass, Destin, Florida (30°08′N 86°33′W / 30.133°N 86.550°W / 30.133; -86.550) after being burned out sometime in the past.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2023"
+  ]
  },
  {
   name: "KMT-3",
-  date: "2023",
+  date: "2023-12-13",
   lat: 45.367,
   lon: -122.6,
   cls: "cargo",
@@ -48251,11 +49725,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The tug capsized and sank in the Willamette River at Gladstone, Oregon (45°22′N 122°36′W / 45.367°N 122.600°W / 45.367; -122.600).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2023"
+  ]
  },
  {
   name: "Unknown barge",
-  date: "2023",
+  date: "2023-07-07",
   lat: 40.717,
   lon: -73.917,
   cls: "cargo",
@@ -48263,11 +49739,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "A barge sank at Brooklyn, New York, in Newtown Creek (40°43′N 73°55′W / 40.717°N 73.917°W / 40.717; -73.917).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2023"
+  ]
  },
  {
   name: "Unknown tugboat",
-  date: "2023",
+  date: "2023-03-20",
   lat: 40.717,
   lon: -73.917,
   cls: "cargo",
@@ -48275,11 +49753,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "A tug sank at Brooklyn, New York, in Newtown Creek (40°43′N 73°55′W / 40.717°N 73.917°W / 40.717; -73.917).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2023"
+  ]
  },
  {
   name: "Deep Stim III",
-  date: "2024",
+  date: "2024-01-30",
   lat: 30.05,
   lon: -86.283,
   cls: "cargo",
@@ -48287,11 +49767,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 239-foot (73 m) retired oil and gas research vessel was sunk as an artificial reef in 100 feet (30 m) of water 22 miles (35 km) south of Destin, Florida in the Gulf of Mexico (30°03′N 86°17′W / 30.050°N 86.283°W / 30.050; -86.283).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2024"
+  ]
  },
  {
   name: "Lianhe Qirui",
-  date: "2024",
+  date: "2024-05-24",
   lat: 30.733,
   lon: 122.517,
   cls: "cargo",
@@ -48299,11 +49781,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 4,463-ton, 85-metre (279 ft) oil field supply tug sank in the East China Sea off Zhoushou, China (30°44′N 122°31′E / 30.733°N 122.517°E / 30.733; 122.517).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2024"
+  ]
  },
  {
   name: "Miss Peggy",
-  date: "2024",
+  date: "2024-07-19",
   lat: 29.75,
   lon: -95.067,
   cls: "cargo",
@@ -48311,11 +49795,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 55-foot (17 m) tugboat sank in a collision with Yangze 7 in the Houston Ship Channel (29°45′N 95°04′W / 29.750°N 95.067°W / 29.750; -95.067). One crewman was killed. The wreck was later raised.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2024"
+  ]
  },
  {
   name: "Wind Walker",
-  date: "2024",
+  date: "2024-12-01",
   lat: 58.1906,
   lon: -135.0556,
   cls: "cargo",
@@ -48323,11 +49809,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 52-foot (16 m) fishing vessel, sent out a mayday call at 12:10 a.m. that she was overturning in a snowstorm off Point Couverden (58°11′26″N 135°03′20″W / 58.1906°N 135.0556°W / 58.1906; -135.0556 (Point Couverden) in the Alexander Archipelago in Southeast Alaska at the confluence of Icy Strai...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2024"
+  ]
  },
  {
   name: "Silver Sincere",
-  date: "2025",
+  date: "2025-01-12",
   lat: 1.283,
   lon: 104.367,
   cls: "cargo",
@@ -48335,11 +49823,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The oil products tanker took on water and sank, reportedly off Pedra Branca, Singapore (01°17′N 104°22′E / 1.283°N 104.367°E / 1.283; 104.367), however wreck was discovered 13 miles away off Bintan Regency in the Riau Islands, Indonesia in March, 2025. All eight crew were rescued from lifeboats b...",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2025"
+  ]
  },
  {
   name: "Lambousa II",
-  date: "2025",
+  date: "2025-02-15",
   lat: 34.95,
   lon: 33.683,
   cls: "cargo",
@@ -48347,11 +49837,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The 23-metre (75 ft) vessel was sunk as an artificial reef in 28 metres (92 ft) of water off the coast of Oroklini in the Oroklini marine protected area (34°57′N 33°41′E / 34.950°N 33.683°E / 34.950; 33.683), Cyprus.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2025"
+  ]
  },
  {
   name: "Skippin Sue",
-  date: "2025",
+  date: "2025-06-02",
   lat: 30.233,
   lon: -86.5,
   cls: "cargo",
@@ -48359,11 +49851,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The out-of-service tug was sunk as an artificial reef in 77 feet (23 m) of water in the Gulf of Mexico approximately 8 nautical miles (15 km) south of Destin, Florida (30°14′N 86°30′W / 30.233°N 86.500°W / 30.233; -86.500).",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2025"
+  ]
  },
  {
   name: "QB-33841-TS",
-  date: "2025",
+  date: "2025-07-19",
   lat: 17.883,
   lon: 107.067,
   cls: "cargo",
@@ -48371,11 +49865,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "Tropical Storm Wipha: The fishing vessel sank 35 nautical miles (65 km) southeast of Ron Gate (17°53′N 107°04′E / 17.883°N 107.067°E / 17.883; 107.067) by big waves and strong winds. All seven crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2025"
+  ]
  },
  {
   name: "Nekton Pilot",
-  date: "2025",
+  date: "2025-10-15",
   lat: 30.067,
   lon: -86.3,
   cls: "cargo",
@@ -48383,11 +49879,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The scuba diving vessel was scuttled in the Gulf of Mexico as an artificial reef south of Destin, Florida (30°04′N 86°18′W / 30.067°N 86.300°W / 30.067; -86.300) in 130 feet (40 m) of water.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2025"
+  ]
  },
  {
   name: "TH-90073-TS",
-  date: "2025",
+  date: "2025-11-11",
   lat: 17.9,
   lon: 106.567,
   cls: "cargo",
@@ -48395,11 +49893,13 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The fishing vessel sank in the sea about 3 nautical miles (5.6 km) east of Hon La Port (17°54′N 106°34′E / 17.900°N 106.567°E / 17.900; 106.567). All seven crew were rescued.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2025"
+  ]
  },
  {
   name: "QT 905599 TS",
-  date: "2025",
+  date: "2025-12-15",
   lat: 17.167,
   lon: 107.4,
   cls: "cargo",
@@ -48407,7 +49907,9 @@ const INCIDENTS = [
   sea: "international waters",
   precision: "exact",
   desc: "The fishing vessel capsized and sank in the South China Sea 3 nautical miles (5.6 km) north east of Cồn Cỏ Island (17°10′N 107°24′E / 17.167°N 107.400°E / 17.167; 107.400) in large waves. The fishing vessel QT-91090-TS ( Vietnam) rescued all six crew members.",
-  src: []
+  src: [
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2025"
+  ]
  },
  {
   name: "Ryusei Maru",
@@ -48418,9 +49920,11 @@ const INCIDENTS = [
   deaths: 4998,
   sea: "Off Bali",
   precision: "exact",
-  desc: "Part of convoy; sunk by USS Rasher",
+  desc: "Ryusei Maru (隆西丸, Ryūsei Maru) was a cargo steamship that was built in England in 1911 and sunk off the coast of Bali in 1944. She was launched as Bra-Kar for Fred.",
   src: [
-   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_World_War_II"
+   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_World_War_II",
+   "https://en.wikipedia.org/wiki/SS_Ry%C5%ABsei_Maru",
+   "https://www.wikidata.org/wiki/Q3454042"
   ]
  },
  {
@@ -48432,9 +49936,11 @@ const INCIDENTS = [
   deaths: "4406-4755",
   sea: "Off Luzon, convoy HI-71",
   precision: "exact",
-  desc: "Torpedoed by USS Spadefish; capsized and sank",
+  desc: "Tamatsu Maru (玉津丸) was a World War II Japanese \"Type A\" landing craft depot ship completed in January 1944 and remembered for the heavy loss of life when sunk by USS Spadefish on 19 August 1944. Between 4,406 and 4,755 Japanese soldiers and seamen drowned.",
   src: [
-   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_World_War_II"
+   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_World_War_II",
+   "https://en.wikipedia.org/wiki/Japanese_landing_craft_carrier_Tamatsu_Maru",
+   "https://www.wikidata.org/wiki/Q7680957"
   ]
  },
  {
@@ -48448,7 +49954,9 @@ const INCIDENTS = [
   precision: "exact",
   desc: "Cracked and sank in thunderstorm while carrying 4096 Italian POWs from Dodecanese to Athens",
   src: [
-   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_World_War_II"
+   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_World_War_II",
+   "https://en.wikipedia.org/wiki/SS_Oria_(1920)",
+   "https://www.wikidata.org/wiki/Q3020144"
   ]
  },
  {
@@ -48460,9 +49968,10 @@ const INCIDENTS = [
   deaths: "3608-4550",
   sea: "Baltic Sea",
   precision: "exact",
-  desc: "Torpedoed by Soviet submarine S-13",
+  desc: "Steuben or Von Steuben most commonly refers to Friedrich Wilhelm von Steuben (1730–1794), Prussian-American military officer, or to a number of things named for him in the United States. It may also refer to: Steuben Township, Marshall County, Illinois Steuben County, Indiana Steuben Township, Steuben County, Indiana Steuben Township, Warren County, Indiana Steuben, Maine Steuben, New York Steuben County, New...",
   src: [
-   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_World_War_II"
+   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_World_War_II",
+   "https://en.wikipedia.org/wiki/Steuben"
   ]
  },
  {
@@ -48488,9 +49997,10 @@ const INCIDENTS = [
   deaths: 3219,
   sea: "Yellow Sea",
   precision: "exact",
-  desc: "Torpedoed by USS Tang en route Korea to Japan; likely no survivors",
+  desc: "Nikkin Maru (日錦丸) was a 5,587-ton Japanese troop transport during World War II, which sank on 30 June 1944 with great loss of life. Nikkin Maru was originally built in January 1920 as the West Ivan by the J. F. Duthie & Company in Seattle for the United States Shipping Board Merchant Fleet Corporation.",
   src: [
-   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_World_War_II"
+   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_World_War_II",
+   "https://en.wikipedia.org/wiki/SS_Nikkin_Maru"
   ]
  },
  {
@@ -48504,7 +50014,8 @@ const INCIDENTS = [
   precision: "exact",
   desc: "Crammed with 3500 Javanese romusha and Allied POWs; sunk by USS Rasher (three torpedoes)",
   src: [
-   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_World_War_II"
+   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_World_War_II",
+   "https://en.wikipedia.org/wiki/Tango_Maru"
   ]
  },
  {
@@ -48516,9 +50027,10 @@ const INCIDENTS = [
   deaths: 2765,
   sea: "SE of Goto Islands",
   precision: "exact",
-  desc: "Torpedoed and sunk by USS Snook",
+  desc: "Lima Maru was a 6,989-ton Japanese troop transport during World War II, which sank on 8 February 1944 with great loss of life. Lima Maru was built in 1920 by the Mitsubishi Zosen Kaisha (Mitsubishi Shipyard & Machinery Works) in Nagasaki for the Nippon Yusen shipping company.",
   src: [
-   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_World_War_II"
+   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_World_War_II",
+   "https://en.wikipedia.org/wiki/SS_Lima_Maru"
   ]
  },
  {
@@ -48530,9 +50042,10 @@ const INCIDENTS = [
   deaths: 2750,
   sea: "Baltic Sea, off Neustadt",
   precision: "exact",
-  desc: "Sunk by British planes alongside Cap Arcona",
+  desc: "Thielbek was a 2,815 GRT cargo steamship that was built in Germany in 1940, sunk in an air raid in 1945, refloated in 1949 and repaired, and was in service until 1974. Lübecker Maschinenbau Gesellschaft in Lübeck built the ship in 1940 for the Knöhr and Burchard shipping company of Hamburg.",
   src: [
-   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_World_War_II"
+   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_World_War_II",
+   "https://en.wikipedia.org/wiki/SS_Thielbek_(1940)"
   ]
  },
  {
@@ -48558,9 +50071,11 @@ const INCIDENTS = [
   deaths: 2670,
   sea: "Off Crete",
   precision: "exact",
-  desc: "Torpedoed by HMS Sportsman while transporting Italian POWs",
+  desc: "SS Petrella was a German merchant ship, which was torpedoed and sunk on 8 February 1944, north of Souda Bay, Crete, killing some 2,670 of the Italian prisoners of war aboard. The ship was built under the name Pasteur as a cargo liner, one of a class of nine ships ordered by the French government to replenish its merchant fleet after the losses of World War I. The ship was launched on 3 February 1923 from the...",
   src: [
-   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_World_War_II"
+   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_World_War_II",
+   "https://en.wikipedia.org/wiki/SS_Petrella",
+   "https://www.wikidata.org/wiki/Q5551470"
   ]
  },
  {
@@ -48572,9 +50087,11 @@ const INCIDENTS = [
   deaths: 2669,
   sea: "East China Sea (Take Ichi convoy)",
   precision: "exact",
-  desc: "Sunk by USS Jack; no survivors among 2586 soldiers",
+  desc: "SS Yoshida Maru No. 1 (第一吉田丸) was a Japanese cargo ship owned by Yamashita Kisen K. K. The ship was built in 1919 by Asano Shipbuilding Company, at Tsurumi-ku, Yokohama, and sank on 26 April 1944 with great loss of life. Yoshida Maru No. 1 was built at Tsurumi-ku, Yokohama in 1919.",
   src: [
-   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_World_War_II"
+   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_World_War_II",
+   "https://en.wikipedia.org/wiki/SS_Yoshida_Maru_No._1",
+   "https://www.wikidata.org/wiki/Q26883463"
   ]
  },
  {
@@ -48586,23 +50103,26 @@ const INCIDENTS = [
   deaths: 2665,
   sea: "Near Philippines",
   precision: "exact",
-  desc: "Torpedoed by USS Rasher",
+  desc: "Teia Maru (18 August 1944): Teia Maru — — World War II: Convoy HI-71: The troopship was torpedoed and sunk in the South China Sea off Cape Bolinao, Luzon () by Rasher SS-269 and Redfish SS-395 (both ). 2,316 troops, 275 other passengers, six guards, four gunners, ten specialists and 54 crewmen were killed. }} {{shipwreck list item",
   src: [
-   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_World_War_II"
+   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_World_War_II",
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_August_1944"
   ]
  },
  {
   name: "Rigel",
-  date: "1944-11-00",
+  date: "1944-11-27",
   lat: 67.3,
   lon: 14.6,
   cls: "cargo",
   deaths: 2572,
   sea: "Off Norway",
   precision: "exact",
-  desc: "Bombed by Fairey Barracuda bombers; mostly Soviet/Polish/Serbian POWs",
+  desc: "MS Rigel was a Norwegian vessel built in Copenhagen, Denmark, in 1924. The ship was used as a German prisoner of war (POW) transport during World War II, and was sunk by British Fleet Air Arm aircraft off Norway on 27 November 1944 with more than 2,500 dead, mostly Allied POWs.",
   src: [
-   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_World_War_II"
+   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_World_War_II",
+   "https://en.wikipedia.org/wiki/MS_Rigel",
+   "https://www.wikidata.org/wiki/Q843092"
   ]
  },
  {
@@ -48614,9 +50134,11 @@ const INCIDENTS = [
   deaths: 2500,
   sea: "Black Sea, Sevastopol-Yalta",
   precision: "exact",
-  desc: "Lost between Sevastopol and Yalta; cause disputed",
+  desc: "The SS Lenin was a Soviet passenger ship, owned by Black Sea State Shipping Co, which sank in the Black Sea on 27 July 1941 with great loss of life. Before the War, SS Lenin served as a passenger ship between the several Russian Black Sea Ports.",
   src: [
-   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_World_War_II"
+   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_World_War_II",
+   "https://en.wikipedia.org/wiki/SS_Lenin",
+   "https://www.wikidata.org/wiki/Q4258046"
   ]
  },
  {
@@ -48628,9 +50150,11 @@ const INCIDENTS = [
   deaths: 2475,
   sea: "East China Sea, bound for Guam",
   precision: "exact",
-  desc: "Torpedoed by USS Trout",
+  desc: "Sakito Maru (Japanese: 崎戸丸) was a 7,126-ton Japanese troop transport that operated during World War II. She was sunk on 1 March 1944 with great loss of life.",
   src: [
-   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_World_War_II"
+   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_World_War_II",
+   "https://en.wikipedia.org/wiki/Sakito_Maru",
+   "https://www.wikidata.org/wiki/Q27628380"
   ]
  },
  {
@@ -48642,9 +50166,10 @@ const INCIDENTS = [
   deaths: 2285,
   sea: "Off Philippines",
   precision: "exact",
-  desc: "Bombed and sunk by US Navy aircraft",
+  desc: "Hisagawa Maru (9 January 1945): Hisagawa Maru — — World War II: Convoy MOTA-30: The cargo ship was bombed and sunk by United States Navy aircraft. A total of 2,117 troops, 84 gunners, and all 86 crewmen were killed. }} {{shipwreck list item",
   src: [
-   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_World_War_II"
+   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_World_War_II",
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_January_1945"
   ]
  },
  {
@@ -48656,9 +50181,10 @@ const INCIDENTS = [
   deaths: 2134,
   sea: "East China Sea, W of Yakushima",
   precision: "exact",
-  desc: "Torpedoed by USS Sea Devil; lost with all hands (Convoy MI-29)",
+  desc: "Hawaii Maru was a 9,482-ton Japanese troop transport during World War II, which sank on 2 December 1944 with great loss of life. The ship was built in 1915 by the Kawasaki Shipbuilding Corporation in Kobe for the Osaka Shosen Kaisha shipping company.",
   src: [
-   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_World_War_II"
+   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_World_War_II",
+   "https://en.wikipedia.org/wiki/Hawaii_Maru"
   ]
  },
  {
@@ -48672,7 +50198,8 @@ const INCIDENTS = [
   precision: "exact",
   desc: "French ship confiscated by Germans; attacked by USAAF B-25s and RAF Beaufighters carrying POWs",
   src: [
-   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_World_War_II"
+   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_World_War_II",
+   "https://en.wikipedia.org/wiki/MS_Sinfra"
   ]
  },
  {
@@ -48684,9 +50211,10 @@ const INCIDENTS = [
   deaths: 2046,
   sea: "Tsushima Strait",
   precision: "exact",
-  desc: "Sunk by USS Queenfish",
+  desc: "Akitsu Maru (あきつ丸) was a \"Type C\" landing craft carrier with a full-length flight deck built for the Imperial Japanese Army (IJA) during World War II. The ship was sunk by USS Queenfish on 15 November 1944.",
   src: [
-   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_World_War_II"
+   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_World_War_II",
+   "https://en.wikipedia.org/wiki/Japanese_landing_craft_carrier_Akitsu_Maru"
   ]
  },
  {
@@ -48698,9 +50226,10 @@ const INCIDENTS = [
   deaths: 2035,
   sea: "Manila to Singapore",
   precision: "exact",
-  desc: "Torpedoed by USS Gudgeon; sank in 12 minutes",
+  desc: "Chichibu Maru (秩父丸) was a Japanese passenger ship which, renamed Kamakura Maru, was sunk during World War II, killing 2,035 soldiers and civilians on board. The ship had a beam of 22.6 meters (74 ft 2 in), a length of 178 meters (584 ft 0 in) and a tonnage of 17,498.",
   src: [
-   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_World_War_II"
+   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_World_War_II",
+   "https://en.wikipedia.org/wiki/Chichibu_Maru"
   ]
  },
  {
@@ -48714,7 +50243,9 @@ const INCIDENTS = [
   precision: "exact",
   desc: "Intercepted and sunk by USS Queenfish (mistaken for a destroyer); 1 of 2004 survived",
   src: [
-   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_World_War_II"
+   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_World_War_II",
+   "https://en.wikipedia.org/wiki/MV_Awa_Maru",
+   "https://www.wikidata.org/wiki/Q195720"
   ]
  },
  {
@@ -48726,9 +50257,10 @@ const INCIDENTS = [
   deaths: 1915,
   sea: "SE of Finschhafen, New Guinea",
   precision: "exact",
-  desc: "Bombed by US/Australian aircraft (Battle of Bismarck Sea)",
+  desc: "SS Saarland was a 6,870 ton German passenger ship, which was sold to Japan in 1940, renamed Teiyo Maru and used as troop transport ship by the Imperial Japanese Army (IJA) during World War II. It sank during the Battle of the Bismarck Sea with great loss of life.",
   src: [
-   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_World_War_II"
+   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_World_War_II",
+   "https://en.wikipedia.org/wiki/Teiyo_Maru_(1924)"
   ]
  },
  {
@@ -48742,7 +50274,9 @@ const INCIDENTS = [
   precision: "exact",
   desc: "Under German control; shelled by HMS Eclipse while carrying Italian POWs; no survivors",
   src: [
-   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_World_War_II"
+   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_World_War_II",
+   "https://en.wikipedia.org/wiki/SS_Gaetano_Donizetti",
+   "https://www.wikidata.org/wiki/Q6093468"
   ]
  },
  {
@@ -48754,9 +50288,11 @@ const INCIDENTS = [
   deaths: 1772,
   sea: "South China Sea",
   precision: "exact",
-  desc: "Transporting 1781 US/Allied POWs; torpedoed by US submarine; 9 POWs survived",
+  desc: "Arisan Maru (阿里山丸) was a 6,886 GRT Type 2A freighter constructed in 1944 during World War II and was one of Imperial Japan's hell ships. On October 24, 1944, the ship was torpedoed by an American submarine and sank.",
   src: [
-   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_World_War_II"
+   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_World_War_II",
+   "https://en.wikipedia.org/wiki/Arisan_Maru",
+   "https://www.wikidata.org/wiki/Q4790874"
   ]
  },
  {
@@ -48770,7 +50306,9 @@ const INCIDENTS = [
   precision: "exact",
   desc: "All three sunk by SM U-9 in a single action; ships approached to rescue and were torpedoed in turn",
   src: [
-   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_World_War_I"
+   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_World_War_I",
+   "https://en.wikipedia.org/wiki/HMS_Hogue_(1900)",
+   "https://www.wikidata.org/wiki/Q2704491"
   ]
  },
  {
@@ -48782,9 +50320,10 @@ const INCIDENTS = [
   deaths: 1000,
   sea: "Mediterranean, S of Cape Matapan",
   precision: "exact",
-  desc: "Sunk by U-35 while transporting troops to Salonika",
+  desc: "SS La Provence was an ocean liner and auxiliary cruiser torpedoed and sunk in the Mediterranean Sea on 26 February 1916. She belonged to the French Compagnie Générale Transatlantique.",
   src: [
-   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_World_War_I"
+   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_World_War_I",
+   "https://en.wikipedia.org/wiki/SS_La_Provence"
   ]
  },
  {
@@ -48812,7 +50351,8 @@ const INCIDENTS = [
   precision: "exact",
   desc: "Sunk under heavy British fire; casualty estimates 747-1000",
   src: [
-   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_World_War_I"
+   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_World_War_I",
+   "https://en.wikipedia.org/wiki/SMS_Bl%C3%BCcher"
   ]
  },
  {
@@ -48824,9 +50364,10 @@ const INCIDENTS = [
   deaths: 740,
   sea: "Between Marseille and Oran",
   precision: "exact",
-  desc: "Torpedoed by SM U-38; 55 survivors",
+  desc: "SS Le Calvados was a French cargo ship used as a troopship in World War I. Le Calvados was built in 1890 at the Cockerill Yards in Hoboken, Antwerp, Belgium, for the French Compagnie Générale Transatlantique. On 4 November 1915, the Imperial German Navy submarine SM U-38 torpedoed her in the Mediterranean Sea between Marseille, France, and Oran, French Algeria, 22 nautical miles (41 km) northwest of Cape Ivy...",
   src: [
-   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_World_War_I"
+   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_World_War_I",
+   "https://en.wikipedia.org/wiki/SS_Le_Calvados"
   ]
  },
  {
@@ -48838,9 +50379,11 @@ const INCIDENTS = [
   deaths: 684,
   sea: "Ionian Sea, S of Santa Maria di Leuca",
   precision: "exact",
-  desc: "Hit by two U-5 torpedoes; sank in 10 minutes",
+  desc: "Léon Gambetta was the lead ship of her class of three armored cruisers built for the French Navy (Marine Nationale) in the first decade of the 20th century. The ship was sunk by the Austro-Hungarian U-boat U-5 in April 1915 with heavy loss of life.",
   src: [
-   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_World_War_I"
+   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_World_War_I",
+   "https://en.wikipedia.org/wiki/French_cruiser_L%C3%A9on_Gambetta",
+   "https://www.wikidata.org/wiki/Q15221120"
   ]
  },
  {
@@ -48852,9 +50395,10 @@ const INCIDENTS = [
   deaths: "1547 (est. 1800)",
   sea: "Mississippi River, near Memphis",
   precision: "exact",
-  desc: "Boiler explosions while overloaded with passengers; worst US maritime disaster",
+  desc: "Sultana was a commercial side-wheel steamboat which exploded and sank on the Mississippi River on April 27, 1865, killing 1,164 people in what remains the worst maritime disaster in United States history. Constructed of wood in 1863 by the John Litherbury Boatyard in Cincinnati, Ohio, Sultana was intended for the lower Mississippi cotton trade.",
   src: [
-   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_the_19th_century"
+   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_the_19th_century",
+   "https://en.wikipedia.org/wiki/Sultana_(steamboat)"
   ]
  },
  {
@@ -48880,9 +50424,11 @@ const INCIDENTS = [
   deaths: 746,
   sea: "Off Saurashtra, Gujarat, India",
   precision: "exact",
-  desc: "Went missing in cyclonic storm",
+  desc: "SS Vaitarna, popularly known as Vijli or Haji Kasam ni Vijli, and the Titanic of Gujarat, was a steamship owned by A J Shepherd & Co, Bombay that disappeared on 8 November 1888 off the coast of Kathiawar (now Saurashtra region of Gujarat) in the 1888 Arabian Sea cyclone during a crossing from Mandvi to Bombay. More than 740 people on board went missing in the disaster.",
   src: [
-   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_the_19th_century"
+   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_the_19th_century",
+   "https://en.wikipedia.org/wiki/SS_Vaitarna",
+   "https://www.wikidata.org/wiki/Q20046958"
   ]
  },
  {
@@ -48894,9 +50440,10 @@ const INCIDENTS = [
   deaths: 673,
   sea: "Off Capraia, Tuscan Islands",
   precision: "exact",
-  desc: "Caught fire while reconnoitering; exploded and sank",
+  desc: "HMS Queen Charlotte was a 104-gun first-rate ship of the line of the Royal Navy, launched on 17 July 1810 at Deptford. She replaced the first Queen Charlotte sunk in 1800.",
   src: [
-   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_the_19th_century"
+   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_the_19th_century",
+   "https://en.wikipedia.org/wiki/HMS_Queen_Charlotte_(1810)"
   ]
  },
  {
@@ -48922,9 +50469,11 @@ const INCIDENTS = [
   deaths: 565,
   sea: "Off Sable Island, Nova Scotia",
   precision: "exact",
-  desc: "Collision in dense fog with British ship Cromartyshire",
+  desc: "On 4 July 1898, the SS La Bourgogne collided with the sailing ship Cromartyshire while the two ships were in thick fog off Newfoundland, and Cromartyshire had reduced speed, but La Bourgogne was steaming at high speed. The La Bourgogne sank forty minutes after the collision, killing 562 of the 725 people aboard.",
   src: [
-   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_the_19th_century"
+   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_the_19th_century",
+   "https://en.wikipedia.org/wiki/Sinking_of_SS_La_Bourgogne",
+   "https://www.wikidata.org/wiki/Q140053117"
   ]
  },
  {
@@ -48936,9 +50485,10 @@ const INCIDENTS = [
   deaths: 564,
   sea: "Bay of Gibraltar",
   precision: "exact",
-  desc: "Collided with HMS Anson while trying to enter bay",
+  desc: "SS Utopia was a transatlantic passenger steamship built in 1874 by Robert Duncan & Co of Glasgow. On 17 March 1891 Utopia accidentally collided with the moored battleship HMS Anson in the Bay of Gibraltar.",
   src: [
-   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_the_19th_century"
+   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_the_19th_century",
+   "https://en.wikipedia.org/wiki/SS_Utopia"
   ]
  },
  {
@@ -48950,9 +50500,11 @@ const INCIDENTS = [
   deaths: 533,
   sea: "Off Kushimoto, Japan",
   precision: "exact",
-  desc: "Struck a reef in typhoon",
+  desc: "Ertuğrul, launched in 1863, was a sailing frigate of the Ottoman Navy. It subsequently drifted into a reef and sank.",
   src: [
-   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_the_19th_century"
+   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_the_19th_century",
+   "https://en.wikipedia.org/wiki/Ottoman_frigate_Ertu%C4%9Frul",
+   "https://www.wikidata.org/wiki/Q2162548"
   ]
  },
  {
@@ -48964,9 +50516,11 @@ const INCIDENTS = [
   deaths: 358,
   sea: "Off Tripoli, Lebanon",
   precision: "exact",
-  desc: "Accidentally rammed by HMS Camperdown during manoeuvres",
+  desc: "The sinking of HMS Victoria took place at approximately 15:30 on 22 June 1893, after HMS Victoria, the flagship of the Royal Navy's Mediterranean Fleet, collided with HMS Camperdown while on fleet manoeuvres in the Eastern Mediterranean. The collision caused significant damage to Victoria's bow, with a large hole produced causing the ship to rapidly capsize.",
   src: [
-   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_the_19th_century"
+   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_the_19th_century",
+   "https://en.wikipedia.org/wiki/Sinking_of_HMS_Victoria",
+   "https://www.wikidata.org/wiki/Q113127736"
   ]
  },
  {
@@ -48980,7 +50534,9 @@ const INCIDENTS = [
   precision: "exact",
   desc: "Collided with oil tanker MT Vector; both burned and sank; deadliest peacetime maritime disaster",
   src: [
-   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_the_20th_century"
+   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_the_20th_century",
+   "https://en.wikipedia.org/wiki/Do%C3%B1a_Paz",
+   "https://www.wikidata.org/wiki/Q1253637"
   ]
  },
  {
@@ -48992,9 +50548,11 @@ const INCIDENTS = [
   deaths: "1500 (est.)",
   sea: "Off Haiti",
   precision: "exact",
-  desc: "Sank",
+  desc: "The sinking of the ferry Neptune, a commercial ship which regularly carried people and cargo between the Haitian cities of Jérémie to Port-au-Prince, occurred on the night of February 16, 1993. It capsized and sank in the Gulf of Gonâve off the coast of Miragoane, due to a mix of the passenger crowd's size and movement, and the conditions of the ship and weather.",
   src: [
-   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_the_20th_century"
+   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_the_20th_century",
+   "https://en.wikipedia.org/wiki/Sinking_of_the_ferry_Neptune",
+   "https://www.wikidata.org/wiki/Q125131696"
   ]
  },
  {
@@ -49006,9 +50564,11 @@ const INCIDENTS = [
   deaths: 1021,
   sea: "East River, New York City",
   precision: "exact",
-  desc: "Caught fire and sank; NYC's greatest loss of life until 9/11",
+  desc: "On June 15, 1904, PS General Slocum, a paddle steamer of the Knickerbocker Steam Company, caught fire and sank in the East River of New York City. At the time of the disaster, she was on a chartered run carrying members of St. Mark's Evangelical Lutheran Church (German Americans from Little Germany, Manhattan) to a church picnic.",
   src: [
-   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_the_20th_century"
+   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_the_20th_century",
+   "https://en.wikipedia.org/wiki/General_Slocum_disaster",
+   "https://www.wikidata.org/wiki/Q133444630"
   ]
  },
  {
@@ -49022,7 +50582,8 @@ const INCIDENTS = [
   precision: "exact",
   desc: "Capsized after occupants rushed to attract a passing ship",
   src: [
-   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_the_21st_century"
+   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_the_21st_century",
+   "https://doi.org/10.1016/j.marpol.2016.10.008"
   ]
  },
  {
@@ -49048,9 +50609,10 @@ const INCIDENTS = [
   deaths: 450,
   sea: "Meghna River, S of Dhaka",
   precision: "exact",
-  desc: "Sank at night",
+  desc: "MV Salahuddin-2 was a ferry that sank in the Meghna River south of Dhaka, Bangladesh, on the night of 3 May 2002, killing more than 450 people. The triple-decked ferry sank in strong winds and river currents near Shatnal, where the Meghna River meets its tributaries and often floods its banks.",
   src: [
-   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_the_21st_century"
+   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_the_21st_century",
+   "https://en.wikipedia.org/wiki/MV_Salahuddin-2"
   ]
  },
  {
@@ -49062,9 +50624,11 @@ const INCIDENTS = [
   deaths: "400-500",
   sea: "Java Sea, off Mandalika Island",
   precision: "exact",
-  desc: "Sank in fierce storm en route Kumai to Semarang",
+  desc: "The MV Senopati Nusantara was an Indonesian ferry that sank in a storm on December 30, 2006. The Japanese-made ship was a scheduled passenger liner from the port of Kumai in Central Kalimantan (Borneo) to Tanjung Emas port in Semarang, Central Java.",
   src: [
-   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_the_21st_century"
+   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_the_21st_century",
+   "https://en.wikipedia.org/wiki/MV_Senopati_Nusantara",
+   "https://www.wikidata.org/wiki/Q897681"
   ]
  },
  {
@@ -49076,9 +50640,11 @@ const INCIDENTS = [
   deaths: 353,
   sea: "Sunda Strait, en route to Australia",
   precision: "exact",
-  desc: "Boat carrying 400+ asylum seekers sank",
+  desc: "SIEV X was the name assigned by Australian authorities to an Indonesian fishing boat carrying over 400 asylum seekers en route to Australia, which capsized in international waters with great loss of life on 19 October 2001. SIEV stands for Suspected Irregular Entry Vessel and is the acronym used by the surveillance authority for any boat that has entered Australian waters without prior authorisation.",
   src: [
-   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_the_21st_century"
+   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_the_21st_century",
+   "https://en.wikipedia.org/wiki/SIEV_X",
+   "https://www.wikidata.org/wiki/Q7390306"
   ]
  },
  {
@@ -49090,9 +50656,10 @@ const INCIDENTS = [
   deaths: 251,
   sea: "Lake Albert",
   precision: "exact",
-  desc: "Boat carrying Congolese refugees capsized",
+  desc: "Lake Albert boat disaster (22 March 2014): Unnamed boat — (Democratic Republic of the Congo) — A boat on Lake Albert, returning refugees to the Democratic Republic of the Congo from Uganda capsized with the loss of at least 251 people. }}",
   src: [
-   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_the_21st_century"
+   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_the_21st_century",
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2014"
   ]
  },
  {
@@ -49104,9 +50671,11 @@ const INCIDENTS = [
   deaths: 250,
   sea: "Makassar Strait, off W Sulawesi",
   precision: "exact",
-  desc: "Sank due to stormy weather",
+  desc: "The sinking of MV Teratai Prima occurred on 11 January 2009, around 04:00 local time (January 10, 21:00 UTC) when a ferry carrying more than 300 people capsized in the Makassar Strait off West Sulawesi, Survivors stated that the ferry had been slammed by 4-metre (13 ft) waves twice. The first one hit so hard that the ship became unbalanced (witnesses said the angle approached 30 degrees), before another wave hit...",
   src: [
-   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_the_21st_century"
+   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_the_21st_century",
+   "https://en.wikipedia.org/wiki/Sinking_of_MV_Teratai_Prima",
+   "https://www.wikidata.org/wiki/Q2234564"
   ]
  },
  {
@@ -49174,9 +50743,11 @@ const INCIDENTS = [
   deaths: "500+",
   sea: "Meghna River",
   precision: "exact",
-  desc: "Sank",
+  desc: "MV Nasrin-1 was a ferry that sank in the Meghna River near Chandpur, Bangladesh, on the night of July 8, 2003. Of the 750 people on board, 220 were rescued.",
   src: [
-   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_Bangladesh"
+   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_Bangladesh",
+   "https://en.wikipedia.org/wiki/MV_Nasrin-1",
+   "https://www.wikidata.org/wiki/Q6719849"
   ]
  },
  {
@@ -49188,9 +50759,10 @@ const INCIDENTS = [
   deaths: 147,
   sea: "Meghna River",
   precision: "exact",
-  desc: "Collided with cargo ship; 250 passengers aboard",
+  desc: "The MV Shariatpur 1 was a double deck ferry that capsized in March 2012 after colliding with a cargo ship on Bangladesh's Meghna River, killing 147 people. First reports confirmed 30 people were dead and dozens missing after the ferry which was carrying 200 people collided with a cargo ship.",
   src: [
-   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_Bangladesh"
+   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_Bangladesh",
+   "https://en.wikipedia.org/wiki/MV_Shariatpur_1"
   ]
  },
  {
@@ -49216,9 +50788,11 @@ const INCIDENTS = [
   deaths: 34,
   sea: "Buriganga River",
   precision: "exact",
-  desc: "Collided with larger ferry Mayur-2",
+  desc: "MV Morning Bird was a ferry that sunk in the Buriganga River in Dhaka, Bangladesh, with more than 50 passengers on board on 29 June 2020, killing at least 34 people. The incident took place at around 9:30 am local time near Shyambazar area after being hit by another launch Mayur-2.",
   src: [
-   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_Bangladesh"
+   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_Bangladesh",
+   "https://en.wikipedia.org/wiki/MV_Morning_Bird",
+   "https://www.wikidata.org/wiki/Q96754212"
   ]
  },
  {
@@ -49244,9 +50818,10 @@ const INCIDENTS = [
   deaths: 39,
   sea: "Buriganga River",
   precision: "exact",
-  desc: "Sank with 100 passengers",
+  desc: "MV Shourav was a ferry that sunk in the Buriganga river of Bangladesh on 28 February 2008, killing at least 39 people. \"BIWTA salvages sunken ferry, toll rises to 39\".",
   src: [
-   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_Bangladesh"
+   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_Bangladesh",
+   "https://en.wikipedia.org/wiki/MV_Shourav"
   ]
  },
  {
@@ -49258,9 +50833,10 @@ const INCIDENTS = [
   deaths: 75,
   sea: "River (struck by shoal)",
   precision: "exact",
-  desc: "Struck river shoal, lost balance",
+  desc: "MV Coco-4 was a ferry that sunk near Bhola Island, Bangladesh on 27 November 2009, killing 75 people, out of more than a thousand on board, with several dozen more reported missing. The ferry sank on 28 November 2009 near Bhola Island.",
   src: [
-   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_Bangladesh"
+   "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_Bangladesh",
+   "https://en.wikipedia.org/wiki/MV_Coco-4"
   ]
  },
  {
@@ -49279,16 +50855,18 @@ const INCIDENTS = [
  },
  {
   name: "INS Prahar",
-  date: "2006-04-00",
+  date: "2006-04-21",
   lat: 15.5,
   lon: 73.8,
   cls: "military",
   deaths: 0,
   sea: "Off Goa coast",
   precision: "exact",
-  desc: "Collided with MV Rajiv Gandhi and sank",
+  desc: "INS Prahar (Assault) was a Veer-class corvette of the Indian Navy. On 21 April 2006 INS Prahar collided with the container ship MV Rajiv Gandhi, and sank off the coast of Goa.",
   src: [
-   "https://en.wikipedia.org/wiki/List_of_Indian_Naval_accidents"
+   "https://en.wikipedia.org/wiki/List_of_Indian_Naval_accidents",
+   "https://en.wikipedia.org/wiki/INS_Prahar",
+   "https://www.wikidata.org/wiki/Q5972630"
   ]
  },
  {
@@ -49300,9 +50878,11 @@ const INCIDENTS = [
   deaths: 2,
   sea: "Off Mumbai",
   precision: "exact",
-  desc: "Fire during trials; led to CNS Admiral D K Joshi's resignation",
+  desc: "INS Sindhuratna (S59) (lit. 2 people were killed while 7 were injured.",
   src: [
-   "https://en.wikipedia.org/wiki/List_of_Indian_Naval_accidents"
+   "https://en.wikipedia.org/wiki/List_of_Indian_Naval_accidents",
+   "https://en.wikipedia.org/wiki/INS_Sindhuratna",
+   "https://www.wikidata.org/wiki/Q5972686"
   ]
  },
  {
@@ -49316,7 +50896,8 @@ const INCIDENTS = [
   precision: "exact",
   desc: "Tipped over while undocking after refit",
   src: [
-   "https://en.wikipedia.org/wiki/List_of_Indian_Naval_accidents"
+   "https://en.wikipedia.org/wiki/List_of_Indian_Naval_accidents",
+   "https://en.wikipedia.org/wiki/INS_Betwa_(F39)"
   ]
  },
  {
@@ -49330,12 +50911,14 @@ const INCIDENTS = [
   precision: "exact",
   desc: "Explosion while docked",
   src: [
-   "https://en.wikipedia.org/wiki/List_of_Indian_Naval_accidents"
+   "https://en.wikipedia.org/wiki/List_of_Indian_Naval_accidents",
+   "https://en.wikipedia.org/wiki/INS_Ranvir",
+   "https://www.wikidata.org/wiki/Q3520873"
   ]
  },
  {
   name: "INS Brahmaputra",
-  date: "2024-07-00",
+  date: "2024-07-21",
   lat: 18.95,
   lon: 72.85,
   cls: "military",
@@ -49344,7 +50927,8 @@ const INCIDENTS = [
   precision: "exact",
   desc: "Fire during refit; ship listed on its side",
   src: [
-   "https://en.wikipedia.org/wiki/List_of_Indian_Naval_accidents"
+   "https://en.wikipedia.org/wiki/List_of_Indian_Naval_accidents",
+   "https://en.wikipedia.org/wiki/INS_Brahmaputra_(1994)"
   ]
  },
  {
@@ -49398,7 +50982,7 @@ const INCIDENTS = [
   deaths: "58 (53 children)",
   sea: "Tanda Dam, Kohat, Khyber Pakhtunkhwa",
   precision: "exact",
-  desc: "Overloaded boat carrying seminary students capsized",
+  desc: "On 29 January 2023, children from the villages of Mir Bashkhel and Sulaiman Talab who had gone for a picnic to Tanda Dam in Kohat District, Khyber Pakhtunkhwa, Pakistan, drowned when their boat capsized. Fifty-one children and two adults drowned; five people were rescued – four students and a teacher.",
   src: [
    "https://en.wikipedia.org/wiki/Tanda_Dam_boat_disaster"
   ]
@@ -49637,7 +51221,7 @@ const INCIDENTS = [
   date: "2026-01-09",
   lat: 15,
   lon: -75,
-  cls: "other",
+  cls: "cargo",
   deaths: "Unknown",
   sea: "Caribbean Sea",
   precision: "approx",
@@ -49886,7 +51470,9 @@ const INCIDENTS = [
   src: [
    "https://shipwrecklog.com/log/2026/01/trisha-kerstin-3/",
    "https://www.nbcrightnow.com/national/ferry-sinking-kills-18-leaves-10-missing-in-south-philippines/article_689d246a-678b-5b64-a056-ed6e6239c66c.html",
-   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2026"
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2026",
+   "https://en.wikipedia.org/wiki/Sinking_of_MV_Trisha_Kerstin_3",
+   "https://www.wikidata.org/wiki/Q137655106"
   ]
  },
  {
@@ -49985,7 +51571,7 @@ const INCIDENTS = [
   date: "2026-01-31",
   lat: 51.867569,
   lon: 12.578597,
-  cls: "other",
+  cls: "cargo",
   deaths: "Unknown",
   sea: "Elbe River",
   precision: "approx",
@@ -49993,7 +51579,9 @@ const INCIDENTS = [
   src: [
    "https://shipwrecklog.com/log/2026/02/ethrl-von-brixhsm/",
    "https://fishingnews.co.uk/news/two-historic-sailing-trawlers-lost-in-same-week/",
-   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2026"
+   "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2026",
+   "https://en.wikipedia.org/wiki/Ethel_von_Brixham",
+   "https://www.wikidata.org/wiki/Q15808727"
   ]
  },
  {
@@ -50198,7 +51786,7 @@ const INCIDENTS = [
   date: "2026-02-21",
   lat: 44.618104,
   lon: 33.604327,
-  cls: "other",
+  cls: "military",
   deaths: "Unknown",
   sea: "Inkerman",
   precision: "approx",
@@ -50268,14 +51856,14 @@ const INCIDENTS = [
  },
  {
   name: "HMS Endeavour",
-  date: "Unknown",
+  date: "1778",
   lat: 41.6,
   lon: -71.35,
   cls: "military",
   deaths: "Unknown",
   sea: "international waters",
   precision: "approx",
-  desc: "1764 collier and survey vessel",
+  desc: "HMS Endeavour was a Royal Navy research vessel that Lieutenant James Cook commanded to Tahiti, New Zealand and Australia on his first voyage of discovery from 1768 to 1771. She narrowly avoided disaster after running aground on the Great Barrier Reef, and Cook had to throw her guns overboard to lighten her.",
   src: [
    "https://en.wikipedia.org/wiki/HMS_Endeavour",
    "http://www.wikidata.org/entity/Q312224"
@@ -50298,14 +51886,14 @@ const INCIDENTS = [
  },
  {
   name: "Titanic",
-  date: "Unknown",
+  date: "1912-04-15",
   lat: 41.7325,
   lon: -49.946944,
   cls: "ferry",
   deaths: "Unknown",
   sea: "international waters",
   precision: "approx",
-  desc: "British transatlantic passenger liner, launched and foundered in 1912",
+  desc: "RMS Titanic was a British ocean liner that sank in the early hours of 15 April 1912 after striking an iceberg on her maiden voyage from Southampton, England, to New York City. Of the 2,207 passengers and crew aboard, approximately 1,500 died (estimates vary), making the incident one of the deadliest peacetime sinkings of a single ship.",
   src: [
    "https://en.wikipedia.org/wiki/Titanic",
    "http://www.wikidata.org/entity/Q25173"
@@ -50313,14 +51901,14 @@ const INCIDENTS = [
  },
  {
   name: "SMS S53",
-  date: "Unknown",
+  date: "1919-06-21",
   lat: 58.849311,
   lon: -3.191153,
   cls: "cargo",
   deaths: "Unknown",
   sea: "international waters",
   precision: "approx",
-  desc: "1915 S53-class large torpedo boat",
+  desc: "SMS S53 was a V25-class torpedo boat of the Imperial German Navy. At the end of the war, S53 was interned at Scapa Flow and was scuttled on 21 June 1919.",
   src: [
    "https://en.wikipedia.org/wiki/SMS_S53_(1915)",
    "http://www.wikidata.org/entity/Q9332524"
@@ -50328,14 +51916,14 @@ const INCIDENTS = [
  },
  {
   name: "Al Munassir",
-  date: "Unknown",
+  date: "2003-04-22",
   lat: 23.517222,
   lon: 58.757778,
   cls: "cargo",
   deaths: "Unknown",
   sea: "international waters",
   precision: "approx",
-  desc: "amphibious warfare vessel operated by the Royal Navy of Oman",
+  desc: "Al Munassir was an amphibious warfare vessel operated by the Royal Navy of Oman. The vessel was launched in 1978 and, after decommissioning, was sunk as an artificial reef in 2003.",
   src: [
    "https://en.wikipedia.org/wiki/Omani_ship_Al_Munassir",
    "http://www.wikidata.org/entity/Q24282860"
@@ -50343,7 +51931,7 @@ const INCIDENTS = [
  },
  {
   name: "SS Lamoricière",
-  date: "Unknown",
+  date: "1942-01-09",
   lat: 40,
   lon: 4.366667,
   cls: "ferry",
@@ -50358,14 +51946,14 @@ const INCIDENTS = [
  },
  {
   name: "HMS Goldfinch",
-  date: "Unknown",
+  date: "1915-02-19",
   lat: 59.28288,
   lon: -2.385037,
   cls: "military",
   deaths: "Unknown",
   sea: "international waters",
   precision: "approx",
-  desc: "1910 Acorn-class destroyer",
+  desc: "HMS Goldfinch was an Acorn-class destroyer built for the Royal Navy. Her wreck was broken up for scrap in April 1919.",
   src: [
    "https://en.wikipedia.org/wiki/HMS_Goldfinch_(1910)",
    "http://www.wikidata.org/entity/Q5632593"
@@ -50373,7 +51961,7 @@ const INCIDENTS = [
  },
  {
   name: "HMS Comet",
-  date: "Unknown",
+  date: "1875",
   lat: 36.483333,
   lon: 15.75,
   cls: "military",
@@ -50392,7 +51980,7 @@ const INCIDENTS = [
   lat: -35.966667,
   lon: -77.366667,
   cls: "military",
-  deaths: "Unknown",
+  deaths: 14,
   sea: "international waters",
   precision: "approx",
   desc: "1964 County-class guided missile destroyer",
@@ -50403,14 +51991,14 @@ const INCIDENTS = [
  },
  {
   name: "Antonio López",
-  date: "Unknown",
+  date: "1898-06-28",
   lat: 18.48,
   lon: -66.230556,
   cls: "cargo",
   deaths: "Unknown",
   sea: "international waters",
   precision: "approx",
-  desc: "historic Spanish ship shipwrecked in Dorado, Puerto Rico",
+  desc: "SS Antonio López was a merchant steamship that was built in Scotland in 1882 for the Spanish Compañía Transatlántica Española (CTE). A United States Navy auxiliary cruiser sank her in the Spanish–American War when she was trying to run the US blockade to supply materiél to the Spanish garrison on Puerto Rico.",
   src: [
    "https://en.wikipedia.org/wiki/SS_Antonio_L%C3%B3pez",
    "http://www.wikidata.org/entity/Q4776756"
@@ -50418,14 +52006,14 @@ const INCIDENTS = [
  },
  {
   name: "Príncipe de Asturias",
-  date: "Unknown",
+  date: "1916-03-05",
   lat: -23.945333,
   lon: -45.227667,
   cls: "cargo",
   deaths: "Unknown",
   sea: "international waters",
   precision: "approx",
-  desc: "ship Documented shipwreck/incident record.",
+  desc: "Príncipe de Asturias was a steam ocean liner, built in Scotland for the Spanish Naviera Pinillos. Others include a 44-gun frigate sunk in 1721, the former Acacia-class sloop HMS Iris, which was converted into a merchant ship in 1920 and sank in 1930, and the Spanish aircraft carrier Príncipe de Asturias, which was launched in 1982 and sold for scrap in 2015.",
   src: [
    "https://en.wikipedia.org/wiki/SS_Pr%C3%ADncipe_de_Asturias",
    "http://www.wikidata.org/entity/Q933821"
@@ -50433,7 +52021,7 @@ const INCIDENTS = [
  },
  {
   name: "SS Westfalen",
-  date: "Unknown",
+  date: "1933-03-31",
   lat: 57.779722,
   lon: 11.456111,
   cls: "cargo",
@@ -50443,19 +52031,20 @@ const INCIDENTS = [
   desc: "steamship Documented shipwreck/incident record.",
   src: [
    "https://en.wikipedia.org/wiki/SS_Westfalen_(1905)",
-   "http://www.wikidata.org/entity/Q325095"
+   "http://www.wikidata.org/entity/Q325095",
+   "https://en.wikipedia.org/wiki/SS_Westfalen"
   ]
  },
  {
   name: "Goslar",
-  date: "Unknown",
+  date: "1940",
   lat: 5.818192,
   lon: -55.159113,
   cls: "cargo",
   deaths: "Unknown",
   sea: "international waters",
   precision: "approx",
-  desc: "cargo ship Documented shipwreck/incident record.",
+  desc: "Goslar is a partly-submerged shipwreck in the Suriname River in Paramaribo, Suriname. It is the remains of a Norddeutscher Lloyd (NDL) steam turbine cargo ship that was built in 1929.",
   src: [
    "https://en.wikipedia.org/wiki/Goslar_(ship)",
    "http://www.wikidata.org/entity/Q776791"
@@ -50470,7 +52059,7 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "approx",
-  desc: "1940 Tambor-class submarine",
+  desc: "USS Gar (SS-206) was the first of the Gar subclass of the Tambor-class submarines to be commissioned for the United States Navy just prior to the country's 7 December 1941 entry into World War II. While Gar survived the war, all of her sister ships — USS Grampus (SS-207), USS Grayback (SS-208), USS Grayling (SS-209), USS Grenadier (SS-210), and USS Gudgeon (SS-211) — were lost.",
   src: [
    "https://en.wikipedia.org/wiki/USS_Gar",
    "http://www.wikidata.org/entity/Q7869576"
@@ -50485,7 +52074,7 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "approx",
-  desc: "1939 Dragonfly-class river gunboat",
+  desc: "HMS Grasshopper was a Dragonfly-class river gunboat built for the Royal Navy in the late 1930s. Three days later she was attacked and sunk by Japanese aircraft off the island of Sebayer.",
   src: [
    "https://en.wikipedia.org/wiki/HMS_Grasshopper_(T85)",
    "http://www.wikidata.org/entity/Q5632618"
@@ -50493,14 +52082,14 @@ const INCIDENTS = [
  },
  {
   name: "San Esteban (1554 shipwreck)",
-  date: "Unknown",
+  date: "1554-04-29",
   lat: 26.553333,
   lon: -97.425333,
   cls: "cargo",
   deaths: "Unknown",
   sea: "international waters",
   precision: "approx",
-  desc: "Spanish cargo ship shipwrecked in 1554",
+  desc: "San Esteban was a Spanish cargo ship that was wrecked in a storm in the Gulf of Mexico on what is now the Padre Island National Seashore in southern Texas on 29 April 1554. Almost all the others died of thirst or starvation, or were killed by hostile local Karankawa Indians during their attempt to walk back to safety.",
   src: [
    "https://en.wikipedia.org/wiki/San_Esteban_(1554_shipwreck)",
    "http://www.wikidata.org/entity/Q16224204"
@@ -50508,7 +52097,7 @@ const INCIDENTS = [
  },
  {
   name: "SMS Markgraf",
-  date: "Unknown",
+  date: "1919-06-21",
   lat: 58.891242,
   lon: -3.166871,
   cls: "military",
@@ -50538,14 +52127,14 @@ const INCIDENTS = [
  },
  {
   name: "SMS Kronprinz",
-  date: "Unknown",
+  date: "1916-11-05",
   lat: 58.893734,
   lon: -3.165392,
   cls: "military",
   deaths: "Unknown",
   sea: "international waters",
   precision: "approx",
-  desc: "König-class battleship",
+  desc: "SMS Kronprinz was the last dreadnought battleship of the four-ship König class of the German Imperial Navy. She was torpedoed by the British submarine HMS J1 on 5 November 1916 during an operation off the Danish coast.",
   src: [
    "https://en.wikipedia.org/wiki/SMS_Kronprinz_(1914)",
    "http://www.wikidata.org/entity/Q470400"
@@ -50553,14 +52142,14 @@ const INCIDENTS = [
  },
  {
   name: "SMS Bayern",
-  date: "Unknown",
+  date: "1917-10-12",
   lat: 58.898685,
   lon: -3.177053,
   cls: "military",
   deaths: "Unknown",
   sea: "international waters",
   precision: "approx",
-  desc: "1915 Bayern-class battleship",
+  desc: "SMS Bayern was the lead ship of the Bayern class of dreadnought battleships in the German Kaiserliche Marine (Imperial Navy). The ship also participated in Operation Albion in the Gulf of Riga, but shortly after the German attack began on 12 October 1917, Bayern was mined and had to be withdrawn for repairs.",
   src: [
    "https://en.wikipedia.org/wiki/SMS_Bayern",
    "http://www.wikidata.org/entity/Q694474"
@@ -50568,14 +52157,14 @@ const INCIDENTS = [
  },
  {
   name: "HMS Dasher",
-  date: "Unknown",
+  date: "1943-03-27",
   lat: 55.629124,
   lon: -5.018144,
   cls: "military",
   deaths: "Unknown",
   sea: "international waters",
   precision: "approx",
-  desc: "1941 Avenger-class escort carrier",
+  desc: "HMS Dasher (D37) was a British Royal Navy aircraft carrier, of the Avenger class of converted merchant vessels, and one of the shortest-lived escort carriers. She served in the Second World War and sank on 27 March 1943.",
   src: [
    "https://en.wikipedia.org/wiki/HMS_Dasher_(D37)",
    "http://www.wikidata.org/entity/Q4346531"
@@ -50583,11 +52172,11 @@ const INCIDENTS = [
  },
  {
   name: "HMS Manchester",
-  date: "Unknown",
+  date: "1942-08-13",
   lat: 36.833333,
   lon: 11.166667,
   cls: "ferry",
-  deaths: "Unknown",
+  deaths: 1,
   sea: "international waters",
   precision: "approx",
   desc: "1937 Gloucester-class light cruiser",
@@ -50598,7 +52187,7 @@ const INCIDENTS = [
  },
  {
   name: "HMS Terror",
-  date: "Unknown",
+  date: "1941-02-23",
   lat: 32.983333,
   lon: 22.533333,
   cls: "military",
@@ -50613,14 +52202,14 @@ const INCIDENTS = [
  },
  {
   name: "HMS Edgar",
-  date: "Unknown",
+  date: "1895-11-13",
   lat: 35.1,
   lon: 14.4,
   cls: "ferry",
   deaths: "Unknown",
   sea: "international waters",
   precision: "approx",
-  desc: "1890 Edgar-class protected cruiser",
+  desc: "HMS Edgar was a first class cruiser of the Royal Navy, and lead ship of the Edgar class. On 13 November 1895 the ship's pinnace capsized in a storm off the coast of Chemulpo, Korea.",
   src: [
    "https://en.wikipedia.org/wiki/HMS_Edgar_(1890)",
    "http://www.wikidata.org/entity/Q5632265"
@@ -50635,7 +52224,7 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "approx",
-  desc: "1914 seaplane tender",
+  desc: "HMS Campania was a seaplane tender and aircraft carrier, converted from an elderly ocean liner by the Royal Navy early in the First World War. With no second anchor being laid, she hit several of the ships and the collisions punctured her hull; she slowly sank, with no loss of life.",
   src: [
    "https://en.wikipedia.org/wiki/HMS_Campania_(1914)",
    "http://www.wikidata.org/entity/Q4352876"
@@ -50643,14 +52232,14 @@ const INCIDENTS = [
  },
  {
   name: "Hydrabad",
-  date: "Unknown",
+  date: "1878",
   lat: -40.566667,
   lon: 175.188889,
   cls: "ferry",
   deaths: "Unknown",
   sea: "international waters",
   precision: "approx",
-  desc: "Hydrabad was an iron cargo and passenger sailing ship",
+  desc: "Hydrabad was an iron cargo and passenger sailing ship, built in Scotland and launched in 1865. There were several attempts to salvage her, but they all failed, and the wreck was left to deteriorate on the shoreline.",
   src: [
    "https://en.wikipedia.org/wiki/Hydrabad_(ship)",
    "http://www.wikidata.org/entity/Q5954197"
@@ -50718,14 +52307,14 @@ const INCIDENTS = [
  },
  {
   name: "SMS Baden",
-  date: "Unknown",
+  date: "1921",
   lat: 49.828333,
   lon: -2.389167,
   cls: "military",
   deaths: "Unknown",
   sea: "international waters",
   precision: "approx",
-  desc: "1915 Bayern-class battleship",
+  desc: "SMS Baden was a Bayern-class dreadnought battleship of the German Imperial Navy built during World War I. Launched in October 1915 and completed in March 1917, she was the last battleship completed for use in the war; two of her sisters—Sachsen and Württemberg—were incomplete when the war ended. However, British sailors in the harbor managed to board Baden and beach her to prevent her sinking.",
   src: [
    "https://en.wikipedia.org/wiki/SMS_Baden",
    "http://www.wikidata.org/entity/Q552817"
@@ -51190,7 +52779,8 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "http://www.wikidata.org/entity/Q103924065"
+   "http://www.wikidata.org/entity/Q103924065",
+   "https://en.wikipedia.org/wiki/Acquire"
   ]
  },
  {
@@ -51218,7 +52808,9 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "http://www.wikidata.org/entity/Q103924064"
+   "http://www.wikidata.org/entity/Q103924064",
+   "https://en.wikipedia.org/wiki/Controller_of_Warship_Production_and_Acquisition",
+   "https://www.wikidata.org/wiki/Q140053272"
   ]
  },
  {
@@ -51232,7 +52824,8 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "http://www.wikidata.org/entity/Q103924062"
+   "http://www.wikidata.org/entity/Q103924062",
+   "https://en.wikipedia.org/wiki/George_C._Scott"
   ]
  },
  {
@@ -51372,7 +52965,8 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103781062"
+   "https://www.wikidata.org/wiki/Q103781062",
+   "https://en.wikipedia.org/wiki/Importer_security_filing"
   ]
  },
  {
@@ -51412,9 +53006,10 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "approx",
-  desc: "shipwreck off the Scottish coast",
+  desc: "The Caledonia was a brig of some 200 tons (bm), built in Arbroath, Scotland, and wrecked on 7 September 1842 on Sharpnose Point, near Morwenstow, Cornwall. In September 1842 the Caledonia was homeward bound from Odesa, and called in at Falmouth to bury a crewman who had died of wounds suffered during a knife fight in Constantinople.",
   src: [
-   "https://www.wikidata.org/wiki/Q103780952"
+   "https://www.wikidata.org/wiki/Q103780952",
+   "https://en.wikipedia.org/wiki/Caledonia_(1839_ship)"
   ]
  },
  {
@@ -51442,7 +53037,8 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103780822"
+   "https://www.wikidata.org/wiki/Q103780822",
+   "https://en.wikipedia.org/wiki/Westland_Whirlwind_(helicopter)"
   ]
  },
  {
@@ -51456,7 +53052,8 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103781199"
+   "https://www.wikidata.org/wiki/Q103781199",
+   "https://en.wikipedia.org/wiki/Rosamond_(1776_ship)"
   ]
  },
  {
@@ -51498,7 +53095,9 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103781036"
+   "https://www.wikidata.org/wiki/Q103781036",
+   "https://en.wikipedia.org/wiki/MS_Queen_Anne",
+   "https://www.wikidata.org/wiki/Q85760924"
   ]
  },
  {
@@ -51526,7 +53125,8 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103780811"
+   "https://www.wikidata.org/wiki/Q103780811",
+   "https://en.wikipedia.org/wiki/John_Littlejohn_(preacher)"
   ]
  },
  {
@@ -51568,7 +53168,9 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103780892"
+   "https://www.wikidata.org/wiki/Q103780892",
+   "https://en.wikipedia.org/wiki/HMCS_Rockcliffe",
+   "https://www.wikidata.org/wiki/Q5630904"
   ]
  },
  {
@@ -51624,7 +53226,9 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103780933"
+   "https://www.wikidata.org/wiki/Q103780933",
+   "https://en.wikipedia.org/wiki/Ship's_bell",
+   "https://www.wikidata.org/wiki/Q275365"
   ]
  },
  {
@@ -51650,9 +53254,11 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "approx",
-  desc: "shipwreck off the Scottish coast",
+  desc: "The second CS Faraday was a cable ship built by Palmers Shipbuilding and Iron Company, Hebburn-on-Tyne, in 1922–23, as a replacement for the ageing CS Faraday built in 1874. The ship was lost 26 March 1941 in an air attack causing fires and wreck ashore near St. Ann's Head near Milford Haven.",
   src: [
-   "https://www.wikidata.org/wiki/Q103780716"
+   "https://www.wikidata.org/wiki/Q103780716",
+   "https://en.wikipedia.org/wiki/CS_Faraday_(1923)",
+   "https://www.wikidata.org/wiki/Q5014461"
   ]
  },
  {
@@ -51720,7 +53326,7 @@ const INCIDENTS = [
   deaths: "Unknown",
   sea: "international waters",
   precision: "exact",
-  desc: "tanker built in 1975",
+  desc: "MV Erika (formerly Shinsei Maru, Glory Ocean, Intermar Prosperity, South Energy, Jahre Energy, Prime Nobel and Nobel) was an oil tanker built in 1975 and last chartered by Total-Fina-Elf. She sank off the coast of France in 1999, causing a major environmental disaster.",
   src: [
    "https://en.wikipedia.org/wiki/MV_Erika",
    "https://www.wikidata.org/wiki/Q1354330"
@@ -51737,7 +53343,8 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103780856"
+   "https://www.wikidata.org/wiki/Q103780856",
+   "https://en.wikipedia.org/wiki/Bridgewater_Canal"
   ]
  },
  {
@@ -51756,16 +53363,18 @@ const INCIDENTS = [
  },
  {
   name: "Blossom",
-  date: "Unknown",
+  date: "1863-10-19",
   lat: 56.586824,
   lon: -2.522614,
   cls: "cargo",
   deaths: "Unknown",
   sea: "international waters",
   precision: "approx",
-  desc: "shipwreck off the Scottish coast",
+  desc: "Blossom was a 19th-century British brig. While the ship shattered and sank, six crew members were able to get into the lifeboat of the ship.",
   src: [
-   "https://www.wikidata.org/wiki/Q103781083"
+   "https://www.wikidata.org/wiki/Q103781083",
+   "https://en.wikipedia.org/wiki/Blossom_(brig)",
+   "https://www.wikidata.org/wiki/Q123143867"
   ]
  },
  {
@@ -51779,7 +53388,8 @@ const INCIDENTS = [
   precision: "approx",
   desc: "shipwreck off the Scottish coast",
   src: [
-   "https://www.wikidata.org/wiki/Q103780741"
+   "https://www.wikidata.org/wiki/Q103780741",
+   "https://en.wikipedia.org/wiki/Gratitude_(pilot_boat)"
   ]
  },
  {
