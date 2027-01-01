@@ -1474,29 +1474,32 @@ a:focus-visible {
   }
 }
 
-/* Expansion tokens — additive only. Existing selectors and values above are unchanged. */
+/* Expansion tokens — additive only. Existing selectors and values above are unchanged.
+   Values copied from the homepage (index.html :root + assets/assets/system.css, html[data-radius="sharp"]). */
 :root {
-  --wx-radius-sm: 6px;
-  --wx-radius-md: 8px;
-  --wx-radius-lg: 12px;
-  --wx-focus: var(--ferry);
-  --wx-focus-offset: 3px;
+  --wx-bg: #0a0d14;
+  --wx-surface: #131824;
+  --wx-ink: #e9edf3;
+  --wx-muted: #8891a1;
+  --wx-accent: #5ab9fc;
+  --wx-accent-ink: #0a0d14;
+  --wx-action: #5ab9fc;
+  --wx-action-ink: #0a0d14;
+  --wx-nav-cta: #2548f5;
+  --wx-nav-cta-hover: #3355ff;
+  --wx-radius-sm: 4px;
+  --wx-radius-md: 6px;
+  --wx-radius-lg: 8px;
+  --wx-radius-btn: 4px;
+  --wx-focus: #5ab9fc;
+  --wx-focus-offset: 2px;
   --wx-space-1: 4px;
   --wx-space-2: 8px;
   --wx-space-3: 12px;
   --wx-space-4: 16px;
   --wx-space-5: 24px;
   --wx-space-6: 32px;
-  --wx-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
-  --wx-unknown-bg: rgba(148, 163, 184, 0.16);
-  --wx-unknown-fg: #d5dee8;
-  --wx-unknown-border: rgba(148, 163, 184, 0.5);
-  --wx-derived-bg: rgba(79, 168, 255, 0.16);
-  --wx-derived-fg: #b7dcff;
-  --wx-derived-border: rgba(79, 168, 255, 0.5);
-  --wx-fact-border: var(--ferry);
-  --wx-interpret-border: var(--accent);
-  --wx-danger: #f0b4a8;
-  --wx-ok: #04211d;
+  --wx-ease: cubic-bezier(.2, .8, .2, 1);
+  --wx-dur: 180ms;
   --wx-target: 44px;
 }
