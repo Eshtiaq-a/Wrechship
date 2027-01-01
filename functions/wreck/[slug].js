@@ -430,7 +430,7 @@ export async function onRequestGet({ params, env, request, waitUntil }) {
 
   // Safe Cloudflare edge cache lookup for canonical production GETs (never cache previews/queries)
   // Versioned cache key so every SSR schema/template deploy invalidates stale edge PoP entries immediately.
-  const RENDER_CACHE_VERSION = 'v20270101-ctr3';
+  const RENDER_CACHE_VERSION = 'v20270101-mobile1';
   const reqUrl = new URL(request.url);
   const canUseEdgeCache =
     typeof caches !== 'undefined' &&
@@ -850,6 +850,19 @@ async function renderWreckPage(wreck, slug, requestUrl, env) {
       </div>`
     : '';
 
+  const mobileTocHtml = storyChapters.length > 0
+    ? `<details class="ws-mobile-toc">
+        <summary class="ws-mobile-toc__sum">
+          <span>Story Chapters (${storyChapters.length + 1})</span>
+          <svg viewBox="0 0 12 12" width="14" height="14" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </summary>
+        <ol class="ws-toc__list">
+          <li><a href="#chapter-overview"><span class="ws-toc__num">00</span><span>Historical Overview</span></a></li>
+          ${storyChapters.map((sec, i) => `<li><a href="#chapter-${i + 1}"><span class="ws-toc__num">${String(i + 1).padStart(2, '0')}</span><span>${escHtml(sec.heading)}</span></a></li>`).join('\n          ')}
+        </ol>
+      </details>`
+    : '';
+
   const chaptersHtml = storyChapters.map((sec, i) => `
         <section class="ws-chapter" id="chapter-${i + 1}">
           <div class="ws-chapter__head">
@@ -904,10 +917,14 @@ async function renderWreckPage(wreck, slug, requestUrl, env) {
     return null;
   })();
 
+  const heroPhotoSrcSet = (photo && typeof photo.hero_url === 'string' && /^https:\/\/upload\.wikimedia\.org\/.*\/thumb\/.*\/\d+px-[^/]+$/.test(photo.hero_url))
+    ? `${photo.hero_url.replace(/\/\d+px-([^/]+)$/, '/480px-$1')} 480w, ${photo.hero_url.replace(/\/\d+px-([^/]+)$/, '/800px-$1')} 800w, ${photo.hero_url.replace(/\/\d+px-([^/]+)$/, '/1200px-$1')} 1200w`
+    : '';
+
   const heroMediaHtml = photo
     ? `<figure class="ws-hero-photo">
         <div class="ws-hero-photo__frame">
-          <img src="${escAttr(photo.hero_url)}" alt="${escAttr(name)} — historical archival photograph" width="${Number(photo.width) || 800}" height="${Number(photo.height) || 525}" loading="eager" fetchpriority="high" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('.ws-hero-photo').outerHTML=document.getElementById('ws-chart-fallback').innerHTML;">
+          <img src="${escAttr(photo.hero_url)}"${heroPhotoSrcSet ? ` srcset="${escAttr(heroPhotoSrcSet)}" sizes="(max-width: 767px) calc(100vw - 32px), 1200px"` : ''} alt="${escAttr(name)} — historical archival photograph" width="${Number(photo.width) || 800}" height="${Number(photo.height) || 525}" loading="eager" fetchpriority="high" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('.ws-hero-photo').outerHTML=document.getElementById('ws-chart-fallback').innerHTML;">
           <div class="ws-hero-photo__vignette" aria-hidden="true"></div>
           <span class="ws-hero-photo__badge">Archival Photograph</span>
         </div>
@@ -926,7 +943,7 @@ async function renderWreckPage(wreck, slug, requestUrl, env) {
           var wname = slot.getAttribute('data-wreck-name') || 'Shipwreck';
           if (!title) return;
           var badRe = /(portrait|captain|admiral|commander|officer|sailor|survivor|victim|person|people|crowd|troop|battalion|soldier|memorial|monument|plaque|grave|cemetery|newspaper|headline|poster|stamp|coin|medal|badge|insignia|map|chart|route|diagram|blueprint|building|church|cathedral|museum|flag_of_|coat_of_arms|ensign|emblem|crest|logo|icon|symbol|cloud|\\.svg$|\\.ogg$|\\.pdf$|\\.tif$)/i;
-          var api = 'https://en.wikipedia.org/w/api.php?action=query&prop=pageimages&format=json&piprop=original|thumbnail&pithumbsize=1200&titles=' + encodeURIComponent(title) + '&origin=*';
+          var api = 'https://en.wikipedia.org/w/api.php?action=query&prop=pageimages&format=json&piprop=original|thumbnail&pithumbsize=' + (window.innerWidth < 768 ? 640 : 1200) + '&titles=' + encodeURIComponent(title) + '&origin=*';
           fetch(api).then(function(r){ return r.json(); }).then(function(d){
             var pages = d && d.query && d.query.pages;
             if (!pages) return;
@@ -1372,6 +1389,64 @@ header.nav .nav__actions .btn--primary:hover { filter: brightness(1.1); }
 @media (max-width: 639px) {
   #sources .panel, #related .panel { --p-h: 140px; }
 }
+.ws-mobile-toc {
+  display: none; margin: 0 0 22px;
+  background: rgba(13, 21, 38, 0.88);
+  border: 1px solid rgba(125, 167, 201, 0.22);
+  border-radius: 12px; padding: 12px 14px;
+}
+.ws-mobile-toc__sum {
+  list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between;
+  font-family: var(--font-mono); font-size: 11.5px; font-weight: 500;
+  text-transform: uppercase; letter-spacing: 0.08em; color: #7cc4ff;
+  min-height: 36px;
+}
+.ws-mobile-toc__sum::-webkit-details-marker { display: none; }
+.ws-mobile-toc[open] .ws-mobile-toc__sum svg { transform: rotate(180deg); }
+.ws-mobile-toc .ws-toc__list {
+  margin-top: 10px; padding-top: 10px;
+  border-top: 1px solid rgba(148, 163, 184, 0.14);
+}
+.website-domain { overflow-wrap: anywhere; }
+@media (max-width: 1023px) {
+  .ws-hero { padding-top: calc(var(--nav, 70px) + 20px); }
+  .ws-sidebar { position: static; }
+}
+@media (max-width: 980px) {
+  .ws-mobile-toc { display: block; }
+  .ws-sidebar .ws-toc { display: none; }
+}
+@media (max-width: 767px) {
+  .ws-hero-photo__frame { aspect-ratio: 16 / 10; }
+  .ws-hero-photo__cap { padding: 8px 11px; font-size: 11.5px; line-height: 1.4; }
+  .ws-hero-photo__cap-text {
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .ws-hero-photo__credit { font-size: 10.5px; overflow-wrap: anywhere; }
+}
+@media (max-width: 639px) {
+  header.nav .nav__bar { min-height: 56px; gap: 12px; }
+  .ws-hero { padding-top: 76px; }
+  .ws-hero__title { font-size: clamp(28px, 8vw, 38px); }
+  .ws-hero__lead { font-size: 15.5px; }
+  .ws-hero__actions .btn--primary,
+  .ws-hero__actions .btn--secondary { min-height: 44px; flex: 1 1 auto; justify-content: center; }
+  .ws-copy-coords {
+    min-height: 32px; min-width: 44px; padding: 6px 10px;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .ws-hub-pills {
+    flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .ws-hub-pills::-webkit-scrollbar { display: none; }
+  .ws-hub-pill { flex: 0 0 auto; white-space: nowrap; min-height: 38px; }
+  #exports .grid { grid-template-columns: 1fr 1fr; }
+  #exports .grid .export-btn { grid-column: auto; min-height: 56px; }
+}
+@media (max-width: 420px) {
+  .ws-telemetry { grid-template-columns: 1fr; }
+}
 .source-link:hover, .wreck-website-link:hover { color: var(--wreck-color); }
 .related-wreck:hover, .export-btn:hover { border-color: var(--wreck-color); }
 footer.footer { padding-top: 64px; padding-bottom: 48px; }
@@ -1382,7 +1457,7 @@ footer.footer .footer__col { align-self: start; margin-top: 0; padding-top: 0; }
 footer.footer .footer__col h4 { margin-top: 0; }
 </style>
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
-<script src="/assets/assets/backgrounds/backgrounds.js"></script>
+<script defer src="/assets/assets/backgrounds/backgrounds.js"></script>
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
 <link rel="modulepreload" href="/assets/assets/moments/moments.js">
 <link rel="modulepreload" href="/assets/assets/moments/lib.js">
@@ -1487,6 +1562,7 @@ ${storyChapters.length > 0 ? '<div id="ws-read-progress" aria-hidden="true"></di
     <div class="wrap">
       <div class="ws-story-layout">
         <article class="ws-story-article">
+          ${mobileTocHtml}
           <div id="chapter-overview" style="scroll-margin-top:96px;">
             <span class="ws-story-kicker">${storyChapters.length > 0 ? 'Complete Historical Account' : 'Archival Incident Record'}</span>
             <h2 id="story-h">${storyChapters.length > 0 ? `The Story of ${escHtml(name)}` : `Historical Overview: ${escHtml(name)}`}</h2>
@@ -1540,6 +1616,7 @@ ${wikiAttrHtml}
         <p style="font-size:15.5px;line-height:1.68;color:#cbd5e1;margin-bottom:22px;max-width:74ch;">
           The <strong>${escHtml(name)}</strong> ${escHtml(categoryLabel.toLowerCase())} wreck${yearTag} is documented${seaPhrase ? ` <strong>${escHtml(seaPhrase)}</strong>` : ''} at coordinates <strong style="font-family:var(--font-mono);">${latFmt}°${latDir}, ${lonFmt}°${lonDir}</strong> (${escHtml(precision.toLowerCase())} accuracy).${hasKnownDeaths ? ` Historical records document <strong>${escHtml(deathsDisplay)}</strong> lives lost in the disaster.` : ''} You can inspect the exact wreck site on the <a href="/globe/?wreck=${slug}" style="color:#7cc4ff;">Wreckship 3D globe</a>.
         </p>
+        <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
         <table class="wreck-facts-table" style="width: 100%; border-collapse: collapse; font-size: 14.5px;">
           <thead>
             <tr style="border-bottom: 1px solid rgba(255,255,255,0.14); text-align: left;">
@@ -1556,6 +1633,7 @@ ${wikiAttrHtml}
             <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);"><td style="padding: 11px 10px; color: var(--p-muted);">Recorded Casualties</td><td style="padding: 11px 10px;">${escHtml(deathsDisplay)}</td></tr>
           </tbody>
         </table>
+        </div>
       </div>
     </div>
   </section>
