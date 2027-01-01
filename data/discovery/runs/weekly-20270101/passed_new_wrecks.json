@@ -1,0 +1,501 @@
+[
+  {
+    "status": "PASS",
+    "reason": "PASS: Incident verified (VERIFIED, SINGLE_CREDIBLE, PRECISION_UPGRADED) across 2 credible Tier 1-3 source(s); geo precision=REGION_ESTIMATE.",
+    "discovery_source": "wikipedia:Category:Maritime incidents in 2026",
+    "final_confidence": 0.86,
+    "canonical_record": {
+      "name": "2026 Bayelsa boat disaster",
+      "date": "2026-11-20",
+      "lat": 4.76272,
+      "lon": 6.23244,
+      "cls": "cargo",
+      "deaths": 300,
+      "sea": "Nun River",
+      "precision": "unknown",
+      "desc": "On 20 November, 2026, a barge carrying a large group of funeral-goers capsized in the Nun River near the Oweikorogha Community of Bayelsa State, Nigeria. At least 50 people died, while around 300 are reported missing and 24 are rescued but injured. Search and rescue operations are ongoing.",
+      "src": [
+        "https://en.wikipedia.org/wiki/2026_Bayelsa_boat_disaster",
+        "https://www.wikidata.org/wiki/Q142393018"
+      ]
+    },
+    "v3_summary": {
+      "outcome": "PASS",
+      "research_status": "RESOLVED",
+      "identity_status": "VERIFIED",
+      "evidence_status": "SINGLE_CREDIBLE",
+      "verification_status": "PRECISION_UPGRADED",
+      "sources_consulted": [
+        {
+          "url": "https://en.wikipedia.org/wiki/2026_Bayelsa_boat_disaster",
+          "title": "2026 Bayelsa boat disaster",
+          "source_tier": 3,
+          "source_type": "wikipedia",
+          "ok": true,
+          "http_status": 200,
+          "retrieved_at": "2027-01-01T05:50:32.539717+00:00",
+          "is_circular_mirror": false
+        },
+        {
+          "url": "https://www.wikidata.org/wiki/Q142393018",
+          "title": "2026 Bayelsa boat disaster",
+          "source_tier": 3,
+          "source_type": "wikidata",
+          "ok": true,
+          "http_status": 200,
+          "retrieved_at": "2027-01-01T05:50:33.663579+00:00",
+          "is_circular_mirror": false
+        }
+      ]
+    }
+  },
+  {
+    "status": "PASS",
+    "reason": "PASS: Incident verified (VERIFIED, SINGLE_CREDIBLE, PRECISION_UPGRADED) across 1 credible Tier 1-3 source(s); geo precision=REGION_ESTIMATE.",
+    "discovery_source": "gov_uk:maib_report",
+    "final_confidence": 0.86,
+    "canonical_record": {
+      "name": "Nicola Faith",
+      "date": "2022-06-23",
+      "lat": 53.29682,
+      "lon": -3.72589,
+      "cls": "cargo",
+      "deaths": 3,
+      "sea": "Colwyn Bay, North Wales",
+      "precision": "unknown",
+      "desc": "Capsize and sinking of whelk potter Nicola Faith with loss of 3 lives. Location: Colwyn Bay, North Wales.",
+      "src": [
+        "https://www.gov.uk/maib-reports/capsize-and-sinking-of-whelk-potter-nicola-faith-with-loss-of-3-lives"
+      ]
+    },
+    "v3_summary": {
+      "outcome": "PASS",
+      "research_status": "RESOLVED",
+      "identity_status": "VERIFIED",
+      "evidence_status": "SINGLE_CREDIBLE",
+      "verification_status": "PRECISION_UPGRADED",
+      "sources_consulted": [
+        {
+          "url": "https://www.gov.uk/maib-reports/capsize-and-sinking-of-whelk-potter-nicola-faith-with-loss-of-3-lives",
+          "title": "Capsize and sinking of whelk potter Nicola Faith with loss of 3 lives - GOV.UK",
+          "source_tier": 1,
+          "source_type": "official_archive_or_museum",
+          "ok": true,
+          "http_status": 200,
+          "retrieved_at": "2027-01-01T05:51:59.833139+00:00",
+          "is_circular_mirror": false
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2021",
+          "title": "List of shipwrecks in 2021",
+          "source_tier": 3,
+          "source_type": "wikipedia",
+          "ok": true,
+          "http_status": 200,
+          "retrieved_at": "2027-01-01T05:52:00.154018+00:00",
+          "is_circular_mirror": false
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Maria_van_Riebeeck",
+          "title": "Maria van Riebeeck",
+          "source_tier": 3,
+          "source_type": "wikipedia",
+          "ok": true,
+          "http_status": 200,
+          "retrieved_at": "2027-01-01T05:52:00.899435+00:00",
+          "is_circular_mirror": false
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Saint_Nicholas",
+          "title": "Saint Nicholas",
+          "source_tier": 3,
+          "source_type": "wikipedia",
+          "ok": true,
+          "http_status": 200,
+          "retrieved_at": "2027-01-01T05:52:01.450341+00:00",
+          "is_circular_mirror": false
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Ship_to_Shore_(TV_series)",
+          "title": "Ship to Shore (TV series)",
+          "source_tier": 3,
+          "source_type": "wikipedia",
+          "ok": true,
+          "http_status": 200,
+          "retrieved_at": "2027-01-01T05:52:01.722947+00:00",
+          "is_circular_mirror": false
+        }
+      ]
+    }
+  },
+  {
+    "status": "PASS",
+    "reason": "PASS: Incident verified (VERIFIED, CORROBORATED, PRECISION_UPGRADED) across 2 credible Tier 1-3 source(s); geo precision=EXACT_WRECK_SITE.",
+    "discovery_source": "gov_uk:maib_report",
+    "final_confidence": 0.98,
+    "canonical_record": {
+      "name": "Solway Harvester",
+      "date": "2015-01-23",
+      "lat": 54.0975,
+      "lon": -4.16444,
+      "cls": "cargo",
+      "deaths": 7,
+      "sea": "the Isle of Man",
+      "precision": "unknown",
+      "desc": "Capsize and sinking of scallop dredger Solway Harvester with loss of 7 lives. Location: 11 miles east of the Isle of Man.",
+      "src": [
+        "https://www.gov.uk/maib-reports/capsize-and-sinking-of-scallop-dredger-solway-harvester-off-the-isle-of-man-with-loss-of-7-lives",
+        "https://en.wikipedia.org/wiki/Solway_Harvester"
+      ]
+    },
+    "v3_summary": {
+      "outcome": "PASS",
+      "research_status": "RESOLVED",
+      "identity_status": "VERIFIED",
+      "evidence_status": "CORROBORATED",
+      "verification_status": "PRECISION_UPGRADED",
+      "sources_consulted": [
+        {
+          "url": "https://www.gov.uk/maib-reports/capsize-and-sinking-of-scallop-dredger-solway-harvester-off-the-isle-of-man-with-loss-of-7-lives",
+          "title": "Capsize and sinking of scallop dredger Solway Harvester with loss of 7 lives - GOV.UK",
+          "source_tier": 1,
+          "source_type": "official_archive_or_museum",
+          "ok": true,
+          "http_status": 200,
+          "retrieved_at": "2027-01-01T05:52:14.842977+00:00",
+          "is_circular_mirror": false
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Solway_Harvester",
+          "title": "Solway Harvester",
+          "source_tier": 3,
+          "source_type": "wikipedia",
+          "ok": true,
+          "http_status": 200,
+          "retrieved_at": "2027-01-01T05:53:16.527942+00:00",
+          "is_circular_mirror": false
+        },
+        {
+          "url": "https://www.wikidata.org/wiki/Q7559053",
+          "title": "Solway Harvester",
+          "source_tier": 3,
+          "source_type": "wikidata",
+          "ok": true,
+          "http_status": 200,
+          "retrieved_at": "2027-01-01T05:53:46.912177+00:00",
+          "is_circular_mirror": false
+        }
+      ]
+    }
+  },
+  {
+    "status": "PASS",
+    "reason": "PASS: Incident verified (VERIFIED, SINGLE_CREDIBLE, PRECISION_UPGRADED) across 2 credible Tier 1-3 source(s); geo precision=EXACT_WRECK_SITE.",
+    "discovery_source": "wikipedia:Category:Maritime incidents in 2026",
+    "final_confidence": 0.9,
+    "canonical_record": {
+      "name": "MV Barima",
+      "date": "2026-07-18",
+      "lat": 7.47022,
+      "lon": -58.39072,
+      "cls": "ferry",
+      "deaths": 26,
+      "sea": "international waters",
+      "precision": "exact",
+      "desc": "MV Barima was a Guyanese passenger ferry that was built in 1939 and operated only in the country. On 18 July 2026, the state-owned vessel capsized and sank off the coast of Guyana. Out of the at least 162 passengers and 17 crew on board, 77 were killed, 76 were rescued and more than 26 were reported missing.",
+      "src": [
+        "https://en.wikipedia.org/wiki/MV_Barima",
+        "https://www.wikidata.org/wiki/Q52294767"
+      ]
+    },
+    "v3_summary": {
+      "outcome": "PASS",
+      "research_status": "RESOLVED",
+      "identity_status": "VERIFIED",
+      "evidence_status": "SINGLE_CREDIBLE",
+      "verification_status": "PRECISION_UPGRADED",
+      "sources_consulted": [
+        {
+          "url": "https://en.wikipedia.org/wiki/MV_Barima",
+          "title": "MV Barima",
+          "source_tier": 3,
+          "source_type": "wikipedia",
+          "ok": true,
+          "http_status": 200,
+          "retrieved_at": "2027-01-01T05:53:49.640199+00:00",
+          "is_circular_mirror": false
+        },
+        {
+          "url": "https://www.wikidata.org/wiki/Q52294767",
+          "title": "Barima",
+          "source_tier": 3,
+          "source_type": "wikidata",
+          "ok": true,
+          "http_status": 200,
+          "retrieved_at": "2027-01-01T05:53:50.031677+00:00",
+          "is_circular_mirror": false
+        }
+      ]
+    }
+  },
+  {
+    "status": "PASS",
+    "reason": "PASS: Incident verified (VERIFIED, CORROBORATED, PRECISION_UPGRADED) across 3 credible Tier 1-3 source(s); geo precision=REGION_ESTIMATE.",
+    "discovery_source": "gov_uk:maib_report",
+    "final_confidence": 0.94,
+    "canonical_record": {
+      "name": "Kairos",
+      "date": "2016-03-08",
+      "lat": 49.91063,
+      "lon": -6.30406,
+      "cls": "cargo",
+      "deaths": "Unknown",
+      "sea": "the Isles of Scilly/",
+      "precision": "unknown",
+      "desc": "Capsize and sinking of twin-rig prawn trawler Kairos. Location: 70 nautical miles west of the Isles of Scilly/.",
+      "src": [
+        "https://www.gov.uk/maib-reports/capsize-and-sinking-of-twin-rig-prawn-trawler-kairos",
+        "https://en.wikipedia.org/wiki/MT_Kairos",
+        "https://www.wikidata.org/wiki/Q117023648"
+      ]
+    },
+    "v3_summary": {
+      "outcome": "PASS",
+      "research_status": "RESOLVED",
+      "identity_status": "VERIFIED",
+      "evidence_status": "CORROBORATED",
+      "verification_status": "PRECISION_UPGRADED",
+      "sources_consulted": [
+        {
+          "url": "https://www.gov.uk/maib-reports/capsize-and-sinking-of-twin-rig-prawn-trawler-kairos",
+          "title": "Capsize and sinking of twin-rig prawn trawler Kairos - GOV.UK",
+          "source_tier": 1,
+          "source_type": "official_archive_or_museum",
+          "ok": true,
+          "http_status": 200,
+          "retrieved_at": "2027-01-01T05:53:51.787464+00:00",
+          "is_circular_mirror": false
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2026",
+          "title": "List of shipwrecks in 2026",
+          "source_tier": 3,
+          "source_type": "wikipedia",
+          "ok": true,
+          "http_status": 200,
+          "retrieved_at": "2027-01-01T05:50:22.946770+00:00",
+          "is_circular_mirror": false
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_2025",
+          "title": "List of shipwrecks in 2025",
+          "source_tier": 3,
+          "source_type": "wikipedia",
+          "ok": true,
+          "http_status": 200,
+          "retrieved_at": "2027-01-01T05:51:57.327238+00:00",
+          "is_circular_mirror": false
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/MT_Kairos",
+          "title": "MT Kairos",
+          "source_tier": 3,
+          "source_type": "wikipedia",
+          "ok": true,
+          "http_status": 200,
+          "retrieved_at": "2027-01-01T05:53:52.790644+00:00",
+          "is_circular_mirror": false
+        },
+        {
+          "url": "https://www.wikidata.org/wiki/Q117023648",
+          "title": "Kairos",
+          "source_tier": 3,
+          "source_type": "wikidata",
+          "ok": true,
+          "http_status": 200,
+          "retrieved_at": "2027-01-01T05:53:53.462270+00:00",
+          "is_circular_mirror": false
+        }
+      ]
+    }
+  },
+  {
+    "status": "PASS",
+    "reason": "PASS: Incident verified (VERIFIED, SINGLE_CREDIBLE, PRECISION_UPGRADED) across 1 credible Tier 1-3 source(s); geo precision=REGION_ESTIMATE.",
+    "discovery_source": "gov_uk:maib_report",
+    "final_confidence": 0.86,
+    "canonical_record": {
+      "name": "Piedras",
+      "date": "2024-06-20",
+      "lat": 51.4501,
+      "lon": -9.81976,
+      "cls": "cargo",
+      "deaths": "Unknown",
+      "sea": "Mizen Head, Ireland",
+      "precision": "unknown",
+      "desc": "Flooding, capsize and sinking of stern trawler Piedras. Location: approximately 78 nautical miles south-west of Mizen Head, Ireland.",
+      "src": [
+        "https://www.gov.uk/maib-reports/flooding-capsize-and-sinking-of-stern-trawler-piedras"
+      ]
+    },
+    "v3_summary": {
+      "outcome": "PASS",
+      "research_status": "RESOLVED",
+      "identity_status": "VERIFIED",
+      "evidence_status": "SINGLE_CREDIBLE",
+      "verification_status": "PRECISION_UPGRADED",
+      "sources_consulted": [
+        {
+          "url": "https://www.gov.uk/maib-reports/flooding-capsize-and-sinking-of-stern-trawler-piedras",
+          "title": "Flooding, capsize and sinking of stern trawler Piedras - GOV.UK",
+          "source_tier": 1,
+          "source_type": "official_archive_or_museum",
+          "ok": true,
+          "http_status": 200,
+          "retrieved_at": "2027-01-01T05:53:53.919344+00:00",
+          "is_circular_mirror": false
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/List_of_shipwrecks_in_the_17th_century",
+          "title": "List of shipwrecks in the 17th century",
+          "source_tier": 3,
+          "source_type": "wikipedia",
+          "ok": true,
+          "http_status": 200,
+          "retrieved_at": "2027-01-01T05:53:54.269963+00:00",
+          "is_circular_mirror": false
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Shipwrecks_of_Puerto_Rico",
+          "title": "Shipwrecks of Puerto Rico",
+          "source_tier": 3,
+          "source_type": "wikipedia",
+          "ok": true,
+          "http_status": 200,
+          "retrieved_at": "2027-01-01T05:53:54.719085+00:00",
+          "is_circular_mirror": false
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/San_Juan%2C_Puerto_Rico",
+          "title": "San Juan, Puerto Rico",
+          "source_tier": 3,
+          "source_type": "wikipedia",
+          "ok": true,
+          "http_status": 200,
+          "retrieved_at": "2027-01-01T05:53:55.466990+00:00",
+          "is_circular_mirror": false
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Panama_Canal",
+          "title": "Panama Canal",
+          "source_tier": 3,
+          "source_type": "wikipedia",
+          "ok": true,
+          "http_status": 200,
+          "retrieved_at": "2027-01-01T05:53:55.760674+00:00",
+          "is_circular_mirror": false
+        }
+      ]
+    }
+  },
+  {
+    "status": "PASS",
+    "reason": "PASS: Incident verified (VERIFIED, SINGLE_CREDIBLE, RECONCILED) across 2 credible Tier 1-3 source(s); geo precision=EXACT_WRECK_SITE.",
+    "discovery_source": "wikipedia:Category:Maritime incidents in 2026",
+    "final_confidence": 0.9,
+    "canonical_record": {
+      "name": "2026 Lake Kariba ferry accident",
+      "date": "2026-08-11",
+      "lat": -16.795,
+      "lon": 28.276,
+      "cls": "ferry",
+      "deaths": "Unknown",
+      "sea": "international waters",
+      "precision": "exact",
+      "desc": "On 11 August 2026, the passenger ferry Mbuya Nehanda capsized on Lake Kariba in Zimbabwe. At least 97 people died, making it the deadliest boat disaster in the country's history.",
+      "src": [
+        "https://en.wikipedia.org/wiki/2026_Lake_Kariba_ferry_accident",
+        "https://www.wikidata.org/wiki/Q141103840"
+      ]
+    },
+    "v3_summary": {
+      "outcome": "PASS",
+      "research_status": "RESOLVED",
+      "identity_status": "VERIFIED",
+      "evidence_status": "SINGLE_CREDIBLE",
+      "verification_status": "RECONCILED",
+      "sources_consulted": [
+        {
+          "url": "https://en.wikipedia.org/wiki/2026_Lake_Kariba_ferry_accident",
+          "title": "2026 Lake Kariba ferry accident",
+          "source_tier": 3,
+          "source_type": "wikipedia",
+          "ok": true,
+          "http_status": 200,
+          "retrieved_at": "2027-01-01T05:53:58.869349+00:00",
+          "is_circular_mirror": false
+        },
+        {
+          "url": "https://www.wikidata.org/wiki/Q141103840",
+          "title": "2026 Lake Kariba ferry accident",
+          "source_tier": 3,
+          "source_type": "wikidata",
+          "ok": true,
+          "http_status": 200,
+          "retrieved_at": "2027-01-01T05:54:00.307797+00:00",
+          "is_circular_mirror": false
+        }
+      ]
+    }
+  },
+  {
+    "status": "PASS",
+    "reason": "PASS: Incident verified (VERIFIED, SINGLE_CREDIBLE, PRECISION_UPGRADED) across 2 credible Tier 1-3 source(s); geo precision=REGION_ESTIMATE.",
+    "discovery_source": "wikipedia:Category:Maritime incidents in 2026",
+    "final_confidence": 0.86,
+    "canonical_record": {
+      "name": "IRIS Deylaman",
+      "date": "2026-03",
+      "lat": 41.77898,
+      "lon": 50.56076,
+      "cls": "military",
+      "deaths": "Unknown",
+      "sea": "Caspian Sea",
+      "precision": "unknown",
+      "desc": "IRIS Deylaman (78) (Persian: دیلمان) was a Moudge-class frigate that joined the Iranian Northern Fleet in the Caspian Sea in November 2023. It was the replacement for the frigate Damavand, that was sunk in 2018 after a heavy storm in Bandar Anzali.",
+      "src": [
+        "https://en.wikipedia.org/wiki/IRIS_Deylaman",
+        "https://www.wikidata.org/wiki/Q123592359"
+      ]
+    },
+    "v3_summary": {
+      "outcome": "PASS",
+      "research_status": "RESOLVED",
+      "identity_status": "VERIFIED",
+      "evidence_status": "SINGLE_CREDIBLE",
+      "verification_status": "PRECISION_UPGRADED",
+      "sources_consulted": [
+        {
+          "url": "https://en.wikipedia.org/wiki/IRIS_Deylaman",
+          "title": "IRIS Deylaman",
+          "source_tier": 3,
+          "source_type": "wikipedia",
+          "ok": true,
+          "http_status": 200,
+          "retrieved_at": "2027-01-01T05:54:03.330992+00:00",
+          "is_circular_mirror": false
+        },
+        {
+          "url": "https://www.wikidata.org/wiki/Q123592359",
+          "title": "IRIS Deylaman",
+          "source_tier": 3,
+          "source_type": "wikidata",
+          "ok": true,
+          "http_status": 200,
+          "retrieved_at": "2027-01-01T05:54:04.215277+00:00",
+          "is_circular_mirror": false
+        }
+      ]
+    }
+  }
+]

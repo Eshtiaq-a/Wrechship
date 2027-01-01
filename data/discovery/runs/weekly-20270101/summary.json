@@ -1,0 +1,22 @@
+{
+  "run_id": "weekly-20270101",
+  "generated_at": "2027-01-01T05:54:11.894240+00:00",
+  "sources": [
+    "uk_maib",
+    "gcaptain",
+    "splash247",
+    "marine_insight",
+    "google_news",
+    "wikipedia",
+    "wikidata"
+  ],
+  "catalogue_existing_count": 20930,
+  "raw_harvested": 262,
+  "prefilter_rejected": 25,
+  "duplicates_skipped": 12,
+  "v3_evaluated": 50,
+  "v3_passed_new_wrecks": 8,
+  "v3_failed": 42,
+  "cloudflare_static_files_added": 0,
+  "output_dir": "/home/runner/work/Wrechship/Wrechship/data/discovery/runs/weekly-20270101"
+}
