@@ -3,7 +3,18 @@
  * Catalogue strings never enter innerHTML.
  */
 
-import { MAX_COMPARE, MIN_COMPARE, casualtyHighlight, deathsLabel, searchIndex } from "./query.js";
+import {
+  MAX_COMPARE,
+  MIN_COMPARE,
+  casualtyChart,
+  casualtyHighlight,
+  deathsLabel,
+  pairDistances,
+  searchIndex,
+  yearChart,
+} from "./query.js";
+
+const SVG_NS = "http://www.w3.org/2000/svg";
 
 const FIELD_ROWS = [
   { key: "date", label: "Date" },
@@ -32,6 +43,155 @@ function el(tag, className, text) {
 function badge(text, kind) {
   const node = el("span", `badge cmp-badge cmp-badge--${kind}`, text);
   return node;
+}
+
+function svg(tag, attrs = {}) {
+  const node = document.createElementNS(SVG_NS, tag);
+  Object.entries(attrs).forEach(([key, value]) => {
+    if (value != null) node.setAttribute(key, String(value));
+  });
+  return node;
+}
+
+function renderCasualtyChart(chart) {
+  const section = el("section", "card cmp-chart");
+  section.id = "compare-chart-casualties";
+  section.setAttribute("aria-labelledby", "compare-chart-casualties-heading");
+  const heading = el("h2", "cmp-section-title", "Casualties Comparison");
+  heading.id = "compare-chart-casualties-heading";
+  const hint = el(
+    "p",
+    "cmp-hint",
+    "Bars use known integer counts. Ranges are drawn as a range. Text figures stay as labels. Unknown has no bar and is never plotted as zero."
+  );
+  const list = el("ul", "cmp-chart-list");
+  chart.slots.forEach((slot) => {
+    const item = el("li", "cmp-chart-row");
+    item.dataset.slug = slot.slug;
+    item.dataset.kind = slot.kind;
+    item.dataset.bar = slot.bar ? slot.bar.type : "none";
+    const head = el("div", "cmp-chart-head");
+    head.append(el("span", "cmp-chart-name", slot.name));
+    head.append(el("span", "cmp-chart-label", slot.kind === "unknown" ? "Unknown" : slot.label));
+    const track = el("div", "cmp-chart-track");
+    const drawing = svg("svg", {
+      class: "cmp-chart-svg",
+      viewBox: "0 0 100 12",
+      preserveAspectRatio: "none",
+      "aria-hidden": "true",
+    });
+    drawing.append(svg("rect", { class: "cmp-chart-track-fill", x: 0, y: 2, width: 100, height: 8 }));
+    if (slot.bar && chart.scale > 0) {
+      if (slot.bar.type === "integer") {
+        drawing.append(
+          svg("rect", {
+            class: "cmp-chart-bar cmp-chart-bar--integer",
+            x: 0,
+            y: 2,
+            width: (slot.bar.value / chart.scale) * 100,
+            height: 8,
+          })
+        );
+      } else if (slot.bar.type === "range") {
+        const x = (slot.bar.min / chart.scale) * 100;
+        const width = Math.max(((slot.bar.max - slot.bar.min) / chart.scale) * 100, 0.8);
+        drawing.append(
+          svg("rect", {
+            class: "cmp-chart-bar cmp-chart-bar--range",
+            x,
+            y: 2,
+            width,
+            height: 8,
+          })
+        );
+      }
+    }
+    track.append(drawing);
+    if (!slot.bar) {
+      track.classList.add("cmp-chart-track--empty");
+      track.append(el("span", "cmp-chart-empty", slot.kind === "unknown" ? "Unknown" : slot.label));
+    }
+    item.append(head, track);
+    list.append(item);
+  });
+  section.append(heading, hint, list);
+  return section;
+}
+
+function renderYearChart(chart) {
+  const section = el("section", "card cmp-chart");
+  section.id = "compare-chart-years";
+  section.setAttribute("aria-labelledby", "compare-chart-years-heading");
+  const heading = el("h2", "cmp-section-title", "Year Comparison");
+  heading.id = "compare-chart-years-heading";
+  const hint = el("p", "cmp-hint", "Known years sit on the timeline. Unknown years stay Unknown and have no marker.");
+  const span = chart.max - chart.min;
+  const list = el("ul", "cmp-chart-list");
+  chart.slots.forEach((slot) => {
+    const item = el("li", "cmp-chart-row");
+    item.dataset.slug = slot.slug;
+    item.dataset.kind = slot.kind;
+    item.dataset.bar = slot.bar ? "year" : "none";
+    const head = el("div", "cmp-chart-head");
+    head.append(el("span", "cmp-chart-name", slot.name));
+    head.append(el("span", "cmp-chart-label", slot.label));
+    const track = el("div", "cmp-chart-track");
+    const drawing = svg("svg", {
+      class: "cmp-chart-svg",
+      viewBox: "0 0 100 12",
+      preserveAspectRatio: "none",
+      "aria-hidden": "true",
+    });
+    drawing.append(svg("rect", { class: "cmp-chart-track-fill", x: 0, y: 2, width: 100, height: 8 }));
+    if (slot.bar) {
+      const x = span > 0 ? ((slot.bar.value - chart.min) / span) * 100 : 50;
+      drawing.append(
+        svg("rect", {
+          class: "cmp-chart-bar cmp-chart-bar--year",
+          x: Math.max(0, Math.min(98, x - 1)),
+          y: 1,
+          width: 2,
+          height: 10,
+        })
+      );
+    }
+    track.append(drawing);
+    if (!slot.bar) {
+      track.classList.add("cmp-chart-track--empty");
+      track.append(el("span", "cmp-chart-empty", "Unknown"));
+    }
+    item.append(head, track);
+    list.append(item);
+  });
+  section.append(heading, hint, list);
+  return section;
+}
+
+function renderDistances(pairs) {
+  const section = el("section", "card cmp-distance");
+  section.id = "compare-distance";
+  section.setAttribute("aria-labelledby", "compare-distance-heading");
+  const heading = el("h2", "cmp-section-title", "Great-circle distance");
+  heading.id = "compare-distance-heading";
+  const hint = el(
+    "p",
+    "cmp-hint",
+    "Haversine separation between every pair of catalogue coordinates, in kilometres and nautical miles."
+  );
+  const list = el("ul", "cmp-distance-list");
+  pairs.forEach((pair) => {
+    const item = el("li", "cmp-distance-pair");
+    item.dataset.a = pair.a;
+    item.dataset.b = pair.b;
+    item.append(el("span", "cmp-distance-names", `${pair.aName} ↔ ${pair.bName}`));
+    item.append(el("span", "cmp-distance-values", `${pair.kmLabel} km / ${pair.nmiLabel} nmi`));
+    if (pair.precisionCaveat) {
+      item.append(el("p", "cmp-distance-caveat", pair.caveatText));
+    }
+    list.append(item);
+  });
+  section.append(heading, hint, list);
+  return section;
 }
 
 export function mountCompare(root, handlers) {
@@ -222,6 +382,7 @@ export function mountCompare(root, handlers) {
       wrap.append(el("span", "cmp-value-text", display.casualties));
       if (display.casualtiesUnknown) wrap.append(badge("Unknown", "unknown"));
       if (display.casualtiesRange) wrap.append(badge("Range", "range"));
+      if (display.casualtiesText) wrap.append(badge("Text", "text"));
       if (display.casualtiesKnown === 0) wrap.append(badge("Recorded 0", "zero"));
       if (highlight.enabled && highlight.winners.includes(row.slug) && highlight.winners.length === 1) {
         wrap.append(badge("Highest known", "highlight"));
@@ -272,7 +433,7 @@ export function mountCompare(root, handlers) {
       "cmp-honesty",
       highlight.enabled
         ? "Casualty highlighting is shown only because every compared wreck has a known integer count. Recorded zeros stay zero."
-        : "No casualty winner is shown. Unknown or range figures are not ranked, and Unknown is never treated as zero."
+        : "No casualty winner is shown. Unknown, range, and text figures are not ranked, and Unknown is never treated as zero."
     );
 
     const tableWrap = el("div", "card cmp-table-wrap");
@@ -333,7 +494,14 @@ export function mountCompare(root, handlers) {
       cards.append(card);
     });
 
-    results.append(note, tableWrap, cards);
+    results.append(
+      note,
+      tableWrap,
+      cards,
+      renderDistances(pairDistances(rows)),
+      renderCasualtyChart(casualtyChart(rows)),
+      renderYearChart(yearChart(rows))
+    );
   }
 
   input.addEventListener("input", () => {

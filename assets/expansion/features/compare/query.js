@@ -5,12 +5,15 @@
  */
 
 import {
+  deathsKind,
   formatDate,
   formatNumber,
   formatRange,
   formatYear,
   parseDeathsRange,
 } from "./format.js";
+
+export { deathsKind };
 
 export const MIN_COMPARE = 2;
 export const MAX_COMPARE = 6;
@@ -127,27 +130,130 @@ export function getBySlug(index, slug) {
 
 export function knownDeaths(row) {
   if (!row) return null;
-  if (row.deaths === 0) return 0;
   if (typeof row.deaths === "number" && Number.isFinite(row.deaths)) return row.deaths;
   return null;
 }
 
-export function deathsLabel(row) {
+export function deathsBounds(row) {
   const known = knownDeaths(row);
-  if (known !== null) return formatNumber(known);
-  const range = parseDeathsRange(row && row.deathsText);
-  if (range) return formatRange(range.min, range.max);
-  if (row && row.deathsText != null && String(row.deathsText).trim() !== "") {
-    return String(row.deathsText);
+  if (known != null) return { min: known, max: known };
+  return parseDeathsRange(row && row.deathsText);
+}
+
+export function deathsLabel(row) {
+  const kind = deathsKind(row);
+  if (kind === "unknown") return "Unknown";
+  if (kind === "range") {
+    const range = parseDeathsRange(row && row.deathsText);
+    return range ? formatRange(range.min, range.max) : "Unknown";
   }
-  if (row && typeof row.deaths === "string") {
-    const text = row.deaths.trim();
-    if (text && text.toLowerCase() !== "unknown") {
-      const parsed = parseDeathsRange(text);
-      return parsed ? formatRange(parsed.min, parsed.max) : text;
+  if (kind === "text") return String(row.deathsText).trim();
+  const n = knownDeaths(row);
+  return n == null ? "Unknown" : formatNumber(n);
+}
+
+const EARTH_RADIUS_M = 6371000;
+const METERS_PER_NMI = 1852;
+
+function toRad(deg) {
+  return (deg * Math.PI) / 180;
+}
+
+export function haversineKm(lat1, lon1, lat2, lon2) {
+  const dLat = toRad(lat2 - lat1);
+  const dLon = toRad(lon2 - lon1);
+  const a =
+    Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+    Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
+  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  return (EARTH_RADIUS_M * c) / 1000;
+}
+
+function hasCoords(row) {
+  return row && typeof row.lat === "number" && Number.isFinite(row.lat) && typeof row.lon === "number" && Number.isFinite(row.lon);
+}
+
+function isExact(row) {
+  return String(row && row.precision ? row.precision : "")
+    .trim()
+    .toLowerCase() === "exact";
+}
+
+export function pairDistances(rows) {
+  const list = Array.isArray(rows) ? rows : [];
+  const pairs = [];
+  for (let i = 0; i < list.length; i += 1) {
+    for (let j = i + 1; j < list.length; j += 1) {
+      const a = list[i];
+      const b = list[j];
+      if (!hasCoords(a) || !hasCoords(b)) continue;
+      const km = haversineKm(a.lat, a.lon, b.lat, b.lon);
+      const nmi = (km * 1000) / METERS_PER_NMI;
+      const caveat = !isExact(a) || !isExact(b);
+      pairs.push({
+        a: a.slug,
+        b: b.slug,
+        aName: a.name || a.slug,
+        bName: b.name || b.slug,
+        km,
+        nmi,
+        kmLabel: formatNumber(Math.round(km)),
+        nmiLabel: formatNumber(Math.round(nmi)),
+        precisionCaveat: caveat,
+        caveatText: caveat
+          ? "At least one coordinate is not marked exact, so treat this distance as approximate."
+          : null,
+      });
     }
   }
-  return "Unknown";
+  return pairs;
+}
+
+export function casualtyChart(rows) {
+  const list = Array.isArray(rows) ? rows : [];
+  const slots = list.map((row) => {
+    const kind = deathsKind(row);
+    const label = deathsLabel(row);
+    if (kind === "integer") {
+      return { slug: row.slug, name: row.name || row.slug, kind, label, bar: { type: "integer", value: knownDeaths(row) } };
+    }
+    if (kind === "range") {
+      const bounds = deathsBounds(row);
+      return {
+        slug: row.slug,
+        name: row.name || row.slug,
+        kind,
+        label,
+        bar: bounds ? { type: "range", min: bounds.min, max: bounds.max } : null,
+      };
+    }
+    return { slug: row.slug, name: row.name || row.slug, kind, label, bar: null };
+  });
+  const scale = slots.reduce((max, slot) => {
+    if (!slot.bar) return max;
+    if (slot.bar.type === "integer") return Math.max(max, slot.bar.value);
+    return Math.max(max, slot.bar.max);
+  }, 0);
+  return { slots, scale };
+}
+
+export function yearChart(rows) {
+  const list = Array.isArray(rows) ? rows : [];
+  const slots = list.map((row) => {
+    const year = row.year == null || row.year === "" ? null : Number(row.year);
+    const known = year != null && Number.isFinite(year);
+    return {
+      slug: row.slug,
+      name: row.name || row.slug,
+      kind: known ? "integer" : "unknown",
+      label: known ? formatYear(year) : "Unknown",
+      bar: known ? { type: "integer", value: year } : null,
+    };
+  });
+  const years = slots.filter((slot) => slot.bar).map((slot) => slot.bar.value);
+  const min = years.length ? Math.min(...years) : 0;
+  const max = years.length ? Math.max(...years) : 0;
+  return { slots, min, max };
 }
 
 export function periodFromYear(year) {
@@ -212,6 +318,7 @@ function significanceValue(row) {
 }
 
 export function decorateRow(row, meta = {}) {
+  const kind = deathsKind(row);
   const deathsKnown = knownDeaths(row);
   const casualties = deathsLabel(row);
   const year = row.year == null || row.year === "" ? null : Number(row.year);
@@ -233,8 +340,9 @@ export function decorateRow(row, meta = {}) {
     lat: typeof row.lat === "number" ? row.lat : null,
     lon: typeof row.lon === "number" ? row.lon : null,
     cls: row.cls || null,
-    deaths: deathsKnown,
+    deaths: typeof row.deaths === "number" && Number.isFinite(row.deaths) ? row.deaths : null,
     deathsText: row.deathsText == null || row.deathsText === "" ? null : String(row.deathsText),
+    deathsKind: kind,
     seaId: row.seaId || row.sea || null,
     seaLabel: sea,
     precision: row.precision || null,
@@ -258,8 +366,10 @@ export function decorateRow(row, meta = {}) {
       country: country || "Unavailable",
       countryDerived: Boolean(country),
       casualties,
-      casualtiesUnknown: deathsKnown === null && casualties === "Unknown",
-      casualtiesRange: deathsKnown === null && casualties !== "Unknown",
+      casualtiesKind: kind,
+      casualtiesUnknown: kind === "unknown",
+      casualtiesRange: kind === "range",
+      casualtiesText: kind === "text",
       casualtiesKnown: deathsKnown,
       period: period || "Unknown",
       significance: significanceValue(row),
@@ -315,18 +425,25 @@ export function compareQuery(index, ids) {
     else missing.push(id);
   }
 
-  return { rows, missing };
+  return {
+    rows,
+    missing,
+    distances: pairDistances(rows),
+    charts: {
+      casualties: casualtyChart(rows),
+      years: yearChart(rows),
+    },
+  };
 }
 
 export function casualtyHighlight(rows) {
   const list = Array.isArray(rows) ? rows : [];
   if (list.length < 2) return { enabled: false, max: null, winners: [] };
-  const values = list.map((row) => {
-    if (row && row.display && Object.prototype.hasOwnProperty.call(row.display, "casualtiesKnown")) {
-      return row.display.casualtiesKnown;
-    }
-    return knownDeaths(row);
-  });
+  const kinds = list.map((row) => (row && row.deathsKind) || deathsKind(row));
+  if (kinds.some((kind) => kind !== "integer")) {
+    return { enabled: false, max: null, winners: [] };
+  }
+  const values = list.map((row) => knownDeaths(row));
   if (values.some((value) => value === null)) {
     return { enabled: false, max: null, winners: [] };
   }

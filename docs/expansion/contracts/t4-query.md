@@ -1,6 +1,6 @@
 # T4 compare query contract
 
-`compareQuery(index, ids) -> { rows, missing }`
+`compareQuery(index, ids) -> { rows, missing, distances, charts }`
 
 The data module receives a decoded index and a decoded slug list. It does not parse `location.search`.
 
@@ -24,7 +24,7 @@ Optional honesty flags, read only when present:
 - `country` plus `countryDerived: true` (or `countryLabel: "derived"`) — country shown as Derived
 - `aliases` map on the index object — redirect slugs such as `kursk` → `k-141-kursk`
 
-`deaths: null` = Unknown. `deaths: 0` = recorded zero. A range lives in `deathsText` (or a non-numeric `deaths` string) and is not converted to an integer.
+`deathsKind` uses the shared four kinds: `integer | range | text | unknown`. `deaths: null` with no recorded text = Unknown. `deaths: 0` = recorded zero. A range lives in `deathsText` and is not converted to an integer. Other recorded `deathsText` values such as `470 (est. 1600)` stay verbatim text.
 
 Tests load `tests/expansion/t4/fixtures/index.json` and `tests/expansion/t4/fixtures/meta.json`. Those files stay out of `assets/` and are never requested by the page.
 
@@ -42,6 +42,8 @@ Display numbers use the shared formatter contract:
 - `ids`: array of decoded slugs, typically 2–6. Duplicates and blanks are dropped. Order is preserved.
 - `rows`: decorated catalogue rows for resolved ids, in request order.
 - `missing`: ids that did not resolve.
+- `distances`: Haversine pairs in kilometres and nautical miles. A precision caveat is set when either record is not `exact`.
+- `charts.casualties` / `charts.years`: known values only. Integer deaths get a bar, ranges get a range bar, text figures are labels, Unknown has no bar.
 
 Resolution order for each id:
 
@@ -54,7 +56,7 @@ Each returned row includes `display` strings for the table. Cause and conflict a
 
 ## Casualty ranking
 
-`casualtyHighlight(rows)` enables a highlight only when every compared row has a known integer death count, including recorded `0`. Unknown and range values never win. The UI never labels a wreck “deadliest” from this comparison.
+`casualtyHighlight(rows)` enables a highlight only when every compared row has a known integer death count, including recorded `0`. Unknown, range, and text values never win. The UI never labels a wreck “deadliest” from this comparison. Charts never plot Unknown as zero.
 
 ## URL keys
 

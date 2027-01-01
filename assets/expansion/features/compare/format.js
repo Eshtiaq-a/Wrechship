@@ -50,3 +50,20 @@ export function parseDeathsRange(text) {
   if (!Number.isInteger(min) || !Number.isInteger(max)) return null;
   return { min: Math.min(min, max), max: Math.max(min, max) };
 }
+
+function isRecordedDeathsText(text) {
+  if (text == null) return false;
+  const raw = String(text).trim();
+  if (!raw) return false;
+  const lower = raw.toLowerCase();
+  return lower !== "unknown" && lower !== "none" && lower !== "n/a";
+}
+
+/** Shared deathsKind contract: integer | range | text | unknown. */
+export function deathsKind(row) {
+  if (!row || typeof row !== "object") return "unknown";
+  if (typeof row.deaths === "number" && Number.isFinite(row.deaths)) return "integer";
+  if (parseDeathsRange(row.deathsText)) return "range";
+  if (isRecordedDeathsText(row.deathsText)) return "text";
+  return "unknown";
+}

@@ -96,6 +96,7 @@ export async function loadSharedAdapters() {
     const format = await import("/assets/expansion/format.js");
     if (typeof format.knownDeaths === "function") adapters.knownDeaths = format.knownDeaths;
     if (typeof format.deathsLabel === "function") adapters.deathsLabel = format.deathsLabel;
+    if (typeof format.deathsKind === "function") adapters.deathsKind = format.deathsKind;
   } catch {
     // Shared format.js is not merged yet. Local format.js matches the contract.
   }

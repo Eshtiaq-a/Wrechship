@@ -1,5 +1,5 @@
 {
-  "n": 16,
+  "n": 17,
   "generated": "t4-test-fixture",
   "aliases": {
     "dongfang-zhi-xing": "dong-fang-zhi-xing",
@@ -294,6 +294,24 @@
       "regionId": "north-america",
       "oceanId": "new-york-harbor",
       "country": "united-states",
+      "notable": false,
+      "deadliest": false
+    },
+    {
+      "slug": "text-deaths-probe",
+      "name": "Text Deaths Probe",
+      "year": 1912,
+      "date": "1912-04-15",
+      "lat": 41.7,
+      "lon": -49.9,
+      "cls": "ferry",
+      "deaths": null,
+      "deathsText": "470 (est. 1600)",
+      "seaId": "north-atlantic-off-newfoundland",
+      "precision": "exact",
+      "periodId": "1870-1913",
+      "regionId": "europe",
+      "oceanId": "atlantic",
       "notable": false,
       "deadliest": false
     }

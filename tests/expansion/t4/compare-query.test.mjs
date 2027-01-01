@@ -6,10 +6,15 @@ import assert from "node:assert/strict";
 import {
   compareQuery,
   casualtyHighlight,
+  casualtyChart,
   normalizeIndex,
   searchIndex,
   knownDeaths,
   deathsLabel,
+  deathsKind,
+  haversineKm,
+  pairDistances,
+  yearChart,
   resolveRow,
   expandColumnsV1,
 } from "../../../assets/expansion/features/compare/query.js";
@@ -114,6 +119,60 @@ describe("compareQuery", () => {
     assert.equal(deathsLabel({ deaths: null }), "Unknown");
     assert.equal(deathsLabel({ deaths: null, deathsText: "4800-7000" }), "4,800–7,000");
     assert.equal(deathsLabel({ deaths: 9400 }), "9,400");
+  });
+
+  it("classifies deaths with the shared four-kind contract", () => {
+    assert.equal(deathsKind({ deaths: 1500 }), "integer");
+    assert.equal(deathsKind({ deaths: 0 }), "integer");
+    assert.equal(deathsKind({ deaths: null, deathsText: "4800-7000" }), "range");
+    assert.equal(deathsKind({ deaths: null, deathsText: "470 (est. 1600)" }), "text");
+    assert.equal(deathsKind({ deaths: null, deathsText: "500+" }), "text");
+    assert.equal(deathsKind({ deaths: null, deathsText: "unknown" }), "unknown");
+    assert.equal(deathsKind({ deaths: null }), "unknown");
+    const text = compareQuery(index, ["text-deaths-probe", "titanic"]);
+    assert.equal(text.rows[0].deathsKind, "text");
+    assert.equal(text.rows[0].display.casualties, "470 (est. 1600)");
+    assert.equal(text.rows[0].display.casualtiesText, true);
+    assert.equal(text.rows[0].display.casualtiesRange, false);
+    assert.equal(casualtyHighlight(text.rows).enabled, false);
+  });
+
+  it("computes Haversine kilometres and nautical miles for every pair", () => {
+    const two = compareQuery(index, ["titanic", "bismarck"]);
+    assert.equal(two.distances.length, 1);
+    const expectedKm = haversineKm(41.7255, -49.9469, 48.17, -16.2);
+    assert.ok(Math.abs(two.distances[0].km - expectedKm) < 1e-9);
+    assert.equal(two.distances[0].kmLabel, formatNumber(Math.round(expectedKm)));
+    assert.equal(two.distances[0].nmiLabel, formatNumber(Math.round((expectedKm * 1000) / 1852)));
+    assert.equal(two.distances[0].precisionCaveat, false);
+    const three = compareQuery(index, ["titanic", "lusitania", "estonia"]);
+    assert.equal(three.distances.length, 3);
+    const approx = pairDistances(compareQuery(index, ["titanic", "wilhelm-gustloff"]).rows);
+    assert.equal(approx[0].precisionCaveat, true);
+    assert.match(approx[0].caveatText, /not marked exact/);
+  });
+
+  it("charts known values only and never plots Unknown as zero", () => {
+    const mixed = compareQuery(index, ["titanic", "cap-arcona", "text-deaths-probe", "canadian-lass"]);
+    const chart = casualtyChart(mixed.rows);
+    assert.equal(chart.slots[0].kind, "integer");
+    assert.equal(chart.slots[0].bar.type, "integer");
+    assert.equal(chart.slots[0].bar.value, 1500);
+    assert.equal(chart.slots[1].kind, "range");
+    assert.equal(chart.slots[1].bar.type, "range");
+    assert.equal(chart.slots[1].bar.min, 4800);
+    assert.equal(chart.slots[1].bar.max, 7000);
+    assert.equal(chart.slots[2].kind, "text");
+    assert.equal(chart.slots[2].bar, null);
+    assert.equal(chart.slots[2].label, "470 (est. 1600)");
+    assert.equal(chart.slots[3].kind, "unknown");
+    assert.equal(chart.slots[3].bar, null);
+    assert.equal(chart.slots[3].label, "Unknown");
+    assert.notEqual(chart.slots[3].bar && chart.slots[3].bar.value, 0);
+    const years = yearChart(compareQuery(index, ["titanic", "canadian-lass"]).rows);
+    assert.equal(years.slots[0].bar.value, 1912);
+    assert.equal(years.slots[1].bar, null);
+    assert.equal(years.slots[1].label, "Unknown");
   });
 
   it("expands columns-v1 index rows", () => {

@@ -156,7 +156,7 @@ async function screenshot(cdp, name) {
   return path;
 }
 
-describe("compare Chrome smoke", { timeout: 60000 }, () => {
+describe("compare Chrome smoke", { timeout: 90000 }, () => {
   let server;
   let origin;
   let chromeProc;
@@ -217,9 +217,19 @@ describe("compare Chrome smoke", { timeout: 60000 }, () => {
       assert.match(state.text, /North Atlantic, off Newfoundland/);
       assert.match(state.text, /Atlantic Ocean/);
       assert.equal(state.navDecoration, "none");
+      assert.match(state.text, /Great-circle distance/);
+      assert.match(state.text, /km \//);
+      assert.match(state.text, /nmi/);
+      assert.match(state.text, /Casualties Comparison/);
+      assert.match(state.text, /Year Comparison/);
+      assert.equal(await evaluate(cdp, `document.querySelectorAll('#compare-chart-casualties .cmp-chart-bar--integer').length`), 2);
+      assert.equal(await evaluate(cdp, `document.querySelectorAll('#compare-distance .cmp-distance-caveat').length`), 0);
       await evaluate(cdp, `document.getElementById('comparisonSection')?.scrollIntoView({block:'start'})`);
       await delay(150);
       await screenshot(cdp, "t4-compare-1440-titanic-bismarck.png");
+      await evaluate(cdp, `document.getElementById('compare-distance')?.scrollIntoView({block:'start'})`);
+      await delay(150);
+      await screenshot(cdp, "t4-compare-1440-distance-charts.png");
       await navigate(cdp, `${origin}/`);
       await delay(1200);
       await screenshot(cdp, "t4-homepage-1440.png");
@@ -248,9 +258,27 @@ describe("compare Chrome smoke", { timeout: 60000 }, () => {
       assert.equal(unknown.highlight, false);
       assert.match(unknown.text, /Canadian Lass/);
       assert.match(unknown.text, /9 December 1971/);
+      const unknownChart = await evaluate(
+        cdp,
+        `({
+          unknownSlots: [...document.querySelectorAll('#compare-chart-casualties .cmp-chart-row')].map(row => ({
+            kind: row.dataset.kind,
+            bar: row.dataset.bar,
+            label: row.querySelector('.cmp-chart-label')?.textContent,
+            bars: row.querySelectorAll('.cmp-chart-bar').length,
+            empty: row.querySelector('.cmp-chart-empty')?.textContent,
+          })),
+          caveat: document.querySelectorAll('#compare-distance .cmp-distance-caveat').length,
+        })`
+      );
+      assert.ok(unknownChart.unknownSlots.every((slot) => slot.kind === "unknown" && slot.bar === "none" && slot.bars === 0 && slot.label === "Unknown" && slot.empty === "Unknown"));
+      assert.ok(unknownChart.caveat >= 1);
       await evaluate(cdp, `document.getElementById('comparisonSection')?.scrollIntoView({block:'start'})`);
       await delay(150);
       await screenshot(cdp, "t4-compare-1440-unknown.png");
+      await evaluate(cdp, `document.getElementById('compare-chart-casualties')?.scrollIntoView({block:'start'})`);
+      await delay(150);
+      await screenshot(cdp, "t4-compare-1440-unknown-charts.png");
 
       await navigate(cdp, `${origin}/compare/?a=rms-titanic&b=bismarck`);
       const legacy = await evaluate(
@@ -287,6 +315,35 @@ describe("compare Chrome smoke", { timeout: 60000 }, () => {
         `([...document.querySelectorAll('#compare-results .cmp-result-name')].map(n => n.textContent))`
       );
       assert.ok(typed.includes("Canadian Lass"));
+
+      await navigate(cdp, `${origin}/compare/?a=cap-arcona&b=text-deaths-probe`);
+      const mixed = await evaluate(
+        cdp,
+        `({
+          text: document.body.innerText,
+          rows: [...document.querySelectorAll('#compare-chart-casualties .cmp-chart-row')].map(row => ({
+            kind: row.dataset.kind,
+            bar: row.dataset.bar,
+            label: row.querySelector('.cmp-chart-label')?.textContent,
+            bars: row.querySelectorAll('.cmp-chart-bar').length,
+            rangeBars: row.querySelectorAll('.cmp-chart-bar--range').length,
+          })),
+          subtitle: document.querySelector('.compare-subtitle')?.textContent,
+          guide: document.querySelector('.guide-section')?.innerText,
+        })`
+      );
+      assert.match(mixed.text, /4,800–7,000/);
+      assert.match(mixed.text, /470 \(est\. 1600\)/);
+      assert.equal(mixed.rows[0].kind, "range");
+      assert.equal(mixed.rows[0].rangeBars, 1);
+      assert.equal(mixed.rows[1].kind, "text");
+      assert.equal(mixed.rows[1].bar, "none");
+      assert.equal(mixed.rows[1].bars, 0);
+      assert.equal(mixed.rows[1].label, "470 (est. 1600)");
+      assert.match(mixed.subtitle, /visual charts/);
+      assert.match(mixed.subtitle, /great-circle distance/);
+      assert.match(mixed.guide, /Haversine/);
+      assert.match(mixed.guide, /Unknown has no bar/);
     });
   });
 
@@ -323,6 +380,9 @@ describe("compare Chrome smoke", { timeout: 60000 }, () => {
       await evaluate(cdp, `document.querySelector('#compare-cards .cmp-card')?.scrollIntoView({block:'start'})`);
       await delay(150);
       await screenshot(cdp, "t4-compare-390-cards.png");
+      await evaluate(cdp, `document.getElementById('compare-distance')?.scrollIntoView({block:'start'})`);
+      await delay(150);
+      await screenshot(cdp, "t4-compare-390-distance-charts.png");
       await navigate(cdp, `${origin}/`);
       await delay(1200);
       await screenshot(cdp, "t4-homepage-390.png");

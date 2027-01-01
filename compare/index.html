@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Compare Shipwrecks Side by Side | Wreckship</title>
-  <meta name="description" content="Compare two to six documented shipwrecks side by side by date, recorded casualties, vessel class, location, and coordinate precision. Unknown casualties stay Unknown.">
+  <meta name="description" content="Compare two to six documented shipwrecks side by side by date, recorded casualties, vessel class, location, great-circle distance, and visual charts. Unknown casualties stay Unknown.">
   <meta name="keywords" content="compare shipwrecks, shipwreck comparison, Titanic vs Britannic, Wilhelm Gustloff vs Doña Paz, maritime disaster comparison, shipwreck casualties compared">
   <link rel="canonical" href="https://www.wreckship.me/compare/">
   <meta name="robots" content="index,follow,max-image-preview:large">
@@ -15,7 +15,7 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:url" content="https://www.wreckship.me/compare/">
   <meta property="og:title" content="Compare Shipwrecks Side by Side | Wreckship">
-  <meta property="og:description" content="Compare two to six documented shipwrecks side by side by date, recorded casualties, vessel class, location, and coordinate precision. Unknown casualties stay Unknown.">
+  <meta property="og:description" content="Compare two to six documented shipwrecks side by side by date, recorded casualties, vessel class, location, great-circle distance, and visual charts. Unknown casualties stay Unknown.">
   <meta property="og:image" content="https://www.wreckship.me/assets/social/og-default.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -24,7 +24,7 @@
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Compare Shipwrecks Side by Side | Wreckship">
-  <meta name="twitter:description" content="Compare two to six documented shipwrecks side by side by date, recorded casualties, vessel class, location, and coordinate precision. Unknown casualties stay Unknown.">
+  <meta name="twitter:description" content="Compare two to six documented shipwrecks side by side by date, recorded casualties, vessel class, location, great-circle distance, and visual charts. Unknown casualties stay Unknown.">
   <meta name="twitter:image" content="https://www.wreckship.me/assets/social/og-default.png">
 
   <link rel="icon" href="/favicon.png">
@@ -38,7 +38,7 @@
         "@id": "https://www.wreckship.me/compare/#page",
         "url": "https://www.wreckship.me/compare/",
         "name": "Compare Shipwrecks Side by Side | Wreckship",
-        "description": "Compare two to six documented shipwrecks side by side by date, recorded casualties, vessel class, location, and coordinate precision. Unknown casualties stay Unknown.",
+        "description": "Compare two to six documented shipwrecks side by side by date, recorded casualties, vessel class, location, great-circle distance, and visual charts. Unknown casualties stay Unknown.",
         "isPartOf": {
           "@id": "https://www.wreckship.me/#site"
         }
@@ -83,15 +83,15 @@
   <main id="main" class="page-container">
     <section class="compare-hero">
       <h1 class="compare-title">Compare Shipwrecks</h1>
-      <p class="compare-subtitle">Select two to six shipwrecks to compare side by side with documented catalogue facts. Unknown casualties stay Unknown.</p>
+      <p class="compare-subtitle">Select two to six shipwrecks to compare side by side with documented catalogue facts, visual charts, and great-circle distance. Unknown casualties stay Unknown.</p>
     </section>
 
     <div id="compare-app"></div>
 
     <section class="card guide-section" aria-labelledby="compare-guide-heading">
       <h2 id="compare-guide-heading">How Side-by-Side Shipwreck Comparison Works</h2>
-      <p><strong>Wreckship Compare</strong> lets historians, students, and researchers place documented maritime incidents side by side. Search the full catalogue by vessel name, sinking year, or sea/water body to generate an aligned fact table. Two-wreck links keep the shareable query <code>?a=&lt;slug&gt;&amp;b=&lt;slug&gt;</code>. Three to six wrecks use <code>?ids=slug1,slug2,...</code>.</p>
-      <p>Every comparison updates the page URL with shareable query parameters, making it straightforward to bookmark or cite specific pairings—for example, comparing two World War II naval losses, two passenger liner sinkings, or incidents in the same ocean basin. Missing casualty counts stay Unknown and are never treated as zero.</p>
+      <p><strong>Wreckship Compare</strong> lets historians, students, and researchers place documented maritime incidents side by side. Search the full catalogue by vessel name, sinking year, or sea/water body to generate an aligned fact table, casualty and year charts, and the Haversine great-circle distance in kilometres and nautical miles for every pair. Two-wreck links keep the shareable query <code>?a=&lt;slug&gt;&amp;b=&lt;slug&gt;</code>. Three to six wrecks use <code>?ids=slug1,slug2,...</code>.</p>
+      <p>Every comparison updates the page URL with shareable query parameters, making it straightforward to bookmark or cite specific pairings—for example, comparing two World War II naval losses, two passenger liner sinkings, or incidents in the same ocean basin. Missing casualty counts stay Unknown and are never treated as zero. Chart bars use known integer counts; ranges are drawn as a range; text figures stay as labels; Unknown has no bar.</p>
 
       <h3>Key Metrics Compared</h3>
       <table class="metrics-table">
@@ -116,7 +116,7 @@
           </tr>
           <tr>
             <td><strong>Location</strong></td>
-            <td>Sea or water body, decimal-degree coordinates, and coordinate precision. Region and ocean use the index label tables and are marked Derived</td>
+            <td>Sea or water body, decimal-degree coordinates, coordinate precision, and Haversine separation in kilometres and nautical miles. A precision caveat appears when either record is not marked exact. Region and ocean use the index label tables and are marked Derived</td>
           </tr>
           <tr>
             <td><strong>Dossier links</strong></td>

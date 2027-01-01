@@ -393,6 +393,88 @@ html[data-type="software"] main.page-container > section.compare-hero {
   font-family: var(--font-display);
 }
 
+.cmp-distance,
+.cmp-chart {
+  margin-top: var(--s-5);
+}
+
+.cmp-distance-list,
+.cmp-chart-list {
+  list-style: none;
+  margin: var(--s-4) 0 0;
+  padding: 0;
+  display: grid;
+  gap: var(--s-3);
+}
+
+.cmp-distance-pair {
+  display: grid;
+  gap: var(--s-2);
+  padding-bottom: var(--s-3);
+  border-bottom: 1px solid var(--line);
+}
+
+.cmp-distance-names,
+.cmp-chart-name {
+  color: var(--p-ink);
+  font-family: var(--font-display);
+}
+
+.cmp-distance-values,
+.cmp-chart-label {
+  color: var(--p-accent);
+  font-family: var(--font-mono);
+}
+
+.cmp-distance-caveat,
+.cmp-chart-empty {
+  margin: 0;
+  color: var(--p-muted);
+  font-size: var(--t-small);
+}
+
+.cmp-chart-head {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s-3);
+  margin-bottom: var(--s-2);
+}
+
+.cmp-chart-track {
+  position: relative;
+  min-height: 1.25rem;
+}
+
+.cmp-chart-svg {
+  display: block;
+  width: 100%;
+  height: 12px;
+}
+
+.cmp-chart-track-fill {
+  fill: color-mix(in oklab, var(--p-surface) 70%, var(--p-muted));
+}
+
+.cmp-chart-bar--integer,
+.cmp-chart-bar--year {
+  fill: var(--p-accent);
+}
+
+.cmp-chart-bar--range {
+  fill: color-mix(in oklab, var(--p-accent) 55%, var(--p-surface));
+}
+
+.cmp-chart-track--empty .cmp-chart-empty {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+}
+
+.cmp-badge--text {
+  color: var(--p-ink);
+}
+
 @media (max-width: 720px) {
   .cmp-table-wrap {
     display: none;

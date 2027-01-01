@@ -17,7 +17,8 @@ PR: https://github.com/Eshtiaq-a/Wrechship/pull/14
 
 ## Contracts used
 
-- `compareQuery(index, ids) -> { rows, missing }`
+- `compareQuery(index, ids) -> { rows, missing, distances, charts }`
+- Shared `deathsKind`: `integer | range | text | unknown`
 - Index `columns-v1` plus `meta.json` label tables from PR #13
 - Shared formatter contract: `formatNumber`, `formatYear`, `formatDate`, `formatRange`
 - URL keys `ids`, `a`, `b`
@@ -33,7 +34,9 @@ The upgraded page:
 - Compares 2–6 wrecks
 - Keeps `?a=&b=` and adds `?ids=`
 - Resolves wreck-page slugs (`titanic`) and legacy name slugs (`rms-titanic`)
-- Shows Unknown casualties with an Unknown badge; ranges stay ranges; recorded 0 stays 0
+- Shows Unknown casualties with an Unknown badge; ranges stay ranges; text figures stay verbatim; recorded 0 stays 0
+- Restores Haversine great-circle distance in km and nautical miles for every pair, with a precision caveat when either record is not exact
+- Restores casualty and year charts with known values only: integer bars, range bars, text labels, Unknown slots with no bar
 - Formats counts with thousands separators (`1,500`, `4,800–7,000`)
 - Shows catalogue dates unchanged (`1912-04-15`, `9 December 1971`)
 - Shows human labels from the meta tables (`North Atlantic, off Newfoundland`, `Atlantic Ocean`, `Europe (derived)`)
@@ -79,7 +82,7 @@ Original `/compare/` on `expansion/t4` vs this branch.
 | charset UTF-8 | present | present |
 | viewport | present | present |
 | `<title>` Compare Shipwrecks Side by Side \| Wreckship | present | present, unchanged |
-| meta description | two wrecks, great-circle distance | updated: two to six wrecks, Unknown stays Unknown. Great-circle is gone from the page, so the old claim was wrong. |
+| meta description | two wrecks, great-circle distance | updated: two to six wrecks, great-circle distance, visual charts, Unknown stays Unknown |
 | meta keywords | present | present, unchanged |
 | canonical `https://www.wreckship.me/compare/` | present | present, unchanged |
 | robots index,follow,max-image-preview:large | present | present, unchanged |
@@ -95,7 +98,7 @@ Original `/compare/` on `expansion/t4` vs this branch.
 ### JSON-LD
 
 Before: one `@graph` with `WebPage` (`https://www.wreckship.me/compare/#page`) and `BreadcrumbList` (Home → Compare Shipwrecks).  
-After: same `@graph`, same URLs and names. The `WebPage` description matches the updated meta description because the old great-circle sentence is no longer true.
+After: same `@graph`, same URLs and names. The `WebPage` description matches the updated meta description.
 
 No FAQPage block existed before or after.
 
@@ -104,11 +107,11 @@ No FAQPage block existed before or after.
 | Section | Before | After |
 |---|---|---|
 | H1 Compare Shipwrecks | present | present |
-| Hero subtitle | two wrecks, visual charts | two to six wrecks, documented catalogue facts, Unknown stays Unknown. Charts were removed, so the old subtitle was wrong. |
+| Hero subtitle | two wrecks, visual charts | two to six wrecks, visual charts, great-circle distance, Unknown stays Unknown |
 | Guide H2 How Side-by-Side Shipwreck Comparison Works | present | present |
-| Guide intro | two wrecks, bar charts, Haversine km | full-catalogue search, `?a=&b=` and `?ids=`, Unknown never treated as zero. Charts and Haversine were removed. |
+| Guide intro | two wrecks, bar charts, Haversine km | full-catalogue search, charts, Haversine km and nmi, `?a=&b=` and `?ids=`, Unknown never treated as zero |
 | Shareable URL paragraph | `?a=&b=` | kept, plus `?ids=` |
-| H3 Key Metrics Compared + metrics table | date, casualties, class, location/distance, primary sources | date, casualties, class, location, dossier links. Distance and source lists are not on the upgraded page, so those rows would have been false. |
+| H3 Key Metrics Compared + metrics table | date, casualties, class, location/distance, primary sources | date, casualties, class, location/distance, dossier links. Source lists are not on the upgraded page. |
 | H3 Continue Exploring | wrecks, explore, globe, API links | present, same links |
 | Empty-state H2 | Select two shipwrecks | Select at least two shipwrecks (runtime UI) |
 
@@ -134,7 +137,7 @@ Homepage next to compare:
 
 ```
 node --test tests/expansion/                 # Node 20 discovers the *.test.mjs files
-node --test tests/expansion/**/*.test.mjs    # 19 passed (12 query + 5 URL + 2 Chrome)
+node --test tests/expansion/**/*.test.mjs    # 22 passed (15 query + 5 URL + 2 Chrome)
 ```
 
 On this VM (Node 24) the directory form does not recurse; the glob runs the same files.
