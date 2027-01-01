@@ -430,7 +430,7 @@ export async function onRequestGet({ params, env, request, waitUntil }) {
 
   // Safe Cloudflare edge cache lookup for canonical production GETs (never cache previews/queries)
   // Versioned cache key so every SSR schema/template deploy invalidates stale edge PoP entries immediately.
-  const RENDER_CACHE_VERSION = 'v20270101-ctr2';
+  const RENDER_CACHE_VERSION = 'v20270101-ctr3';
   const reqUrl = new URL(request.url);
   const canUseEdgeCache =
     typeof caches !== 'undefined' &&
@@ -679,8 +679,8 @@ async function renderWreckPage(wreck, slug, requestUrl, env) {
     const rawCatalog = (desc && !/^no detailed description/i.test(desc)) ? desc.trim() : '';
     const candidate = rawLead.length >= 45 ? rawLead : (rawCatalog.length >= 45 ? rawCatalog : '');
     if (!candidate) return '';
-    const m = candidate.match(/^(.{40,145}?[.!?])(?:\s|$)/);
-    return m ? m[1].trim() : candidate.slice(0, 120).replace(/\s+\S*$/, '') + '.';
+    const m = candidate.match(/^(.{40,240}?[.!?])(?:\s|$)/);
+    return m ? m[1].trim() : candidate.slice(0, 180).replace(/\s+\S*$/, '') + '…';
   })();
   const tailHook = ` Coordinates: ${coordsDisplay}${hasKnownDeaths ? ` · ${deathsDisplay} lives lost` : ''}. 3D map & sources.`;
   const rawDesc = firstStorySentence
