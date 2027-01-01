@@ -12,7 +12,7 @@ Every row has `name, date, lat, lon, cls, deaths, sea, precision, desc, src`. No
 | lat/lon | 20,938 valid | 0 at 0,0 |
 | precision | 3,987 exact; 16,945 approx; 6 approximate | — |
 | cls | all labelled | 20,699 `cargo` (98.86%); military 92; ferry 86; cargo_merchant 26; submarine 16; enviro 12; other 7 |
-| deaths | 248 integers (20 zeros) + 13 ranges | 20,677 Unknown. Integer sum 209,222 |
+| deaths | 248 integers (20 zeros) + 8 ranges + 5 text figures | 20,677 Unknown. Integer sum 209,222. Ranges and text figures are recorded, never Unknown, and never used as numbers |
 | sea | 932 specific | 20,006 `international waters`. 278 unique strings |
 | desc | 20,938 non-empty | unstructured |
 | src | 19,086 with ≥1 URL | 1,852 empty |
