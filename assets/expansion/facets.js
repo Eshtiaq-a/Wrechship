@@ -93,20 +93,23 @@ function matchesQuery(row, q) {
  * @param {object} state
  * @returns {boolean}
  */
-function matchesYear(year, state) {
+function matchesYear(row, state) {
+  const year = row && typeof row === 'object' ? row.year : row;
+  const yearFrom = row && typeof row === 'object' && typeof row.yearFrom === 'number' ? row.yearFrom : year;
+  const yearTo = row && typeof row === 'object' && typeof row.yearTo === 'number' ? row.yearTo : year;
   const exact = state.year;
   if (exact === UNKNOWN_TOKEN) {
-    if (year != null) return false;
+    if (year != null || yearFrom != null) return false;
   } else if (typeof exact === 'number') {
-    if (year !== exact) return false;
+    if (yearFrom == null || yearTo == null || exact < yearFrom || exact > yearTo) return false;
   }
 
   const from = typeof state.yearFrom === 'number' ? state.yearFrom : null;
   const to = typeof state.yearTo === 'number' ? state.yearTo : null;
   if (from != null || to != null) {
-    if (year == null) return false;
-    if (from != null && year < from) return false;
-    if (to != null && year > to) return false;
+    if (yearFrom == null || yearTo == null) return false;
+    if (from != null && yearTo < from) return false;
+    if (to != null && yearFrom > to) return false;
   }
   return true;
 }
@@ -180,7 +183,7 @@ export function rowMatches(row, state, skipFacet) {
   if (skipFacet !== 'q' && !matchesQuery(row, typeof filters.q === 'string' ? filters.q : '')) {
     return false;
   }
-  if (skipFacet !== 'year' && !matchesYear(row.year, filters)) return false;
+  if (skipFacet !== 'year' && !matchesYear(row, filters)) return false;
   if (skipFacet !== 'deaths' && !matchesDeaths(row, filters)) return false;
 
   for (const facet of ['period', 'cls', 'sea', 'region', 'ocean']) {

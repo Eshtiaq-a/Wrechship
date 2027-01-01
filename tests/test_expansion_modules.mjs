@@ -55,6 +55,9 @@ const DICT_FIELDS = ['cls', 'precision', 'seaId', 'periodId', 'regionId', 'ocean
 const COL_FIELDS = [
   'name',
   'year',
+  'yearFrom',
+  'yearTo',
+  'yearApprox',
   'date',
   'lat',
   'lon',
@@ -76,7 +79,9 @@ function packColumnsV1(rows) {
   rows.forEach((row, i) => {
     if (row.slug !== slugifyName(row.name)) slugExceptions[String(i)] = row.slug;
     for (const field of COL_FIELDS) {
-      const value = row[field];
+      let value = row[field];
+      if (field === 'yearFrom' || field === 'yearTo') value = value === undefined ? row.year ?? null : value;
+      if (field === 'yearApprox') value = value === undefined ? false : value;
       if (DICT_FIELDS.includes(field)) {
         if (value == null) {
           columns[field].push(null);
@@ -156,6 +161,7 @@ eq(formatNumber(1500), '1,500', 'formatNumber groups thousands');
 eq(formatNumber(0), '0', 'formatNumber keeps recorded zero');
 eq(formatNumber(null), UNKNOWN_LABEL, 'formatNumber unknown is Unknown');
 eq(formatYear(1912), '1912', 'formatYear does not group');
+eq(formatYear(-1200), '1200 BCE', 'formatYear labels BCE');
 eq(formatYear(null), UNKNOWN_LABEL, 'formatYear unknown');
 eq(formatDate(null), UNKNOWN_LABEL, 'formatDate null');
 eq(formatDate('Unknown'), UNKNOWN_LABEL, 'formatDate Unknown string');
@@ -309,8 +315,9 @@ eq(unknownState.year, 'unknown', 'year unknown token');
 eq(unknownState.deaths, ['unknown'], 'deaths unknown token');
 eq(unknownState.period, ['unknown'], 'period unknown token');
 
-const clamped = readState('yearFrom=999&yearTo=3000&deathsMin=-4&page=0&deathsMax=999999');
-eq(clamped.yearFrom, 1200, 'yearFrom clamped to min');
+const clamped = readState('yearFrom=-4000&yearTo=3000&deathsMin=-4&page=0&deathsMax=999999');
+eq(clamped.yearFrom, -1200, 'yearFrom clamped to min');
+eq(readState('yearFrom=830').yearFrom, 830, 'yearFrom keeps years below 1200');
 eq(clamped.yearTo, 2149, 'yearTo clamped to max');
 eq(clamped.deathsMin, 0, 'deathsMin clamped to 0');
 eq(clamped.page, 1, 'page clamped to 1');

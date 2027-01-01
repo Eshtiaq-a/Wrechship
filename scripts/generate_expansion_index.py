@@ -26,7 +26,7 @@ IO_JS = ROOT / "scripts" / "incidents_io.mjs"
 SHARDS_INDEX = ROOT / "dist" / "data" / "shards" / "index.json"
 DEFAULT_OUT = ROOT / "dist" / "data" / "expansion"
 
-GENERATOR_VERSION = "expansion-index-1"
+GENERATOR_VERSION = "expansion-index-2"
 INDEX_FORMAT = "columns-v1"
 DICT_FIELDS = (
     "cls",
@@ -43,6 +43,9 @@ ROW_FIELDS = (
     "slug",
     "name",
     "year",
+    "yearFrom",
+    "yearTo",
+    "yearApprox",
     "date",
     "lat",
     "lon",
@@ -115,8 +118,15 @@ OCEANS = (
     ("southern", "Southern Ocean"),
 )
 
-YEAR_TOKEN = re.compile(r"(1[0-9]{3}|20[0-9]{2}|21[0-9]{2})")
 UNKNOWN_DATES = {"", "unknown", "-", "n/a"}
+# Point years stay inside the catalogue window. 830 CE is below the old 1200 floor.
+YEAR_MIN = 1
+YEAR_MAX = 2149
+ISO_DATE = re.compile(r"^(\d{3,4})-\d{2}(?:-\d{2})?$")
+YEAR_RANGE = re.compile(r"(?<!\d)(\d{3,4})\s*[–—-]\s*(\d{3,4})(?!\d)")
+YEAR_TOKEN = re.compile(r"(?<!\d)(\d{3,4})(?!\d)")
+BCE_MARK = re.compile(r"\b(?:BCE|BC)\b", re.I)
+APPROX_MARK = re.compile(r"(?:\bapproximately\b|\bcirca\b|\bc\.)", re.I)
 UNKNOWN_DEATHS = {"", "unknown", "n/a"}
 WEAK_SEAS = {
     "international waters",
@@ -192,23 +202,82 @@ def load_shard_slugs(path: Path, expected_n: int) -> list[str]:
     return [str(slug) for slug in slugs]
 
 
-def parse_year(date_value) -> int | None:
-    """Return a 4-digit year in 1200–2149, or None.
+def _signed_year(token: str, bce: bool) -> int | None:
+    year = int(token)
+    if year < YEAR_MIN or year > YEAR_MAX:
+        return None
+    return -year if bce else year
 
-    Matches DATA-AUDIT: ISO dates, year-only, year-month, partial -00 dates,
-    text dates, decade strings such as 1940s, and 1200 BCE (stored as 1200).
-    Century-only strings without a 4-digit year stay unknown.
+
+def _decade_key(year: int) -> tuple[int, int]:
+    """Decade bucket. CE 1500–1509 share a key; 1500 and 1525 do not.
+
+    BCE years are negative, so the key uses the absolute year. -1200 and -1209
+    share a decade; -1200 and -1210 do not.
+    """
+    sign = -1 if year < 0 else 1
+    return sign, abs(year) // 10
+
+
+def parse_date(date_value) -> dict:
+    """Parse a catalogue date into year fields. The verbatim string stays in date.
+
+    BCE/BC years are negative: '1200 BCE' is -1200. CE/AD markers do not change
+    the sign. 'Approximately', 'circa', and 'c.' set yearApprox.
+    A year range sets yearFrom and yearTo. year stays set only when both ends
+    fall in one decade; otherwise year is null. ISO dates such as 1418-01-01
+    are single years, not ranges. Century-only strings stay unknown.
+    Point dates set yearFrom and yearTo to that same year.
     """
     raw = str(date_value or "").strip()
+    empty = {
+        "year": None,
+        "yearFrom": None,
+        "yearTo": None,
+        "yearApprox": False,
+    }
     if raw.lower() in UNKNOWN_DATES:
-        return None
+        return empty
+    approx = bool(APPROX_MARK.search(raw))
+    bce = bool(BCE_MARK.search(raw))
+
+    iso = ISO_DATE.fullmatch(raw)
+    if iso:
+        year = _signed_year(iso.group(1), bce)
+        if year is None:
+            return empty
+        return {"year": year, "yearFrom": year, "yearTo": year, "yearApprox": approx}
+
+    range_match = YEAR_RANGE.search(raw)
+    if range_match:
+        start = _signed_year(range_match.group(1), bce)
+        end = _signed_year(range_match.group(2), bce)
+        if start is None or end is None:
+            return empty
+        year_from, year_to = (start, end) if start <= end else (end, start)
+        year = year_from if _decade_key(year_from) == _decade_key(year_to) else None
+        return {
+            "year": year,
+            "yearFrom": year_from,
+            "yearTo": year_to,
+            "yearApprox": approx,
+        }
+
     match = YEAR_TOKEN.search(raw)
     if not match:
-        return None
-    year = int(match.group(1))
-    if 1200 <= year <= 2149:
-        return year
-    return None
+        return {**empty, "yearApprox": approx}
+    year = _signed_year(match.group(1), bce)
+    if year is None:
+        return {**empty, "yearApprox": approx}
+    return {"year": year, "yearFrom": year, "yearTo": year, "yearApprox": approx}
+
+
+def parse_year(date_value) -> int | None:
+    """Return the single year for a catalogue date, or None.
+
+    See parse_date. Cross-decade ranges return None even though the bounds are known.
+    """
+    return parse_date(date_value)["year"]
 
 
 def catalogue_date(date_value) -> str | None:
@@ -314,7 +383,8 @@ def build_rows(records: list[dict], slugs: list[str]) -> list[dict]:
         raise RuntimeError("catalogue and shard slug counts differ")
     rows = []
     for rec, slug in zip(records, slugs):
-        year = parse_year(rec.get("date"))
+        parsed = parse_date(rec.get("date"))
+        year = parsed["year"]
         deaths, deaths_kind, deaths_text = parse_deaths(rec.get("deaths"))
         sea = rec.get("sea")
         rows.append(
@@ -322,6 +392,9 @@ def build_rows(records: list[dict], slugs: list[str]) -> list[dict]:
                 "slug": slug,
                 "name": str(rec.get("name") or ""),
                 "year": year,
+                "yearFrom": parsed["yearFrom"],
+                "yearTo": parsed["yearTo"],
+                "yearApprox": parsed["yearApprox"],
                 "date": catalogue_date(rec.get("date")),
                 "lat": rec.get("lat"),
                 "lon": rec.get("lon"),
@@ -368,8 +441,11 @@ def build_meta(records: list[dict], rows: list[dict], catalogue_sha: str) -> dic
         "fields": {
             "slug": "Shard-index slug for this catalogue row.",
             "name": "Catalogue name.",
-            "year": "Four-digit year parsed from date, or null if unknown.",
-            "date": "Catalogue date string, or null if unknown.",
+            "year": "Single year parsed from date, or null if unknown or a cross-decade range. BCE years are negative.",
+            "yearFrom": "Earlier bound of the parsed date. Equals year for a point date. null if unknown.",
+            "yearTo": "Later bound of the parsed date. Equals year for a point date. null if unknown.",
+            "yearApprox": "True when the catalogue date says Approximately, circa, or c.",
+            "date": "Catalogue date string, verbatim, or null if unknown.",
             "lat": "Catalogue latitude.",
             "lon": "Catalogue longitude.",
             "cls": "Catalogue class label.",
@@ -384,9 +460,16 @@ def build_meta(records: list[dict], rows: list[dict], catalogue_sha: str) -> dic
         },
         "derivation": {
             "year": (
-                "First 4-digit token in 1200–2149. Decade strings such as 1940s "
-                "yield 1940, matching the audit parseable-year count. 1200 BCE "
-                "yields 1200. Century-only dates stay unknown."
+                "BCE/BC years are negative, so 1200 BCE is -1200. CE years keep "
+                "their sign, including years below 1200 such as 830 CE. "
+                "Approximately, circa, and c. set yearApprox and do not change the year. "
+                "A range of two 3- or 4-digit years sets yearFrom and yearTo. "
+                "columns-v1 stores those bounds in yearRanges only when they are not the single year, "
+                "so the raw index stays inside the size budget. "
+                "year is the earlier end only when both ends fall in one decade "
+                "(same sign and the same absolute year // 10); otherwise year is null. "
+                "ISO dates such as 1418-01-01 are point years, not ranges. "
+                "The catalogue date string is kept verbatim. Century-only dates stay unknown."
             ),
             "periodId": (
                 "DATA-AUDIT buckets: pre-1800, 1800–1869, 1870–1913, 1914–1918, "
@@ -463,14 +546,23 @@ def pack_index(rows: list[dict]) -> dict:
     """
     dicts: dict[str, list] = {field: [] for field in DICT_FIELDS}
     offsets: dict[str, dict] = {field: {} for field in DICT_FIELDS}
-    columns: dict[str, list] = {field: [] for field in ROW_FIELDS if field != "slug"}
+    # yearFrom/yearTo are expanded onto every row, but stored only for ranges.
+    columns: dict[str, list] = {
+        field: [] for field in ROW_FIELDS if field not in {"slug", "yearFrom", "yearTo"}
+    }
     exceptions: dict[str, str] = {}
+    year_ranges: dict[str, list[int]] = {}
 
     for i, row in enumerate(rows):
         name = row["name"]
         slug = row["slug"]
         if slug != slugify(name):
             exceptions[str(i)] = slug
+        year_from = row["yearFrom"]
+        year_to = row["yearTo"]
+        year = row["year"]
+        if year_from is not None and (year is None or year_from != year or year_to != year):
+            year_ranges[str(i)] = [year_from, year_to]
         for field in columns:
             value = row[field]
             if field in DICT_FIELDS:
@@ -496,6 +588,7 @@ def pack_index(rows: list[dict]) -> dict:
         "dicts": dicts,
         "columns": columns,
         "slugExceptions": exceptions,
+        "yearRanges": year_ranges,
     }
 
 
@@ -509,19 +602,27 @@ def expand_index(doc: dict) -> list[dict]:
     columns = doc["columns"]
     dicts = doc["dicts"]
     exceptions = doc.get("slugExceptions") or {}
+    year_ranges = doc.get("yearRanges") or {}
     rows = []
     for i in range(n):
         name = columns["name"][i]
         slug = exceptions.get(str(i)) or slugify(name)
-        row = {"slug": slug, "name": name}
+        values = {"slug": slug, "name": name}
         for field in ROW_FIELDS:
-            if field in {"slug", "name"}:
+            if field in {"slug", "name", "yearFrom", "yearTo"}:
                 continue
             value = columns[field][i]
             if field in DICT_FIELDS and value is not None:
                 value = dicts[field][value]
-            row[field] = value
-        rows.append(row)
+            values[field] = value
+        bounds = year_ranges.get(str(i))
+        if isinstance(bounds, list) and len(bounds) == 2:
+            values["yearFrom"] = bounds[0]
+            values["yearTo"] = bounds[1]
+        else:
+            values["yearFrom"] = values["year"]
+            values["yearTo"] = values["year"]
+        rows.append({field: values[field] for field in ROW_FIELDS})
     return rows
 
 
@@ -534,10 +635,12 @@ def generate(out_dir: Path, shards_index: Path) -> dict:
     meta["indexFormat"] = INDEX_FORMAT
     meta["indexExpansion"] = (
         "dist/data/expansion/index.json is columns-v1. Expand to contract rows "
-        "with fields slug, name, year, date, lat, lon, cls, deaths, deathsKind, deathsText, "
+        "with fields slug, name, year, yearFrom, yearTo, yearApprox, date, lat, lon, cls, deaths, deathsKind, deathsText, "
         "seaId, precision, periodId, regionId, oceanId. Dictionary columns hold "
         "integer offsets into dicts, including deathsKind. "
-        "slugExceptions overrides slugify(name)."
+        "slugExceptions overrides slugify(name). "
+        "yearRanges[i] is [yearFrom, yearTo] when the bounds are not the single year; "
+        "otherwise yearFrom and yearTo equal year."
     )
     index_doc = pack_index(rows)
     restored = expand_index(index_doc)

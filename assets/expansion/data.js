@@ -22,6 +22,9 @@ export const CACHE_PREFIX = 'wreckship:expansion:index:';
  * @property {string} slug
  * @property {string} name
  * @property {number|null} year
+ * @property {number|null} yearFrom
+ * @property {number|null} yearTo
+ * @property {boolean} [yearApprox]
  * @property {string|null} date
  * @property {number} lat
  * @property {number} lon
@@ -75,6 +78,9 @@ const ROW_FIELDS = Object.freeze([
   'slug',
   'name',
   'year',
+  'yearFrom',
+  'yearTo',
+  'yearApprox',
   'date',
   'lat',
   'lon',
@@ -229,6 +235,10 @@ function expandColumnsV1(doc) {
     doc.slugExceptions && typeof doc.slugExceptions === 'object'
       ? /** @type {Record<string, string>} */ (doc.slugExceptions)
       : {};
+  const yearRanges =
+    doc.yearRanges && typeof doc.yearRanges === 'object'
+      ? /** @type {Record<string, unknown>} */ (doc.yearRanges)
+      : {};
 
   /** @type {Row[]} */
   const rows = [];
@@ -243,6 +253,21 @@ function expandColumnsV1(doc) {
     const row = { slug, name };
     for (const field of ROW_FIELDS) {
       if (field === 'slug' || field === 'name') continue;
+      if (field === 'yearFrom' || field === 'yearTo') {
+        const bounds = yearRanges[String(i)];
+        if (Array.isArray(bounds) && bounds.length === 2) {
+          row[field] = field === 'yearFrom' ? bounds[0] : bounds[1];
+        } else if (Array.isArray(col[field]) && col[field].length === n) {
+          row[field] = col[field][i];
+        } else {
+          row[field] = row.year ?? null;
+        }
+        continue;
+      }
+      if (field === 'yearApprox' && !Array.isArray(col[field])) {
+        row[field] = false;
+        continue;
+      }
       const series = col[field];
       if (!Array.isArray(series) || series.length !== n) {
         throw new IndexLoadError('columns-v1 column ' + field + ' length does not match n', 'invalid');
