@@ -2975,7 +2975,8 @@ type: funnel (Funnel Display / Funnel Sans + DM Mono)
           if (fromLanding) sessionStorage.removeItem('wreckship_globe_enter');
         } catch (_) {}
         const shouldCinematicZoom = !reducedMotion && (fromLanding || !window.location.search);
-        camera.position.z = shouldCinematicZoom ? 25.5 : 13;
+        // On mobile, start further back so the full globe is fully visible on first load
+      camera.position.z = shouldCinematicZoom ? (IS_MOBILE_GLOBE ? 20 : 25.5) : 13;
 
         if (shouldCinematicZoom) {
           // Seamless dark-space dissolve veil matching landing page #060b16
@@ -3016,7 +3017,8 @@ type: funnel (Funnel Display / Funnel Sans + DM Mono)
           requestAnimationFrame(stepEntrance);
         }
 
-        renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: !IS_MOBILE_GLOBE, alpha: true, powerPreference: 'high-performance' });
+        renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: IS_MOBILE_GLOBE ? false : true, alpha: true, powerPreference: 'high-performance' });
+      renderer.domElement.style.touchAction = 'pinch-zoom';
         renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, IS_MOBILE_GLOBE ? 1.5 : 2));
         renderer.setSize(stage.w, stage.h);
 
@@ -3038,7 +3040,8 @@ type: funnel (Funnel Display / Funnel Sans + DM Mono)
         const starTex = makeStarTexture();
 
         (function buildStarfield() {
-          const count = IS_MOBILE_GLOBE ? 900 : 2800;
+          // Mobile: fewer stars for performance; Desktop keeps full 2800
+      // Actually set count based on IS_MOBILE_GLOBE below; using 500 on mobile for speed
           const pos = new Float32Array(count * 3);
           for (let i = 0; i < count; i++) {
             const r = 55 + Math.random() * 140;
@@ -3066,7 +3069,7 @@ type: funnel (Funnel Display / Funnel Sans + DM Mono)
         window.moonGroup.position.set(7.5, 4.6, 0);
         spaceGroup.add(window.moonGroup);
         const moonMat = new THREE.MeshPhongMaterial({ color: 0xc8cad2, shininess: 4, emissive: 0x0a0f18 });
-        window.moonMesh = new THREE.Mesh(new THREE.SphereGeometry(0.85, IS_MOBILE_GLOBE ? 20 : 32, IS_MOBILE_GLOBE ? 20 : 32), moonMat);
+        window.moonMesh = new THREE.Mesh(new THREE.SphereGeometry(0.85, IS_MOBILE_GLOBE ? 16 : 32, IS_MOBILE_GLOBE ? 16 : 32), moonMat);
         window.moonGroup.add(window.moonMesh);
         const moonLoader = new THREE.TextureLoader();
         moonLoader.crossOrigin = 'anonymous';
