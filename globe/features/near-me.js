@@ -110,6 +110,7 @@ export function initNearMe() {
       nearMePanel = null;
     }
     nearMeActive = false;
+    window._nearMeActive = false;
     btn.classList.remove('active');
     if (typeof window.highlightNearMeMarkers === 'function') {
       window.highlightNearMeMarkers(null);
@@ -196,7 +197,13 @@ export function initNearMe() {
 
     showNearMePanel(results, locInfo, radiusLabel);
     nearMeActive = true;
+    window._nearMeActive = true;
     btn.innerHTML = '<span class="sw" style="background:#2548f5"></span>Near Me';
+
+    // Stop auto-rotation immediately and fly to the user's region
+    if (typeof window.pauseGlobeRotation === 'function') {
+      window.pauseGlobeRotation('Near Me active');
+    }
 
     // Highlight ALL nearby wrecks together on the 3D globe and fly to the user's region
     // WITHOUT opening the right-side detail drawer!
@@ -205,7 +212,7 @@ export function initNearMe() {
         window.highlightNearMeMarkers(new Set(results.map((w) => w.name)));
       }
       if (typeof window.flyToRegion === 'function') {
-        window.flyToRegion(locInfo.lat, locInfo.lon, 10.0);
+        window.flyToRegion(locInfo.lat, locInfo.lon, 10.0, 'Near Me active');
       }
     }
   }

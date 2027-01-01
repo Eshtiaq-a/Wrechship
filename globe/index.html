@@ -1208,6 +1208,66 @@ type: funnel (Funnel Display / Funnel Sans + DM Mono)
       left: 50%;
     }
 
+    /* Clickable bottom notice when globe auto-rotation is paused */
+    #rotationNotice {
+      position: absolute;
+      bottom: 68px;
+      left: calc(172px + 50%);
+      transform: translateX(-50%) translateY(10px);
+      z-index: 28;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 15px;
+      border-radius: 999px;
+      background: rgba(13, 20, 36, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(90, 185, 252, 0.45);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      color: #e9edf3;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease, border-color 0.16s ease, left 0.35s cubic-bezier(.19, 1, .22, 1);
+    }
+
+    #rotationNotice.show {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    #rotationNotice:hover,
+    #rotationNotice:focus-visible {
+      border-color: var(--p-accent);
+      background: rgba(20, 32, 56, 0.96);
+    }
+
+    #rotationNotice .rn-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--p-accent);
+      box-shadow: 0 0 8px var(--p-accent);
+      flex: none;
+    }
+
+    #rotationNotice .rn-cta {
+      color: var(--p-accent);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    #sidebar.collapsed ~ #rotationNotice {
+      left: 50%;
+    }
+
     /* Sidebar quick footer bar */
     .footer-links-bar {
       margin-top: 12px;
@@ -1739,17 +1799,29 @@ type: funnel (Funnel Display / Funnel Sans + DM Mono)
 
       #tourControls {
         top: auto;
-        bottom: calc(126px + env(safe-area-inset-bottom));
+        bottom: calc(168px + env(safe-area-inset-bottom));
         font-size: 12.5px;
         padding: 6px 12px;
         gap: 8px;
         max-width: 94vw;
       }
 
+      #rotationNotice {
+        left: 50%;
+        bottom: calc(122px + env(safe-area-inset-bottom));
+        font-size: 11px;
+        padding: 7px 13px;
+        max-width: calc(100% - 24px);
+        white-space: normal;
+        text-align: center;
+      }
+
       body.globe-search-focused #timelineBottom,
       body.globe-search-focused #controls,
+      body.globe-search-focused #rotationNotice,
       header.nav:has(#headerNavContainer:focus-within) ~ #app #timelineBottom,
-      header.nav:has(#headerNavContainer:focus-within) ~ #app #controls {
+      header.nav:has(#headerNavContainer:focus-within) ~ #app #controls,
+      header.nav:has(#headerNavContainer:focus-within) ~ #app #rotationNotice {
         opacity: 0;
         pointer-events: none;
       }
@@ -2004,6 +2076,10 @@ type: funnel (Funnel Display / Funnel Sans + DM Mono)
     </div>
 
     <div id="hint">Drag to rotate · scroll to zoom · click a marker to open its record · stacked pins open a list</div>
+    <button id="rotationNotice" type="button" aria-live="polite" aria-label="Globe rotation paused. Click to start rotation again.">
+      <span class="rn-dot" aria-hidden="true"></span>
+      <span id="rotationNoticeText">Globe paused · <span class="rn-cta">Click here to start rotation</span></span>
+    </button>
 
     <div id="timelineBottom">
       <div id="tlValue">All Years</div>
@@ -2393,6 +2469,7 @@ type: funnel (Funnel Display / Funnel Sans + DM Mono)
               activeFilters = new Set(Object.keys(CLASS_META));
             } else {
               activeFilters = new Set([k]);
+              pauseGlobeRotation('Filter active');
             }
             window.activeFilters = activeFilters;
             refreshUI();
@@ -2517,11 +2594,13 @@ type: funnel (Funnel Display / Funnel Sans + DM Mono)
       yearFromInput.addEventListener('input', () => {
         yearFrom = Math.min(parseInt(yearFromInput.value, 10), yearTo);
         yearFromInput.value = yearFrom;
+        pauseGlobeRotation('Year filter');
         updateYearUI(); refreshUI(false);
       });
       yearToInput.addEventListener('input', () => {
         yearTo = Math.max(parseInt(yearToInput.value, 10), yearFrom);
         yearToInput.value = yearTo;
+        pauseGlobeRotation('Year filter');
         updateYearUI(); refreshUI(false);
       });
 
@@ -2537,6 +2616,7 @@ type: funnel (Funnel Display / Funnel Sans + DM Mono)
         yearTo = y;
         yearFromInput.value = y;
         yearToInput.value = y;
+        pauseGlobeRotation('Timeline ' + y);
         updateYearUI();
         refreshUI(false);
       });
@@ -2616,10 +2696,47 @@ type: funnel (Funnel Display / Funnel Sans + DM Mono)
         });
       }
 
-      function stopAutoRotate() {
+      const rotationNoticeEl = document.getElementById('rotationNotice');
+      const rotationNoticeTextEl = document.getElementById('rotationNoticeText');
+
+      function updateRotationNotice(reason) {
+        if (!rotationNoticeEl) return;
+        const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!autoRotate && !reducedMotion) {
+          if (rotationNoticeTextEl) {
+            const prefix = reason ? escapeHtml(reason) + ' · ' : 'Globe paused · ';
+            rotationNoticeTextEl.innerHTML = prefix + '<span class="rn-cta">Click here to start rotation</span>';
+          }
+          rotationNoticeEl.classList.add('show');
+        } else {
+          rotationNoticeEl.classList.remove('show');
+        }
+      }
+
+      function pauseGlobeRotation(reason) {
         autoRotate = false;
+        userManuallyStoppedRotation = true;
         const btn = document.getElementById('autoRotateBtn');
         if (btn) btn.classList.remove('on');
+        updateRotationNotice(reason);
+      }
+
+      function resumeGlobeRotation() {
+        autoRotate = true;
+        userManuallyStoppedRotation = false;
+        const btn = document.getElementById('autoRotateBtn');
+        if (btn) btn.classList.add('on');
+        updateRotationNotice();
+      }
+
+      function stopAutoRotate(reason) {
+        pauseGlobeRotation(reason);
+      }
+
+      if (rotationNoticeEl) {
+        rotationNoticeEl.addEventListener('click', () => {
+          resumeGlobeRotation();
+        });
       }
 
       searchInput.addEventListener('input', (e) => {
@@ -2820,13 +2937,11 @@ type: funnel (Funnel Display / Funnel Sans + DM Mono)
             animateRotation(globeGroup.rotation.x, globeGroup.rotation.y, preFlyZoom);
           }
         }
-        const shouldRestoreAutoRotate = (resetToDefault || preFlyAutoRotate) && !userManuallyStoppedRotation;
+        const shouldRestoreAutoRotate = resetToDefault && !userManuallyStoppedRotation && !window._nearMeActive;
         if (shouldRestoreAutoRotate) {
           setTimeout(() => {
-            if (!selectedIncident) {
-              autoRotate = true;
-              const btn = document.getElementById('autoRotateBtn');
-              if (btn) btn.classList.add('on');
+            if (!selectedIncident && !userManuallyStoppedRotation && !window._nearMeActive) {
+              resumeGlobeRotation();
             }
           }, 950);
         }
@@ -3555,9 +3670,11 @@ type: funnel (Funnel Display / Funnel Sans + DM Mono)
         if (autoRotateBtn) {
           autoRotateBtn.classList.toggle('on', autoRotate);
           autoRotateBtn.onclick = function () {
-            autoRotate = !autoRotate;
-            userManuallyStoppedRotation = !autoRotate;
-            this.classList.toggle('on', autoRotate);
+            if (autoRotate) {
+              pauseGlobeRotation('Rotation paused');
+            } else {
+              resumeGlobeRotation();
+            }
           };
         }
 
@@ -4325,17 +4442,29 @@ type: funnel (Funnel Display / Funnel Sans + DM Mono)
         window.activeFilters = activeFilters;
         window.passesFilter = passesFilter;
         window.selectIncident = selectIncident;
-        window.flyToRegion = function (lat, lon, targetZoom = 10.2) {
+        window.pauseGlobeRotation = pauseGlobeRotation;
+        window.resumeGlobeRotation = resumeGlobeRotation;
+        window.closeMobileSidebar = closeMobileSidebar;
+        window.flyToRegion = function (lat, lon, targetZoom = 10.2, reason = 'Location focused') {
           if (!globeGroup || !camera) return;
-          stopAutoRotate();
-          if (typeof closeDetail === 'function') closeDetail();
+          pauseGlobeRotation(reason);
+          if (detailEl && detailEl.classList.contains('open')) {
+            detailEl.classList.remove('open');
+            overlayEl.classList.remove('show');
+            selectedIncident = null;
+            if (targetSprite) targetSprite.visible = false;
+          }
+          if (IS_MOBILE_GLOBE && typeof closeMobileSidebar === 'function') {
+            closeMobileSidebar();
+          }
+          const finalZoom = IS_MOBILE_GLOBE ? Math.max(targetZoom, 14.5) : targetZoom;
           let targetY = -(lon + 90) * (Math.PI / 180);
           const targetX = lat * (Math.PI / 180);
           let dy = (targetY - globeGroup.rotation.y) % (Math.PI * 2);
           if (dy > Math.PI) dy -= Math.PI * 2;
           if (dy < -Math.PI) dy += Math.PI * 2;
           targetY = globeGroup.rotation.y + dy;
-          animateRotation(targetX, targetY, targetZoom);
+          animateRotation(targetX, targetY, finalZoom);
         };
         window.highlightNearMeMarkers = function (wreckNamesSet) {
           markerObjects.forEach(points => {

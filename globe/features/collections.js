@@ -97,7 +97,7 @@ export function initCollections() {
   function buildEmbedUrl() {
     const params = getStateParams();
     params.set('embed', 'true');
-    return `${window.location.origin}/embed/?${params.toString()}`;
+    return `${window.location.origin}/globe/?${params.toString()}`;
   }
   
   async function shareCollection() {

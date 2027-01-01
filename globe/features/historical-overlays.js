@@ -113,10 +113,13 @@ export function initHistoricalOverlays() {
       }
     });
     
-    // Show/hide opacity control
+    // Show/hide opacity control & pause rotation for historical inspection
     const opacityControl = document.getElementById('overlayOpacity');
     if (year !== '2024') {
       opacityControl.style.display = 'block';
+      if (typeof window.pauseGlobeRotation === 'function') {
+        window.pauseGlobeRotation(`${HISTORICAL_COASTLINES[year].name}`);
+      }
     } else {
       opacityControl.style.display = 'none';
     }
@@ -183,7 +186,7 @@ export function initHistoricalOverlays() {
       continents.forEach(continent => {
         if (continent.length < 2) return;
         
-        const points = continent.map(([lat, lon]) => latLonToVector3(lat, lon, RADIUS * 1.002));
+        const points = continent.map(([lon, lat]) => latLonToVector3(lat, lon, RADIUS * 1.012));
         const geometry = new THREE.BufferGeometry().setFromPoints(points);
         const line = new THREE.Line(geometry, lineMaterial.clone());
         coastlineGroup.add(line);

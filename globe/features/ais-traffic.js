@@ -231,7 +231,7 @@ export function initAISTraffic() {
   
   function createShipMarker(ship) {
     const RADIUS = 5;
-    const pos = latLonToVector3(ship.lat, ship.lon, RADIUS * 1.008);
+    const pos = latLonToVector3(ship.lat, ship.lon, RADIUS * 1.018);
     
     // Create ship geometry (simple triangle/arrow)
     const geometry = new THREE.BufferGeometry();
@@ -317,7 +317,7 @@ export function initAISTraffic() {
       // Update marker
       const marker = shipMarkers.get(ship.mmsi);
       if (marker) {
-        const pos = latLonToVector3(ship.lat, ship.lon, RADIUS * 1.008);
+        const pos = latLonToVector3(ship.lat, ship.lon, RADIUS * 1.018);
         marker.mesh.position.copy(pos);
         marker.mesh.rotation.z = -ship.heading * Math.PI / 180;
         marker.glow.position.copy(pos);
