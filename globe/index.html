@@ -1980,6 +1980,7 @@ type: funnel (Funnel Display / Funnel Sans + DM Mono)
     </div>
 
     <div id="controls">
+      <button id="lightingModeBtn" type="button" title="Switch lighting: Terminator / Day / Night" aria-label="Switch globe lighting mode">◐</button>
       <button id="autoRotateBtn" type="button" title="Toggle auto-rotate">↻</button>
       <button id="zoomInBtn" type="button" title="Zoom in">+</button>
       <button id="zoomOutBtn" type="button" title="Zoom out">−</button>
@@ -3080,16 +3081,47 @@ type: funnel (Funnel Display / Funnel Sans + DM Mono)
           const ctx = c.getContext('2d');
           const g = ctx.createRadialGradient(16, 16, 0, 16, 16, 16);
           g.addColorStop(0, 'rgba(255,255,255,1)');
-          g.addColorStop(0.4, 'rgba(220,230,255,0.55)');
+          g.addColorStop(0.35, 'rgba(220,235,255,0.65)');
           g.addColorStop(1, 'rgba(255,255,255,0)');
           ctx.fillStyle = g; ctx.fillRect(0, 0, 32, 32);
           return new THREE.CanvasTexture(c);
         }
+
+        function makeHeroStarTexture() {
+          const c = document.createElement('canvas'); c.width = 64; c.height = 64;
+          const ctx = c.getContext('2d');
+          const g = ctx.createRadialGradient(32, 32, 0, 32, 32, 24);
+          g.addColorStop(0, 'rgba(255,255,255,1)');
+          g.addColorStop(0.25, 'rgba(190,224,255,0.65)');
+          g.addColorStop(1, 'rgba(180,220,255,0)');
+          ctx.fillStyle = g; ctx.fillRect(0, 0, 64, 64);
+          // Crisp subtle 4-point diffraction cross like orbital photography
+          const hGrad = ctx.createLinearGradient(0, 32, 64, 32);
+          hGrad.addColorStop(0, 'rgba(200,228,255,0)');
+          hGrad.addColorStop(0.5, 'rgba(255,255,255,0.92)');
+          hGrad.addColorStop(1, 'rgba(200,228,255,0)');
+          ctx.fillStyle = hGrad; ctx.fillRect(2, 31, 60, 2);
+          const vGrad = ctx.createLinearGradient(32, 0, 32, 64);
+          vGrad.addColorStop(0, 'rgba(200,228,255,0)');
+          vGrad.addColorStop(0.5, 'rgba(255,255,255,0.85)');
+          vGrad.addColorStop(1, 'rgba(200,228,255,0)');
+          ctx.fillStyle = vGrad; ctx.fillRect(31, 10, 2, 44);
+          return new THREE.CanvasTexture(c);
+        }
+
         const starTex = makeStarTexture();
+        const heroStarTex = makeHeroStarTexture();
 
         (function buildStarfield() {
           const count = IS_MOBILE_GLOBE ? 500 : 2800;
           const pos = new Float32Array(count * 3);
+          const col = new Float32Array(count * 3);
+          const palette = [
+            [0.80, 0.89, 1.00], // blue-white O/B star
+            [1.00, 1.00, 1.00], // pure white A/F star
+            [0.92, 0.96, 1.00], // cool white
+            [1.00, 0.91, 0.78], // warm gold K/G star
+          ];
           for (let i = 0; i < count; i++) {
             const r = 55 + Math.random() * 140;
             const th = Math.random() * Math.PI * 2;
@@ -3097,37 +3129,70 @@ type: funnel (Funnel Display / Funnel Sans + DM Mono)
             pos[i * 3] = r * Math.sin(ph) * Math.cos(th);
             pos[i * 3 + 1] = r * Math.sin(ph) * Math.sin(th);
             pos[i * 3 + 2] = r * Math.cos(ph);
+            const p = palette[i % palette.length];
+            const b = 0.55 + Math.random() * 0.45;
+            col[i * 3] = p[0] * b;
+            col[i * 3 + 1] = p[1] * b;
+            col[i * 3 + 2] = p[2] * b;
           }
           const geo = new THREE.BufferGeometry();
           geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+          geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
           const mat = new THREE.PointsMaterial({
-            map: starTex, size: 0.85, transparent: true, opacity: 0.55,
+            map: starTex, size: 0.9, vertexColors: true, transparent: true, opacity: 0.78,
             blending: THREE.AdditiveBlending, depthWrite: false
           });
           starMaterials.push(mat);
           scene.add(new THREE.Points(geo, mat));
+
+          // Sparse bright diffraction hero stars for depth
+          const heroCount = IS_MOBILE_GLOBE ? 20 : 56;
+          const hPos = new Float32Array(heroCount * 3);
+          for (let i = 0; i < heroCount; i++) {
+            const r = 68 + Math.random() * 110;
+            const th = Math.random() * Math.PI * 2;
+            const ph = Math.acos(2 * Math.random() - 1);
+            hPos[i * 3] = r * Math.sin(ph) * Math.cos(th);
+            hPos[i * 3 + 1] = r * Math.sin(ph) * Math.sin(th);
+            hPos[i * 3 + 2] = r * Math.cos(ph);
+          }
+          const hGeo = new THREE.BufferGeometry();
+          hGeo.setAttribute('position', new THREE.BufferAttribute(hPos, 3));
+          const hMat = new THREE.PointsMaterial({
+            map: heroStarTex, size: 3.1, color: 0xe6f2ff, transparent: true, opacity: 0.65,
+            blending: THREE.AdditiveBlending, depthWrite: false
+          });
+          starMaterials.push(hMat);
+          scene.add(new THREE.Points(hGeo, hMat));
         })();
 
         const spaceGroup = new THREE.Group();
         scene.add(spaceGroup);
 
-        // 3D Textured Moon (interactive — draggable in 3D)
+        // 3D Textured Moon (interactive — draggable in 3D, self-hosted texture)
         window.moonGroup = new THREE.Group();
         window.moonGroup.position.set(7.5, 4.6, 0);
         spaceGroup.add(window.moonGroup);
-        const moonMat = new THREE.MeshPhongMaterial({ color: 0xc8cad2, shininess: 4, emissive: 0x0a0f18 });
+        const moonMat = new THREE.MeshPhongMaterial({ color: 0xd4d8e2, shininess: 4, emissive: 0x0a0f18 });
         window.moonMesh = new THREE.Mesh(new THREE.SphereGeometry(0.85, IS_MOBILE_GLOBE ? 16 : 32, IS_MOBILE_GLOBE ? 16 : 32), moonMat);
         window.moonGroup.add(window.moonMesh);
-        const moonLoader = new THREE.TextureLoader();
-        moonLoader.crossOrigin = 'anonymous';
-        moonLoader.load(
-          'https://threejs.org/examples/textures/planets/moon_1024.jpg',
-          (tex) => { window.moonMesh.material.map = tex; window.moonMesh.material.needsUpdate = true; },
+        const texLoader = new THREE.TextureLoader();
+        texLoader.crossOrigin = 'anonymous';
+        const maxAniso = (renderer.capabilities && typeof renderer.capabilities.getMaxAnisotropy === 'function')
+          ? Math.min(8, renderer.capabilities.getMaxAnisotropy())
+          : 1;
+        texLoader.load(
+          '/assets/textures/globe/moon_1024.jpg',
+          (tex) => {
+            tex.anisotropy = maxAniso;
+            window.moonMesh.material.map = tex;
+            window.moonMesh.material.needsUpdate = true;
+          },
           undefined,
           () => { }
         );
         const moonGlow = new THREE.Sprite(new THREE.SpriteMaterial({
-          map: starTex, color: 0xb0c4de, transparent: true, opacity: 0.45, blending: THREE.AdditiveBlending
+          map: starTex, color: 0xb0c4de, transparent: true, opacity: 0.42, blending: THREE.AdditiveBlending
         }));
         moonGlow.scale.set(3.6, 3.6, 1);
         window.moonGroup.add(moonGlow);
@@ -3141,9 +3206,10 @@ type: funnel (Funnel Display / Funnel Sans + DM Mono)
           else if (hour > 5 && hour < 8) nightFactor = 1.0 - (hour - 5) / 3.0;
           else if (hour >= 8 && hour <= 17) nightFactor = 0.0;
           else if (hour > 17 && hour < 20) nightFactor = (hour - 17) / 3.0;
-          const starBase = 0.18 + 0.72 * nightFactor;
+          const starBase = 0.58 + 0.34 * nightFactor;
           if (starMaterials[0]) starMaterials[0].opacity = starBase;
-          if (celestialGlows.moon) celestialGlows.moon.material.opacity = 0.15 + 0.55 * nightFactor;
+          if (starMaterials[1]) starMaterials[1].opacity = 0.45 + 0.35 * nightFactor;
+          if (celestialGlows.moon) celestialGlows.moon.material.opacity = 0.22 + 0.38 * nightFactor;
         };
 
         globeGroup = new THREE.Group();
@@ -3152,49 +3218,265 @@ type: funnel (Funnel Display / Funnel Sans + DM Mono)
         window.camera = camera;
         window.updateMarkerSizes = updateMarkerSizes;
 
-        // Opaque base Earth sphere (mobile uses lighter 40x40 sphere, desktop keeps 64x64)
+        // Cinematic directional sun vector (upper-left space illumination casting a dramatic day/night terminator)
+        const sunDir = new THREE.Vector3(-0.78, 0.36, 0.52);
+        if (typeof sunDir.normalize === 'function') sunDir.normalize();
+
+        // 1x1 dark placeholder texture until 4K/2K self-hosted NASA maps arrive
+        const makeFallbackTex = (hex) => {
+          const c = document.createElement('canvas'); c.width = 2; c.height = 2;
+          const ctx = c.getContext('2d');
+          ctx.fillStyle = hex; ctx.fillRect(0, 0, 2, 2);
+          return new THREE.CanvasTexture(c);
+        };
+
+        // AAA Custom GLSL Earth Shader: 4K Day + 4K Night City Lights + Topographic Relief + Ocean Specular + Cloud Shadows + Fresnel Rayleigh Rim
+        const earthUniforms = {
+          uDayMap: { value: makeFallbackTex('#0a1e34') },
+          uNightMap: { value: makeFallbackTex('#000000') },
+          uBrcMap: { value: makeFallbackTex('#408000') },
+          uSunDir: { value: sunDir },
+          uCloudOffset: { value: 0.0 },
+          uLightingMode: { value: 0.0 }, // 0 = Auto Terminator, 1 = Full Day, 2 = Night Lights
+          uTexStep: { value: IS_MOBILE_GLOBE ? 1.0 / 2048.0 : 1.0 / 4096.0 }
+        };
+
+        const earthVert = `
+          varying vec2 vUv;
+          varying vec3 vWorldNormal;
+          varying vec3 vWorldPos;
+          void main() {
+            vUv = uv;
+            vec4 wp = modelMatrix * vec4(position, 1.0);
+            vWorldPos = wp.xyz;
+            vWorldNormal = normalize(mat3(modelMatrix) * normal);
+            gl_Position = projectionMatrix * viewMatrix * wp;
+          }
+        `;
+
+        const earthFrag = `
+          uniform sampler2D uDayMap;
+          uniform sampler2D uNightMap;
+          uniform sampler2D uBrcMap;
+          uniform vec3 uSunDir;
+          uniform float uCloudOffset;
+          uniform float uLightingMode;
+          uniform float uTexStep;
+          varying vec2 vUv;
+          varying vec3 vWorldNormal;
+          varying vec3 vWorldPos;
+
+          void main() {
+            vec3 N = normalize(vWorldNormal);
+            vec3 V = normalize(cameraPosition - vWorldPos);
+            vec3 L = normalize(uSunDir);
+
+            vec3 dayTex = texture2D(uDayMap, vUv).rgb;
+            vec3 nightTex = texture2D(uNightMap, vUv).rgb;
+            vec3 brc = texture2D(uBrcMap, vUv).rgb;
+
+            // Subtle finite-difference mountain relief from R channel (bump)
+            float hL = texture2D(uBrcMap, vUv + vec2(uTexStep, 0.0)).r;
+            float hD = texture2D(uBrcMap, vUv + vec2(0.0, uTexStep * 2.0)).r;
+            float bumpSlope = clamp((brc.r - hL) * 2.4 + (brc.r - hD) * 2.4, -0.22, 0.22);
+
+            float sunDot = dot(N, L);
+            float ndl = max(sunDot + bumpSlope * 0.45, 0.0);
+
+            // Day/Night blend factor based on lighting mode
+            float dayFactor;
+            if (uLightingMode > 1.5) {
+              dayFactor = 0.07; // Night showcase mode
+            } else if (uLightingMode > 0.5) {
+              dayFactor = 1.0;  // Full Day mode
+            } else {
+              dayFactor = smoothstep(-0.20, 0.28, sunDot);
+            }
+
+            // Rich deep-ocean / crisp-continent color grading
+            float oceanMask = clamp(1.0 - smoothstep(0.28, 0.62, brc.g), 0.0, 1.0);
+            vec3 gradedDay = dayTex * mix(vec3(1.06, 1.05, 1.02), vec3(0.86, 1.02, 1.18), oceanMask);
+
+            // Subtle cloud shadow projection onto surface below
+            vec2 cloudShadowUv = vec2(fract(vUv.x - uCloudOffset + 0.002), clamp(vUv.y - 0.001, 0.0, 1.0));
+            float cloudShadow = smoothstep(0.22, 0.85, texture2D(uBrcMap, cloudShadowUv).b);
+
+            float diffuse = (uLightingMode > 0.5 && uLightingMode < 1.5)
+              ? (0.58 + 0.48 * ndl)
+              : (0.14 + 1.08 * ndl);
+            vec3 dayLit = gradedDay * diffuse * (1.0 - cloudShadow * 0.19);
+
+            // Specular solar glint strictly masked to oceans
+            vec3 H = normalize(L + V);
+            float specPow = pow(max(dot(N, H), 0.0), 46.0);
+            float specVis = (uLightingMode > 1.5) ? 0.08 : smoothstep(-0.08, 0.24, sunDot);
+            vec3 oceanSpec = vec3(0.86, 0.94, 1.0) * specPow * oceanMask * 0.62 * specVis * (1.0 - cloudShadow * 0.75);
+
+            // Night hemisphere: deep midnight ocean + warm golden NASA Black Marble city lights
+            vec3 nightBase = gradedDay * vec3(0.035, 0.055, 0.105);
+            vec3 cityGlow = nightTex * vec3(1.32, 0.96, 0.58) * (1.0 - cloudShadow * 0.42) * 1.45;
+            vec3 nightColor = nightBase + cityGlow;
+
+            vec3 color = mix(nightColor, dayLit, dayFactor) + oceanSpec;
+
+            // Warm twilight atmospheric scatter right along the day/night terminator
+            float twilight = exp(-pow((sunDot - 0.01) / 0.13, 2.0)) * (1.0 - step(0.5, uLightingMode));
+            color += vec3(0.88, 0.36, 0.18) * twilight * 0.18;
+
+            // Physical Fresnel Rayleigh inner atmospheric rim glow
+            float fresnel = pow(1.0 - max(dot(N, V), 0.0), 3.0);
+            float rimSun = (uLightingMode > 1.5) ? 0.28 : (uLightingMode > 0.5 ? 0.85 : (0.26 + 0.96 * smoothstep(-0.32, 0.52, sunDot)));
+            vec3 rimColor = mix(vec3(0.14, 0.42, 0.88), vec3(0.38, 0.78, 1.0), smoothstep(0.0, 0.6, sunDot));
+            color += rimColor * fresnel * rimSun * 0.92;
+
+            gl_FragColor = vec4(color, 1.0);
+          }
+        `;
+
         const geo = new THREE.SphereGeometry(RADIUS, IS_MOBILE_GLOBE ? 40 : 64, IS_MOBILE_GLOBE ? 40 : 64);
-        const fallbackMat = new THREE.MeshPhongMaterial({ color: 0x0a1e2e, emissive: 0x050e18, shininess: 8, transparent: false });
-        const globeMesh = new THREE.Mesh(geo, fallbackMat);
+        const earthMat = new THREE.ShaderMaterial({
+          uniforms: earthUniforms,
+          vertexShader: earthVert,
+          fragmentShader: earthFrag
+        });
+        const globeMesh = new THREE.Mesh(geo, earthMat);
         globeGroup.add(globeMesh);
 
-        // Lat/long grid overlay
+        // Independent slowly rotating 3D Cloud Layer (4K Desktop / 2K Mobile)
+        const cloudUniforms = {
+          uBrcMap: earthUniforms.uBrcMap,
+          uSunDir: { value: sunDir },
+          uLightingMode: earthUniforms.uLightingMode
+        };
+        const cloudMat = new THREE.ShaderMaterial({
+          uniforms: cloudUniforms,
+          transparent: true,
+          depthWrite: false,
+          vertexShader: earthVert,
+          fragmentShader: `
+            uniform sampler2D uBrcMap;
+            uniform vec3 uSunDir;
+            uniform float uLightingMode;
+            varying vec2 vUv;
+            varying vec3 vWorldNormal;
+            varying vec3 vWorldPos;
+            void main() {
+              vec3 N = normalize(vWorldNormal);
+              vec3 L = normalize(uSunDir);
+              float cloudRaw = texture2D(uBrcMap, vUv).b;
+              float density = smoothstep(0.17, 0.88, cloudRaw);
+              if (density < 0.01) discard;
+              float sunDot = dot(N, L);
+              float lit = (uLightingMode > 1.5)
+                ? 0.09
+                : (uLightingMode > 0.5 ? (0.72 + 0.34 * max(sunDot, 0.0)) : (0.07 + 0.98 * smoothstep(-0.18, 0.32, sunDot)));
+              float twilight = exp(-pow((sunDot - 0.02) / 0.14, 2.0)) * (1.0 - step(0.5, uLightingMode));
+              vec3 cloudCol = mix(vec3(0.08, 0.13, 0.24), vec3(0.95, 0.97, 1.0), lit);
+              cloudCol += vec3(0.95, 0.52, 0.28) * twilight * 0.22;
+              float alpha = density * (uLightingMode > 1.5 ? 0.32 : 0.78);
+              gl_FragColor = vec4(cloudCol, alpha);
+            }
+          `
+        });
+        const cloudGeo = new THREE.SphereGeometry(RADIUS * 1.0075, IS_MOBILE_GLOBE ? 36 : 64, IS_MOBILE_GLOBE ? 36 : 64);
+        const cloudMesh = new THREE.Mesh(cloudGeo, cloudMat);
+        globeGroup.add(cloudMesh);
+        window.cloudMesh = cloudMesh;
+        window.earthUniforms = earthUniforms;
+
+        // Subtle lat/long maritime graticule
         const gridGroup = new THREE.Group();
-        const gridMat = new THREE.LineBasicMaterial({ color: 0x1e3a4d, transparent: true, opacity: 0.42 });
+        const gridMat = new THREE.LineBasicMaterial({ color: 0x3b82c4, transparent: true, opacity: 0.14 });
         for (let lat = -60; lat <= 60; lat += 30) {
           const pts = [];
-          for (let lon = -180; lon <= 180; lon += 4) { pts.push(latLonToVector3(lat, lon, RADIUS * 1.001)); }
+          for (let lon = -180; lon <= 180; lon += 4) { pts.push(latLonToVector3(lat, lon, RADIUS * 1.002)); }
           gridGroup.add(new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(pts), gridMat));
         }
         for (let lon = -180; lon < 180; lon += 30) {
           const pts = [];
-          for (let lat = -90; lat <= 90; lat += 4) { pts.push(latLonToVector3(lat, lon, RADIUS * 1.001)); }
+          for (let lat = -90; lat <= 90; lat += 4) { pts.push(latLonToVector3(lat, lon, RADIUS * 1.002)); }
           gridGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), gridMat));
         }
         globeGroup.add(gridGroup);
 
-        // Atmosphere glow matching homepage cornflower/ocean palette
-        const glowGeo = new THREE.SphereGeometry(RADIUS * 1.04, IS_MOBILE_GLOBE ? 24 : 48, IS_MOBILE_GLOBE ? 24 : 48);
-        const glowMat = new THREE.MeshBasicMaterial({ color: 0x5ab9fc, transparent: true, opacity: 0.065, side: THREE.BackSide });
-        globeGroup.add(new THREE.Mesh(glowGeo, glowMat));
+        // Outer Rayleigh Atmospheric Corona Halo (BackSide Additive Fresnel Glow)
+        const atmoGeo = new THREE.SphereGeometry(RADIUS * 1.13, IS_MOBILE_GLOBE ? 32 : 56, IS_MOBILE_GLOBE ? 32 : 56);
+        const atmoMat = new THREE.ShaderMaterial({
+          uniforms: {
+            uSunDir: { value: sunDir },
+            uLightingMode: earthUniforms.uLightingMode
+          },
+          transparent: true,
+          depthWrite: false,
+          side: THREE.BackSide,
+          blending: THREE.AdditiveBlending,
+          vertexShader: earthVert,
+          fragmentShader: `
+            uniform vec3 uSunDir;
+            uniform float uLightingMode;
+            varying vec3 vWorldNormal;
+            varying vec3 vWorldPos;
+            void main() {
+              vec3 N = normalize(vWorldNormal);
+              vec3 V = normalize(cameraPosition - vWorldPos);
+              vec3 L = normalize(uSunDir);
+              // BackSide normals point outward; silhouette edge is where dot(N, V) approaches 0
+              float rim = pow(clamp(0.68 - dot(-N, V), 0.0, 1.0), 3.4);
+              float sunSide = (uLightingMode > 1.5)
+                ? 0.28
+                : (uLightingMode > 0.5 ? 0.85 : (0.20 + 0.95 * smoothstep(-0.38, 0.52, dot(N, L))));
+              vec3 haloCol = mix(vec3(0.10, 0.36, 0.88), vec3(0.36, 0.78, 1.0), sunSide);
+              gl_FragColor = vec4(haloCol * rim * sunSide * 1.25, rim * sunSide * 0.92);
+            }
+          `
+        });
+        globeGroup.add(new THREE.Mesh(atmoGeo, atmoMat));
 
-        // Lights
-        scene.add(new THREE.AmbientLight(0x8fb3c9, 0.92));
-        const dl = new THREE.DirectionalLight(0xffffff, 0.62);
-        dl.position.set(5, 3, 8);
+        // Lights (for 3D Moon & auxiliary meshes)
+        scene.add(new THREE.AmbientLight(0x6b88a8, 0.48));
+        const dl = new THREE.DirectionalLight(0xffffff, 1.15);
+        dl.position.set(-7.8, 3.6, 5.2);
         scene.add(dl);
 
-        // High-res Earth texture
-        const loader = new THREE.TextureLoader();
-        loader.crossOrigin = 'anonymous';
-        loader.load(
-          'https://threejs.org/examples/textures/planets/earth_atmos_2048.jpg',
-          (tex) => { globeMesh.material = new THREE.MeshPhongMaterial({ map: tex, shininess: 8, transparent: false }); },
-          undefined,
-          () => { }
-        );
+        // Load self-hosted NASA 4K (Desktop) / 2K (Mobile) Earth texture set
+        const texTier = IS_MOBILE_GLOBE ? '2048' : '4096';
+        const configureTex = (tex) => {
+          tex.anisotropy = maxAniso;
+          tex.needsUpdate = true;
+          return tex;
+        };
+        texLoader.load(`/assets/textures/globe/earth_day_${texTier}.jpg`, (tex) => {
+          earthUniforms.uDayMap.value = configureTex(tex);
+        });
+        texLoader.load(`/assets/textures/globe/earth_night_${texTier}.jpg`, (tex) => {
+          earthUniforms.uNightMap.value = configureTex(tex);
+        });
+        texLoader.load(`/assets/textures/globe/earth_brc_${texTier}.jpg`, (tex) => {
+          const t = configureTex(tex);
+          earthUniforms.uBrcMap.value = t;
+          cloudUniforms.uBrcMap.value = t;
+        });
 
-        // Category-batched THREE.Points with custom ship icon textures
+        // Lighting Mode Toggle (Auto Terminator -> Full Day -> Night City Lights)
+        const lightingBtn = document.getElementById('lightingModeBtn');
+        if (lightingBtn) {
+          const modes = [
+            { val: 0.0, icon: '◐', title: 'Lighting: Auto Day/Night Terminator (click for Day)' },
+            { val: 1.0, icon: '☀', title: 'Lighting: Full Day (click for Night City Lights)' },
+            { val: 2.0, icon: '☾', title: 'Lighting: Night City Lights (click for Auto Terminator)' }
+          ];
+          let modeIdx = 0;
+          lightingBtn.textContent = modes[0].icon;
+          lightingBtn.title = modes[0].title;
+          lightingBtn.onclick = () => {
+            modeIdx = (modeIdx + 1) % modes.length;
+            earthUniforms.uLightingMode.value = modes[modeIdx].val;
+            lightingBtn.textContent = modes[modeIdx].icon;
+            lightingBtn.title = modes[modeIdx].title;
+          };
+        }
+
+        // Category-batched THREE.Points with custom ship icon textures (elevated cleanly above 1.0075 cloud deck)
         const byClass = {};
         INCIDENTS_CLEAN.forEach((inc) => {
           if (!byClass[inc.cls]) byClass[inc.cls] = [];
@@ -3213,8 +3495,7 @@ type: funnel (Funnel Display / Funnel Sans + DM Mono)
           const posArray = new Float32Array(list.length * 3);
           for (let i = 0; i < list.length; i++) {
             const disp = displayLatLon(list[i]);
-            const pos = latLonToVector3(disp.lat, disp.lon, RADIUS * 1.008);
-            posArray[i * 3] = pos.x; posArray[i * 3 + 1] = pos.y; posArray[i * 3 + 2] = pos.z;
+            writeLatLonToArray(disp.lat, disp.lon, RADIUS * 1.016, posArray, i * 3);
           }
 
           const ptGeo = new THREE.BufferGeometry();
@@ -3595,7 +3876,7 @@ type: funnel (Funnel Display / Funnel Sans + DM Mono)
         tooltip.classList.remove('show');
 
         if (inc && targetSprite) {
-          targetSprite.position.copy(latLonToVector3(inc.lat, inc.lon, RADIUS * 1.012));
+          targetSprite.position.copy(latLonToVector3(inc.lat, inc.lon, RADIUS * 1.020));
           const meta = CLASS_META[inc.cls] || CLASS_META.unknown;
           targetSprite.material.color.setHex(meta.color);
           targetSprite.visible = true;
@@ -3667,7 +3948,7 @@ type: funnel (Funnel Display / Funnel Sans + DM Mono)
             const o = i * 3;
             if (passesFilter(inc)) {
               const disp = displayLatLon(inc);
-              writeLatLonToArray(disp.lat, disp.lon, RADIUS * 1.008, arr, o);
+              writeLatLonToArray(disp.lat, disp.lon, RADIUS * 1.016, arr, o);
               if (origPos) {
                 origPos[o] = arr[o];
                 origPos[o + 1] = arr[o + 1];
@@ -3694,6 +3975,12 @@ type: funnel (Funnel Display / Funnel Sans + DM Mono)
         if (document.hidden) { animRafId = 0; return; }
         animRafId = requestAnimationFrame(animate);
         if (autoRotate && !dragging) globeGroup.rotation.y += 0.0015;
+        if (window.cloudMesh) {
+          window.cloudMesh.rotation.y += 0.00024;
+          if (window.earthUniforms && window.earthUniforms.uCloudOffset) {
+            window.earthUniforms.uCloudOffset.value = (window.cloudMesh.rotation.y / (Math.PI * 2)) % 1.0;
+          }
+        }
         if (!dragging) {
           velX *= 0.95;
           velY *= 0.95;
@@ -4046,7 +4333,7 @@ type: funnel (Funnel Display / Funnel Sans + DM Mono)
               const o = i * 3;
               if (keep) {
                 const disp = displayLatLon(inc);
-                writeLatLonToArray(disp.lat, disp.lon, RADIUS * 1.008, arr, o);
+                writeLatLonToArray(disp.lat, disp.lon, RADIUS * 1.016, arr, o);
                 visibleCount++;
               } else {
                 arr[o] = 0;

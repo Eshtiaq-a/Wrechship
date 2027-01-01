@@ -29,6 +29,11 @@ function createMockThree(stats) {
     constructor(x = 0, y = 0, z = 0) { this.x = x; this.y = y; this.z = z; }
     copy(v) { this.x = v.x; this.y = v.y; this.z = v.z; return this; }
     set(x, y, z) { this.x = x; this.y = y; this.z = z; return this; }
+    normalize() {
+      const l = Math.hypot(this.x, this.y, this.z) || 1;
+      this.x /= l; this.y /= l; this.z /= l;
+      return this;
+    }
   }
   class Color { setHex(h) { this.hex = h; } }
   class Object3D {
@@ -99,6 +104,7 @@ function createMockThree(stats) {
     constructor(opts = {}) {
       this.domElement = opts.canvas || { style: {} };
       this.opts = opts;
+      this.capabilities = { getMaxAnisotropy: () => 8 };
       stats.rendererOpts = opts;
     }
     setPixelRatio(pr) { stats.pixelRatio = pr; }
@@ -114,7 +120,7 @@ function createMockThree(stats) {
     Scene, Group, PerspectiveCamera, WebGLRenderer,
     Vector2, Vector3, BufferGeometry, BufferAttribute, SphereGeometry,
     PointsMaterial: Material, MeshPhongMaterial: Material, MeshBasicMaterial: Material,
-    LineBasicMaterial: Material, SpriteMaterial: Material,
+    ShaderMaterial: Material, LineBasicMaterial: Material, SpriteMaterial: Material,
     Mesh, Points, Line, LineLoop, Sprite,
     AmbientLight: Object3D, DirectionalLight: Object3D,
     CanvasTexture, TextureLoader, Raycaster,
@@ -164,6 +170,7 @@ function makeElem(id = '') {
     getContext() {
       return {
         createRadialGradient: () => ({ addColorStop() {} }),
+        createLinearGradient: () => ({ addColorStop() {} }),
         fillRect() {}, beginPath() {}, arc() {}, fill() {}, stroke() {}, drawImage() {}
       };
     }

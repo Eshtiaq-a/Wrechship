@@ -1,17 +1,13 @@
 // performance.js - Lightweight non-blocking asset preloading for the globe
 export function initPerformanceOptimizations() {
   function preloadCriticalAssets() {
+    const isMobile = window.matchMedia && window.matchMedia('(max-width: 1023px)').matches;
+    const tier = isMobile ? '2048' : '4096';
     const assets = [
-      {
-        href: 'https://threejs.org/examples/textures/planets/earth_atmos_2048.jpg',
-        as: 'image',
-        crossOrigin: 'anonymous',
-      },
-      {
-        href: 'https://threejs.org/examples/textures/planets/moon_1024.jpg',
-        as: 'image',
-        crossOrigin: 'anonymous',
-      },
+      { href: `/assets/textures/globe/earth_day_${tier}.jpg`, as: 'image', crossOrigin: 'anonymous' },
+      { href: `/assets/textures/globe/earth_night_${tier}.jpg`, as: 'image', crossOrigin: 'anonymous' },
+      { href: `/assets/textures/globe/earth_brc_${tier}.jpg`, as: 'image', crossOrigin: 'anonymous' },
+      { href: '/assets/textures/globe/moon_1024.jpg', as: 'image', crossOrigin: 'anonymous' },
     ];
 
     for (const asset of assets) {
