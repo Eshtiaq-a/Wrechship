@@ -1039,6 +1039,26 @@ ${schemaJson}
   --wreck-color-rgb: ${categoryColorRgb};
 }
 body { background: #070b14; color: var(--p-ink); overflow-x: hidden; }
+#ws-read-progress {
+  position: fixed; top: 0; left: 0; width: 0%; height: 3px; z-index: 9999;
+  background: linear-gradient(90deg, #3366ff, #5ab9fc, #2dd4bf);
+  pointer-events: none; transition: width 80ms linear;
+}
+.ws-copy-coords {
+  margin-left: 8px; padding: 2px 8px; border-radius: 6px; font-size: 11px;
+  font-family: var(--font-text); font-weight: 600; cursor: pointer;
+  background: rgba(90, 185, 252, 0.14); color: #9cd4ff;
+  border: 1px solid rgba(90, 185, 252, 0.3); transition: background 140ms ease, color 140ms ease;
+}
+.ws-copy-coords:hover { background: rgba(90, 185, 252, 0.28); color: #ffffff; }
+.ws-hub-pills { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.ws-hub-pill {
+  display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px;
+  border-radius: 999px; font-size: 13px; font-weight: 500; text-decoration: none;
+  color: #cfe4ff; background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(143, 156, 178, 0.25); transition: border-color 150ms ease, color 150ms ease;
+}
+.ws-hub-pill:hover { border-color: rgba(90, 185, 252, 0.6); color: #ffffff; }
 main > :is(section, .section), footer.footer, footer.closing {
   position: relative !important;
   display: block !important;
@@ -1369,6 +1389,7 @@ footer.footer .footer__col h4 { margin-top: 0; }
 <link rel="modulepreload" href="/assets/assets/moments/cursor-spotlight/moment.js">
 </head>
 <body>
+${storyChapters.length > 0 ? '<div id="ws-read-progress" aria-hidden="true"></div><script>(function(){var b=document.getElementById("ws-read-progress");if(!b)return;window.addEventListener("scroll",function(){var d=document.documentElement;var h=d.scrollHeight-d.clientHeight;b.style.width=(h>0?Math.min(100,Math.max(0,(d.scrollTop/h)*100)):0)+"%";},{passive:true});})();</script>' : ''}
 <a href="#main-content" class="skip-link">Skip to main content</a>
 
 <header class="nav">
@@ -1433,7 +1454,10 @@ footer.footer .footer__col h4 { margin-top: 0; }
             </div>
             <div class="ws-tel-item">
               <span class="ws-tel-item__k">Coordinates</span>
-              <span class="ws-tel-item__v" style="font-family:var(--font-mono);font-size:12.5px;">${latFmt}°${latDir}, ${lonFmt}°${lonDir}</span>
+              <span class="ws-tel-item__v" style="font-family:var(--font-mono);font-size:12.5px;display:flex;align-items:center;flex-wrap:wrap;gap:4px;">
+                <span>${latFmt}°${latDir}, ${lonFmt}°${lonDir}</span>
+                <button type="button" class="ws-copy-coords" data-coords="${Number(lat).toFixed(5)}, ${Number(lon).toFixed(5)}" onclick="(function(b){if(navigator.clipboard){navigator.clipboard.writeText(b.getAttribute('data-coords')).then(function(){var t=b.textContent;b.textContent='Copied!';setTimeout(function(){b.textContent=t;},1600);});}})(this)" aria-label="Copy decimal coordinates">Copy</button>
+              </span>
             </div>
           </div>
           <div class="ws-hero__actions">
@@ -1442,7 +1466,13 @@ footer.footer .footer__col h4 { margin-top: 0; }
               <span>Locate on 3D Globe</span>
             </a>
             <a class="btn btn--secondary" href="#full-story">${storyChapters.length > 0 ? 'Read Full Story &darr;' : 'Incident Overview &darr;'}</a>
+            <a class="btn btn--secondary" href="/compare/?a=${slug}&amp;b=${slug === 'titanic' ? 'bismarck' : 'titanic'}">Compare Wreck</a>
             <a class="btn btn--secondary" href="#exports">Export GIS Data</a>
+          </div>
+          <div class="ws-hub-pills" aria-label="Related maritime hubs">
+            ${parsedYear ? `<a class="ws-hub-pill" href="/year/${parsedYear}/">All ${parsedYear} Shipwrecks &rarr;</a>` : ''}
+            ${catSlug ? `<a class="ws-hub-pill" href="/category/${catSlug}/">More ${escHtml(categoryLabel)} Wrecks &rarr;</a>` : ''}
+            <a class="ws-hub-pill" href="/wrecks/">200 Notable Wrecks &rarr;</a>
           </div>
         </div>
         <div>
