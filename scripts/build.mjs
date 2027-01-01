@@ -244,22 +244,9 @@ async function main() {
   await buildCSS();
   console.log('CSS built.');
   
-  // Generate preload manifest
-  const jsFiles = await glob(path.join(OUT_DIR, 'assets', 'js', '*.js'));
-  const preloadLinks = jsFiles.map(f => {
-    const rel = path.relative(OUT_DIR, f);
-    return `<link rel="modulepreload" href="/${rel}">`;
-  }).join('\n');
-  
-  // Update index.html with preload links
-  let indexHtml = fs.readFileSync(path.join(OUT_DIR, 'index.html'), 'utf8');
-  indexHtml = indexHtml.replace(
-    /<link rel="modulepreload"[^>]*>/g,
-    ''
-  ).replace(
-    '</head>',
-    preloadLinks + '\n</head>'
-  );
+  // Generate preload manifest — preserve index.html's actual /assets/assets/* modulepreloads
+  // and avoid injecting unused globe/preview bundles into homepage critical path.
+  const indexHtml = fs.readFileSync(path.join(OUT_DIR, 'index.html'), 'utf8');
   fs.writeFileSync(path.join(OUT_DIR, 'index.html'), indexHtml);
 
   // Generate lightweight service worker (only precache core shell, not 5,500+ wreck pages)
@@ -347,12 +334,12 @@ self.addEventListener('fetch', e => {
   fs.writeFileSync(path.join(OUT_DIR, 'sw.js'), swContent);
 
   // Register SW in index.html
-  indexHtml = fs.readFileSync(path.join(OUT_DIR, 'index.html'), 'utf8');
-  indexHtml = indexHtml.replace(
+  let swIndexHtml = fs.readFileSync(path.join(OUT_DIR, 'index.html'), 'utf8');
+  swIndexHtml = swIndexHtml.replace(
     '</body>',
     `<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js');}</script>\n</body>`
   );
-  fs.writeFileSync(path.join(OUT_DIR, 'index.html'), indexHtml);
+  fs.writeFileSync(path.join(OUT_DIR, 'index.html'), swIndexHtml);
 
   // Generate shards (28 chunks + index.json) into dist/data/shards/ so SSR
   // Cloudflare Pages Functions always have index.json after `npm run build`.
@@ -365,6 +352,13 @@ self.addEventListener('fetch', e => {
   // Generate compact Wreck Graph dataset into dist/data/wreck-graph.json
   console.log('Generating wreck graph dataset...');
   execFileSync('node', [path.join(ROOT, 'scripts', 'generate_wreck_graph.mjs')], {
+    cwd: ROOT,
+    stdio: 'inherit',
+  });
+
+  // Generate pre-compiled mobile globe slim & detail chunk payloads into dist/data/
+  console.log('Generating mobile globe slim dataset...');
+  execFileSync('node', [path.join(ROOT, 'scripts', 'generate_globe_slim.mjs')], {
     cwd: ROOT,
     stdio: 'inherit',
   });
