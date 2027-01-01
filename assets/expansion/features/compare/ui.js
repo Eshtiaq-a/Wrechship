@@ -3,7 +3,7 @@
  * Catalogue strings never enter innerHTML.
  */
 
-import { MAX_COMPARE, MIN_COMPARE, casualtyHighlight, searchIndex } from "./query.js";
+import { MAX_COMPARE, MIN_COMPARE, casualtyHighlight, deathsLabel, searchIndex } from "./query.js";
 
 const FIELD_ROWS = [
   { key: "date", label: "Date" },
@@ -30,7 +30,7 @@ function el(tag, className, text) {
 }
 
 function badge(text, kind) {
-  const node = el("span", `cmp-badge cmp-badge--${kind}`, text);
+  const node = el("span", `badge cmp-badge cmp-badge--${kind}`, text);
   return node;
 }
 
@@ -49,7 +49,7 @@ export function mountCompare(root, handlers) {
   status.setAttribute("role", "status");
   status.setAttribute("aria-live", "polite");
 
-  const picker = el("section", "cmp-picker");
+  const picker = el("section", "card cmp-picker");
   picker.setAttribute("aria-labelledby", "compare-add-heading");
 
   const pickerHead = el("h2", "cmp-section-title", "Add wrecks");
@@ -90,12 +90,12 @@ export function mountCompare(root, handlers) {
   selectedWrap.setAttribute("aria-label", "Selected wrecks");
 
   const actions = el("div", "cmp-actions");
-  const compareBtn = el("button", "cmp-btn cmp-btn--primary", "Compare wrecks");
+  const compareBtn = el("button", "btn btn--primary cmp-btn cmp-btn--primary", "Compare wrecks");
   compareBtn.type = "button";
   compareBtn.id = "compare-run";
-  const clearBtn = el("button", "cmp-btn", "Clear selection");
+  const clearBtn = el("button", "btn btn--secondary cmp-btn", "Clear selection");
   clearBtn.type = "button";
-  const copyBtn = el("button", "cmp-btn", "Copy link");
+  const copyBtn = el("button", "btn btn--secondary cmp-btn", "Copy link");
   copyBtn.type = "button";
   actions.append(compareBtn, clearBtn, copyBtn);
 
@@ -151,7 +151,7 @@ export function mountCompare(root, handlers) {
         "cmp-chip-meta",
         `${row.year == null ? "Unknown year" : row.year} · ${row.slug}`
       );
-      const remove = el("button", "cmp-chip-remove", "Remove");
+      const remove = el("button", "btn btn--secondary btn--sm cmp-chip-remove", "Remove");
       remove.type = "button";
       remove.setAttribute("aria-label", `Remove ${row.name || row.slug}`);
       remove.addEventListener("click", () => handlers.onRemove(index));
@@ -179,14 +179,13 @@ export function mountCompare(root, handlers) {
         item.setAttribute("role", "option");
         item.setAttribute("aria-selected", i === 0 ? "true" : "false");
         const name = el("div", "cmp-result-name", row.name || row.slug);
-        const deaths =
-          row.deaths === 0 || typeof row.deaths === "number"
-            ? String(row.deaths)
-            : row.deathsText || (typeof row.deaths === "string" && row.deaths !== "Unknown" ? row.deaths : "Unknown");
+        const deaths = deathsLabel(row);
+        const seaLabels = state.index && state.index.meta && state.index.meta.seas && state.index.meta.seas.labels;
+        const sea = (seaLabels && row.seaId && seaLabels[row.seaId]) || row.seaLabel || row.seaId || row.sea || "Unknown sea";
         const meta = el(
           "div",
           "cmp-result-meta",
-          `${row.year == null ? "Unknown year" : row.year} · ${row.seaId || row.sea || "Unknown sea"} · ${deaths} casualties`
+          `${row.year == null ? "Unknown year" : row.year} · ${sea} · ${deaths} casualties`
         );
         item.append(name, meta);
         item.addEventListener("mousedown", (event) => {
@@ -276,7 +275,7 @@ export function mountCompare(root, handlers) {
         : "No casualty winner is shown. Unknown or range figures are not ranked, and Unknown is never treated as zero."
     );
 
-    const tableWrap = el("div", "cmp-table-wrap");
+    const tableWrap = el("div", "card cmp-table-wrap");
     const table = el("table", "cmp-table");
     table.id = "compare-table";
     const caption = el("caption", null, `Side-by-side comparison of ${rows.length} wrecks`);
@@ -317,7 +316,7 @@ export function mountCompare(root, handlers) {
     const cards = el("div", "cmp-cards");
     cards.id = "compare-cards";
     rows.forEach((row) => {
-      const card = el("article", "cmp-card");
+      const card = el("article", "card cmp-card");
       const title = el("h3", "cmp-card-title");
       const link = el("a", "cmp-wreck-link", row.display.name);
       link.href = row.display.href;

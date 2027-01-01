@@ -4,20 +4,34 @@
  * Unknown deaths stay unknown. Ranges stay ranges. Never crowns Unknown.
  */
 
+import {
+  formatDate,
+  formatNumber,
+  formatRange,
+  formatYear,
+  parseDeathsRange,
+} from "./format.js";
+
 export const MIN_COMPARE = 2;
 export const MAX_COMPARE = 6;
 
 const PREFIX_RE = /^(rms|ss|mv|ms|mts|mtv|uss|hms|hmcs|hmnas|rfa|ins|pns|ijn|sms|ssv|sv|rv)\s+/i;
-
-const PERIODS = [
-  { id: "pre-1800", label: "Before 1800", test: (y) => y < 1800 },
-  { id: "1800-1869", label: "1800–1869", test: (y) => y >= 1800 && y <= 1869 },
-  { id: "1870-1913", label: "1870–1913", test: (y) => y >= 1870 && y <= 1913 },
-  { id: "1914-1918", label: "1914–1918", test: (y) => y >= 1914 && y <= 1918 },
-  { id: "1919-1938", label: "1919–1938", test: (y) => y >= 1919 && y <= 1938 },
-  { id: "1939-1945", label: "1939–1945", test: (y) => y >= 1939 && y <= 1945 },
-  { id: "1946-1999", label: "1946–1999", test: (y) => y >= 1946 && y <= 1999 },
-  { id: "2000-2026", label: "2000–2026", test: (y) => y >= 2000 && y <= 2026 },
+const DICT_FIELDS = ["cls", "precision", "seaId", "periodId", "regionId", "oceanId"];
+const ROW_FIELDS = [
+  "slug",
+  "name",
+  "year",
+  "date",
+  "lat",
+  "lon",
+  "cls",
+  "deaths",
+  "deathsText",
+  "seaId",
+  "precision",
+  "periodId",
+  "regionId",
+  "oceanId",
 ];
 
 export function asciiFold(text) {
@@ -44,16 +58,60 @@ export function shardStyleSlug(name) {
   return n.slice(0, 80) || "wreck";
 }
 
-export function normalizeIndex(raw) {
-  if (!raw) return { n: 0, rows: [], bySlug: new Map(), aliases: {} };
-  const rows = Array.isArray(raw) ? raw : raw.rows || raw.records || [];
+function indexSlugify(name) {
+  const folded = asciiFold(String(name || ""));
+  const slug = folded
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+  return slug || "unknown";
+}
+
+export function expandColumnsV1(doc) {
+  if (!doc || doc.format !== "columns-v1") return null;
+  const n = Number(doc.n);
+  const columns = doc.columns || {};
+  const dicts = doc.dicts || {};
+  const exceptions = doc.slugExceptions || {};
+  const rows = [];
+  for (let i = 0; i < n; i += 1) {
+    const name = columns.name[i];
+    const slug = exceptions[String(i)] || indexSlugify(name);
+    const row = { slug, name };
+    for (const field of ROW_FIELDS) {
+      if (field === "slug" || field === "name") continue;
+      let value = columns[field] ? columns[field][i] : null;
+      if (DICT_FIELDS.includes(field) && value != null) {
+        value = dicts[field][value];
+      }
+      row[field] = value;
+    }
+    rows.push(row);
+  }
+  return rows;
+}
+
+export function labelFromMeta(meta, table, id) {
+  if (id == null || String(id).trim() === "") return null;
+  const labels = meta && meta[table] && meta[table].labels ? meta[table].labels : null;
+  if (labels && labels[id]) return labels[id];
+  return null;
+}
+
+export function normalizeIndex(raw, meta = {}) {
+  if (!raw) return { n: 0, rows: [], bySlug: new Map(), aliases: {}, meta: meta || {} };
+  let rows;
+  if (Array.isArray(raw)) rows = raw;
+  else if (raw.format === "columns-v1") rows = expandColumnsV1(raw) || [];
+  else rows = raw.rows || raw.records || raw.index || [];
   const n = Number.isFinite(raw.n) ? raw.n : Number.isFinite(raw.total) ? raw.total : rows.length;
   const bySlug = new Map();
   for (const row of rows) {
     if (row && row.slug) bySlug.set(String(row.slug), row);
   }
   const aliases = raw && typeof raw === "object" && !Array.isArray(raw) ? raw.aliases || {} : {};
-  return { n, rows, bySlug, aliases };
+  const attachedMeta = (raw && raw.meta) || meta || {};
+  return { n, rows, bySlug, aliases, meta: attachedMeta };
 }
 
 export function getBySlug(index, slug) {
@@ -76,13 +134,18 @@ export function knownDeaths(row) {
 
 export function deathsLabel(row) {
   const known = knownDeaths(row);
-  if (known !== null) return String(known);
+  if (known !== null) return formatNumber(known);
+  const range = parseDeathsRange(row && row.deathsText);
+  if (range) return formatRange(range.min, range.max);
   if (row && row.deathsText != null && String(row.deathsText).trim() !== "") {
     return String(row.deathsText);
   }
   if (row && typeof row.deaths === "string") {
     const text = row.deaths.trim();
-    if (text && text.toLowerCase() !== "unknown") return text;
+    if (text && text.toLowerCase() !== "unknown") {
+      const parsed = parseDeathsRange(text);
+      return parsed ? formatRange(parsed.min, parsed.max) : text;
+    }
   }
   return "Unknown";
 }
@@ -90,14 +153,15 @@ export function deathsLabel(row) {
 export function periodFromYear(year) {
   if (year == null || !Number.isFinite(Number(year))) return null;
   const y = Number(year);
-  const hit = PERIODS.find((p) => p.test(y));
-  return hit ? hit.id : null;
-}
-
-export function periodLabel(periodId) {
-  if (!periodId) return "Unknown";
-  const hit = PERIODS.find((p) => p.id === periodId);
-  return hit ? hit.label : String(periodId);
+  if (y < 1800) return "pre-1800";
+  if (y <= 1869) return "1800-1869";
+  if (y <= 1913) return "1870-1913";
+  if (y <= 1918) return "1914-1918";
+  if (y <= 1938) return "1919-1938";
+  if (y <= 1945) return "1939-1945";
+  if (y <= 1999) return "1946-1999";
+  if (y <= 2026) return "2000-2026";
+  return null;
 }
 
 function formatCoord(value, pos, neg) {
@@ -113,11 +177,11 @@ export function formatCoordinates(lat, lon) {
   return `${latText}, ${lonText}`;
 }
 
-function seaValue(row) {
+function seaValue(row, meta) {
   if (!row) return null;
   const sea = row.seaId != null && row.seaId !== "" ? row.seaId : row.sea;
   if (sea == null || String(sea).trim() === "") return null;
-  return String(sea);
+  return labelFromMeta(meta, "seas", sea) || String(sea);
 }
 
 function derivedValue(row, keys) {
@@ -147,16 +211,19 @@ function significanceValue(row) {
   return "Unavailable";
 }
 
-export function decorateRow(row) {
+export function decorateRow(row, meta = {}) {
   const deathsKnown = knownDeaths(row);
   const casualties = deathsLabel(row);
   const year = row.year == null || row.year === "" ? null : Number(row.year);
   const yearKnown = year != null && Number.isFinite(year);
   const periodId = row.periodId || (yearKnown ? periodFromYear(year) : null);
-  const region = derivedValue(row, ["regionId", "region"]);
-  const ocean = derivedValue(row, ["oceanId", "ocean"]);
+  const regionId = derivedValue(row, ["regionId", "region"]);
+  const oceanId = derivedValue(row, ["oceanId", "ocean"]);
   const country = countryValue(row);
-  const sea = seaValue(row);
+  const sea = seaValue(row, meta);
+  const region = regionId ? labelFromMeta(meta, "regions", regionId) || regionId : null;
+  const ocean = oceanId ? labelFromMeta(meta, "oceans", oceanId) || oceanId : null;
+  const period = periodId ? labelFromMeta(meta, "periods", periodId) || periodId : null;
 
   return {
     slug: row.slug,
@@ -167,18 +234,19 @@ export function decorateRow(row) {
     lon: typeof row.lon === "number" ? row.lon : null,
     cls: row.cls || null,
     deaths: deathsKnown,
-    deathsText: casualties === "Unknown" ? null : casualties,
-    seaId: sea,
+    deathsText: row.deathsText == null || row.deathsText === "" ? null : String(row.deathsText),
+    seaId: row.seaId || row.sea || null,
+    seaLabel: sea,
     precision: row.precision || null,
     periodId,
-    regionId: region,
-    oceanId: ocean,
+    regionId,
+    oceanId,
     notable: row.notable === true,
     deadliest: row.deadliest === true,
     display: {
       name: row.name || row.slug,
-      date: row.date == null || row.date === "" || String(row.date) === "Unknown" ? "Unknown" : String(row.date),
-      year: yearKnown ? String(year) : "Unknown",
+      date: formatDate(row.date),
+      year: formatYear(yearKnown ? year : null),
       cls: row.cls ? String(row.cls) : "Unknown",
       coordinates: formatCoordinates(row.lat, row.lon),
       precision: row.precision ? String(row.precision) : "Unknown",
@@ -193,7 +261,7 @@ export function decorateRow(row) {
       casualtiesUnknown: deathsKnown === null && casualties === "Unknown",
       casualtiesRange: deathsKnown === null && casualties !== "Unknown",
       casualtiesKnown: deathsKnown,
-      period: periodLabel(periodId),
+      period: period || "Unknown",
       significance: significanceValue(row),
       cause: "Unavailable",
       conflict: "Unavailable",
@@ -243,7 +311,7 @@ export function compareQuery(index, ids) {
     if (!id || seen.has(id)) continue;
     seen.add(id);
     const row = resolveRow(normalized, id);
-    if (row) rows.push(decorateRow(row));
+    if (row) rows.push(decorateRow(row, normalized.meta || {}));
     else missing.push(id);
   }
 
@@ -282,7 +350,7 @@ export function searchIndex(index, query, options = {}) {
     const hay = [
       row.name,
       row.slug,
-      seaValue(row),
+      seaValue(row, normalized.meta || {}),
       row.year == null ? "" : String(row.year),
       row.date,
       row.cls,

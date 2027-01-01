@@ -1,77 +1,158 @@
-/* T4 compare page — uses pages.css tokens. Stacked cards at 390px. */
+/* T4 compare page. Structure only. Colour, type, radius, and glow come from
+   the homepage palette (--p-*) and system.css / cards.css. Swap those tokens
+   when the design-system PR publishes the shared set. */
+
+:root {
+  --bg: var(--p-bg);
+  --surface: var(--p-surface);
+  --ink: var(--p-ink);
+  --muted: var(--p-muted);
+  --accent: var(--p-accent);
+  --accent-ink: var(--p-accent-ink);
+  --card: var(--p-surface);
+  --action: var(--p-action);
+  --action-ink: var(--p-action-ink);
+  --text: var(--p-ink);
+  --text-dim: var(--p-muted);
+  --panel-bg: var(--p-surface);
+  --panel-solid: var(--p-surface);
+  --panel-border: var(--line);
+  --ferry: var(--p-accent);
+  --font-body: var(--font-text);
+}
+
+body {
+  background: var(--p-bg);
+  color: var(--p-ink);
+  font-family: var(--font-text);
+}
+
+/* Original compare header markup is unchanged. These rules keep the same
+   destinations and give the links the homepage nav treatment. */
+.site-header {
+  background: var(--p-bg);
+  border-bottom: 1px solid var(--line);
+}
+
+.site-header .brand {
+  color: var(--p-ink);
+  font-family: var(--font-display);
+}
+
+.site-header .brand .dot {
+  background: var(--p-accent);
+  box-shadow: 0 0 8px var(--p-accent);
+}
+
+.site-header nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2) var(--s-4);
+}
+
+.site-header nav a {
+  color: var(--p-muted);
+  text-decoration: none;
+  font-family: var(--font-text);
+  font-size: var(--t-small);
+  padding: var(--s-2) var(--s-3);
+  border-radius: var(--r-sm);
+}
+
+.site-header nav a:hover,
+.site-header nav a:focus-visible {
+  color: var(--p-ink);
+  background: color-mix(in oklab, var(--p-ink) 8%, transparent);
+}
+
+.page-container {
+  max-width: var(--container);
+}
+
+/* Homepage system.css makes every main > section one screen tall. Compare is a
+   catalogue tool, so those sections keep their content height. */
+html[data-type="software"] main.page-container > section {
+  height: auto;
+  min-height: 0;
+  padding: 0;
+}
+
+footer {
+  margin-top: var(--s-7);
+  color: var(--p-muted);
+}
+
+footer a {
+  color: var(--p-muted);
+}
+
+.cmp-status,
+.cmp-hint,
+.cmp-honesty,
+.cmp-empty p,
+.cmp-selected-empty,
+.cmp-result-meta,
+.cmp-chip-meta {
+  color: var(--p-muted);
+}
 
 .cmp-status {
-  max-width: 960px;
-  margin: 0 auto 1rem;
-  color: var(--text-dim);
-  font-size: 0.95rem;
+  margin: 0 auto var(--s-4);
 }
 
 .cmp-picker,
 .cmp-results-panel,
 .cmp-empty,
 .cmp-missing {
-  max-width: 1100px;
-  margin: 0 auto 1.5rem;
-  scroll-margin-top: 5.5rem;
+  margin: 0 auto var(--s-5);
+  scroll-margin-top: var(--nav);
 }
 
 .cmp-section-title,
 .cmp-empty-title,
-.cmp-card-title {
+.cmp-card-title,
+.compare-title {
   font-family: var(--font-display);
-  color: var(--text);
-}
-
-.cmp-hint,
-.cmp-honesty,
-.cmp-empty p,
-.cmp-selected-empty {
-  color: var(--text-dim);
+  font-weight: var(--display-weight);
+  letter-spacing: var(--display-tracking);
+  color: var(--p-ink);
 }
 
 .cmp-label {
   display: block;
-  font-weight: 600;
-  margin-bottom: 0.4rem;
+  margin-bottom: var(--s-2);
 }
 
 .cmp-combo {
   position: relative;
-  margin: 1rem 0;
+  margin: var(--s-4) 0;
 }
 
 .cmp-search {
   width: 100%;
-  padding: 0.85rem 1rem;
-  border: 2px solid var(--panel-border);
-  border-radius: 10px;
-  background: var(--panel-bg);
-  color: var(--text);
+  height: var(--btn-h);
+  padding: 0 var(--s-4);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-sm);
+  background: var(--p-bg);
+  color: var(--p-ink);
   font: inherit;
 }
 
-.cmp-search:focus {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-  border-color: var(--accent);
-}
-
 .cmp-results {
-  list-style: none;
-  margin: 0.4rem 0 0;
-  padding: 0;
+  margin: var(--s-2) 0 0;
   max-height: 240px;
   overflow: auto;
-  background: var(--panel-solid);
-  border: 1px solid var(--panel-border);
-  border-radius: 10px;
+  background: var(--p-surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
 }
 
 .cmp-result {
-  padding: 0.75rem 1rem;
+  padding: var(--s-3) var(--s-4);
   cursor: pointer;
-  border-bottom: 1px solid var(--panel-border);
+  border-bottom: 1px solid var(--line);
 }
 
 .cmp-result:last-child {
@@ -80,71 +161,41 @@
 
 .cmp-result.is-active,
 .cmp-result:hover {
-  background: var(--panel-bg);
+  background: color-mix(in oklab, var(--p-accent) 12%, var(--p-surface));
 }
 
-.cmp-result-name {
+.cmp-result-name,
+.cmp-chip-name {
   font-weight: 600;
 }
 
-.cmp-result-meta,
-.cmp-chip-meta {
-  color: var(--text-dim);
-  font-size: 0.85rem;
-}
-
 .cmp-chip-list {
-  list-style: none;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.6rem;
-  padding: 0;
+  gap: var(--s-3);
 }
 
 .cmp-chip {
   display: flex;
   flex-direction: column;
-  gap: 0.2rem;
-  background: var(--panel-solid);
-  border: 1px solid var(--panel-border);
-  border-radius: 12px;
-  padding: 0.7rem 0.85rem;
+  gap: var(--s-1);
+  background: var(--p-bg);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  padding: var(--s-3) var(--s-4);
   min-width: 160px;
-}
-
-.cmp-chip-name {
-  font-weight: 600;
-}
-
-.cmp-chip-remove,
-.cmp-btn {
-  font: inherit;
-  cursor: pointer;
-  border-radius: 8px;
-  border: 1px solid var(--panel-border);
-  background: transparent;
-  color: var(--text);
-  padding: 0.45rem 0.8rem;
 }
 
 .cmp-chip-remove {
   align-self: flex-start;
-  margin-top: 0.35rem;
-  color: var(--text-dim);
+  margin-top: var(--s-2);
 }
 
 .cmp-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-top: 1rem;
-}
-
-.cmp-btn--primary {
-  background: var(--ferry);
-  color: #04211d;
-  border-color: var(--ferry);
-  font-weight: 700;
+  gap: var(--s-3);
+  margin-top: var(--s-4);
 }
 
 .cmp-btn:disabled {
@@ -152,30 +203,25 @@
   cursor: not-allowed;
 }
 
-.cmp-btn:focus-visible,
-.cmp-chip-remove:focus-visible,
-.cmp-wreck-link:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
+.cmp-missing {
+  border-color: var(--p-accent);
 }
 
-.cmp-missing {
-  background: var(--panel-solid);
-  border: 1px solid var(--military);
-  border-radius: 12px;
-  padding: 1rem 1.25rem;
+.cmp-missing ul {
+  padding-left: var(--s-5);
+  list-style: disc;
 }
 
 .cmp-empty {
   text-align: center;
-  padding: 2.5rem 1rem;
+  padding: var(--s-7) var(--s-4);
 }
 
-.cmp-table-wrap {
+.cmp-table-wrap.card {
+  padding: 0;
   overflow-x: auto;
-  background: var(--panel-solid);
-  border: 1px solid var(--panel-border);
-  border-radius: 16px;
+  border-color: color-mix(in oklab, var(--p-accent) 16%, transparent);
+  box-shadow: 0 24px 60px color-mix(in oklab, var(--p-bg) 58%, transparent);
 }
 
 .cmp-table {
@@ -186,105 +232,83 @@
 
 .cmp-table caption {
   text-align: left;
-  padding: 1rem 1rem 0.5rem;
+  padding: var(--s-4) var(--s-4) var(--s-2);
   font-family: var(--font-display);
-  font-weight: 600;
+  font-weight: var(--display-weight);
 }
 
 .cmp-table th,
 .cmp-table td {
   text-align: left;
   vertical-align: top;
-  padding: 0.75rem 0.9rem;
-  border-bottom: 1px solid var(--panel-border);
+  padding: var(--s-3) var(--s-4);
+  border-bottom: 1px solid var(--line);
 }
 
 .cmp-table thead th {
   font-family: var(--font-display);
+  background: color-mix(in oklab, var(--p-accent) 8%, var(--p-surface));
 }
 
 .cmp-table tbody th {
-  color: var(--text-dim);
+  color: var(--p-muted);
   font-weight: 600;
   white-space: nowrap;
 }
 
 .cmp-wreck-link {
-  color: var(--accent);
-  text-decoration: none;
-}
-
-.cmp-wreck-link:hover {
-  text-decoration: underline;
+  color: var(--p-accent);
 }
 
 .cmp-value {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.35rem;
+  gap: var(--s-2);
   align-items: center;
 }
 
 .cmp-value.is-highlight .cmp-value-text {
-  color: var(--ferry);
+  color: var(--p-accent);
   font-weight: 700;
 }
 
 .cmp-badge {
-  display: inline-flex;
-  align-items: center;
-  border-radius: 999px;
-  padding: 0.1rem 0.5rem;
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-}
-
-.cmp-badge--unknown,
-.cmp-badge--unavailable {
-  background: rgba(148, 163, 184, 0.18);
-  color: var(--text-dim);
+  background: color-mix(in oklab, var(--p-muted) 22%, var(--p-surface));
+  color: var(--p-muted);
 }
 
 .cmp-badge--range,
 .cmp-badge--derived {
-  background: rgba(79, 168, 255, 0.16);
-  color: var(--accent);
+  background: color-mix(in oklab, var(--p-accent) 18%, var(--p-surface));
+  color: var(--p-accent);
 }
 
-.cmp-badge--zero {
-  background: rgba(45, 212, 191, 0.16);
-  color: var(--ferry);
-}
-
+.cmp-badge--zero,
 .cmp-badge--highlight {
-  background: rgba(45, 212, 191, 0.22);
-  color: var(--ferry);
+  background: var(--p-accent);
+  color: var(--p-accent-ink);
 }
 
 .cmp-cards {
   display: none;
-  gap: 1rem;
+  gap: var(--card-gap);
 }
 
-.cmp-card {
-  background: var(--panel-solid);
-  border: 1px solid var(--panel-border);
-  border-radius: 16px;
-  padding: 1.1rem 1.2rem;
-  scroll-margin-top: 5.5rem;
+.cmp-card.card {
+  scroll-margin-top: var(--nav);
+  border-color: color-mix(in oklab, var(--p-accent) 16%, transparent);
+  box-shadow: 0 24px 60px color-mix(in oklab, var(--p-bg) 58%, transparent);
 }
 
 .cmp-card-fields {
   display: grid;
   grid-template-columns: 8.5rem 1fr;
-  gap: 0.45rem 0.75rem;
-  margin: 0.8rem 0 0;
+  gap: var(--s-2) var(--s-3);
+  margin: var(--s-3) 0 0;
 }
 
 .cmp-card-fields dt {
-  color: var(--text-dim);
+  color: var(--p-muted);
   font-weight: 600;
 }
 
@@ -292,76 +316,80 @@
   margin: 0;
 }
 
-.compare-hero {
+html[data-type="software"] main.page-container > section.compare-hero {
   text-align: center;
-  padding: 2.5rem 1rem 1.5rem;
+  padding: var(--s-7) var(--s-4) var(--s-5);
+}
+
+.compare-title,
+.page-container h1,
+.page-container h2,
+.page-container h3 {
+  text-transform: none;
+  border-bottom: none;
+  letter-spacing: var(--display-tracking);
+  font-weight: var(--display-weight);
 }
 
 .compare-title {
-  font-family: var(--font-display);
-  font-size: clamp(1.8rem, 4vw, 2.6rem);
-  margin-bottom: 0.6rem;
+  font-size: var(--t-h1);
+  margin-bottom: var(--s-3);
 }
 
 .compare-subtitle {
-  color: var(--text-dim);
+  color: var(--p-muted);
   max-width: 640px;
-  margin: 0 auto 1.5rem;
+  margin: 0 auto var(--s-5);
 }
 
-.guide-section {
+.guide-section.card {
   max-width: 900px;
-  margin: 2.5rem auto 0;
-  padding: 2rem;
-  background: var(--panel-solid);
-  border: 1px solid var(--panel-border);
-  border-radius: 16px;
+  margin: var(--s-7) auto 0;
   line-height: 1.7;
 }
 
 .guide-section h2,
 .guide-section h3 {
   font-family: var(--font-display);
-  color: var(--text);
+  color: var(--p-ink);
 }
 
 .guide-section h2 {
-  font-size: 1.45rem;
-  margin: 0 0 0.75rem;
+  font-size: var(--t-h3);
+  margin: 0 0 var(--s-3);
 }
 
 .guide-section h3 {
-  font-size: 1.15rem;
-  margin: 1.5rem 0 0.5rem;
+  font-size: var(--t-card);
+  margin: var(--s-5) 0 var(--s-2);
 }
 
 .guide-section p,
 .guide-section li,
 .metrics-table td {
-  color: var(--text-dim);
-  font-size: 0.95rem;
+  color: var(--p-muted);
+  font-size: var(--t-small);
 }
 
 .guide-section a {
-  color: var(--accent);
+  color: var(--p-accent);
 }
 
 .metrics-table {
   width: 100%;
   border-collapse: collapse;
-  margin: 1rem 0;
-  font-size: 0.9rem;
+  margin: var(--s-4) 0;
 }
 
 .metrics-table th,
 .metrics-table td {
   text-align: left;
-  padding: 0.65rem 0.75rem;
-  border-bottom: 1px solid var(--panel-border);
+  padding: var(--s-3);
+  border-bottom: 1px solid var(--line);
 }
 
 .metrics-table th {
-  color: var(--text);
+  color: var(--p-ink);
   font-family: var(--font-display);
 }
 
@@ -379,25 +407,18 @@
   }
 }
 
-@media (max-width: 390px) {
-  .compare-hero {
-    padding: 1.5rem 0.75rem 1rem;
-  }
-
-  .cmp-card {
-    padding: 0.9rem;
-  }
-
-  .guide-section {
-    padding: 1.1rem;
+@media (max-width: 768px) {
+  .site-header nav {
+    width: 100%;
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
+@media (max-width: 390px) {
+  html[data-type="software"] main.page-container > section.compare-hero {
+    padding: var(--s-5) var(--s-3) var(--s-4);
+  }
+
+  .guide-section.card {
+    padding: var(--s-4);
   }
 }

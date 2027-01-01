@@ -6,14 +6,17 @@ The data module receives a decoded index and a decoded slug list. It does not pa
 
 ## Index
 
-Phase 1 loads `/data/expansion/index.json` (shared data-index). The page does not fetch `wrecks_combined.json`, `globe-slim.json`, or `incidents.js`.
+The page loads `/data/expansion/index.json` and `/data/expansion/meta.json`. It does not fetch `wrecks_combined.json`, `globe-slim.json`, `incidents.js`, or any test fixture.
 
 Accepted shapes:
 
+- `columns-v1` (`n`, `format`, `fields`, `dicts`, `columns`, `slugExceptions`)
 - `{ n, rows, aliases? }`
 - a bare array of rows
 
 Row fields used: `slug, name, year|null, date|null, lat, lon, cls, deaths|null, deathsText|null, seaId, precision, periodId, regionId, oceanId`.
+
+`meta.json` label tables (`periods`, `regions`, `oceans`, and `seas` when present) turn derived ids into human labels. Raw ids such as `north-atlantic` are not shown when a label exists.
 
 Optional honesty flags, read only when present:
 
@@ -23,7 +26,16 @@ Optional honesty flags, read only when present:
 
 `deaths: null` = Unknown. `deaths: 0` = recorded zero. A range lives in `deathsText` (or a non-numeric `deaths` string) and is not converted to an integer.
 
-Until the shared index lands, tests use `assets/expansion/features/compare/fixture-index.json`.
+Tests load `tests/expansion/t4/fixtures/index.json` and `tests/expansion/t4/fixtures/meta.json`. Those files stay out of `assets/` and are never requested by the page.
+
+## Formatters
+
+Display numbers use the shared formatter contract:
+
+- `formatNumber(1500)` → `1,500`
+- `formatRange(4800, 7000)` → `4,800–7,000`
+- `formatYear` leaves years ungrouped
+- `formatDate` returns the catalogue date string unchanged (`1912-04-15`, `9 December 1971`, `28 September 1994`)
 
 ## `compareQuery(index, ids)`
 

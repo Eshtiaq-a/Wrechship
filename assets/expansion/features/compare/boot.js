@@ -12,7 +12,13 @@ function selectedRows(index, slugs) {
   const rows = [];
   for (const slug of slugs) {
     const row = resolveRow(index, slug);
-    if (row) rows.push(row);
+    if (row) {
+      const seaLabels = index.meta && index.meta.seas && index.meta.seas.labels;
+      rows.push({
+        ...row,
+        seaLabel: (seaLabels && row.seaId && seaLabels[row.seaId]) || row.seaId || row.sea || null,
+      });
+    }
   }
   return rows;
 }
@@ -25,7 +31,7 @@ async function boot() {
   let index;
   try {
     const loaded = await adapters.loadIndex();
-    index = loaded && loaded.bySlug instanceof Map ? loaded : normalizeIndex(loaded);
+    index = loaded && loaded.bySlug instanceof Map ? loaded : normalizeIndex(loaded, loaded && loaded.meta);
   } catch (error) {
     root.replaceChildren();
     const message = document.createElement("p");

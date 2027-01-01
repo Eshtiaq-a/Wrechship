@@ -2,27 +2,25 @@
 
 Role: T4 dev / team lead  
 Branch: `expansion/t4-dev` (requested `expansion/t4/dev`; Git cannot store both `expansion/t4` and `expansion/t4/dev`)  
-Base: `expansion/integration` (`3bc769fb7`)  
-Commit: `f15bb0f491bc14a36a387c25e4a099738bf33d6f`  
+Base: `expansion/t4`  
 PR: https://github.com/Eshtiaq-a/Wrechship/pull/14
 
 ## Files changed
 
 - `compare/index.html` — upgraded in place
-- `assets/expansion/features/compare/**` — query, URL, UI, boot, CSS, phase-1 fixture
+- `assets/expansion/features/compare/**` — query, URL, UI, boot, format, CSS
 - `docs/expansion/contracts/t4-query.md`
 - `docs/expansion/teams/t4-report.md`
-- `tests/expansion/t4/dev_compare_query.mjs`
-- `tests/expansion/t4/dev_url_compat.mjs`
-- `tests/expansion/t4/dev_chrome_smoke.mjs`
+- `tests/expansion/t4/*.test.mjs`
+- `tests/expansion/t4/fixtures/index.json` and `meta.json` (tests only; not deployed)
 
 ## Contracts used
 
 - `compareQuery(index, ids) -> { rows, missing }`
-- Index row fields from `OWNERSHIP.md`
+- Index `columns-v1` plus `meta.json` label tables from PR #13
+- Shared formatter contract: `formatNumber`, `formatYear`, `formatDate`, `formatRange`
 - URL keys `ids`, `a`, `b`
-- Data modules receive decoded ids and do not parse `location.search`
-- Shared `loadIndex` / `escapeHtml` used when those modules exist; otherwise T4 compat stubs
+- Homepage palette and classes from `index.html` / `system.css` / `cards.css` until the design-system tokens land
 
 ## What changed vs the old page
 
@@ -30,35 +28,115 @@ The old page compared exactly two wrecks from `wrecks_combined.json` (5,603 rows
 
 The upgraded page:
 
-- Loads `/data/expansion/index.json` (full catalogue index; fixture used until shared data-index lands)
+- Loads `/data/expansion/index.json` and `/data/expansion/meta.json`. It never fetches a test fixture.
 - Compares 2–6 wrecks
 - Keeps `?a=&b=` and adds `?ids=`
 - Resolves wreck-page slugs (`titanic`) and legacy name slugs (`rms-titanic`)
 - Shows Unknown casualties with an Unknown badge; ranges stay ranges; recorded 0 stays 0
+- Formats counts with thousands separators (`1,500`, `4,800–7,000`)
+- Shows catalogue dates unchanged (`1912-04-15`, `9 December 1971`)
+- Shows human labels from the meta tables (`North Atlantic, off Newfoundland`, `Atlantic Ocean`, `Europe (derived)`)
 - Highlights a higher casualty count only when every compared value is a known integer
 - Marks region/ocean Derived; country only if labelled derived, otherwise Unavailable
 - Cause/conflict Unavailable; significance only from notable/deadliest membership
 - Links each wreck to `/wreck/<slug>/`
 - Accessible combobox search
 - Table at 1440; stacked cards at 390
-- Preserves canonical `https://www.wreckship.me/compare/` and existing SEO tags
 - Builds result DOM with `textContent` / `createElement`
+- Uses homepage colours, surfaces, type, and radii for the table and cards
+
+## Fixture move
+
+`fixture-index.json` no longer lives under `assets/`. Tests read `tests/expansion/t4/fixtures/`. Runtime `compat.js` fetches only `/data/expansion/meta.json` and `/data/expansion/index.json`. Chrome smoke asserts the page never requests a URL containing `fixture`.
+
+## Header / nav / footer
+
+The compare page keeps the original `/compare/` header, nav destinations, and footer markup:
+
+```html
+<header class="site-header">
+  <a href="/" class="brand"><span class="dot"></span>WRECKSHIP</a>
+  <nav aria-label="Main Navigation">Home Globe Wrecks Explore API About</nav>
+</header>
+```
+
+`/deadliest/` uses a different header (`brand-group` + `ul.site-nav` and different destinations). Changing compare to that markup would drop API/About and add Deadliest/Map. The original compare nav was already underlined because `pages.css` styles `.site-nav a`, not bare `nav a`. `page.css` now gives those original links the same no-underline, wrapping treatment.
+
+Before/after 390px header shots:
+
+- `/opt/cursor/artifacts/t4-compare-390-header-before.png`
+- `/opt/cursor/artifacts/t4-compare-390-header-after.png`
+
+## SEO preservation
+
+Original `/compare/` on `expansion/t4` vs this branch.
+
+### `<head>` tags
+
+| Tag | Before | After |
+|---|---|---|
+| charset UTF-8 | present | present |
+| viewport | present | present |
+| `<title>` Compare Shipwrecks Side by Side \| Wreckship | present | present, unchanged |
+| meta description | two wrecks, great-circle distance | updated: two to six wrecks, Unknown stays Unknown. Great-circle is gone from the page, so the old claim was wrong. |
+| meta keywords | present | present, unchanged |
+| canonical `https://www.wreckship.me/compare/` | present | present, unchanged |
+| robots index,follow,max-image-preview:large | present | present, unchanged |
+| og:type, site_name, locale, url, title, image, width, height, alt | present | present |
+| og:description | same old two-wreck / great-circle text | updated with the meta description |
+| twitter:card, title, image | present | present |
+| twitter:description | same old text | updated with the meta description |
+| favicon `/favicon.png` | present | present |
+| Google fonts link | present | present, plus Funnel faces used by the homepage |
+| `/pages.css` | present | present |
+| inline compare CSS | ~900 lines in `<style>` | moved to `page.css`; not indexable copy |
+
+### JSON-LD
+
+Before: one `@graph` with `WebPage` (`https://www.wreckship.me/compare/#page`) and `BreadcrumbList` (Home → Compare Shipwrecks).  
+After: same `@graph`, same URLs and names. The `WebPage` description matches the updated meta description because the old great-circle sentence is no longer true.
+
+No FAQPage block existed before or after.
+
+### Indexable text
+
+| Section | Before | After |
+|---|---|---|
+| H1 Compare Shipwrecks | present | present |
+| Hero subtitle | two wrecks, visual charts | two to six wrecks, documented catalogue facts, Unknown stays Unknown. Charts were removed, so the old subtitle was wrong. |
+| Guide H2 How Side-by-Side Shipwreck Comparison Works | present | present |
+| Guide intro | two wrecks, bar charts, Haversine km | full-catalogue search, `?a=&b=` and `?ids=`, Unknown never treated as zero. Charts and Haversine were removed. |
+| Shareable URL paragraph | `?a=&b=` | kept, plus `?ids=` |
+| H3 Key Metrics Compared + metrics table | date, casualties, class, location/distance, primary sources | date, casualties, class, location, dossier links. Distance and source lists are not on the upgraded page, so those rows would have been false. |
+| H3 Continue Exploring | wrecks, explore, globe, API links | present, same links |
+| Empty-state H2 | Select two shipwrecks | Select at least two shipwrecks (runtime UI) |
+
+## Visual reference
+
+The owner asked for the homepage look. `page.css` is structural. Surfaces use `.card`, buttons use `.btn`, badges use `.badge`, and colours come from the homepage `--p-*` values (`#0a0d14`, `#131824`, `#e9edf3`, `#8891a1`, `#5ab9fc`). No new colour values were added. When the design-system tokens merge, those `--p-*` assignments can be swapped.
+
+Homepage next to compare:
+
+- `/opt/cursor/artifacts/t4-homepage-1440.png`
+- `/opt/cursor/artifacts/t4-compare-1440-titanic-bismarck.png`
+- `/opt/cursor/artifacts/t4-homepage-390.png`
+- `/opt/cursor/artifacts/t4-compare-390-cards.png`
 
 ## URL compatibility proof
 
-- Parse `?a=titanic&b=bismarck` → `titanic`, `bismarck` (wreck-page Compare links)
-- Parse `?a=rms-titanic&b=bismarck` → resolves to `/wreck/titanic/`
+- Parse `?a=titanic&b=bismarck` → `titanic`, `bismarck`
+- Parse `?a=rms-titanic&b=bismarck` → `/wreck/titanic/`
 - Parse `?ids=titanic,lusitania,estonia` → three columns
 - Write two wrecks as `?a=&b=`; write three as `?ids=`
-- Headless Chrome loaded those URLs and rendered the named wrecks
 
 ## Tests run + results
 
 ```
-node tests/expansion/t4/dev_compare_query.mjs   # 32 passed
-node tests/expansion/t4/dev_url_compat.mjs      # 12 passed
-node tests/expansion/t4/dev_chrome_smoke.mjs    # 18 passed (1440 and 390)
+node --test tests/expansion/                 # Node 20 discovers the *.test.mjs files
+node --test tests/expansion/**/*.test.mjs    # 19 passed (12 query + 5 URL + 2 Chrome)
 ```
+
+On this VM (Node 24) the directory form does not recurse; the glob runs the same files.
 
 Screenshots:
 
@@ -66,21 +144,20 @@ Screenshots:
 - `/opt/cursor/artifacts/t4-compare-1440-three.png`
 - `/opt/cursor/artifacts/t4-compare-1440-unknown.png`
 - `/opt/cursor/artifacts/t4-compare-390-cards.png`
+- `/opt/cursor/artifacts/t4-compare-390-header-before.png`
+- `/opt/cursor/artifacts/t4-compare-390-header-after.png`
+- `/opt/cursor/artifacts/t4-homepage-1440.png`
+- `/opt/cursor/artifacts/t4-homepage-390.png`
 
 Catalogue SHA-256 unchanged: `1657f9cd9412ddebbc75b0e8e9f61c1695ddba4bde943535cd8aa258a20cd1dd`
 
 ## Known limitations
 
-- Shared foundation (`index.json`, shared JS, UI kit) is not merged yet. Phase 1 stubs the published contracts. Smoke serves the T4 fixture at `/data/expansion/index.json`.
-- Significance and derived country appear only when the index row carries those flags. The shared index schema may omit them; the page then shows Unavailable.
-- UI kit (`ui-kit.js`, `expansion.css`) is linked/ready to wire after `expansion/shared/*` merges into `expansion/integration`.
-- Test specialist branch `expansion/t4/test` is not merged yet.
-- Git cannot store both `expansion/t4` and `expansion/t4/dev`. Sibling teams already use hyphen specialist branches (`expansion/t1-data`, `expansion/t6-data`). This work is on `expansion/t4-dev` and the PR targets `expansion/t4`.
+- Shared index, shared JS, UI kit, and design-system tokens are not merged yet. Compare uses homepage values now.
+- Significance and derived country appear only when the index row carries those flags.
+- Titanic’s derived region is Unknown because longitude −49.9469 sits outside the PR #13 north-america box.
+- Git cannot store both `expansion/t4` and `expansion/t4/dev`. This work stays on `expansion/t4-dev`.
 
 ## Handoff to lead
 
-Dev work is on `expansion/t4-dev`. After the test specialist finishes, merge their branch into `expansion/t4`. When shared PRs land, merge `expansion/integration` into this branch and switch boot to the published modules.
-
-Specialist branches merged: none yet  
-Page wired: yes, against contracts + fixture  
-Remaining blockers: shared index/JS/UI kit; T4 test specialist
+Review fixes are on `expansion/t4-dev`. After shared PRs land, merge `expansion/integration` and swap homepage `--p-*` values for the published tokens.

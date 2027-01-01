@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-type="software" data-radius="sharp" data-ground="sky" data-buttons="solid">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Compare Shipwrecks Side by Side | Wreckship</title>
-  <meta name="description" content="Compare any two documented shipwrecks side by side by date, recorded casualties, vessel class, location, great-circle distance, and coordinate precision.">
+  <meta name="description" content="Compare two to six documented shipwrecks side by side by date, recorded casualties, vessel class, location, and coordinate precision. Unknown casualties stay Unknown.">
   <meta name="keywords" content="compare shipwrecks, shipwreck comparison, Titanic vs Britannic, Wilhelm Gustloff vs Doña Paz, maritime disaster comparison, shipwreck casualties compared">
   <link rel="canonical" href="https://www.wreckship.me/compare/">
   <meta name="robots" content="index,follow,max-image-preview:large">
@@ -15,7 +15,7 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:url" content="https://www.wreckship.me/compare/">
   <meta property="og:title" content="Compare Shipwrecks Side by Side | Wreckship">
-  <meta property="og:description" content="Compare any two documented shipwrecks side by side by date, recorded casualties, vessel class, location, great-circle distance, and coordinate precision.">
+  <meta property="og:description" content="Compare two to six documented shipwrecks side by side by date, recorded casualties, vessel class, location, and coordinate precision. Unknown casualties stay Unknown.">
   <meta property="og:image" content="https://www.wreckship.me/assets/social/og-default.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -24,7 +24,7 @@
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Compare Shipwrecks Side by Side | Wreckship">
-  <meta name="twitter:description" content="Compare any two documented shipwrecks side by side by date, recorded casualties, vessel class, location, great-circle distance, and coordinate precision.">
+  <meta name="twitter:description" content="Compare two to six documented shipwrecks side by side by date, recorded casualties, vessel class, location, and coordinate precision. Unknown casualties stay Unknown.">
   <meta name="twitter:image" content="https://www.wreckship.me/assets/social/og-default.png">
 
   <link rel="icon" href="/favicon.png">
@@ -38,7 +38,7 @@
         "@id": "https://www.wreckship.me/compare/#page",
         "url": "https://www.wreckship.me/compare/",
         "name": "Compare Shipwrecks Side by Side | Wreckship",
-        "description": "Compare any two documented shipwrecks side by side by date, recorded casualties, vessel class, location, great-circle distance, and coordinate precision.",
+        "description": "Compare two to six documented shipwrecks side by side by date, recorded casualties, vessel class, location, and coordinate precision. Unknown casualties stay Unknown.",
         "isPartOf": {
           "@id": "https://www.wreckship.me/#site"
         }
@@ -53,8 +53,23 @@
     ]
   }
   </script>
+  <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..700&family=Funnel+Sans:wght@400..600&family=Plus+Jakarta+Sans:wght@500;600;700&family=Inter:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/assets/system.css">
+  <link rel="stylesheet" href="/assets/assets/ui/cards.css">
+  <link rel="stylesheet" href="/assets/assets/backgrounds/backgrounds.css">
+  <style>:root {
+    --p-bg: #0a0d14; --p-surface: #131824; --p-ink: #e9edf3; --p-muted: #8891a1;
+    --p-accent: #5ab9fc; --p-accent-ink: #0a0d14; --p-action: #5ab9fc; --p-action-ink: #0a0d14;
+    --p-inv-bg: #e9edf3; --p-inv-surface: #d7dbe1; --p-inv-ink: #0a0d14; --p-inv-muted: #54575f;
+    --p-inv-accent: #0a0d14; --p-inv-accent-ink: #e9edf3; --p-inv-action: #0a0d14; --p-inv-action-ink: #e9edf3;
+    --font-display: "Funnel Display", system-ui, sans-serif;
+    --font-text: "Funnel Sans", system-ui, sans-serif;
+    --font-mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    --display-weight: 400;
+    --display-tracking: -0.03em;
+    --display-tracking-xl: -0.04em;
+  }</style>
   <link rel="stylesheet" href="/pages.css">
-  <link rel="stylesheet" href="/assets/expansion/expansion.css">
   <link rel="stylesheet" href="/assets/expansion/features/compare/page.css">
 </head>
 <body>
@@ -68,15 +83,15 @@
   <main id="main" class="page-container">
     <section class="compare-hero">
       <h1 class="compare-title">Compare Shipwrecks</h1>
-      <p class="compare-subtitle">Select two to six shipwrecks from the full catalogue and compare documented facts side by side. Unknown casualties stay Unknown.</p>
+      <p class="compare-subtitle">Select two to six shipwrecks to compare side by side with documented catalogue facts. Unknown casualties stay Unknown.</p>
     </section>
 
     <div id="compare-app"></div>
 
-    <section class="guide-section" aria-labelledby="compare-guide-heading">
+    <section class="card guide-section" aria-labelledby="compare-guide-heading">
       <h2 id="compare-guide-heading">How Side-by-Side Shipwreck Comparison Works</h2>
-      <p><strong>Wreckship Compare</strong> lets historians, students, and researchers place documented maritime incidents side by side. Search the full catalogue by vessel name, sinking year, or sea to generate an aligned fact table. Two-wreck links keep the shareable query <code>?a=&lt;slug&gt;&amp;b=&lt;slug&gt;</code>. Three to six wrecks use <code>?ids=slug1,slug2,...</code>.</p>
-      <p>Every comparison reads catalogue fields only. Missing casualty counts are shown as Unknown, never as zero. Cause and conflict are unavailable. Region and ocean appear only as derived labels.</p>
+      <p><strong>Wreckship Compare</strong> lets historians, students, and researchers place documented maritime incidents side by side. Search the full catalogue by vessel name, sinking year, or sea/water body to generate an aligned fact table. Two-wreck links keep the shareable query <code>?a=&lt;slug&gt;&amp;b=&lt;slug&gt;</code>. Three to six wrecks use <code>?ids=slug1,slug2,...</code>.</p>
+      <p>Every comparison updates the page URL with shareable query parameters, making it straightforward to bookmark or cite specific pairings—for example, comparing two World War II naval losses, two passenger liner sinkings, or incidents in the same ocean basin. Missing casualty counts stay Unknown and are never treated as zero.</p>
 
       <h3>Key Metrics Compared</h3>
       <table class="metrics-table">
@@ -89,19 +104,19 @@
         <tbody>
           <tr>
             <td><strong>Date &amp; Year of Loss</strong></td>
-            <td>Documented sinking date and year, or Unknown when the catalogue date cannot be parsed</td>
+            <td>Documented sinking date as the catalogue records it, plus the parsed year or Unknown</td>
           </tr>
           <tr>
             <td><strong>Recorded Casualties</strong></td>
-            <td>Published fatality totals; ranges stay ranges; Unknown when unverified. A highest-known highlight appears only when every compared count is a known integer</td>
+            <td>Published fatality totals with thousands separators; ranges stay ranges; labeled <em>Unknown</em> when unverified. A highest-known highlight appears only when every compared count is a known integer</td>
           </tr>
           <tr>
             <td><strong>Vessel Category</strong></td>
-            <td>Catalogue class label such as military, ferry, submarine, cargo, environmental, or other</td>
+            <td>Standardized class: Military, Ferry/Passenger, Submarine, Cargo, Environmental, Submersible, or Other</td>
           </tr>
           <tr>
             <td><strong>Location</strong></td>
-            <td>Sea or water body, decimal-degree coordinates, and coordinate precision. Region and ocean are marked Derived</td>
+            <td>Sea or water body, decimal-degree coordinates, and coordinate precision. Region and ocean use the index label tables and are marked Derived</td>
           </tr>
           <tr>
             <td><strong>Dossier links</strong></td>

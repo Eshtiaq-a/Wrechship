@@ -1,0 +1,64 @@
+{
+  "n": 16,
+  "generated": "t4-test-fixture",
+  "catalogueSha256": "1657f9cd9412ddebbc75b0e8e9f61c1695ddba4bde943535cd8aa258a20cd1dd",
+  "fields": {},
+  "periods": {
+    "derived": true,
+    "labels": {
+      "pre-1800": "Before 1800",
+      "1800-1869": "1800–1869",
+      "1870-1913": "1870–1913",
+      "1914-1918": "1914–1918",
+      "1919-1938": "1919–1938",
+      "1939-1945": "1939–1945",
+      "1946-1999": "1946–1999",
+      "2000-2026": "2000–2026"
+    }
+  },
+  "regions": {
+    "derived": true,
+    "labels": {
+      "arctic": "Arctic (derived)",
+      "antarctic": "Antarctic (derived)",
+      "europe": "Europe (derived)",
+      "africa": "Africa (derived)",
+      "north-america": "North America (derived)",
+      "south-america": "South America (derived)",
+      "asia": "Asia (derived)",
+      "oceania": "Oceania (derived)"
+    }
+  },
+  "oceans": {
+    "derived": true,
+    "labels": {
+      "atlantic": "Atlantic Ocean",
+      "pacific": "Pacific Ocean",
+      "indian": "Indian Ocean",
+      "arctic": "Arctic Ocean",
+      "southern": "Southern Ocean",
+      "celtic-sea-off-old-head-of-kinsale-ireland": "Celtic Sea, off Old Head of Kinsale, Ireland",
+      "baltic-sea-off-stolpmunde-ustka-poland": "Baltic Sea, off Stolpmünde (Ustka), Poland",
+      "tablas-strait-philippines": "Tablas Strait, Philippines",
+      "capsized-yangtze-river-china": "Capsized, Yangtze River, China",
+      "test-sea": "Test Sea",
+      "new-york-harbor": "New York Harbor"
+    }
+  },
+  "seas": {
+    "derived": false,
+    "labels": {
+      "north-atlantic-off-newfoundland": "North Atlantic, off Newfoundland",
+      "international-waters": "international waters",
+      "north-atlantic-west-of-brest-france": "North Atlantic, west of Brest, France",
+      "celtic-sea-off-old-head-of-kinsale-ireland": "Celtic Sea, off Old Head of Kinsale, Ireland",
+      "baltic-sea-off-stolpmunde-ustka-poland": "Baltic Sea, off Stolpmünde (Ustka), Poland",
+      "tablas-strait-philippines": "Tablas Strait, Philippines",
+      "atlantic-ocean-off-the-isles-of-scilly-england": "Atlantic Ocean, off the Isles of Scilly, England",
+      "capsized-yangtze-river-china": "Capsized, Yangtze River, China",
+      "test-sea": "Test Sea",
+      "thames": "Thames",
+      "new-york-harbor": "New York Harbor"
+    }
+  }
+}

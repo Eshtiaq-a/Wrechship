@@ -1,10 +1,14 @@
 /**
- * Phase-1 stubs for shared JS contracts.
- * Used only when /assets/expansion/*.js has not landed yet.
- * Signatures match OWNERSHIP.md handoff contracts.
+ * Phase-1 loader for the published expansion index.
+ * Never falls back to a test fixture. Never fetches wrecks_combined.json.
  */
 
-import { getBySlug as queryGetBySlug, knownDeaths as queryKnownDeaths, deathsLabel as queryDeathsLabel, normalizeIndex } from "./query.js";
+import {
+  getBySlug as queryGetBySlug,
+  knownDeaths as queryKnownDeaths,
+  deathsLabel as queryDeathsLabel,
+  normalizeIndex,
+} from "./query.js";
 
 export function escapeHtml(value) {
   return String(value ?? "")
@@ -15,13 +19,23 @@ export function escapeHtml(value) {
     .replace(/'/g, "&#39;");
 }
 
-export async function loadIndex() {
-  const response = await fetch("/data/expansion/index.json", { credentials: "same-origin" });
+async function fetchJson(url) {
+  const response = await fetch(url, { credentials: "same-origin" });
   if (!response.ok) {
-    throw new Error(`Expansion index unavailable (${response.status})`);
+    throw new Error(`${url} unavailable (${response.status})`);
   }
-  const raw = await response.json();
-  return normalizeIndex(raw);
+  return response.json();
+}
+
+export async function loadIndex() {
+  let meta = {};
+  try {
+    meta = await fetchJson("/data/expansion/meta.json");
+  } catch {
+    meta = {};
+  }
+  const raw = await fetchJson("/data/expansion/index.json");
+  return normalizeIndex(raw, meta);
 }
 
 export function getBySlug(index, slug) {
@@ -49,7 +63,22 @@ export async function loadSharedAdapters() {
 
   try {
     const data = await import("/assets/expansion/data.js");
-    if (typeof data.loadIndex === "function") adapters.loadIndex = data.loadIndex;
+    if (typeof data.loadIndex === "function") {
+      adapters.loadIndex = async () => {
+        try {
+          const loaded = await data.loadIndex();
+          if (loaded && loaded.format === "columns-v1") {
+            return normalizeIndex(loaded, loaded.meta || {});
+          }
+          if (loaded && Array.isArray(loaded.rows)) {
+            return normalizeIndex(loaded, loaded.meta || {});
+          }
+          return normalizeIndex(loaded, loaded && loaded.meta);
+        } catch {
+          return loadIndex();
+        }
+      };
+    }
     if (typeof data.getBySlug === "function") adapters.getBySlug = data.getBySlug;
     adapters.source = "shared-js";
   } catch {
@@ -68,7 +97,7 @@ export async function loadSharedAdapters() {
     if (typeof format.knownDeaths === "function") adapters.knownDeaths = format.knownDeaths;
     if (typeof format.deathsLabel === "function") adapters.deathsLabel = format.deathsLabel;
   } catch {
-    // Shared format.js is not merged yet.
+    // Shared format.js is not merged yet. Local format.js matches the contract.
   }
 
   return adapters;
