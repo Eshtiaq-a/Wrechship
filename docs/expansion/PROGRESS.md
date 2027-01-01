@@ -1,9 +1,9 @@
 # Expansion progress
 
-**Stage:** A+B complete (reconnaissance, design, ownership). No feature code in this stage.  
-**Branch:** `expansion/integration`  
-**Base:** `main` `79014478230d98e5827d12db4a3d420d3a664320` (PR #6 and PR #7 merged)  
-**Staffing:** 37 agents. Shared foundation counted as 3 named engineers so the listed roles sum to 37.
+**Stage:** Wave 1 in progress. Design docs approved. Integration owner on standby.  
+**Branch:** `expansion/integration` @ `4b518ceca`  
+**Base:** `main` `79014478230d98e5827d12db4a3d420d3a664320`  
+**Staffing:** 37 agents. Shared foundation = 3 named engineers.
 
 ## Measurements
 
@@ -32,20 +32,38 @@
 
 `enrich_pilot.py --dry-run` rewrote pilot artifacts; those files were restored. Feature teams must not run it.
 
+## Wave 1 roster
+
+Launched in parallel off `expansion/integration`. Foundation PRs target `expansion/integration`. Integration merges only after contract review + tests.
+
+| Role | Branch | Status |
+|---|---|---|
+| data-index | `expansion/shared/data-index` | launched; PR pending |
+| shared-JS | `expansion/shared/shared-js` | launched; PR pending |
+| design-system | `expansion/shared/design-system` | launched; PR pending |
+| T1 data | `expansion/t1/data` | launched; stub against contracts |
+| T2 lead | `expansion/t2/lead` | launched; stub against contracts |
+| T3 historian | `expansion/t3/historian` | launched; `expansion/t3` exists |
+| T4 dev | `expansion/t4/dev` | launched; stub against contracts |
+| T6 data | `expansion/t6/data` | launched; stub against contracts |
+| T7 question generator | `expansion/t7/data` | launched; stub against contracts |
+
+Idle this wave: T1 lead/UI/test, T2 UI/test, T3 fact-check/template/test, T4 test, T5, T6 charts/test, T7 UI/test, T8, Review, QA.
+
 ## Team status
 
 | Team | Agents | Status |
 |---|---:|---|
-| Integration | owner | Stage A+B docs landed |
-| Shared foundation | 3 | not started |
-| T1 Explorer | 4 | blocked on shared index |
-| T2 Timeline | 3 | blocked on shared index |
-| T3 Stories | 4 | can research in parallel after brief |
-| T4 Compare | 2 | blocked on shared index |
-| T5 Embeds | 3 | blocked on shared index + security note |
-| T6 Stats | 3 | blocked on stats generator |
-| T7 Quiz | 3 | blocked on index + T1 URL keys |
-| T8 Challenges | 2 | blocked on index; reuse `/explore/` |
+| Integration | owner | waiting on 3 foundation PRs |
+| Shared foundation | 3 | in progress |
+| T1 Explorer | 4 | data launched; rest blocked on shared |
+| T2 Timeline | 3 | lead launched; rest blocked on shared |
+| T3 Stories | 4 | historian launched |
+| T4 Compare | 2 | dev launched |
+| T5 Embeds | 3 | blocked on shared + security note |
+| T6 Stats | 3 | data launched |
+| T7 Quiz | 3 | question generator launched |
+| T8 Challenges | 2 | blocked on index |
 | Review | 4 | after feature pages exist |
 | QA Alpha | 3 | after integration candidate |
 | QA Beta | 3 | after integration candidate |
@@ -76,4 +94,4 @@
 
 ## Next
 
-Launch Wave 1 shared foundation with `AGENT-BRIEF-TEMPLATE.md`. Integration updates this file after each team merge.
+Merge foundation PRs after contract review. Apply data-index `build.mjs` request so `npm run build` emits `dist/data/expansion/*`. Re-measure `dist/` after each merge.
