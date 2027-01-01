@@ -1,9 +1,9 @@
-name: Autonomous Enrichment Batch (400 Records)
+name: Autonomous Enrichment Batch (1,000 Records)
 
 on:
   schedule:
-    # Runs every 2 hours in GitHub's cloud (24/7 even when laptop is off)
-    - cron: "0 */2 * * *"
+    # Runs every hour in GitHub's cloud (24/7 even when laptop is off)
+    - cron: "0 * * * *"
   workflow_dispatch:
     inputs:
       force_run:
@@ -56,7 +56,7 @@ jobs:
           python3 -m pip install --quiet pytest
           npm ci --quiet
 
-      - name: Run 400-record enrichment batch & stage migration
+      - name: Run 1,000-record enrichment batch & stage migration
         id: enrich
         run: |
           python3 - <<'PY'
@@ -73,11 +73,19 @@ jobs:
               sys.exit(0)
 
           offset = int(cursor["next_offset"])
-          limit = int(cursor["batch_size"])
+          target_batch = 1000
+          cursor["batch_size"] = target_batch
+          milestone_every = int(cursor.get("milestone_every", 2000))
+          last_audited = int(cursor.get("last_milestone_audited", 2000))
+          next_milestone = last_audited + milestone_every
           total = int(cursor["total_catalogue"])
           if offset >= total:
               print("All 20,930 records processed!")
               sys.exit(0)
+
+          # Cap at next_milestone (unless force_run) so every 2,000-record audit lands cleanly
+          remaining_to_milestone = max(1, next_milestone - offset) if not force else target_batch
+          limit = min(target_batch, remaining_to_milestone, total - offset)
 
           run_id = f"auto-{offset:05d}"
           cmd = [
@@ -85,7 +93,7 @@ jobs:
               "--run-id", run_id,
               "--offset", str(offset),
               "--limit", str(limit),
-              "--workers", "4",
+              "--workers", "6",
           ]
           subprocess.run(cmd, check=True)
 
