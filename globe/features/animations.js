@@ -38,8 +38,12 @@ export function initAnimationEnhancements() {
     });
   }
   
-  // 3. Add caustics water effect to globe ocean
+  const isMobileOrCoarse = () =>
+    window.matchMedia && window.matchMedia('(max-width: 1023px), (pointer: coarse)').matches;
+
+  // 3. Add caustics water effect to globe ocean (desktop fine-pointer only)
   function addCausticsToGlobe() {
+    if (isMobileOrCoarse()) return;
     // This will be applied to the globe canvas container
     const app = document.getElementById('app');
     if (app) {
@@ -120,8 +124,9 @@ export function initAnimationEnhancements() {
     });
   }
   
-  // 4. Add cursor-spotlight to globe sidebar panels
+  // 4. Add cursor-spotlight to globe sidebar panels (desktop fine-pointer only)
   function addCursorSpotlightToSidebar() {
+    if (isMobileOrCoarse()) return;
     const sidebar = document.getElementById('sidebar');
     if (!sidebar) return;
     
