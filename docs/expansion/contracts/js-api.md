@@ -84,9 +84,10 @@ T2 share links should use `yearFrom` / `yearTo` (published keys). `from` / `to` 
 - `deathsMin >= 1` excludes Unknown and recorded zero
 - `deathsMin = 0` keeps recorded zero and still excludes Unknown
 - `deaths=unknown` selects Unknown only (not zero, not ranges)
+- `deaths=range` selects recorded-range rows only
 - Does not paginate; UI slices with `page` (50 rows on T1)
 
-`facetCounts` defaults to `excludeSelf: true` (a facet’s counts ignore that facet’s own selection). Unknown buckets are keyed `unknown`. Deaths facet values are `unknown` | `known`.
+`facetCounts` defaults to `excludeSelf: true` (a facet’s counts ignore that facet’s own selection). Unknown buckets are keyed `unknown`. Deaths facet values are `unknown` | `range` | `known`.
 
 Sort keys: `name`, `-name`, `year`, `-year`, `deaths`, `-deaths`, `slug`. Unknown year/deaths sort last on ascending order.
 

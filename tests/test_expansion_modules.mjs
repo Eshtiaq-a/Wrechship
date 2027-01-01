@@ -288,6 +288,10 @@ assert(unknownDeaths.every((r) => deathsKind(r) === 'unknown'), 'deaths=unknown 
 assert(!unknownDeaths.some((r) => r.slug === 'recorded-zero-demo'), 'recorded zero is not unknown deaths');
 assert(!unknownDeaths.some((r) => r.slug === 'range-deaths-demo'), 'range is not unknown deaths');
 
+const rangeDeaths = applyFilters(index, readState('deaths=range'));
+eq(rangeDeaths.map((r) => r.slug), ['range-deaths-demo'], 'deaths=range selects range rows only');
+assert(!rangeDeaths.some((r) => deathsKind(r) === 'unknown'), 'deaths=range excludes Unknown');
+
 const zeroBucket = applyFilters(index, { deaths: ['0'] });
 eq(zeroBucket.map((r) => r.slug), ['recorded-zero-demo'], 'deaths=0 is recorded zero only');
 
@@ -315,6 +319,7 @@ eq(counts.deaths.unknown, 1, 'deaths unknown among year=1912 rows');
 eq(counts.deaths.known, 1, 'deaths known among year=1912 rows');
 const allCounts = facetCounts(index, {});
 eq(allCounts.deaths.unknown, 3, 'fixture unknown deaths count');
+eq(allCounts.deaths.range, 1, 'fixture range deaths count');
 eq(allCounts.year.unknown, 2, 'fixture unknown year count');
 
 const countsNoSelf = facetCounts(index, { year: 1912 }, { excludeSelf: false });
@@ -323,6 +328,7 @@ eq(countsNoSelf.cls.ferry, 1, 'excludeSelf false applies year filter to cls');
 
 eq(facetValue(row('unknown-year-unknown-deaths'), 'year'), 'unknown', 'facetValue unknown year');
 eq(facetValue(row('recorded-zero-demo'), 'deaths'), 'known', 'facetValue recorded zero is known');
+eq(facetValue(row('range-deaths-demo'), 'deaths'), 'range', 'facetValue range deaths');
 eq(facetValue(row('unknown-sea-demo'), 'sea'), 'unknown', 'facetValue unknown sea');
 
 const empty = applyFilters(index, { q: 'no-such-wreck-xyz' });

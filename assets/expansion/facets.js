@@ -3,7 +3,8 @@
  *
  * Facets combine with AND. Values inside one facet combine with OR.
  * Unknown year / deaths / period / sea / region / ocean use the `unknown`
- * bucket. `deathsMin >= 1` excludes Unknown. Recorded 0 is a known value.
+ * bucket. `deaths=range` selects recorded-range rows only. `deathsMin >= 1`
+ * excludes Unknown. Recorded 0 is a known value.
  *
  * @module assets/expansion/facets
  */
@@ -57,7 +58,12 @@ function selected(state, key) {
 export function facetValue(row, facet) {
   if (!row) return UNKNOWN_TOKEN;
   if (facet === 'year') return row.year == null ? UNKNOWN_TOKEN : String(row.year);
-  if (facet === 'deaths') return deathsKind(row) === 'unknown' ? UNKNOWN_TOKEN : 'known';
+  if (facet === 'deaths') {
+    const kind = deathsKind(row);
+    if (kind === 'unknown') return UNKNOWN_TOKEN;
+    if (kind === 'range') return 'range';
+    return 'known';
+  }
   const field = FACET_FIELDS[facet];
   if (!field) return UNKNOWN_TOKEN;
   const value = row[field];
@@ -126,6 +132,7 @@ function matchesDeaths(row, state) {
       const bounds = deathsBounds(row);
       const ok = knownBuckets.some((bucket) => {
         if (bucket === 'known') return true;
+        if (bucket === 'range') return kind === 'range';
         if (bucket === '0' || bucket === 'zero') return kind === 'zero';
         const n = Number(bucket);
         return Number.isInteger(n) && bounds != null && bounds.min <= n && n <= bounds.max;
