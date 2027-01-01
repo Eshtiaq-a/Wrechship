@@ -1,0 +1,213 @@
+/* T2 Timeline. Layout only; colours, type, and controls come from the UI kit tokens. */
+
+.tl-root {
+  margin-top: var(--s-5, 24px);
+}
+
+.tl-layout {
+  align-items: start;
+}
+
+.tl-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3, 12px);
+}
+
+.tl-results {
+  display: grid;
+  gap: var(--s-5, 24px);
+  min-width: 0;
+}
+
+.tl-axis {
+  display: flex;
+  align-items: stretch;
+  gap: var(--s-2, 8px);
+  overflow-x: auto;
+  padding: var(--s-3, 12px) 0 var(--s-4, 16px);
+  scroll-snap-type: x proximity;
+}
+
+.tl-decade {
+  flex: 0 0 88px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2, 8px);
+  scroll-snap-align: start;
+  min-width: 88px;
+}
+
+.tl-decade-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--s-2, 8px);
+  width: 100%;
+  min-height: 168px;
+  padding: var(--s-2, 8px);
+  border: 1px solid var(--line, color-mix(in oklab, var(--p-ink) 11%, transparent));
+  border-radius: var(--r-lg, 8px);
+  background: var(--p-surface);
+  color: var(--p-ink);
+  cursor: pointer;
+  transition: transform var(--dur, 180ms) var(--ease, cubic-bezier(.2, .8, .2, 1)),
+              opacity var(--dur, 180ms) var(--ease, cubic-bezier(.2, .8, .2, 1)),
+              border-color var(--dur, 180ms) var(--ease, cubic-bezier(.2, .8, .2, 1));
+}
+
+.tl-decade-btn[aria-expanded="true"] {
+  border-color: color-mix(in oklab, var(--p-accent) 45%, transparent);
+}
+
+.tl-decade-btn:focus-visible,
+.tl-year-btn:focus-visible {
+  outline: 2px solid var(--p-action);
+  outline-offset: 2px;
+}
+
+.tl-bar-track {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 28px;
+  height: 96px;
+}
+
+.tl-bar {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--r-sm, 4px) var(--r-sm, 4px) 0 0;
+  background: var(--p-accent);
+  transform: scaleY(var(--tl-scale, 0.08));
+  transform-origin: bottom center;
+  transition: transform var(--dur, 180ms) var(--ease, cubic-bezier(.2, .8, .2, 1)),
+              opacity var(--dur, 180ms) var(--ease, cubic-bezier(.2, .8, .2, 1));
+}
+
+.tl-decade-label,
+.tl-decade-count {
+  font-family: var(--font-mono);
+  font-size: var(--t-label, 13px);
+  line-height: 1.2;
+}
+
+.tl-decade-count {
+  color: var(--p-muted);
+}
+
+.tl-decade-panel,
+.tl-year-panel {
+  grid-column: 1 / -1;
+}
+
+.tl-years {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2, 8px);
+  margin-top: var(--s-3, 12px);
+}
+
+.tl-year {
+  display: contents;
+}
+
+.tl-year-btn {
+  min-height: var(--btn-h, 44px);
+}
+
+.tl-year-heading {
+  margin-top: var(--s-4, 16px);
+}
+
+.tl-year-heading a {
+  color: var(--p-accent);
+}
+
+.tl-wrecks {
+  margin-top: var(--s-3, 12px);
+}
+
+.tl-casualties {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2, 8px);
+}
+
+.tl-undated,
+.tl-significant {
+  margin-top: var(--s-4, 16px);
+}
+
+.tl-filters .wx-chip {
+  min-height: var(--btn-h, 44px);
+  height: auto;
+  padding-block: var(--s-2, 8px);
+  white-space: normal;
+  text-align: left;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tl-decade-btn:hover {
+    transform: translateY(-2px);
+  }
+}
+
+@media (max-width: 860px) {
+  .tl-axis {
+    flex-direction: column;
+    overflow-x: visible;
+    scroll-snap-type: none;
+  }
+
+  .tl-decade {
+    flex: 1 1 auto;
+    min-width: 0;
+    width: 100%;
+  }
+
+  .tl-decade-btn {
+    flex-direction: row;
+    justify-content: flex-start;
+    min-height: var(--btn-h, 44px);
+    align-items: center;
+  }
+
+  .tl-bar-track {
+    width: 72px;
+    height: 12px;
+    align-items: center;
+  }
+
+  .tl-bar {
+    height: 12px;
+    width: 100%;
+    transform: scaleX(var(--tl-scale, 0.08));
+    transform-origin: left center;
+    border-radius: var(--r-sm, 4px);
+  }
+
+  .tl-decade-panel {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tl-decade-btn,
+  .tl-bar,
+  .tl-year-panel,
+  .tl-decade-panel {
+    transition: none;
+  }
+
+  .tl-decade-btn:hover {
+    transform: none;
+  }
+}
+
+.tl-reduced .tl-decade-btn,
+.tl-reduced .tl-bar {
+  transition: none;
+}
