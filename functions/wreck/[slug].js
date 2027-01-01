@@ -156,7 +156,7 @@ function sanitizeDesc(raw) {
     .trim();
 }
 
-function generateSchemaOrg(wreck, slug, categoryColor, base, imageUrl, photo = null) {
+function generateSchemaOrg(wreck, slug, categoryColor, base, imageUrl, photo = null, faqItems = []) {
   const name = wreck.name;
   const desc = sanitizeDesc(wreck.desc) || `Historical shipwreck record for ${name} in the Wreckship maritime database.`;
   const isoDate = parseIsoDate(wreck.date);
@@ -259,16 +259,32 @@ function generateSchemaOrg(wreck, slug, categoryColor, base, imageUrl, photo = n
     item: canonicalUrl,
   });
 
+  const graph = [
+    pageNode,
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${canonicalUrl}#breadcrumb`,
+      itemListElement: breadcrumbItems,
+    },
+  ];
+  if (Array.isArray(faqItems) && faqItems.length > 0) {
+    graph.push({
+      '@type': 'FAQPage',
+      '@id': `${canonicalUrl}#faq`,
+      mainEntity: faqItems.map((item) => ({
+        '@type': 'Question',
+        name: item.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: item.answer,
+        },
+      })),
+    });
+  }
+
   return {
     '@context': 'https://schema.org',
-    '@graph': [
-      pageNode,
-      {
-        '@type': 'BreadcrumbList',
-        '@id': `${canonicalUrl}#breadcrumb`,
-        itemListElement: breadcrumbItems,
-      },
-    ],
+    '@graph': graph,
   };
 }
 
@@ -414,7 +430,7 @@ export async function onRequestGet({ params, env, request, waitUntil }) {
 
   // Safe Cloudflare edge cache lookup for canonical production GETs (never cache previews/queries)
   // Versioned cache key so every SSR schema/template deploy invalidates stale edge PoP entries immediately.
-  const RENDER_CACHE_VERSION = 'v20270101-imgmeta';
+  const RENDER_CACHE_VERSION = 'v20270101-ctr2';
   const reqUrl = new URL(request.url);
   const canUseEdgeCache =
     typeof caches !== 'undefined' &&
@@ -631,25 +647,47 @@ async function renderWreckPage(wreck, slug, requestUrl, env) {
   const catSlug = categoryHubSlug(cls);
 
   const hasKnownDeaths = deaths !== null && deaths !== undefined && String(deaths).trim() !== '' && String(deaths).trim().toLowerCase() !== 'unknown';
+  const deathsNum = hasKnownDeaths ? Number(String(deaths).replace(/,/g, '')) : NaN;
   const deathClause = hasKnownDeaths ? `${deathsDisplay} lives lost, ` : '';
+  const hasRichStory = Boolean(history && Array.isArray(history.sections) && history.sections.length > 0);
 
-  // CTR-engineered Google SERP title matching top GSC query intents ("disaster", "wreck location", "coordinates")
-  // Avoid duplicating the year if it is already part of the vessel/incident name
+  // Phase 1 CTR-engineered Google SERP title matching top GSC query intents
+  // ("disaster", "wreck location", "photos", "coordinates", "full story")
   const nameHasYear = parsedYear && name.includes(String(parsedYear));
   const yearTag = parsedYear && !nameHasYear ? ` (${parsedYear})` : '';
-  const pageTitle = parsedYear
-    ? (name.length <= 16
-        ? `${name}${yearTag} Disaster & Wreck Location | Wreckship`
-        : name.length <= 26
-          ? `${name}${yearTag} Wreck Location & History | Wreckship`
-          : `${name}${yearTag} Shipwreck | Wreckship`)
-    : (name.length <= 20
-        ? `${name} Shipwreck Location & History | Wreckship`
-        : `${name} Shipwreck | Wreckship`);
+  let pageTitle;
+  if (hasRichStory && photo && name.length <= 20) {
+    pageTitle = `${name}${yearTag}: Wreck Location, Photos & Story | Wreckship`;
+  } else if (Number.isFinite(deathsNum) && deathsNum >= 50 && name.length <= 18) {
+    pageTitle = `${name}${yearTag} Disaster: ${deathsDisplay} Lost & Location | Wreckship`;
+  } else if (parsedYear) {
+    pageTitle = name.length <= 18
+      ? `${name}${yearTag} Disaster & Wreck Location | Wreckship`
+      : name.length <= 28
+        ? `${name}${yearTag} Wreck Location & Map | Wreckship`
+        : `${name}${yearTag} Shipwreck | Wreckship`;
+  } else {
+    pageTitle = name.length <= 22
+      ? `${name} Shipwreck: Coordinates & 3D Map | Wreckship`
+      : `${name} Shipwreck | Wreckship`;
+  }
 
-  // High-CTR meta description answering location, casualties, date, and interactive 3D map
+  // Phase 1 Unique Story-Hook Meta Description (eliminates repetitive boilerplate so Google keeps our snippet)
   const seaPhrase = formatSeaPhrase(sea);
-  const rawDesc = `Explore the ${name}${yearTag} disaster${seaPhrase ? ` ${seaPhrase}` : ''}: ${deathClause}exact wreck coordinates (${coordsDisplay}), full history, sources & 3D map.`;
+  const firstStorySentence = (() => {
+    const rawLead = (history && Array.isArray(history.lead) && history.lead[0]) ? String(history.lead[0]).trim() : '';
+    const rawCatalog = (desc && !/^no detailed description/i.test(desc)) ? desc.trim() : '';
+    const candidate = rawLead.length >= 45 ? rawLead : (rawCatalog.length >= 45 ? rawCatalog : '');
+    if (!candidate) return '';
+    const m = candidate.match(/^(.{40,145}?[.!?])(?:\s|$)/);
+    return m ? m[1].trim() : candidate.slice(0, 120).replace(/\s+\S*$/, '') + '.';
+  })();
+  const tailHook = ` Coordinates: ${coordsDisplay}${hasKnownDeaths ? ` · ${deathsDisplay} lives lost` : ''}. 3D map & sources.`;
+  const rawDesc = firstStorySentence
+    ? (firstStorySentence.length + tailHook.length <= 158
+        ? `${firstStorySentence}${tailHook}`
+        : `${firstStorySentence.slice(0, Math.max(85, 155 - tailHook.length)).replace(/\s+\S*$/, '')}…${tailHook}`)
+    : `Explore the ${name}${yearTag} disaster${seaPhrase ? ` ${seaPhrase}` : ''}: ${deathClause}exact wreck coordinates (${coordsDisplay}), full history, sources & 3D map.`;
   const description = rawDesc.length > 158 ? rawDesc.slice(0, 155).replace(/\s+\S*$/, '') + '…' : rawDesc;
 
   // Targeted SEO/AEO keywords derived strictly from verified record fields
@@ -674,7 +712,26 @@ async function renderWreckPage(wreck, slug, requestUrl, env) {
     hasKnownDeaths ? `with ${deathsDisplay} recorded casualties` : null,
   ].filter(Boolean);
   const answerSummary = summaryParts.join(' ') + '.';
-  const schema = generateSchemaOrg(wreck, slug, categoryColor, base, imageUrl, photo);
+
+  // Phase 1 Strictly Record-Derived FAQPage JSON-LD for AI Overviews & People Also Ask
+  const faqItems = [
+    {
+      question: `Where is the wreck of ${name} located?`,
+      answer: `The wreck of ${name} is recorded${seaPhrase ? ` ${seaPhrase}` : ''} at coordinates ${coordsDisplay} (${precision.toLowerCase()} position accuracy). You can inspect the exact site on Wreckship's interactive 3D globe.`,
+    },
+    {
+      question: `When did ${name} sink and how many lives were lost?`,
+      answer: `${name} is recorded on ${formattedDate !== 'Unknown' ? formattedDate : (parsedYear ? String(parsedYear) : 'an undocumented historical date')}${hasKnownDeaths ? ` with ${deathsDisplay} documented casualties` : ' with an unconfirmed or undocumented casualty count'}.`,
+    },
+  ];
+  if (firstStorySentence) {
+    faqItems.push({
+      question: `What happened to ${name}?`,
+      answer: firstStorySentence,
+    });
+  }
+
+  const schema = generateSchemaOrg(wreck, slug, categoryColor, base, imageUrl, photo, faqItems);
 
   // Build sources HTML
   const sourcesHtml = generateSourcesHtml(sources, name);
