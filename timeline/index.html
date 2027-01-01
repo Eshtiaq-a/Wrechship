@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shipwreck Timeline: Dated Catalogue Records by Decade | Wreckship</title>
+  <meta name="description" content="Browse shipwrecks with a known catalogue year on a decade timeline. Records with unknown dates stay in a separate list. Period filters use catalogue year buckets, including 1914–1918 and 1939–1945 as date spans.">
+  <link rel="canonical" href="https://www.wreckship.me/timeline/">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Wreckship">
+  <meta property="og:url" content="https://www.wreckship.me/timeline/">
+  <meta property="og:title" content="Shipwreck Timeline: Dated Catalogue Records by Decade | Wreckship">
+  <meta property="og:description" content="Browse shipwrecks with a known catalogue year on a decade timeline. Records with unknown dates stay in a separate list. Period filters use catalogue year buckets, including 1914–1918 and 1939–1945 as date spans.">
+  <meta property="og:image" content="https://www.wreckship.me/assets/social/og-explore.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Shipwreck Timeline: Dated Catalogue Records by Decade | Wreckship">
+  <meta name="twitter:description" content="Browse shipwrecks with a known catalogue year on a decade timeline. Records with unknown dates stay in a separate list.">
+  <meta name="twitter:image" content="https://www.wreckship.me/assets/social/og-explore.png">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <!-- Boot order: pages.css → expansion.css → feature page.css -->
+  <link rel="stylesheet" href="/pages.css">
+  <link rel="stylesheet" href="/assets/expansion/expansion.css">
+  <link rel="stylesheet" href="/assets/expansion/features/timeline/page.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://www.wreckship.me/timeline/#page",
+        "url": "https://www.wreckship.me/timeline/",
+        "name": "Shipwreck Timeline: Dated Catalogue Records by Decade | Wreckship",
+        "description": "Browse shipwrecks with a known catalogue year on a decade timeline. Records with unknown dates stay in a separate list. Period filters use catalogue year buckets, including 1914–1918 and 1939–1945 as date spans.",
+        "isPartOf": { "@type": "WebSite", "name": "Wreckship", "url": "https://www.wreckship.me/" }
+      },
+      {
+        "@type": "CollectionPage",
+        "@id": "https://www.wreckship.me/timeline/#collection",
+        "url": "https://www.wreckship.me/timeline/",
+        "name": "Shipwreck timeline",
+        "description": "Browse shipwrecks with a known catalogue year on a decade timeline. Records with unknown dates stay in a separate list. Period filters use catalogue year buckets, including 1914–1918 and 1939–1945 as date spans.",
+        "isPartOf": { "@id": "https://www.wreckship.me/timeline/#page" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.wreckship.me/" },
+          { "@type": "ListItem", "position": 2, "name": "Timeline", "item": "https://www.wreckship.me/timeline/" }
+        ]
+      }
+    ]
+  }
+  </script>
+  <script defer src="/cookie-consent.js"></script>
+  <script defer src="/analytics.js"></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <header class="site-header">
+    <div class="brand-group">
+      <a href="/" class="brand" aria-label="Wreckship Home"><span class="dot"></span><span class="brand-title">WRECKSHIP</span></a>
+    </div>
+    <nav aria-label="Main Navigation">
+      <ul class="site-nav">
+        <li><a href="/">Home</a></li>
+        <li><a href="/globe/">Globe</a></li>
+        <li><a href="/wrecks/">Wrecks</a></li>
+        <li><a href="/explore/">Explore</a></li>
+        <li><a href="/year/">By year</a></li>
+        <li><a href="/deadliest/">Deadliest</a></li>
+        <li><a href="/on-this-day/">On this day</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="main-content" class="page-container">
+    <article class="content-card">
+      <h1>Shipwreck timeline</h1>
+      <p class="subtitle">Dated catalogue records by decade</p>
+      <p id="timeline-honesty">Unknown years are never guessed, and missing casualty figures stay Unknown.</p>
+      <p id="timeline-census" hidden></p>
+      <div id="timeline-root">
+        <p id="timeline-status">Loading timeline…</p>
+      </div>
+      <p>
+        <a href="/year/">Shipwrecks by year</a> ·
+        <a href="/on-this-day/">On this day</a> ·
+        <a href="/deadliest/">Deadliest shipwrecks</a>
+      </p>
+    </article>
+  </main>
+  <!-- Boot order: shared JS → query → ui → url/copy/seo. Lead calls published functions only. -->
+  <script type="module">
+    import { timelineQuery, censusFromMeta, deathsLabel, PERIODS } from "/assets/expansion/features/timeline/query.js";
+    import { readTimelineState, writeTimelineState, timelineHref } from "/assets/expansion/features/timeline/url.js";
+    import { TIMELINE_COPY, censusLine } from "/assets/expansion/features/timeline/copy.js";
+    import { timelineSeo } from "/assets/expansion/features/timeline/seo.js";
+
+    const root = document.getElementById("timeline-root");
+    const censusEl = document.getElementById("timeline-census");
+
+    function escapeHtml(value) {
+      return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    async function loadShared() {
+      const mods = {};
+      try { mods.data = await import("/assets/expansion/data.js"); } catch { mods.data = null; }
+      try { mods.escape = await import("/assets/expansion/escape.js"); } catch { mods.escape = null; }
+      try { mods.format = await import("/assets/expansion/format.js"); } catch { mods.format = null; }
+      try { mods.ui = await import("/assets/expansion/features/timeline/ui.js"); } catch { mods.ui = null; }
+      return mods;
+    }
+
+    async function loadJson(url) {
+      const res = await fetch(url);
+      if (!res.ok) throw new Error(url);
+      return res.json();
+    }
+
+    async function loadIndex(shared) {
+      if (shared.data && typeof shared.data.loadIndex === "function") {
+        return shared.data.loadIndex();
+      }
+      return loadJson("/data/expansion/index.json");
+    }
+
+    async function loadMeta() {
+      try {
+        return await loadJson("/data/expansion/meta.json");
+      } catch {
+        return null;
+      }
+    }
+
+    async function loadNotableSlugs() {
+      try {
+        const payload = await loadJson("/data/shards/notable_histories.json");
+        if (payload && payload.wrecks && typeof payload.wrecks === "object") {
+          return Object.keys(payload.wrecks);
+        }
+      } catch { /* optional set */ }
+      return null;
+    }
+
+    function renderError() {
+      censusEl.hidden = true;
+      censusEl.textContent = "";
+      root.innerHTML = `<p>${escapeHtml(TIMELINE_COPY.loadError)}</p>`;
+    }
+
+    function fallbackRender(viewModel, handlers) {
+      const { result, copy } = viewModel;
+      const parts = [];
+      parts.push(`<h2>${escapeHtml(copy.datedHeading)} (${result.dated.total})</h2>`);
+      if (!result.dated.decades.length) parts.push(`<p>${escapeHtml(copy.emptyDated)}</p>`);
+      for (const decade of result.dated.decades) {
+        parts.push(`<h3>${escapeHtml(decade.label)} (${decade.count})</h3>`);
+        for (const year of decade.years) {
+          parts.push(`<h4><a href="${escapeHtml(handlers.yearHref(year.year))}">${year.year}</a> (${year.count})</h4><ul>`);
+          for (const row of year.rows) {
+            parts.push(`<li><a href="${escapeHtml(handlers.wreckHref(row.slug))}">${escapeHtml(row.name)}</a> — casualties: ${escapeHtml(handlers.deathsLabel(row))}</li>`);
+          }
+          parts.push("</ul>");
+        }
+      }
+      parts.push(`<h2>${escapeHtml(copy.undatedHeading)} (${result.undated.count})</h2>`);
+      if (!result.undated.rows.length) parts.push(`<p>${escapeHtml(copy.emptyUndated)}</p>`);
+      else {
+        parts.push("<ul>");
+        for (const row of result.undated.rows) {
+          parts.push(`<li><a href="${escapeHtml(handlers.wreckHref(row.slug))}">${escapeHtml(row.name)}</a> — year: Unknown — casualties: ${escapeHtml(handlers.deathsLabel(row))}</li>`);
+        }
+        parts.push("</ul>");
+      }
+      parts.push(`<h2>${escapeHtml(copy.significantHeading)} (${result.significant.count})</h2>`);
+      parts.push(`<p>${escapeHtml(copy.significantNote)}</p>`);
+      parts.push("<ul>");
+      for (const row of result.significant.rows) {
+        const yearText = row.year == null ? "Unknown" : String(row.year);
+        parts.push(`<li><a href="${escapeHtml(handlers.wreckHref(row.slug))}">${escapeHtml(row.name)}</a> — year: ${escapeHtml(yearText)} — casualties: ${escapeHtml(handlers.deathsLabel(row))}</li>`);
+      }
+      parts.push("</ul>");
+      root.innerHTML = parts.join("");
+    }
+
+    const seo = timelineSeo();
+    document.title = seo.title;
+
+    const shared = await loadShared();
+    const escape = shared.escape && shared.escape.escapeHtml ? shared.escape.escapeHtml : escapeHtml;
+    const labelDeaths = shared.format && shared.format.deathsLabel ? shared.format.deathsLabel : deathsLabel;
+
+    let index;
+    try {
+      index = await loadIndex(shared);
+      if (!index || (!Array.isArray(index) && !Array.isArray(index.rows))) throw new Error("index");
+    } catch {
+      renderError();
+    }
+
+    if (index) {
+    const meta = await loadMeta();
+    const census = censusFromMeta(index, meta);
+    censusEl.hidden = false;
+    censusEl.textContent = censusLine(census);
+
+    const notableSlugs = await loadNotableSlugs();
+    let state = readTimelineState(location.search);
+    if (notableSlugs) state = { ...state, notableSlugs };
+
+    function currentResult() {
+      return timelineQuery(index, state);
+    }
+
+    function handlers() {
+      return {
+        onFilter(nextState) {
+          state = { ...state, ...nextState, page: 1 };
+          const q = writeTimelineState(state);
+          history.replaceState(null, "", q ? `/timeline/?${q}` : "/timeline/");
+          render();
+        },
+        onPage(page) {
+          state = { ...state, page };
+          const q = writeTimelineState(state);
+          history.replaceState(null, "", q ? `/timeline/?${q}` : "/timeline/");
+          render();
+        },
+        hrefFor: timelineHref,
+        wreckHref: (slug) => `/wreck/${encodeURIComponent(slug)}/`,
+        yearHref: (year) => `/year/${year}/`,
+        deathsLabel: labelDeaths,
+        escapeHtml: escape,
+      };
+    }
+
+    function render() {
+      const viewModel = {
+        copy: TIMELINE_COPY,
+        periods: PERIODS,
+        state,
+        result: currentResult(),
+        source: "index",
+        census,
+      };
+      if (shared.ui && typeof shared.ui.mountTimeline === "function") {
+        shared.ui.mountTimeline(root, viewModel, handlers());
+      } else {
+        fallbackRender(viewModel, handlers());
+      }
+    }
+
+    render();
+    }
+  </script>
+</body>
+</html>
