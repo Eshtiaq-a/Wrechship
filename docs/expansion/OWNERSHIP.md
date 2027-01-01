@@ -81,7 +81,7 @@ Keep `?a=&b=`. Add `?ids=`. Use the full index, not `wrecks_combined.json`. Unkn
 | dev | `expansion/t5-lead` | `shipwreck-map/index.html`, `embeds/map.js`, `embeds/wreck-card.js`, `assets/expansion/features/embeds/query.js`, `copy.js`, `seo.js`, `url.js`, team report |
 | UI+test | `expansion/t5-ui` | `assets/expansion/features/embeds/ui.js`, `page.css`, `tests/expansion/t5/**` |
 
-Do not weaken `X-Frame-Options: DENY`. Prefer a script widget. Fix wreck-card to `/api/wreck/<slug>.json`.
+Do not weaken `X-Frame-Options: DENY`. Prefer a script widget. Follow `docs/expansion/T5-SECURITY.md`. Fix wreck-card to `/api/wreck/<slug>.json`.
 
 ### T6 Stats (2) — `expansion/t6` — route `/stats/`
 

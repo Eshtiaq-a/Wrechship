@@ -22,6 +22,9 @@
 /data/*
   Cache-Control: public, max-age=3600, must-revalidate
 
+/data/expansion/*
+  Access-Control-Allow-Origin: *
+
 /*.css
   Cache-Control: public, max-age=86400, must-revalidate
 
