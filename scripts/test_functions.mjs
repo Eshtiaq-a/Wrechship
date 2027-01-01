@@ -51,18 +51,18 @@ async function testWreckRenderer() {
   console.log(`   HTML length: ${titanicHtml.length}`);
   
   const checks = [
-    { name: 'Title tag', test: titanicHtml.includes('<title>RMS Titanic (1912) Shipwreck: Location &amp; History | Wreckship</title>') },
+    { name: 'Title tag', test: titanicHtml.includes('<title>RMS Titanic (1912): Wreck Location, Photos &amp; Story | Wreckship</title>') },
     { name: 'Canonical URL', test: titanicHtml.includes('<link rel="canonical" href="https://www.wreckship.me/wreck/titanic/">') },
-    { name: 'Schema.org WebPage + Place JSON-LD (no Event)', test: titanicHtml.includes('"@type": "WebPage"') && titanicHtml.includes('"@type": "Place"') && !titanicHtml.includes('"@type": "Event"') && titanicHtml.includes('"name": "RMS Titanic"') },
+    { name: 'Schema.org WebPage + Place + FAQPage JSON-LD (no Event)', test: titanicHtml.includes('"@type": "WebPage"') && titanicHtml.includes('"@type": "Place"') && titanicHtml.includes('"@type": "FAQPage"') && !titanicHtml.includes('"@type": "Event"') && titanicHtml.includes('"name": "RMS Titanic"') },
     { name: 'Schema.org BreadcrumbList JSON-LD', test: titanicHtml.includes('"@type": "BreadcrumbList"') },
     { name: 'GeoCoordinates', test: titanicHtml.includes('"@type": "GeoCoordinates"') && titanicHtml.includes('"latitude": 41.7255') && titanicHtml.includes('"longitude": -49.9469') },
     { name: 'OG tags', test: titanicHtml.includes('og:title') && titanicHtml.includes('og:description') && titanicHtml.includes('og:image') },
     { name: 'Twitter cards', test: titanicHtml.includes('twitter:card') && titanicHtml.includes('twitter:title') },
-    { name: 'Wreck hero section', test: titanicHtml.includes('wreck-hero') && titanicHtml.includes('RMS Titanic') },
+    { name: 'Wreck hero section & mobile TOC', test: titanicHtml.includes('ws-hero') && titanicHtml.includes('ws-mobile-toc') && titanicHtml.includes('RMS Titanic') },
     { name: 'Visible breadcrumbs', test: titanicHtml.includes('aria-label="Breadcrumb"') },
-    { name: 'Key details section', test: titanicHtml.includes('Incident details') && titanicHtml.includes('Lives lost') },
+    { name: 'Key details & fact table section', test: titanicHtml.includes('wreck-facts-table') && titanicHtml.includes('Lives Lost') && titanicHtml.includes('ws-copy-coords') },
     { name: 'Primary source link', test: titanicHtml.includes('Primary source') },
-    { name: 'Own page link', test: titanicHtml.includes('This wreck on Wreckship') && titanicHtml.includes('www.wreckship.me/wreck/titanic/') },
+    { name: 'Canonical share & compare links', test: titanicHtml.includes('/compare/?a=titanic') && titanicHtml.includes('www.wreckship.me/wreck/titanic/') },
     { name: 'Sources section', test: titanicHtml.includes('Sources &amp; references') },
     { name: 'No fabricated news or bogus Wikidata', test: !titanicHtml.includes('Latest news &amp; updates') && !titanicHtml.includes('Special:EntityData/') },
     { name: 'Export buttons', test: titanicHtml.includes('/api/wreck/titanic.json') && titanicHtml.includes('/api/wreck/titanic.csv') },

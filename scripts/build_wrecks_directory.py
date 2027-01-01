@@ -247,10 +247,15 @@ def main() -> None:
 
     cards_html = "\n".join(build_card(w) for w in wrecks)
 
-    title = "200 Famous & Deadliest Shipwrecks: Locations, Photos & History | Wreckship"
+    title = "200 Famous &amp; Deadliest Shipwrecks: Map &amp; History | Wreckship"
     description = (
-        "Browse the 200 most famous and deadliest shipwrecks in history — real archival photos, "
-        "exact wreck coordinates, casualty counts, full multi-chapter histories, and interactive 3D map."
+        "Browse 200 famous and deadliest shipwrecks in history with archival photos, "
+        "exact wreck coordinates, casualty counts, full histories, and interactive 3D map."
+    )
+    keywords = (
+        "famous shipwrecks, deadliest shipwrecks, shipwreck list, list of shipwrecks, "
+        "notable shipwrecks, Titanic wreck, Wilhelm Gustloff, Doña Paz, Lusitania, "
+        "Edmund Fitzgerald, maritime disasters"
     )
     canonical = f"{SITE}/wrecks/"
 
@@ -261,6 +266,7 @@ def main() -> None:
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{title}</title>
 <meta name="description" content="{description}">
+<meta name="keywords" content="{keywords}">
 <link rel="canonical" href="{canonical}">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:type" content="website">
