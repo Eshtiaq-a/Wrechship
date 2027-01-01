@@ -37,9 +37,9 @@ jobs:
           if git ls-remote --exit-code --heads origin enrichment-auto >/dev/null 2>&1; then
             git fetch origin enrichment-auto
             git checkout -B enrichment-auto origin/enrichment-auto
-            # Sync latest pipeline & QA scripts from main without merging .github/workflows or auto_cursor.json
-            git checkout origin/main -- scripts/ tests/ functions/
-            git reset HEAD -- scripts/ tests/ functions/
+            # Sync latest pipeline, static hubs, sitemaps & QA scripts from main without overwriting auto_cursor.json or incidents.js
+            git checkout origin/main -- scripts/ tests/ functions/ year/index.html category/index.html sitemap-pages.xml sitemap.xml globe/index.html wrecks/index.html explore/index.html newsletter/index.html index.html assets/ _headers
+            git reset HEAD -- scripts/ tests/ functions/ year/index.html category/index.html sitemap-pages.xml sitemap.xml globe/index.html wrecks/index.html explore/index.html newsletter/index.html index.html assets/ _headers
           else
             git checkout -b enrichment-auto
           fi
