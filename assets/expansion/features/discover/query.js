@@ -18,6 +18,7 @@ import {
   knownDeaths as sharedKnownDeaths,
 } from "../../data.js";
 import { parseDeathsRange as sharedParseDeathsRange } from "../../format.js";
+import { NOTABLE_SLUGS } from "./notable-slugs.js";
 
 /** @typedef {{
  *   slug: string,
@@ -107,6 +108,7 @@ const PREP_CACHE = new WeakMap();
  * @typedef {{
  *   rows: IndexRow[],
  *   foldName: string[],
+ *   sortName: string[],
  *   nameTokens: string[][],
  *   year: (number | null)[],
  *   deaths: (number | null)[],
@@ -176,6 +178,27 @@ export function foldText(value) {
     .replace(/\p{M}/gu, "")
     .toLowerCase()
     .trim();
+}
+
+/**
+ * Split a folded name or query on non-alphanumerics.
+ *
+ * @param {unknown} value
+ * @returns {string[]}
+ */
+/**
+ * Name key for sorting: ignore leading quotes and brackets.
+ *
+ * @param {unknown} value
+ * @returns {string}
+ */
+export function sortNameKey(value) {
+  const folded = foldText(value);
+  const stripped = folded
+    .replace(/^[\s"'“”‘’`()[\]{}]+/, "")
+    .replace(/[\s"'“”‘’`()[\]{}]+$/, "")
+    .trim();
+  return stripped || folded;
 }
 
 /**
@@ -346,8 +369,9 @@ export function normalizeState(raw) {
  * @returns {string}
  */
 function normalizeSort(sortRaw, hasQuery) {
-  if (!sortRaw) return hasQuery ? "relevance" : "name";
+  if (!sortRaw) return hasQuery ? "relevance" : "notable";
   const s = foldText(sortRaw).replace(/[_\s]+/g, "-");
+  if (s === "notable" || s === "notable-first") return "notable";
   if (s === "relevance") return "relevance";
   if (s === "name" || s === "name-asc" || s === "nameasc") return "name";
   if (s === "name-desc" || s === "namedesc" || s === "-name") return "name-desc";
@@ -361,7 +385,7 @@ function normalizeSort(sortRaw, hasQuery) {
   ) {
     return "deaths-desc";
   }
-  return hasQuery ? "relevance" : "name";
+  return hasQuery ? "relevance" : "notable";
 }
 
 /**
@@ -398,6 +422,7 @@ function prepareIndex(index) {
   const prep = {
     rows,
     foldName: new Array(n),
+    sortName: new Array(n),
     nameTokens: new Array(n),
     year: new Array(n),
     deaths: new Array(n),
@@ -414,6 +439,7 @@ function prepareIndex(index) {
   for (let i = 0; i < n; i++) {
     const row = rows[i] || {};
     prep.foldName[i] = foldText(row.name);
+    prep.sortName[i] = sortNameKey(row.name);
     prep.nameTokens[i] = nameTokens(row.name);
     prep.year[i] =
       row.year === null || row.year === undefined || !Number.isFinite(row.year)
@@ -558,11 +584,11 @@ function sortIds(prep, ids, st) {
           prep.nameTokens[ia],
           st.qTokens,
         );
-      if (cmp === 0) cmp = prep.foldName[ia].localeCompare(prep.foldName[ib]);
+      if (cmp === 0) cmp = prep.sortName[ia].localeCompare(prep.sortName[ib]);
     } else if (sort === "name") {
-      cmp = prep.foldName[ia].localeCompare(prep.foldName[ib]);
+      cmp = prep.sortName[ia].localeCompare(prep.sortName[ib]);
     } else if (sort === "name-desc") {
-      cmp = prep.foldName[ib].localeCompare(prep.foldName[ia]);
+      cmp = prep.sortName[ib].localeCompare(prep.sortName[ia]);
     } else if (sort === "year-asc" || sort === "year-desc") {
       const ya = prep.year[ia];
       const yb = prep.year[ib];
@@ -572,6 +598,32 @@ function sortIds(prep, ids, st) {
       if (!aUnk && !bUnk) {
         cmp = sort === "year-asc" ? ya - yb : yb - ya;
       }
+    } else if (sort === "notable") {
+      const aNote = NOTABLE_SLUGS.has(prep.slug[ia]) ? 0 : 1;
+      const bNote = NOTABLE_SLUGS.has(prep.slug[ib]) ? 0 : 1;
+      if (aNote !== bNote) return aNote - bNote;
+      const aUnkD = prep.deathsKind[ia] === "unknown";
+      const bUnkD = prep.deathsKind[ib] === "unknown";
+      if (aUnkD !== bUnkD) return aUnkD ? 1 : -1;
+      if (!aUnkD && !bUnkD) {
+        const aText = prep.deathsKind[ia] === "text";
+        const bText = prep.deathsKind[ib] === "text";
+        if (aText !== bText) return aText ? 1 : -1;
+        if (!aText && !bText) {
+          const da = prep.deathsHi[ia] ?? -1;
+          const db = prep.deathsHi[ib] ?? -1;
+          cmp = db - da;
+        }
+      }
+      if (cmp === 0) {
+        const ya = prep.year[ia];
+        const yb = prep.year[ib];
+        const aUnkY = ya === null;
+        const bUnkY = yb === null;
+        if (aUnkY !== bUnkY) return aUnkY ? 1 : -1;
+        if (!aUnkY && !bUnkY) cmp = yb - ya;
+      }
+      if (cmp === 0) cmp = prep.sortName[ia].localeCompare(prep.sortName[ib]);
     } else if (sort === "deaths-desc") {
       const aUnk = prep.deathsKind[ia] === "unknown";
       const bUnk = prep.deathsKind[ib] === "unknown";

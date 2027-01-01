@@ -82,7 +82,7 @@ function syncForm(queryState) {
     queryState.deathsMin == null ? "" : String(queryState.deathsMin);
   $("discover-deaths-max").value =
     queryState.deathsMax == null ? "" : String(queryState.deathsMax);
-  const sort = queryState.sort || (queryState.q ? "relevance" : "name");
+  const sort = queryState.sort || (queryState.q ? "relevance" : "notable");
   const sortEl = $("discover-sort");
   if ([...sortEl.options].some((opt) => opt.value === sort)) sortEl.value = sort;
   else if (sort === "year-desc") sortEl.value = "-year";
@@ -282,7 +282,9 @@ function bind() {
     patch({ ocean: $("discover-ocean").value || null });
   });
   $("discover-sort").addEventListener("change", () => {
-    patch({ sort: $("discover-sort").value || null });
+    const value = $("discover-sort").value || null;
+    const implicit = $("discover-q").value.trim() ? "relevance" : "notable";
+    patch({ sort: value === implicit ? null : value });
   });
   $("discover-prev").addEventListener("click", () => {
     const page = (state.page || 1) - 1;

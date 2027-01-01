@@ -44,6 +44,7 @@ export const DISCOVER_SCHEMA = Object.freeze({
   sort: {
     type: "enum",
     values: [
+      "notable",
       "relevance",
       "name",
       "-name",
@@ -238,10 +239,40 @@ export function renderSelect(select, values, selected, labelOf) {
  * @param {(slug: string, on: boolean) => void} onToggle
  * @returns {HTMLLIElement}
  */
+/**
+ * @param {object} row
+ * @returns {string}
+ */
+export function yearBadge(row) {
+  if (!row || row.year == null) return "Year unknown";
+  return formatYear(row.year);
+}
+
+/**
+ * @param {object} row
+ * @returns {string}
+ */
+export function casualtyBadge(row) {
+  const kind = deathsKind(row);
+  if (kind === "unknown") return "Casualties: Unknown";
+  if (kind === "range") {
+    const label = deathsLabel(row).replace(/\u2013/g, "-");
+    return "Casualties: " + label + " (range)";
+  }
+  if (kind === "text") {
+    return "Casualties: " + deathsLabel(row) + " (recorded text)";
+  }
+  return "Casualties: " + deathsLabel(row);
+}
+
+/**
+ * @param {object} row
+ * @param {boolean} checked
+ * @param {(slug: string, on: boolean) => void} onToggle
+ * @returns {HTMLLIElement}
+ */
 export function renderCard(row, checked, onToggle) {
   const kind = deathsKind(row);
-  const yearText = row.year == null ? UNKNOWN_LABEL : formatYear(row.year);
-  const deathsText = deathsLabel(row);
   const href = "/wreck/" + encodeURIComponent(row.slug) + "/";
   const box = el("input", {
     type: "checkbox",
@@ -251,11 +282,15 @@ export function renderCard(row, checked, onToggle) {
   if (checked) box.checked = true;
   box.addEventListener("change", () => onToggle(row.slug, box.checked));
   const meta = [
-    el("span", row.year == null ? { class: "wx-badge wx-badge-unknown" } : null, yearText),
+    el(
+      "span",
+      row.year == null ? { class: "wx-badge wx-badge-unknown" } : null,
+      yearBadge(row),
+    ),
     el(
       "span",
       kind === "unknown" ? { class: "wx-badge wx-badge-unknown" } : null,
-      kind === "unknown" ? UNKNOWN_LABEL : deathsText + " casualties",
+      casualtyBadge(row),
     ),
     el("span", null, facetLabel(row.cls, null, CLS_LABELS)),
   ];

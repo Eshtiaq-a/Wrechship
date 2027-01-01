@@ -351,7 +351,11 @@ describe("sorting", () => {
 
   it("sorts by name", () => {
     const result = discoverQuery(FIXTURE, { sort: "name" });
-    const names = result.rows.map((r) => foldText(r.name));
+    const names = result.rows.map((r) =>
+      foldText(r.name)
+        .replace(/^[\s"'“”‘’`()[\]{}]+/, "")
+        .replace(/[\s"'“”‘’`()[\]{}]+$/, ""),
+    );
     const sorted = [...names].sort((a, b) => a.localeCompare(b));
     assert.deepEqual(names, sorted);
   });

@@ -84,3 +84,12 @@
     display: none;
   }
 }
+
+/* Restore the homepage kit's phone nav button. expansion.css overrides it. */
+@media (max-width: 639px) {
+  .wx-page header.nav:not(.is-open) .nav__actions .btn--primary {
+    height: 44px;
+    padding-inline: var(--s-3, 12px);
+    font-size: var(--t-small, 14px);
+  }
+}

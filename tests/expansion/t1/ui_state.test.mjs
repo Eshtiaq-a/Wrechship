@@ -10,10 +10,13 @@ import assert from "node:assert/strict";
 import { readState, writeState } from "../../../assets/expansion/url-state.js";
 import { deathsKind } from "../../../assets/expansion/data.js";
 import { discoverQuery } from "../../../assets/expansion/features/discover/query.js";
+import { sortNameKey } from "../../../assets/expansion/features/discover/query.js";
 import {
   DISCOVER_SCHEMA,
+  casualtyBadge,
   compareHref,
   toQueryState,
+  yearBadge,
 } from "../../../assets/expansion/features/discover/ui.js";
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
@@ -75,6 +78,42 @@ describe("discover URL state", () => {
       result.rows.map((r) => r.slug).sort(),
       ["ferry-unknown-deaths", "titanic"],
     );
+  });
+
+  it("omits the default notable sort from the URL", () => {
+    assert.equal(writeState({}, DISCOVER_SCHEMA), "");
+    assert.equal(toQueryState(readState("", DISCOVER_SCHEMA)).sort, null);
+    const result = discoverQuery(FIXTURE, {});
+    assert.equal(result.rows[0].slug, "wilhelm-gustloff");
+  });
+
+  it("sorts names ignoring leading quotes and brackets", () => {
+    assert.equal(sortNameKey('"Glenlyon"'), "glenlyon");
+    assert.equal(sortNameKey("(Barge) No 3"), "barge) no 3");
+    const rows = [
+      { ...FIXTURE.rows[0], slug: "quoted", name: '"Glenlyon"', deaths: 1 },
+      { ...FIXTURE.rows[0], slug: "alpha", name: "Alpha", deaths: 1 },
+    ];
+    const result = discoverQuery(rows, { sort: "name" });
+    assert.deepEqual(
+      result.rows.map((r) => r.slug),
+      ["alpha", "quoted"],
+    );
+  });
+
+  it("labels casualty and year badges with what they mean", () => {
+    assert.equal(casualtyBadge({ deaths: null, deathsText: null }), "Casualties: Unknown");
+    assert.equal(casualtyBadge({ deaths: 1500, deathsText: "1500" }), "Casualties: 1,500");
+    assert.equal(
+      casualtyBadge({ deaths: null, deathsText: "100-200" }),
+      "Casualties: 100-200 (range)",
+    );
+    assert.equal(
+      casualtyBadge({ deaths: null, deathsText: "500+" }),
+      "Casualties: 500+ (recorded text)",
+    );
+    assert.equal(yearBadge({ year: null }), "Year unknown");
+    assert.equal(yearBadge({ year: 1912 }), "1912");
   });
 
   it("builds a compare URL only when two ids are present", () => {

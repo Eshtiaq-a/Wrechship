@@ -236,13 +236,21 @@ describe("discover chrome smoke", { timeout: 120000 }, () => {
             count: document.getElementById('discover-count').textContent,
             cards: document.querySelectorAll('#discover-results .wx-card').length,
             href: document.querySelector('#discover-results a') && document.querySelector('#discover-results a').getAttribute('href'),
-            cause: document.getElementById('discover-cause').disabled
+            cause: document.getElementById('discover-cause').disabled,
+            search: location.search,
+            sort: document.getElementById('discover-sort').value,
+            firstName: document.querySelector('#discover-results .wx-card-title') && document.querySelector('#discover-results .wx-card-title').textContent,
+            badge: document.querySelector('#discover-results .wx-card-meta') && document.querySelector('#discover-results .wx-card-meta').textContent
           })`,
         );
         assert.match(info.count, /20,938/);
         assert.equal(info.cards, 50);
         assert.match(info.href, /^\/wreck\/.+\/$/);
         assert.equal(info.cause, true);
+        assert.equal(info.search, "");
+        assert.equal(info.sort, "notable");
+        assert.doesNotMatch(info.firstName || "", /^["'(]/);
+        assert.match(info.badge || "", /Casualties:/);
         assert.deepEqual(errors, []);
       });
     });
