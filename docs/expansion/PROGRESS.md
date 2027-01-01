@@ -64,7 +64,7 @@ Idle this wave: T1 lead/UI+test, T2 UI+test, T3 fact-check/template, T4 UI+test,
 | T2 Timeline | 2 | lead launched; rest blocked on shared |
 | T3 Stories | 3 | historian launched |
 | T4 Compare | 2 | dev launched |
-| T5 Embeds | 2 | blocked on shared + security note |
+| T5 Embeds | 2 | security note published; CORS on `/data/expansion/*` |
 | T6 Stats | 2 | data launched |
 | T7 Quiz | 2 | question generator launched |
 | T8 Challenges | 1 | blocked on index |
