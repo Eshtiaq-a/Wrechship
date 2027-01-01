@@ -125,9 +125,40 @@ function categoryHubSlug(cls) {
   return valid.has(cls) ? cls : null;
 }
 
-function generateSchemaOrg(wreck, slug, categoryColor, base, imageUrl) {
+function formatSeaPhrase(sea) {
+  const s = String(sea || '').trim();
+  if (!s || /^unknown/i.test(s)) return '';
+  if (/^of\s+/i.test(s)) return `off ${s.replace(/^of\s+/i, '').trim()}`;
+  return `in ${s}`;
+}
+
+function isNamedWaterBody(sea) {
+  const s = String(sea || '').trim();
+  if (!s) return false;
+  if (/^(international waters|unknown|maritime location|open waters|of\s+)/i.test(s)) return false;
+  return true;
+}
+
+function sanitizeCaption(raw) {
+  if (!raw) return '';
+  return String(raw).replace(/\.mw-parser-output[\s\S]*$/i, '').trim();
+}
+
+function sanitizeDesc(raw) {
+  if (!raw) return '';
+  return String(raw)
+    .replace(/\}\}\s*\{\{[\s\S]*$/g, '')
+    .replace(/\{\{[\s\S]*?\}\}/g, '')
+    .replace(/\{\{[\s\S]*$/g, '')
+    .replace(/\s+—\s+—\s+/g, ' — ')
+    .replace(/\bat\s*\.\s*$/i, '.')
+    .replace(/\s{2,}/g, ' ')
+    .trim();
+}
+
+function generateSchemaOrg(wreck, slug, categoryColor, base, imageUrl, photo = null) {
   const name = wreck.name;
-  const desc = wreck.desc || `Historical shipwreck record for ${name} in the Wreckship maritime database.`;
+  const desc = sanitizeDesc(wreck.desc) || `Historical shipwreck record for ${name} in the Wreckship maritime database.`;
   const isoDate = parseIsoDate(wreck.date);
   const lat = Number(wreck.lat);
   const lon = Number(wreck.lon);
@@ -148,7 +179,7 @@ function generateSchemaOrg(wreck, slug, categoryColor, base, imageUrl) {
     description: desc,
     additionalType: 'https://www.wikidata.org/wiki/Q852190',
   };
-  if (sea && sea !== name) {
+  if (isNamedWaterBody(sea) && sea !== name) {
     wreckPlace.containedInPlace = {
       '@type': 'BodyOfWater',
       name: sea,
@@ -165,6 +196,19 @@ function generateSchemaOrg(wreck, slug, categoryColor, base, imageUrl) {
     wreckPlace.sameAs = verifiedSources;
   }
 
+  const imageObj = {
+    '@type': 'ImageObject',
+    url: imageUrl,
+  };
+  if (photo) {
+    if (photo.width) imageObj.width = Number(photo.width);
+    if (photo.height) imageObj.height = Number(photo.height);
+    const cleanCap = sanitizeCaption(photo.caption);
+    if (cleanCap) imageObj.caption = cleanCap;
+    if (photo.artist) imageObj.creditText = photo.artist;
+    if (photo.commons_url && isSafeHttpUrl(photo.commons_url)) imageObj.acquireLicensePage = photo.commons_url;
+  }
+
   const pageNode = {
     '@type': 'WebPage',
     '@id': `${canonicalUrl}#webpage`,
@@ -174,14 +218,14 @@ function generateSchemaOrg(wreck, slug, categoryColor, base, imageUrl) {
     inLanguage: 'en',
     isAccessibleForFree: true,
     isPartOf: { '@id': `${base}/#site` },
-    primaryImageOfPage: {
-      '@type': 'ImageObject',
-      url: imageUrl,
-    },
+    primaryImageOfPage: imageObj,
     mainEntity: wreckPlace,
   };
   if (isoDate) {
     pageNode.datePublished = isoDate;
+  }
+  if (verifiedSources.length > 0) {
+    pageNode.citation = verifiedSources;
   }
 
   const breadcrumbItems = [
@@ -337,7 +381,15 @@ async function resolveWreckImagePath(slug, env, requestUrl) {
   return '/assets/social/og-default.png';
 }
 
-export async function onRequestGet({ params, env, request }) {
+export async function onRequestHead(context) {
+  const res = await onRequestGet(context);
+  return new Response(null, {
+    status: res.status,
+    headers: res.headers,
+  });
+}
+
+export async function onRequestGet({ params, env, request, waitUntil }) {
   const rawSlug = params.slug || '';
   // Normalize slug: remove trailing slash, decode URL encoding
   // P2: malformed % sequences must fall through to the natural 404, never throw.
@@ -346,6 +398,22 @@ export async function onRequestGet({ params, env, request }) {
     slug = decodeURIComponent(rawSlug).replace(/\/+$/, '').toLowerCase();
   } catch {
     slug = String(rawSlug).replace(/\/+$/, '').toLowerCase();
+  }
+
+  // Safe Cloudflare edge cache lookup for canonical production GETs (never cache previews/queries)
+  const reqUrl = new URL(request.url);
+  const canUseEdgeCache =
+    typeof caches !== 'undefined' &&
+    caches.default &&
+    request.method === 'GET' &&
+    reqUrl.hostname === 'www.wreckship.me' &&
+    !reqUrl.search;
+  const cacheKey = canUseEdgeCache ? new Request(`${CANONICAL_BASE}/wreck/${encodeURIComponent(slug)}/`, { method: 'GET' }) : null;
+  if (canUseEdgeCache && cacheKey) {
+    try {
+      const cached = await caches.default.match(cacheKey);
+      if (cached) return cached;
+    } catch {}
   }
 
   // Fetch index to find shard
@@ -385,10 +453,18 @@ export async function onRequestGet({ params, env, request }) {
   const lookup = index.slugs[lookupSlug];
 
   if (!lookup) {
-    // Prefix-stripped 301 redirect (e.g. /wreck/mv-sinar-bangun/ -> 301 /wreck/sinar-bangun/)
-    const stripped = slug.replace(/^(?:rms|ss|hms|mv|ms|uss|ijn|sms|hmhs|hmas|hmcs|hmnzs|tsms|km|mt|htms|ins|rfa|usns|uscgc|fv|sv|ps|ts)-/, '');
-    if (stripped && stripped !== slug) {
-      const targetSlug = (index.aliases && index.aliases[stripped]) || (index.slugs[stripped] ? stripped : null);
+    // 1. ASCII-fold diacritics + strip vessel prefixes / trailing year suffixes -> 301 to canonical slug
+    const folded = slug.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    const prefixRe = /^(?:rms|ss|hms|mv|ms|uss|ijn|sms|hmhs|hmas|hmcs|hmnzs|tsms|mts|ara|hmt|km|mt|htms|ins|rfa|usns|uscgc|fv|sv|ps|ts|rv|my|sy|cs|tss)-/;
+    const candidates = [
+      folded,
+      folded.replace(prefixRe, ''),
+      folded.replace(/-\d{4}$/, ''),
+      folded.replace(prefixRe, '').replace(/-\d{4}$/, ''),
+    ];
+    for (const cand of candidates) {
+      if (!cand || cand === slug) continue;
+      const targetSlug = (index.aliases && index.aliases[cand]) || (index.slugs[cand] ? cand : null);
       if (targetSlug && index.slugs[targetSlug]) {
         return new Response(null, {
           status: 301,
@@ -433,7 +509,7 @@ export async function onRequestGet({ params, env, request }) {
   // Build the HTML page
   const html = await renderWreckPage(wreck, lookupSlug, request.url, env);
 
-  return new Response(html, {
+  const response = new Response(html, {
     headers: {
       'content-type': 'text/html;charset=UTF-8',
       'cache-control': 'public, max-age=0, must-revalidate, s-maxage=86400',
@@ -441,6 +517,15 @@ export async function onRequestGet({ params, env, request }) {
       ...securityHeaders(),
     },
   });
+
+  if (canUseEdgeCache && cacheKey && response.status === 200) {
+    try {
+      const putPromise = caches.default.put(cacheKey, response.clone());
+      if (typeof waitUntil === 'function') waitUntil(putPromise);
+    } catch {}
+  }
+
+  return response;
 }
 
 function notFoundResponse(request) {
@@ -485,7 +570,7 @@ async function renderWreckPage(wreck, slug, requestUrl, env) {
   const deaths = wreck.deaths;
   const sea = wreck.sea || 'Unknown location';
   const precision = wreck.precision || 'unknown';
-  const desc = wreck.desc || 'No detailed description available for this wreck.';
+  const desc = sanitizeDesc(wreck.desc) || 'No detailed description available for this wreck.';
 
   const categoryColor = getCategoryColor(cls);
   const categoryLabel = getCategoryLabel(cls);
@@ -529,30 +614,51 @@ async function renderWreckPage(wreck, slug, requestUrl, env) {
   const isoDate = parseIsoDate(date);
   const catSlug = categoryHubSlug(cls);
 
-  // Crisp Google SERP title (<= ~60 chars target to prevent truncation/rewrites)
+  const hasKnownDeaths = deaths !== null && deaths !== undefined && String(deaths).trim() !== '' && String(deaths).trim().toLowerCase() !== 'unknown';
+  const deathClause = hasKnownDeaths ? `${deathsDisplay} lives lost, ` : '';
+
+  // CTR-engineered Google SERP title matching top GSC query intents ("disaster", "wreck location", "coordinates")
+  // Avoid duplicating the year if it is already part of the vessel/incident name
+  const nameHasYear = parsedYear && name.includes(String(parsedYear));
+  const yearTag = parsedYear && !nameHasYear ? ` (${parsedYear})` : '';
   const pageTitle = parsedYear
     ? (name.length <= 16
-        ? `${name} (${parsedYear}) Shipwreck: Location & History | Wreckship`
-        : `${name} (${parsedYear}) Shipwreck | Wreckship`)
-    : (name.length <= 22
-        ? `${name} Shipwreck: Location & History | Wreckship`
+        ? `${name}${yearTag} Disaster & Wreck Location | Wreckship`
+        : name.length <= 26
+          ? `${name}${yearTag} Wreck Location & History | Wreckship`
+          : `${name}${yearTag} Shipwreck | Wreckship`)
+    : (name.length <= 20
+        ? `${name} Shipwreck Location & History | Wreckship`
         : `${name} Shipwreck | Wreckship`);
 
-  const hasKnownDeaths = deaths !== null && deaths !== undefined && String(deaths).trim() !== '' && String(deaths).trim().toLowerCase() !== 'unknown';
-  const deathClause = hasKnownDeaths ? `${deathsDisplay} casualties, ` : '';
-  const rawDesc = `${name} shipwreck${parsedYear ? ` (${parsedYear})` : ''} in ${sea}: ${deathClause}coordinates ${coordsDisplay}, primary sources, and interactive 3D map.`;
+  // High-CTR meta description answering location, casualties, date, and interactive 3D map
+  const seaPhrase = formatSeaPhrase(sea);
+  const rawDesc = `Explore the ${name}${yearTag} disaster${seaPhrase ? ` ${seaPhrase}` : ''}: ${deathClause}exact wreck coordinates (${coordsDisplay}), full history, sources & 3D map.`;
   const description = rawDesc.length > 158 ? rawDesc.slice(0, 155).replace(/\s+\S*$/, '') + '…' : rawDesc;
+
+  // Targeted SEO/AEO keywords derived strictly from verified record fields
+  const metaKeywords = [
+    name,
+    `${name} shipwreck`,
+    `${name} wreck location`,
+    `${name} coordinates`,
+    parsedYear ? `${name} ${parsedYear}` : null,
+    isNamedWaterBody(sea) ? `${sea} shipwrecks` : null,
+    `${categoryLabel.toLowerCase()} shipwreck`,
+    'maritime disaster',
+    'shipwreck database',
+  ].filter(Boolean).join(', ');
 
   // Answer-first factual summary for human readers & AI Overview RAG extraction (100% record-derived)
   const summaryParts = [
     `${name} is a documented ${categoryLabel.toLowerCase()} shipwreck`,
     parsedYear ? `from ${formattedDate !== 'Unknown' ? formattedDate : parsedYear}` : null,
-    sea && sea !== 'Unknown location' ? `located in ${sea}` : null,
+    seaPhrase ? `located ${seaPhrase}` : null,
     `at coordinates ${coordsDisplay} (${precision.toLowerCase()} position accuracy)`,
     hasKnownDeaths ? `with ${deathsDisplay} recorded casualties` : null,
   ].filter(Boolean);
   const answerSummary = summaryParts.join(' ') + '.';
-  const schema = generateSchemaOrg(wreck, slug, categoryColor, base, imageUrl);
+  const schema = generateSchemaOrg(wreck, slug, categoryColor, base, imageUrl, photo);
 
   // Build sources HTML
   const sourcesHtml = generateSourcesHtml(sources, name);
@@ -712,20 +818,89 @@ async function renderWreckPage(wreck, slug, requestUrl, env) {
         <a class="ws-chart-panel__cta" href="/globe/?wreck=${slug}">Inspect location on 3D globe &rarr;</a>
       </div>`;
 
+  // Extract dedicated Wikipedia article title (non-List) for universal client-side archival photo fallback
+  const dedicatedWikiTitle = (() => {
+    const srcs = Array.isArray(wreck.src) ? wreck.src : (wreck.src ? [wreck.src] : []);
+    for (const u of srcs) {
+      if (typeof u !== 'string') continue;
+      const m = u.match(/^https?:\/\/en\.wikipedia\.org\/wiki\/([^#?]+)/);
+      if (m && !/^list_of_/i.test(m[1])) {
+        try { return decodeURIComponent(m[1]).replace(/_/g, ' '); } catch { return m[1].replace(/_/g, ' '); }
+      }
+    }
+    return null;
+  })();
+
   const heroMediaHtml = photo
     ? `<figure class="ws-hero-photo">
         <div class="ws-hero-photo__frame">
-          <img src="${escAttr(photo.hero_url)}" alt="${escAttr(name)} — historical archival photograph" loading="eager" fetchpriority="high" referrerpolicy="no-referrer" onerror="this.closest('.ws-hero-photo').outerHTML=document.getElementById('ws-chart-fallback').innerHTML;">
+          <img src="${escAttr(photo.hero_url)}" alt="${escAttr(name)} — historical archival photograph" width="${Number(photo.width) || 800}" height="${Number(photo.height) || 525}" loading="eager" fetchpriority="high" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('.ws-hero-photo').outerHTML=document.getElementById('ws-chart-fallback').innerHTML;">
           <div class="ws-hero-photo__vignette" aria-hidden="true"></div>
           <span class="ws-hero-photo__badge">Archival Photograph</span>
         </div>
         <figcaption class="ws-hero-photo__cap">
-          <span class="ws-hero-photo__cap-text">${escHtml(photo.caption || `Archival photograph associated with ${name}.`)}</span>
+          <span class="ws-hero-photo__cap-text">${escHtml(sanitizeCaption(photo.caption) || `Archival photograph associated with ${name}.`)}</span>
           <span class="ws-hero-photo__credit">Credit: ${escHtml(photo.artist || 'Wikimedia Commons')} &middot; <a href="${escAttr(photo.commons_url || 'https://commons.wikimedia.org/')}" target="_blank" rel="noopener noreferrer">${escHtml(photo.license || 'Wikimedia Commons')} &nearr;</a></span>
         </figcaption>
       </figure>
       <template id="ws-chart-fallback">${nauticalChartHtml}</template>`
-    : nauticalChartHtml;
+    : `<div id="ws-hero-media-slot"${dedicatedWikiTitle ? ` data-wiki-title="${escAttr(dedicatedWikiTitle)}" data-wreck-name="${escAttr(name)}"` : ''}>${nauticalChartHtml}</div>
+      ${dedicatedWikiTitle ? `<script>
+        (function(){
+          var slot = document.getElementById('ws-hero-media-slot');
+          if (!slot) return;
+          var title = slot.getAttribute('data-wiki-title');
+          var wname = slot.getAttribute('data-wreck-name') || 'Shipwreck';
+          if (!title) return;
+          var badRe = /(portrait|captain|admiral|commander|officer|sailor|survivor|victim|person|people|crowd|troop|battalion|soldier|memorial|monument|plaque|grave|cemetery|newspaper|headline|poster|stamp|coin|medal|badge|insignia|map|chart|route|diagram|blueprint|building|church|cathedral|museum|flag_of_|coat_of_arms|ensign|emblem|crest|logo|icon|symbol|cloud|\\.svg$|\\.ogg$|\\.pdf$|\\.tif$)/i;
+          var api = 'https://en.wikipedia.org/w/api.php?action=query&prop=pageimages&format=json&piprop=original|thumbnail&pithumbsize=1200&titles=' + encodeURIComponent(title) + '&origin=*';
+          fetch(api).then(function(r){ return r.json(); }).then(function(d){
+            var pages = d && d.query && d.query.pages;
+            if (!pages) return;
+            var first = Object.keys(pages)[0];
+            if (!first || first === '-1') return;
+            var p = pages[first];
+            var src = (p.thumbnail && p.thumbnail.source) || (p.original && p.original.source);
+            if (!src || badRe.test(src)) return;
+            try {
+              var u = new URL(src);
+              if (u.protocol !== 'https:' || !(u.hostname === 'upload.wikimedia.org' || u.hostname.endsWith('.wikimedia.org'))) return;
+            } catch (e) { return; }
+            var fig = document.createElement('figure');
+            fig.className = 'ws-hero-photo';
+            var frame = document.createElement('div');
+            frame.className = 'ws-hero-photo__frame';
+            var img = document.createElement('img');
+            img.src = src;
+            img.alt = wname + ' — historical archival photograph';
+            img.loading = 'eager';
+            img.decoding = 'async';
+            img.referrerPolicy = 'no-referrer';
+            var vig = document.createElement('div');
+            vig.className = 'ws-hero-photo__vignette';
+            vig.setAttribute('aria-hidden', 'true');
+            var badge = document.createElement('span');
+            badge.className = 'ws-hero-photo__badge';
+            badge.textContent = 'Archival Photograph';
+            frame.appendChild(img);
+            frame.appendChild(vig);
+            frame.appendChild(badge);
+            var cap = document.createElement('figcaption');
+            cap.className = 'ws-hero-photo__cap';
+            var capText = document.createElement('span');
+            capText.className = 'ws-hero-photo__cap-text';
+            capText.textContent = 'Archival photograph associated with ' + wname + '.';
+            var credit = document.createElement('span');
+            credit.className = 'ws-hero-photo__credit';
+            credit.textContent = 'Source: Wikimedia Commons';
+            cap.appendChild(capText);
+            cap.appendChild(credit);
+            fig.appendChild(frame);
+            fig.appendChild(cap);
+            img.onload = function(){ slot.innerHTML = ''; slot.appendChild(fig); };
+          }).catch(function(){});
+        })();
+      </script>` : ''}`;
 
   const schemaJson = JSON.stringify(schema, null, 2).replace(/</g, '\\u003c');
 
@@ -736,6 +911,7 @@ async function renderWreckPage(wreck, slug, requestUrl, env) {
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${escHtml(pageTitle)}</title>
 <meta name="description" content="${escAttr(description)}">
+<meta name="keywords" content="${escAttr(metaKeywords)}">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Wreckship">
 <meta property="og:locale" content="en_US">
@@ -1242,6 +1418,8 @@ ${wikiAttrHtml}
               <a href="/wrecks/" style="color:#7cc4ff;text-decoration:none;">&larr; All 200 Notable Shipwrecks</a>
               ${catSlug ? `<a href="/category/${catSlug}/" style="color:#cbd5e1;text-decoration:none;">All ${escHtml(categoryLabel)} wrecks &rarr;</a>` : ''}
               ${parsedYear ? `<a href="/year/${parsedYear}/" style="color:#cbd5e1;text-decoration:none;">All ${parsedYear} shipwrecks &rarr;</a>` : ''}
+              <a href="/compare/" style="color:#cbd5e1;text-decoration:none;">Compare with another wreck &rarr;</a>
+              <a href="/near-me/" style="color:#cbd5e1;text-decoration:none;">Find shipwrecks nearby &rarr;</a>
             </div>
           </div>
         </aside>
@@ -1249,13 +1427,16 @@ ${wikiAttrHtml}
     </div>
   </section>
 
-  <!-- STRUCTURED FACT TABLE (SEO / RESEARCH REFERENCE) -->
+  <!-- STRUCTURED FACT TABLE + AEO DIRECT-ANSWER SUMMARY (SEO / AI OVERVIEWS) -->
   <section class="section bg-mist" aria-labelledby="details-h" style="--h: 1.5;">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="details-h">Archival Data Reference</h2>
+        <h2 id="details-h">Where is ${escHtml(name)} located? Wreck Coordinates &amp; Key Facts</h2>
       </div>
       <div class="wreck-description">
+        <p style="font-size:15.5px;line-height:1.68;color:#cbd5e1;margin-bottom:22px;max-width:74ch;">
+          The <strong>${escHtml(name)}</strong> ${escHtml(categoryLabel.toLowerCase())} wreck${yearTag} is documented${seaPhrase ? ` <strong>${escHtml(seaPhrase)}</strong>` : ''} at coordinates <strong style="font-family:var(--font-mono);">${latFmt}°${latDir}, ${lonFmt}°${lonDir}</strong> (${escHtml(precision.toLowerCase())} accuracy).${hasKnownDeaths ? ` Historical records document <strong>${escHtml(deathsDisplay)}</strong> lives lost in the disaster.` : ''} You can inspect the exact wreck site on the <a href="/globe/?wreck=${slug}" style="color:#7cc4ff;">Wreckship 3D globe</a>.
+        </p>
         <table class="wreck-facts-table" style="width: 100%; border-collapse: collapse; font-size: 14.5px;">
           <thead>
             <tr style="border-bottom: 1px solid rgba(255,255,255,0.14); text-align: left;">
@@ -1384,7 +1565,7 @@ ${relatedHtml}
       <div class="grid">
         <div class="span-3 stack-5"><a class="footer__mark" href="/"><span class="mark" data-mark="initial" aria-hidden="true"></span>Wreckship</a></div>
         <div class="span-3 footer__col"><h4>Product</h4><ul><li><a href="/globe/">Globe</a></li><li><a href="/#wreck-graph">Wreck Graph</a></li><li><a href="/explore/">Collections</a></li></ul></div>
-        <div class="span-3 footer__col"><h4>Data</h4><ul><li><a href="/wrecks/">Notable wrecks</a></li><li><a href="/year/1912/">By year</a></li><li><a href="/category/military/">By category</a></li><li><a href="/attribution/">Sources</a></li><li><a href="/contribute/">Contribute</a></li></ul></div>
+        <div class="span-3 footer__col"><h4>Data</h4><ul><li><a href="/wrecks/">Notable wrecks</a></li><li><a href="/year/">By year</a></li><li><a href="/category/">By category</a></li><li><a href="/attribution/">Sources</a></li><li><a href="/contribute/">Contribute</a></li></ul></div>
         <div class="span-3 footer__col"><h4>Company</h4><ul><li><a href="/about/">About</a></li><li><a href="/newsletter/">Newsletter</a></li><li><a href="/compare/">Compare</a></li><li><a href="/contact/">Contact</a></li><li><a href="https://github.com/Eshtiaq-a/Wrechship">GitHub</a></li></ul></div>
       </div>
       <div class="footer__legal"><span>&copy; 2026 Wreckship. Open maritime history archive.</span><span><a href="/privacy/">Privacy</a> &nbsp; <a href="/attribution/">Attribution</a> &nbsp; <a href="/cookies/">Cookies</a></span></div>

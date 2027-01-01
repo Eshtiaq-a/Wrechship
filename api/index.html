@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Wreckship API: Free Shipwreck GeoJSON &amp; CSV | Wreckship</title>
   <meta name="description" content="Free public documentation for Wreckship per-wreck API endpoints. Fetch shipwreck coordinates, dates, casualties, and source links in GeoJSON, CSV, KML, or GPX.">
+  <meta name="keywords" content="shipwreck api, shipwreck dataset csv, shipwreck geojson, shipwreck coordinates kml gpx, maritime disaster api, open maritime data, GIS shipwreck data, Wreckship API">
   <link rel="canonical" href="https://www.wreckship.me/api/">
   <meta name="robots" content="index,follow,max-image-preview:large">
 
@@ -40,6 +41,41 @@
           "name": "Wreckship",
           "url": "https://www.wreckship.me/"
         }
+      },
+      {
+        "@type": "Dataset",
+        "@id": "https://www.wreckship.me/api/#dataset",
+        "name": "Wreckship Global Shipwreck & Maritime Disaster Catalogue",
+        "description": "Free, open maritime history dataset covering 20,930 documented shipwrecks and maritime incidents worldwide (1742–2024) with geographic coordinates, coordinate precision labels, vessel classifications, recorded casualties, and external archival citations.",
+        "url": "https://www.wreckship.me/api/",
+        "license": "https://opensource.org/licenses/MIT",
+        "isAccessibleForFree": true,
+        "temporalCoverage": "1742/2024",
+        "spatialCoverage": {
+          "@type": "Place",
+          "name": "Global oceans, seas, straits, rivers, and lakes"
+        },
+        "keywords": [
+          "shipwreck database",
+          "maritime disasters",
+          "shipwreck GeoJSON",
+          "shipwreck CSV",
+          "shipwreck KML",
+          "shipwreck GPX",
+          "maritime history dataset"
+        ],
+        "creator": {
+          "@type": "Organization",
+          "@id": "https://www.wreckship.me/#org",
+          "name": "Wreckship",
+          "url": "https://www.wreckship.me/"
+        },
+        "distribution": [
+          { "@type": "DataDownload", "name": "GeoJSON Feature Endpoint", "encodingFormat": "application/geo+json", "contentUrl": "https://www.wreckship.me/api/wreck/titanic.json" },
+          { "@type": "DataDownload", "name": "CSV Endpoint", "encodingFormat": "text/csv", "contentUrl": "https://www.wreckship.me/api/wreck/titanic.csv" },
+          { "@type": "DataDownload", "name": "Google Earth KML Endpoint", "encodingFormat": "application/vnd.google-earth.kml+xml", "contentUrl": "https://www.wreckship.me/api/wreck/titanic.kml" },
+          { "@type": "DataDownload", "name": "GPS GPX Endpoint", "encodingFormat": "application/gpx+xml", "contentUrl": "https://www.wreckship.me/api/wreck/titanic.gpx" }
+        ]
       },
       {
         "@type": "BreadcrumbList",
