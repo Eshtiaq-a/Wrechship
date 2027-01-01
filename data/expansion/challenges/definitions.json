@@ -1,0 +1,161 @@
+{
+  "version": 1,
+  "storageKey": "wreckship:challenges:v1",
+  "catalogueN": 20938,
+  "notes": "Targets are resolved at runtime from the expansion index. Collection slug lists are membership of existing /explore/ hubs, not a second catalogue. Unknown year, unknown deaths, and unknown ocean/sea are never used as selection criteria.",
+  "challenges": [
+    {
+      "id": "wwi-years",
+      "title": "Visit 5 wrecks from the First World War years",
+      "description": "Open five catalogue records dated 1914–1918 that also appear in the World War I collection. The years are a derived period, not a conflict field.",
+      "badge": "1914–1918 reader",
+      "rule": "collection-period-known-deaths",
+      "targetCount": 5,
+      "collection": "world-war-i",
+      "periodId": "1914-1918",
+      "exploreHref": "/explore/world-war-i/",
+      "discoverQuery": { "period": "1914-1918" }
+    },
+    {
+      "id": "baltic-sea",
+      "title": "Find 3 wrecks in the Baltic Sea",
+      "description": "Open three records whose recorded sea or derived ocean label names the Baltic Sea. Duplicate vessel names keep the collection slug when one exists.",
+      "badge": "Baltic finder",
+      "rule": "baltic-named-sea",
+      "targetCount": 3,
+      "discoverQuery": { "ocean": "baltic-sea,baltic-sea-off-pomerania,baltic-sea-off-stolpmunde-ustka-poland,baltic-sea-between-estonia-and-sweden,baltic-sea-off-neustadt,baltic-sea-off-tallinn" }
+    },
+    {
+      "id": "deadliest-ten",
+      "title": "Explore the 10 deadliest recorded sinkings",
+      "description": "Open ten high integer casualty figures from the catalogue. Duplicate vessel names keep the collection slug when one exists. Ranges and text figures are not ranked as numbers. Unknown deaths are excluded.",
+      "badge": "Deadliest ten",
+      "rule": "known-deaths-rank",
+      "targetCount": 10,
+      "hubHref": "/deadliest/",
+      "discoverQuery": { "sort": "-deaths", "deathsMin": 1 }
+    },
+    {
+      "id": "disaster-stories",
+      "title": "Read all 5 disaster stories",
+      "description": "Read the five sourced disaster stories and open each matching wreck record. Catalogue deaths for these rows are 1,500 / 9,343 / 1,198 / 852 / 4,386.",
+      "badge": "Story reader",
+      "rule": "canonical-story-slugs",
+      "targetCount": 5,
+      "slugs": ["titanic", "wilhelm-gustloff", "lusitania", "estonia", "dona-paz"],
+      "storyHrefs": {
+        "titanic": "/stories/titanic/",
+        "wilhelm-gustloff": "/stories/wilhelm-gustloff/",
+        "lusitania": "/stories/lusitania/",
+        "estonia": "/stories/estonia/",
+        "dona-paz": "/stories/dona-paz/"
+      }
+    },
+    {
+      "id": "wwii-years",
+      "title": "Visit 5 wrecks from the Second World War years",
+      "description": "Open five catalogue records dated 1939–1945 that also appear in the World War II collection. The chip is a derived period, not a conflict label.",
+      "badge": "1939–1945 reader",
+      "rule": "collection-period-known-deaths",
+      "targetCount": 5,
+      "collection": "world-war-ii",
+      "periodId": "1939-1945",
+      "exploreHref": "/explore/world-war-ii/",
+      "discoverQuery": { "period": "1939-1945" }
+    },
+    {
+      "id": "titanic-era-liners",
+      "title": "Visit the 4 Titanic-era liners",
+      "description": "Open the four passenger and ferry records from 1900–1918 listed in the Titanic-era collection: Titanic, Lusitania, Empress of Ireland, and Eastland.",
+      "badge": "Liner years",
+      "rule": "collection-cls-year-range",
+      "targetCount": 4,
+      "collection": "titanic-era-liners",
+      "cls": "ferry",
+      "yearFrom": 1900,
+      "yearTo": 1918,
+      "exploreHref": "/explore/titanic-era-liners/",
+      "discoverQuery": { "cls": "ferry", "yearFrom": 1900, "yearTo": 1918 }
+    },
+    {
+      "id": "submarine-five",
+      "title": "Visit 5 submarine wrecks",
+      "description": "Open five submarine-class records with a known year from the submarine collection. Historical context only.",
+      "badge": "Submarine five",
+      "rule": "collection-cls-known-year",
+      "targetCount": 5,
+      "collection": "submarine",
+      "cls": "submarine",
+      "exploreHref": "/explore/submarine/",
+      "discoverQuery": { "cls": "submarine" }
+    },
+    {
+      "id": "ferry-five",
+      "title": "Visit 5 passenger and ferry wrecks",
+      "description": "Open five ferry-class records with a known year from the passenger and ferry collection.",
+      "badge": "Ferry five",
+      "rule": "collection-cls-known-year-deaths",
+      "targetCount": 5,
+      "collection": "passenger-ferry",
+      "cls": "ferry",
+      "exploreHref": "/explore/passenger-ferry/",
+      "discoverQuery": { "cls": "ferry" }
+    },
+    {
+      "id": "modern-disasters",
+      "title": "Visit 5 modern-era wrecks",
+      "description": "Open five records dated 1990 or later that appear in the modern disasters collection. Unknown years stay out of this list.",
+      "badge": "Modern five",
+      "rule": "collection-year-from",
+      "targetCount": 5,
+      "collection": "modern-disasters",
+      "yearFrom": 1990,
+      "exploreHref": "/explore/modern-disasters/",
+      "discoverQuery": { "yearFrom": 1990 }
+    },
+    {
+      "id": "environmental-five",
+      "title": "Visit 5 environmental incidents",
+      "description": "Open five environmental-class records from the environmental collection. Recorded zero deaths stay 0; missing casualties stay Unknown.",
+      "badge": "Spill reader",
+      "rule": "collection-cls-known-year",
+      "targetCount": 5,
+      "collection": "environmental",
+      "cls": "enviro",
+      "exploreHref": "/explore/environmental/",
+      "discoverQuery": { "cls": "enviro" }
+    },
+    {
+      "id": "military-five",
+      "title": "Visit 5 military wrecks",
+      "description": "Open five military-class records with a known year from the military collection.",
+      "badge": "Military five",
+      "rule": "collection-cls-known-year-deaths",
+      "targetCount": 5,
+      "collection": "military",
+      "cls": "military",
+      "exploreHref": "/explore/military/",
+      "discoverQuery": { "cls": "military" }
+    },
+    {
+      "id": "pre-1800",
+      "title": "Visit 5 wrecks dated before 1800",
+      "description": "Open five catalogue records whose derived period is Before 1800. Undated rows are not guessed into this set.",
+      "badge": "Before 1800",
+      "rule": "period-known-year",
+      "targetCount": 5,
+      "periodId": "pre-1800",
+      "discoverQuery": { "period": "pre-1800" }
+    }
+  ],
+  "collections": {
+    "world-war-i": ["mont-blanc", "principe-umberto", "cressy-aboukir-hogue", "gallia", "queen-mary", "lusitania", "invincible", "indefatigable", "empress-of-ireland", "la-provence", "good-hope", "eastland", "bulwark", "athos", "blucher", "leon-gambetta", "mendi", "kawachi", "hmhs-britannic", "carpathia", "hood"],
+    "world-war-ii": ["wilhelm-gustloff", "goya", "junyo-maru", "toyama-maru", "armenia", "cap-arcona", "general-von-steuben", "tamatsu-maru", "oria", "lancastria", "mayasan-maru", "nikkin-maru", "tango-maru", "thielbek", "moero", "petrella", "yoshida-maru-no1", "rigel", "lenin", "yamato", "hawaii-maru", "sinfra", "bismarck", "kamakura-maru", "awa-maru", "scharnhorst", "teiyo-maru", "gaetano-donizetti", "arisan-maru", "arizona", "indianapolis", "royal-oak", "repulse", "prince-of-wales", "athenia", "reuben-james", "thetis", "squalus", "bismarck-sea", "thistlegorm"],
+    "titanic-era-liners": ["titanic", "lusitania", "empress-of-ireland", "eastland"],
+    "submarine": ["thresher", "k-141-kursk", "thetis", "scorpion", "ghazi", "kri-nanggala", "ara-san-juan", "s-4", "squalus", "sindhurakshak", "titan-submersible", "sindhuratna", "marinera"],
+    "passenger-ferry": ["dona-paz", "lancastria", "kiangya", "petrella", "lenin", "kamakura-maru", "awa-maru", "le-joola", "gaetano-donizetti", "sultana", "titanic", "lusitania", "toya-maru", "mediterranean-migrant-shipwreck-18-apr-2015", "al-salam-boccaccio-98-2", "empress-of-ireland", "estonia", "eastland", "bukoba", "princess-of-the-stars", "princess-alice", "tampomas-ii", "la-bourgogne", "utopia", "nazreen-1", "salem-express", "dong-fang-zhi-xing", "admiral-nakhimov", "senopati-nusantara", "sinking-of-mv-trisha-kerstin-3", "principessa-mafalda", "sewol", "lake-albert-boat-disaster", "spice-islander-i", "nyerere", "herald-of-free-enterprise", "shariatpur-1", "rabaul-queen", "abg-5", "morro-castle", "athenia", "superferry-14", "vestris", "tanda-dam-boat", "andrea-doria", "conception", "costa-concordia", "bayesian", "ste-marie-1"],
+    "military": ["wilhelm-gustloff", "toyama-maru", "general-von-steuben", "tamatsu-maru", "mayasan-maru", "nikkin-maru", "tango-maru", "thielbek", "yoshida-maru-no1", "bismarck", "scharnhorst", "arisan-maru", "cressy-aboukir-hogue", "arizona", "la-provence", "indianapolis", "blenheim-java", "royal-oak", "blucher", "leon-gambetta", "mendi", "repulse", "victoria", "prince-of-wales", "ara-general-belgrano", "iolaire", "reuben-james", "hmhs-melbourne-hmas-voyager", "cheonan", "moskva", "hmhs-britannic", "sheffield", "coventry", "andaman", "john-s-mccain", "fitzgerald", "brahmaputra"],
+    "environmental": ["torrey-canyon", "amoco-cadiz", "exxon-valdez", "erika", "prestige", "deepwater-horizon", "sanchi-mt-sanchi", "wakashio", "x-press-pearl", "basaran-ii", "ocean-ranger", "seawise-giant-knock-nevis"],
+    "modern-disasters": ["le-joola", "mediterranean-migrant-shipwreck-18-apr-2015", "al-salam-boccaccio-98-2", "al-salam-boccaccio-98", "estonia", "vanguard", "bukoba", "princess-of-the-stars", "nazreen-1", "salem-express", "dong-fang-zhi-xing", "senopati-nusantara", "sinking-of-mv-trisha-kerstin-3", "sewol", "lake-albert-boat-disaster", "spice-islander-i", "nyerere", "shariatpur-1", "rabaul-queen", "abg-5", "k-141-kursk", "superferry-14", "tanda-dam-boat", "kri-nanggala", "cheonan", "ara-san-juan", "moskva", "conception", "el-faro", "costa-concordia", "sanchi-mt-sanchi", "stella-daisy", "sindhurakshak", "andaman", "deepwater-horizon", "bourbon-rhode", "john-s-mccain", "ehime-maru", "cemfjord", "fitzgerald", "bayesian", "titan-submersible", "sindhuratna", "brahmaputra", "arizona-1981", "erika", "prestige", "tricolor", "mt-tasman-spirit", "msc-napoli", "grande-america", "golden-ray", "stellar-banner", "wakashio", "ever-given", "x-press-pearl", "heng-tong-77", "felicity-ace", "bth-85945-ts", "chant-du-loup", "cse-prosperity-express", "taigang-13205", "qendil", "white-line", "quynh-dam-ngu-08888", "m-sophia", "marinera", "basaran-ii", "don-igilio", "olina", "cheng-xian-feng-168", "texas-lady", "silver-dorado", "deep-sea-matdrill", "fener", "kh-90026-ts", "rona", "santa-anna-maria", "fiorello-and-skiff", "acoa", "quantum", "devon-bay", "cycloon", "christina-debora", "caspian-shiva", "lily-jean", "black-cat", "chang-xin-198", "ethel-von-brixham", "bth-85234-ts", "nt-91241-ts", "intergod-vii", "na-70670-ts", "sealloyd-arc", "defiant", "keewaydin", "kosei-maru", "ste-marie-1"]
+  }
+}
