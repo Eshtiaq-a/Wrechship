@@ -1,0 +1,152 @@
+{
+  "schema": "t3-factcheck-v1",
+  "slug": "titanic",
+  "role": "fact-checker",
+  "accessed": "2027-01-01",
+  "research_file": "data/expansion/stories/research/titanic.json",
+  "catalogue_link": {
+    "story_slug": "titanic",
+    "catalogue_name": "RMS Titanic",
+    "incidents_index": 0,
+    "deaths": 1500,
+    "note": "Canonical row matches incidents.js and notable_histories.json. Duplicate rows titanic-2 and wreck-of-the-rms-titanic exist and are listed as related, not as the story row."
+  },
+  "fetch_notes": [
+    "curl returned 403 for britannica.com/topic/Titanic and kids.britannica.com Titanic; WebFetch retrieved the page text and quotes were checked against that text.",
+    "All other cited Titanic URLs returned HTTP 200 to curl."
+  ],
+  "items": {
+    "titanic-cat-slug": {
+      "verdict": "pass",
+      "reason": "Story slug titanic maps to catalogue name RMS Titanic, incidents.js index 0. Live wreck page quote matches."
+    },
+    "titanic-cat-name": {
+      "verdict": "pass",
+      "reason": "incidents.js name is RMS Titanic. Live page quote matches."
+    },
+    "titanic-cat-date": {
+      "verdict": "pass",
+      "reason": "incidents.js date is 1912-04-15. Live page quote matches."
+    },
+    "titanic-cat-deaths": {
+      "verdict": "pass",
+      "reason": "incidents.js deaths is 1500. Live page quote matches. Historian deaths_vs_sources presents the inquiry/Britannica range with attribution."
+    },
+    "titanic-cat-coords": {
+      "verdict": "pass",
+      "reason": "incidents.js lat 41.7255 lon -49.9469 precision exact. Live page quote matches."
+    },
+    "titanic-builder": {
+      "verdict": "pass",
+      "reason": "Both inquiry quotes appear on the cited pages. Claim Harland and Wolff, Belfast is a fair reading; Belfast is in the US Senate quote."
+    },
+    "titanic-launch": {
+      "verdict": "pass",
+      "reason": "US Senate quote appears and states launched May 31, 1911."
+    },
+    "titanic-tonnage": {
+      "verdict": "pass",
+      "reason": "British inquiry quote appears and states 46,328 tons gross."
+    },
+    "titanic-length": {
+      "verdict": "pass",
+      "reason": "All three length quotes appear. Item presents British 852.5 ft, US Senate 882.6 ft, and Britannica about 882.5 ft as a range with attribution."
+    },
+    "titanic-operator-flag": {
+      "verdict": "pass",
+      "reason": "Both British inquiry quotes appear. White Star Line, Liverpool registry, official number 131,428 match the page. Space before the comma in 'Liverpool ,' is on the transcript."
+    },
+    "titanic-depart": {
+      "verdict": "pass",
+      "reason": "US Senate quote appears: left Southampton Wednesday, April 10, at 12.15 p.m. Timezone caveat is stated."
+    },
+    "titanic-casualties-range": {
+      "verdict": "pass",
+      "reason": "All cited quotes appear, including Britannica pages retrieved after curl 403. Figures 1,490 / 711 of 2,201 / 1,517 of 2,223 / about 1,500 / more than 1,500 are presented as a range with attribution. US Senate table totals On Board 2,223, Saved 706, Lost 1,517."
+    },
+    "titanic-geo-inquiry": {
+      "verdict": "pass",
+      "reason": "Both British inquiry position quotes appear. 41°46' N, 50°14' W is a fair reading of the heading and findings."
+    },
+    "titanic-geo-wreck": {
+      "verdict": "pass",
+      "reason": "NOAA, Britannica, GOV.UK, and catalogue quotes appear. Distances 350 vs 400 nautical miles and the printed GOV.UK centre 41 43 84 N, 49 57 23 W are attributed, not collapsed into one figure."
+    },
+    "titanic-carpathia-rescue": {
+      "verdict": "pass",
+      "reason": "Rescue and numbers-saved quotes appear. 712 taken on board, one died shortly afterwards, British saved total 711."
+    },
+    "titanic-ev-depart": {
+      "verdict": "pass",
+      "reason": "Same Senate departure quote as titanic-depart; date and 12.15 p.m. match."
+    },
+    "titanic-ev-collision": {
+      "verdict": "fix",
+      "reason": "Messages quote (11.40 p.m.) and findings collision/position quotes appear. The claim also says findings question 15 gives about 11.45 p.m., but none of the attached findings quotes contain 11.45. That time is on the findings page.",
+      "corrected_text": "Claim: Collision with an iceberg. Messages section: 11.40 p.m.; findings question 15: at or about 11.45 p.m. Add findings quote: 'What was the nature of the casualty which happened to the \"Titanic\" at or about 11.45 p.m. on the 14th April last?'"
+    },
+    "titanic-ev-founder": {
+      "verdict": "pass",
+      "reason": "Messages and findings quotes appear. Foundered 2.20 a.m. 15 April, ship's time in the findings quote."
+    },
+    "titanic-ev-carpathia": {
+      "verdict": "fix",
+      "reason": "The attached quote supports 712 taken on board, but it does not contain 4.10. The rescue page does say the first boat was picked up at 4.10.",
+      "corrected_text": "Claim: Carpathia picked up the first boat at 4.10. Quote: 'He sighted the first boat (No. 2) and picked her up at 4.10.'"
+    },
+    "titanic-ev-inquiry-report": {
+      "verdict": "pass",
+      "reason": "Quote 'Dated this 30th day of July, 1912.' appears on botRep01.php."
+    },
+    "titanic-int-speed": {
+      "verdict": "pass",
+      "reason": "Labelled interpretation, held_by British Wreck Commissioner's Court. Quote appears and supports the excessive-speed finding."
+    },
+    "titanic-int-californian": {
+      "verdict": "pass",
+      "reason": "Labelled interpretation. Californian quote appears verbatim on the findings page."
+    },
+    "titanic-int-solas": {
+      "verdict": "pass",
+      "reason": "Labelled interpretation. IMO and National Archives quotes appear and support the 1914 / Titanic attribution."
+    },
+    "titanic-int-us-hearings": {
+      "verdict": "pass",
+      "reason": "Labelled interpretation. Senate quote appears: subcommittee chaired by Senator William A. Smith (R-MI)."
+    },
+    "titanic-rel-carpathia": {
+      "verdict": "fix",
+      "reason": "Catalogue row RMS Carpathia exists and the wreck-page quote matches. The claim that the British inquiry states Carpathia rescued Titanic survivors is not in the cited wreck-page quote.",
+      "corrected_text": "Claim: Catalogue row RMS Carpathia exists (date 17 July 1918, cargo, approx position). Quote remains the wreck-page blurb."
+    },
+    "titanic-rel-hmhs-britannic": {
+      "verdict": "fix",
+      "reason": "Catalogue row HMHS Britannic exists and the wreck-page quote matches the canonical 1916-11-21 / 30 deaths row. The claim that Britannica names Britannic as the third Olympic-class ship is not in the cited wreck-page quote. A second HMHS Britannic catalogue row also exists.",
+      "corrected_text": "Claim: Catalogue row HMHS Britannic exists (canonical live page: 21 November 1916, military, 30 casualties). Quote remains the wreck-page blurb."
+    },
+    "titanic-rel-empress-of-ireland": {
+      "verdict": "fix",
+      "reason": "Catalogue row RMS Empress of Ireland exists and the wreck-page quote matches. The National Archives / Lord Mersey claim is not in the cited wreck-page quote.",
+      "corrected_text": "Claim: Catalogue row RMS Empress of Ireland exists (29 May 1914, 1,012 casualties). Quote remains the wreck-page blurb."
+    },
+    "titanic-rel-titan-submersible": {
+      "verdict": "pass",
+      "reason": "Catalogue row Titan (submersible) matches incidents.js and the live wreck-page quote."
+    },
+    "titanic-rel-titanic-2": {
+      "verdict": "pass",
+      "reason": "Duplicate catalogue name Titanic, date Unknown, deaths Unknown. Live quote matches. Not the canonical story row."
+    },
+    "titanic-rel-wreck-of-the-rms-titanic": {
+      "verdict": "pass",
+      "reason": "Separate catalogue row wreck of the RMS Titanic matches incidents.js and the live quote."
+    }
+  },
+  "totals": {
+    "pass": 25,
+    "fix": 5,
+    "fail": 0,
+    "unverifiable": 0
+  },
+  "item_count": 30
+}

@@ -1,0 +1,141 @@
+{
+  "schema": "t3-factcheck-v1",
+  "slug": "estonia",
+  "role": "fact-checker",
+  "accessed": "2027-01-01",
+  "research_file": "data/expansion/stories/research/estonia.json",
+  "catalogue_link": {
+    "story_slug": "estonia",
+    "catalogue_name": "MS Estonia",
+    "incidents_index": 87,
+    "deaths": 852,
+    "duplicate": {
+      "name": "Estonia",
+      "incidents_index": 548,
+      "live_slug": "estonia-2",
+      "date": "28 September 1994",
+      "deaths": 852,
+      "lat": 59.383,
+      "lon": 21.7,
+      "cls": "cargo",
+      "sea": "international waters",
+      "precision": "exact"
+    },
+    "note": "Story links to slug estonia / live page MS Estonia, which matches incidents.js index 87. Second catalogue record is name Estonia (index 548), live slug estonia-2. Both list deaths 852. They differ in name, date format, coordinates, class, and sea label. notable_histories.json has both estonia and estonia-2."
+  },
+  "fetch_notes": [
+    "All cited Estonia URLs returned HTTP 200 to curl, including onse.fi, www.onse.fi, and shk.se."
+  ],
+  "items": {
+    "estonia-cat-slug": {
+      "verdict": "pass",
+      "reason": "Story slug estonia links to live page MS Estonia, not the duplicate Estonia / estonia-2 page."
+    },
+    "estonia-cat-name": {
+      "verdict": "pass",
+      "reason": "Canonical catalogue name is MS Estonia (index 87), not the duplicate name Estonia."
+    },
+    "estonia-cat-date": {
+      "verdict": "pass",
+      "reason": "Canonical incidents.js date 1994-09-28. Duplicate uses 28 September 1994."
+    },
+    "estonia-cat-deaths": {
+      "verdict": "pass",
+      "reason": "Both Estonia catalogue records list deaths 852. Canonical row matches. JAIC/SHK 852 is attributed in sourced items."
+    },
+    "estonia-cat-coords": {
+      "verdict": "pass",
+      "reason": "Canonical 59.38, 21.69 exact. Duplicate is 59.383, 21.7. Story uses the canonical pair."
+    },
+    "estonia-cat-sea": {
+      "verdict": "pass",
+      "reason": "Canonical sea Baltic Sea, between Estonia and Sweden. Duplicate sea is international waters."
+    },
+    "estonia-cat-cls": {
+      "verdict": "pass",
+      "reason": "Canonical cls ferry. Duplicate cls is cargo."
+    },
+    "estonia-builder": {
+      "verdict": "pass",
+      "reason": "JAIC chapter 3 quotes appear: Jos. L. Meyer at Papenburg; named VIKING SALLY and delivered 29 June 1980."
+    },
+    "estonia-particulars": {
+      "verdict": "pass",
+      "reason": "JAIC quotes appear: Length, over all 155.40 m; Gross tonnage 15,598."
+    },
+    "estonia-flag-operator": {
+      "verdict": "pass",
+      "reason": "JAIC quotes appear: Estonian-flagged; Finnish flag until 14 January 1993; delivered 15 January 1993 to Estline Marine Company Limited."
+    },
+    "estonia-casualties": {
+      "verdict": "pass",
+      "reason": "JAIC and SHK quotes appear. 989 aboard, 803 passengers, 137 survived, 852 lost, 138 rescued of whom one later died. Catalogue 852 matches. Survivor wording difference is attributed."
+    },
+    "estonia-geo": {
+      "verdict": "fix",
+      "reason": "Wreck position, about 80 m depth, international waters, and catalogue quotes appear. The value also states 85 m at bow and 74 m at stern (ch. 8), but no attached quote contains those depths. Chapter 8 locating-the-wreck page does.",
+      "corrected_text": "Add quote from chapt08_1.html: 'The vessel is resting in a stratum of soft clay at a water depth of 85 m at the bow and 74 m at the stern.' Keep the existing position and catalogue quotes. Depth range remains attributed by chapter."
+    },
+    "estonia-weather": {
+      "verdict": "pass",
+      "reason": "JAIC findings quote appears: south-westerly, 18-20 m/s, significant wave height about 4 m."
+    },
+    "estonia-ev-depart": {
+      "verdict": "pass",
+      "reason": "Chapter 1 departure quote and summary UTC+2 quote appear. 27 September 1994 at 1915 hrs."
+    },
+    "estonia-ev-visor": {
+      "verdict": "pass",
+      "reason": "Findings quote appears: locking devices and hinges failed shortly after 0100 hrs."
+    },
+    "estonia-ev-mayday": {
+      "verdict": "pass",
+      "reason": "Chapter 1 quote appears: first Mayday received at 0122 hrs."
+    },
+    "estonia-ev-sink": {
+      "verdict": "pass",
+      "reason": "Radar disappearance about 0150 hrs and summary shortly before 0200 hrs quotes appear."
+    },
+    "estonia-ev-report": {
+      "verdict": "pass",
+      "reason": "Index page quote 'December 1997 ESTONIA' appears. www.onse.fi and onse.fi index pages both fetched."
+    },
+    "estonia-int-cause": {
+      "verdict": "fix",
+      "reason": "Labelled interpretation. Claim says visor locks and hinges failed, the visor forced the ramp open, and water entered the car deck. The attached quote covers only the lock/hinge failure. The same findings page states the visor forced the ramp partly open and water entered the car deck.",
+      "corrected_text": "Keep the lock/hinge quote. Add: 'The visor worked its way forward and forced the ramp partly open due to mechanical interference between the visor and the ramp, inherent in the design. Water started entering the car deck at the sides of the partly open ramp.'"
+    },
+    "estonia-int-peace": {
+      "verdict": "pass",
+      "reason": "Labelled interpretation. Preface quote appears: greatest toll of human life in the Baltic Sea in times of peace."
+    },
+    "estonia-int-imo": {
+      "verdict": "pass",
+      "reason": "Labelled interpretation. Summary quote appears across line breaks: ESTONIA accident prompted an extensive IMO investigation of ro-ro passenger ships' safety."
+    },
+    "estonia-int-2020": {
+      "verdict": "pass",
+      "reason": "Labelled interpretation. SHK quote appears: 28 September 2020 film showed a previously unknown hole in the starboard side. Item does not treat that as overturning the 1997 findings."
+    },
+    "estonia-rel-estonia-2": {
+      "verdict": "pass",
+      "reason": "Duplicate catalogue row name Estonia, deaths 852, matches incidents.js index 548 and live slug estonia-2. Distinguished from canonical MS Estonia."
+    },
+    "estonia-rel-herald-of-free-enterprise": {
+      "verdict": "fix",
+      "reason": "Live slug herald-of-free-enterprise matches canonical catalogue row 6 March 1987 / 193 deaths. A second Herald catalogue row exists. The claim that the JAIC summary discusses the 1987 Herald accident is not in the cited wreck-page quote.",
+      "corrected_text": "Claim: Catalogue row Herald of Free Enterprise exists (canonical live page: 6 March 1987, 193 casualties). Quote remains the wreck-page blurb."
+    },
+    "estonia-rel-prestonian": {
+      "verdict": "pass",
+      "reason": "Catalogue row Prestonian exists and the live quote matches. Item correctly treats it as a different wreck, not the Estonia story row."
+    }
+  },
+  "totals": {
+    "pass": 22,
+    "fix": 3,
+    "fail": 0,
+    "unverifiable": 0
+  },
+  "item_count": 25
+}
