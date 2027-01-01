@@ -133,7 +133,7 @@ Owns `docs/expansion/{ARCHITECTURE,DATA-AUDIT,SHARED-INFRA,OWNERSHIP,FEATURE-SPE
 
 ## Handoff contracts
 
-Index row fields: `slug, name, year|null, date|null, lat, lon, cls, deaths|null, deathsText|null, seaId, precision, periodId, regionId, oceanId`. `deaths: null` with no parseable range = Unknown. `deaths: 0` = recorded zero. A parseable `deathsText` range is known, never Unknown (13 catalogue rows). `n` must equal 20938 until the catalogue grows.
+Index row fields: `slug, name, year|null, date|null, lat, lon, cls, deaths|null, deathsText|null, seaId, precision, periodId, regionId, oceanId`. `deaths: null` with no recorded `deathsText` = Unknown. `deaths: 0` = recorded zero. A parseable hyphen `deathsText` is `range` (8 catalogue rows). Other recorded `deathsText` is `text` (5 catalogue rows), shown verbatim, never numeric. `n` must equal 20938 until the catalogue grows.
 
 ```js
 loadIndex(): Promise<Index>
@@ -158,6 +158,6 @@ mountStory(root, factSheet): void
 
 T3 fact sheet: `{ slug, catalogue, sourced[], events[], interpretation[], related[], factCheck:{status} }`. Publish only if `factCheck.status === "pass"`.
 
-URL keys: `q, yearFrom, yearTo, year, period, cls, deathsMin, deathsMax, deaths, sea, region, ocean, sort, page, ids, a, b, difficulty, challenge`. Unknown uses `unknown`. `deaths=range` selects recorded-range rows only. Data modules receive decoded state; they do not parse `location.search`.
+URL keys: `q, yearFrom, yearTo, year, period, cls, deathsMin, deathsMax, deaths, sea, region, ocean, sort, page, ids, a, b, difficulty, challenge`. Unknown uses `unknown`. `deaths=range` selects the 8 recorded-range rows. `deaths=text` selects the 5 recorded text figures. Data modules receive decoded state; they do not parse `location.search`.
 
-Page boot order: `pages.css` → `expansion.css` → feature `page.css` → shared JS → query → ui → url/copy/seo. Lead boot code only calls published functions.
+Page boot order: homepage CSS (`system.css`, `cards.css`, `motion.css`, `layout.css`) → `expansion.css` → feature `page.css` → shared JS → query → ui → url/copy/seo. Lead boot code only calls published functions. Hub pages keep `pages.css`.
