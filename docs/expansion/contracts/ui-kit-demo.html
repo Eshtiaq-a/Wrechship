@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="sharp" data-ground="sky" data-buttons="solid" data-motion>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Wreckship expansion UI kit demo</title>
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..700&family=Funnel+Sans:wght@400..600&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/assets/system.css">
+  <link rel="stylesheet" href="/assets/assets/ui/cards.css">
+  <link rel="stylesheet" href="/assets/assets/motion/motion.css">
+  <link rel="stylesheet" href="/assets/assets/layout/layout.css">
+  <link rel="stylesheet" href="/assets/expansion/expansion.css">
+  <script defer src="/assets/expansion/ui-kit.js"></script>
+</head>
+<body class="wx-page" data-wx-kit>
+  <header class="nav">
+    <div class="wrap nav__bar">
+      <a class="skip-link" href="#main-content">Skip to content</a>
+      <a class="nav__logo" href="/"><svg class="nav__compass" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="#ffffff"/><polygon points="14,5 17.6,14 10.4,14" fill="#2548f5"/><polygon points="14,23 17.6,14 10.4,14" fill="#0b0e18"/></svg><span>Wreckship</span></a>
+      <nav class="nav__links" aria-label="Main">
+        <div class="nav__item"><a class="nav__link" href="/globe/">Globe</a></div>
+        <div class="nav__item"><a class="nav__link" href="/explore/">Explore</a></div>
+        <div class="nav__item"><a class="nav__link" href="/about/">About</a></div>
+      </nav>
+      <div class="nav__actions">
+        <a class="btn btn--primary" href="/globe/">Explore globe</a>
+      </div>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+    </div>
+  </header>
+
+  <main id="main-content" class="wx-main">
+    <div class="wrap">
+      <header class="wx-hero">
+        <p class="pill"><span>Expansion kit</span><span class="muted">Homepage tokens</span></p>
+        <h1>UI kit demo</h1>
+        <p class="hero__lead">Shared components for Discover, Timeline, Stories, Compare, Stats, Quiz, and Challenges. Unknown stays Unknown.</p>
+        <p class="wx-meta">Review only. This page is not shipped to dist.</p>
+      </header>
+
+      <div class="wx-layout">
+        <form class="wx-panel wx-filters" action="#" method="get">
+          <h2>Filters</h2>
+          <fieldset class="wx-fieldset">
+            <legend>Vessel class</legend>
+            <div class="wx-chips">
+              <button type="button" class="wx-chip" aria-pressed="true">Ferry</button>
+              <button type="button" class="wx-chip" aria-pressed="false">Military</button>
+              <button type="button" class="wx-chip" aria-pressed="false">Cargo</button>
+            </div>
+          </fieldset>
+          <div class="wx-field">
+            <label class="wx-label" for="wx-sort">Sort</label>
+            <select class="wx-select" id="wx-sort" name="sort">
+              <option>Year, newest</option>
+              <option>Name, A–Z</option>
+              <option>Recorded casualties</option>
+            </select>
+          </div>
+          <fieldset class="wx-fieldset">
+            <legend>Year range</legend>
+            <div class="wx-range-row">
+              <div class="wx-field">
+                <label class="wx-label" for="wx-year-from">From</label>
+                <input class="wx-input" id="wx-year-from" name="yearFrom" type="number" min="1500" max="2026" value="1912">
+              </div>
+              <div class="wx-field">
+                <label class="wx-label" for="wx-year-to">To</label>
+                <input class="wx-input" id="wx-year-to" name="yearTo" type="number" min="1500" max="2026" value="1945">
+              </div>
+            </div>
+            <label class="wx-label" for="wx-year-range">Upper year</label>
+            <input class="wx-range" id="wx-year-range" type="range" min="1912" max="1945" value="1945">
+            <p class="wx-range-value">1912–1945. Unknown years stay out of this range.</p>
+          </fieldset>
+          <label class="wx-toggle">
+            <input type="checkbox" name="unknown" value="unknown">
+            Include records with unknown year
+          </label>
+          <button type="button" class="wx-btn wx-btn-primary" data-wx-action="toast" data-wx-message="Filters applied. Unknown years stay labelled Unknown.">Apply filters</button>
+          <button type="button" class="wx-btn wx-btn-secondary" data-wx-open="wx-filter-sheet">Open filter sheet</button>
+        </form>
+
+        <section aria-labelledby="wx-results-heading">
+          <h2 class="wx-panel-title" id="wx-results-heading">Results</h2>
+          <ul class="wx-results">
+            <li>
+              <article class="wx-card">
+                <h3 class="wx-card-title"><a href="/wreck/wilhelm-gustloff/">Wilhelm Gustloff</a></h3>
+                <div class="wx-card-meta">
+                  <span>1945</span>
+                  <span>9,400 recorded casualties</span>
+                  <span class="wx-badge wx-badge-derived">Derived period</span>
+                </div>
+              </article>
+            </li>
+            <li>
+              <article class="wx-card">
+                <h3 class="wx-card-title"><a href="/wreck/dona-paz/">MV Doña Paz</a></h3>
+                <div class="wx-card-meta">
+                  <span>1987</span>
+                  <span>4,386 recorded casualties</span>
+                </div>
+              </article>
+            </li>
+            <li>
+              <article class="wx-card">
+                <h3 class="wx-card-title">Sample record</h3>
+                <div class="wx-card-meta">
+                  <span class="wx-badge wx-badge-unknown">Unknown year</span>
+                  <span class="wx-badge wx-badge-unavailable">Unavailable coordinates</span>
+                </div>
+              </article>
+            </li>
+          </ul>
+          <div class="wx-pager">
+            <p class="wx-pager-status">Showing 1–3 of 3 sample rows</p>
+            <nav class="wx-pager-nav" aria-label="Results pages">
+              <button type="button" class="wx-page-btn" disabled>Previous</button>
+              <button type="button" class="wx-page-btn" aria-current="page">1</button>
+              <button type="button" class="wx-page-btn">Next</button>
+            </nav>
+          </div>
+          <p><button type="button" class="wx-btn wx-btn-secondary">Load more</button></p>
+        </section>
+      </div>
+
+      <h2 class="wx-section-title">Data table</h2>
+      <div class="wx-table-wrap">
+        <table class="wx-table">
+          <caption class="wx-sr-only">Sample catalogue rows for the expansion table</caption>
+          <thead>
+            <tr>
+              <th scope="col">Name</th>
+              <th scope="col">Year</th>
+              <th scope="col">Deaths</th>
+              <th scope="col">Period</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Name"><a href="/wreck/wilhelm-gustloff/">Wilhelm Gustloff</a></td>
+              <td data-label="Year">1945</td>
+              <td data-label="Deaths">9400</td>
+              <td data-label="Period"><span class="wx-badge wx-badge-derived">Derived</span> WWII</td>
+            </tr>
+            <tr>
+              <td data-label="Name">Sample hull</td>
+              <td data-label="Year"><span class="wx-badge wx-badge-unknown">Unknown</span></td>
+              <td data-label="Deaths">0</td>
+              <td data-label="Period"><span class="wx-badge wx-badge-unavailable">Unavailable</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="wx-section-title">Empty and loading</h2>
+      <div class="wx-empty">
+        <h3>No wrecks match these filters</h3>
+        <p>Unknown values are excluded from numeric ranges. Clear a filter or include unknown years.</p>
+        <button type="button" class="wx-btn wx-btn-secondary">Clear filters</button>
+      </div>
+      <div class="wx-panel" aria-busy="true" aria-live="polite">
+        <p class="wx-sr-only">Loading results</p>
+        <div class="wx-skeleton" aria-hidden="true">
+          <span class="wx-skel wx-skel-lg"></span>
+          <span class="wx-skel wx-skel-md"></span>
+          <span class="wx-skel wx-skel-sm"></span>
+        </div>
+      </div>
+
+      <h2 class="wx-section-title">Stories callouts</h2>
+      <aside class="wx-callout wx-callout-fact">
+        <h3>Fact</h3>
+        <p>The catalogue records a 1912 year for Titanic. Casualty figures stay as stored; missing values stay Unknown.</p>
+      </aside>
+      <aside class="wx-callout wx-callout-interpret">
+        <h3>Interpretation</h3>
+        <p>This note is editorial context. It is not a catalogue field and is not used in filters or rankings.</p>
+      </aside>
+
+      <h2 class="wx-section-title">Sources</h2>
+      <section class="wx-sources" aria-labelledby="wx-sources-heading">
+        <h3 id="wx-sources-heading">Attribution</h3>
+        <ol>
+          <li>Wreckship catalogue record for the named vessel.</li>
+          <li>Public archival citation stored on the wreck page, when present.</li>
+        </ol>
+        <p class="wx-source-note">Educational catalogue only. Coordinates are not for navigation.</p>
+      </section>
+
+      <h2 class="wx-section-title">Challenge progress</h2>
+      <div class="wx-progress-wrap">
+        <div class="wx-progress-label">
+          <span id="wx-progress-label">WWII collection</span>
+          <span>4 of 10</span>
+        </div>
+        <div class="wx-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="10" aria-valuenow="4" aria-labelledby="wx-progress-label">
+          <span class="wx-progress-fill"></span>
+        </div>
+      </div>
+
+      <h2 class="wx-section-title">Toast</h2>
+      <p class="btn-row">
+        <button type="button" class="wx-btn wx-btn-primary" data-wx-action="toast" data-wx-message="Saved locally. No account is required.">Show toast</button>
+        <button type="button" class="wx-btn wx-btn-secondary" data-wx-action="toast" data-wx-tone="error" data-wx-message="That filter value is not in the catalogue.">Show error toast</button>
+      </p>
+    </div>
+  </main>
+
+  <div id="wx-filter-sheet" class="wx-panel wx-dialog" data-wx-panel hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="wx-filter-sheet-title">
+    <h2 id="wx-filter-sheet-title">Filter sheet</h2>
+    <p>Focus stays in this panel until you close it or press Escape.</p>
+    <button type="button" class="wx-btn wx-btn-primary" data-wx-close="wx-filter-sheet">Close</button>
+  </div>
+
+  <div class="wx-toast-region" aria-live="polite" aria-relevant="additions" aria-atomic="true"></div>
+</body>
+</html>
