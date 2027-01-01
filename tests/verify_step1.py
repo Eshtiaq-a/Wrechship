@@ -419,12 +419,38 @@ def check_robots_txt():
         return False
 
 
+def shard_names_for_slugs(slug_sample):
+    """Map canonical shard slugs to the wreck names the renderer actually uses.
+
+    Collision suffixes such as gold-digger-2 are assigned by generate_shards.py
+    and are not equal to slugify(catalogue name). Looking names up by slugify
+    therefore leaves those slugs unnamed, and the title check fails.
+    """
+    idx = json.loads(INDEX_JSON.read_text(encoding='utf-8'))
+    slugs = idx.get('slugs') or {}
+    chunks = {}
+    names = {}
+    for slug in slug_sample:
+        loc = slugs.get(slug)
+        if not isinstance(loc, list) or len(loc) != 2:
+            continue
+        chunk_id, offset = loc
+        if chunk_id not in chunks:
+            chunk_path = SHARDS_DIR / f'wrecks-{chunk_id}.json'
+            chunks[chunk_id] = json.loads(chunk_path.read_text(encoding='utf-8'))
+        rec = chunks[chunk_id][offset]
+        name = str(rec.get('name') or '').strip()
+        if name:
+            names[slug] = name
+    return names
+
+
 def run_render_harness(catalogue, slug_sample):
     """Run Node render_harness.mjs and return parsed JSON."""
-    # Build slug->name map for the harness
-    slug_name = {slugify(w.get('name', '')): w.get('name', '') for w in catalogue if w.get('name')}
-    # Filter to slugs that actually exist in our sample
-    slug_name = {s: n for s, n in slug_name.items() if s in slug_sample}
+    slug_name = shard_names_for_slugs(slug_sample)
+    missing = [slug for slug in slug_sample if slug not in slug_name]
+    if missing:
+        raise RuntimeError(f'shard name missing for sampled slugs: {missing}')
     slug_name_path = ROOT / 'tests' / 'slug_name_map.json'
     slug_name_path.write_text(json.dumps(slug_name))
     cmd = ['node', str(RENDER_HARNESS), ','.join(slug_sample), str(slug_name_path), str(DIST)]
