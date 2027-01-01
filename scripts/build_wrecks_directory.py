@@ -193,8 +193,13 @@ def build_card(w: dict) -> str:
 
 def main() -> None:
     payload = json.loads(HISTORIES_JSON.read_text(encoding="utf-8"))
-    wrecks = list(payload["wrecks"].values())
-    stats = payload.get("stats") or {}
+    all_wrecks = list(payload["wrecks"].values())
+    wrecks = sorted(
+        [w for w in all_wrecks if int(w.get("rank") or 9999) <= 200],
+        key=lambda w: int(w.get("rank") or 9999),
+    )[:200]
+    with_history_count = sum(1 for w in wrecks if w.get("sections") or w.get("lead"))
+    with_image_count = sum(1 for w in wrecks if (w.get("image") or {}).get("card_url"))
 
     # Count per category for filter pills
     cat_counts = {"all": len(wrecks), "ferry": 0, "military": 0, "cargo": 0, "submarine": 0, "enviro": 0}
@@ -798,8 +803,8 @@ footer.footer .footer__col h4 {{ margin-top: 0; }}
       </div>
       <div class="nw-hero__stats">
         <div class="nw-kpi"><span class="nw-kpi__v">{len(wrecks)}</span><span class="nw-kpi__k">Curated Wrecks</span></div>
-        <div class="nw-kpi"><span class="nw-kpi__v">{stats.get('with_history', 160)}+</span><span class="nw-kpi__k">Full Histories</span></div>
-        <div class="nw-kpi"><span class="nw-kpi__v">{stats.get('with_image', 105)}</span><span class="nw-kpi__k">Archival Photos</span></div>
+        <div class="nw-kpi"><span class="nw-kpi__v">{with_history_count}+</span><span class="nw-kpi__k">Full Histories</span></div>
+        <div class="nw-kpi"><span class="nw-kpi__v">{with_image_count}</span><span class="nw-kpi__k">Archival Photos</span></div>
         <div class="nw-kpi"><span class="nw-kpi__v">1628–2026</span><span class="nw-kpi__k">Historical Span</span></div>
       </div>
       <p class="nw-quick-links">Prefer themed hubs? Browse <a href="/explore/">Explore collections</a>, filter by class (<a href="/category/ferry/">Passenger/Ferry</a>, <a href="/category/military/">Military</a>, <a href="/category/submarine/">Submarine</a>, <a href="/category/cargo/">Cargo</a>, <a href="/category/enviro/">Environmental</a>), or jump to key years (<a href="/year/1912/">1912</a>, <a href="/year/1915/">1915</a>, <a href="/year/1941/">1941</a>, <a href="/year/1945/">1945</a>, <a href="/year/1987/">1987</a>, <a href="/year/1994/">1994</a>).</p>
@@ -830,7 +835,7 @@ footer.footer .footer__col h4 {{ margin-top: 0; }}
         </select>
         <label class="nw-photo-toggle" id="nwPhotoLabel">
           <input type="checkbox" id="nwPhotoOnly">
-          <span>Photos only ({stats.get('with_image', 105)})</span>
+          <span>Photos only ({with_image_count})</span>
         </label>
       </div>
       <div class="nw-pills-row">
