@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shipwreck Timeline: Dated Catalogue Records by Decade | Wreckship</title>
+  <meta name="description" content="Browse 4,336 shipwrecks with a known year on a decade timeline. 16,602 records with unknown dates stay in a separate list. Period filters use catalogue year buckets, including 1914–1918 and 1939–1945 as date spans.">
+  <link rel="canonical" href="https://www.wreckship.me/timeline/">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Wreckship">
+  <meta property="og:url" content="https://www.wreckship.me/timeline/">
+  <meta property="og:title" content="Shipwreck Timeline: Dated Catalogue Records by Decade | Wreckship">
+  <meta property="og:description" content="Browse 4,336 shipwrecks with a known year on a decade timeline. 16,602 records with unknown dates stay in a separate list. Period filters use catalogue year buckets, including 1914–1918 and 1939–1945 as date spans.">
+  <meta property="og:image" content="https://www.wreckship.me/assets/social/og-explore.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Shipwreck Timeline: Dated Catalogue Records by Decade | Wreckship">
+  <meta name="twitter:description" content="Browse 4,336 shipwrecks with a known year on a decade timeline. 16,602 records with unknown dates stay in a separate list.">
+  <meta name="twitter:image" content="https://www.wreckship.me/assets/social/og-explore.png">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <!-- Boot order: pages.css → expansion.css → feature page.css -->
+  <link rel="stylesheet" href="/pages.css">
+  <link rel="stylesheet" href="/assets/expansion/expansion.css">
+  <link rel="stylesheet" href="/assets/expansion/features/timeline/page.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://www.wreckship.me/timeline/#page",
+        "url": "https://www.wreckship.me/timeline/",
+        "name": "Shipwreck Timeline: Dated Catalogue Records by Decade | Wreckship",
+        "description": "Browse 4,336 shipwrecks with a known year on a decade timeline. 16,602 records with unknown dates stay in a separate list. Period filters use catalogue year buckets, including 1914–1918 and 1939–1945 as date spans.",
+        "isPartOf": { "@type": "WebSite", "name": "Wreckship", "url": "https://www.wreckship.me/" }
+      },
+      {
+        "@type": "CollectionPage",
+        "@id": "https://www.wreckship.me/timeline/#collection",
+        "url": "https://www.wreckship.me/timeline/",
+        "name": "Shipwreck timeline",
+        "description": "Browse 4,336 shipwrecks with a known year on a decade timeline. 16,602 records with unknown dates stay in a separate list. Period filters use catalogue year buckets, including 1914–1918 and 1939–1945 as date spans.",
+        "isPartOf": { "@id": "https://www.wreckship.me/timeline/#page" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.wreckship.me/" },
+          { "@type": "ListItem", "position": 2, "name": "Timeline", "item": "https://www.wreckship.me/timeline/" }
+        ]
+      }
+    ]
+  }
+  </script>
+  <script defer src="/cookie-consent.js"></script>
+  <script defer src="/analytics.js"></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <header class="site-header">
+    <div class="brand-group">
+      <a href="/" class="brand" aria-label="Wreckship Home"><span class="dot"></span><span class="brand-title">WRECKSHIP</span></a>
+    </div>
+    <nav aria-label="Main Navigation">
+      <ul class="site-nav">
+        <li><a href="/">Home</a></li>
+        <li><a href="/globe/">Globe</a></li>
+        <li><a href="/wrecks/">Wrecks</a></li>
+        <li><a href="/explore/">Explore</a></li>
+        <li><a href="/year/">By year</a></li>
+        <li><a href="/deadliest/">Deadliest</a></li>
+        <li><a href="/on-this-day/">On this day</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="main-content" class="page-container">
+    <article class="content-card">
+      <h1>Shipwreck timeline</h1>
+      <p class="subtitle">Dated catalogue records on a decade axis, with undated records listed apart</p>
+      <p>4,336 catalogue records have a known year. 16,602 records have an unknown year and are listed apart. Unknown years are never guessed. Missing casualty figures stay Unknown.</p>
+      <p>Period chips are catalogue year buckets. <strong>1914–1918 (First World War years)</strong> and <strong>1939–1945 (Second World War years)</strong> are date-span labels for those buckets.</p>
+      <div id="timeline-root">
+        <p id="timeline-status">Loading timeline…</p>
+      </div>
+      <p>
+        <a href="/year/">Shipwrecks by year</a> ·
+        <a href="/on-this-day/">On this day</a> ·
+        <a href="/deadliest/">Deadliest shipwrecks</a>
+      </p>
+    </article>
+  </main>
+  <!-- Boot order: shared JS → query → ui → url/copy/seo. Lead calls published functions only. -->
+  <script type="module">
+    import { timelineQuery, createTimelineFixture, deathsLabel, PERIODS, CATALOGUE_N, KNOWN_YEAR_COUNT, UNKNOWN_YEAR_COUNT } from "/assets/expansion/features/timeline/query.js";
+    import { readTimelineState, writeTimelineState, timelineHref } from "/assets/expansion/features/timeline/url.js";
+    import { TIMELINE_COPY } from "/assets/expansion/features/timeline/copy.js";
+    import { timelineSeo } from "/assets/expansion/features/timeline/seo.js";
+
+    const root = document.getElementById("timeline-root");
+
+    function escapeHtml(value) {
+      return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    async function loadShared() {
+      const mods = {};
+      try { mods.data = await import("/assets/expansion/data.js"); } catch { mods.data = null; }
+      try { mods.escape = await import("/assets/expansion/escape.js"); } catch { mods.escape = null; }
+      try { mods.format = await import("/assets/expansion/format.js"); } catch { mods.format = null; }
+      try { mods.ui = await import("/assets/expansion/features/timeline/ui.js"); } catch { mods.ui = null; }
+      return mods;
+    }
+
+    async function loadIndex(shared) {
+      if (shared.data && typeof shared.data.loadIndex === "function") {
+        return { index: await shared.data.loadIndex(), source: "index" };
+      }
+      try {
+        const res = await fetch("/data/expansion/index.json");
+        if (res.ok) return { index: await res.json(), source: "index" };
+      } catch { /* shared index not deployed yet */ }
+      return { index: createTimelineFixture(), source: "fixture" };
+    }
+
+    async function loadNotableSlugs() {
+      try {
+        const res = await fetch("/data/shards/notable_histories.json");
+        if (!res.ok) return null;
+        const payload = await res.json();
+        if (payload && payload.wrecks && typeof payload.wrecks === "object") {
+          return Object.keys(payload.wrecks);
+        }
+      } catch { /* optional set */ }
+      return null;
+    }
+
+    function fallbackRender(viewModel, handlers) {
+      const { result, source, copy } = viewModel;
+      const parts = [];
+      if (source === "fixture") parts.push(`<p>${escapeHtml(copy.fixtureBanner)}</p>`);
+      parts.push(`<p>${escapeHtml(copy.censusNote)}</p>`);
+      parts.push(`<h2>${escapeHtml(copy.datedHeading)} (${result.dated.total})</h2>`);
+      if (!result.dated.decades.length) parts.push(`<p>${escapeHtml(copy.emptyDated)}</p>`);
+      for (const decade of result.dated.decades) {
+        parts.push(`<h3>${escapeHtml(decade.label)} (${decade.count})</h3>`);
+        for (const year of decade.years) {
+          parts.push(`<h4><a href="${escapeHtml(handlers.yearHref(year.year))}">${year.year}</a> (${year.count})</h4><ul>`);
+          for (const row of year.rows) {
+            parts.push(`<li><a href="${escapeHtml(handlers.wreckHref(row.slug))}">${escapeHtml(row.name)}</a> — casualties: ${escapeHtml(handlers.deathsLabel(row))}</li>`);
+          }
+          parts.push("</ul>");
+        }
+      }
+      parts.push(`<h2>${escapeHtml(copy.undatedHeading)} (${result.undated.count})</h2>`);
+      parts.push(`<p>${escapeHtml(copy.undatedNote)}</p>`);
+      if (!result.undated.rows.length) parts.push(`<p>${escapeHtml(copy.emptyUndated)}</p>`);
+      else {
+        parts.push("<ul>");
+        for (const row of result.undated.rows) {
+          parts.push(`<li><a href="${escapeHtml(handlers.wreckHref(row.slug))}">${escapeHtml(row.name)}</a> — year: Unknown — casualties: ${escapeHtml(handlers.deathsLabel(row))}</li>`);
+        }
+        parts.push("</ul>");
+      }
+      parts.push(`<h2>${escapeHtml(copy.significantHeading)} (${result.significant.count})</h2>`);
+      parts.push(`<p>${escapeHtml(copy.significantNote)}</p>`);
+      parts.push("<ul>");
+      for (const row of result.significant.rows) {
+        const yearText = row.year == null ? "Unknown" : String(row.year);
+        parts.push(`<li><a href="${escapeHtml(handlers.wreckHref(row.slug))}">${escapeHtml(row.name)}</a> — year: ${escapeHtml(yearText)} — casualties: ${escapeHtml(handlers.deathsLabel(row))}</li>`);
+      }
+      parts.push("</ul>");
+      root.innerHTML = parts.join("");
+    }
+
+    const seo = timelineSeo();
+    document.title = seo.title;
+
+    const shared = await loadShared();
+    const escape = shared.escape && shared.escape.escapeHtml ? shared.escape.escapeHtml : escapeHtml;
+    const labelDeaths = shared.format && shared.format.deathsLabel ? shared.format.deathsLabel : deathsLabel;
+    const { index, source } = await loadIndex(shared);
+    const notableSlugs = await loadNotableSlugs();
+
+    let state = readTimelineState(location.search);
+    if (notableSlugs) state = { ...state, notableSlugs };
+
+    function currentResult() {
+      return timelineQuery(index, state);
+    }
+
+    function handlers() {
+      return {
+        onFilter(nextState) {
+          state = { ...state, ...nextState, page: 1 };
+          const q = writeTimelineState(state);
+          history.replaceState(null, "", q ? `/timeline/?${q}` : "/timeline/");
+          render();
+        },
+        onPage(page) {
+          state = { ...state, page };
+          const q = writeTimelineState(state);
+          history.replaceState(null, "", q ? `/timeline/?${q}` : "/timeline/");
+          render();
+        },
+        hrefFor: timelineHref,
+        wreckHref: (slug) => `/wreck/${encodeURIComponent(slug)}/`,
+        yearHref: (year) => `/year/${year}/`,
+        deathsLabel: labelDeaths,
+        escapeHtml: escape,
+      };
+    }
+
+    function render() {
+      const viewModel = {
+        copy: TIMELINE_COPY,
+        periods: PERIODS,
+        state,
+        result: currentResult(),
+        source,
+        census: { n: CATALOGUE_N, knownYear: KNOWN_YEAR_COUNT, unknownYear: UNKNOWN_YEAR_COUNT },
+      };
+      if (shared.ui && typeof shared.ui.mountTimeline === "function") {
+        shared.ui.mountTimeline(root, viewModel, handlers());
+      } else {
+        fallbackRender(viewModel, handlers());
+      }
+    }
+
+    render();
+  </script>
+</body>
+</html>
