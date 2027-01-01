@@ -6,7 +6,8 @@
     "dev": "node scripts/dev.mjs",
     "build": "node scripts/build.mjs",
     "preview": "node scripts/preview.mjs",
-    "analyze": "node scripts/analyze.mjs"
+    "analyze": "node scripts/analyze.mjs",
+    "test:globe-smoke": "node tests/expansion/regression/globe_smoke.test.mjs"
   },
   "dependencies": {},
   "devDependencies": {
