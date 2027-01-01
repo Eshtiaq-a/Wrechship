@@ -1629,15 +1629,31 @@ type: funnel (Funnel Display / Funnel Sans + DM Mono)
       }
 
       #controls {
-        top: calc(var(--nav) + 12px);
-        bottom: auto;
-        right: 12px;
+        top: auto;
+        right: auto;
+        left: 50%;
+        bottom: calc(74px + env(safe-area-inset-bottom));
+        transform: translateX(-50%);
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        max-width: calc(100% - 24px);
         z-index: 25;
       }
 
       #controls button {
-        min-width: 44px;
-        min-height: 44px;
+        width: 40px !important;
+        height: 40px !important;
+        min-width: 40px;
+        min-height: 40px;
+        flex: none;
+      }
+
+      #controls button.wide {
+        width: auto !important;
+        padding: 0 12px;
+        font-size: 10.5px;
       }
 
       #timelineBottom {
@@ -1723,7 +1739,7 @@ type: funnel (Funnel Display / Funnel Sans + DM Mono)
 
       #tourControls {
         top: auto;
-        bottom: calc(74px + env(safe-area-inset-bottom));
+        bottom: calc(126px + env(safe-area-inset-bottom));
         font-size: 12.5px;
         padding: 6px 12px;
         gap: 8px;
