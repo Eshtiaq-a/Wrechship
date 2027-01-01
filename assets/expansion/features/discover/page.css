@@ -1,0 +1,86 @@
+/* Discover page structure only. Colours, type, and controls come from the kit. */
+
+.wx-hero {
+  margin-bottom: var(--s-6, 32px);
+}
+
+.discover-search {
+  display: grid;
+  gap: var(--s-3, 12px);
+  margin-bottom: var(--s-5, 24px);
+}
+
+.discover-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--s-4, 16px);
+  margin-bottom: var(--s-4, 16px);
+}
+
+.discover-toolbar .wx-field {
+  min-width: min(100%, 220px);
+}
+
+.discover-compare {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-3, 12px);
+}
+
+.discover-card-head {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-3, 12px);
+}
+
+.discover-card-head .wx-card-title {
+  flex: 1;
+}
+
+.discover-select {
+  display: flex;
+  align-items: center;
+  min-height: var(--btn-h, 44px);
+}
+
+.discover-unavailable {
+  opacity: 0.72;
+}
+
+.discover-unavailable .wx-select,
+.discover-unavailable .wx-input {
+  pointer-events: none;
+}
+
+.discover-intro {
+  margin: var(--s-8, 64px) 0 0;
+}
+
+.discover-intro p,
+.discover-intro li {
+  max-width: 62ch;
+}
+
+.discover-intro ul {
+  padding-left: 1.2em;
+}
+
+.discover-status {
+  min-height: 1.4em;
+}
+
+@media (max-width: 860px) {
+  .wx-filters-toggle {
+    display: inline-flex;
+    margin-bottom: var(--s-4, 16px);
+  }
+}
+
+@media (min-width: 861px) {
+  .wx-filters-toggle {
+    display: none;
+  }
+}
