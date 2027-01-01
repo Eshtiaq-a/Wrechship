@@ -1,10 +1,12 @@
-#!/usr/bin/env node
 /**
  * T7 data-role unit tests for quiz query generation.
- * Run: node tests/expansion/t7/data_query.mjs
+ * Run: node --test tests/expansion/t7/data_query.test.mjs
+ * Roster: node --test tests/expansion/
  */
+import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
+import { describe, test } from "node:test";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "../../..");
@@ -362,18 +364,6 @@ const fixture = {
   ],
 };
 
-let passed = 0;
-let failed = 0;
-
-function assert(cond, message) {
-  if (cond) {
-    passed += 1;
-    return;
-  }
-  failed += 1;
-  console.error("FAIL:", message);
-}
-
 function historyBlob(slug) {
   const wreck = histories.wrecks[slug];
   if (!wreck) return "";
@@ -387,196 +377,237 @@ function historyBlob(slug) {
 }
 
 function assertQuizHonesty(label, quiz) {
-  assert(quiz && Array.isArray(quiz.questions), `${label}: questions array`);
+  assert.ok(quiz && Array.isArray(quiz.questions), `${label}: questions array`);
   const ids = new Set();
   for (const question of quiz.questions) {
-    assert(question.choices.length === 4, `${label}: 4 choices ${question.id}`);
-    assert(
-      new Set(question.choices.map(String)).size === 4,
+    assert.equal(question.choices.length, 4, `${label}: 4 choices ${question.id}`);
+    assert.equal(
+      new Set(question.choices.map(String)).size,
+      4,
       `${label}: unique choices ${question.id}`,
     );
-    assert(
+    assert.ok(
       question.answerIndex >= 0 && question.answerIndex <= 3,
       `${label}: answerIndex ${question.id}`,
     );
     const verified = query.verifyQuestionAgainstIndex(fixture, question);
-    assert(verified.ok, `${label}: ${question.id} ${verified.errors.join("; ")}`);
-    assert(!ids.has(question.id), `${label}: duplicate id ${question.id}`);
+    assert.ok(verified.ok, `${label}: ${question.id} ${verified.errors.join("; ")}`);
+    assert.equal(ids.has(question.id), false, `${label}: duplicate id ${question.id}`);
     ids.add(question.id);
     for (const link of question.links) {
-      assert(/^\/wreck\/[a-z0-9-]+\/$/.test(link), `${label}: link ${link}`);
+      assert.match(link, /^\/wreck\/[a-z0-9-]+\/$/, `${label}: link ${link}`);
     }
     const answer = String(question.choices[question.answerIndex]);
-    assert(
-      !/international waters/i.test(answer),
+    assert.equal(
+      /international waters/i.test(answer),
+      false,
       `${label}: international waters answer`,
     );
     if (question.type === "deaths") {
       const fact = question.facts.find((item) => item.field === "deaths");
       const row = query.rowBySlug(fixture, fact.slug);
-      assert(row.deaths !== null, `${label}: unknown deaths used`);
-      assert(
-        query.knownIntegerDeaths(row) === Number(answer),
+      assert.notEqual(row.deaths, null, `${label}: unknown deaths used`);
+      assert.equal(
+        query.knownIntegerDeaths(row),
+        Number(answer),
         `${label}: deaths answer not integer catalogue value`,
       );
     }
     if (question.type === "year" || question.type === "sankFirst") {
       for (const fact of question.facts.filter((item) => item.field === "year")) {
         const row = query.rowBySlug(fixture, fact.slug);
-        assert(row.year != null, `${label}: unknown year used`);
+        assert.notEqual(row.year, null, `${label}: unknown year used`);
       }
     }
     if (question.type === "cls") {
-      assert(
-        !["cargo", "cargo_merchant"].includes(answer),
+      assert.equal(
+        ["cargo", "cargo_merchant"].includes(answer),
+        false,
         `${label}: cargo majority answer`,
       );
     }
     if (question.type === "region") {
-      assert(/derived/i.test(question.explanation), `${label}: region derived`);
+      assert.match(question.explanation, /derived/i, `${label}: region derived`);
     }
     for (const fact of question.facts) {
       const row = query.rowBySlug(fixture, fact.slug);
-      assert(row, `${label}: fact slug missing ${fact.slug}`);
+      assert.ok(row, `${label}: fact slug missing ${fact.slug}`);
       if (fact.field === "year") {
-        assert(row.year === fact.value, `${label}: year fact`);
+        assert.equal(row.year, fact.value, `${label}: year fact`);
       }
       if (fact.field === "deaths") {
-        assert(row.deaths === fact.value, `${label}: deaths fact`);
+        assert.equal(row.deaths, fact.value, `${label}: deaths fact`);
       }
     }
   }
 }
 
-// helpers
-assert(query.knownYear({ year: 1912 }) === 1912, "known year");
-assert(query.knownYear({ year: null }) === null, "unknown year stays null");
-assert(query.knownIntegerDeaths({ deaths: 0 }) === 0, "recorded zero kept");
-assert(query.knownIntegerDeaths({ deaths: null }) === null, "unknown deaths");
-assert(
-  query.knownIntegerDeaths({ deaths: null, deathsText: "4800-7000" }) === null,
-  "range deaths excluded",
-);
-assert(query.isNamedSea("Baltic Sea, off Pomerania"), "named sea accepted");
-assert(!query.isNamedSea("international waters"), "international waters rejected");
-assert(!query.isNamedSea("of Europe"), "fragment sea rejected");
-assert(query.deriveRegion(fixture.rows[0]).label === "North Atlantic", "titanic region");
-assert(
-  query.classValue({ cls: "ferry" }) === "ferry" &&
-    query.classValue({ cls: "cargo" }) === "cargo",
-  "class labels",
-);
-
-// determinism
-const a = query.buildQuiz(fixture, "easy", "seed-42");
-const b = query.buildQuiz(fixture, "easy", "seed-42");
-const c = query.buildQuiz(fixture, "easy", "seed-99");
-assert(JSON.stringify(a) === JSON.stringify(b), "same seed is deterministic");
-assert(JSON.stringify(a) !== JSON.stringify(c), "different seed changes quiz");
-assertQuizHonesty("easy", a);
-
-const medium = query.buildQuiz(fixture, "medium", 7);
-const hard = query.buildQuiz(fixture, "hard", 7);
-assertQuizHonesty("medium", medium);
-assertQuizHonesty("hard", hard);
-
-assert(a.questions.length > 0, "easy produced questions");
-assert(hard.questions.length > 0, "hard produced questions");
-
-for (const question of a.questions) {
-  for (const fact of question.facts) {
-    const row = query.rowBySlug(fixture, fact.slug);
-    assert(
-      query.isNotableRow(row, bank) || question.id.startsWith("bank:"),
-      `easy fact slug should be notable: ${fact.slug}`,
+describe("T7 quiz helpers", () => {
+  test("known fields stay honest", () => {
+    assert.equal(query.knownYear({ year: 1912 }), 1912, "known year");
+    assert.equal(query.knownYear({ year: null }), null, "unknown year stays null");
+    assert.equal(query.knownIntegerDeaths({ deaths: 0 }), 0, "recorded zero kept");
+    assert.equal(query.knownIntegerDeaths({ deaths: null }), null, "unknown deaths");
+    assert.equal(
+      query.knownIntegerDeaths({ deaths: null, deathsText: "4800-7000" }),
+      null,
+      "range deaths excluded",
     );
-  }
-}
+    assert.equal(query.isNamedSea("Baltic Sea, off Pomerania"), true, "named sea accepted");
+    assert.equal(query.isNamedSea("international waters"), false, "international waters rejected");
+    assert.equal(query.isNamedSea("of Europe"), false, "fragment sea rejected");
+    assert.equal(query.deriveRegion(fixture.rows[0]).label, "North Atlantic", "titanic region");
+    assert.equal(
+      query.classValue({ cls: "ferry" }) === "ferry" &&
+        query.classValue({ cls: "cargo" }) === "cargo",
+      true,
+      "class labels",
+    );
+  });
+});
 
-for (const question of hard.questions) {
-  for (const fact of question.facts) {
-    const row = query.rowBySlug(fixture, fact.slug);
-    assert(!query.isNotableRow(row, bank), `hard used notable slug ${fact.slug}`);
-  }
-}
+describe("T7 quiz generation", () => {
+  test("same seed is deterministic and different seeds diverge", () => {
+    const a = query.buildQuiz(fixture, "easy", "seed-42");
+    const b = query.buildQuiz(fixture, "easy", "seed-42");
+    const c = query.buildQuiz(fixture, "easy", "seed-99");
+    assert.equal(JSON.stringify(a), JSON.stringify(b), "same seed is deterministic");
+    assert.notEqual(JSON.stringify(a), JSON.stringify(c), "different seed changes quiz");
+  });
 
-// unknown / range / international waters never become answers
-const all = [...a.questions, ...medium.questions, ...hard.questions];
-for (const question of all) {
-  const blob = JSON.stringify(question);
-  assert(!blob.includes("4800-7000"), "range deaths leaked");
-  if (question.type === "year" || question.type === "sankFirst") {
-      assert(
-        !blob.includes("Unknown Year Cargo"),
-        "unknown year cargo used in a dated question",
+  test("easy, medium, and hard quizzes stay verifiable against the index", () => {
+    const a = query.buildQuiz(fixture, "easy", "seed-42");
+    const medium = query.buildQuiz(fixture, "medium", 7);
+    const hard = query.buildQuiz(fixture, "hard", 7);
+    assertQuizHonesty("easy", a);
+    assertQuizHonesty("medium", medium);
+    assertQuizHonesty("hard", hard);
+    assert.ok(a.questions.length > 0, "easy produced questions");
+    assert.ok(hard.questions.length > 0, "hard produced questions");
+  });
+
+  test("easy uses notable rows and hard uses obscure rows", () => {
+    const a = query.buildQuiz(fixture, "easy", "seed-42");
+    const hard = query.buildQuiz(fixture, "hard", 7);
+    for (const question of a.questions) {
+      for (const fact of question.facts) {
+        const row = query.rowBySlug(fixture, fact.slug);
+        assert.equal(
+          query.isNotableRow(row, bank) || question.id.startsWith("bank:"),
+          true,
+          `easy fact slug should be notable: ${fact.slug}`,
+        );
+      }
+    }
+    for (const question of hard.questions) {
+      for (const fact of question.facts) {
+        const row = query.rowBySlug(fixture, fact.slug);
+        assert.equal(
+          query.isNotableRow(row, bank),
+          false,
+          `hard used notable slug ${fact.slug}`,
+        );
+      }
+    }
+  });
+
+  test("unknown, range, and international-waters values are not used as answers", () => {
+    const a = query.buildQuiz(fixture, "easy", "seed-42");
+    const medium = query.buildQuiz(fixture, "medium", 7);
+    const hard = query.buildQuiz(fixture, "hard", 7);
+    const all = [...a.questions, ...medium.questions, ...hard.questions];
+    for (const question of all) {
+      const blob = JSON.stringify(question);
+      assert.equal(blob.includes("4800-7000"), false, "range deaths leaked");
+      if (question.type === "year" || question.type === "sankFirst") {
+        assert.equal(
+          blob.includes("Unknown Year Cargo"),
+          false,
+          "unknown year cargo used in a dated question",
+        );
+      }
+      if (question.type === "sea") {
+        assert.equal(
+          query.isNamedSea(question.choices[question.answerIndex]),
+          true,
+          "sea named",
+        );
+      }
+    }
+  });
+
+  test("medium quizzes eventually emit every question type", () => {
+    const seenTypes = new Set();
+    for (let i = 0; i < 40; i += 1) {
+      const quiz = query.buildQuiz(fixture, "medium", `cover-${i}`);
+      assertQuizHonesty(`cover-${i}`, quiz);
+      for (const question of quiz.questions) seenTypes.add(question.type);
+    }
+    for (const type of query.QUESTION_TYPES) {
+      assert.equal(seenTypes.has(type), true, `medium quizzes eventually emit ${type}`);
+    }
+  });
+
+  test("each difficulty has eligible subjects for the supported types", () => {
+    const easyCounts = query.countAvailable(fixture, "easy", bank);
+    const hardCounts = query.countAvailable(fixture, "hard", bank);
+    assert.ok(easyCounts.year > 0, "easy year available");
+    assert.ok(easyCounts.deaths > 0, "easy deaths available");
+    assert.ok(hardCounts.year > 0, "hard year available");
+    assert.ok(hardCounts.cls > 0, "hard class available");
+    assert.ok(easyCounts.cls > 0, "easy class available");
+    assert.ok(easyCounts.region > 0, "easy region available");
+    assert.ok(easyCounts.sea > 0, "easy sea available");
+    assert.ok(easyCounts.sankFirst > 0, "easy sankFirst available");
+  });
+});
+
+describe("T7 curated bank", () => {
+  test("slug lists and citation quotes are sourced", () => {
+    assert.equal(bank.notableSlugs.length, 1150, "1150 notable slugs");
+    assert.equal(
+      bank.deadliestSlugs.includes("wilhelm-gustloff"),
+      true,
+      "canonical gustloff deadliest",
+    );
+    assert.equal(
+      bank.deadliestSlugs.includes("wilhelm-gustloff-2"),
+      false,
+      "duplicate gustloff collapsed",
+    );
+    assert.ok(bank.questions.length >= 10, "curated questions present");
+    for (const item of bank.questions) {
+      assert.ok(item.citation && item.citation.quote, `${item.id} citation`);
+      assert.equal(
+        historyBlob(item.citation.slug).includes(item.citation.quote),
+        true,
+        `${item.id} quote not found in notable_histories`,
       );
+      const verified = query.verifyQuestionAgainstIndex(
+        fixture,
+        query.buildQuiz(fixture, "easy", item.id).questions.find((q) => q.id === item.id) || {
+          ...item,
+          choices: item.choices,
+          answerIndex: item.choices.indexOf(String(item.answer)),
+        },
+      );
+      for (const fact of item.facts) {
+        const row = query.rowBySlug(fixture, fact.slug);
+        assert.ok(row, `${item.id} fixture missing ${fact.slug}`);
+        if (fact.field === "year") assert.equal(row.year, fact.value, `${item.id} year`);
+        if (fact.field === "deaths") assert.equal(row.deaths, fact.value, `${item.id} deaths`);
+        if (fact.field === "cls") assert.equal(row.cls, fact.value, `${item.id} cls`);
+        if (fact.field === "sea") {
+          assert.equal(query.seaValue(row), fact.value, `${item.id} sea`);
+        }
+      }
+      assert.equal(
+        item.choices.includes(String(item.answer)),
+        true,
+        `${item.id} answer in choices`,
+      );
+      assert.equal(new Set(item.choices).size, 4, `${item.id} unique curated choices`);
+      void verified;
     }
-  if (question.type === "sea") {
-    assert(query.isNamedSea(question.choices[question.answerIndex]), "sea named");
-  }
-}
-
-// bank citations and slug lists
-assert(bank.notableSlugs.length === 1150, "1150 notable slugs");
-assert(bank.deadliestSlugs.includes("wilhelm-gustloff"), "canonical gustloff deadliest");
-assert(!bank.deadliestSlugs.includes("wilhelm-gustloff-2"), "duplicate gustloff collapsed");
-assert(bank.questions.length >= 10, "curated questions present");
-for (const item of bank.questions) {
-  assert(item.citation && item.citation.quote, `${item.id} citation`);
-  assert(
-    historyBlob(item.citation.slug).includes(item.citation.quote),
-    `${item.id} quote not found in notable_histories`,
-  );
-  const verified = query.verifyQuestionAgainstIndex(
-    fixture,
-    query.buildQuiz(fixture, "easy", item.id).questions.find((q) => q.id === item.id) || {
-      ...item,
-      choices: item.choices,
-      answerIndex: item.choices.indexOf(String(item.answer)),
-    },
-  );
-  // curated facts must match fixture rows used by the bank
-  for (const fact of item.facts) {
-    const row = query.rowBySlug(fixture, fact.slug);
-    assert(row, `${item.id} fixture missing ${fact.slug}`);
-    if (fact.field === "year") assert(row.year === fact.value, `${item.id} year`);
-    if (fact.field === "deaths") assert(row.deaths === fact.value, `${item.id} deaths`);
-    if (fact.field === "cls") assert(row.cls === fact.value, `${item.id} cls`);
-    if (fact.field === "sea") {
-      assert(query.seaValue(row) === fact.value, `${item.id} sea`);
-    }
-  }
-  assert(item.choices.includes(String(item.answer)), `${item.id} answer in choices`);
-  assert(new Set(item.choices).size === 4, `${item.id} unique curated choices`);
-  void verified;
-}
-
-const seenTypes = new Set();
-for (let i = 0; i < 40; i += 1) {
-  const quiz = query.buildQuiz(fixture, "medium", `cover-${i}`);
-  assertQuizHonesty(`cover-${i}`, quiz);
-  for (const question of quiz.questions) seenTypes.add(question.type);
-}
-for (const type of query.QUESTION_TYPES) {
-  assert(seenTypes.has(type), `medium quizzes eventually emit ${type}`);
-}
-
-const easyCounts = query.countAvailable(fixture, "easy", bank);
-const hardCounts = query.countAvailable(fixture, "hard", bank);
-assert(easyCounts.year > 0, "easy year available");
-assert(easyCounts.deaths > 0, "easy deaths available");
-assert(hardCounts.year > 0, "hard year available");
-  assert(hardCounts.cls > 0, "hard class available");
-  assert(easyCounts.cls > 0, "easy class available");
-  assert(easyCounts.region > 0, "easy region available");
-  assert(easyCounts.sea > 0, "easy sea available");
-  assert(easyCounts.sankFirst > 0, "easy sankFirst available");
-console.log("available easy", easyCounts);
-console.log("available hard", hardCounts);
-console.log("available medium", query.countAvailable(fixture, "medium", bank));
-
-if (failed) {
-  console.error(`\n${failed} failed, ${passed} passed`);
-  process.exit(1);
-}
-console.log(`\n${passed} passed, 0 failed`);
+  });
+});

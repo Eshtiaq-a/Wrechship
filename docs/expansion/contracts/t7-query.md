@@ -79,3 +79,28 @@ Canonical story slugs: `titanic`, `wilhelm-gustloff`, `lusitania`, `estonia`, `d
 T7 UI owns `/quiz/`, `localStorage` scores, and difficulty URL state (`difficulty`). Data modules do not parse `location.search`.
 
 Suggested boot: load index → `setQuizBank(bank)` → `buildQuiz(index, difficulty, seed)`.
+
+## Tests
+
+```bash
+node --test tests/expansion/t7/data_query.test.mjs
+node --test tests/expansion/**/*.test.mjs
+```
+
+## Catalogue availability (until the shared index lands)
+
+The shared expansion index is not merged yet. The counts below apply T7 eligibility rules to all 20,938 catalogue rows, mapped onto the index contract (`year` parsed only when an exact year is present; integer `deaths` only; named seas only). Re-run `countAvailable(index, difficulty)` after `dist/data/expansion/index.json` lands; slug assignment on that index can move a few easy/hard memberships.
+
+A generated quiz still returns at most 10 questions. The numbers are eligible subject rows that can support that type, not the combinatorial total of distinct quizzes.
+
+| Type | Easy | Medium | Hard |
+|---|---:|---:|---:|
+| Pool | 1,148 | 20,938 | 19,790 |
+| `year` | 1,033 | 4,335 | 3,302 |
+| `sea` | 261 | 567 | 306 |
+| `cls` | 142 | 213 | 71 |
+| `deaths` | 194 | 248 | 54 |
+| `sankFirst` | 1,033 | 4,335 | 3,302 |
+| `region` | 1,137 | 20,866 | 19,729 |
+
+Notes: DATA-AUDIT lists 4,336 parseable years; T7 year questions use 4,335 rows with an exact year and leave decade/century dates unused. Integer casualty rows match the audit total of 248. Named-sea rows are the subset of specific `sea` values that contain a water-body name.
