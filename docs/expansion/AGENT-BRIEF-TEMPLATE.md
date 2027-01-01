@@ -32,6 +32,8 @@ Read this file, then only the docs and files your role owns. Do not re-audit the
 - Do not touch the enrichment pipeline, its caches, or `data/enrichments/*`.
 - Do not deploy. Do not merge or push `main`. No `git reset --hard`, `git clean`, or catalogue rewrites.
 - Keep each feature on 1–3 routes.
+- Do not touch `globe/**`, globe data files, or shared globe scripts without explicit owner approval.
+- Ignore the pre-existing Vercel `Deployment was blocked` check. Never start a run just to comment on it.
 
 ## Token discipline
 
@@ -40,6 +42,7 @@ Read this file, then only the docs and files your role owns. Do not re-audit the
 - Read `SHARED-INFRA.md` only if you are shared foundation, a lead, or Integration.
 - Do not re-count the catalogue, rebuild the architecture map, or re-read `CLAUDE.md` history.
 - Do not open unrelated wreck pages, enrichment docs, or the whole `dist/` tree.
+- Keep reports under 15 lines.
 
 ## Reporting format
 
