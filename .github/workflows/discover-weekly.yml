@@ -40,7 +40,9 @@ jobs:
           if git ls-remote --exit-code --heads origin discovery-auto >/dev/null 2>&1; then
             git fetch origin discovery-auto
             git checkout -B discovery-auto origin/discovery-auto
-            git merge origin/main --no-edit || true
+            # Sync latest scripts & canonical catalogue from main without merging .github/workflows
+            git checkout origin/main -- scripts/ tests/ data/incidents.js
+            git reset HEAD -- scripts/ tests/ data/incidents.js
           else
             git checkout -b discovery-auto
           fi
@@ -135,3 +137,4 @@ jobs:
           else
             echo "No new discovery state to commit."
           fi
+
