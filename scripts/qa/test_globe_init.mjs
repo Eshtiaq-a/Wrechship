@@ -313,21 +313,26 @@ async function runProfile({ name, isMobile, width, height, reducedMotion }) {
   }
 
   const finalZ = window.camera.position.z;
-  if (isMobile && finalZ <= 15) {
-    throw new Error(`[${name}] mobile camera final z (${finalZ}) is too close (globe clipped on portrait phone; expected > 15)`);
+  if (isMobile && width <= 430 && finalZ < 28) {
+    throw new Error(`[${name}] portrait phone camera final z (${finalZ.toFixed(2)}) is too close (whole globe clips horizontally; expected >= 28)`);
+  }
+  if (isMobile && width > 430 && finalZ < 20) {
+    throw new Error(`[${name}] tablet camera final z (${finalZ.toFixed(2)}) is too close (expected >= 20)`);
   }
   if (!isMobile && finalZ !== 13) {
     throw new Error(`[${name}] desktop camera final z (${finalZ}) changed from 13`);
   }
 
-  console.log(`PASS [${name}]: renders=${stats.renders}, stars=${starPoints.count}, earthSeg=${earthSphere.wSeg}, finalCameraZ=${finalZ}`);
+  console.log(`PASS [${name}]: renders=${stats.renders}, stars=${starPoints.count}, earthSeg=${earthSphere.wSeg}, finalCameraZ=${finalZ.toFixed(2)}`);
 }
 
 try {
   await runProfile({ name: 'Desktop 1440x900', isMobile: false, width: 1440, height: 900, reducedMotion: false });
-  await runProfile({ name: 'Mobile 390x844', isMobile: true, width: 390, height: 844, reducedMotion: false });
+  await runProfile({ name: 'iPad 820x1180', isMobile: true, width: 820, height: 1180, reducedMotion: false });
+  await runProfile({ name: 'Phone 390x844', isMobile: true, width: 390, height: 844, reducedMotion: false });
+  await runProfile({ name: 'SmallPhone 360x740', isMobile: true, width: 360, height: 740, reducedMotion: false });
   await runProfile({ name: 'Mobile ReducedMotion', isMobile: true, width: 390, height: 844, reducedMotion: true });
-  console.log('ALL GLOBE INIT TESTS PASSED (3/3)');
+  console.log('ALL GLOBE INIT TESTS PASSED (5/5)');
 } catch (err) {
   console.error('GLOBE INIT TEST FAILED:', err.stack || err.message);
   process.exit(1);

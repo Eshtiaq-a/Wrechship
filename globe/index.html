@@ -1731,9 +1731,29 @@ type: funnel (Funnel Display / Funnel Sans + DM Mono)
       }
 
       body.globe-search-focused #timelineBottom,
-      body.globe-search-focused #controls {
+      body.globe-search-focused #controls,
+      header.nav:has(#headerNavContainer:focus-within) ~ #app #timelineBottom,
+      header.nav:has(#headerNavContainer:focus-within) ~ #app #controls {
         opacity: 0;
         pointer-events: none;
+      }
+
+      .ws-skel {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .ws-skel-line {
+        height: 13px;
+        border-radius: 6px;
+        background: linear-gradient(90deg, rgba(148, 163, 184, 0.14) 25%, rgba(148, 163, 184, 0.28) 50%, rgba(148, 163, 184, 0.14) 75%);
+        background-size: 200% 100%;
+        animation: wsSkelShimmer 1.2s ease-in-out infinite;
+      }
+      .ws-skel-line:last-child { width: 72%; }
+      @keyframes wsSkelShimmer {
+        0% { background-position: 200% 0; }
+        100% { background-position: -200% 0; }
       }
     }
 
@@ -1749,6 +1769,10 @@ type: funnel (Funnel Display / Funnel Sans + DM Mono)
     @media (max-width: 420px) {
       header.nav .nav__logo span {
         display: none;
+      }
+      header.nav .nav__actions .btn--primary {
+        padding: 0 10px;
+        font-size: 12px;
       }
       #detail .grid2 {
         grid-template-columns: 1fr;
@@ -2739,7 +2763,7 @@ type: funnel (Funnel Display / Funnel Sans + DM Mono)
         if (inc.desc) {
           descEl.textContent = inc.desc;
         } else if (inc._chunk != null) {
-          descEl.textContent = 'Loading archival summary…';
+          descEl.innerHTML = '<div class="ws-skel" aria-label="Loading archival summary"><span class="ws-skel-line"></span><span class="ws-skel-line"></span></div>';
           const cid = inc._chunk;
           const pChunk = mobileDetailChunkCache.has(cid)
             ? mobileDetailChunkCache.get(cid)
@@ -2875,8 +2899,19 @@ type: funnel (Funnel Display / Funnel Sans + DM Mono)
       /* ============================================================================
          THREE.JS GLOBE — Exact Original Scene, Earth, Moon, Ship SVG Icons & Controls
          ============================================================================ */
-      const DEFAULT_CAMERA_Z = IS_MOBILE_GLOBE ? 20 : 13;
-      const MAX_CAMERA_Z = IS_MOBILE_GLOBE ? 28 : 25;
+      function getDefaultCameraZ() {
+        if (!IS_MOBILE_GLOBE) return 13;
+        const stage = getStageSize();
+        const aspect = Math.max(0.35, stage.w / Math.max(1, stage.h));
+        const vHalfRad = (45 * Math.PI / 180) / 2;
+        const hHalfRad = Math.atan(Math.tan(vHalfRad) * aspect);
+        const sphereR = RADIUS * 1.05;
+        const fitH = (sphereR / Math.sin(hHalfRad)) * 1.14;
+        const fitV = (sphereR / Math.sin(vHalfRad)) * 1.14;
+        return Math.max(20, Math.min(36, Math.max(fitH, fitV)));
+      }
+      let DEFAULT_CAMERA_Z = getDefaultCameraZ();
+      let MAX_CAMERA_Z = IS_MOBILE_GLOBE ? Math.max(42, Math.ceil(DEFAULT_CAMERA_Z + 10)) : 25;
       let scene, camera, renderer, globeGroup, markerObjects = [];
       let dragging = false, lastX = 0, lastY = 0, downX = 0, downY = 0, velX = 0, velY = 0;
       let draggingMoon = false, lastMoonX = 0, lastMoonY = 0;
@@ -2897,6 +2932,15 @@ type: funnel (Funnel Display / Funnel Sans + DM Mono)
           radius * Math.cos(phi),
           radius * Math.sin(phi) * Math.sin(theta)
         );
+      }
+
+      function writeLatLonToArray(lat, lon, radius, arr, offset) {
+        const phi = (90 - lat) * Math.PI / 180;
+        const theta = (lon + 180) * Math.PI / 180;
+        const sinPhi = Math.sin(phi);
+        arr[offset] = -radius * sinPhi * Math.cos(theta);
+        arr[offset + 1] = radius * Math.cos(phi);
+        arr[offset + 2] = radius * sinPhi * Math.sin(theta);
       }
 
       // High-quality SVG silhouettes for each vessel category (restored verbatim from original globe)
@@ -2977,7 +3021,10 @@ type: funnel (Funnel Display / Funnel Sans + DM Mono)
           if (fromLanding) sessionStorage.removeItem('wreckship_globe_enter');
         } catch (_) {}
         const shouldCinematicZoom = !reducedMotion && (fromLanding || !window.location.search);
-        const introStartZ = IS_MOBILE_GLOBE ? 28 : 25.5;
+        DEFAULT_CAMERA_Z = getDefaultCameraZ();
+        MAX_CAMERA_Z = IS_MOBILE_GLOBE ? Math.max(42, Math.ceil(DEFAULT_CAMERA_Z + 10)) : 25;
+        preFlyZoom = DEFAULT_CAMERA_Z;
+        const introStartZ = IS_MOBILE_GLOBE ? (DEFAULT_CAMERA_Z + 10) : 25.5;
         camera.position.z = shouldCinematicZoom ? introStartZ : DEFAULT_CAMERA_Z;
 
         if (shouldCinematicZoom) {
@@ -3532,6 +3579,8 @@ type: funnel (Funnel Display / Funnel Sans + DM Mono)
         camera.aspect = stage.w / stage.h;
         camera.updateProjectionMatrix();
         renderer.setSize(stage.w, stage.h);
+        DEFAULT_CAMERA_Z = getDefaultCameraZ();
+        MAX_CAMERA_Z = IS_MOBILE_GLOBE ? Math.max(42, Math.ceil(DEFAULT_CAMERA_Z + 10)) : 25;
       }
 
       function selectIncident(inc, flyTo) {
@@ -3612,24 +3661,23 @@ type: funnel (Funnel Display / Funnel Sans + DM Mono)
           const origPos = points.userData.originalPositions;
 
           let visibleCount = 0;
+          const arr = posAttr.array;
           for (let i = 0; i < list.length; i++) {
             const inc = list[i];
+            const o = i * 3;
             if (passesFilter(inc)) {
               const disp = displayLatLon(inc);
-              const pos = latLonToVector3(disp.lat, disp.lon, RADIUS * 1.008);
-              posAttr.array[i * 3] = pos.x;
-              posAttr.array[i * 3 + 1] = pos.y;
-              posAttr.array[i * 3 + 2] = pos.z;
+              writeLatLonToArray(disp.lat, disp.lon, RADIUS * 1.008, arr, o);
               if (origPos) {
-                origPos[i * 3] = pos.x;
-                origPos[i * 3 + 1] = pos.y;
-                origPos[i * 3 + 2] = pos.z;
+                origPos[o] = arr[o];
+                origPos[o + 1] = arr[o + 1];
+                origPos[o + 2] = arr[o + 2];
               }
               visibleCount++;
             } else {
-              posAttr.array[i * 3] = 0;
-              posAttr.array[i * 3 + 1] = 0;
-              posAttr.array[i * 3 + 2] = 0;
+              arr[o] = 0;
+              arr[o + 1] = 0;
+              arr[o + 2] = 0;
             }
           }
           posAttr.needsUpdate = true;
@@ -3991,20 +4039,19 @@ type: funnel (Funnel Display / Funnel Sans + DM Mono)
             const list = points.userData.list;
             const posAttr = points.geometry.attributes.position;
             let visibleCount = 0;
+            const arr = posAttr.array;
             for (let i = 0; i < list.length; i++) {
               const inc = list[i];
               const keep = passesFilter(inc) && (!wreckNamesSet || wreckNamesSet.has(inc.name));
+              const o = i * 3;
               if (keep) {
                 const disp = displayLatLon(inc);
-                const pos = latLonToVector3(disp.lat, disp.lon, RADIUS * 1.008);
-                posAttr.array[i * 3] = pos.x;
-                posAttr.array[i * 3 + 1] = pos.y;
-                posAttr.array[i * 3 + 2] = pos.z;
+                writeLatLonToArray(disp.lat, disp.lon, RADIUS * 1.008, arr, o);
                 visibleCount++;
               } else {
-                posAttr.array[i * 3] = 0;
-                posAttr.array[i * 3 + 1] = 0;
-                posAttr.array[i * 3 + 2] = 0;
+                arr[o] = 0;
+                arr[o + 1] = 0;
+                arr[o + 2] = 0;
               }
             }
             posAttr.needsUpdate = true;
