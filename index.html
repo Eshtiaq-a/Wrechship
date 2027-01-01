@@ -95,6 +95,7 @@ moments: cursor-spotlight (hero), counter-rolls (proof)
 </script>
 <meta name="site-kind" content="software">
 <meta name="page-type" content="software">
+<link rel="preload" as="image" href="/assets/video/hero-shipwreck-poster-mobile.webp" media="(max-width: 1023px)" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..700&family=Funnel+Sans:wght@400..600&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -586,9 +587,78 @@ header.nav .nav__actions .btn--primary:hover {
   font-size: 12.5px;
   color: #8f9bb0;
 }
+
+/* Strictly isolated mobile & tablet rules (Desktop >= 1024px remains 100% untouched) */
+@media (max-width: 1023px) {
+  .hero__media {
+    background-image: url("/assets/video/hero-shipwreck-poster-mobile.webp");
+  }
+  .hero__video,
+  .scroll-headline .sw-word {
+    will-change: auto;
+  }
+  header.nav .nav__bar {
+    gap: 12px;
+  }
+}
+@media (max-width: 639px) {
+  header.nav .nav__bar {
+    min-height: var(--nav);
+    height: var(--nav);
+    gap: 8px;
+    padding-inline: 14px;
+  }
+  header.nav .nav__actions .btn--primary {
+    height: 36px;
+    padding: 0 12px;
+    font-size: 13px;
+  }
+  .hero--centred {
+    min-height: auto;
+    padding-top: calc(var(--nav) + 28px);
+    padding-bottom: 48px;
+  }
+  .hero--centred .btn-row .btn--primary {
+    min-height: 48px;
+    width: 100%;
+  }
+  #product, #wreck-graph, #proof, #about {
+    height: auto;
+    min-height: 0;
+  }
+  .g2:not(.g2m) > .wrap {
+    margin-block: 0;
+  }
+  .wg-card {
+    padding: 14px;
+  }
+  .wg-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+    border-radius: 14px;
+  }
+  .wg-tab {
+    min-height: 40px;
+    padding: 8px 10px;
+  }
+  .wg-field input,
+  .wg-field select,
+  .wg-drop-search {
+    font-size: 16px;
+    height: 44px;
+  }
+  .wg-reset {
+    height: 44px;
+    width: 100%;
+  }
+  .wg-drop-btn {
+    min-height: 48px;
+  }
+}
 </style>
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
-<script src="/assets/assets/backgrounds/backgrounds.js"></script>
+<script defer src="/assets/assets/backgrounds/backgrounds.js"></script>
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
 <link rel="modulepreload" href="/assets/assets/moments/moments.js">
 <link rel="modulepreload" href="/assets/assets/moments/lib.js">
@@ -636,16 +706,43 @@ header.nav .nav__actions .btn--primary:hover {
   <section class="hero hero--centred" data-enter aria-labelledby="hero-h">
     <div class="hero__media" aria-hidden="true">
       <video
+        id="heroShipwreckVideo"
         class="hero__video"
         autoplay
         muted
         loop
         playsinline
-        preload="auto"
+        preload="none"
         poster="/assets/video/hero-shipwreck-poster.jpg"
-      >
-        <source src="/assets/video/hero-shipwreck.mp4" type="video/mp4">
-      </video>
+      ></video>
+      <script>
+        (function () {
+          var v = document.getElementById('heroShipwreckVideo');
+          if (!v) return;
+          if (window.matchMedia('(min-width: 1024px)').matches) {
+            v.preload = 'auto';
+            v.src = '/assets/video/hero-shipwreck.mp4';
+            v.load();
+            return;
+          }
+          v.poster = '/assets/video/hero-shipwreck-poster-mobile.webp';
+          var conn = navigator.connection || {};
+          var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          if (conn.saveData || /^(slow-2g|2g|3g)$/.test(conn.effectiveType || '') || reduced) return;
+          var loadMobile = function () {
+            v.src = '/assets/video/hero-shipwreck-mobile.mp4';
+            v.load();
+            var p = v.play();
+            if (p && typeof p.catch === 'function') p.catch(function () {});
+          };
+          var schedule = function () {
+            if ('requestIdleCallback' in window) requestIdleCallback(loadMobile, { timeout: 1500 });
+            else setTimeout(loadMobile, 500);
+          };
+          if (document.readyState === 'complete') schedule();
+          else window.addEventListener('load', schedule, { once: true });
+        })();
+      </script>
       <div class="hero__scrim"></div>
     </div>
     <div class="wrap"><div class="hero-text">
@@ -1018,7 +1115,7 @@ header.nav .nav__actions .btn--primary:hover {
   // Interactive second-order spring-mass-buoyancy banking physics on hero (desktop fine pointer)
   const heroSection = document.querySelector('.hero--centred');
   const heroVideoEl = document.querySelector('.hero__video');
-  if (heroSection && heroVideoEl && !coarse) {
+  if (heroSection && heroVideoEl && !coarse && !window.matchMedia('(max-width: 1023px)').matches) {
     let targetNx = 0, targetNy = 0;
     let posNx = 0, posNy = 0;
     let velNx = 0, velNy = 0;

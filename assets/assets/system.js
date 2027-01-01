@@ -105,10 +105,21 @@ function nav() {
     if (nav.classList.contains('is-open')) { setOpen(false); toggle?.focus(); return; }
     if (nav.contains(document.activeElement)) document.activeElement.blur();
   });
-  // a tap on any link in the open sheet closes it (a top-level word, a menu link, an action, an
-  // in-page #anchor alike), so the page it leads to is never left under the sheet
+  // a tap on a parent submenu link in the open mobile sheet toggles its accordion instead of closing;
+  // tapping any actual destination link closes the sheet cleanly.
   nav.addEventListener('click', e => {
-    if (nav.classList.contains('is-open') && e.target.closest?.('a[href]')) setOpen(false);
+    if (!nav.classList.contains('is-open')) return;
+    const link = e.target.closest?.('a[href]');
+    if (!link) return;
+    const item = link.closest('.nav__item');
+    if (item && link.classList.contains('nav__link') && item.querySelector('.nav__menu') && window.matchMedia('(max-width: 1023px)').matches) {
+      e.preventDefault();
+      const open = !item.classList.contains('is-expanded');
+      item.classList.toggle('is-expanded', open);
+      item.querySelector('.nav__expand')?.setAttribute('aria-expanded', String(open));
+      return;
+    }
+    setOpen(false);
   });
   window.matchMedia('(min-width: 1024px)').addEventListener('change', e => { if (e.matches) setOpen(false); });
 }
@@ -534,7 +545,14 @@ function pictures() {
     if (img.complete && img.getAttribute('src') && !img.naturalWidth) img.decode().catch(() => fail(img));
     else img.addEventListener('error', () => fail(img), { once: true });
   });
-  const eager = () => document.querySelectorAll('img[loading="lazy"]').forEach(img => { img.loading = 'eager'; });
+  const eager = () => {
+    if (window.matchMedia('(max-width: 1023px)').matches) return;
+    document.querySelectorAll('img[loading="lazy"]').forEach(img => {
+      const src = img.getAttribute('src') || '';
+      if (/upload\.wikimedia\.org/i.test(src)) return;
+      img.loading = 'eager';
+    });
+  };
   const idle = window.requestIdleCallback || (f => setTimeout(f, 200));
   if (document.readyState === 'complete') idle(eager);
   else window.addEventListener('load', () => idle(eager), { once: true });

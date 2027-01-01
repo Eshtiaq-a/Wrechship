@@ -167,13 +167,15 @@
         const s = seas[r[3]] || 'International waters';
         counts.set(s, (counts.get(s) || 0) + 1);
       }
+      const isMobile = els.chartWrap && els.chartWrap.clientWidth < 520;
+      const sliceLimit = isMobile ? 7 : 10;
       return Array.from(counts.entries())
         .sort((a, b) => b[1] - a[1])
-        .slice(0, 10)
+        .slice(0, sliceLimit)
         .map(([s, count]) => ({
           key: s,
           label: s,
-          shortLabel: s.length > 10 ? s.slice(0, 9) + '…' : s,
+          shortLabel: s.length > (isMobile ? 8 : 10) ? s.slice(0, isMobile ? 7 : 9) + '…' : s,
           count,
           color: '#5ab9fc',
           filter: { type: 'place', key: s },
@@ -243,26 +245,29 @@
       return;
     }
 
-    const W = 920;
-    const H = 250;
-    const padL = 46;
-    const padR = 16;
+    const isMobile = els.chartWrap.clientWidth < 520;
+    const W = isMobile ? 420 : 920;
+    const H = isMobile ? 220 : 250;
+    const padL = isMobile ? 38 : 46;
+    const padR = isMobile ? 10 : 16;
     const padT = 18;
-    const padB = 42;
+    const padB = isMobile ? 36 : 42;
     const plotW = W - padL - padR;
     const plotH = H - padT - padB;
     const maxVal = Math.max(1, ...buckets.map((b) => b.count));
 
     const gap = Math.max(3, Math.min(12, Math.floor(plotW / (buckets.length * 4.5))));
     const barW = Math.max(6, (plotW - gap * (buckets.length - 1)) / buckets.length);
-    const labelEvery = buckets.length > 16 ? Math.ceil(buckets.length / 12) : 1;
+    const maxTicks = isMobile ? 5 : 12;
+    const labelEvery = buckets.length > maxTicks ? Math.ceil(buckets.length / maxTicks) : 1;
+    const axisFont = isMobile ? '12' : '10.5';
 
     let gridSvg = '';
     for (let t = 0; t <= 4; t++) {
       const y = padT + plotH - (t / 4) * plotH;
       const v = Math.round((t / 4) * maxVal);
       gridSvg += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="rgba(255,255,255,0.07)" stroke-dasharray="3 4"/>`;
-      gridSvg += `<text x="${padL - 8}" y="${(y + 3.5).toFixed(1)}" text-anchor="end" fill="#8891a1" font-size="10.5" font-family="DM Mono, monospace">${v.toLocaleString()}</text>`;
+      gridSvg += `<text x="${padL - 8}" y="${(y + 3.5).toFixed(1)}" text-anchor="end" fill="#8891a1" font-size="${axisFont}" font-family="DM Mono, monospace">${v.toLocaleString()}</text>`;
     }
 
     let barsSvg = '';
@@ -278,7 +283,7 @@
         <g class="wg-bar-g${isSelected ? ' is-selected' : ''}" data-wg-idx="${i}" tabindex="0" role="button" aria-label="${escapeHtml(b.label)}: ${b.count.toLocaleString()} wrecks">
           <rect x="${x.toFixed(1)}" y="${padT}" width="${barW.toFixed(1)}" height="${plotH}" fill="transparent"/>
           <rect class="wg-bar" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" rx="3" fill="${b.color}" fill-opacity="${isSelected ? '1' : '0.82'}"/>
-          ${(i % labelEvery === 0 || i === buckets.length - 1) ? `<text x="${(x + barW / 2).toFixed(1)}" y="${H - 14}" text-anchor="middle" fill="#9ca6b8" font-size="10.5" font-family="DM Mono, monospace">${escapeHtml(b.shortLabel)}</text>` : ''}
+          ${(i % labelEvery === 0 || i === buckets.length - 1) ? `<text x="${(x + barW / 2).toFixed(1)}" y="${H - 12}" text-anchor="middle" fill="#9ca6b8" font-size="${axisFont}" font-family="DM Mono, monospace">${escapeHtml(b.shortLabel)}</text>` : ''}
         </g>`;
     });
 
