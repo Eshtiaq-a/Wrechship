@@ -8,7 +8,7 @@ import { securityHeaders } from './_security-headers.js';
 
 export async function onRequestGet({ env, request }) {
   // Get wreck count from index if available
-  let wrecks = 20930;
+  let wrecks = 20938;
   
   try {
     const indexUrl = new URL('/data/shards/index.json', request.url);

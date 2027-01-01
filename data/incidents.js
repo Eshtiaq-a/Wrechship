@@ -290847,5 +290847,122 @@ const INCIDENTS = [
   src: [
    "https://www.wikidata.org/wiki/Q103940551"
   ]
+ },
+ {
+  name: "2026 Bayelsa boat disaster",
+  date: "2026-11-20",
+  lat: 4.76272,
+  lon: 6.23244,
+  cls: "ferry",
+  deaths: 50,
+  sea: "Nun River, Nigeria",
+  precision: "approximate",
+  desc: "On 20 November 2026, an overloaded passenger barge carrying funeral-goers capsized in the Nun River near Oweikorogha in Southern Ijaw, Bayelsa State, Nigeria. At least 50 people died, dozens to hundreds were reported missing, and 24 survivors were rescued.",
+  src: [
+   "https://en.wikipedia.org/wiki/2026_Bayelsa_boat_disaster",
+   "https://www.wikidata.org/wiki/Q142393018"
+  ]
+ },
+ {
+  name: "Nicola Faith",
+  date: "2021-01-27",
+  lat: 53.29682,
+  lon: -3.72589,
+  cls: "cargo",
+  deaths: 3,
+  sea: "Irish Sea, off Colwyn Bay",
+  precision: "approximate",
+  desc: "The UK-registered whelk potter Nicola Faith capsized and sank rapidly on 27 January 2021 roughly 1.9 nautical miles north of Rhos-on-Sea off Colwyn Bay, North Wales, with the loss of all 3 crew members. The UK MAIB investigation concluded the vessel lost stability due to overloading with catch and gear alongside unassessed hull modifications.",
+  src: [
+   "https://www.gov.uk/maib-reports/capsize-and-sinking-of-whelk-potter-nicola-faith-with-loss-of-3-lives"
+  ]
+ },
+ {
+  name: "Solway Harvester",
+  date: "2000-01-11",
+  lat: 54.0975,
+  lon: -4.16444,
+  cls: "cargo",
+  deaths: 7,
+  sea: "Irish Sea, off Isle of Man",
+  precision: "approximate",
+  desc: "The Scottish scallop dredger Solway Harvester capsized and sank in severe storm conditions on 11 January 2000 approximately 11 miles east of the Isle of Man in the Irish Sea, with the loss of all 7 crew members. The UK MAIB investigation found water ingress into the fish room caused a rapid loss of stability.",
+  src: [
+   "https://www.gov.uk/maib-reports/capsize-and-sinking-of-scallop-dredger-solway-harvester-off-the-isle-of-man-with-loss-of-7-lives",
+   "https://en.wikipedia.org/wiki/Solway_Harvester"
+  ]
+ },
+ {
+  name: "MV Barima",
+  date: "2026-07-18",
+  lat: 7.47022,
+  lon: -58.39072,
+  cls: "ferry",
+  deaths: 77,
+  sea: "Atlantic Ocean, off Guyana",
+  precision: "exact",
+  desc: "MV Barima was a state-owned Guyanese passenger ferry built in 1939. On 18 July 2026, while sailing from Georgetown to Port Kaituma, she capsized and sank in the Atlantic Ocean off the Essequibo coast of Guyana; out of roughly 179 people on board, 77 were killed, 76 were rescued, and more than 26 were reported missing.",
+  src: [
+   "https://en.wikipedia.org/wiki/MV_Barima",
+   "https://www.wikidata.org/wiki/Q52294767"
+  ]
+ },
+ {
+  name: "Kairos",
+  date: "2015-05-18",
+  lat: 49.91063,
+  lon: -6.30406,
+  cls: "cargo",
+  deaths: 0,
+  sea: "Celtic Sea, off Isles of Scilly",
+  precision: "approximate",
+  desc: "The twin-rig prawn trawler Kairos capsized and sank on 18 May 2015 approximately 70 nautical miles west of the Isles of Scilly in the Celtic Sea. All 5 crew members abandoned ship into a liferaft and were safely rescued by the nearby Irish fishing vessel Cu Na Mara, as documented in UK MAIB Report 5/2016.",
+  src: [
+   "https://www.gov.uk/maib-reports/capsize-and-sinking-of-twin-rig-prawn-trawler-kairos"
+  ]
+ },
+ {
+  name: "Piedras",
+  date: "2022-06-01",
+  lat: 51.4501,
+  lon: -9.81976,
+  cls: "cargo",
+  deaths: 0,
+  sea: "Celtic Sea, off Mizen Head",
+  precision: "approximate",
+  desc: "The UK-registered stern trawler Piedras (FD 528) suffered uncontrolled engine-room flooding, capsized, and sank on 1 June 2022 approximately 78 nautical miles south-west of Mizen Head, Ireland. All 11 crew members abandoned ship and were rescued uninjured by the nearby fishing vessel Armaven Uno (UK MAIB Report 5/2024).",
+  src: [
+   "https://www.gov.uk/maib-reports/flooding-capsize-and-sinking-of-stern-trawler-piedras"
+  ]
+ },
+ {
+  name: "2026 Lake Kariba ferry accident",
+  date: "2026-08-11",
+  lat: -16.795,
+  lon: 28.276,
+  cls: "ferry",
+  deaths: 97,
+  sea: "Lake Kariba, Zimbabwe",
+  precision: "exact",
+  desc: "On 11 August 2026, the passenger ferry Mbuya Nehanda capsized in eastern Lake Kariba near Long Island, Zimbabwe, while traveling from Kariba toward Chalala. At least 97 people died, making it the deadliest boat disaster in Zimbabwe's history.",
+  src: [
+   "https://en.wikipedia.org/wiki/2026_Lake_Kariba_ferry_accident",
+   "https://www.wikidata.org/wiki/Q141103840"
+  ]
+ },
+ {
+  name: "IRIS Deylaman",
+  date: "2026-03-19",
+  lat: 37.4727,
+  lon: 49.4622,
+  cls: "military",
+  deaths: "Unknown",
+  sea: "Caspian Sea",
+  precision: "approximate",
+  desc: "IRIS Deylaman (78) was an Iranian Navy Moudge-class frigate commissioned into the Caspian Sea Northern Fleet in November 2023 as the replacement for IRIS Damavand. On 18–19 March 2026, she was struck and sunk at her base in Bandar Anzali Port during Israeli Air Force precision airstrikes.",
+  src: [
+   "https://en.wikipedia.org/wiki/IRIS_Deylaman",
+   "https://www.wikidata.org/wiki/Q123592359"
+  ]
  }
 ];

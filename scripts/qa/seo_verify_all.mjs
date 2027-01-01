@@ -12,7 +12,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '../..');
 const DIST = path.join(ROOT, 'dist');
 const SITE = 'https://www.wreckship.me';
-const EXPECTED_CATALOGUE_SHA = 'a5c981aa5cd8770cdec3936ed5bc705db9b92bf165d36d189723fe0cb1a81b1a';
+const EXPECTED_CATALOGUE_SHA = '1657f9cd9412ddebbc75b0e8e9f61c1695ddba4bde943535cd8aa258a20cd1dd';
 
 let passed = 0;
 let failed = 0;
