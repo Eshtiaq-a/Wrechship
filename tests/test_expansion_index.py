@@ -34,6 +34,7 @@ ROW_FIELDS = [
     "lon",
     "cls",
     "deaths",
+    "deathsKind",
     "deathsText",
     "seaId",
     "precision",
@@ -121,10 +122,34 @@ def built(catalogue):
     }
 
 
+RANGE_DEATHS = re.compile(r"^\d+\s*-\s*\d+$")
+TEXT_DEATHS = {
+    "470 (est. 1600)",
+    "1547 (est. 1800)",
+    "1500 (est.)",
+    "500+",
+    "58 (53 children)",
+}
+
+
+def deaths_kind(value) -> str:
+    if isinstance(value, int) and not isinstance(value, bool):
+        return "integer"
+    raw = str(value if value is not None else "").strip()
+    if raw.lower() in {"", "unknown", "n/a"}:
+        return "unknown"
+    if re.fullmatch(r"-?\d+", raw):
+        return "integer"
+    if RANGE_DEATHS.fullmatch(raw):
+        return "range"
+    return "text"
+
+
 def expected_from_catalogue(catalogue: list[dict]) -> dict:
     years = []
     integer_deaths = []
-    range_or_text = 0
+    range_deaths = 0
+    text_deaths = 0
     unknown_deaths = 0
     recorded_zero = 0
     unknown_year = 0
@@ -139,14 +164,17 @@ def expected_from_catalogue(catalogue: list[dict]) -> dict:
         else:
             years.append(year)
         deaths = rec.get("deaths")
-        if isinstance(deaths, int):
-            integer_deaths.append(deaths)
-            if deaths == 0:
+        kind = deaths_kind(deaths)
+        if kind == "integer":
+            integer_deaths.append(int(deaths))
+            if int(deaths) == 0:
                 recorded_zero += 1
-        elif str(deaths).strip().lower() in {"", "unknown", "n/a"}:
-            unknown_deaths += 1
+        elif kind == "range":
+            range_deaths += 1
+        elif kind == "text":
+            text_deaths += 1
         else:
-            range_or_text += 1
+            unknown_deaths += 1
     return {
         "n": len(catalogue),
         "knownYears": len(years),
@@ -155,7 +183,8 @@ def expected_from_catalogue(catalogue: list[dict]) -> dict:
         "integerDeaths": len(integer_deaths),
         "integerSum": sum(integer_deaths),
         "recordedZero": recorded_zero,
-        "rangeOrText": range_or_text,
+        "rangeDeaths": range_deaths,
+        "textDeaths": text_deaths,
         "unknownDeaths": unknown_deaths,
         "yearMin": min(years) if years else None,
         "yearMax": max(years) if years else None,
@@ -167,7 +196,20 @@ def test_schemas_exist():
     stats_schema = json.loads(STATS_SCHEMA.read_text(encoding="utf-8"))
     assert index_schema["$defs"]["row"]["required"] == ROW_FIELDS
     assert index_schema["properties"]["format"]["const"] == "columns-v1"
-    assert "deaths" in stats_schema["required"]
+    assert [item["const"] for item in index_schema["properties"]["fields"]["prefixItems"]] == ROW_FIELDS
+    assert index_schema["properties"]["columns"]["required"] == [
+        field for field in ROW_FIELDS if field != "slug"
+    ]
+    assert index_schema["$defs"]["meta"]["required"][-3:] == ["periods", "regions", "oceans"]
+    assert "deathsKind" in index_schema["properties"]["dicts"]["required"]
+    assert stats_schema["properties"]["deaths"]["required"] == [
+        "integer",
+        "integerSum",
+        "recordedZero",
+        "range",
+        "text",
+        "unknown",
+    ]
 
 
 def test_row_contract_and_slugs(built):
@@ -207,12 +249,14 @@ def test_unknown_and_zero_honesty(built):
         if year is None:
             assert row["periodId"] is None
         deaths = rec.get("deaths")
-        if isinstance(deaths, int):
-            assert row["deaths"] == deaths
+        kind = deaths_kind(deaths)
+        assert row["deathsKind"] == kind
+        if kind == "integer":
+            assert row["deaths"] == int(deaths)
             assert row["deathsText"] is None
-            if deaths == 0:
+            if int(deaths) == 0:
                 assert row["deaths"] == 0
-        elif str(deaths).strip().lower() == "unknown":
+        elif kind == "unknown":
             assert row["deaths"] is None
             assert row["deathsText"] is None
         else:
@@ -220,7 +264,7 @@ def test_unknown_and_zero_honesty(built):
             assert row["deathsText"] == str(deaths)
 
     zeros = [row for row in rows if row["deaths"] == 0]
-    unknown = [row for row in rows if row["deaths"] is None and row["deathsText"] is None]
+    unknown = [row for row in rows if row["deathsKind"] == "unknown"]
     assert len(zeros) == expected["recordedZero"]
     assert len(unknown) == expected["unknownDeaths"]
     assert all(row["deaths"] is None for row in unknown)
@@ -268,20 +312,25 @@ def test_stats_match_catalogue(built):
     assert summary["deaths"]["integer"] == expected["integerDeaths"]
     assert summary["deaths"]["integerSum"] == expected["integerSum"]
     assert summary["deaths"]["recordedZero"] == expected["recordedZero"]
-    assert summary["deaths"]["rangeOrText"] == expected["rangeOrText"]
+    assert summary["deaths"]["range"] == expected["rangeDeaths"]
+    assert summary["deaths"]["text"] == expected["textDeaths"]
     assert summary["deaths"]["unknown"] == expected["unknownDeaths"]
     assert (
         summary["deaths"]["integer"]
-        + summary["deaths"]["rangeOrText"]
+        + summary["deaths"]["range"]
+        + summary["deaths"]["text"]
         + summary["deaths"]["unknown"]
         == expected["n"]
     )
+    assert "rangeOrText" not in summary["deaths"]
     assert sum(1 for row in rows if row["year"] is not None) == expected["knownYears"]
     assert STATS_CSV.is_file()
     csv_text = STATS_CSV.read_text(encoding="utf-8")
     assert csv_text.splitlines()[0] == "section,key,value"
     assert f"deaths,unknown,{expected['unknownDeaths']}" in csv_text
     assert f"deaths,recordedZero,{expected['recordedZero']}" in csv_text
+    assert f"deaths,range,{expected['rangeDeaths']}" in csv_text
+    assert f"deaths,text,{expected['textDeaths']}" in csv_text
 
 
 def test_audit_cross_check(built):
@@ -296,7 +345,9 @@ def test_audit_cross_check(built):
         assert expected["recordedZero"] == 20
         assert expected["integerDeaths"] == 248
         assert expected["integerSum"] == 209222
-        assert expected["rangeOrText"] == 13
+        assert expected["rangeDeaths"] == 8
+        assert expected["textDeaths"] == 5
+        assert expected["rangeDeaths"] + expected["textDeaths"] == 13
         periods = built["stats"]["period"]
         assert periods["pre-1800"] == 68
         assert periods["1800-1869"] == 77
@@ -349,9 +400,43 @@ def test_titanic_and_range_examples(built):
     assert estonia["name"] != "Prestonian"
     assert estonia["deaths"] == 852
 
-    ranges = [row for row in built["rows"] if row["deathsText"]]
-    assert ranges
-    assert all(row["deaths"] is None for row in ranges)
+    ranges = [row for row in built["rows"] if row["deathsKind"] == "range"]
+    texts = [row for row in built["rows"] if row["deathsKind"] == "text"]
+    assert all(row["deaths"] is None for row in ranges + texts)
+    assert all(RANGE_DEATHS.fullmatch(row["deathsText"]) for row in ranges)
+    if catalogue_sha() == AUDIT_SHA:
+        assert len(ranges) == 8
+        assert {row["deathsText"] for row in texts} == TEXT_DEATHS
+        assert built["stats"]["deaths"]["integerSum"] == 209222
+
+
+def test_columns_v1_types_and_nulls(built):
+    doc = built["index"]
+    n = doc["n"]
+    assert doc["format"] == "columns-v1"
+    assert doc["fields"] == ROW_FIELDS
+    for field in ROW_FIELDS:
+        if field == "slug":
+            continue
+        assert len(doc["columns"][field]) == n
+    for i, row in enumerate(built["rows"]):
+        kind_off = doc["columns"]["deathsKind"][i]
+        assert doc["dicts"]["deathsKind"][kind_off] == row["deathsKind"]
+        if row["year"] is None:
+            assert doc["columns"]["year"][i] is None
+        if row["deathsKind"] != "integer":
+            assert doc["columns"]["deaths"][i] is None
+        if row["periodId"] is None:
+            assert doc["columns"]["periodId"][i] is None
+        if row["regionId"] is None:
+            assert doc["columns"]["regionId"][i] is None
+        if row["oceanId"] is None:
+            assert doc["columns"]["oceanId"][i] is None
+    meta = built["meta"]
+    for table in ("periods", "regions", "oceans"):
+        assert meta[table]["derived"] is True
+        assert isinstance(meta[table]["labels"], dict)
+        assert meta[table]["notes"]
 
 
 def test_generators_reject_missing_index(tmp_path):

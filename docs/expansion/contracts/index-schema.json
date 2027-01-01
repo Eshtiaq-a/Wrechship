@@ -1,35 +1,69 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://www.wreckship.me/docs/expansion/contracts/index-schema.json",
-  "title": "Wreckship expansion index",
-  "description": "Hot index written to dist/data/expansion/index.json in columns-v1 form so the file stays within 1.8 MB raw and 450 KB gzip. Expand to contract rows before filtering. Companion meta.json holds n, generated, catalogue SHA-256, field dictionary, and id-to-label tables. Unknown year and unknown deaths are null. Recorded deaths of 0 stay 0. periodId, regionId, and oceanId are derived and null when undecidable.",
+  "title": "Wreckship expansion index (columns-v1)",
+  "description": "Wire format for dist/data/expansion/index.json. format is columns-v1. Consumers expand columns to row objects before filtering. slug is not stored as a column: slug = slugExceptions[i] if present, else slugify(name), where slugify is NFKD, strip combining marks, lowercase, non-alnum to hyphen. Dictionary columns store integer offsets into dicts, or null. Companion dist/data/expansion/meta.json holds n, generated, catalogueSha256, field dictionary, and period/region/ocean id-to-label tables. Unknown year is null. deaths is an integer only when deathsKind is integer, including recorded 0. deathsKind range and text keep deaths null and deathsText as the original string. Text figures are never numbers. periodId, regionId, and oceanId are derived and null when undecidable.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["n", "format", "fields", "dicts", "columns", "slugExceptions"],
+  "required": ["n", "format", "fields", "slugRule", "dicts", "columns", "slugExceptions"],
   "properties": {
     "n": {
       "type": "integer",
       "minimum": 1,
-      "description": "Row count. Equals 20938 until the catalogue grows."
+      "description": "Row count. Equals 20938 until the catalogue grows. Every column array has this length."
     },
-    "format": { "const": "columns-v1" },
+    "format": {
+      "const": "columns-v1",
+      "description": "Format id. Readers must reject any other value."
+    },
     "fields": {
+      "description": "Expanded row field order. slug is reconstructed and is not a column.",
       "type": "array",
-      "minItems": 14,
-      "maxItems": 14,
-      "items": { "type": "string" }
+      "minItems": 15,
+      "maxItems": 15,
+      "prefixItems": [
+        { "const": "slug" },
+        { "const": "name" },
+        { "const": "year" },
+        { "const": "date" },
+        { "const": "lat" },
+        { "const": "lon" },
+        { "const": "cls" },
+        { "const": "deaths" },
+        { "const": "deathsKind" },
+        { "const": "deathsText" },
+        { "const": "seaId" },
+        { "const": "precision" },
+        { "const": "periodId" },
+        { "const": "regionId" },
+        { "const": "oceanId" }
+      ],
+      "items": false
     },
-    "slugRule": { "type": "string" },
+    "slugRule": {
+      "type": "string",
+      "description": "Human-readable reconstruction rule for slug."
+    },
     "dicts": {
       "type": "object",
-      "required": ["cls", "precision", "seaId", "periodId", "regionId", "oceanId"],
-      "additionalProperties": {
-        "type": "array",
-        "items": { "type": "string" }
+      "additionalProperties": false,
+      "required": ["cls", "deathsKind", "precision", "seaId", "periodId", "regionId", "oceanId"],
+      "properties": {
+        "cls": { "$ref": "#/$defs/stringDict" },
+        "deathsKind": {
+          "type": "array",
+          "items": { "enum": ["integer", "range", "text", "unknown"] }
+        },
+        "precision": { "$ref": "#/$defs/stringDict" },
+        "seaId": { "$ref": "#/$defs/stringDict" },
+        "periodId": { "$ref": "#/$defs/stringDict" },
+        "regionId": { "$ref": "#/$defs/stringDict" },
+        "oceanId": { "$ref": "#/$defs/stringDict" }
       }
     },
     "columns": {
       "type": "object",
+      "additionalProperties": false,
       "required": [
         "name",
         "year",
@@ -38,22 +72,93 @@
         "lon",
         "cls",
         "deaths",
+        "deathsKind",
         "deathsText",
         "seaId",
         "precision",
         "periodId",
         "regionId",
         "oceanId"
-      ]
+      ],
+      "properties": {
+        "name": { "$ref": "#/$defs/stringColumn" },
+        "year": {
+          "description": "Parsed year, or null when unknown.",
+          "type": "array",
+          "items": { "type": ["integer", "null"] }
+        },
+        "date": {
+          "description": "Catalogue date string, or null when unknown.",
+          "type": "array",
+          "items": { "type": ["string", "null"] }
+        },
+        "lat": { "$ref": "#/$defs/numberColumn" },
+        "lon": { "$ref": "#/$defs/numberColumn" },
+        "cls": { "$ref": "#/$defs/dictOffsetColumn" },
+        "deaths": {
+          "description": "Integer deaths including recorded 0 when deathsKind is integer. Otherwise null. Never coerce unknown, range, or text to 0.",
+          "type": "array",
+          "items": { "type": ["integer", "null"] }
+        },
+        "deathsKind": {
+          "description": "Dict offset into dicts.deathsKind. Never null.",
+          "$ref": "#/$defs/dictOffsetColumn"
+        },
+        "deathsText": {
+          "description": "Original range or text casualty string. null when deathsKind is integer or unknown.",
+          "type": "array",
+          "items": { "type": ["string", "null"] }
+        },
+        "seaId": { "$ref": "#/$defs/dictOffsetColumn" },
+        "precision": { "$ref": "#/$defs/dictOffsetColumn" },
+        "periodId": {
+          "description": "Dict offset, or null when year is unknown or outside the period table.",
+          "$ref": "#/$defs/nullableDictOffsetColumn"
+        },
+        "regionId": {
+          "description": "Dict offset, or null when lat/lon boxes do not decide a region.",
+          "$ref": "#/$defs/nullableDictOffsetColumn"
+        },
+        "oceanId": {
+          "description": "Dict offset, or null when ocean/named-sea cannot be decided from sea.",
+          "$ref": "#/$defs/nullableDictOffsetColumn"
+        }
+      }
     },
     "slugExceptions": {
       "type": "object",
-      "additionalProperties": { "type": "string" },
-      "description": "Catalogue index to shard slug when slugify(name) is not the shard slug."
+      "additionalProperties": { "type": "string", "minLength": 1 },
+      "description": "Decimal catalogue index to shard slug when slugify(name) is not the shard slug."
     }
   },
   "$defs": {
+    "stringDict": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "stringColumn": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "numberColumn": {
+      "type": "array",
+      "items": { "type": "number" }
+    },
+    "dictOffsetColumn": {
+      "type": "array",
+      "items": { "type": "integer", "minimum": 0 }
+    },
+    "nullableDictOffsetColumn": {
+      "type": "array",
+      "items": {
+        "anyOf": [
+          { "type": "integer", "minimum": 0 },
+          { "type": "null" }
+        ]
+      }
+    },
     "row": {
+      "description": "Expanded contract row after columns-v1 decode.",
       "type": "object",
       "additionalProperties": false,
       "required": [
@@ -65,6 +170,7 @@
         "lon",
         "cls",
         "deaths",
+        "deathsKind",
         "deathsText",
         "seaId",
         "precision",
@@ -75,24 +181,43 @@
       "properties": {
         "slug": { "type": "string", "minLength": 1 },
         "name": { "type": "string" },
-        "year": { "type": ["integer", "null"] },
-        "date": { "type": ["string", "null"] },
+        "year": {
+          "type": ["integer", "null"],
+          "description": "null means unknown year."
+        },
+        "date": {
+          "type": ["string", "null"],
+          "description": "null means unknown date."
+        },
         "lat": { "type": "number" },
         "lon": { "type": "number" },
         "cls": { "type": "string" },
         "deaths": {
           "type": ["integer", "null"],
-          "description": "Integer deaths including recorded 0. null means unknown or non-integer."
+          "description": "Integer deaths including recorded 0. null unless deathsKind is integer."
+        },
+        "deathsKind": {
+          "enum": ["integer", "range", "text", "unknown"],
+          "description": "integer: numeric deaths. range: hyphen pair. text: other recorded figure, not a number. unknown: missing casualties."
         },
         "deathsText": {
           "type": ["string", "null"],
-          "description": "Original range or other non-integer casualty string."
+          "description": "Original range or text string. null for integer and unknown."
         },
         "seaId": { "type": "string", "minLength": 1 },
         "precision": { "type": "string" },
-        "periodId": { "type": ["string", "null"] },
-        "regionId": { "type": ["string", "null"] },
-        "oceanId": { "type": ["string", "null"] }
+        "periodId": {
+          "type": ["string", "null"],
+          "description": "Derived period id. null if undecidable. Label from meta.periods.labels."
+        },
+        "regionId": {
+          "type": ["string", "null"],
+          "description": "Derived region id. null if undecidable. Label from meta.regions.labels."
+        },
+        "oceanId": {
+          "type": ["string", "null"],
+          "description": "Derived ocean or named-sea id. null if undecidable. Label from meta.oceans.labels."
+        }
       }
     },
     "meta": {
@@ -110,21 +235,34 @@
         "n": { "type": "integer" },
         "generated": { "type": "string" },
         "catalogueSha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
-        "fields": { "type": "object" },
-        "periods": { "$ref": "#/$defs/labelTable" },
-        "regions": { "$ref": "#/$defs/labelTable" },
-        "oceans": { "$ref": "#/$defs/labelTable" }
+        "fields": {
+          "type": "object",
+          "description": "Field dictionary for expanded rows."
+        },
+        "periods": {
+          "$ref": "#/$defs/labelTable",
+          "description": "Derived period id to label. Unknown period is a null row value, not a table key."
+        },
+        "regions": {
+          "$ref": "#/$defs/labelTable",
+          "description": "Derived region id to label. Labels are marked derived."
+        },
+        "oceans": {
+          "$ref": "#/$defs/labelTable",
+          "description": "Derived ocean or named-sea id to label. Unknown ocean is null."
+        }
       }
     },
     "labelTable": {
       "type": "object",
-      "required": ["labels"],
+      "required": ["derived", "notes", "labels"],
       "properties": {
         "derived": { "type": "boolean" },
         "notes": { "type": "string" },
         "labels": {
           "type": "object",
-          "additionalProperties": { "type": "string" }
+          "additionalProperties": { "type": "string" },
+          "description": "Map of id to display label."
         }
       }
     }

@@ -28,7 +28,16 @@ DEFAULT_OUT = ROOT / "dist" / "data" / "expansion"
 
 GENERATOR_VERSION = "expansion-index-1"
 INDEX_FORMAT = "columns-v1"
-DICT_FIELDS = ("cls", "precision", "seaId", "periodId", "regionId", "oceanId")
+DICT_FIELDS = (
+    "cls",
+    "deathsKind",
+    "precision",
+    "seaId",
+    "periodId",
+    "regionId",
+    "oceanId",
+)
+RANGE_DEATHS = re.compile(r"^\d+\s*-\s*\d+$")
 
 ROW_FIELDS = (
     "slug",
@@ -39,6 +48,7 @@ ROW_FIELDS = (
     "lon",
     "cls",
     "deaths",
+    "deathsKind",
     "deathsText",
     "seaId",
     "precision",
@@ -208,24 +218,29 @@ def catalogue_date(date_value) -> str | None:
     return raw
 
 
-def parse_deaths(value) -> tuple[int | None, str | None]:
-    """Integer deaths stay integers, including recorded 0.
+def parse_deaths(value) -> tuple[int | None, str, str | None]:
+    """Return (deaths, deathsKind, deathsText).
 
-    Ranges and other non-integer casualty strings go to deathsText.
-    Unknown stays (None, None). Missing is not treated as zero.
+    deathsKind is integer | range | text | unknown.
+    Integer deaths stay integers, including recorded 0.
+    A true range is two integers separated by a hyphen, e.g. 4800-7000.
+    Other recorded casualty strings are text and are never used as numbers.
+    Unknown stays (None, "unknown", None). Missing is not treated as zero.
     """
     if isinstance(value, bool):
-        return None, str(value)
+        return None, "text", str(value)
     if isinstance(value, int):
-        return value, None
+        return value, "integer", None
     if isinstance(value, float) and value.is_integer():
-        return int(value), None
+        return int(value), "integer", None
     raw = str(value if value is not None else "").strip()
     if raw.lower() in UNKNOWN_DEATHS:
-        return None, None
+        return None, "unknown", None
     if re.fullmatch(r"-?\d+", raw):
-        return int(raw), None
-    return None, raw
+        return int(raw), "integer", None
+    if RANGE_DEATHS.fullmatch(raw):
+        return None, "range", raw
+    return None, "text", raw
 
 
 def slugify(text: str) -> str:
@@ -300,7 +315,7 @@ def build_rows(records: list[dict], slugs: list[str]) -> list[dict]:
     rows = []
     for rec, slug in zip(records, slugs):
         year = parse_year(rec.get("date"))
-        deaths, deaths_text = parse_deaths(rec.get("deaths"))
+        deaths, deaths_kind, deaths_text = parse_deaths(rec.get("deaths"))
         sea = rec.get("sea")
         rows.append(
             {
@@ -312,6 +327,7 @@ def build_rows(records: list[dict], slugs: list[str]) -> list[dict]:
                 "lon": rec.get("lon"),
                 "cls": str(rec.get("cls") or ""),
                 "deaths": deaths,
+                "deathsKind": deaths_kind,
                 "deathsText": deaths_text,
                 "seaId": sea_id(sea),
                 "precision": str(rec.get("precision") or ""),
@@ -357,8 +373,9 @@ def build_meta(records: list[dict], rows: list[dict], catalogue_sha: str) -> dic
             "lat": "Catalogue latitude.",
             "lon": "Catalogue longitude.",
             "cls": "Catalogue class label.",
-            "deaths": "Integer deaths, including recorded 0. null if unknown or non-integer.",
-            "deathsText": "Original non-integer casualty string (ranges, estimates), else null.",
+            "deaths": "Integer deaths, including recorded 0. null unless deathsKind is integer.",
+            "deathsKind": "integer | range | text | unknown. Text figures are not numbers.",
+            "deathsText": "Original range or text casualty string. null for integer and unknown.",
             "seaId": "Slug of the catalogue sea string.",
             "precision": "Catalogue coordinate precision.",
             "periodId": "Derived from year using DATA-AUDIT period buckets. null if year unknown or outside the table.",
@@ -388,22 +405,21 @@ def build_meta(records: list[dict], rows: list[dict], catalogue_sha: str) -> dic
                 "labels, and place names without a water-body token are null."
             ),
             "deaths": (
-                "Catalogue integers, including 0, stay integers. Ranges and other "
-                "non-integer strings set deaths to null and deathsText to the original. "
-                "Unknown stays null."
+                "Catalogue integers, including 0, stay integers with deathsKind=integer. "
+                "Hyphen ranges such as 4800-7000 are deathsKind=range. Other recorded "
+                "strings (estimates, 500+, parenthetical notes) are deathsKind=text. "
+                "Range and text set deaths to null and deathsText to the original. "
+                "Text values are never parsed as numbers. Unknown stays unknown."
             ),
         },
         "coverage": {
             "year": coverage("year"),
             "deaths": {
-                "integer": sum(1 for row in rows if isinstance(row["deaths"], int)),
+                "integer": sum(1 for row in rows if row["deathsKind"] == "integer"),
                 "recordedZero": sum(1 for row in rows if row["deaths"] == 0),
-                "rangeOrText": sum(1 for row in rows if row["deathsText"] is not None),
-                "unknown": sum(
-                    1
-                    for row in rows
-                    if row["deaths"] is None and row["deathsText"] is None
-                ),
+                "range": sum(1 for row in rows if row["deathsKind"] == "range"),
+                "text": sum(1 for row in rows if row["deathsKind"] == "text"),
+                "unknown": sum(1 for row in rows if row["deathsKind"] == "unknown"),
             },
             "periodId": coverage("periodId"),
             "regionId": coverage("regionId"),
@@ -518,9 +534,10 @@ def generate(out_dir: Path, shards_index: Path) -> dict:
     meta["indexFormat"] = INDEX_FORMAT
     meta["indexExpansion"] = (
         "dist/data/expansion/index.json is columns-v1. Expand to contract rows "
-        "with fields slug, name, year, date, lat, lon, cls, deaths, deathsText, "
+        "with fields slug, name, year, date, lat, lon, cls, deaths, deathsKind, deathsText, "
         "seaId, precision, periodId, regionId, oceanId. Dictionary columns hold "
-        "integer offsets into dicts. slugExceptions overrides slugify(name)."
+        "integer offsets into dicts, including deathsKind. "
+        "slugExceptions overrides slugify(name)."
     )
     index_doc = pack_index(rows)
     restored = expand_index(index_doc)

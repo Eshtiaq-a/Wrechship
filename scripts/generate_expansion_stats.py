@@ -52,11 +52,12 @@ def build_summary(index_doc: dict, meta: dict) -> dict:
     if int(index_doc.get("n", n)) != n:
         raise RuntimeError("index n does not match row count")
 
-    integer_deaths = [row["deaths"] for row in rows if isinstance(row.get("deaths"), int)]
-    range_rows = [row for row in rows if row.get("deathsText")]
-    unknown_deaths = sum(
-        1 for row in rows if row.get("deaths") is None and not row.get("deathsText")
-    )
+    integer_deaths = [
+        row["deaths"] for row in rows if row.get("deathsKind") == "integer"
+    ]
+    range_count = sum(1 for row in rows if row.get("deathsKind") == "range")
+    text_count = sum(1 for row in rows if row.get("deathsKind") == "text")
+    unknown_deaths = sum(1 for row in rows if row.get("deathsKind") == "unknown")
     years = [row["year"] for row in rows if isinstance(row.get("year"), int)]
 
     return {
@@ -73,7 +74,8 @@ def build_summary(index_doc: dict, meta: dict) -> dict:
             "integer": len(integer_deaths),
             "integerSum": sum(integer_deaths),
             "recordedZero": sum(1 for value in integer_deaths if value == 0),
-            "rangeOrText": len(range_rows),
+            "range": range_count,
+            "text": text_count,
             "unknown": unknown_deaths,
         },
         "period": tally(rows, "periodId"),
@@ -85,7 +87,8 @@ def build_summary(index_doc: dict, meta: dict) -> dict:
         "notes": {
             "unknownDeaths": "Unknown deaths are excluded from integerSum. They are not treated as 0.",
             "recordedZero": "recordedZero counts catalogue integer 0 only.",
-            "rangeOrText": "Ranges and other non-integer casualty strings are not added into integerSum.",
+            "range": "True hyphen ranges are counted separately and excluded from integerSum.",
+            "text": "Recorded text figures are counted separately and never used as numbers.",
             "period": "period counts use derived periodId. unknown includes undated rows and years outside the period table.",
             "region": "region counts use derived lat/lon boxes.",
             "ocean": "ocean counts use derived named-ocean or named-sea ids. No polygons.",
