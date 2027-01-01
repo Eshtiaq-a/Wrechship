@@ -6,7 +6,7 @@
   'use strict';
 
   var FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
-  var panelState = { node: null, last: null, onKey: null };
+  var panelState = { node: null, last: null, onKey: null, backdrop: null };
 
   function isNode(value) {
     return value && typeof value === 'object' && typeof value.nodeType === 'number';
@@ -64,14 +64,32 @@
     });
   }
 
+  function ensureBackdrop() {
+    var node = document.querySelector('.wx-backdrop');
+    if (node) return node;
+    node = el('div', { class: 'wx-backdrop', hidden: true, 'aria-hidden': 'true' });
+    node.addEventListener('click', function () {
+      closePanel();
+    });
+    document.body.appendChild(node);
+    return node;
+  }
+
   function closePanel(panel) {
     var target = panel || panelState.node;
     if (!target) return;
-    if (panelState.onKey) target.removeEventListener('keydown', panelState.onKey);
+    if (panelState.onKey) {
+      target.removeEventListener('keydown', panelState.onKey);
+      document.removeEventListener('keydown', panelState.onKey);
+    }
     target.hidden = true;
     target.setAttribute('aria-hidden', 'true');
+    if (panelState.backdrop) {
+      panelState.backdrop.hidden = true;
+      panelState.backdrop.setAttribute('aria-hidden', 'true');
+    }
     var restore = panelState.last;
-    panelState = { node: null, last: null, onKey: null };
+    panelState = { node: null, last: null, onKey: null, backdrop: null };
     if (restore && typeof restore.focus === 'function') restore.focus();
   }
 
@@ -84,6 +102,10 @@
     panel.hidden = false;
     panel.removeAttribute('hidden');
     panel.setAttribute('aria-hidden', 'false');
+    panelState.backdrop = ensureBackdrop();
+    panelState.backdrop.hidden = false;
+    panelState.backdrop.removeAttribute('hidden');
+    panelState.backdrop.setAttribute('aria-hidden', 'false');
     if (!panel.hasAttribute('tabindex')) panel.setAttribute('tabindex', '-1');
     var items = focusable(panel);
     (items[0] || panel).focus();
@@ -110,7 +132,7 @@
         first.focus();
       }
     };
-    panel.addEventListener('keydown', panelState.onKey);
+    document.addEventListener('keydown', panelState.onKey);
     if (opts.labelledBy) panel.setAttribute('aria-labelledby', opts.labelledBy);
   }
 

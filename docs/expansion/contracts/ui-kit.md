@@ -59,7 +59,7 @@ Existing `pages.css` hub selectors stay unchanged. Homepage tokens are copied, n
 | `.wx-sources` | Attribution |
 | `.wx-callout-fact`, `.wx-callout-interpret` | Stories |
 | `.wx-progress`, `.wx-progress-track`, `.wx-progress-fill` | Challenges / Quiz; fill uses homepage `--p-accent` |
-| `.wx-dialog`, `.wx-toast` | Panel and toast |
+| `.wx-dialog`, `.wx-backdrop`, `.wx-toast` | Sheet with dim backdrop, click/Esc close, focus trap; toast sits below the sheet |
 
 ## `ui-kit.js`
 
@@ -76,6 +76,8 @@ init(root?)
 `el()` writes text nodes only. `style` and `on*` are ignored. No `eval`, no `innerHTML`.
 
 `init` also toggles `header.nav.is-open` from `.nav__toggle`.
+
+`openPanel` shows `.wx-backdrop`, traps focus, and closes on Escape or backdrop click.
 
 ## Demo
 
