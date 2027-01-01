@@ -1,7 +1,7 @@
 # Expansion progress
 
-**Stage:** Wave 1 in progress. Foundation PRs under review. Globe gate required.  
-**Branch:** `expansion/integration` @ `cf69ae5dd`  
+**Stage:** Wave 1. Shared-JS and data-index merged. Design-system PR #16 reviewed, not merged. Globe gate required.  
+**Branch:** `expansion/integration` @ `00df9c4ec` (wiring commit follows on `cursor/wire-expansion-build-80bf`)  
 **Base:** `main` `79014478230d98e5827d12db4a3d420d3a664320`  
 **Staffing:** 25 agents (lean roster). Shared foundation = 3.
 
@@ -11,19 +11,22 @@
 |---|---|
 | Catalogue | 20,938 |
 | `data/incidents.js` SHA-256 | `1657f9cd9412ddebbc75b0e8e9f61c1695ddba4bde943535cd8aa258a20cd1dd` |
-| `dist/` files | 7,673 |
-| `dist/` size | 333 MiB |
-| Headroom to 18,000 | 10,327 |
+| `dist/` files | 7,684 |
+| `dist/` size | 335 MiB |
+| Headroom to 18,000 | 10,316 |
+| Expansion index | columns-v1, n=20,938, gzip 311,627 |
+| Deaths | integer 248 (20 zeros) + range 8 + text 5 + unknown 20,677; integerSum 209,222 |
 | Canonical host | `https://www.wreckship.me` |
 
-## Baseline tests (this branch, after PR #6)
+## Baseline tests (after PR #9, PR #13, and wired build)
 
 | Suite | Result |
 |---|---|
 | `npm run build` + shards + sitemaps | pass |
 | catalogue guard | 20,938 OK |
 | quality gate | 50/50 |
-| CLAUDE.md pytest roster | 193 passed, 14 warnings |
+| CLAUDE.md pytest roster | 193 passed, 13 warnings |
+| expansion modules / index | 203/203 / 10 passed |
 | k3 self-runner | 20/20 |
 | pipeline | 82 OK |
 | verify_step1 | pass |
@@ -39,9 +42,9 @@ Launched in parallel off `expansion/integration`. Foundation PRs target `expansi
 
 | Role | Branch | Status |
 |---|---|---|
-| data-index | `expansion/shared/data-index` | PR #13 open |
-| shared-JS | `expansion/shared/shared-js` | PR #9 open |
-| design-system | `expansion/shared/design-system` | PR #16 open |
+| data-index | `expansion/shared/data-index` | PR #13 merged `00df9c4ec` |
+| shared-JS | `expansion/shared/shared-js` | PR #9 merged `44f3bfc28` |
+| design-system | `expansion/shared/design-system` | PR #16 open at `904a93ae`; homepage-theme review done, not merged |
 | T1 data | `expansion/t1-data` | launched; stub against contracts |
 | T2 lead | `expansion/t2-lead` | launched; stub against contracts |
 | T3 historian | `expansion/t3-historian` | launched; `expansion/t3` exists |
@@ -56,7 +59,7 @@ Idle this wave: T1 lead/UI+test, T2 UI+test, T3 fact-check/template, T4 UI+test,
 | Team | Agents | Status |
 |---|---:|---|
 | Integration | 1 | reviewing foundation PRs; globe gate on |
-| Shared foundation | 3 | PRs #9 #13 #16 open |
+| Shared foundation | 3 | #9 and #13 merged; #16 reviewed, open |
 | T1 Explorer | 3 | data launched; rest blocked on shared |
 | T2 Timeline | 2 | lead launched; rest blocked on shared |
 | T3 Stories | 3 | historian launched |
@@ -99,4 +102,4 @@ Hard gate. Headless Chrome (`/usr/local/bin/google-chrome`) against built `dist/
 
 ## Next
 
-Merge foundation PRs after contract review and a passing globe gate. Apply data-index `build.mjs` request so `npm run build` emits `dist/data/expansion/*`. Re-measure `dist/` after each merge. Ignore Vercel `Deployment was blocked`.
+`npm run build` now emits `dist/data/expansion/*`. PR #16 stays open pending owner merge. Re-measure `dist/` after each merge. Ignore Vercel `Deployment was blocked`.

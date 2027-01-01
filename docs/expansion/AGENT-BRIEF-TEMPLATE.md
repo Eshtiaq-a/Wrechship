@@ -27,7 +27,7 @@ Read this file, then only the docs and files your role owns. Do not re-audit the
 - $0. No paid APIs, maps, DBs, analytics, search, or hosting.
 - No framework migration. Preserve URLs, shards, wreck pages, Functions, search, SEO, CSP, build, deploy.
 - `dist/` must stay strictly under 18,000 files. Do not add thousands of HTML pages.
-- Unknown stays unknown. Missing casualties are not zero. Recorded ranges are known; `deaths=range` selects those 13 rows.
+- Unknown stays unknown. Missing casualties are not zero. Recorded ranges are known; `deaths=range` selects the 8 range rows. Recorded text figures stay verbatim; `deaths=text` selects those 5 rows.
 - Do not invent country, cause, conflict, coordinates, or dates.
 - Do not touch the enrichment pipeline, its caches, or `data/enrichments/*`.
 - Do not deploy. Do not merge or push `main`. No `git reset --hard`, `git clean`, or catalogue rewrites.
