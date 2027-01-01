@@ -1,0 +1,617 @@
+{
+  "schema": "t3-research-v1",
+  "slug": "wilhelm-gustloff",
+  "role": "historian",
+  "accessed": "2027-01-02",
+  "catalogue": {
+    "slug": "wilhelm-gustloff",
+    "shard_index": {
+      "chunk": 0,
+      "row": 2
+    },
+    "name": "MV Wilhelm Gustloff",
+    "date": "1945-01-30",
+    "lat": 55.1247,
+    "lon": 17.4166,
+    "cls": "military",
+    "deaths": 9343,
+    "sea": "Baltic Sea, off Pomerania",
+    "precision": "exact",
+    "desc": "Packed with thousands of German civilian refugees and military personnel fleeing the Red Army, she was torpedoed by a Soviet submarine. It is the deadliest single-ship sinking in history.",
+    "src": [
+      "https://en.wikipedia.org/wiki/MV_Wilhelm_Gustloff",
+      "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_World_War_II",
+      "https://www.wikidata.org/wiki/Q155014"
+    ],
+    "canonical_note": "DATA-AUDIT.md names Gustloff 9343 as the canonical story row. Duplicate rows: wilhelm-gustloff-2 (deaths 9400) and wilhelm-gustloff-3 (deaths 9343, sea international waters).",
+    "deaths_vs_sources": "Catalogue deaths 9343 matches NDR and MDR figures of 9,343 dead and 1,239 survivors. Britannica gives an estimated 9,000 killed and estimated 10,000 aboard. MDR also records 7,956 registered plus an estimated further 2,500. Earlier published totals were lower."
+  },
+  "catalogue_items": [
+    {
+      "id": "gustloff-cat-slug",
+      "kind": "catalogue",
+      "claim": "Canonical shard-index slug.",
+      "value": "wilhelm-gustloff",
+      "sources": [
+        {
+          "title": "MV Wilhelm Gustloff wreck page",
+          "publisher": "Wreckship",
+          "url": "https://www.wreckship.me/wreck/wilhelm-gustloff/",
+          "accessed": "2027-01-02",
+          "quote": "MV Wilhelm Gustloff is a documented military shipwreck from 30 January 1945 located in Baltic Sea, off Pomerania at coordinates 55.1247°N, 17.4166°E (exact position accuracy) with 9,343 recorded casualties."
+        }
+      ]
+    },
+    {
+      "id": "gustloff-cat-name",
+      "kind": "catalogue",
+      "claim": "Catalogue name.",
+      "value": "MV Wilhelm Gustloff",
+      "sources": [
+        {
+          "title": "MV Wilhelm Gustloff wreck page",
+          "publisher": "Wreckship",
+          "url": "https://www.wreckship.me/wreck/wilhelm-gustloff/",
+          "accessed": "2027-01-02",
+          "quote": "MV Wilhelm Gustloff is a documented military shipwreck from 30 January 1945 located in Baltic Sea, off Pomerania at coordinates 55.1247°N, 17.4166°E (exact position accuracy) with 9,343 recorded casualties."
+        }
+      ]
+    },
+    {
+      "id": "gustloff-cat-date",
+      "kind": "catalogue",
+      "claim": "Catalogue date.",
+      "value": "1945-01-30",
+      "sources": [
+        {
+          "title": "MV Wilhelm Gustloff wreck page",
+          "publisher": "Wreckship",
+          "url": "https://www.wreckship.me/wreck/wilhelm-gustloff/",
+          "accessed": "2027-01-02",
+          "quote": "MV Wilhelm Gustloff is a documented military shipwreck from 30 January 1945 located in Baltic Sea, off Pomerania at coordinates 55.1247°N, 17.4166°E (exact position accuracy) with 9,343 recorded casualties."
+        }
+      ]
+    },
+    {
+      "id": "gustloff-cat-deaths",
+      "kind": "catalogue",
+      "claim": "Catalogue deaths figure.",
+      "value": 9343,
+      "sources": [
+        {
+          "title": "MV Wilhelm Gustloff wreck page",
+          "publisher": "Wreckship",
+          "url": "https://www.wreckship.me/wreck/wilhelm-gustloff/",
+          "accessed": "2027-01-02",
+          "quote": "MV Wilhelm Gustloff is a documented military shipwreck from 30 January 1945 located in Baltic Sea, off Pomerania at coordinates 55.1247°N, 17.4166°E (exact position accuracy) with 9,343 recorded casualties."
+        }
+      ]
+    },
+    {
+      "id": "gustloff-cat-coords",
+      "kind": "catalogue",
+      "claim": "Catalogue coordinates and precision.",
+      "value": {
+        "lat": 55.1247,
+        "lon": 17.4166,
+        "precision": "exact"
+      },
+      "sources": [
+        {
+          "title": "MV Wilhelm Gustloff wreck page",
+          "publisher": "Wreckship",
+          "url": "https://www.wreckship.me/wreck/wilhelm-gustloff/",
+          "accessed": "2027-01-02",
+          "quote": "MV Wilhelm Gustloff is a documented military shipwreck from 30 January 1945 located in Baltic Sea, off Pomerania at coordinates 55.1247°N, 17.4166°E (exact position accuracy) with 9,343 recorded casualties."
+        }
+      ]
+    },
+    {
+      "id": "gustloff-cat-sea",
+      "kind": "catalogue",
+      "claim": "Catalogue sea label.",
+      "value": "Baltic Sea, off Pomerania",
+      "sources": [
+        {
+          "title": "MV Wilhelm Gustloff wreck page",
+          "publisher": "Wreckship",
+          "url": "https://www.wreckship.me/wreck/wilhelm-gustloff/",
+          "accessed": "2027-01-02",
+          "quote": "MV Wilhelm Gustloff is a documented military shipwreck from 30 January 1945 located in Baltic Sea, off Pomerania at coordinates 55.1247°N, 17.4166°E (exact position accuracy) with 9,343 recorded casualties."
+        }
+      ]
+    },
+    {
+      "id": "gustloff-cat-cls",
+      "kind": "catalogue",
+      "claim": "Catalogue class label.",
+      "value": "military",
+      "sources": [
+        {
+          "title": "MV Wilhelm Gustloff wreck page",
+          "publisher": "Wreckship",
+          "url": "https://www.wreckship.me/wreck/wilhelm-gustloff/",
+          "accessed": "2027-01-02",
+          "quote": "MV Wilhelm Gustloff is a documented military shipwreck from 30 January 1945 located in Baltic Sea, off Pomerania at coordinates 55.1247°N, 17.4166°E (exact position accuracy) with 9,343 recorded casualties."
+        }
+      ]
+    }
+  ],
+  "sourced": [
+    {
+      "id": "gustloff-builder",
+      "kind": "sourced",
+      "claim": "Builder and home port.",
+      "value": {
+        "builder": "Blohm + Voss",
+        "home_port": "Hamburg"
+      },
+      "sources": [
+        {
+          "title": "Die \"Wilhelm Gustloff\": Das \"Traumschiff\" der Nazis",
+          "publisher": "Norddeutscher Rundfunk (NDR)",
+          "url": "https://www.ndr.de/geschichte/chronologie/Die-Wilhelm-Gustloff-Das-Traumschiff-der-Nazis,wilhelmgustloff103.html",
+          "accessed": "2027-01-02",
+          "quote": "Bauwerft : Blohm + Voss"
+        },
+        {
+          "title": "Die \"Wilhelm Gustloff\": Das \"Traumschiff\" der Nazis",
+          "publisher": "Norddeutscher Rundfunk (NDR)",
+          "url": "https://www.ndr.de/geschichte/chronologie/Die-Wilhelm-Gustloff-Das-Traumschiff-der-Nazis,wilhelmgustloff103.html",
+          "accessed": "2027-01-02",
+          "quote": "Heimathafen : Hamburg"
+        },
+        {
+          "title": "Stapellauf des Kdf-Schiffes \"Wilhelm Gustloff\" bei Blohm und Voss in Hamburg",
+          "publisher": "Deutsches Historisches Museum / Deutsche Digitale Bibliothek",
+          "url": "https://www.deutsche-digitale-bibliothek.de/item/KHUS2RY5T4VDSIA6CULKX222FVL5FPS5",
+          "accessed": "2027-01-02",
+          "quote": "Stapellauf des Kdf-Schiffes \"Wilhelm Gustloff\" bei Blohm und Voss in Hamburg"
+        }
+      ]
+    },
+    {
+      "id": "gustloff-launch",
+      "kind": "sourced",
+      "claim": "Launch date.",
+      "value": "1937-05-05",
+      "sources": [
+        {
+          "title": "Die \"Wilhelm Gustloff\": Das \"Traumschiff\" der Nazis",
+          "publisher": "Norddeutscher Rundfunk (NDR)",
+          "url": "https://www.ndr.de/geschichte/chronologie/Die-Wilhelm-Gustloff-Das-Traumschiff-der-Nazis,wilhelmgustloff103.html",
+          "accessed": "2027-01-02",
+          "quote": "Stapellauf : 5. Mai 1937"
+        },
+        {
+          "title": "Wilhelm Gustloff",
+          "publisher": "Encyclopaedia Britannica (Britannica Kids / Scholars)",
+          "url": "https://kids.britannica.com/scholars/article/Wilhelm-Gustloff/603374",
+          "accessed": "2027-01-02",
+          "quote": "It measured 684 feet (208.5 metres) in length and weighed more than 25,000 tons. The ship was named for the leader of the Swiss Nazi Party, who had been assassinated on February 4, 1936, and it was launched in the presence of Adolf Hitler on May 5, 1937."
+        },
+        {
+          "title": "Stapellauf des Kdf-Schiffes \"Wilhelm Gustloff\" bei Blohm und Voss in Hamburg",
+          "publisher": "Deutsches Historisches Museum / Deutsche Digitale Bibliothek",
+          "url": "https://www.deutsche-digitale-bibliothek.de/item/KHUS2RY5T4VDSIA6CULKX222FVL5FPS5",
+          "accessed": "2027-01-02",
+          "quote": "Stapellauf des Kdf-Schiffes \"Wilhelm Gustloff\" bei Blohm und Voss in Hamburg"
+        }
+      ]
+    },
+    {
+      "id": "gustloff-tonnage-length",
+      "kind": "sourced",
+      "claim": "Tonnage and length as given by NDR and Britannica.",
+      "value": {
+        "ndr_brt": 25484,
+        "ndr_length_m": 208.5,
+        "britannica_length": "684 feet (208.5 metres)",
+        "britannica_tonnage": "more than 25,000 tons"
+      },
+      "sources": [
+        {
+          "title": "Die \"Wilhelm Gustloff\": Das \"Traumschiff\" der Nazis",
+          "publisher": "Norddeutscher Rundfunk (NDR)",
+          "url": "https://www.ndr.de/geschichte/chronologie/Die-Wilhelm-Gustloff-Das-Traumschiff-der-Nazis,wilhelmgustloff103.html",
+          "accessed": "2027-01-02",
+          "quote": "BRT : 25.484"
+        },
+        {
+          "title": "Die \"Wilhelm Gustloff\": Das \"Traumschiff\" der Nazis",
+          "publisher": "Norddeutscher Rundfunk (NDR)",
+          "url": "https://www.ndr.de/geschichte/chronologie/Die-Wilhelm-Gustloff-Das-Traumschiff-der-Nazis,wilhelmgustloff103.html",
+          "accessed": "2027-01-02",
+          "quote": "Gesamtlänge : 208,50 Meter"
+        },
+        {
+          "title": "Wilhelm Gustloff",
+          "publisher": "Encyclopaedia Britannica (Britannica Kids / Scholars)",
+          "url": "https://kids.britannica.com/scholars/article/Wilhelm-Gustloff/603374",
+          "accessed": "2027-01-02",
+          "quote": "It measured 684 feet (208.5 metres) in length and weighed more than 25,000 tons. The ship was named for the leader of the Swiss Nazi Party, who had been assassinated on February 4, 1936, and it was launched in the presence of Adolf Hitler on May 5, 1937."
+        }
+      ]
+    },
+    {
+      "id": "gustloff-owner",
+      "kind": "sourced",
+      "claim": "Owner named by NDR.",
+      "value": "Deutsche Arbeitsfront (DAF)",
+      "sources": [
+        {
+          "title": "Die \"Wilhelm Gustloff\": Das \"Traumschiff\" der Nazis",
+          "publisher": "Norddeutscher Rundfunk (NDR)",
+          "url": "https://www.ndr.de/geschichte/chronologie/Die-Wilhelm-Gustloff-Das-Traumschiff-der-Nazis,wilhelmgustloff103.html",
+          "accessed": "2027-01-02",
+          "quote": "Eigner : Deutsche Arbeitsfront (DAF)"
+        }
+      ]
+    },
+    {
+      "id": "gustloff-casualties-range",
+      "kind": "sourced",
+      "claim": "Casualty and survivor figures from NDR, MDR, and Britannica.",
+      "value": {
+        "catalogue": 9343,
+        "ndr_dead": 9343,
+        "ndr_aboard": 10582,
+        "mdr_dead": 9343,
+        "mdr_survivors": 1239,
+        "mdr_registered": 7956,
+        "britannica_dead": "estimated 9,000",
+        "britannica_aboard": "estimated 10,000",
+        "britannica_survivors": 1239,
+        "ndr_rescued_later_section": "about 1,200",
+        "duplicate_catalogue_wilhelm_gustloff_2": 9400
+      },
+      "sources": [
+        {
+          "title": "Die \"Wilhelm Gustloff\": Das \"Traumschiff\" der Nazis",
+          "publisher": "Norddeutscher Rundfunk (NDR)",
+          "url": "https://www.ndr.de/geschichte/chronologie/Die-Wilhelm-Gustloff-Das-Traumschiff-der-Nazis,wilhelmgustloff103.html",
+          "accessed": "2027-01-02",
+          "quote": "Um 21.16 Uhr treffen drei Torpedos eines sowjetischen U-Boots das Flüchtlingsschiff. Die \"Wilhelm Gustloff\" versinkt in der eisigen Ostsee. 9.343 Menschen finden den Tod - die Hälfte davon sind Kinder."
+        },
+        {
+          "title": "Die \"Wilhelm Gustloff\": Das \"Traumschiff\" der Nazis",
+          "publisher": "Norddeutscher Rundfunk (NDR)",
+          "url": "https://www.ndr.de/geschichte/chronologie/Die-Wilhelm-Gustloff-Das-Traumschiff-der-Nazis,wilhelmgustloff103.html",
+          "accessed": "2027-01-02",
+          "quote": "An Bord des völlig überfüllten Schiffes befinden sich 10.582 Menschen."
+        },
+        {
+          "title": "Die \"Wilhelm Gustloff\": Das \"Traumschiff\" der Nazis",
+          "publisher": "Norddeutscher Rundfunk (NDR)",
+          "url": "https://www.ndr.de/geschichte/chronologie/Die-Wilhelm-Gustloff-Das-Traumschiff-der-Nazis,wilhelmgustloff103.html",
+          "accessed": "2027-01-02",
+          "quote": "1.200 Passagiere konnten beim Untergang der \"Wilhelm Gustloff\" 1945 gerettet werden."
+        },
+        {
+          "title": "\"Wilhelm Gustloff\": Massensterben in der Ostsee",
+          "publisher": "Mitteldeutscher Rundfunk (MDR)",
+          "url": "https://www.mdr.de/geschichte/ns-zeit/zweiter-weltkrieg/1945/untergang-fluechtlingsschiff-wilhelm-gustloff-ostpreussen-100.html",
+          "accessed": "2027-01-02",
+          "quote": "9.343 Menschen starben - sechs Mal mehr als beim Untergang der \"Titanic\". Nur 1.239 Passagiere überlebten."
+        },
+        {
+          "title": "\"Wilhelm Gustloff\": Massensterben in der Ostsee",
+          "publisher": "Mitteldeutscher Rundfunk (MDR)",
+          "url": "https://www.mdr.de/geschichte/ns-zeit/zweiter-weltkrieg/1945/untergang-fluechtlingsschiff-wilhelm-gustloff-ostpreussen-100.html",
+          "accessed": "2027-01-02",
+          "quote": "7.956 Menschen werden an Bord offiziell registriert, doch es wird geschätzt, dass weitere 2.500 Flüchtlinge den Weg auf die Decks fanden."
+        },
+        {
+          "title": "\"Wilhelm Gustloff\": Massensterben in der Ostsee",
+          "publisher": "Mitteldeutscher Rundfunk (MDR)",
+          "url": "https://www.mdr.de/geschichte/ns-zeit/zweiter-weltkrieg/1945/untergang-fluechtlingsschiff-wilhelm-gustloff-ostpreussen-100.html",
+          "accessed": "2027-01-02",
+          "quote": "10.582 Menschen waren an Bord:"
+        },
+        {
+          "title": "Wilhelm Gustloff",
+          "publisher": "Encyclopaedia Britannica (Britannica Kids / Scholars)",
+          "url": "https://kids.britannica.com/scholars/article/Wilhelm-Gustloff/603374",
+          "accessed": "2027-01-02",
+          "quote": "An estimated 9,000 passengers were killed in the sinking, making it the greatest maritime disaster in history."
+        },
+        {
+          "title": "Wilhelm Gustloff",
+          "publisher": "Encyclopaedia Britannica (Britannica Kids / Scholars)",
+          "url": "https://kids.britannica.com/scholars/article/Wilhelm-Gustloff/603374",
+          "accessed": "2027-01-02",
+          "quote": "Of the estimated 10,000 people on board the Gustloff, only 1,239 could be registered as survivors, making this the sinking with the highest death toll in maritime history."
+        }
+      ]
+    },
+    {
+      "id": "gustloff-geo",
+      "kind": "sourced",
+      "claim": "Wreck location statements.",
+      "value": {
+        "mdr": "twelve nautical miles off the Polish coast, 48 metres depth",
+        "catalogue": {
+          "lat": 55.1247,
+          "lon": 17.4166,
+          "sea": "Baltic Sea, off Pomerania"
+        }
+      },
+      "sources": [
+        {
+          "title": "\"Wilhelm Gustloff\": Massensterben in der Ostsee",
+          "publisher": "Mitteldeutscher Rundfunk (MDR)",
+          "url": "https://www.mdr.de/geschichte/ns-zeit/zweiter-weltkrieg/1945/untergang-fluechtlingsschiff-wilhelm-gustloff-ostpreussen-100.html",
+          "accessed": "2027-01-02",
+          "quote": "Heute liegt das Wrack zwölf Seemeilen vor der polnischen Küste in 48 Metern Tiefe."
+        },
+        {
+          "title": "MV Wilhelm Gustloff wreck page",
+          "publisher": "Wreckship",
+          "url": "https://www.wreckship.me/wreck/wilhelm-gustloff/",
+          "accessed": "2027-01-02",
+          "quote": "MV Wilhelm Gustloff is a documented military shipwreck from 30 January 1945 located in Baltic Sea, off Pomerania at coordinates 55.1247°N, 17.4166°E (exact position accuracy) with 9,343 recorded casualties."
+        }
+      ]
+    },
+    {
+      "id": "gustloff-s13",
+      "kind": "sourced",
+      "claim": "Britannica identifies the attacking submarine and commander.",
+      "value": {
+        "submarine": "S-13",
+        "commander": "Capt. Aleksandr Marinesko"
+      },
+      "sources": [
+        {
+          "title": "Wilhelm Gustloff",
+          "publisher": "Encyclopaedia Britannica (Britannica Kids / Scholars)",
+          "url": "https://kids.britannica.com/scholars/article/Wilhelm-Gustloff/603374",
+          "accessed": "2027-01-02",
+          "quote": "However, it was spotted by the Soviet submarine S-13 at about 7:00 pm. The Soviet commander, Capt. Aleksandr Marinesko, maneuvered his submarine between the Gustloff and the coast"
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "gustloff-ev-launch",
+      "kind": "sourced",
+      "claim": "Launch at Blohm + Voss, Hamburg.",
+      "value": "1937-05-05",
+      "sources": [
+        {
+          "title": "Die \"Wilhelm Gustloff\": Das \"Traumschiff\" der Nazis",
+          "publisher": "Norddeutscher Rundfunk (NDR)",
+          "url": "https://www.ndr.de/geschichte/chronologie/Die-Wilhelm-Gustloff-Das-Traumschiff-der-Nazis,wilhelmgustloff103.html",
+          "accessed": "2027-01-02",
+          "quote": "Stapellauf : 5. Mai 1937"
+        }
+      ],
+      "time": "1937-05-05"
+    },
+    {
+      "id": "gustloff-ev-depart",
+      "kind": "sourced",
+      "claim": "Departure from Gotenhafen toward Kiel.",
+      "value": "1945-01-30",
+      "sources": [
+        {
+          "title": "Die \"Wilhelm Gustloff\": Das \"Traumschiff\" der Nazis",
+          "publisher": "Norddeutscher Rundfunk (NDR)",
+          "url": "https://www.ndr.de/geschichte/chronologie/Die-Wilhelm-Gustloff-Das-Traumschiff-der-Nazis,wilhelmgustloff103.html",
+          "accessed": "2027-01-02",
+          "quote": "Um 21.16 Uhr treffen drei Torpedos eines sowjetischen U-Boots das Flüchtlingsschiff. Die \"Wilhelm Gustloff\" versinkt in der eisigen Ostsee. 9.343 Menschen finden den Tod - die Hälfte davon sind Kinder."
+        }
+      ],
+      "time": "1945-01-30"
+    },
+    {
+      "id": "gustloff-ev-torpedo",
+      "kind": "sourced",
+      "claim": "Hit by three torpedoes.",
+      "value": {
+        "when": "1945-01-30 21:16",
+        "tz": "not specified on the NDR/Britannica pages; times given as 21.16 / 9:16 pm"
+      },
+      "sources": [
+        {
+          "title": "Die \"Wilhelm Gustloff\": Das \"Traumschiff\" der Nazis",
+          "publisher": "Norddeutscher Rundfunk (NDR)",
+          "url": "https://www.ndr.de/geschichte/chronologie/Die-Wilhelm-Gustloff-Das-Traumschiff-der-Nazis,wilhelmgustloff103.html",
+          "accessed": "2027-01-02",
+          "quote": "Um 21.16 Uhr treffen drei Torpedos eines sowjetischen U-Boots das Flüchtlingsschiff. Die \"Wilhelm Gustloff\" versinkt in der eisigen Ostsee. 9.343 Menschen finden den Tod - die Hälfte davon sind Kinder."
+        },
+        {
+          "title": "Wilhelm Gustloff",
+          "publisher": "Encyclopaedia Britannica (Britannica Kids / Scholars)",
+          "url": "https://kids.britannica.com/scholars/article/Wilhelm-Gustloff/603374",
+          "accessed": "2027-01-02",
+          "quote": "At 9:16 pm the Gustloff was hit by three torpedoes and proceeded to sink over the course of one hour."
+        }
+      ],
+      "time": "1945-01-30T21:16:00"
+    },
+    {
+      "id": "gustloff-ev-sink",
+      "kind": "sourced",
+      "claim": "Sank over about one hour after the hits.",
+      "value": "about one hour after 21:16",
+      "sources": [
+        {
+          "title": "Wilhelm Gustloff",
+          "publisher": "Encyclopaedia Britannica (Britannica Kids / Scholars)",
+          "url": "https://kids.britannica.com/scholars/article/Wilhelm-Gustloff/603374",
+          "accessed": "2027-01-02",
+          "quote": "At 9:16 pm the Gustloff was hit by three torpedoes and proceeded to sink over the course of one hour."
+        }
+      ]
+    }
+  ],
+  "interpretation": [
+    {
+      "id": "gustloff-int-deadliest",
+      "kind": "interpretation",
+      "claim": "Britannica and NDR describe the sinking as the greatest / largest maritime disaster.",
+      "value": "greatest maritime disaster in history (Britannica); größte Schiffskatastrophe der Welt (NDR)",
+      "sources": [
+        {
+          "title": "Wilhelm Gustloff",
+          "publisher": "Encyclopaedia Britannica (Britannica Kids / Scholars)",
+          "url": "https://kids.britannica.com/scholars/article/Wilhelm-Gustloff/603374",
+          "accessed": "2027-01-02",
+          "quote": "An estimated 9,000 passengers were killed in the sinking, making it the greatest maritime disaster in history."
+        },
+        {
+          "title": "Die \"Wilhelm Gustloff\": Das \"Traumschiff\" der Nazis",
+          "publisher": "Norddeutscher Rundfunk (NDR)",
+          "url": "https://www.ndr.de/geschichte/chronologie/Die-Wilhelm-Gustloff-Das-Traumschiff-der-Nazis,wilhelmgustloff103.html",
+          "accessed": "2027-01-02",
+          "quote": "Um 21.16 Uhr treffen drei Torpedos eines sowjetischen U-Boots das Flüchtlingsschiff. Die \"Wilhelm Gustloff\" versinkt in der eisigen Ostsee. 9.343 Menschen finden den Tod - die Hälfte davon sind Kinder."
+        }
+      ],
+      "held_by": "Encyclopaedia Britannica; Norddeutscher Rundfunk"
+    },
+    {
+      "id": "gustloff-int-warcrime",
+      "kind": "interpretation",
+      "claim": "Britannica states that allegations that the sinking was a war crime are largely unfounded because of weapons and military personnel aboard. NDR reports experts' view that it is not to be regarded as a war crime.",
+      "value": "war-crime allegations largely unfounded (Britannica); not a war crime according to experts cited by NDR",
+      "sources": [
+        {
+          "title": "Wilhelm Gustloff",
+          "publisher": "Encyclopaedia Britannica (Britannica Kids / Scholars)",
+          "url": "https://kids.britannica.com/scholars/article/Wilhelm-Gustloff/603374",
+          "accessed": "2027-01-02",
+          "quote": "Of the estimated 10,000 people on board the Gustloff, only 1,239 could be registered as survivors, making this the sinking with the highest death toll in maritime history."
+        },
+        {
+          "title": "Die \"Wilhelm Gustloff\": Das \"Traumschiff\" der Nazis",
+          "publisher": "NDR",
+          "url": "https://www.ndr.de/geschichte/chronologie/Die-Wilhelm-Gustloff-Das-Traumschiff-der-Nazis,wilhelmgustloff103.html",
+          "accessed": "2027-01-02",
+          "quote": "Die Versenkung der \"Wilhelm Gustloff\" ist nach Einschätzung von Experten nicht als Kriegsverbrechen anzusehen."
+        }
+      ],
+      "held_by": "Encyclopaedia Britannica; experts cited by NDR"
+    }
+  ],
+  "related": [
+    {
+      "id": "wilhelm-gustloff-rel-goya",
+      "kind": "catalogue",
+      "slug": "goya",
+      "name": "Goya",
+      "claim": "Catalogue row for another 1945 Baltic evacuation sinking.",
+      "value": "goya",
+      "sources": [
+        {
+          "title": "Goya wreck page",
+          "publisher": "Wreckship",
+          "url": "https://www.wreckship.me/wreck/goya/",
+          "accessed": "2027-01-02",
+          "quote": "Goya is a documented cargo/merchant shipwreck from 16 April 1945 located in international waters at coordinates 55.2000°N, 18.3000°E (exact position accuracy) with 7,200 recorded casualties."
+        }
+      ]
+    },
+    {
+      "id": "wilhelm-gustloff-rel-general-von-steuben",
+      "kind": "catalogue",
+      "slug": "general-von-steuben",
+      "name": "SS General von Steuben",
+      "claim": "Catalogue description states S-13 sank this ship 11 days after Gustloff.",
+      "value": "general-von-steuben",
+      "sources": [
+        {
+          "title": "SS General von Steuben wreck page",
+          "publisher": "Wreckship",
+          "url": "https://www.wreckship.me/wreck/general-von-steuben/",
+          "accessed": "2027-01-02",
+          "quote": "SS General von Steuben is a documented military shipwreck from 10 February 1945 located in Baltic Sea, off Pomerania at coordinates 54.6833°N, 16.8500°E (exact position accuracy) with 4,500 recorded casualties."
+        }
+      ]
+    },
+    {
+      "id": "wilhelm-gustloff-rel-cap-arcona",
+      "kind": "catalogue",
+      "slug": "cap-arcona",
+      "name": "Cap Arcona",
+      "claim": "Catalogue row for a May 1945 Baltic sinking.",
+      "value": "cap-arcona",
+      "sources": [
+        {
+          "title": "Cap Arcona wreck page",
+          "publisher": "Wreckship",
+          "url": "https://www.wreckship.me/wreck/cap-arcona/",
+          "accessed": "2027-01-02",
+          "quote": "Cap Arcona is a documented cargo/merchant shipwreck from 3 May 1945 located in international waters at coordinates 54.0650°N, 10.8408°E (exact position accuracy) with 4800-7000 recorded casualties."
+        }
+      ]
+    },
+    {
+      "id": "wilhelm-gustloff-rel-thielbek",
+      "kind": "catalogue",
+      "slug": "thielbek",
+      "name": "Thielbek",
+      "claim": "Catalogue row; NDR notes the British sank Thielbek on 3 May 1945.",
+      "value": "thielbek",
+      "sources": [
+        {
+          "title": "Thielbek wreck page",
+          "publisher": "Wreckship",
+          "url": "https://www.wreckship.me/wreck/thielbek/",
+          "accessed": "2027-01-02",
+          "quote": "Thielbek is a documented military shipwreck from 3 May 1945 located in Baltic Sea, off Neustadt at coordinates 54.1000°N, 10.8500°E (exact position accuracy) with 2,750 recorded casualties."
+        }
+      ]
+    },
+    {
+      "id": "wilhelm-gustloff-rel-wilhelm-gustloff-2",
+      "kind": "catalogue",
+      "slug": "wilhelm-gustloff-2",
+      "name": "Wilhelm Gustloff",
+      "claim": "Duplicate catalogue row; deaths 9400.",
+      "value": "wilhelm-gustloff-2",
+      "sources": [
+        {
+          "title": "Wilhelm Gustloff duplicate wreck page",
+          "publisher": "Wreckship",
+          "url": "https://www.wreckship.me/wreck/wilhelm-gustloff-2/",
+          "accessed": "2027-01-02",
+          "quote": "Wilhelm Gustloff is a documented passenger/ferry shipwreck from 30 January 1945 located in Baltic Sea, off Stolpmünde (Ustka), Poland at coordinates 55.0700°N, 17.4200°E (approx position accuracy) with 9,400 recorded casualties."
+        }
+      ]
+    },
+    {
+      "id": "wilhelm-gustloff-rel-wilhelm-gustloff-3",
+      "kind": "catalogue",
+      "slug": "wilhelm-gustloff-3",
+      "name": "Wilhelm Gustloff",
+      "claim": "Duplicate catalogue row; deaths 9343; sea international waters.",
+      "value": "wilhelm-gustloff-3",
+      "sources": [
+        {
+          "title": "Wilhelm Gustloff duplicate wreck page",
+          "publisher": "Wreckship",
+          "url": "https://www.wreckship.me/wreck/wilhelm-gustloff-3/",
+          "accessed": "2027-01-02",
+          "quote": "Wilhelm Gustloff is a documented cargo/merchant shipwreck from 30 January 1945 located in international waters at coordinates 55.0729°N, 17.4213°E (exact position accuracy) with 9,343 recorded casualties."
+        }
+      ]
+    }
+  ],
+  "conflicts": [
+    "Deaths: catalogue 9343; duplicate wilhelm-gustloff-2 lists 9400; Britannica estimated 9,000; NDR/MDR 9,343.",
+    "Aboard: NDR 10,582; Britannica estimated 10,000; MDR 7,956 registered plus estimated further 2,500.",
+    "Survivors: MDR and Britannica 1,239; NDR also says 1,200 passengers rescued.",
+    "Registered aboard: MDR and Britannica 7,956; MDR later says 8,956 refugees among 10,582 aboard.",
+    "Depth: MDR 48 metres."
+  ],
+  "unverified": [
+    "No German wartime official inquiry report comparable to the Titanic or Estonia reports was located and fetched.",
+    "Timezone of the 21:16 hit was not stated on the fetched NDR or Britannica pages.",
+    "Flag of the ship on 30 January 1945 was not copied from a fetched official register."
+  ],
+  "factCheck": {
+    "status": "pending"
+  }
+}

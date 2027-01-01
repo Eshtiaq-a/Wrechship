@@ -1,0 +1,541 @@
+{
+  "schema": "t3-research-v1",
+  "slug": "dona-paz",
+  "role": "historian",
+  "accessed": "2027-01-02",
+  "catalogue": {
+    "slug": "dona-paz",
+    "shard_index": {
+      "chunk": 0,
+      "row": 82
+    },
+    "name": "MV Doña Paz",
+    "date": "1987-12-20",
+    "lat": 12.25,
+    "lon": 121.78,
+    "cls": "ferry",
+    "deaths": 4386,
+    "sea": "Tablas Strait, Philippines",
+    "precision": "approx",
+    "desc": "The ferry collided with the tanker MT Vector and burned. With over 4,300 estimated deaths, it is the deadliest peacetime maritime disaster in history.",
+    "src": [
+      "https://en.wikipedia.org/wiki/MV_Do%C3%B1a_Paz",
+      "https://en.wikipedia.org/wiki/Do%C3%B1a_Paz"
+    ],
+    "alias_slug": "doña-paz",
+    "canonical_note": "DATA-AUDIT.md names Doña Paz 4386 as the canonical story row. seo_aliases.json maps Dona Paz / Doña Paz to dona-paz. Duplicate catalogue row dona-paz-2 (deaths 4386, coords 12.5, 122, precision exact).",
+    "deaths_vs_sources": "Catalogue deaths 4386. Contemporary official/press figures are much lower: PCG BMI list 1,840 dead/missing and 26 survivors; UPI 1,600 lives and 26 survivors; LA Times at least 2,000. Supreme Court 1999: estimated 4,000 passengers aboard Doña Paz and only 24 survived. Wikipedia pointer: estimated 4,363 and 26 survivors. No single death toll is treated as exact."
+  },
+  "catalogue_items": [
+    {
+      "id": "dona-cat-slug",
+      "kind": "catalogue",
+      "claim": "Canonical shard-index slug.",
+      "value": "dona-paz",
+      "sources": [
+        {
+          "title": "MV Doña Paz wreck page",
+          "publisher": "Wreckship",
+          "url": "https://www.wreckship.me/wreck/dona-paz/",
+          "accessed": "2027-01-02",
+          "quote": "MV Doña Paz is a documented passenger/ferry shipwreck from 20 December 1987 located in Tablas Strait, Philippines at coordinates 12.2500°N, 121.7800°E (approx position accuracy) with 4,386 recorded casualties."
+        }
+      ]
+    },
+    {
+      "id": "dona-cat-name",
+      "kind": "catalogue",
+      "claim": "Catalogue name.",
+      "value": "MV Doña Paz",
+      "sources": [
+        {
+          "title": "MV Doña Paz wreck page",
+          "publisher": "Wreckship",
+          "url": "https://www.wreckship.me/wreck/dona-paz/",
+          "accessed": "2027-01-02",
+          "quote": "MV Doña Paz is a documented passenger/ferry shipwreck from 20 December 1987 located in Tablas Strait, Philippines at coordinates 12.2500°N, 121.7800°E (approx position accuracy) with 4,386 recorded casualties."
+        }
+      ]
+    },
+    {
+      "id": "dona-cat-date",
+      "kind": "catalogue",
+      "claim": "Catalogue date.",
+      "value": "1987-12-20",
+      "sources": [
+        {
+          "title": "MV Doña Paz wreck page",
+          "publisher": "Wreckship",
+          "url": "https://www.wreckship.me/wreck/dona-paz/",
+          "accessed": "2027-01-02",
+          "quote": "MV Doña Paz is a documented passenger/ferry shipwreck from 20 December 1987 located in Tablas Strait, Philippines at coordinates 12.2500°N, 121.7800°E (approx position accuracy) with 4,386 recorded casualties."
+        }
+      ]
+    },
+    {
+      "id": "dona-cat-deaths",
+      "kind": "catalogue",
+      "claim": "Catalogue deaths figure.",
+      "value": 4386,
+      "sources": [
+        {
+          "title": "MV Doña Paz wreck page",
+          "publisher": "Wreckship",
+          "url": "https://www.wreckship.me/wreck/dona-paz/",
+          "accessed": "2027-01-02",
+          "quote": "MV Doña Paz is a documented passenger/ferry shipwreck from 20 December 1987 located in Tablas Strait, Philippines at coordinates 12.2500°N, 121.7800°E (approx position accuracy) with 4,386 recorded casualties."
+        }
+      ]
+    },
+    {
+      "id": "dona-cat-coords",
+      "kind": "catalogue",
+      "claim": "Catalogue coordinates and precision.",
+      "value": {
+        "lat": 12.25,
+        "lon": 121.78,
+        "precision": "approx"
+      },
+      "sources": [
+        {
+          "title": "MV Doña Paz wreck page",
+          "publisher": "Wreckship",
+          "url": "https://www.wreckship.me/wreck/dona-paz/",
+          "accessed": "2027-01-02",
+          "quote": "MV Doña Paz is a documented passenger/ferry shipwreck from 20 December 1987 located in Tablas Strait, Philippines at coordinates 12.2500°N, 121.7800°E (approx position accuracy) with 4,386 recorded casualties."
+        }
+      ]
+    },
+    {
+      "id": "dona-cat-sea",
+      "kind": "catalogue",
+      "claim": "Catalogue sea label.",
+      "value": "Tablas Strait, Philippines",
+      "sources": [
+        {
+          "title": "MV Doña Paz wreck page",
+          "publisher": "Wreckship",
+          "url": "https://www.wreckship.me/wreck/dona-paz/",
+          "accessed": "2027-01-02",
+          "quote": "MV Doña Paz is a documented passenger/ferry shipwreck from 20 December 1987 located in Tablas Strait, Philippines at coordinates 12.2500°N, 121.7800°E (approx position accuracy) with 4,386 recorded casualties."
+        }
+      ]
+    },
+    {
+      "id": "dona-cat-cls",
+      "kind": "catalogue",
+      "claim": "Catalogue class label.",
+      "value": "ferry",
+      "sources": [
+        {
+          "title": "MV Doña Paz wreck page",
+          "publisher": "Wreckship",
+          "url": "https://www.wreckship.me/wreck/dona-paz/",
+          "accessed": "2027-01-02",
+          "quote": "MV Doña Paz is a documented passenger/ferry shipwreck from 20 December 1987 located in Tablas Strait, Philippines at coordinates 12.2500°N, 121.7800°E (approx position accuracy) with 4,386 recorded casualties."
+        }
+      ]
+    }
+  ],
+  "sourced": [
+    {
+      "id": "dona-operator",
+      "kind": "sourced",
+      "claim": "Owner and operator.",
+      "value": "Sulpicio Lines, Inc.",
+      "sources": [
+        {
+          "title": "Caltex (Philippines), Inc. vs. Sulpicio Lines, Inc., G.R. No. 131166",
+          "publisher": "Supreme Court of the Philippines (via Lawphil)",
+          "url": "https://lawphil.net/judjuris/juri1999/sep1999/gr_131166_1999.html",
+          "accessed": "2027-01-02",
+          "quote": "the MV Doña Paz is a passenger and cargo vessel owned and operated by Sulpicio Lines, Inc."
+        },
+        {
+          "title": "Unseaworthy tanker found responsible for ferry sinking",
+          "publisher": "United Press International",
+          "url": "https://www.upi.com/Archives/1988/11/03/Unseaworthy-tanker-found-responsible-for-ferry-sinking/6510594536400/",
+          "accessed": "2027-01-02",
+          "quote": "An unseaworthy oil tanker that was 'a floating ... hazard to navigation' was responsible for the December sinking of the ferry Dona Paz with a loss of 1,600 lives, authorities ruled Thursday."
+        }
+      ]
+    },
+    {
+      "id": "dona-vector",
+      "kind": "sourced",
+      "claim": "Other vessel: MT Vector, carrying Caltex petroleum products.",
+      "value": {
+        "vessel": "MT Vector",
+        "cargo": "8,800 barrels of petroleum products shipped by Caltex"
+      },
+      "sources": [
+        {
+          "title": "Caltex (Philippines), Inc. vs. Sulpicio Lines, Inc., G.R. No. 131166",
+          "publisher": "Supreme Court of the Philippines (via Lawphil)",
+          "url": "https://lawphil.net/judjuris/juri1999/sep1999/gr_131166_1999.html",
+          "accessed": "2027-01-02",
+          "quote": "On December 19, 1987, motor tanker MT Vector left Limay, Bataan, at about 8:00 p.m., enroute to Masbate, loaded with 8,800 barrels of petroleum products shipped by petitioner Caltex."
+        }
+      ]
+    },
+    {
+      "id": "dona-casualties-range",
+      "kind": "sourced",
+      "claim": "Death and survivor figures from the BMI list, contemporary press, the Supreme Court, and the catalogue. Figures conflict.",
+      "value": {
+        "catalogue": 4386,
+        "bmi_list_dead_missing_total": 1840,
+        "bmi_list_survivors": 26,
+        "upi_1988_lives": "1,600",
+        "upi_survivors": 26,
+        "la_times": "at least 2,000; estimates well over 2,000",
+        "supreme_court_passengers_estimate": "estimated 4,000",
+        "supreme_court_survived": 24,
+        "manifest_passengers_court": 1493,
+        "manifest_crew_court": 59,
+        "bmi_list_paz_dead_missing": 1827,
+        "bmi_list_vector_dead_missing": 13,
+        "bmi_list_paz_survivors": 24,
+        "bmi_list_vector_survivors": 2,
+        "supreme_court_footnote": "more than 4,000 passengers",
+        "wikipedia_pointer_estimate": 4363
+      },
+      "sources": [
+        {
+          "title": "Marine Accidents from 1972–present (Board of Marine Inquiry list)",
+          "publisher": "Philippine Coast Guard Board of Marine Inquiry (hosted by GMA News)",
+          "url": "https://images.gmanews.tv/downloads/majormarinemishaps/MarineAccidents_1972-2009.pdf",
+          "accessed": "2027-01-02",
+          "quote": "MV DONA PAZ (Sulpicio Lines Inc) Vs MT VECTOR (Vector Shipping Company) | BMI-653-87 (Collision) | | Tablas Strait bet.Marinduque and Mindoro | 20 Dec. 1987 | 22 Mar 1988 | 1,827 13 1,840 | Paz- - - Vector - - Total | 24 2 26"
+        },
+        {
+          "title": "Marine Accidents from 1972–present (Board of Marine Inquiry list)",
+          "publisher": "Philippine Coast Guard Board of Marine Inquiry (hosted by GMA News)",
+          "url": "https://images.gmanews.tv/downloads/majormarinemishaps/MarineAccidents_1972-2009.pdf",
+          "accessed": "2027-01-02",
+          "quote": "1,827 13 1,840 | Paz- - - Vector - - Total | 24 2 26"
+        },
+        {
+          "title": "Unseaworthy tanker found responsible for ferry sinking",
+          "publisher": "United Press International",
+          "url": "https://www.upi.com/Archives/1988/11/03/Unseaworthy-tanker-found-responsible-for-ferry-sinking/6510594536400/",
+          "accessed": "2027-01-02",
+          "quote": "An unseaworthy oil tanker that was 'a floating ... hazard to navigation' was responsible for the December sinking of the ferry Dona Paz with a loss of 1,600 lives, authorities ruled Thursday."
+        },
+        {
+          "title": "Unseaworthy tanker found responsible for ferry sinking",
+          "publisher": "United Press International",
+          "url": "https://www.upi.com/Archives/1988/11/03/Unseaworthy-tanker-found-responsible-for-ferry-sinking/6510594536400/",
+          "accessed": "2027-01-02",
+          "quote": "Only 26 people survived the disaster in the shark-infested Tablas Strait 100 miles south of Manila."
+        },
+        {
+          "title": "Tanker Blamed for Ferry Sinking, 2,000 Deaths",
+          "publisher": "Los Angeles Times",
+          "url": "https://www.latimes.com/archives/la-xpm-1988-11-04-mn-959-story.html",
+          "accessed": "2027-01-02",
+          "quote": "An unseaworthy oil tanker that was a \"hazard to navigation\" was responsible for the sinking of the ferry Dona Paz last Dec. 20 with the loss of at least 2,000 lives, a Philippine marine board of inquiry concluded Thursday."
+        },
+        {
+          "title": "Tanker Blamed for Ferry Sinking, 2,000 Deaths",
+          "publisher": "Los Angeles Times",
+          "url": "https://www.latimes.com/archives/la-xpm-1988-11-04-mn-959-story.html",
+          "accessed": "2027-01-02",
+          "quote": "Because many passengers reportedly were not listed on the ship's manifest, the number killed was impossible to determine. Estimates ran well over 2,000."
+        },
+        {
+          "title": "Caltex (Philippines), Inc. vs. Sulpicio Lines, Inc., G.R. No. 131166",
+          "publisher": "Supreme Court of the Philippines (via Lawphil)",
+          "url": "https://lawphil.net/judjuris/juri1999/sep1999/gr_131166_1999.html",
+          "accessed": "2027-01-02",
+          "quote": "On December 20, 1987, at about 6:30 a.m., the passenger ship MV Doña Paz left the port of Tacloban headed for Manila with a complement of 59 crew members including the master and his officers, and passengers totaling 1,493 as indicated in the Coast Guard Clearance."
+        },
+        {
+          "title": "Caltex (Philippines), Inc. vs. Sulpicio Lines, Inc., G.R. No. 131166",
+          "publisher": "Supreme Court of the Philippines (via Lawphil)",
+          "url": "https://lawphil.net/judjuris/juri1999/sep1999/gr_131166_1999.html",
+          "accessed": "2027-01-02",
+          "quote": "The MV Doña Paz carried an estimated 4,000 passengers; many indeed, were not in the passenger manifest. Only 24 survived the tragedy after having been rescued from the burning waters by vessels that responded to distress calls."
+        },
+        {
+          "title": "Caltex (Philippines), Inc. vs. Sulpicio Lines, Inc., G.R. No. 131166",
+          "publisher": "Supreme Court of the Philippines (via Lawphil)",
+          "url": "https://lawphil.net/judjuris/juri1999/sep1999/gr_131166_1999.html",
+          "accessed": "2027-01-02",
+          "quote": "Actually, there were more than 4,000 passengers."
+        },
+        {
+          "title": "Doña Paz (pointer only)",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Do%C3%B1a_Paz",
+          "accessed": "2027-01-02",
+          "quote": "With an estimated death toll of 4,363 people and only 26 survivors, it remains the deadliest peacetime maritime disaster in history"
+        },
+        {
+          "title": "MV Doña Paz wreck page",
+          "publisher": "Wreckship",
+          "url": "https://www.wreckship.me/wreck/dona-paz/",
+          "accessed": "2027-01-02",
+          "quote": "MV Doña Paz is a documented passenger/ferry shipwreck from 20 December 1987 located in Tablas Strait, Philippines at coordinates 12.2500°N, 121.7800°E (approx position accuracy) with 4,386 recorded casualties."
+        }
+      ]
+    },
+    {
+      "id": "dona-geo",
+      "kind": "sourced",
+      "claim": "Place of collision.",
+      "value": {
+        "supreme_court": "vicinity of Dumali Point between Marinduque and Oriental Mindoro",
+        "bmi_list": "Tablas Strait bet. Marinduque and Mindoro",
+        "upi": "Tablas Strait 100 miles south of Manila",
+        "catalogue": {
+          "lat": 12.25,
+          "lon": 121.78,
+          "precision": "approx"
+        }
+      },
+      "sources": [
+        {
+          "title": "Caltex (Philippines), Inc. vs. Sulpicio Lines, Inc., G.R. No. 131166",
+          "publisher": "Supreme Court of the Philippines (via Lawphil)",
+          "url": "https://lawphil.net/judjuris/juri1999/sep1999/gr_131166_1999.html",
+          "accessed": "2027-01-02",
+          "quote": "At about 10:30 p.m. of December 20, 1987, the two vessels collided in the open sea within the vicinity of Dumali Point between Marinduque and Oriental Mindoro."
+        },
+        {
+          "title": "Marine Accidents from 1972–present (Board of Marine Inquiry list)",
+          "publisher": "Philippine Coast Guard Board of Marine Inquiry (hosted by GMA News)",
+          "url": "https://images.gmanews.tv/downloads/majormarinemishaps/MarineAccidents_1972-2009.pdf",
+          "accessed": "2027-01-02",
+          "quote": "MV DONA PAZ (Sulpicio Lines Inc) Vs MT VECTOR (Vector Shipping Company) | BMI-653-87 (Collision) | | Tablas Strait bet.Marinduque and Mindoro | 20 Dec. 1987 | 22 Mar 1988 | 1,827 13 1,840 | Paz- - - Vector - - Total | 24 2 26"
+        },
+        {
+          "title": "Unseaworthy tanker found responsible for ferry sinking",
+          "publisher": "United Press International",
+          "url": "https://www.upi.com/Archives/1988/11/03/Unseaworthy-tanker-found-responsible-for-ferry-sinking/6510594536400/",
+          "accessed": "2027-01-02",
+          "quote": "Only 26 people survived the disaster in the shark-infested Tablas Strait 100 miles south of Manila."
+        },
+        {
+          "title": "MV Doña Paz wreck page",
+          "publisher": "Wreckship",
+          "url": "https://www.wreckship.me/wreck/dona-paz/",
+          "accessed": "2027-01-02",
+          "quote": "MV Doña Paz is a documented passenger/ferry shipwreck from 20 December 1987 located in Tablas Strait, Philippines at coordinates 12.2500°N, 121.7800°E (approx position accuracy) with 4,386 recorded casualties."
+        }
+      ]
+    },
+    {
+      "id": "dona-flag",
+      "kind": "sourced",
+      "claim": "Philippine operator; Wikipedia pointer states Philippine-registered. Official register page was not fetched.",
+      "value": "Philippine operator Sulpicio Lines; flag not independently verified from a register",
+      "sources": [
+        {
+          "title": "Caltex (Philippines), Inc. vs. Sulpicio Lines, Inc., G.R. No. 131166",
+          "publisher": "Supreme Court of the Philippines (via Lawphil)",
+          "url": "https://lawphil.net/judjuris/juri1999/sep1999/gr_131166_1999.html",
+          "accessed": "2027-01-02",
+          "quote": "the MV Doña Paz is a passenger and cargo vessel owned and operated by Sulpicio Lines, Inc."
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "dona-ev-vector-depart",
+      "kind": "sourced",
+      "claim": "MT Vector left Limay, Bataan.",
+      "value": {
+        "when": "1987-12-19 about 20:00",
+        "tz": "not specified on the Lawphil page"
+      },
+      "sources": [
+        {
+          "title": "Caltex (Philippines), Inc. vs. Sulpicio Lines, Inc., G.R. No. 131166",
+          "publisher": "Supreme Court of the Philippines (via Lawphil)",
+          "url": "https://lawphil.net/judjuris/juri1999/sep1999/gr_131166_1999.html",
+          "accessed": "2027-01-02",
+          "quote": "On December 19, 1987, motor tanker MT Vector left Limay, Bataan, at about 8:00 p.m., enroute to Masbate, loaded with 8,800 barrels of petroleum products shipped by petitioner Caltex."
+        }
+      ],
+      "time": "1987-12-19T20:00:00"
+    },
+    {
+      "id": "dona-ev-paz-depart",
+      "kind": "sourced",
+      "claim": "Doña Paz left Tacloban for Manila.",
+      "value": {
+        "when": "1987-12-20 about 06:30",
+        "tz": "not specified on the Lawphil page"
+      },
+      "sources": [
+        {
+          "title": "Caltex (Philippines), Inc. vs. Sulpicio Lines, Inc., G.R. No. 131166",
+          "publisher": "Supreme Court of the Philippines (via Lawphil)",
+          "url": "https://lawphil.net/judjuris/juri1999/sep1999/gr_131166_1999.html",
+          "accessed": "2027-01-02",
+          "quote": "On December 20, 1987, at about 6:30 a.m., the passenger ship MV Doña Paz left the port of Tacloban headed for Manila with a complement of 59 crew members including the master and his officers, and passengers totaling 1,493 as indicated in the Coast Guard Clearance."
+        }
+      ],
+      "time": "1987-12-20T06:30:00"
+    },
+    {
+      "id": "dona-ev-collision",
+      "kind": "sourced",
+      "claim": "Collision near Dumali Point.",
+      "value": {
+        "when": "1987-12-20 about 22:30",
+        "tz": "not specified on the Lawphil page"
+      },
+      "sources": [
+        {
+          "title": "Caltex (Philippines), Inc. vs. Sulpicio Lines, Inc., G.R. No. 131166",
+          "publisher": "Supreme Court of the Philippines (via Lawphil)",
+          "url": "https://lawphil.net/judjuris/juri1999/sep1999/gr_131166_1999.html",
+          "accessed": "2027-01-02",
+          "quote": "At about 10:30 p.m. of December 20, 1987, the two vessels collided in the open sea within the vicinity of Dumali Point between Marinduque and Oriental Mindoro."
+        }
+      ],
+      "time": "1987-12-20T22:30:00"
+    },
+    {
+      "id": "dona-ev-bmi",
+      "kind": "sourced",
+      "claim": "BMI findings date on the PCG list.",
+      "value": "1988-03-22",
+      "sources": [
+        {
+          "title": "Marine Accidents from 1972–present (Board of Marine Inquiry list)",
+          "publisher": "Philippine Coast Guard Board of Marine Inquiry (hosted by GMA News)",
+          "url": "https://images.gmanews.tv/downloads/majormarinemishaps/MarineAccidents_1972-2009.pdf",
+          "accessed": "2027-01-02",
+          "quote": "MV DONA PAZ (Sulpicio Lines Inc) Vs MT VECTOR (Vector Shipping Company) | BMI-653-87 (Collision) | | Tablas Strait bet.Marinduque and Mindoro | 20 Dec. 1987 | 22 Mar 1988 | 1,827 13 1,840 | Paz- - - Vector - - Total | 24 2 26"
+        }
+      ],
+      "time": "1988-03-22"
+    },
+    {
+      "id": "dona-ev-upi-report",
+      "kind": "sourced",
+      "claim": "UPI report of the marine board ruling.",
+      "value": "1988-11-03",
+      "sources": [
+        {
+          "title": "Unseaworthy tanker found responsible for ferry sinking",
+          "publisher": "United Press International",
+          "url": "https://www.upi.com/Archives/1988/11/03/Unseaworthy-tanker-found-responsible-for-ferry-sinking/6510594536400/",
+          "accessed": "2027-01-02",
+          "quote": "An unseaworthy oil tanker that was 'a floating ... hazard to navigation' was responsible for the December sinking of the ferry Dona Paz with a loss of 1,600 lives, authorities ruled Thursday."
+        }
+      ],
+      "time": "1988-11-03"
+    }
+  ],
+  "interpretation": [
+    {
+      "id": "dona-int-fault",
+      "kind": "interpretation",
+      "claim": "UPI reported that the marine board held MT Vector and its owner-operators fully at fault. The Supreme Court later recited that the BMI found Vector, Francisco Soriano, and Vector Shipping Corporation at fault.",
+      "value": "Vector at fault (BMI as reported by UPI and the Supreme Court)",
+      "sources": [
+        {
+          "title": "Unseaworthy tanker found responsible for ferry sinking",
+          "publisher": "United Press International",
+          "url": "https://www.upi.com/Archives/1988/11/03/Unseaworthy-tanker-found-responsible-for-ferry-sinking/6510594536400/",
+          "accessed": "2027-01-02",
+          "quote": "An unseaworthy oil tanker that was 'a floating ... hazard to navigation' was responsible for the December sinking of the ferry Dona Paz with a loss of 1,600 lives, authorities ruled Thursday."
+        },
+        {
+          "title": "Caltex (Philippines), Inc. vs. Sulpicio Lines, Inc., G.R. No. 131166",
+          "publisher": "Supreme Court of the Philippines (via Lawphil)",
+          "url": "https://lawphil.net/judjuris/juri1999/sep1999/gr_131166_1999.html",
+          "accessed": "2027-01-02",
+          "quote": "the board of marine inquiry in BMI Case No. 659-87 after investigation found that the MT Vector, its registered operator Francisco Soriano, and its owner and actual operator Vector Shipping Corporation, were at fault and responsible for its collision with MV Doña Paz."
+        }
+      ],
+      "held_by": "Philippine Board of Marine Inquiry, as reported by UPI and recited by the Supreme Court"
+    },
+    {
+      "id": "dona-int-deadliest",
+      "kind": "interpretation",
+      "claim": "The catalogue description and the Wikipedia pointer call this the deadliest peacetime maritime disaster. Contemporary 1988 reports already called it the worst peacetime disaster of the century while using lower death counts.",
+      "value": "deadliest peacetime maritime disaster (catalogue description; Wikipedia pointer)",
+      "sources": [
+        {
+          "title": "MV Doña Paz wreck page",
+          "publisher": "Wreckship",
+          "url": "https://www.wreckship.me/wreck/dona-paz/",
+          "accessed": "2027-01-02",
+          "quote": "MV Doña Paz is a documented passenger/ferry shipwreck from 20 December 1987 located in Tablas Strait, Philippines at coordinates 12.2500°N, 121.7800°E (approx position accuracy) with 4,386 recorded casualties."
+        },
+        {
+          "title": "Doña Paz (pointer only)",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Do%C3%B1a_Paz",
+          "accessed": "2027-01-02",
+          "quote": "With an estimated death toll of 4,363 people and only 26 survivors, it remains the deadliest peacetime maritime disaster in history"
+        }
+      ],
+      "held_by": "Wreckship catalogue description; Wikipedia (pointer)"
+    }
+  ],
+  "related": [
+    {
+      "id": "dona-paz-rel-dona-paz-2",
+      "kind": "catalogue",
+      "slug": "dona-paz-2",
+      "name": "Dona Paz",
+      "claim": "Duplicate catalogue row for the same 1987 collision; deaths 4386.",
+      "value": "dona-paz-2",
+      "sources": [
+        {
+          "title": "Dona Paz duplicate wreck page",
+          "publisher": "Wreckship",
+          "url": "https://www.wreckship.me/wreck/dona-paz-2/",
+          "accessed": "2027-01-02",
+          "quote": "Dona Paz is a documented passenger/ferry shipwreck from 20 December 1987 located in Tablas Strait, near Marinduque at coordinates 12.5000°N, 122.0000°E (exact position accuracy) with 4,386 recorded casualties."
+        }
+      ]
+    },
+    {
+      "id": "dona-paz-rel-herald-of-free-enterprise",
+      "kind": "catalogue",
+      "slug": "herald-of-free-enterprise",
+      "name": "Herald of Free Enterprise",
+      "claim": "Another 1987 ferry disaster in the catalogue; not the same incident.",
+      "value": "herald-of-free-enterprise",
+      "sources": [
+        {
+          "title": "Herald of Free Enterprise wreck page",
+          "publisher": "Wreckship",
+          "url": "https://www.wreckship.me/wreck/herald-of-free-enterprise/",
+          "accessed": "2027-01-02",
+          "quote": "Herald of Free Enterprise is a documented passenger/ferry shipwreck from 6 March 1987 located in Off Zeebrugge, Belgium at coordinates 51.3500°N, 3.2000°E (exact position accuracy) with 193 recorded casualties."
+        }
+      ]
+    }
+  ],
+  "conflicts": [
+    "Deaths: catalogue 4386; BMI list 1,840 dead/missing (1,827 Paz + 13 Vector); UPI 1,600; LA Times at least 2,000 / well over 2,000; Supreme Court estimated 4,000 passengers aboard and footnote more than 4,000; Wikipedia pointer 4,363.",
+    "Survivors: BMI list 24 from Doña Paz and 2 from Vector, total 26; UPI 26; Supreme Court 24.",
+    "Date: catalogue and most sources 20 December 1987; one UPI 4 January 1988 item says the Dec. 21 collision.",
+    "BMI case number: PCG list BMI-653-87; Supreme Court text BMI Case No. 659-87.",
+    "Coordinates: canonical row 12.25, 121.78 approx; duplicate dona-paz-2 12.5, 122 exact.",
+    "Manifest: Supreme Court 1,493 passengers and 59 crew on the Coast Guard clearance vs later estimates of thousands unlisted."
+  ],
+  "unverified": [
+    "Builder, launch date, tonnage, and length were not verified from a fetched primary or encyclopedia page; Wikipedia is only a pointer.",
+    "The full BMI report PDF was not located; figures come from the PCG accident list hosted by GMA and from contemporary press.",
+    "MT Vector has no catalogue slug in the shard index.",
+    "Timezone of the 22:30 collision was not named on the fetched Supreme Court page.",
+    "Distance to shore beyond UPI's '100 miles south of Manila' was not independently surveyed here."
+  ],
+  "factCheck": {
+    "status": "pending"
+  },
+  "wikipedia_pointer": {
+    "url": "https://en.wikipedia.org/wiki/Do%C3%B1a_Paz",
+    "note": "Used only as a pointer for later estimated death tolls and vessel history. Vessel construction claims from Wikipedia were not copied as sourced facts."
+  }
+}

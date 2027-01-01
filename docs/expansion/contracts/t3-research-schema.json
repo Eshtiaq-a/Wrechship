@@ -1,0 +1,150 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://www.wreckship.me/docs/expansion/contracts/t3-research-schema.json",
+  "title": "T3 historian research file",
+  "description": "Historian output for one T3 story. Compatible with the T3 fact sheet contract { slug, catalogue, sourced[], events[], interpretation[], related[], factCheck:{status} }. The historian must not set factCheck.status to pass.",
+  "type": "object",
+  "required": [
+    "schema",
+    "slug",
+    "role",
+    "accessed",
+    "catalogue",
+    "catalogue_items",
+    "sourced",
+    "events",
+    "interpretation",
+    "related",
+    "conflicts",
+    "unverified",
+    "factCheck"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "schema": { "const": "t3-research-v1" },
+    "slug": {
+      "enum": ["titanic", "wilhelm-gustloff", "lusitania", "estonia", "dona-paz"]
+    },
+    "role": { "const": "historian" },
+    "accessed": { "const": "2027-01-02" },
+    "catalogue": {
+      "type": "object",
+      "required": [
+        "slug",
+        "shard_index",
+        "name",
+        "date",
+        "lat",
+        "lon",
+        "cls",
+        "deaths",
+        "sea",
+        "precision",
+        "desc",
+        "src",
+        "deaths_vs_sources"
+      ],
+      "properties": {
+        "slug": { "type": "string" },
+        "shard_index": {
+          "type": "object",
+          "required": ["chunk", "row"],
+          "properties": {
+            "chunk": { "type": "integer", "minimum": 0 },
+            "row": { "type": "integer", "minimum": 0 }
+          }
+        },
+        "name": { "type": "string" },
+        "date": { "type": "string" },
+        "lat": { "type": "number" },
+        "lon": { "type": "number" },
+        "cls": { "type": "string" },
+        "deaths": { "type": "integer" },
+        "sea": { "type": "string" },
+        "precision": { "type": "string" },
+        "desc": { "type": "string" },
+        "src": { "type": "array", "items": { "type": "string" } },
+        "deaths_vs_sources": { "type": "string" }
+      }
+    },
+    "catalogue_items": { "$ref": "#/$defs/itemList" },
+    "sourced": { "$ref": "#/$defs/itemList" },
+    "events": { "$ref": "#/$defs/itemList" },
+    "interpretation": { "$ref": "#/$defs/interpretationList" },
+    "related": { "$ref": "#/$defs/relatedList" },
+    "conflicts": { "type": "array", "items": { "type": "string" } },
+    "unverified": { "type": "array", "items": { "type": "string" } },
+    "factCheck": {
+      "type": "object",
+      "required": ["status"],
+      "properties": {
+        "status": { "enum": ["pending"] }
+      }
+    }
+  },
+  "$defs": {
+    "source": {
+      "type": "object",
+      "required": ["title", "publisher", "url", "accessed", "quote"],
+      "properties": {
+        "title": { "type": "string", "minLength": 1 },
+        "publisher": { "type": "string", "minLength": 1 },
+        "url": { "type": "string", "minLength": 8 },
+        "accessed": { "const": "2027-01-02" },
+        "quote": { "type": "string", "minLength": 8 }
+      }
+    },
+    "item": {
+      "type": "object",
+      "required": ["id", "kind", "claim", "value", "sources"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "kind": { "enum": ["catalogue", "sourced", "interpretation"] },
+        "claim": { "type": "string", "minLength": 1 },
+        "value": {},
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/source" }
+        }
+      }
+    },
+    "itemList": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/item" }
+    },
+    "interpretationList": {
+      "type": "array",
+      "items": {
+        "allOf": [
+          { "$ref": "#/$defs/item" },
+          {
+            "type": "object",
+            "required": ["held_by"],
+            "properties": {
+              "kind": { "const": "interpretation" },
+              "held_by": { "type": "string", "minLength": 1 }
+            }
+          }
+        ]
+      }
+    },
+    "relatedList": {
+      "type": "array",
+      "items": {
+        "allOf": [
+          { "$ref": "#/$defs/item" },
+          {
+            "type": "object",
+            "required": ["slug", "name"],
+            "properties": {
+              "kind": { "const": "catalogue" },
+              "slug": { "type": "string", "minLength": 1 },
+              "name": { "type": "string", "minLength": 1 }
+            }
+          }
+        ]
+      }
+    }
+  }
+}
