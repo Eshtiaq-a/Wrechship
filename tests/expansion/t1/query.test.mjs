@@ -12,6 +12,8 @@ import {
   discoverQuery,
   foldText,
   knownDeaths,
+  deathsKind,
+  deathsBounds,
   normalizeState,
   relevanceScore,
 } from "../../../assets/expansion/features/discover/query.js";
@@ -77,11 +79,17 @@ describe("knownDeaths honesty", () => {
     assert.equal(knownDeaths({ deaths: 0 }), 0);
     assert.equal(knownDeaths({ deaths: 1500 }), 1500);
     assert.equal(knownDeaths(null), null);
+    assert.equal(knownDeaths({ deaths: null, deathsText: "10-20" }), null);
+    assert.equal(deathsKind({ deaths: null, deathsText: "10-20" }), "range");
+    assert.deepEqual(deathsBounds({ deaths: null, deathsText: "10-20" }), {
+      min: 10,
+      max: 20,
+    });
   });
 
   it("never treats Unknown deaths as 0 in result rows", () => {
     const result = discoverQuery(FIXTURE, { sort: "deaths-desc", page: 1 });
-    const unknown = result.rows.filter((r) => r.deaths === null);
+    const unknown = result.rows.filter((r) => deathsKind(r) === "unknown");
     assert.ok(unknown.length > 0);
     for (const row of unknown) {
       assert.equal(row.deaths, null);
@@ -89,6 +97,9 @@ describe("knownDeaths honesty", () => {
     }
     const zero = FIXTURE.rows.find((r) => r.slug === "zero-loss-barge");
     assert.equal(zero.deaths, 0);
+    const range = result.rows.find((r) => r.slug === "enviro-range");
+    assert.equal(deathsKind(range), "range");
+    assert.equal(range.deaths, null);
   });
 });
 
@@ -106,13 +117,39 @@ describe("name search", () => {
     assert.equal(result.rows[0].slug, "dona-paz");
   });
 
-  it("matches substrings, including estonia inside Prestonian", () => {
+  it("does not match estonia inside Prestonian", () => {
     const result = discoverQuery(FIXTURE, { q: "estonia", sort: "name" });
-    assert.deepEqual(slugs(result).sort(), ["estonia", "prestonian"]);
+    assert.deepEqual(slugs(result), ["estonia"]);
+    assert.equal(
+      discoverQuery(FIXTURE, { q: "preston" }).rows[0].slug,
+      "prestonian",
+    );
   });
 
-  it("ranks exact name above substring", () => {
-    assert.ok(relevanceScore("estonia", "estonia") > relevanceScore("prestonian", "estonia"));
+  it("matches dona paz against Doña Paz", () => {
+    const single = discoverQuery(FIXTURE, { q: "dona" });
+    assert.equal(single.total, 1);
+    assert.equal(single.rows[0].slug, "dona-paz");
+    const multi = discoverQuery(FIXTURE, { q: "dona paz" });
+    assert.equal(multi.total, 1);
+    assert.equal(multi.rows[0].slug, "dona-paz");
+    const folded = discoverQuery(FIXTURE, { q: "Doña Paz" });
+    assert.equal(folded.rows[0].slug, "dona-paz");
+  });
+
+  it("requires every multi-word query token to prefix-match a name token", () => {
+    const both = discoverQuery(FIXTURE, { q: "pacific trader" });
+    assert.deepEqual(slugs(both).sort(), ["pacific-cargo-a", "pacific-cargo-b"]);
+    const missing = discoverQuery(FIXTURE, { q: "pacific titanic" });
+    assert.equal(missing.total, 0);
+    const prefix = discoverQuery(FIXTURE, { q: "pac tra" });
+    assert.equal(prefix.total, 2);
+  });
+
+  it("ranks exact name above name-prefix and token-prefix", () => {
+    assert.ok(relevanceScore("estonia", "estonia") > relevanceScore("estonia ferry", "estonia"));
+    assert.ok(relevanceScore("estonia ferry", "estonia") > relevanceScore("mv estonia", "estonia"));
+    assert.equal(relevanceScore("prestonian", "estonia"), 0);
     const result = discoverQuery(FIXTURE, { q: "estonia", sort: "relevance" });
     assert.equal(result.rows[0].slug, "estonia");
   });
@@ -159,15 +196,24 @@ describe("year and period filters", () => {
 describe("casualty filters", () => {
   it("deathsMin>=1 excludes Unknown and recorded zero", () => {
     const result = discoverQuery(FIXTURE, { deathsMin: 1, sort: "deaths-desc" });
-    assert.ok(result.rows.every((r) => r.deaths !== null && r.deaths >= 1));
+    assert.ok(
+      result.rows.every((r) => {
+        const bounds = deathsBounds(r);
+        return bounds !== null && bounds.min >= 1;
+      }),
+    );
     assert.equal(result.unknownDeaths, 0);
     assert.equal(
       result.rows.some((r) => r.slug === "zero-loss-barge"),
       false,
     );
     assert.equal(
-      result.rows.some((r) => r.deaths === null),
+      result.rows.some((r) => deathsKind(r) === "unknown"),
       false,
+    );
+    assert.equal(
+      result.rows.some((r) => r.slug === "enviro-range"),
+      true,
     );
   });
 
@@ -182,19 +228,48 @@ describe("casualty filters", () => {
   it("deaths=unknown returns only Unknown deaths", () => {
     const result = discoverQuery(FIXTURE, { deaths: "unknown", sort: "name" });
     assert.equal(result.unknownDeaths, result.total);
-    assert.ok(result.total >= 5);
-    assert.ok(result.rows.every((r) => r.deaths === null));
+    assert.ok(result.total >= 4);
+    assert.ok(result.rows.every((r) => deathsKind(r) === "unknown"));
     assert.equal(
       result.rows.some((r) => r.slug === "zero-loss-barge"),
       false,
     );
+    assert.equal(
+      result.rows.some((r) => r.slug === "enviro-range"),
+      false,
+    );
   });
 
-  it("does not treat range text as a known integer", () => {
-    const row = FIXTURE.rows.find((r) => r.slug === "enviro-range-as-unknown");
-    assert.equal(row.deaths, null);
-    const result = discoverQuery(FIXTURE, { q: "Spill Carrier", deathsMin: 1 });
-    assert.equal(result.total, 0);
+  it("deaths=range selects recorded ranges, which are known", () => {
+    const result = discoverQuery(FIXTURE, { deaths: "range", sort: "name" });
+    assert.equal(result.total, 2);
+    assert.equal(result.unknownDeaths, 0);
+    assert.deepEqual(slugs(result), ["enviro-range", "wide-range-carrier"]);
+    assert.ok(result.rows.every((r) => deathsKind(r) === "range"));
+  });
+
+  it("range matches deathsMin/deathsMax only when wholly within bounds", () => {
+    const wholly = discoverQuery(FIXTURE, {
+      deaths: "range",
+      deathsMin: 10,
+      deathsMax: 20,
+    });
+    assert.deepEqual(slugs(wholly), ["enviro-range"]);
+    const overlapOnly = discoverQuery(FIXTURE, { deathsMin: 15, deathsMax: 15 });
+    assert.equal(
+      overlapOnly.rows.some((r) => r.slug === "enviro-range"),
+      false,
+    );
+    const partial = discoverQuery(FIXTURE, { deathsMin: 10, deathsMax: 20 });
+    assert.equal(
+      partial.rows.some((r) => r.slug === "wide-range-carrier"),
+      false,
+    );
+    const wide = discoverQuery(FIXTURE, { deathsMin: 5, deathsMax: 50 });
+    assert.equal(
+      wide.rows.some((r) => r.slug === "wide-range-carrier"),
+      true,
+    );
   });
 });
 
@@ -232,19 +307,23 @@ describe("sea region ocean and combined filters", () => {
 describe("sorting", () => {
   it("sorts deaths desc with Unknown always last, never as 0", () => {
     const result = discoverQuery(FIXTURE, { sort: "deaths-desc", page: 1 });
-    const deaths = result.rows.map((r) => r.deaths);
-    const firstUnknown = deaths.findIndex((d) => d === null);
+    const kinds = result.rows.map((r) => deathsKind(r));
+    const firstUnknown = kinds.findIndex((k) => k === "unknown");
     if (firstUnknown !== -1) {
-      assert.ok(deaths.slice(firstUnknown).every((d) => d === null));
-      assert.ok(deaths.slice(0, firstUnknown).every((d) => d !== null));
+      assert.ok(kinds.slice(firstUnknown).every((k) => k === "unknown"));
+      assert.ok(kinds.slice(0, firstUnknown).every((k) => k !== "unknown"));
     }
-    const known = deaths.filter((d) => d !== null);
-    for (let i = 1; i < known.length; i++) {
-      assert.ok(known[i - 1] >= known[i]);
+    const knownHi = result.rows
+      .filter((r) => deathsKind(r) !== "unknown")
+      .map((r) => deathsBounds(r).max);
+    for (let i = 1; i < knownHi.length; i++) {
+      assert.ok(knownHi[i - 1] >= knownHi[i]);
     }
     const zeroAt = result.rows.findIndex((r) => r.deaths === 0);
-    const unkAt = result.rows.findIndex((r) => r.deaths === null);
+    const unkAt = result.rows.findIndex((r) => deathsKind(r) === "unknown");
+    const rangeAt = result.rows.findIndex((r) => r.slug === "enviro-range");
     if (zeroAt !== -1 && unkAt !== -1) assert.ok(zeroAt < unkAt);
+    if (rangeAt !== -1 && unkAt !== -1) assert.ok(rangeAt < unkAt);
   });
 
   it("sorts year asc and desc with Unknown year last", () => {
@@ -329,8 +408,10 @@ describe("facets", () => {
     const result = discoverQuery(FIXTURE, {});
     assert.equal(result.unknownYear, 2);
     assert.equal(result.facets.year.unknown, 2);
-    assert.ok(result.facets.deaths.unknown >= 5);
+    assert.equal(result.facets.deaths.unknown, 4);
+    assert.equal(result.unknownDeaths, 4);
     assert.equal(result.facets.deaths.recordedZero, 1);
+    assert.equal(result.facets.deaths.recordedRange, 2);
     assert.equal(
       result.facets.deaths.known + result.facets.deaths.unknown,
       FIXTURE.rows.length,
@@ -384,7 +465,12 @@ describe("performance", () => {
       samples.push(performance.now() - t0);
       assert.ok(result.total >= 0);
       assert.ok(result.rows.length <= PAGE_SIZE);
-      assert.ok(result.rows.every((r) => r.deaths !== null && r.deaths >= 1));
+      assert.ok(
+        result.rows.every((r) => {
+          const bounds = deathsBounds(r);
+          return bounds !== null && bounds.min >= 1;
+        }),
+      );
     }
     samples.sort((a, b) => a - b);
     const median = samples[Math.floor(samples.length / 2)];

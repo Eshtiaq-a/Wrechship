@@ -1,6 +1,6 @@
 {
-  "n": 16,
-  "note": "Synthetic T1 fixture. Not a catalogue census. Unknown deaths stay null; recorded 0 stays 0.",
+  "n": 17,
+  "note": "Synthetic T1 fixture. Not a catalogue census. Unknown deaths stay null; recorded 0 stays 0; ranges live in deathsText and are known.",
   "rows": [
     {
       "slug": "titanic",
@@ -227,7 +227,7 @@
       "oceanId": null
     },
     {
-      "slug": "enviro-range-as-unknown",
+      "slug": "enviro-range",
       "name": "Spill Carrier",
       "year": 1989,
       "date": "1989",
@@ -237,6 +237,22 @@
       "deaths": null,
       "deathsText": "10-20",
       "seaId": "gulf-of-alaska",
+      "precision": "approx",
+      "periodId": "1946-1999",
+      "regionId": "north-pacific",
+      "oceanId": "pacific"
+    },
+    {
+      "slug": "wide-range-carrier",
+      "name": "Wide Range Carrier",
+      "year": 1978,
+      "date": "1978",
+      "lat": 36.0,
+      "lon": -122.0,
+      "cls": "cargo",
+      "deaths": null,
+      "deathsText": "5-50",
+      "seaId": "pacific-ocean",
       "precision": "approx",
       "periodId": "1946-1999",
       "regionId": "north-pacific",

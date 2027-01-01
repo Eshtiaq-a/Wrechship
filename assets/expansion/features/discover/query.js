@@ -2,10 +2,11 @@
  * T1 Discovery Explorer query engine.
  *
  * Pure functions only: no DOM, no `location.search`, no catalogue mutation.
- * Shared helpers (`knownDeaths`, `applyFilters`) are loaded from the documented
- * `assets/expansion/` paths when those modules exist. Until shared-JS lands,
- * this file uses the published OWNERSHIP contract locally:
- *   `deaths: null` = Unknown, `deaths: 0` = recorded zero.
+ * Shared helpers (`knownDeaths`, `deathsKind`, `deathsBounds`, `applyFilters`)
+ * live on `assets/expansion/` after shared-JS merges. Until then this file
+ * follows the same casualty contract locally:
+ *   integer `deaths` including `0` = known; parseable `deathsText` range =
+ *   known range; otherwise Unknown. Unknown is never treated as 0.
  *
  * @module assets/expansion/features/discover/query
  */
@@ -98,8 +99,12 @@ const PREP_CACHE = new WeakMap();
  * @typedef {{
  *   rows: IndexRow[],
  *   foldName: string[],
+ *   nameTokens: string[][],
  *   year: (number | null)[],
  *   deaths: (number | null)[],
+ *   deathsKind: string[],
+ *   deathsLo: (number | null)[],
+ *   deathsHi: (number | null)[],
  *   cls: string[],
  *   period: string[],
  *   sea: string[],
@@ -110,7 +115,9 @@ const PREP_CACHE = new WeakMap();
  */
 
 /**
- * Published `knownDeaths` contract: Unknown stays `null`; recorded `0` stays `0`.
+ * Published `knownDeaths` contract: integer casualties including recorded `0`.
+ * Unknown and ranges return `null`. Ranges are known; use `deathsKind` /
+ * `deathsBounds` for those.
  *
  * @param {IndexRow | null | undefined} row
  * @returns {number | null}
@@ -121,6 +128,51 @@ export function knownDeaths(row) {
   if (d === null || d === undefined) return null;
   if (typeof d === "number" && Number.isFinite(d)) return d;
   return null;
+}
+
+/**
+ * Parse a catalogue deathsText range such as `4800-7000` or `10-20`.
+ *
+ * @param {unknown} text
+ * @returns {{ min: number, max: number } | null}
+ */
+export function parseDeathsRange(text) {
+  if (text == null) return null;
+  const raw = String(text).trim();
+  if (!raw) return null;
+  const match = raw.match(
+    /^(\d{1,7}(?:,\d{3})*)\s*[-\u2013\u2014]\s*(\d{1,7}(?:,\d{3})*)$/,
+  );
+  if (!match) return null;
+  const min = Number(match[1].replace(/,/g, ""));
+  const max = Number(match[2].replace(/,/g, ""));
+  if (!Number.isInteger(min) || !Number.isInteger(max)) return null;
+  return { min: Math.min(min, max), max: Math.max(min, max) };
+}
+
+/**
+ * @param {IndexRow | null | undefined} row
+ * @returns {"unknown" | "zero" | "integer" | "range"}
+ */
+export function deathsKind(row) {
+  if (row == null || typeof row !== "object") return "unknown";
+  const known = knownDeaths(row);
+  if (known !== null) return known === 0 ? "zero" : "integer";
+  if (parseDeathsRange(row.deathsText)) return "range";
+  return "unknown";
+}
+
+/**
+ * Inclusive casualty bounds for integers and ranges. Unknown → null.
+ *
+ * @param {IndexRow | null | undefined} row
+ * @returns {{ min: number, max: number } | null}
+ */
+export function deathsBounds(row) {
+  const known = knownDeaths(row);
+  if (known !== null) return { min: known, max: known };
+  if (row == null || typeof row !== "object") return null;
+  return parseDeathsRange(row.deathsText);
 }
 
 /**
@@ -135,6 +187,41 @@ export function foldText(value) {
     .replace(/\p{M}/gu, "")
     .toLowerCase()
     .trim();
+}
+
+/**
+ * Split a folded name or query on non-alphanumerics.
+ *
+ * @param {unknown} value
+ * @returns {string[]}
+ */
+export function nameTokens(value) {
+  const folded = foldText(value);
+  if (!folded) return [];
+  return folded.split(/[^a-z0-9]+/).filter(Boolean);
+}
+
+/**
+ * Every query token must prefix-match some name token.
+ *
+ * @param {string[]} tokens
+ * @param {string[]} queryTokens
+ * @returns {boolean}
+ */
+export function tokensPrefixMatch(tokens, queryTokens) {
+  if (!queryTokens.length) return true;
+  for (let q = 0; q < queryTokens.length; q++) {
+    const needle = queryTokens[q];
+    let hit = false;
+    for (let t = 0; t < tokens.length; t++) {
+      if (tokens[t].startsWith(needle)) {
+        hit = true;
+        break;
+      }
+    }
+    if (!hit) return false;
+  }
+  return true;
 }
 
 /**
@@ -178,6 +265,22 @@ function isUnknownToken(value) {
 }
 
 /**
+ * @param {unknown} value
+ * @returns {string[]}
+ */
+function deathsTokensOf(value) {
+  if (Array.isArray(value)) {
+    return value.map((item) => foldText(item)).filter(Boolean);
+  }
+  const t = toToken(value);
+  if (t === null) return [];
+  return t
+    .split(",")
+    .map((item) => foldText(item))
+    .filter(Boolean);
+}
+
+/**
  * Decode-ready state: callers pass already-parsed URL state.
  *
  * @param {DiscoverState | null | undefined} raw
@@ -198,7 +301,9 @@ export function normalizeState(raw) {
     yearTo = swap;
   }
 
-  const deathsUnknown = isUnknownToken(state.deaths);
+  const deathsTokens = deathsTokensOf(state.deaths);
+  const deathsUnknown = deathsTokens.includes(UNKNOWN);
+  const deathsRange = deathsTokens.includes("range");
   let deathsMin = deathsUnknown ? null : toFiniteNumber(state.deathsMin);
   let deathsMax = deathsUnknown ? null : toFiniteNumber(state.deathsMax);
   if (deathsMin !== null) deathsMin = Math.trunc(deathsMin);
@@ -225,6 +330,7 @@ export function normalizeState(raw) {
   return {
     q,
     qFold: q ? foldText(q) : "",
+    qTokens: q ? nameTokens(q) : [],
     yearUnknown,
     yearExact: yearExact === null ? null : Math.trunc(yearExact),
     yearFrom,
@@ -232,6 +338,7 @@ export function normalizeState(raw) {
     period: periodUnknown ? UNKNOWN : toToken(state.period),
     cls: toToken(state.cls),
     deathsUnknown,
+    deathsRange,
     deathsMin,
     deathsMax,
     sea: seaUnknown ? UNKNOWN : toToken(state.sea),
@@ -295,8 +402,12 @@ function prepareIndex(index) {
   const prep = {
     rows,
     foldName: new Array(n),
+    nameTokens: new Array(n),
     year: new Array(n),
     deaths: new Array(n),
+    deathsKind: new Array(n),
+    deathsLo: new Array(n),
+    deathsHi: new Array(n),
     cls: new Array(n),
     period: new Array(n),
     sea: new Array(n),
@@ -307,11 +418,16 @@ function prepareIndex(index) {
   for (let i = 0; i < n; i++) {
     const row = rows[i] || {};
     prep.foldName[i] = foldText(row.name);
+    prep.nameTokens[i] = nameTokens(row.name);
     prep.year[i] =
       row.year === null || row.year === undefined || !Number.isFinite(row.year)
         ? null
         : row.year;
     prep.deaths[i] = knownDeaths(row);
+    prep.deathsKind[i] = deathsKind(row);
+    const bounds = deathsBounds(row);
+    prep.deathsLo[i] = bounds ? bounds.min : null;
+    prep.deathsHi[i] = bounds ? bounds.max : null;
     prep.cls[i] = bucketId(row.cls);
     prep.period[i] = rowPeriod(row);
     prep.sea[i] = bucketId(row.seaId);
@@ -331,8 +447,8 @@ function prepareIndex(index) {
  * @returns {boolean}
  */
 function rowMatches(prep, i, st, skip) {
-  if (skip !== "q" && st.qFold) {
-    if (!prep.foldName[i].includes(st.qFold)) return false;
+  if (skip !== "q" && st.qTokens.length) {
+    if (!tokensPrefixMatch(prep.nameTokens[i], st.qTokens)) return false;
   }
 
   if (skip !== "year") {
@@ -357,13 +473,20 @@ function rowMatches(prep, i, st, skip) {
   }
 
   if (skip !== "deaths") {
-    const deaths = prep.deaths[i];
-    if (st.deathsUnknown) {
-      if (deaths !== null) return false;
-    } else if (st.deathsMin !== null || st.deathsMax !== null) {
-      if (deaths === null) return false;
-      if (st.deathsMin !== null && deaths < st.deathsMin) return false;
-      if (st.deathsMax !== null && deaths > st.deathsMax) return false;
+    const kind = prep.deathsKind[i];
+    if (st.deathsUnknown && st.deathsRange) {
+      if (kind !== "unknown" && kind !== "range") return false;
+    } else if (st.deathsUnknown) {
+      if (kind !== "unknown") return false;
+    } else if (st.deathsRange) {
+      if (kind !== "range") return false;
+    }
+    if (!st.deathsUnknown && (st.deathsMin !== null || st.deathsMax !== null)) {
+      const lo = prep.deathsLo[i];
+      const hi = prep.deathsHi[i];
+      if (lo === null || hi === null) return false;
+      if (st.deathsMin !== null && lo < st.deathsMin) return false;
+      if (st.deathsMax !== null && hi > st.deathsMax) return false;
     }
   }
 
@@ -395,22 +518,22 @@ function collectMatches(prep, st, skip) {
 }
 
 /**
- * Relevance: exact name, prefix, word prefix, then substring.
+ * Relevance: exact name > name starts with query > any token starts with query.
  *
  * @param {string} foldName
  * @param {string} qFold
+ * @param {string[]} [tokens]
+ * @param {string[]} [queryTokens]
  * @returns {number}
  */
-export function relevanceScore(foldName, qFold) {
+export function relevanceScore(foldName, qFold, tokens, queryTokens) {
   if (!qFold) return 0;
+  const nameToks = tokens || nameTokens(foldName);
+  const qToks = queryTokens || nameTokens(qFold);
+  if (!tokensPrefixMatch(nameToks, qToks)) return 0;
   if (foldName === qFold) return 400;
   if (foldName.startsWith(qFold)) return 300;
-  const words = foldName.split(/[^a-z0-9]+/);
-  for (let i = 0; i < words.length; i++) {
-    if (words[i].startsWith(qFold)) return 200;
-  }
-  if (foldName.includes(qFold)) return 100;
-  return 0;
+  return 200;
 }
 
 /**
@@ -429,8 +552,18 @@ function sortIds(prep, ids, st) {
     let cmp = 0;
     if (sort === "relevance") {
       cmp =
-        relevanceScore(prep.foldName[ib], st.qFold) -
-        relevanceScore(prep.foldName[ia], st.qFold);
+        relevanceScore(
+          prep.foldName[ib],
+          st.qFold,
+          prep.nameTokens[ib],
+          st.qTokens,
+        ) -
+        relevanceScore(
+          prep.foldName[ia],
+          st.qFold,
+          prep.nameTokens[ia],
+          st.qTokens,
+        );
       if (cmp === 0) cmp = prep.foldName[ia].localeCompare(prep.foldName[ib]);
     } else if (sort === "name") {
       cmp = prep.foldName[ia].localeCompare(prep.foldName[ib]);
@@ -446,12 +579,14 @@ function sortIds(prep, ids, st) {
         cmp = sort === "year-asc" ? ya - yb : yb - ya;
       }
     } else if (sort === "deaths-desc") {
-      const da = prep.deaths[ia];
-      const db = prep.deaths[ib];
-      const aUnk = da === null;
-      const bUnk = db === null;
+      const aUnk = prep.deathsKind[ia] === "unknown";
+      const bUnk = prep.deathsKind[ib] === "unknown";
       if (aUnk !== bUnk) return aUnk ? 1 : -1;
-      if (!aUnk && !bUnk) cmp = db - da;
+      if (!aUnk && !bUnk) {
+        const da = prep.deathsHi[ia] ?? -1;
+        const db = prep.deathsHi[ib] ?? -1;
+        cmp = db - da;
+      }
     }
     if (cmp !== 0) return cmp;
     const slugCmp = prep.slug[ia].localeCompare(prep.slug[ib]);
@@ -515,6 +650,7 @@ function buildFacets(prep, st) {
   let deathsUnknown = 0;
   let deathsKnown = 0;
   let deathsZero = 0;
+  let deathsRangeCount = 0;
 
   const n = prep.rows.length;
   for (let i = 0; i < n; i++) {
@@ -533,11 +669,12 @@ function buildFacets(prep, st) {
       }
     }
     if (rowMatches(prep, i, st, "deaths")) {
-      const d = prep.deaths[i];
-      if (d === null) deathsUnknown += 1;
+      const kind = prep.deathsKind[i];
+      if (kind === "unknown") deathsUnknown += 1;
       else {
         deathsKnown += 1;
-        if (d === 0) deathsZero += 1;
+        if (kind === "zero") deathsZero += 1;
+        if (kind === "range") deathsRangeCount += 1;
       }
     }
   }
@@ -568,10 +705,12 @@ function buildFacets(prep, st) {
       known: deathsKnown,
       unknown: deathsUnknown,
       recordedZero: deathsZero,
+      recordedRange: deathsRangeCount,
       values: [
         { id: "known", count: deathsKnown },
         { id: UNKNOWN, count: deathsUnknown },
         { id: "recorded-zero", count: deathsZero },
+        { id: "range", count: deathsRangeCount },
       ],
     },
     cause: { available: false, reason: UNSUPPORTED_REASON.cause },
@@ -612,7 +751,7 @@ export function discoverQuery(index, state) {
   for (let k = 0; k < matched.length; k++) {
     const i = matched[k];
     if (prep.year[i] === null) unknownYear += 1;
-    if (prep.deaths[i] === null) unknownDeaths += 1;
+    if (prep.deathsKind[i] === "unknown") unknownDeaths += 1;
   }
 
   const sorted = sortIds(prep, matched, st);
