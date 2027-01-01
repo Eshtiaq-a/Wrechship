@@ -1,0 +1,549 @@
+#!/usr/bin/env python3
+"""Build the expansion catalogue index and meta tables.
+
+Reads data/incidents.js (via scripts/incidents_io.mjs) and shard slugs from
+dist/data/shards/index.json. Writes dist/data/expansion/index.json and meta.json.
+
+Unknown stays unknown. Recorded deaths of 0 stay 0. periodId, regionId, and
+oceanId are derived; they are null when the source fields do not decide them.
+No Natural Earth polygons are used.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import re
+import subprocess
+import sys
+import unicodedata
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+CATALOGUE = ROOT / "data" / "incidents.js"
+IO_JS = ROOT / "scripts" / "incidents_io.mjs"
+SHARDS_INDEX = ROOT / "dist" / "data" / "shards" / "index.json"
+DEFAULT_OUT = ROOT / "dist" / "data" / "expansion"
+
+GENERATOR_VERSION = "expansion-index-1"
+INDEX_FORMAT = "columns-v1"
+DICT_FIELDS = ("cls", "precision", "seaId", "periodId", "regionId", "oceanId")
+
+ROW_FIELDS = (
+    "slug",
+    "name",
+    "year",
+    "date",
+    "lat",
+    "lon",
+    "cls",
+    "deaths",
+    "deathsText",
+    "seaId",
+    "precision",
+    "periodId",
+    "regionId",
+    "oceanId",
+)
+
+# DATA-AUDIT known-year periods. Year 2149 is parseable and sits outside this table.
+PERIODS = (
+    ("pre-1800", "Before 1800", None, 1799),
+    ("1800-1869", "1800–1869", 1800, 1869),
+    ("1870-1913", "1870–1913", 1870, 1913),
+    ("1914-1918", "1914–1918", 1914, 1918),
+    ("1919-1938", "1919–1938", 1919, 1938),
+    ("1939-1945", "1939–1945", 1939, 1945),
+    ("1946-1999", "1946–1999", 1946, 1999),
+    ("2000-2026", "2000–2026", 2000, 2026),
+)
+
+# Coarse derived boxes. First match wins. Open-ocean points stay null.
+REGIONS = (
+    ("arctic", "Arctic (derived)", lambda lat, lon: lat >= 66.5),
+    ("antarctic", "Antarctic (derived)", lambda lat, lon: lat <= -60.0),
+    (
+        "europe",
+        "Europe (derived)",
+        lambda lat, lon: -25.0 <= lon <= 45.0 and 34.0 <= lat < 66.5,
+    ),
+    (
+        "africa",
+        "Africa (derived)",
+        lambda lat, lon: -20.0 <= lon <= 52.0 and -36.0 <= lat < 34.0,
+    ),
+    (
+        "north-america",
+        "North America (derived)",
+        lambda lat, lon: -170.0 <= lon <= -50.0 and 13.0 <= lat < 66.5,
+    ),
+    (
+        "south-america",
+        "South America (derived)",
+        lambda lat, lon: -82.0 <= lon <= -34.0 and -56.0 <= lat < 13.0,
+    ),
+    (
+        "asia",
+        "Asia (derived)",
+        lambda lat, lon: 45.0 < lon <= 150.0 and -11.0 <= lat < 66.5,
+    ),
+    (
+        "oceania",
+        "Oceania (derived)",
+        lambda lat, lon: (
+            (110.0 <= lon <= 180.0 or -180.0 <= lon <= -140.0) and -50.0 <= lat < 13.0
+        ),
+    ),
+)
+
+OCEANS = (
+    ("atlantic", "Atlantic Ocean"),
+    ("pacific", "Pacific Ocean"),
+    ("indian", "Indian Ocean"),
+    ("arctic", "Arctic Ocean"),
+    ("southern", "Southern Ocean"),
+)
+
+YEAR_TOKEN = re.compile(r"(1[0-9]{3}|20[0-9]{2}|21[0-9]{2})")
+UNKNOWN_DATES = {"", "unknown", "-", "n/a"}
+UNKNOWN_DEATHS = {"", "unknown", "n/a"}
+WEAK_SEAS = {
+    "international waters",
+    "in international waters",
+    "unknown",
+    "of europe",
+    "of asia",
+    "of oceania",
+    "of south america",
+    "of north america",
+    "africa",
+}
+WATER_BODY = re.compile(
+    r"\b("
+    r"sea|ocean|gulf|strait|straits|bay|lake|river|channel|harbour|harbor|"
+    r"sound|firth|bight|shoal|canal|banks?|waters|estuary|fjord|lagoon|"
+    r"narrows|roads|roadstead|flow|minch|belt|bight"
+    r")\b",
+    re.I,
+)
+
+
+def sha256_file(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for chunk in iter(lambda: handle.read(1 << 16), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def load_catalogue() -> list[dict]:
+    result = subprocess.run(
+        ["node", str(IO_JS), "load"],
+        cwd=str(ROOT),
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if result.returncode != 0:
+        raise RuntimeError(result.stderr or "failed to load incidents")
+    rows = json.loads(result.stdout)
+    if not isinstance(rows, list):
+        raise RuntimeError("catalogue loader did not return a list")
+    return rows
+
+
+def load_shard_slugs(path: Path, expected_n: int) -> list[str]:
+    if not path.is_file():
+        raise FileNotFoundError(
+            f"shard index missing: {path}. Run python3 scripts/generate_shards.py first."
+        )
+    index = json.loads(path.read_text(encoding="utf-8"))
+    total = int(index["total"])
+    chunk_size = int(index["chunkSize"])
+    if total != expected_n:
+        raise RuntimeError(f"shard total {total} != catalogue {expected_n}")
+    slugs: list[str | None] = [None] * total
+    seen: set[str] = set()
+    for slug, pair in index["slugs"].items():
+        chunk, offset = int(pair[0]), int(pair[1])
+        pos = chunk * chunk_size + offset
+        if pos < 0 or pos >= total:
+            raise RuntimeError(f"shard slug {slug} maps outside catalogue")
+        if slugs[pos] is not None:
+            raise RuntimeError(f"duplicate shard position {pos}")
+        if slug in seen:
+            raise RuntimeError(f"duplicate shard slug {slug}")
+        slugs[pos] = slug
+        seen.add(slug)
+    missing = [i for i, slug in enumerate(slugs) if not slug]
+    if missing:
+        raise RuntimeError(f"shard index missing {len(missing)} catalogue positions")
+    return [str(slug) for slug in slugs]
+
+
+def parse_year(date_value) -> int | None:
+    """Return a 4-digit year in 1200–2149, or None.
+
+    Matches DATA-AUDIT: ISO dates, year-only, year-month, partial -00 dates,
+    text dates, decade strings such as 1940s, and 1200 BCE (stored as 1200).
+    Century-only strings without a 4-digit year stay unknown.
+    """
+    raw = str(date_value or "").strip()
+    if raw.lower() in UNKNOWN_DATES:
+        return None
+    match = YEAR_TOKEN.search(raw)
+    if not match:
+        return None
+    year = int(match.group(1))
+    if 1200 <= year <= 2149:
+        return year
+    return None
+
+
+def catalogue_date(date_value) -> str | None:
+    raw = str(date_value or "").strip()
+    if raw.lower() in UNKNOWN_DATES:
+        return None
+    return raw
+
+
+def parse_deaths(value) -> tuple[int | None, str | None]:
+    """Integer deaths stay integers, including recorded 0.
+
+    Ranges and other non-integer casualty strings go to deathsText.
+    Unknown stays (None, None). Missing is not treated as zero.
+    """
+    if isinstance(value, bool):
+        return None, str(value)
+    if isinstance(value, int):
+        return value, None
+    if isinstance(value, float) and value.is_integer():
+        return int(value), None
+    raw = str(value if value is not None else "").strip()
+    if raw.lower() in UNKNOWN_DEATHS:
+        return None, None
+    if re.fullmatch(r"-?\d+", raw):
+        return int(raw), None
+    return None, raw
+
+
+def slugify(text: str) -> str:
+    folded = "".join(
+        ch
+        for ch in unicodedata.normalize("NFKD", text or "")
+        if not unicodedata.combining(ch)
+    )
+    slug = re.sub(r"[^a-z0-9]+", "-", folded.lower()).strip("-")
+    return slug or "unknown"
+
+
+def period_id(year: int | None) -> str | None:
+    if year is None:
+        return None
+    for pid, _label, start, end in PERIODS:
+        if start is None:
+            if year <= end:
+                return pid
+        elif start <= year <= end:
+            return pid
+    return None
+
+
+def region_id(lat, lon) -> str | None:
+    try:
+        lat_f = float(lat)
+        lon_f = float(lon)
+    except (TypeError, ValueError):
+        return None
+    if not (-90.0 <= lat_f <= 90.0 and -180.0 <= lon_f <= 180.0):
+        return None
+    for rid, _label, pred in REGIONS:
+        if pred(lat_f, lon_f):
+            return rid
+    return None
+
+
+def ocean_id(sea_value) -> str | None:
+    """Named ocean if the sea string says so; else named-sea slug; else None.
+
+    international waters, continent-list labels, and place names without a
+    water-body token stay null. No polygon lookup.
+    """
+    raw = str(sea_value or "").strip()
+    key = raw.lower()
+    if key in WEAK_SEAS or not raw:
+        return None
+    if re.search(r"\batlantic\b", key):
+        return "atlantic"
+    if re.search(r"\bpacific\b", key):
+        return "pacific"
+    if re.search(r"\bindian ocean\b", key):
+        return "indian"
+    if re.search(r"\barctic ocean\b", key):
+        return "arctic"
+    if re.search(r"\bsouthern ocean\b", key):
+        return "southern"
+    if WATER_BODY.search(raw):
+        return slugify(raw)
+    return None
+
+
+def sea_id(sea_value) -> str:
+    raw = str(sea_value or "").strip() or "international waters"
+    return slugify(raw)
+
+
+def build_rows(records: list[dict], slugs: list[str]) -> list[dict]:
+    if len(records) != len(slugs):
+        raise RuntimeError("catalogue and shard slug counts differ")
+    rows = []
+    for rec, slug in zip(records, slugs):
+        year = parse_year(rec.get("date"))
+        deaths, deaths_text = parse_deaths(rec.get("deaths"))
+        sea = rec.get("sea")
+        rows.append(
+            {
+                "slug": slug,
+                "name": str(rec.get("name") or ""),
+                "year": year,
+                "date": catalogue_date(rec.get("date")),
+                "lat": rec.get("lat"),
+                "lon": rec.get("lon"),
+                "cls": str(rec.get("cls") or ""),
+                "deaths": deaths,
+                "deathsText": deaths_text,
+                "seaId": sea_id(sea),
+                "precision": str(rec.get("precision") or ""),
+                "periodId": period_id(year),
+                "regionId": region_id(rec.get("lat"), rec.get("lon")),
+                "oceanId": ocean_id(sea),
+            }
+        )
+    return rows
+
+
+def id_table(pairs: list[tuple[str, str]], notes: str) -> dict:
+    return {
+        "derived": True,
+        "notes": notes,
+        "labels": {pid: label for pid, label in pairs},
+    }
+
+
+def build_meta(records: list[dict], rows: list[dict], catalogue_sha: str) -> dict:
+    sea_labels: dict[str, str] = {}
+    ocean_labels = {oid: label for oid, label in OCEANS}
+    for rec, row in zip(records, rows):
+        sea_labels[row["seaId"]] = str(rec.get("sea") or "international waters")
+        oid = row["oceanId"]
+        if oid and oid not in ocean_labels:
+            ocean_labels[oid] = str(rec.get("sea") or oid)
+
+    def coverage(field: str) -> dict:
+        known = sum(1 for row in rows if row[field] is not None)
+        return {"known": known, "unknown": len(rows) - known}
+
+    return {
+        "n": len(rows),
+        "generated": f"{GENERATOR_VERSION}:{catalogue_sha}",
+        "catalogueSha256": catalogue_sha,
+        "generator": GENERATOR_VERSION,
+        "fields": {
+            "slug": "Shard-index slug for this catalogue row.",
+            "name": "Catalogue name.",
+            "year": "Four-digit year parsed from date, or null if unknown.",
+            "date": "Catalogue date string, or null if unknown.",
+            "lat": "Catalogue latitude.",
+            "lon": "Catalogue longitude.",
+            "cls": "Catalogue class label.",
+            "deaths": "Integer deaths, including recorded 0. null if unknown or non-integer.",
+            "deathsText": "Original non-integer casualty string (ranges, estimates), else null.",
+            "seaId": "Slug of the catalogue sea string.",
+            "precision": "Catalogue coordinate precision.",
+            "periodId": "Derived from year using DATA-AUDIT period buckets. null if year unknown or outside the table.",
+            "regionId": "Derived from lat/lon boxes. null when the point falls outside the boxes.",
+            "oceanId": "Derived: named ocean in the sea string, else named-sea slug, else null. No polygons.",
+        },
+        "derivation": {
+            "year": (
+                "First 4-digit token in 1200–2149. Decade strings such as 1940s "
+                "yield 1940, matching the audit parseable-year count. 1200 BCE "
+                "yields 1200. Century-only dates stay unknown."
+            ),
+            "periodId": (
+                "DATA-AUDIT buckets: pre-1800, 1800–1869, 1870–1913, 1914–1918, "
+                "1919–1938, 1939–1945, 1946–1999, 2000–2026. Period is not conflict. "
+                "Year 2149 is outside the table, so periodId is null."
+            ),
+            "regionId": (
+                "Coarse lat/lon boxes, first match: arctic, antarctic, europe, "
+                "africa, north-america, south-america, asia, oceania. Derived, "
+                "not a catalogue country. Open-ocean points outside the boxes are null."
+            ),
+            "oceanId": (
+                "No Natural Earth data. If sea names Atlantic/Pacific/Indian Ocean/"
+                "Arctic Ocean/Southern Ocean, that ocean id is used. Else a named "
+                "water body keeps a sea slug. international waters, continent-list "
+                "labels, and place names without a water-body token are null."
+            ),
+            "deaths": (
+                "Catalogue integers, including 0, stay integers. Ranges and other "
+                "non-integer strings set deaths to null and deathsText to the original. "
+                "Unknown stays null."
+            ),
+        },
+        "coverage": {
+            "year": coverage("year"),
+            "deaths": {
+                "integer": sum(1 for row in rows if isinstance(row["deaths"], int)),
+                "recordedZero": sum(1 for row in rows if row["deaths"] == 0),
+                "rangeOrText": sum(1 for row in rows if row["deathsText"] is not None),
+                "unknown": sum(
+                    1
+                    for row in rows
+                    if row["deaths"] is None and row["deathsText"] is None
+                ),
+            },
+            "periodId": coverage("periodId"),
+            "regionId": coverage("regionId"),
+            "oceanId": coverage("oceanId"),
+        },
+        "periods": id_table(
+            [(pid, label) for pid, label, _s, _e in PERIODS],
+            "Derived from parsed year. Unknown year → unknown bucket, not a period id.",
+        ),
+        "regions": id_table(
+            [(rid, label) for rid, label, _pred in REGIONS],
+            "Derived lat/lon boxes. Labels include '(derived)'. Not catalogue countries.",
+        ),
+        "oceans": {
+            "derived": True,
+            "notes": (
+                "Derived from the catalogue sea string. Named-sea ids appear when "
+                "no ocean name is present. Unknown ocean is null, not a guessed basin."
+            ),
+            "labels": dict(sorted(ocean_labels.items())),
+        },
+        "seas": {
+            "derived": False,
+            "notes": "Slug of the catalogue sea field, including international waters.",
+            "labels": dict(sorted(sea_labels.items())),
+        },
+    }
+
+
+def write_json(path: Path, payload) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    text = json.dumps(payload, ensure_ascii=False, separators=(",", ":"), sort_keys=False)
+    path.write_text(text + "\n", encoding="utf-8")
+
+
+def pack_index(rows: list[dict]) -> dict:
+    """Columnar wire format that stays inside the raw/gzip budget.
+
+    slug is stored only when it differs from slugify(name). Dictionary fields
+    store integer offsets. expand_index() restores the contract row objects.
+    """
+    dicts: dict[str, list] = {field: [] for field in DICT_FIELDS}
+    offsets: dict[str, dict] = {field: {} for field in DICT_FIELDS}
+    columns: dict[str, list] = {field: [] for field in ROW_FIELDS if field != "slug"}
+    exceptions: dict[str, str] = {}
+
+    for i, row in enumerate(rows):
+        name = row["name"]
+        slug = row["slug"]
+        if slug != slugify(name):
+            exceptions[str(i)] = slug
+        for field in columns:
+            value = row[field]
+            if field in DICT_FIELDS:
+                if value is None:
+                    columns[field].append(None)
+                else:
+                    table = offsets[field]
+                    if value not in table:
+                        table[value] = len(dicts[field])
+                        dicts[field].append(value)
+                    columns[field].append(table[value])
+            else:
+                columns[field].append(value)
+
+    return {
+        "n": len(rows),
+        "format": INDEX_FORMAT,
+        "fields": list(ROW_FIELDS),
+        "slugRule": (
+            "slug = slugExceptions[i] if present, else slugify(name). "
+            "slugify: NFKD, strip combining marks, lowercase, non-alnum to hyphen."
+        ),
+        "dicts": dicts,
+        "columns": columns,
+        "slugExceptions": exceptions,
+    }
+
+
+def expand_index(doc: dict) -> list[dict]:
+    rows_in = doc.get("rows")
+    if isinstance(rows_in, list) and rows_in and isinstance(rows_in[0], dict):
+        return rows_in
+    if doc.get("format") != INDEX_FORMAT:
+        raise RuntimeError(f"unsupported index format {doc.get('format')}")
+    n = int(doc["n"])
+    columns = doc["columns"]
+    dicts = doc["dicts"]
+    exceptions = doc.get("slugExceptions") or {}
+    rows = []
+    for i in range(n):
+        name = columns["name"][i]
+        slug = exceptions.get(str(i)) or slugify(name)
+        row = {"slug": slug, "name": name}
+        for field in ROW_FIELDS:
+            if field in {"slug", "name"}:
+                continue
+            value = columns[field][i]
+            if field in DICT_FIELDS and value is not None:
+                value = dicts[field][value]
+            row[field] = value
+        rows.append(row)
+    return rows
+
+
+def generate(out_dir: Path, shards_index: Path) -> dict:
+    catalogue_sha = sha256_file(CATALOGUE)
+    records = load_catalogue()
+    slugs = load_shard_slugs(shards_index, len(records))
+    rows = build_rows(records, slugs)
+    meta = build_meta(records, rows, catalogue_sha)
+    meta["indexFormat"] = INDEX_FORMAT
+    meta["indexExpansion"] = (
+        "dist/data/expansion/index.json is columns-v1. Expand to contract rows "
+        "with fields slug, name, year, date, lat, lon, cls, deaths, deathsText, "
+        "seaId, precision, periodId, regionId, oceanId. Dictionary columns hold "
+        "integer offsets into dicts. slugExceptions overrides slugify(name)."
+    )
+    index_doc = pack_index(rows)
+    restored = expand_index(index_doc)
+    if restored != rows:
+        raise RuntimeError("packed index did not round-trip to contract rows")
+    write_json(out_dir / "index.json", index_doc)
+    write_json(out_dir / "meta.json", meta)
+    return {"n": len(rows), "sha": catalogue_sha, "out": str(out_dir)}
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--out-dir", type=Path, default=DEFAULT_OUT)
+    parser.add_argument("--shards-index", type=Path, default=SHARDS_INDEX)
+    args = parser.parse_args(argv)
+    try:
+        info = generate(args.out_dir, args.shards_index)
+    except (OSError, RuntimeError, ValueError, KeyError, json.JSONDecodeError) as exc:
+        print(f"[expansion-index] {exc}", file=sys.stderr)
+        return 1
+    print(f"[expansion-index] n={info['n']} sha={info['sha']} out={info['out']}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://www.wreckship.me/docs/expansion/contracts/stats-schema.json",
+  "title": "Wreckship expansion stats summary",
+  "description": "Written to dist/data/expansion/stats-summary.json, with a flat stats-summary.csv (section,key,value). Unknown years and unknown deaths stay in unknown buckets. integerSum excludes unknown deaths and range strings. recordedZero counts catalogue integer 0 only.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "n",
+    "generated",
+    "catalogueSha256",
+    "year",
+    "deaths",
+    "period",
+    "region",
+    "ocean",
+    "cls",
+    "precision",
+    "sea",
+    "notes"
+  ],
+  "properties": {
+    "n": { "type": "integer", "minimum": 1 },
+    "generated": { "type": ["string", "null"] },
+    "catalogueSha256": { "type": ["string", "null"] },
+    "year": {
+      "type": "object",
+      "required": ["known", "unknown", "min", "max"],
+      "properties": {
+        "known": { "type": "integer" },
+        "unknown": { "type": "integer" },
+        "min": { "type": ["integer", "null"] },
+        "max": { "type": ["integer", "null"] }
+      }
+    },
+    "deaths": {
+      "type": "object",
+      "required": ["integer", "integerSum", "recordedZero", "rangeOrText", "unknown"],
+      "properties": {
+        "integer": { "type": "integer" },
+        "integerSum": { "type": "integer" },
+        "recordedZero": { "type": "integer" },
+        "rangeOrText": { "type": "integer" },
+        "unknown": { "type": "integer" }
+      }
+    },
+    "period": { "$ref": "#/$defs/countMap" },
+    "region": { "$ref": "#/$defs/countMap" },
+    "ocean": { "$ref": "#/$defs/countMap" },
+    "cls": { "$ref": "#/$defs/countMap" },
+    "precision": { "$ref": "#/$defs/countMap" },
+    "sea": { "$ref": "#/$defs/countMap" },
+    "notes": {
+      "type": "object",
+      "additionalProperties": { "type": "string" }
+    }
+  },
+  "$defs": {
+    "countMap": {
+      "type": "object",
+      "required": ["unknown"],
+      "additionalProperties": { "type": "integer" }
+    }
+  }
+}

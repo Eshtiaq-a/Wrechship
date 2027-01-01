@@ -1,0 +1,132 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://www.wreckship.me/docs/expansion/contracts/index-schema.json",
+  "title": "Wreckship expansion index",
+  "description": "Hot index written to dist/data/expansion/index.json in columns-v1 form so the file stays within 1.8 MB raw and 450 KB gzip. Expand to contract rows before filtering. Companion meta.json holds n, generated, catalogue SHA-256, field dictionary, and id-to-label tables. Unknown year and unknown deaths are null. Recorded deaths of 0 stay 0. periodId, regionId, and oceanId are derived and null when undecidable.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["n", "format", "fields", "dicts", "columns", "slugExceptions"],
+  "properties": {
+    "n": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Row count. Equals 20938 until the catalogue grows."
+    },
+    "format": { "const": "columns-v1" },
+    "fields": {
+      "type": "array",
+      "minItems": 14,
+      "maxItems": 14,
+      "items": { "type": "string" }
+    },
+    "slugRule": { "type": "string" },
+    "dicts": {
+      "type": "object",
+      "required": ["cls", "precision", "seaId", "periodId", "regionId", "oceanId"],
+      "additionalProperties": {
+        "type": "array",
+        "items": { "type": "string" }
+      }
+    },
+    "columns": {
+      "type": "object",
+      "required": [
+        "name",
+        "year",
+        "date",
+        "lat",
+        "lon",
+        "cls",
+        "deaths",
+        "deathsText",
+        "seaId",
+        "precision",
+        "periodId",
+        "regionId",
+        "oceanId"
+      ]
+    },
+    "slugExceptions": {
+      "type": "object",
+      "additionalProperties": { "type": "string" },
+      "description": "Catalogue index to shard slug when slugify(name) is not the shard slug."
+    }
+  },
+  "$defs": {
+    "row": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "slug",
+        "name",
+        "year",
+        "date",
+        "lat",
+        "lon",
+        "cls",
+        "deaths",
+        "deathsText",
+        "seaId",
+        "precision",
+        "periodId",
+        "regionId",
+        "oceanId"
+      ],
+      "properties": {
+        "slug": { "type": "string", "minLength": 1 },
+        "name": { "type": "string" },
+        "year": { "type": ["integer", "null"] },
+        "date": { "type": ["string", "null"] },
+        "lat": { "type": "number" },
+        "lon": { "type": "number" },
+        "cls": { "type": "string" },
+        "deaths": {
+          "type": ["integer", "null"],
+          "description": "Integer deaths including recorded 0. null means unknown or non-integer."
+        },
+        "deathsText": {
+          "type": ["string", "null"],
+          "description": "Original range or other non-integer casualty string."
+        },
+        "seaId": { "type": "string", "minLength": 1 },
+        "precision": { "type": "string" },
+        "periodId": { "type": ["string", "null"] },
+        "regionId": { "type": ["string", "null"] },
+        "oceanId": { "type": ["string", "null"] }
+      }
+    },
+    "meta": {
+      "type": "object",
+      "required": [
+        "n",
+        "generated",
+        "catalogueSha256",
+        "fields",
+        "periods",
+        "regions",
+        "oceans"
+      ],
+      "properties": {
+        "n": { "type": "integer" },
+        "generated": { "type": "string" },
+        "catalogueSha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "fields": { "type": "object" },
+        "periods": { "$ref": "#/$defs/labelTable" },
+        "regions": { "$ref": "#/$defs/labelTable" },
+        "oceans": { "$ref": "#/$defs/labelTable" }
+      }
+    },
+    "labelTable": {
+      "type": "object",
+      "required": ["labels"],
+      "properties": {
+        "derived": { "type": "boolean" },
+        "notes": { "type": "string" },
+        "labels": {
+          "type": "object",
+          "additionalProperties": { "type": "string" }
+        }
+      }
+    }
+  }
+}
