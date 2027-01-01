@@ -413,6 +413,8 @@ export async function onRequestGet({ params, env, request, waitUntil }) {
   }
 
   // Safe Cloudflare edge cache lookup for canonical production GETs (never cache previews/queries)
+  // Versioned cache key so every SSR schema/template deploy invalidates stale edge PoP entries immediately.
+  const RENDER_CACHE_VERSION = 'v20270101-imgmeta';
   const reqUrl = new URL(request.url);
   const canUseEdgeCache =
     typeof caches !== 'undefined' &&
@@ -420,7 +422,9 @@ export async function onRequestGet({ params, env, request, waitUntil }) {
     request.method === 'GET' &&
     reqUrl.hostname === 'www.wreckship.me' &&
     !reqUrl.search;
-  const cacheKey = canUseEdgeCache ? new Request(`${CANONICAL_BASE}/wreck/${encodeURIComponent(slug)}/`, { method: 'GET' }) : null;
+  const cacheKey = canUseEdgeCache
+    ? new Request(`${CANONICAL_BASE}/wreck/${encodeURIComponent(slug)}/?_cv=${RENDER_CACHE_VERSION}`, { method: 'GET' })
+    : null;
   if (canUseEdgeCache && cacheKey) {
     try {
       const cached = await caches.default.match(cacheKey);
