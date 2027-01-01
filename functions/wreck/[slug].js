@@ -655,8 +655,15 @@ async function renderWreckPage(wreck, slug, requestUrl, env) {
   // ("disaster", "wreck location", "photos", "coordinates", "full story")
   const nameHasYear = parsedYear && name.includes(String(parsedYear));
   const yearTag = parsedYear && !nameHasYear ? ` (${parsedYear})` : '';
+  const queryWantsDisaster = /\bdisaster\b/i.test(String(desc || '')) || /\bdisaster\b/i.test(String(name || ''));
   let pageTitle;
-  if (hasRichStory && photo && name.length <= 20) {
+  // GSC: "marchioness disaster" had 299 impressions and 0 clicks at position 5.8.
+  // Put the query word in the title before the photo/story template wins.
+  if (queryWantsDisaster && name.length <= 28) {
+    pageTitle = hasKnownDeaths
+      ? `${name} Disaster${yearTag}: ${deathsDisplay} Lost & Location | Wreckship`
+      : `${name} Disaster${yearTag}: Location & Story | Wreckship`;
+  } else if (hasRichStory && photo && name.length <= 20) {
     pageTitle = `${name}${yearTag}: Wreck Location, Photos & Story | Wreckship`;
   } else if (Number.isFinite(deathsNum) && deathsNum >= 50 && name.length <= 18) {
     pageTitle = `${name}${yearTag} Disaster: ${deathsDisplay} Lost & Location | Wreckship`;
