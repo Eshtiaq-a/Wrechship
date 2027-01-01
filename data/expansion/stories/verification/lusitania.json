@@ -1,0 +1,140 @@
+{
+  "schema": "t3-factcheck-v1",
+  "slug": "lusitania",
+  "role": "fact-checker",
+  "accessed": "2027-01-01",
+  "research_file": "data/expansion/stories/research/lusitania.json",
+  "catalogue_link": {
+    "story_slug": "lusitania",
+    "catalogue_name": "RMS Lusitania",
+    "incidents_index": 127,
+    "deaths": 1198,
+    "note": "Canonical row matches incidents.js and notable_histories.json. lusitania-2 is a 1922 schooner; lusitania-3 is a South Atlantic dive-site row."
+  },
+  "fetch_notes": [
+    "curl returned 403 for britannica.com Lusitania; WebFetch retrieved the page and quotes were checked against that text.",
+    "Irish Marine Notice PDF fetched and text-extracted; both cited quotes appear."
+  ],
+  "items": {
+    "lusitania-cat-slug": {
+      "verdict": "pass",
+      "reason": "Slug lusitania maps to RMS Lusitania, incidents.js index 127."
+    },
+    "lusitania-cat-name": {
+      "verdict": "pass",
+      "reason": "incidents.js name RMS Lusitania."
+    },
+    "lusitania-cat-date": {
+      "verdict": "pass",
+      "reason": "incidents.js date 1915-05-07."
+    },
+    "lusitania-cat-deaths": {
+      "verdict": "pass",
+      "reason": "incidents.js deaths 1198. Catalogue desc 128 Americans is noted against inquiry 124 American passengers perished."
+    },
+    "lusitania-cat-coords": {
+      "verdict": "pass",
+      "reason": "incidents.js 51.4, -8.55, exact."
+    },
+    "lusitania-cat-sea": {
+      "verdict": "pass",
+      "reason": "incidents.js sea Celtic Sea, off Old Head of Kinsale, Ireland."
+    },
+    "lusitania-cat-cls": {
+      "verdict": "pass",
+      "reason": "incidents.js cls ferry."
+    },
+    "lusitania-builder": {
+      "verdict": "pass",
+      "reason": "Mersey ship quote appears: John Brown & Co., Clydebank, 1907, Cunard Steamship Company."
+    },
+    "lusitania-launch": {
+      "verdict": "pass",
+      "reason": "Britannica launch quote appears on the WebFetch page (7 June 1906; completed the following year). Mersey built-in-1907 quote appears. Both dates are attributed."
+    },
+    "lusitania-dimensions": {
+      "verdict": "pass",
+      "reason": "Mersey 755 feet / 30,395 gross and Britannica some 787 feet / approximately 31,550 tons quotes appear. Range is attributed."
+    },
+    "lusitania-flag": {
+      "verdict": "fix",
+      "reason": "Claim is registry implied by the inquiry title: British steamship of Liverpool. The attached quote is the torpedo-cause sentence and does not mention Liverpool or British steamship. The report heading on the same URL does.",
+      "corrected_text": "Quote: 'the foundering on the 7th of May, 1915, of the British Steamship \"Lusitania,\" of Liverpool, after being torpedoed off the Old Head of Kinsale, Ireland.'"
+    },
+    "lusitania-casualties": {
+      "verdict": "pass",
+      "reason": "Mersey passenger, crew, and 1,198 drowned quotes appear. Britannica 1,198 / 128 U.S. citizens quote appears. Inquiry 159 Americans aboard and 124 American passengers perished is on the passengers page. Catalogue 128 vs inquiry 124 is attributed."
+    },
+    "lusitania-geo": {
+      "verdict": "pass",
+      "reason": "Inquiry 10-15 miles quote, Irish notice position and 12-mile quotes, and catalogue quote appear. Positions are attributed."
+    },
+    "lusitania-unarmed": {
+      "verdict": "pass",
+      "reason": "Findings quote appears: Was the Lusitania armed? Answer: No. Claim value false means not armed, matching the court answer."
+    },
+    "lusitania-sub-unidentified": {
+      "verdict": "fix",
+      "reason": "Findings quote appears: not identified; German submarine. The claim that the catalogue description names U-20 is true of incidents.js desc, but the cited wreck-page blurb does not contain U-20. The live wreck page Wikipedia section does name U-20.",
+      "corrected_text": "Keep the findings quote. For the catalogue U-20 statement, quote incidents.js desc: 'The British ocean liner was torpedoed by German submarine U-20 during WWI, killing 1,198 including 128 Americans.'"
+    },
+    "lusitania-depart": {
+      "verdict": "pass",
+      "reason": "Findings quote appears: left New York on 1 st May, 1915."
+    },
+    "lusitania-ev-depart": {
+      "verdict": "pass",
+      "reason": "Same findings departure quote."
+    },
+    "lusitania-ev-torpedo": {
+      "verdict": "pass",
+      "reason": "Torpedo quote appears: At 2:10 p.m., ten to fifteen miles off the Old Head of Kinsale."
+    },
+    "lusitania-ev-sink": {
+      "verdict": "pass",
+      "reason": "Both sinking-time quotes appear: less than twenty minutes; About 20 minutes."
+    },
+    "lusitania-ev-report": {
+      "verdict": "pass",
+      "reason": "Quote 'Dated this seventeenth day of July, 1915.' appears."
+    },
+    "lusitania-int-intent": {
+      "verdict": "pass",
+      "reason": "Labelled interpretation. Court-opinion quote appears."
+    },
+    "lusitania-int-us": {
+      "verdict": "pass",
+      "reason": "Labelled interpretation. Britannica quotes appear, including contributed indirectly and U.S. neutrality for another two years on the same page."
+    },
+    "lusitania-int-blame": {
+      "verdict": "fix",
+      "reason": "Labelled interpretation. Claim is no blame on master or owners (findings 20 and 21). Attached quote is only finding 20 (master). Finding 21 on the same page answers No to blame on the owners.",
+      "corrected_text": "Keep finding 20 quote. Add: 'Does any blame attach to the owners of the steamship \"Lusitania\"? Answer: No.'"
+    },
+    "lusitania-rel-lusitania-2": {
+      "verdict": "pass",
+      "reason": "Different catalogue vessel Lusitania, 1922-04-16, deaths 1199. Live quote matches. Historian notes the 1199 vs 15 crew rescued discrepancy inside that catalogue row."
+    },
+    "lusitania-rel-lusitania-3": {
+      "verdict": "pass",
+      "reason": "Catalogue row SS Lusitania, South Atlantic dive site, matches incidents.js and the live quote."
+    },
+    "lusitania-rel-carpathia": {
+      "verdict": "fix",
+      "reason": "Catalogue row RMS Carpathia matches the live quote. The claim that Carpathia rescued Titanic survivors is not in the cited wreck-page blurb.",
+      "corrected_text": "Claim: Catalogue row RMS Carpathia exists (17 July 1918). Quote remains the wreck-page blurb."
+    },
+    "lusitania-rel-empress-of-ireland": {
+      "verdict": "fix",
+      "reason": "Catalogue row RMS Empress of Ireland matches the live quote. The National Archives / Lord Mersey claim is not in the cited wreck-page quote.",
+      "corrected_text": "Claim: Catalogue row RMS Empress of Ireland exists (29 May 1914, 1,012 casualties). Quote remains the wreck-page blurb."
+    }
+  },
+  "totals": {
+    "pass": 22,
+    "fix": 5,
+    "fail": 0,
+    "unverifiable": 0
+  },
+  "item_count": 27
+}
