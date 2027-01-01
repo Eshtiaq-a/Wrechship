@@ -1,0 +1,305 @@
+/* T7 Knowledge Challenge. Tokens come from the homepage kit only. */
+
+.quiz-page .wx-hero h1 {
+  max-width: 18ch;
+}
+
+.quiz-intro {
+  display: grid;
+  gap: var(--s-4, 16px);
+  max-width: 62ch;
+  margin: var(--s-8, 64px) 0 var(--s-6, 32px);
+}
+
+.quiz-intro h2 {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight, 400);
+  font-size: var(--t-h3, 24px);
+  letter-spacing: var(--display-tracking, -0.03em);
+  margin: 0;
+}
+
+.quiz-intro p {
+  margin: 0;
+  color: var(--p-ink);
+}
+
+.quiz-honesty {
+  color: var(--p-muted);
+  font-size: var(--t-small, 14px);
+}
+
+.quiz-shell {
+  display: grid;
+  gap: var(--s-5, 24px);
+}
+
+.quiz-diff {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s-3, 12px);
+}
+
+.quiz-diff-btn {
+  display: grid;
+  gap: var(--s-2, 8px);
+  min-height: 88px;
+  padding: var(--s-4, 16px);
+  text-align: left;
+  border-radius: var(--r-lg, 8px);
+  border: 1px solid var(--wx-card-border, rgba(90, 185, 252, 0.16));
+  background: var(--p-surface);
+  color: var(--p-ink);
+  cursor: pointer;
+  transition:
+    transform var(--dur, 180ms) var(--ease, cubic-bezier(.2, .8, .2, 1)),
+    opacity var(--dur, 180ms) var(--ease, cubic-bezier(.2, .8, .2, 1)),
+    border-color var(--dur, 180ms) var(--ease, cubic-bezier(.2, .8, .2, 1));
+}
+
+.quiz-diff-btn strong {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight, 400);
+  font-size: 22px;
+  letter-spacing: var(--display-tracking, -0.03em);
+}
+
+.quiz-diff-btn span {
+  color: var(--p-muted);
+  font-size: var(--t-small, 14px);
+}
+
+.quiz-diff-btn[aria-pressed="true"] {
+  border-color: var(--p-accent);
+  background: color-mix(in oklab, var(--p-accent) 14%, var(--p-surface));
+}
+
+.quiz-diff-btn:hover {
+  transform: translateY(-2px);
+}
+
+.quiz-diff-btn:active {
+  transform: translateY(0);
+}
+
+.quiz-stage {
+  background: var(--p-surface);
+  border: 1px solid var(--wx-card-border, rgba(90, 185, 252, 0.16));
+  border-radius: var(--r-lg, 8px);
+  box-shadow: var(--wx-card-shadow, 0 24px 60px rgba(0, 0, 0, 0.42));
+  padding: var(--s-5, 24px);
+}
+
+.quiz-prompt {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight, 400);
+  font-size: clamp(24px, 2vw + 18px, 36px);
+  letter-spacing: var(--display-tracking, -0.03em);
+  line-height: 1.15;
+  margin: 0 0 var(--s-5, 24px);
+}
+
+.quiz-choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s-3, 12px);
+}
+
+.quiz-choice {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3, 12px);
+  min-height: 64px;
+  width: 100%;
+  padding: var(--s-4, 16px);
+  text-align: left;
+  border-radius: var(--r-md, 6px);
+  border: 1px solid var(--line-strong, color-mix(in oklab, var(--p-ink) 20%, transparent));
+  background: var(--p-bg);
+  color: var(--p-ink);
+  font: 500 var(--t-body, 16px)/1.35 var(--font-text);
+  cursor: pointer;
+  transition:
+    transform var(--dur, 180ms) var(--ease, cubic-bezier(.2, .8, .2, 1)),
+    opacity var(--dur, 180ms) var(--ease, cubic-bezier(.2, .8, .2, 1)),
+    border-color var(--dur, 180ms) var(--ease, cubic-bezier(.2, .8, .2, 1));
+}
+
+.quiz-choice kbd {
+  flex: none;
+  min-width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--r-sm, 4px);
+  border: 1px solid var(--line, color-mix(in oklab, var(--p-ink) 11%, transparent));
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--p-muted);
+}
+
+.quiz-choice:hover:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: var(--p-accent);
+}
+
+.quiz-choice:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.quiz-choice[data-state="correct"] {
+  border-color: var(--p-accent);
+  background: color-mix(in oklab, var(--p-accent) 16%, var(--p-bg));
+}
+
+.quiz-choice[data-state="wrong"] {
+  opacity: 0.72;
+}
+
+.quiz-choice[data-state="answer"] {
+  border-color: var(--p-accent);
+}
+
+.quiz-feedback {
+  margin-top: var(--s-5, 24px);
+  display: grid;
+  gap: var(--s-3, 12px);
+  scroll-margin-top: calc(var(--nav, 72px) + 16px);
+}
+
+.quiz-actions .wx-btn,
+#quiz-next {
+  scroll-margin-top: calc(var(--nav, 72px) + 16px);
+}
+
+.quiz-feedback[hidden] {
+  display: none;
+}
+
+.quiz-verdict {
+  margin: 0;
+  font-weight: 600;
+}
+
+.quiz-facts,
+.quiz-links {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: var(--s-2, 8px);
+}
+
+.quiz-facts li,
+.quiz-links a {
+  color: var(--p-ink);
+}
+
+.quiz-meta {
+  color: var(--p-muted);
+  font-size: var(--t-small, 14px);
+}
+
+.quiz-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3, 12px);
+  margin-top: var(--s-4, 16px);
+}
+
+.quiz-score {
+  display: grid;
+  gap: var(--s-4, 16px);
+}
+
+.quiz-score-num {
+  font-family: var(--font-display);
+  font-size: clamp(40px, 6vw, 72px);
+  letter-spacing: var(--display-tracking, -0.03em);
+  line-height: 1;
+  margin: 0;
+}
+
+.quiz-score.is-celebrate .quiz-score-num {
+  animation: quiz-score-in 480ms var(--ease, cubic-bezier(.2, .8, .2, 1)) both;
+}
+
+.quiz-choice.is-enter {
+  animation: quiz-choice-in 280ms var(--ease, cubic-bezier(.2, .8, .2, 1)) both;
+}
+
+@keyframes quiz-score-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes quiz-choice-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.quiz-links-block {
+  margin-top: var(--s-8, 64px);
+}
+
+.quiz-links-block ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3, 12px) var(--s-5, 24px);
+  padding: 0;
+  margin: var(--s-4, 16px) 0 0;
+  list-style: none;
+}
+
+.quiz-best {
+  color: var(--p-muted);
+}
+
+@media (max-width: 720px) {
+  .quiz-diff,
+  .quiz-choices {
+    grid-template-columns: 1fr;
+  }
+
+  .quiz-stage {
+    padding: var(--s-4, 16px);
+  }
+}
+
+@media (max-width: 390px) {
+  .quiz-page .wx-hero h1 {
+    max-width: none;
+  }
+
+  .quiz-choice,
+  .quiz-diff-btn,
+  .quiz-actions .wx-btn {
+    min-height: 56px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .quiz-diff-btn,
+  .quiz-choice {
+    transition: none;
+    transform: none !important;
+  }
+
+  .quiz-score.is-celebrate .quiz-score-num,
+  .quiz-choice.is-enter {
+    animation: none;
+  }
+}

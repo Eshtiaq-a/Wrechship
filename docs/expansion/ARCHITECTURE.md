@@ -48,7 +48,7 @@ Sitemaps: 36 page URLs, 166 years, 6 categories, 3,906 wrecks.
 
 Functions: `/wreck/<slug>/`, `/api/wreck/<slug>.*`, `/health`. CSP in `_headers` has no tile hosts. `X-Frame-Options: DENY`.
 
-Two CSS systems: hub pages use `pages.css`; homepage uses taste-skill. Expansion pages use `pages.css`.
+Two CSS systems: hub pages use `pages.css`; homepage uses taste-skill. Expansion pages follow the homepage taste-skill theme and must not restyle the homepage.
 
 ## Tests recorded here
 
