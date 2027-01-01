@@ -2,88 +2,81 @@
 
 Owner: design-system (`expansion/shared/design-system`).
 
-Load order on expansion pages: `pages.css` → `assets/expansion/expansion.css` → feature `page.css`. Optional helpers: `assets/expansion/ui-kit.js`.
+Visual source: homepage (`index.html` + `assets/assets/system.css`, `ui/cards.css`, `motion/motion.css`, `layout/layout.css`). Expansion pages load those files, then `assets/expansion/expansion.css`. Helpers: `assets/expansion/ui-kit.js`.
 
-Do not restyle homepage tokens. Existing `pages.css` selectors keep their current visual output. New tokens live on `:root` with a `wx-` prefix.
+Existing `pages.css` hub selectors stay unchanged. Homepage tokens are copied, not restyled.
 
-## Tokens (additive, `pages.css`)
+## Homepage → token mapping
 
-`--bg #0a0b10`, `--accent #4fa8ff`, `--ferry #2dd4bf` stay canonical.
+| Homepage source | Token / value |
+|---|---|
+| `index.html` `:root --p-bg` | `#0a0d14` |
+| `index.html` `:root --p-surface` | `#131824` |
+| `index.html` `:root --p-ink` | `#e9edf3` |
+| `index.html` `:root --p-muted` | `#8891a1` |
+| `index.html` `:root --p-accent` / `--p-action` | `#5ab9fc` |
+| `index.html` `:root --p-accent-ink` / `--p-action-ink` | `#0a0d14` |
+| `index.html` `:root --font-display` | Funnel Display |
+| `index.html` `:root --font-text` | Funnel Sans |
+| `index.html` `:root --font-mono` | DM Mono |
+| `index.html` `:root --display-weight` / `--display-tracking` | `400` / `-0.03em` |
+| `html[data-radius="sharp"]` in `system.css` | `--r-sm 4px`, `--r-md 6px`, `--r-lg 8px`, `--r-btn 4px` |
+| `system.css --s-1`…`--s-6` | `4/8/12/16/24/32px` |
+| `system.css --btn-h` | `44px` |
+| `system.css --ease` / `--dur` | `cubic-bezier(.2,.8,.2,1)` / `180ms` |
+| `system.css --container` / `--gut` | `1280px` / `80px` (24px at 390) |
+| `system.css .btn--primary` | action fill, action-ink text |
+| `system.css .btn--secondary` | bg fill, `--line-strong` border |
+| `system.css .pill` | 32px, 999px radius, `--line` border |
+| `system.css :focus-visible` | 2px solid `--action`, offset 2px |
+| `cards.css .card` | surface, 1px line, `--r-lg`, inset highlight |
+| `index.html header.nav` | navy gradient, blur 16px, `rgba(90,185,252,.14)` hairline |
+| `index.html header.nav .nav__link` | `#a7afc0`, Plus Jakarta Sans 14.5/500 |
+| `index.html header.nav .btn--primary` | `#2548f5` pill CTA, hover `#3355ff` |
+| `index.html .wg-card` | `rgba(90,185,252,.16)` border, `0 24px 60px rgba(0,0,0,.42)` |
+| `motion.css --m-ease` | same as `--ease`; hover uses transform/opacity only |
+| `motion.css` reduced motion | colour stays; no translate/scale |
 
-New: `--wx-radius-sm|md|lg`, `--wx-focus`, `--wx-focus-offset`, `--wx-space-1`…`--wx-space-6`, `--wx-shadow`, `--wx-unknown-*`, `--wx-derived-*`, `--wx-fact-border`, `--wx-interpret-border`, `--wx-danger`, `--wx-ok`, `--wx-target`.
-
-Secondary copy uses `--text-dim` (`#94a3b8`). Do not use `--text-faint` for essential kit text (fails WCAG AA on `--bg` / `--panel-solid`).
+`--wx-*` aliases of the same homepage values live additively on `pages.css :root`.
 
 ## CSS classes
 
 | Class | Role |
 |---|---|
-| `.wx-shell` | Expansion page width (max 1120px) |
-| `.wx-page-header`, `.wx-kicker`, `.wx-lede`, `.wx-meta` | Page header |
-| `.wx-layout` | Filter + results; stacks under 860px |
-| `.wx-panel`, `.wx-filters`, `.wx-fieldset`, `.wx-field`, `.wx-label` | Filter panel |
-| `.wx-chip[aria-pressed]` | Filter chips |
-| `.wx-select`, `.wx-input`, `.wx-range`, `.wx-range-row`, `.wx-toggle` | Selects, ranges, toggles |
-| `.wx-btn`, `.wx-btn-primary`, `.wx-btn-secondary`, `.wx-btn-ghost` | Buttons |
-| `.wx-results`, `.wx-card`, `.wx-card-title`, `.wx-card-meta` | Result list/card |
-| `.wx-table-wrap`, `.wx-table` | Data table; stacks at `max-width: 390px` using `td[data-label]` |
-| `.wx-pager`, `.wx-pager-nav`, `.wx-page-btn`, `.wx-pager-status` | Pagination |
-| `.wx-btn` “Load more” | Load-more control |
-| `.wx-empty` | Empty state |
-| `.wx-skeleton`, `.wx-skel`, `.wx-skel-lg\|md\|sm` | Loading skeleton (`aria-hidden`, parent `aria-busy="true"`) |
-| `.wx-badge-unknown` | Unknown value. Missing is not zero |
+| `body.wx-page` + `header.nav` | Homepage header/nav |
+| `.wx-main`, `.wx-hero` | Page hero (Funnel Display h1, `.pill` kicker) |
+| `.wx-layout`, `.wx-panel`, `.wx-filters` | Filter + results |
+| `.wx-chip[aria-pressed]` | Pill chips |
+| `.wx-select`, `.wx-input`, `.wx-range`, `.wx-toggle` | Filter controls |
+| `.wx-btn-primary`, `.wx-btn-secondary` | Homepage button pair |
+| `.wx-card`, `.wx-results` | Result cards |
+| `.wx-table` | Data table; at 390px each row becomes a stacked card via `td[data-label]` |
+| `.wx-pager`, `.wx-page-btn` | Pagination / load more |
+| `.wx-empty`, `.wx-skeleton` | Empty and loading |
+| `.wx-badge-unknown` | Unknown. Missing is not zero |
 | `.wx-badge-derived` | Derived period/region/ocean |
-| `.wx-sources`, `.wx-source-note` | Source / attribution |
-| `.wx-callout-fact`, `.wx-callout-interpret` | Stories: fact vs interpretation |
-| `.wx-progress`, `.wx-progress-wrap`, `.wx-progress-label` | Challenges / Quiz |
-| `.wx-dialog` | Focus-managed panel (`openPanel` / `closePanel`) |
-| `.wx-toast-region`, `.wx-toast` | Live region + toast |
-| `.wx-sr-only` | Visually hidden text |
+| `.wx-badge-unavailable` | Unavailable field |
+| `.wx-sources` | Attribution |
+| `.wx-callout-fact`, `.wx-callout-interpret` | Stories |
+| `.wx-progress`, `.wx-progress-track`, `.wx-progress-fill` | Challenges / Quiz; fill uses homepage `--p-accent` |
+| `.wx-dialog`, `.wx-toast` | Panel and toast |
 
-Unknown deaths stay labelled Unknown. Recorded `0` is shown as `0`.
-
-## `ui-kit.js` API (`window.WreckshipUI`)
+## `ui-kit.js`
 
 ```js
-el(tag, attrs, children) -> Element
+el(tag, attrs, children)
 openPanel(panel, { labelledBy, returnFocus }?)
 closePanel(panel?)
 toast(message, { tone, duration }?)
 setProgress(bar, value, max?)
-prefersReducedMotion() -> boolean
+prefersReducedMotion()
 init(root?)
 ```
 
-`el()` rules:
+`el()` writes text nodes only. `style` and `on*` are ignored. No `eval`, no `innerHTML`.
 
-- Strings and numbers become text nodes (escaped by the DOM).
-- `attrs.text` sets `textContent`.
-- `class` / `className`, boolean attributes, `dataset` allowed.
-- `style` and `on*` attributes are ignored.
-- No `eval`, no `innerHTML`.
-
-Focus: `openPanel` stores the previous focus, moves focus into the panel, traps Tab, closes on Escape, restores focus.
-
-`init` binds `.wx-chip[aria-pressed]`, `[data-wx-action="toast"]`, `[data-wx-open]`, `[data-wx-close]`. Auto-runs when `<body data-wx-kit>` is present.
-
-## Markup notes
-
-Chips: `<button type="button" class="wx-chip" aria-pressed="false">Ferry</button>`.
-
-Table cells at 390px: `<td data-label="Year">1912</td>`.
-
-Unknown: `<span class="wx-badge wx-badge-unknown">Unknown</span>`.
-
-Derived: `<span class="wx-badge wx-badge-derived">Derived</span>`.
-
-Progress: native `<progress class="wx-progress" max="10" value="4">`.
-
-Toast region: `<div class="wx-toast-region" aria-live="polite" aria-relevant="additions"></div>`.
+`init` also toggles `header.nav.is-open` from `.nav__toggle`.
 
 ## Demo
 
-Review page (not copied to `dist/`): `docs/expansion/contracts/ui-kit-demo.html`.
-
-## Honesty
-
-The kit never invents catalogue facts. Feature UIs must pass Unknown through as Unknown.
+`docs/expansion/contracts/ui-kit-demo.html` (not shipped). Compare with `/` at 1440 and 390.
