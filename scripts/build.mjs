@@ -86,7 +86,7 @@ if (fs.existsSync(path.join(ROOT, 'wreck'))) {
 }
 
 // Copy other directories/pages (internal docs/ excluded from deployed dist/)
-for (const page of ['about', 'year', 'category', 'api', 'explore', 'wrecks', 'attribution', 'contribute', 'compare', 'contact', 'newsletter', 'privacy', 'cookies', 'embeds', 'library', 'near-me', 'samples', 'marchioness-disaster', 'deadliest', 'on-this-day', 'places', 'shipwreck-map']) {
+for (const page of ['about', 'year', 'category', 'api', 'explore', 'wrecks', 'attribution', 'contribute', 'compare', 'contact', 'newsletter', 'privacy', 'cookies', 'embeds', 'library', 'near-me', 'samples', 'marchioness-disaster', 'deadliest', 'on-this-day', 'places', 'shipwreck-map', 'stats']) {
   const src = path.join(ROOT, page);
   const dest = path.join(OUT_DIR, page);
   if (fs.existsSync(src)) {

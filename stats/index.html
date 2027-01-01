@@ -64,6 +64,7 @@
         <div class="nav__item"><a class="nav__link" href="/globe/">Globe</a></div>
         <div class="nav__item"><a class="nav__link" href="/explore/">Explore</a></div>
         <div class="nav__item"><a class="nav__link" href="/deadliest/">Deadliest</a></div>
+        <div class="nav__item"><a class="nav__link" href="/stats/">Statistics</a></div>
         <div class="nav__item"><a class="nav__link" href="/about/">About</a></div>
       </nav>
       <div class="nav__actions">
@@ -85,6 +86,14 @@
       <noscript>
         <p>This observatory reads <a href="/data/expansion/stats-summary.json">/data/expansion/stats-summary.json</a>. Enable JavaScript to see charts, or open that file directly.</p>
       </noscript>
+
+      <section class="wx-panel" aria-labelledby="stats-method-heading">
+        <h2 id="stats-method-heading">How the census is counted</h2>
+        <p>The Statistics Observatory publishes the same catalogue census used by the rest of Wreckship. It reads the generated summary file and does not invent a second count. A missing year stays Unknown. A missing casualty figure stays Unknown. Unknown is never shown as zero, and a recorded zero stays zero.</p>
+        <p>Integer casualty totals use only rows whose deaths field is an integer. A recorded range stays a range. A text figure, including an estimate or a parenthetical note, stays text and is never added into the integer sum. Those rows are listed separately so a reader can see what was recorded without treating the words as a number.</p>
+        <p>Cause, conflict, and country are Unavailable when the catalogue does not record them. Region, ocean, period, the ten-degree grid, and trends are Derived from coordinates, dates, or sea names. Derived labels are marked as derived. They are not catalogue countries and they are not a navigation aid.</p>
+        <p>The JSON and CSV downloads are the same summary. If the summary fails to load, the page leaves the figures blank and says the census is unavailable. It does not fill the gap with zeroes or with a guessed total. Open <a href="/data/expansion/stats-summary.json">stats-summary.json</a> or <a href="/data/expansion/stats-summary.csv">stats-summary.csv</a> to read the published file directly.</p>
+      </section>
 
       <div id="stats-root" aria-live="polite">
         <p class="stats-status" data-stats-status>Loading the published catalogue census.</p>

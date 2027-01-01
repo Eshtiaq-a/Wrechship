@@ -200,6 +200,7 @@ STATIC_PAGES: list[tuple[str, str, str, str]] = [
     ("/near-me/", "0.6", "monthly", "tool"),
     ("/compare/", "0.6", "monthly", "tool"),
     ("/shipwreck-map/", "0.8", "weekly", "hub"),
+    ("/stats/", "0.8", "weekly", "hub"),
     ("/deadliest/", "0.8", "weekly", "hub"),
     ("/on-this-day/", "0.8", "daily", "hub"),
     ("/marchioness-disaster/", "0.8", "monthly", "hub"),
