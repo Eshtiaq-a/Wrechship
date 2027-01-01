@@ -1,0 +1,192 @@
+/* T8 Challenges. Tokens come from the design kit and homepage palette. */
+
+:root {
+  --p-bg: #0a0d14;
+  --p-surface: #131824;
+  --p-ink: #e9edf3;
+  --p-muted: #8891a1;
+  --p-accent: #5ab9fc;
+  --p-accent-ink: #0a0d14;
+  --p-action: #5ab9fc;
+  --p-action-ink: #0a0d14;
+  --font-display: "Funnel Display", system-ui, sans-serif;
+  --font-text: "Funnel Sans", system-ui, sans-serif;
+  --font-body: "Funnel Sans", system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --bg: #0a0d14;
+  --bg-deep: #070b14;
+  --panel-bg: rgba(19, 24, 36, 0.92);
+  --panel-solid: #131824;
+  --panel-border: rgba(255, 255, 255, 0.1);
+  --line: rgba(125, 167, 201, 0.14);
+  --line-bright: rgba(90, 185, 252, 0.35);
+  --text: #e9edf3;
+  --text-dim: #94a3b8;
+  --accent: #5ab9fc;
+  --ferry: #2dd4bf;
+  --wx-radius-sm: 6px;
+  --wx-radius-md: 8px;
+  --wx-radius-lg: 12px;
+  --wx-focus: var(--ferry);
+  --wx-focus-offset: 3px;
+  --wx-space-1: 4px;
+  --wx-space-2: 8px;
+  --wx-space-3: 12px;
+  --wx-space-4: 16px;
+  --wx-space-5: 24px;
+  --wx-space-6: 32px;
+  --wx-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  --wx-unknown-bg: rgba(148, 163, 184, 0.16);
+  --wx-unknown-fg: #d5dee8;
+  --wx-unknown-border: rgba(148, 163, 184, 0.5);
+  --wx-derived-bg: rgba(79, 168, 255, 0.16);
+  --wx-derived-fg: #b7dcff;
+  --wx-derived-border: rgba(79, 168, 255, 0.5);
+  --wx-fact-border: var(--ferry);
+  --wx-interpret-border: var(--accent);
+  --wx-danger: #f0b4a8;
+  --wx-ok: #04211d;
+  --wx-target: 44px;
+}
+
+body.challenges-page {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--p-bg);
+  color: var(--p-ink);
+  font-family: var(--font-text);
+}
+
+.challenges-page .wx-shell {
+  padding-top: calc(var(--nav, 72px) + var(--wx-space-5));
+}
+
+.ch-intro {
+  max-width: 70ch;
+  color: var(--text-dim);
+}
+
+.ch-intro a,
+.ch-hubs a,
+.ch-targets a,
+.ch-crawl a {
+  color: var(--accent);
+}
+
+.ch-summary,
+.ch-notes,
+.ch-list {
+  display: grid;
+  gap: var(--wx-space-4);
+  margin-bottom: var(--wx-space-5);
+}
+
+.ch-badges {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--wx-space-2);
+  margin: var(--wx-space-3) 0;
+  padding: 0;
+}
+
+.ch-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--wx-derived-border);
+  background: var(--wx-derived-bg);
+  color: var(--wx-derived-fg);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+}
+
+.ch-card {
+  display: grid;
+  gap: var(--wx-space-3);
+}
+
+.ch-card.is-complete {
+  border-color: var(--wx-derived-border);
+}
+
+.ch-desc,
+.ch-hubs,
+.ch-targets {
+  margin: 0;
+  color: var(--text);
+}
+
+.ch-targets {
+  padding-left: 1.2rem;
+  display: grid;
+  gap: var(--wx-space-2);
+}
+
+.ch-targets a {
+  min-height: var(--wx-target);
+  display: inline-flex;
+  align-items: center;
+}
+
+.ch-targets .is-visited a {
+  color: var(--ferry);
+}
+
+.ch-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--wx-space-2);
+}
+
+.ch-crawl {
+  margin-top: var(--wx-space-6);
+}
+
+.challenges-page .nav[data-open="true"] .nav__links {
+  display: flex;
+}
+
+@media (max-width: 390px) {
+  .challenges-page .wx-shell {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .ch-actions,
+  .ch-summary .wx-btn,
+  .ch-actions .wx-btn {
+    width: 100%;
+  }
+
+  .ch-targets a {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ch-card {
+    transition: border-color 180ms ease, transform 180ms ease;
+  }
+
+  .ch-card:hover,
+  .ch-card:focus-within {
+    transform: translateY(-2px);
+  }
+
+  .wx-progress::-webkit-progress-value {
+    transition: width 220ms ease;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ch-card,
+  .ch-card:hover,
+  .ch-card:focus-within,
+  .wx-progress::-webkit-progress-value {
+    transition: none;
+    transform: none;
+  }
+}
