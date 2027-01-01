@@ -1,0 +1,690 @@
+/* Wreckship expansion UI kit.
+   Tokens copied from the homepage. Do not invent a second palette.
+   Load after homepage CSS: system.css, cards.css, motion.css, layout.css. */
+
+:root {
+  --p-bg: #0a0d14;
+  --p-surface: #131824;
+  --p-ink: #e9edf3;
+  --p-muted: #8891a1;
+  --p-accent: #5ab9fc;
+  --p-accent-ink: #0a0d14;
+  --p-action: #5ab9fc;
+  --p-action-ink: #0a0d14;
+  --font-display: "Funnel Display", system-ui, sans-serif;
+  --font-text: "Funnel Sans", system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 400;
+  --display-tracking: -0.03em;
+  --wx-nav-bg: linear-gradient(180deg, rgba(10, 18, 34, 0.92) 0%, rgba(11, 20, 38, 0.86) 100%);
+  --wx-nav-line: rgba(90, 185, 252, 0.14);
+  --wx-nav-link: #a7afc0;
+  --wx-nav-cta: #2548f5;
+  --wx-nav-cta-hover: #3355ff;
+  --wx-card-border: rgba(90, 185, 252, 0.16);
+  --wx-card-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
+}
+
+body.wx-page {
+  margin: 0;
+  background: var(--p-bg);
+  color: var(--p-ink);
+  font: 400 var(--t-body, 16px)/1.55 var(--font-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+.wx-page header.nav {
+  background: var(--wx-nav-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--wx-nav-line);
+  font-family: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+}
+
+.wx-page .nav__compass {
+  width: 26px;
+  height: 26px;
+  flex: none;
+  display: block;
+}
+
+.wx-page header.nav .nav__bar {
+  min-height: 70px;
+  gap: 24px;
+}
+
+@media (max-width: 639px) {
+  .wx-page header.nav {
+    height: 56px;
+  }
+  .wx-page header.nav .nav__bar {
+    min-height: 56px;
+    height: 56px;
+  }
+}
+
+.wx-page header.nav .nav__logo {
+  color: #ffffff;
+  font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.wx-page header.nav .nav__link {
+  font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  font-size: 14.5px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--wx-nav-link);
+}
+
+.wx-page header.nav .nav__link:hover,
+.wx-page header.nav .nav__link:focus-visible {
+  color: #ffffff;
+}
+
+.wx-page header.nav .nav__actions .btn--primary {
+  height: 40px;
+  padding: 0 22px;
+  border-radius: 9999px;
+  background: var(--wx-nav-cta);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: 0 2px 12px rgba(37, 72, 245, 0.28);
+}
+
+.wx-page header.nav .nav__actions .btn--primary:hover {
+  background: var(--wx-nav-cta-hover);
+  color: #ffffff;
+}
+
+.wx-main {
+  padding: calc(var(--nav, 72px) + var(--hgap, 48px)) 0 var(--padb, 72px);
+}
+
+.wx-hero {
+  margin-bottom: var(--s-8, 64px);
+}
+
+.wx-hero .pill {
+  margin-bottom: var(--s-4, 16px);
+}
+
+.wx-hero h1 {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: var(--t-h1, clamp(38px, 3.24vw + 25.4px, 72px));
+  line-height: 1.04;
+  letter-spacing: var(--display-tracking);
+  color: var(--p-ink);
+  max-width: 16ch;
+}
+
+.wx-hero .hero__lead {
+  margin-top: var(--s-5, 24px);
+  font-size: var(--t-lead, 18px);
+  line-height: 1.5;
+  max-width: 42ch;
+  color: var(--p-ink);
+}
+
+.wx-hero .wx-meta {
+  margin-top: var(--s-3, 12px);
+  font-size: var(--t-small, 14px);
+  color: var(--p-muted);
+}
+
+.wx-layout {
+  display: grid;
+  grid-template-columns: minmax(240px, 280px) minmax(0, 1fr);
+  gap: var(--card-gap, 24px);
+  align-items: start;
+}
+
+.wx-panel,
+.wx-card,
+.wx-sources,
+.wx-empty,
+.wx-table-wrap,
+.wx-callout {
+  background: var(--p-surface);
+  color: var(--p-ink);
+  border: 1px solid var(--line, color-mix(in oklab, var(--p-ink) 11%, transparent));
+  border-radius: var(--r-lg, 8px);
+  box-shadow: inset 0 1px 0 color-mix(in oklab, var(--p-ink) 6%, transparent);
+}
+
+.wx-panel,
+.wx-card,
+.wx-sources,
+.wx-empty {
+  padding: var(--card-pad, 16px);
+}
+
+.wx-panel h2,
+.wx-panel-title,
+.wx-section-title {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: var(--t-h3, 24px);
+  letter-spacing: var(--display-tracking);
+  margin: 0 0 var(--s-4, 16px);
+}
+
+.wx-panel-title {
+  margin-top: 0;
+}
+
+.wx-section-title {
+  margin-top: var(--s-8, 64px);
+}
+
+.wx-filters {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-5, 24px);
+}
+
+.wx-fieldset {
+  border: 0;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+}
+
+.wx-fieldset legend,
+.wx-label {
+  display: block;
+  float: none;
+  width: 100%;
+  padding: 0;
+  margin: 0 0 var(--s-2, 8px);
+  font-size: var(--t-label, 13px);
+  font-weight: 500;
+  color: var(--p-muted);
+}
+
+.wx-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2, 8px);
+}
+
+.wx-select,
+.wx-input {
+  width: 100%;
+  height: var(--btn-h, 44px);
+  padding: 0 var(--s-4, 16px);
+  border-radius: var(--r-btn, 4px);
+  border: 1px solid var(--line-strong, color-mix(in oklab, var(--p-ink) 20%, transparent));
+  background: var(--p-bg);
+  color: var(--p-ink);
+  font: 400 var(--t-body, 16px)/1 var(--font-text);
+}
+
+.wx-select:focus-visible,
+.wx-input:focus-visible,
+.wx-chip:focus-visible,
+.wx-btn:focus-visible,
+.wx-toggle input:focus-visible,
+.wx-range:focus-visible,
+.wx-page-btn:focus-visible,
+.wx-card a:focus-visible {
+  outline: 2px solid var(--p-action);
+  outline-offset: 2px;
+}
+
+.wx-range-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s-3, 12px);
+}
+
+.wx-range {
+  width: 100%;
+  accent-color: var(--p-accent);
+}
+
+.wx-range-value,
+.wx-card-meta,
+.wx-pager-status,
+.wx-source-note,
+.wx-progress-label {
+  font-size: var(--t-small, 14px);
+  color: var(--p-muted);
+}
+
+.wx-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2, 8px);
+}
+
+.wx-chip {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 var(--s-3, 12px);
+  border-radius: 999px;
+  border: 1px solid var(--line, color-mix(in oklab, var(--p-ink) 11%, transparent));
+  background: var(--p-surface);
+  color: var(--p-ink);
+  font-size: var(--t-label, 13px);
+  cursor: pointer;
+  transition: background-color var(--dur, 180ms) var(--ease, cubic-bezier(.2, .8, .2, 1)),
+              border-color var(--dur, 180ms) var(--ease, cubic-bezier(.2, .8, .2, 1)),
+              transform var(--dur, 180ms) var(--ease, cubic-bezier(.2, .8, .2, 1));
+}
+
+.wx-chip[aria-pressed="true"] {
+  background: color-mix(in oklab, var(--p-accent) 18%, var(--p-surface));
+  border-color: color-mix(in oklab, var(--p-accent) 45%, transparent);
+  color: var(--p-ink);
+}
+
+.wx-toggle {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3, 12px);
+  min-height: var(--btn-h, 44px);
+  cursor: pointer;
+  color: var(--p-ink);
+}
+
+.wx-toggle input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--p-accent);
+}
+
+.wx-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-2, 8px);
+  height: var(--btn-h, 44px);
+  padding: 0 var(--s-5, 24px);
+  border-radius: var(--r-btn, 4px);
+  border: 1px solid transparent;
+  font: 500 var(--t-body, 16px)/1 var(--font-text);
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color var(--dur, 180ms) var(--ease, cubic-bezier(.2, .8, .2, 1)),
+              color var(--dur, 180ms) var(--ease, cubic-bezier(.2, .8, .2, 1)),
+              border-color var(--dur, 180ms) var(--ease, cubic-bezier(.2, .8, .2, 1)),
+              transform 90ms var(--ease, cubic-bezier(.2, .8, .2, 1));
+}
+
+.wx-btn-primary {
+  background: var(--p-action);
+  color: var(--p-action-ink);
+}
+
+.wx-btn-secondary,
+.wx-btn-ghost {
+  background: var(--p-bg);
+  color: var(--p-ink);
+  border-color: var(--line-strong, color-mix(in oklab, var(--p-ink) 20%, transparent));
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .wx-btn:hover,
+  .wx-chip:hover,
+  .wx-card:hover {
+    transform: translateY(-1px);
+  }
+  .wx-btn:active {
+    transform: translateY(1px) scale(.985);
+  }
+}
+
+.wx-results {
+  display: grid;
+  gap: var(--card-gap, 16px);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.wx-card {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  transition: transform var(--dur, 180ms) var(--ease, cubic-bezier(.2, .8, .2, 1)),
+              border-color var(--dur, 180ms) var(--ease, cubic-bezier(.2, .8, .2, 1));
+}
+
+.wx-card-title {
+  margin: 0 0 var(--s-2, 8px);
+  font-family: var(--font-text);
+  font-size: var(--t-card, 18px);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.wx-card-title a {
+  color: var(--p-ink);
+  text-decoration: none;
+}
+
+.wx-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2, 8px) var(--s-4, 16px);
+}
+
+.wx-badge {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: var(--r-sm, 4px);
+  font: 500 var(--t-label, 13px)/1 var(--font-text);
+  border: 1px solid transparent;
+}
+
+.wx-badge-unknown,
+.wx-badge-unavailable {
+  color: var(--p-ink);
+  background: color-mix(in oklab, var(--p-ink) 6%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--p-ink) 8%, transparent);
+}
+
+.wx-badge-derived {
+  color: var(--p-accent-ink);
+  background: var(--p-accent);
+}
+
+.wx-table-wrap {
+  overflow-x: auto;
+}
+
+.wx-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--t-body, 16px);
+}
+
+.wx-table th,
+.wx-table td {
+  text-align: left;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line, color-mix(in oklab, var(--p-ink) 11%, transparent));
+  vertical-align: top;
+}
+
+.wx-table th {
+  font-size: var(--t-label, 13px);
+  font-weight: 500;
+  color: var(--p-muted);
+  background: color-mix(in oklab, var(--p-bg) 55%, var(--p-surface));
+}
+
+.wx-table a {
+  color: var(--p-accent);
+}
+
+.wx-pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3, 12px);
+  margin-top: var(--s-4, 16px);
+}
+
+.wx-pager-nav {
+  display: flex;
+  gap: var(--s-2, 8px);
+}
+
+.wx-page-btn {
+  min-width: var(--btn-h, 44px);
+  height: var(--btn-h, 44px);
+  padding: 0 var(--s-3, 12px);
+  border-radius: var(--r-btn, 4px);
+  border: 1px solid var(--line-strong, color-mix(in oklab, var(--p-ink) 20%, transparent));
+  background: var(--p-bg);
+  color: var(--p-ink);
+  font: 500 var(--t-small, 14px)/1 var(--font-text);
+  cursor: pointer;
+}
+
+.wx-page-btn[aria-current="page"] {
+  border-color: var(--p-accent);
+  color: var(--p-accent);
+}
+
+.wx-page-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.wx-empty {
+  text-align: left;
+}
+
+.wx-empty p {
+  color: var(--p-muted);
+  max-width: 46ch;
+}
+
+.wx-skeleton {
+  display: grid;
+  gap: var(--s-3, 12px);
+}
+
+.wx-skel {
+  display: block;
+  height: 14px;
+  border-radius: var(--r-sm, 4px);
+  background: color-mix(in oklab, var(--p-ink) 10%, var(--p-surface));
+  opacity: 0.7;
+}
+
+.wx-skel-lg { height: 22px; width: 62%; }
+.wx-skel-md { width: 88%; }
+.wx-skel-sm { width: 44%; }
+
+.wx-sources ol,
+.wx-sources ul {
+  margin: 0;
+  padding-left: 1.25em;
+  list-style-position: outside;
+}
+
+.wx-sources ol {
+  list-style-type: decimal;
+}
+
+.wx-sources ul {
+  list-style-type: disc;
+}
+
+.wx-sources li {
+  margin: 0 0 var(--s-2, 8px);
+  padding: 0;
+}
+
+.wx-callout {
+  padding: var(--s-4, 16px);
+  margin: 0 0 var(--s-4, 16px);
+  border-left: 3px solid var(--p-accent);
+}
+
+.wx-callout h3 {
+  margin: 0 0 var(--s-2, 8px);
+  font-size: var(--t-label, 13px);
+  font-weight: 500;
+  color: var(--p-accent);
+}
+
+.wx-callout-interpret {
+  border-left-color: var(--p-ink);
+}
+
+.wx-callout-interpret h3 {
+  color: var(--p-ink);
+}
+
+.wx-progress-wrap {
+  display: grid;
+  gap: var(--s-2, 8px);
+}
+
+.wx-progress-label {
+  display: flex;
+  justify-content: space-between;
+}
+
+.wx-progress {
+  width: 100%;
+  height: 8px;
+  appearance: none;
+  -webkit-appearance: none;
+  accent-color: var(--p-accent);
+  border: 0;
+  border-radius: 999px;
+  overflow: hidden;
+  background: color-mix(in oklab, var(--p-ink) 10%, var(--p-bg));
+  color: var(--p-accent);
+}
+
+.wx-progress::-webkit-progress-bar {
+  background: color-mix(in oklab, var(--p-ink) 10%, var(--p-bg));
+}
+
+.wx-progress::-webkit-progress-value,
+.wx-progress::-moz-progress-bar {
+  background: var(--p-accent);
+}
+
+.wx-progress-track {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: color-mix(in oklab, var(--p-ink) 10%, var(--p-bg));
+}
+
+.wx-progress-fill {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--p-accent);
+  border-radius: inherit;
+}
+
+.wx-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(7, 11, 20, 0.72);
+}
+
+.wx-backdrop[hidden] {
+  display: none;
+}
+
+.wx-dialog {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 90;
+  width: min(420px, calc(100vw - 32px));
+}
+
+.wx-toast-region {
+  position: fixed;
+  right: 16px;
+  top: calc(var(--nav, 72px) + 12px);
+  bottom: auto;
+  z-index: 70;
+  display: grid;
+  gap: 8px;
+  width: min(360px, calc(100vw - 32px));
+  pointer-events: none;
+}
+
+.wx-toast {
+  pointer-events: auto;
+  background: var(--p-surface);
+  color: var(--p-ink);
+  border: 1px solid var(--wx-card-border);
+  border-radius: var(--r-md, 6px);
+  padding: 12px 14px;
+  box-shadow: var(--wx-card-shadow);
+}
+
+.wx-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+
+.wx-stack { display: grid; gap: var(--s-4, 16px); }
+
+@media (max-width: 860px) {
+  .wx-layout { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 639px) {
+  .wx-range-row { grid-template-columns: 1fr; }
+  .wx-toast-region { top: calc(56px + 12px); }
+}
+
+@media (max-width: 390px) {
+  .wx-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+  }
+  .wx-table,
+  .wx-table tbody,
+  .wx-table tr,
+  .wx-table td {
+    display: block;
+    width: 100%;
+  }
+  .wx-table tr {
+    background: var(--p-surface);
+    border: 1px solid var(--line, color-mix(in oklab, var(--p-ink) 11%, transparent));
+    border-radius: var(--r-lg, 8px);
+    margin-bottom: var(--s-3, 12px);
+    padding: var(--s-3, 12px) 0;
+  }
+  .wx-table td {
+    border-bottom: 0;
+    padding: 8px 16px;
+  }
+  .wx-table td::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 2px;
+    font-size: var(--t-label, 13px);
+    color: var(--p-muted);
+  }
+  .wx-table-wrap {
+    overflow: visible;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wx-btn,
+  .wx-chip,
+  .wx-card {
+    transition: none;
+    transform: none !important;
+  }
+}
