@@ -1539,16 +1539,81 @@ type: funnel (Funnel Display / Funnel Sans + DM Mono)
       }
     }
 
-    @media (max-width: 880px) {
+    #globeCanvas {
+      touch-action: none;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
+    #sidebarClose {
+      display: none;
+    }
+
+    #detail .dhandle {
+      display: none;
+    }
+
+    /* Unified Mobile & Tablet Globe Experience (<= 1023px) — Desktop >= 1024px untouched */
+    @media (max-width: 1023px) {
+      .globe-nav-stats {
+        display: none;
+      }
+
+      header.nav .nav__bar {
+        padding-inline: 12px;
+        gap: 10px;
+      }
+
+      #headerNavContainer {
+        flex: 1 1 auto;
+        max-width: none;
+        min-width: 0;
+        padding-inline: 0;
+      }
+
+      #headerNavContainer .searchRow input {
+        font-size: 16px;
+        height: 38px;
+      }
+
+      header.nav .nav__actions .btn--primary {
+        height: 36px;
+        padding: 0 12px;
+        font-size: 13px;
+        white-space: nowrap;
+      }
+
       #sidebar {
         transform: translateX(-100%);
-        width: 88vw;
+        width: min(88vw, 340px);
         max-width: 344px;
         z-index: 50;
+        padding-bottom: env(safe-area-inset-bottom);
       }
 
       #sidebar.open {
         transform: translateX(0);
+      }
+
+      #sidebar .sb-inner {
+        min-width: 0;
+        width: 100%;
+      }
+
+      #sidebarClose {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid var(--globe-line);
+        color: var(--globe-text);
+        font-size: 16px;
+        cursor: pointer;
+        flex: none;
+        margin-left: auto;
       }
 
       #sidebarToggle {
@@ -1557,20 +1622,30 @@ type: funnel (Funnel Display / Funnel Sans + DM Mono)
 
       #menuBtn {
         display: inline-flex;
+        min-height: 44px;
+        padding: 0 14px;
+        top: calc(var(--nav) + 12px);
+        left: 12px;
       }
 
       #controls {
         top: calc(var(--nav) + 12px);
         bottom: auto;
-        right: 14px;
+        right: 12px;
+        z-index: 25;
+      }
+
+      #controls button {
+        min-width: 44px;
+        min-height: 44px;
       }
 
       #timelineBottom {
-        bottom: 18px;
+        bottom: calc(14px + env(safe-area-inset-bottom));
         left: 50%;
         right: auto;
         transform: translateX(-50%);
-        width: 92%;
+        width: calc(100% - 24px);
         min-width: 0;
         padding: 8px 14px;
       }
@@ -1579,26 +1654,119 @@ type: funnel (Funnel Display / Funnel Sans + DM Mono)
         display: none;
       }
 
-      #detail {
-        width: 100%;
-      }
-
       #overlay {
         left: 0;
       }
 
+      #detail {
+        position: fixed;
+        top: auto;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        width: 100%;
+        max-height: 76dvh;
+        z-index: 55;
+        border-left: none;
+        border-top: 1px solid var(--line-bright);
+        border-radius: 18px 18px 0 0;
+        transform: translateY(100%);
+        padding-bottom: calc(16px + env(safe-area-inset-bottom));
+      }
+
+      #detail.open {
+        transform: translateY(0);
+      }
+
+      #detail .dhandle {
+        display: block;
+        width: 38px;
+        height: 4px;
+        border-radius: 999px;
+        background: rgba(233, 237, 243, 0.28);
+        margin: 10px auto 2px;
+      }
+
+      #detail .dclose {
+        top: 14px;
+        right: 14px;
+        width: 40px;
+        height: 40px;
+        transform: none;
+        border-radius: 10px;
+      }
+
+      #detail .dclose span {
+        transform: none;
+      }
+
+      #detail .dhead {
+        padding: 14px 56px 16px 20px;
+      }
+
+      #clusterPicker {
+        position: fixed !important;
+        left: 12px !important;
+        right: 12px !important;
+        top: auto !important;
+        bottom: calc(16px + env(safe-area-inset-bottom)) !important;
+        width: auto;
+        max-width: none;
+        max-height: 55dvh;
+        border-radius: 16px;
+        z-index: 56;
+      }
+
+      #clusterPicker .cp-item {
+        min-height: 44px;
+      }
+
       #tourControls {
         top: auto;
-        bottom: 78px;
+        bottom: calc(74px + env(safe-area-inset-bottom));
         font-size: 12.5px;
         padding: 6px 12px;
         gap: 8px;
         max-width: 94vw;
       }
+
+      body.globe-search-focused #timelineBottom,
+      body.globe-search-focused #controls {
+        opacity: 0;
+        pointer-events: none;
+      }
+    }
+
+    @media (max-width: 639px) {
+      header.nav .nav__bar {
+        min-height: var(--nav);
+        height: var(--nav);
+        gap: 8px;
+        padding-inline: 10px;
+      }
+    }
+
+    @media (max-width: 420px) {
+      header.nav .nav__logo span {
+        display: none;
+      }
+      #detail .grid2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (pointer: coarse) {
+      .yearRow .sliders input[type=range]::-webkit-slider-thumb {
+        width: 22px;
+        height: 22px;
+      }
+      .yearRow .sliders {
+        height: 36px;
+      }
     }
   </style>
   <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
-  <script src="/assets/assets/backgrounds/backgrounds.js"></script>
+  <script defer src="/assets/assets/backgrounds/backgrounds.js"></script>
   <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
 </head>
 
@@ -1707,6 +1875,10 @@ type: funnel (Funnel Display / Funnel Sans + DM Mono)
     <aside id="sidebar" aria-label="Search, filters, and incident log">
       <div class="sb-inner">
         <div id="sidebarNavContainer" style="margin-bottom: 12px;">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+            <span style="font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-dim);">Filters &amp; Incident Log</span>
+            <button id="sidebarClose" type="button" aria-label="Close filters and list">✕</button>
+          </div>
           <div class="center-nav" id="centerNav" style="display: flex; flex-direction: column; gap: 12px; pointer-events: auto;">
             <div id="onThisDay" style="padding: 11px 14px; background: rgba(10, 13, 20, 0.72); border-radius: var(--r-md); font-size: 13px; line-height: 1.45; color: var(--text-dim);">
               On this day: Loading...
@@ -1800,6 +1972,7 @@ type: funnel (Funnel Display / Funnel Sans + DM Mono)
 
     <div id="overlay"></div>
     <aside id="detail" aria-label="Incident record details">
+      <div class="dhandle" aria-hidden="true"></div>
       <button class="dclose" id="detailClose" type="button" aria-label="Close detail panel"><span>✕</span></button>
       <div class="dhead">
         <div class="badge" id="dBadge"><span class="sw"></span><span id="dBadgeText"></span></div>
@@ -1848,15 +2021,12 @@ type: funnel (Funnel Display / Funnel Sans + DM Mono)
   <script type="module" src="/assets/assets/system.js"></script>
   <script type="module" src="/assets/assets/layout/layout.js"></script>
 
-  <!-- Original Curated + EMODnet Data Catalogues -->
-  <script src="/data/incidents.js"></script>
-  <script src="/emodnet_data.js"></script>
-
-  <!-- Original Full-Featured 3D Globe Engine -->
+  <!-- Desktop loads full scripts asynchronously via boot loader; Mobile uses compact globe-slim.json (0 bytes of incidents.js) -->
   <script>
     (function () {
       "use strict";
 
+      const IS_MOBILE_GLOBE = window.matchMedia('(max-width: 1023px)').matches;
       const appEl = document.getElementById('app');
 
       function getStageSize() {
@@ -2421,10 +2591,17 @@ type: funnel (Funnel Display / Funnel Sans + DM Mono)
       });
 
       searchInput.addEventListener('focus', (e) => {
+        if (IS_MOBILE_GLOBE) document.body.classList.add('globe-search-focused');
         if (e.target.value.trim()) {
           stopAutoRotate();
           renderSearchDropdown(e.target.value);
         }
+      });
+
+      searchInput.addEventListener('blur', () => {
+        setTimeout(() => {
+          document.body.classList.remove('globe-search-focused');
+        }, 180);
       });
 
       searchInput.addEventListener('keydown', (e) => {
@@ -2468,29 +2645,11 @@ type: funnel (Funnel Display / Funnel Sans + DM Mono)
       /* ============================= UI: DETAIL PANEL ============================= */
       const detailEl = document.getElementById('detail');
       const overlayEl = document.getElementById('overlay');
+      const mobileDetailChunkCache = new Map();
 
-      function openDetail(inc) {
-        const m = CLASS_META[inc.cls] || CLASS_META.unknown;
-        document.getElementById('dBadge').style.color = m.css;
-        document.getElementById('dBadgeText').textContent = m.label;
-        document.getElementById('dName').textContent = inc.name;
-        const yearDisplay = incidentYear(inc) !== null ? incidentYear(inc) : 'Unknown';
-        document.getElementById('dSub').textContent = yearDisplay + " · " + inc.sea;
-        document.getElementById('dDate').textContent = fmtDate(inc);
-        document.getElementById('dDeaths').textContent = fmtDeaths(inc.deaths);
-        document.getElementById('dCoords').textContent = fmtCoords(inc.lat, inc.lon);
-        document.getElementById('dSea').textContent = inc.sea;
-        document.getElementById('dDesc').textContent = inc.desc;
-
-        const imgEl = document.getElementById('dImg');
-        imgEl.style.display = 'none';
-        imgEl.src = '';
-        imgEl.alt = inc.name ? (inc.name + ' historical image') : '';
-
-        let wikiTitle = null;
-
-        const srcEl = document.getElementById('dSources');
+      function renderDetailSources(inc, srcEl) {
         srcEl.innerHTML = '';
+        let wikiTitle = null;
 
         // 1. Dedicated Wreckship detail page link for this wreck
         const wreckSlug = wreckRecordSlug(inc.name);
@@ -2526,9 +2685,11 @@ type: funnel (Funnel Display / Funnel Sans + DM Mono)
           });
         }
 
-        if (wikiTitle) {
+        const imgEl = document.getElementById('dImg');
+        if (wikiTitle && imgEl) {
           const api = `https://en.wikipedia.org/w/api.php?action=query&prop=pageimages&format=json&piprop=original|thumbnail&pithumbsize=600&titles=${encodeURIComponent(wikiTitle)}&origin=*`;
           fetch(api).then(r => r.json()).then(data => {
+            if (selectedIncident !== inc) return;
             const pages = data.query?.pages;
             if (pages) {
               const first = Object.keys(pages)[0];
@@ -2548,6 +2709,53 @@ type: funnel (Funnel Display / Funnel Sans + DM Mono)
               }
             }
           }).catch(() => { });
+        }
+      }
+
+      function openDetail(inc) {
+        if (IS_MOBILE_GLOBE && typeof sidebarEl !== 'undefined' && sidebarEl) {
+          sidebarEl.classList.remove('open');
+        }
+        const m = CLASS_META[inc.cls] || CLASS_META.unknown;
+        document.getElementById('dBadge').style.color = m.css;
+        document.getElementById('dBadgeText').textContent = m.label;
+        document.getElementById('dName').textContent = inc.name;
+        const yearDisplay = incidentYear(inc) !== null ? incidentYear(inc) : 'Unknown';
+        document.getElementById('dSub').textContent = yearDisplay + " · " + inc.sea;
+        document.getElementById('dDate').textContent = fmtDate(inc);
+        document.getElementById('dDeaths').textContent = fmtDeaths(inc.deaths);
+        document.getElementById('dCoords').textContent = fmtCoords(inc.lat, inc.lon);
+        document.getElementById('dSea').textContent = inc.sea;
+
+        const descEl = document.getElementById('dDesc');
+        const imgEl = document.getElementById('dImg');
+        imgEl.style.display = 'none';
+        imgEl.src = '';
+        imgEl.alt = inc.name ? (inc.name + ' historical image') : '';
+
+        const srcEl = document.getElementById('dSources');
+        renderDetailSources(inc, srcEl);
+
+        if (inc.desc) {
+          descEl.textContent = inc.desc;
+        } else if (inc._chunk != null) {
+          descEl.textContent = 'Loading archival summary…';
+          const cid = inc._chunk;
+          const pChunk = mobileDetailChunkCache.has(cid)
+            ? mobileDetailChunkCache.get(cid)
+            : fetch('/data/globe-detail/c-' + cid + '.json').then(r => r.json()).catch(() => null);
+          mobileDetailChunkCache.set(cid, pChunk);
+          Promise.resolve(pChunk).then(rows => {
+            if (Array.isArray(rows) && rows[inc._idx]) {
+              inc.desc = rows[inc._idx][0] || '';
+              inc.src = Array.isArray(rows[inc._idx][1]) ? rows[inc._idx][1] : [];
+            }
+            if (selectedIncident !== inc) return;
+            descEl.textContent = inc.desc || 'Historical wreck record archived in Wreckship.';
+            renderDetailSources(inc, srcEl);
+          });
+        } else {
+          descEl.textContent = 'Historical wreck record archived in Wreckship.';
         }
 
         document.getElementById('dPrecision').textContent = inc.precision === 'exact'
@@ -2584,6 +2792,10 @@ type: funnel (Funnel Display / Funnel Sans + DM Mono)
       }
 
       function handleManualClose() {
+        if (sidebarEl && sidebarEl.classList.contains('open')) {
+          sidebarEl.classList.remove('open');
+          if (!detailEl.classList.contains('open')) overlayEl.classList.remove('show');
+        }
         if (tourActive) {
           exitTour();
         } else {
@@ -2593,9 +2805,47 @@ type: funnel (Funnel Display / Funnel Sans + DM Mono)
       document.getElementById('detailClose').onclick = handleManualClose;
       overlayEl.onclick = handleManualClose;
 
+      // Mobile bottom sheet swipe-down-to-close gesture
+      if (detailEl) {
+        let sheetTouchStartY = 0;
+        let sheetTracking = false;
+        detailEl.addEventListener('touchstart', (e) => {
+          if (!IS_MOBILE_GLOBE || e.touches.length !== 1 || detailEl.scrollTop > 0) return;
+          sheetTouchStartY = e.touches[0].clientY;
+          sheetTracking = true;
+        }, { passive: true });
+        detailEl.addEventListener('touchend', (e) => {
+          if (!sheetTracking) return;
+          sheetTracking = false;
+          const endY = (e.changedTouches && e.changedTouches[0]) ? e.changedTouches[0].clientY : sheetTouchStartY;
+          if (endY - sheetTouchStartY > 75 && detailEl.scrollTop <= 0) {
+            handleManualClose();
+          }
+        }, { passive: true });
+      }
+
       /* ============================= MOBILE SIDEBAR ============================= */
       const sidebarEl = document.getElementById('sidebar');
-      document.getElementById('menuBtn').onclick = () => sidebarEl.classList.toggle('open');
+      const closeMobileSidebar = () => {
+        if (!sidebarEl) return;
+        sidebarEl.classList.remove('open');
+        if (!detailEl || !detailEl.classList.contains('open')) overlayEl.classList.remove('show');
+      };
+      document.getElementById('menuBtn').onclick = () => {
+        const opening = !sidebarEl.classList.contains('open');
+        sidebarEl.classList.toggle('open', opening);
+        if (opening) {
+          if (detailEl && detailEl.classList.contains('open')) closeDetail(false);
+          overlayEl.classList.add('show');
+        } else {
+          closeMobileSidebar();
+        }
+      };
+      const sidebarCloseBtn = document.getElementById('sidebarClose');
+      if (sidebarCloseBtn) sidebarCloseBtn.onclick = closeMobileSidebar;
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && sidebarEl && sidebarEl.classList.contains('open')) closeMobileSidebar();
+      });
 
       /* ============================= SIDEBAR COLLAPSE ============================= */
       const sidebarToggle = document.getElementById('sidebarToggle');
@@ -2766,8 +3016,8 @@ type: funnel (Funnel Display / Funnel Sans + DM Mono)
           requestAnimationFrame(stepEntrance);
         }
 
-        renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: !IS_MOBILE_GLOBE, alpha: true, powerPreference: 'high-performance' });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, IS_MOBILE_GLOBE ? 1.5 : 2));
         renderer.setSize(stage.w, stage.h);
 
         let starMaterials = [];
@@ -2788,7 +3038,7 @@ type: funnel (Funnel Display / Funnel Sans + DM Mono)
         const starTex = makeStarTexture();
 
         (function buildStarfield() {
-          const count = 2800;
+          const count = IS_MOBILE_GLOBE ? 900 : 2800;
           const pos = new Float32Array(count * 3);
           for (let i = 0; i < count; i++) {
             const r = 55 + Math.random() * 140;
@@ -2816,7 +3066,7 @@ type: funnel (Funnel Display / Funnel Sans + DM Mono)
         window.moonGroup.position.set(7.5, 4.6, 0);
         spaceGroup.add(window.moonGroup);
         const moonMat = new THREE.MeshPhongMaterial({ color: 0xc8cad2, shininess: 4, emissive: 0x0a0f18 });
-        window.moonMesh = new THREE.Mesh(new THREE.SphereGeometry(0.85, 32, 32), moonMat);
+        window.moonMesh = new THREE.Mesh(new THREE.SphereGeometry(0.85, IS_MOBILE_GLOBE ? 20 : 32, IS_MOBILE_GLOBE ? 20 : 32), moonMat);
         window.moonGroup.add(window.moonMesh);
         const moonLoader = new THREE.TextureLoader();
         moonLoader.crossOrigin = 'anonymous';
@@ -2852,8 +3102,8 @@ type: funnel (Funnel Display / Funnel Sans + DM Mono)
         window.camera = camera;
         window.updateMarkerSizes = updateMarkerSizes;
 
-        // Opaque base Earth sphere
-        const geo = new THREE.SphereGeometry(RADIUS, 64, 64);
+        // Opaque base Earth sphere (mobile uses lighter 40x40 sphere, desktop keeps 64x64)
+        const geo = new THREE.SphereGeometry(RADIUS, IS_MOBILE_GLOBE ? 40 : 64, IS_MOBILE_GLOBE ? 40 : 64);
         const fallbackMat = new THREE.MeshPhongMaterial({ color: 0x0a1e2e, emissive: 0x050e18, shininess: 8, transparent: false });
         const globeMesh = new THREE.Mesh(geo, fallbackMat);
         globeGroup.add(globeMesh);
@@ -2874,7 +3124,7 @@ type: funnel (Funnel Display / Funnel Sans + DM Mono)
         globeGroup.add(gridGroup);
 
         // Atmosphere glow matching homepage cornflower/ocean palette
-        const glowGeo = new THREE.SphereGeometry(RADIUS * 1.04, 48, 48);
+        const glowGeo = new THREE.SphereGeometry(RADIUS * 1.04, IS_MOBILE_GLOBE ? 24 : 48, IS_MOBILE_GLOBE ? 24 : 48);
         const glowMat = new THREE.MeshBasicMaterial({ color: 0x5ab9fc, transparent: true, opacity: 0.065, side: THREE.BackSide });
         globeGroup.add(new THREE.Mesh(glowGeo, glowMat));
 
@@ -2946,6 +3196,7 @@ type: funnel (Funnel Display / Funnel Sans + DM Mono)
         canvas.addEventListener('pointerdown', onDown);
         canvas.addEventListener('pointermove', onMove);
         canvas.addEventListener('pointerup', onUp);
+        canvas.addEventListener('pointercancel', onUp);
         canvas.addEventListener('wheel', onWheel, { passive: false });
         canvas.addEventListener('dblclick', () => { camera.position.z = 13; globeGroup.rotation.x = 0.3; globeGroup.rotation.y = 0; updateMarkerSizes(); });
         window.addEventListener('resize', onResize);
@@ -3065,7 +3316,29 @@ type: funnel (Funnel Display / Funnel Sans + DM Mono)
         clusterPickerEl.style.top = top + 'px';
       }
 
+      const activePointers = new Map();
+      let pinchStartDist = 0;
+      let pinchStartZoom = 13;
+
+      function getPinchDistance() {
+        const pts = Array.from(activePointers.values());
+        if (pts.length < 2) return 0;
+        return Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+      }
+
       function onDown(e) {
+        activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (activePointers.size === 2) {
+          dragging = false;
+          draggingMoon = false;
+          pinchStartDist = getPinchDistance();
+          pinchStartZoom = camera.position.z;
+          return;
+        }
+
+        if (raycaster && raycaster.params && raycaster.params.Points) {
+          raycaster.params.Points.threshold = (e.pointerType === 'touch') ? 0.22 : 0.1;
+        }
         const rect = canvas.getBoundingClientRect();
         mouse.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
         mouse.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
@@ -3097,6 +3370,19 @@ type: funnel (Funnel Display / Funnel Sans + DM Mono)
       }
 
       function onMove(e) {
+        if (activePointers.has(e.pointerId)) {
+          activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        }
+        if (activePointers.size === 2) {
+          const curDist = getPinchDistance();
+          if (pinchStartDist > 10 && curDist > 10) {
+            const scale = pinchStartDist / curDist;
+            camera.position.z = Math.max(6.5, Math.min(25, pinchStartZoom * scale));
+            updateMarkerSizes();
+          }
+          return;
+        }
+
         if (draggingMoon) {
           const dx = e.clientX - lastMoonX, dy = e.clientY - lastMoonY;
           if (window.moonGroup) {
@@ -3116,6 +3402,9 @@ type: funnel (Funnel Display / Funnel Sans + DM Mono)
           lastX = e.clientX; lastY = e.clientY;
           return;
         }
+
+        // Skip expensive per-move raycasting on touch screens
+        if (e.pointerType === 'touch') return;
 
         const rect = canvas.getBoundingClientRect();
         mouse.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
@@ -3163,12 +3452,17 @@ type: funnel (Funnel Display / Funnel Sans + DM Mono)
       }
 
       function onUp(e) {
+        activePointers.delete(e.pointerId);
+        if (activePointers.size < 2) pinchStartDist = 0;
         canvas.classList.remove('dragging');
         if (draggingMoon) {
           draggingMoon = false;
           return;
         }
-        if (dragging && Math.hypot(e.clientX - downX, e.clientY - downY) < 6) {
+        if (e.type !== 'pointercancel' && dragging && Math.hypot(e.clientX - downX, e.clientY - downY) < (e.pointerType === 'touch' ? 12 : 6)) {
+          if (raycaster && raycaster.params && raycaster.params.Points) {
+            raycaster.params.Points.threshold = (e.pointerType === 'touch') ? 0.22 : 0.1;
+          }
           const rect = canvas.getBoundingClientRect();
           mouse.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
           mouse.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
@@ -3344,8 +3638,10 @@ type: funnel (Funnel Display / Funnel Sans + DM Mono)
       }
 
       let pulseTime = 0;
+      let animRafId = 0;
       function animate() {
-        requestAnimationFrame(animate);
+        if (document.hidden) { animRafId = 0; return; }
+        animRafId = requestAnimationFrame(animate);
         if (autoRotate && !dragging) globeGroup.rotation.y += 0.0015;
         if (!dragging) {
           velX *= 0.95;
@@ -3371,6 +3667,11 @@ type: funnel (Funnel Display / Funnel Sans + DM Mono)
         }
         renderer.render(scene, camera);
       }
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && !animRafId && renderer && scene && camera) {
+          animate();
+        }
+      });
 
       /* ============================= ON THIS DAY & GUIDED MAP TOUR ============================= */
       function updateOnThisDay() {
@@ -3541,8 +3842,62 @@ type: funnel (Funnel Display / Funnel Sans + DM Mono)
         }
       }
 
-      /* ============================= BOOT VIA ORIGINAL WEB WORKER ============================= */
-      function boot() {
+      /* ============================= BOOT VIA WORKER (DESKTOP) OR SLIM JSON (MOBILE) ============================= */
+      function loadScriptSequential(src) {
+        return new Promise((resolve) => {
+          const s = document.createElement('script');
+          s.src = src;
+          s.async = false;
+          s.onload = resolve;
+          s.onerror = resolve;
+          document.body.appendChild(s);
+        });
+      }
+
+      async function bootMobileSlim() {
+        try {
+          const res = await fetch('/data/globe-slim.json');
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const slim = await res.json();
+          const { cats, seas, precisions, incidentTypes, items } = slim;
+          const clean = new Array(items.length);
+          for (let i = 0; i < items.length; i++) {
+            const t = items[i];
+            const yr = t[4];
+            const mo = t[5];
+            const dy = t[6];
+            clean[i] = {
+              name: t[0],
+              lat: t[1],
+              lon: t[2],
+              cls: cats[t[3]] || 'unknown',
+              _year: yr !== null && yr !== undefined ? yr : -Infinity,
+              _iso: t[12] || '',
+              dateInfo: { year: yr, month: mo, day: dy, iso: t[12] || null, raw: t[7] || '' },
+              date: t[7] || '',
+              sea: seas[t[8]] || 'Unknown',
+              deaths: t[9],
+              precision: precisions[t[10]] || 'unknown',
+              incidentType: incidentTypes[t[11]] || 'shipwreck',
+              _chunk: t[13],
+              _idx: t[14],
+              desc: '',
+              src: []
+            };
+          }
+          INCIDENTS_CLEAN = clean;
+          ALL_INCIDENTS = clean;
+          finishBoot();
+          return;
+        } catch (err) {
+          console.warn('[globe] slim payload fallback to full catalogue', err);
+          await bootDesktopFull();
+        }
+      }
+
+      async function bootDesktopFull() {
+        await loadScriptSequential('/data/incidents.js');
+        await loadScriptSequential('/emodnet_data.js');
         const incidentData = (typeof INCIDENTS !== 'undefined' && INCIDENTS) ? INCIDENTS : [];
         const emodnetData = (typeof EMODNET_INCIDENTS !== 'undefined' && EMODNET_INCIDENTS) ? EMODNET_INCIDENTS : [];
 
@@ -3556,6 +3911,14 @@ type: funnel (Funnel Display / Funnel Sans + DM Mono)
           INCIDENTS: incidentData,
           EMODNET_INCIDENTS: emodnetData
         });
+      }
+
+      function boot() {
+        if (IS_MOBILE_GLOBE) {
+          bootMobileSlim();
+        } else {
+          bootDesktopFull();
+        }
       }
 
       function normalizeWreckKey(value) {
