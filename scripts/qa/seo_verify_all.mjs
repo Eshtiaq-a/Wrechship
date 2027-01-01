@@ -80,15 +80,33 @@ function resolveDistHtmlPath(urlPath) {
   return candidates.find((p) => fs.existsSync(p) && fs.statSync(p).isFile()) || null;
 }
 
+let _ssrSlugSet = null;
+function getSsrSlugSet() {
+  if (_ssrSlugSet === null) {
+    try {
+      const idx = JSON.parse(fs.readFileSync(path.join(DIST, 'data', 'shards', 'index.json'), 'utf8'));
+      _ssrSlugSet = new Set(Object.keys(idx.slugs || {}));
+    } catch {
+      _ssrSlugSet = new Set();
+    }
+  }
+  return _ssrSlugSet;
+}
+
 function urlExistsInDist(urlPath) {
   const clean = urlPath.split('#')[0].split('?')[0];
   if (clean === '/' || clean === '') return fs.existsSync(path.join(DIST, 'index.html'));
   const rel = clean.replace(/^\/+/, '').replace(/\/+$/, '');
-  return (
+  if (
     fs.existsSync(path.join(DIST, rel, 'index.html')) ||
     fs.existsSync(path.join(DIST, rel)) ||
     fs.existsSync(path.join(DIST, `${rel}.html`))
-  );
+  ) {
+    return true;
+  }
+  const m = rel.match(/^wreck\/([^/]+)$/);
+  if (m && getSsrSlugSet().has(m[1])) return true;
+  return false;
 }
 
 async function createMockAssets() {

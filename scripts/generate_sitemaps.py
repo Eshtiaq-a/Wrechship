@@ -353,6 +353,24 @@ def collect_deployed_static_wrecks(aliases: dict[str, str]) -> tuple[dict[str, s
     if skipped_orphaned:
         print(f"  filtered orphaned static slugs missing from SSR shards index: {skipped_orphaned:,}")
 
+    # Phase 2: Also include all verified SSR full-story dossiers from data/notable_histories.json
+    # so Googlebot discovers and prioritizes all 1,150+ famous & military full-story pages (+0 static files)
+    notable_path = ROOT / "data" / "notable_histories.json"
+    added_ssr_stories = 0
+    if notable_path.exists() and ssr_slugs is not None:
+        try:
+            nh_wrecks = (json.loads(notable_path.read_text(encoding="utf-8")) or {}).get("wrecks") or {}
+            for slug in sorted(nh_wrecks.keys()):
+                if slug in wrecks or slug in alias_set:
+                    continue
+                if slug in ssr_slugs:
+                    wrecks[slug] = slug
+                    added_ssr_stories += 1
+        except Exception:
+            pass
+    if added_ssr_stories:
+        print(f"  added verified SSR full-story dossiers from notable_histories.json: {added_ssr_stories:,}")
+
     stats = {
         "records": len(wrecks) + len(alias_collapsed) + skipped_orphaned,
         "skipped_nameless": skipped_noindex,
