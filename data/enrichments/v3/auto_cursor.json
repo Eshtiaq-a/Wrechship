@@ -1,8 +1,8 @@
 {
-  "next_offset": 4800,
+  "next_offset": 5000,
   "batch_size": 1000,
   "milestone_every": 3000,
   "last_milestone_audited": 2000,
-  "paused_for_audit": false,
+  "paused_for_audit": true,
   "total_catalogue": 20930
 }
