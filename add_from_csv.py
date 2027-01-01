@@ -2,8 +2,12 @@ import csv
 import re
 import os
 
-csv_file = '/Users/eshtiaqahmad/Downloads/shipwrecks_1901_2026_exact_coordinates.csv'
-html_file = '/Users/eshtiaqahmad/Downloads/ship wrech /index.html'
+_ROOT = os.path.dirname(os.path.abspath(__file__))
+csv_file = os.environ.get(
+    'WRECKSHIP_CSV',
+    '/Users/eshtiaqahmad/Downloads/shipwrecks_1901_2026_exact_coordinates.csv',
+)
+html_file = os.environ.get('WRECKSHIP_INDEX_HTML', os.path.join(_ROOT, 'index.html'))
 
 def parse_coords(c_str):
     if not c_str: return None, None

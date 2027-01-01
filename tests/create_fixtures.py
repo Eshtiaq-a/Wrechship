@@ -7,7 +7,7 @@ Contains representative test records for unit testing.
 import json
 from pathlib import Path
 
-FIXTURE_DIR = Path("/Users/eshtiaqahmad/ship wrech /tests/fixtures")
+FIXTURE_DIR = Path(__file__).resolve().parent / "fixtures"
 FIXTURE_DIR.mkdir(parents=True, exist_ok=True)
 
 # --- Wikidata raw CSV fixture ---

@@ -47,8 +47,8 @@ RENDERER = ROOT / 'functions' / 'wreck' / '[slug].js'
 GEOJSON_API = ROOT / 'functions' / 'api' / 'wreck' / '[slug].js'
 HEALTH = ROOT / 'functions' / 'health.js'
 
-BASE_URL = 'https://wrechship.pages.dev'
-EXPECTED_CATALOGUE_COUNT = 20930
+BASE_URL = 'https://www.wreckship.me'
+MIN_CATALOGUE_RECORDS = 20000
 MAX_DIST_FILES = 18000
 MAX_SHARD_MB = 20
 
@@ -291,17 +291,43 @@ def collect_sitemap_urls(path):
 
 
 def check_sitemaps(catalogue):
-    log('Check 4: sitemap URL set == expected set (no dupes, all https://wrechship.pages.dev, no localhost)')
-    # Expected wreck URLs come from the shards index (the deployed truth shared
-    # by renderer + sitemaps), minus alias redirect slugs (they 301 to canonicals)
-    idx = load_shards_index()
+    log('Check 4: sitemap URL set == expected set (no dupes, all https://www.wreckship.me, no localhost)')
+    # Expected wreck URLs follow the current sitemap scope (deployed-static):
+    # indexable static wreck pages that also exist in the shards index, plus
+    # notable-history SSR dossiers. This matches scripts/generate_sitemaps.py.
+    idx = load_shards_index() or {}
     alias_map = {}
     if INDEX_JSON.exists():
         try:
             alias_map = json.loads(INDEX_JSON.read_text(encoding='utf-8')).get('aliases', {}) or {}
         except json.JSONDecodeError:
             pass
-    expected_slugs_set = (set(idx.keys()) - set(alias_map)) if idx else set()
+    alias_set = set(alias_map)
+    expected_slugs_set = set()
+    wreck_root = DIST / 'wreck' if (DIST / 'wreck').is_dir() else ROOT / 'wreck'
+    if wreck_root.is_dir():
+        for child in wreck_root.iterdir():
+            if not child.is_dir():
+                continue
+            html_file = child / 'index.html'
+            if not html_file.exists():
+                continue
+            slug = child.name
+            if slug in alias_set or slug not in idx:
+                continue
+            head = html_file.read_text(encoding='utf-8', errors='ignore')[:2048]
+            if re.search(r'name=["\']robots["\'][^>]+noindex', head, re.I):
+                continue
+            expected_slugs_set.add(slug)
+    notable_path = ROOT / 'data' / 'notable_histories.json'
+    if notable_path.exists():
+        try:
+            nh_wrecks = (json.loads(notable_path.read_text(encoding='utf-8')) or {}).get('wrecks') or {}
+            for slug in nh_wrecks:
+                if slug not in alias_set and slug in idx:
+                    expected_slugs_set.add(slug)
+        except json.JSONDecodeError:
+            pass
     expected_urls = {f'{BASE_URL}/wreck/{s}/' for s in expected_slugs_set}
     # Add non-wreck URLs that should exist
     expected_urls.add(f'{BASE_URL}/')
@@ -327,10 +353,9 @@ def check_sitemaps(catalogue):
     for c in hub_slugs('category'):
         expected_urls.add(f'{BASE_URL}/category/{c}/')
 
-    # Static pages — only pages that actually exist (index.html in dist/ or root)
-    static = ['about/', 'attribution/', 'contact/', 'cookies/', 'privacy/', 'docs/',
-              'api/', 'library/', 'near-me/', 'compare/', 'contribute/', 'newsletter/',
-              'premium/', 'wrecks/', 'embeds/', 'samples/', 'explore/']
+    # Static pages listed by scripts/generate_sitemaps.py STATIC_PAGES
+    static = ['about/', 'attribution/', 'contact/', 'cookies/', 'privacy/',
+              'api/', 'near-me/', 'compare/', 'contribute/', 'wrecks/', 'explore/']
     for s in static:
         if (DIST / s / 'index.html').exists() or (DIST / (s.rstrip('/') + '.html')).exists():
             expected_urls.add(f'{BASE_URL}/{s}')
@@ -536,6 +561,9 @@ def main():
     log('Loading catalogue from data/incidents.js...')
     catalogue = parse_incidents_js(INCIDENTS_JS)
     log(f'Catalogue has {len(catalogue)} records')
+    if len(catalogue) < MIN_CATALOGUE_RECORDS:
+        log(f'Catalogue count {len(catalogue)} is below minimum floor {MIN_CATALOGUE_RECORDS}', 'FAIL_CHECK')
+        sys.exit(1)
 
     # Run checks
     results = {}

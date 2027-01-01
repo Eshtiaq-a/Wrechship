@@ -27,7 +27,7 @@ from pathlib import Path
 from typing import Any
 
 
-BASE_DIR = Path("/Users/eshtiaqahmad/ship wrech ")
+BASE_DIR = Path(__file__).resolve().parents[2]
 INPUT_CSV = BASE_DIR / "ingest" / "data" / "raw" / "wikidata_shipwrecks.csv"
 OUTPUT_JSON = BASE_DIR / "ingest" / "data" / "processed" / "wikidata_mapped.json"
 OUTPUT_CSV = BASE_DIR / "ingest" / "data" / "processed" / "wikidata_mapped.csv"
