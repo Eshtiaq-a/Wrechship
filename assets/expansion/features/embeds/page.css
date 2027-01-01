@@ -1,0 +1,111 @@
+/* T5 shipwreck map. Tokens from pages.css / expansion kit only. */
+
+.t5-map-layout {
+  display: grid;
+  grid-template-columns: minmax(240px, 280px) minmax(0, 1fr);
+  gap: var(--wx-space-5, 24px);
+  align-items: start;
+  margin: var(--wx-space-5, 24px) 0;
+}
+
+.t5-map-stage {
+  position: relative;
+  background: var(--panel-solid);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--wx-radius-lg, 12px);
+  overflow: hidden;
+  min-height: 420px;
+}
+
+.t5-map-stage canvas {
+  display: block;
+  width: 100%;
+  height: min(68vh, 640px);
+  min-height: 320px;
+  background: var(--bg);
+}
+
+.t5-map-stage canvas:focus-visible {
+  outline: 2px solid var(--wx-focus, var(--ferry));
+  outline-offset: var(--wx-focus-offset, 3px);
+}
+
+.t5-hover-card {
+  position: absolute;
+  left: var(--wx-space-3, 12px);
+  bottom: var(--wx-space-3, 12px);
+  max-width: min(320px, calc(100% - 24px));
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--wx-radius-md, 8px);
+  padding: var(--wx-space-3, 12px) var(--wx-space-4, 16px);
+  box-shadow: var(--wx-shadow, 0 8px 32px rgba(0, 0, 0, 0.4));
+  color: var(--text);
+}
+
+.t5-hover-card[hidden] {
+  display: none;
+}
+
+.t5-hover-card a {
+  color: var(--accent);
+}
+
+.t5-map-help,
+.t5-precision,
+.t5-coast {
+  color: var(--text-dim);
+  font-size: 0.9rem;
+}
+
+.t5-embed textarea {
+  width: 100%;
+  min-height: 120px;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  background: var(--panel-solid);
+  color: var(--text);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--wx-radius-md, 8px);
+  padding: var(--wx-space-3, 12px);
+}
+
+.t5-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--wx-space-2, 8px);
+}
+
+@media (max-width: 860px) {
+  .t5-map-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .t5-map-stage canvas {
+    height: 360px;
+  }
+}
+
+@media (max-width: 390px) {
+  .site-nav {
+    flex-wrap: wrap;
+    gap: 8px 12px;
+  }
+
+  .wx-shell {
+    padding: 0 12px;
+  }
+
+  .t5-map-stage canvas {
+    height: 300px;
+    min-height: 260px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .t5-hover-card,
+  .wx-btn,
+  .wx-chip {
+    transition: none;
+  }
+}

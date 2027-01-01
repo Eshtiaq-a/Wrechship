@@ -21,6 +21,8 @@
   <meta name="twitter:image" content="https://www.wreckship.me/assets/social/og-default.png">
   <link rel="icon" type="image/png" href="/favicon.png">
   <link rel="stylesheet" href="/pages.css">
+  <link rel="stylesheet" href="/assets/expansion/expansion.css">
+  <link rel="stylesheet" href="/assets/expansion/features/embeds/page.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -33,8 +35,10 @@
   </script>
   <script defer src="/cookie-consent.js"></script>
   <script defer src="/analytics.js"></script>
+  <script defer src="/assets/expansion/ui-kit.js"></script>
+  <script type="module" src="/assets/expansion/features/embeds/ui.js"></script>
 </head>
-<body>
+<body data-wx-kit>
   <a href="#main-content" class="skip-link">Skip to main content</a>
   <header class="site-header">
     <div class="brand-group">
@@ -53,11 +57,13 @@
       </ul>
     </nav>
   </header>
-  <main id="main-content" class="page-container">
+  <main id="main-content" class="wx-shell">
     <article class="content-card">
-      <h1>Interactive shipwreck map</h1>
-      
-      <p class="subtitle">20,938 catalogue records · interactive 3D globe</p>
+      <header class="wx-page-header">
+        <p class="wx-kicker">Catalogue map</p>
+        <h1>Interactive shipwreck map</h1>
+        <p class="subtitle wx-lede">20,938 catalogue records · interactive 3D globe</p>
+      </header>
       <p>Wreckship’s shipwreck map is an interactive 3D globe of documented maritime incidents. Use it to find a wrecked ship on a map, open a sunken ship’s record, and see where catalogue coordinates place each incident. This page explains what the globe shows, how to open a wreck, and where the coordinates come from.</p>
       <h2>Open the map</h2>
       <p><a href="/globe/">Launch the interactive 3D shipwreck map</a></p>
@@ -72,9 +78,108 @@
       </ul>
       <h2>Map coverage and limits</h2>
       <p>The catalogue currently holds 20,938 records. Not every historical wreck has a reliable coordinate, and some positions are approximate. Duplicate spellings can exist until they are reviewed. Place hubs, year timelines, and the notable wrecks directory are the text alternatives if you do not want to use the globe. Start with <a href="/places/">places</a>, <a href="/deadliest/">deadliest wrecks</a>, or <a href="/wrecks/">notable wrecks</a>.</p>
-    
-      <p class="last-updated">Educational catalogue only. Not for navigation or diving safety. Updated 2027-01-01.</p>
     </article>
+
+    <section class="wx-panel" aria-labelledby="canvas-map-heading">
+      <h2 id="canvas-map-heading">Tile-free catalogue map</h2>
+      <p class="t5-map-help">Pan with drag, wheel, pinch, or arrow keys. Zoom with wheel, pinch, or + / −. Clusters group nearby wrecks at low zoom. Hover or tap a point for the wreck card.</p>
+      <p id="map-status" class="wx-meta" role="status">Loading catalogue index…</p>
+      <p class="t5-precision">Catalogue precision is shown as recorded: exact, approx, or approximate. Positions are educational. They are not for navigation.</p>
+
+      <div class="t5-map-layout">
+        <form class="wx-filters" action="/shipwreck-map/" method="get">
+          <h3>Filters</h3>
+          <div class="wx-field">
+            <label class="wx-label" for="map-q">Search</label>
+            <input class="wx-input" id="map-q" name="q" type="search" maxlength="200" autocomplete="off">
+          </div>
+          <fieldset class="wx-fieldset">
+            <legend>Vessel class</legend>
+            <div class="t5-chips wx-chips">
+              <button type="button" class="wx-chip" data-filter-cls="ferry" aria-pressed="false">Ferry</button>
+              <button type="button" class="wx-chip" data-filter-cls="military" aria-pressed="false">Military</button>
+              <button type="button" class="wx-chip" data-filter-cls="cargo" aria-pressed="false">Cargo</button>
+              <button type="button" class="wx-chip" data-filter-cls="submarine" aria-pressed="false">Submarine</button>
+              <button type="button" class="wx-chip" data-filter-cls="enviro" aria-pressed="false">Environmental</button>
+            </div>
+          </fieldset>
+          <div class="wx-range-row">
+            <div class="wx-field">
+              <label class="wx-label" for="map-year-from">Year from</label>
+              <input class="wx-input" id="map-year-from" name="yearFrom" type="number" min="1200" max="2149" inputmode="numeric">
+            </div>
+            <div class="wx-field">
+              <label class="wx-label" for="map-year-to">Year to</label>
+              <input class="wx-input" id="map-year-to" name="yearTo" type="number" min="1200" max="2149" inputmode="numeric">
+            </div>
+          </div>
+          <fieldset class="wx-fieldset">
+            <legend>Casualties</legend>
+            <div class="t5-chips wx-chips">
+              <button type="button" class="wx-chip" data-filter-deaths="unknown" aria-pressed="false">Unknown</button>
+              <button type="button" class="wx-chip" data-filter-deaths="range" aria-pressed="false">Range</button>
+              <button type="button" class="wx-chip" data-filter-deaths="text" aria-pressed="false">Text figure</button>
+            </div>
+          </fieldset>
+          <fieldset class="wx-fieldset">
+            <legend>Region <span class="wx-badge wx-badge-derived">Derived</span></legend>
+            <div class="t5-chips wx-chips">
+              <button type="button" class="wx-chip" data-filter-region="europe" aria-pressed="false">Europe</button>
+              <button type="button" class="wx-chip" data-filter-region="north-america" aria-pressed="false">North America</button>
+              <button type="button" class="wx-chip" data-filter-region="asia" aria-pressed="false">Asia</button>
+            </div>
+          </fieldset>
+          <button type="button" class="wx-btn wx-btn-secondary" id="map-reset">Reset filters</button>
+          <p class="wx-meta">Matching records: <span id="map-match-count">0</span></p>
+        </form>
+
+        <div>
+          <div class="t5-map-stage">
+            <canvas id="wreck-map-canvas" width="960" height="520" aria-label="Shipwreck map. Use arrow keys to pan and plus or minus to zoom."></canvas>
+            <aside id="map-hover-card" class="t5-hover-card" hidden>
+              <p class="wx-card-title"><a data-map-card-link href="/wrecks/" data-map-card-name></a></p>
+              <p class="wx-card-meta">Year: <span data-map-card-year></span> · Class: <span data-map-card-cls></span></p>
+              <p class="wx-card-meta">Casualties: <span data-map-card-deaths></span></p>
+              <p class="wx-card-meta">Precision: <span data-map-card-precision></span></p>
+            </aside>
+          </div>
+          <p id="map-coast-credit" class="t5-coast wx-source-note"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="wx-panel" aria-labelledby="visible-heading">
+      <h2 id="visible-heading">Wrecks in the current view</h2>
+      <p class="wx-meta">Visible plotted wrecks: <span id="map-visible-count">0</span>. The table lists the first 40 as a text alternative to the canvas.</p>
+      <div class="wx-table-wrap">
+        <table class="wx-table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Year</th>
+              <th>Class</th>
+              <th>Casualties</th>
+              <th>Precision</th>
+            </tr>
+          </thead>
+          <tbody id="map-visible-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="wx-panel t5-embed" aria-labelledby="embed-heading">
+      <h2 id="embed-heading">Embed this map</h2>
+      <p>Paste this snippet on another site. The widget is a script, not an iframe. The host page must allow scripts and connections to wreckship.me. Unknown casualties stay Unknown.</p>
+      <label class="wx-label" for="embed-snippet">Embed snippet</label>
+      <textarea id="embed-snippet" readonly></textarea>
+      <p>
+        <button type="button" class="wx-btn wx-btn-primary" id="embed-copy">Copy snippet</button>
+        <span id="embed-copy-status" class="wx-meta" role="status"></span>
+      </p>
+      <p>More detail: <a href="/embeds/">how to embed Wreckship widgets</a>.</p>
+    </section>
+
+    <p class="last-updated">Educational catalogue only. Not for navigation or diving safety. Updated 2027-01-01.</p>
   </main>
 </body>
 </html>
