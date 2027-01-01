@@ -3,7 +3,7 @@
 Role: T4 dev / team lead  
 Branch: `expansion/t4-dev` (requested `expansion/t4/dev`; Git cannot store both `expansion/t4` and `expansion/t4/dev`)  
 Base: `expansion/t4`  
-Commit: `3ffaa3cd98a7882dd00c703ccfe2500c33ef6cf8`  
+Commit: `33734d7b5327341ca5dc31c6fc7a0c463ee59e46`  
 PR: https://github.com/Eshtiaq-a/Wrechship/pull/14
 
 ## Files changed
@@ -147,7 +147,10 @@ Screenshots:
 - `/opt/cursor/artifacts/t4-compare-1440-titanic-bismarck.png`
 - `/opt/cursor/artifacts/t4-compare-1440-three.png`
 - `/opt/cursor/artifacts/t4-compare-1440-unknown.png`
+- `/opt/cursor/artifacts/t4-compare-1440-distance-charts.png`
+- `/opt/cursor/artifacts/t4-compare-1440-unknown-charts.png`
 - `/opt/cursor/artifacts/t4-compare-390-cards.png`
+- `/opt/cursor/artifacts/t4-compare-390-distance-charts.png`
 - `/opt/cursor/artifacts/t4-compare-390-header-before.png`
 - `/opt/cursor/artifacts/t4-compare-390-header-after.png`
 - `/opt/cursor/artifacts/t4-homepage-1440.png`
