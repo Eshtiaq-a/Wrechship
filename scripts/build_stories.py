@@ -633,6 +633,12 @@ def build_hub() -> str:
     <div class="story-hub-grid">
       {cards}
     </div>
+    <section class="wx-panel" aria-labelledby="stories-method-heading">
+      <h2 id="stories-method-heading">How a story is built</h2>
+      <p>Each memorial page is assembled from the research file and the fact-check file for that wreck. A statement is rendered only when the fact-check verdict is pass or fix. A pass keeps the historian text. A fix uses the corrected text exactly. Any other verdict is left off the page, so an unverified sentence is not published as a fact.</p>
+      <p>Catalogue fields stay labelled as catalogue fields. Sourced statements stay attributed to their sources. A casualty range stays a range and is not turned into a single number. Unknown stays unknown. The five stories are Titanic, Wilhelm Gustloff, Lusitania, Estonia, and Doña Paz. Each page links back to the matching wreck record.</p>
+      <p>These pages are educational catalogue reading. They are not a navigation aid and they are not a diving guide. Timeline and quiz links are present for the later routes. Until those routes land, the story text and the wreck record remain the sources to read.</p>
+    </section>
   </div>
 </main>
 """

@@ -86,7 +86,7 @@ if (fs.existsSync(path.join(ROOT, 'wreck'))) {
 }
 
 // Copy other directories/pages (internal docs/ excluded from deployed dist/)
-for (const page of ['about', 'year', 'category', 'api', 'explore', 'wrecks', 'attribution', 'contribute', 'compare', 'contact', 'newsletter', 'privacy', 'cookies', 'embeds', 'library', 'near-me', 'samples', 'marchioness-disaster', 'deadliest', 'on-this-day', 'places', 'shipwreck-map', 'stats']) {
+for (const page of ['about', 'year', 'category', 'api', 'explore', 'wrecks', 'attribution', 'contribute', 'compare', 'contact', 'newsletter', 'privacy', 'cookies', 'embeds', 'library', 'near-me', 'samples', 'marchioness-disaster', 'deadliest', 'on-this-day', 'places', 'shipwreck-map', 'stats', 'stories']) {
   const src = path.join(ROOT, page);
   const dest = path.join(OUT_DIR, page);
   if (fs.existsSync(src)) {
@@ -357,6 +357,11 @@ self.addEventListener('fetch', e => {
   });
   console.log('Generating expansion stats summary...');
   execFileSync('python3', [path.join(ROOT, 'scripts', 'generate_expansion_stats.py')], {
+    cwd: ROOT,
+    stdio: 'inherit',
+  });
+  console.log('Generating memorial story pages...');
+  execFileSync('python3', [path.join(ROOT, 'scripts', 'build_stories.py')], {
     cwd: ROOT,
     stdio: 'inherit',
   });
