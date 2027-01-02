@@ -1,6 +1,6 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { knownDeaths } from '../../../assets/expansion/data.js';
+import { knownDeaths, deathsKind } from '../../../assets/expansion/data.js';
 import {
   resolveAll,
   criteriaUsesUnknown,
@@ -99,6 +99,27 @@ describe('T8 challenge rules', () => {
       const row = bySlug.get(target.slug);
       assert.equal(row.cls, 'ferry');
       assert.ok(row.year >= 1900 && row.year <= 1918);
+    }
+  });
+
+  it('keeps BCE and approximate years inside the pre-1800 period', () => {
+    const bce = bySlug.get('the-cape-gelidonya-shipwreck');
+    const approx = bySlug.get('belitung-shipwreck');
+    assert.equal(bce.year, -1200);
+    assert.equal(bce.periodId, 'pre-1800');
+    assert.equal(approx.year, 830);
+    assert.equal(approx.yearApprox, true);
+    assert.equal(approx.periodId, 'pre-1800');
+    const challenge = definitions.challenges.find((item) => item.id === 'pre-1800');
+    const eligible = index.rows.filter((row) => row.periodId === challenge.periodId && row.year != null);
+    assert.ok(eligible.some((row) => row.slug === bce.slug));
+    assert.ok(eligible.some((row) => row.slug === approx.slug));
+  });
+
+  it('ranks deadliest-ten from integer deaths only', () => {
+    const challenge = resolved.find((item) => item.id === 'deadliest-ten');
+    for (const target of challenge.targets) {
+      assert.equal(deathsKind(bySlug.get(target.slug)), 'integer');
     }
   });
 });

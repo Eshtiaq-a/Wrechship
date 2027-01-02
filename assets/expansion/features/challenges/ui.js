@@ -5,6 +5,7 @@
  */
 
 import { escapeAttr } from '../../escape.js';
+import { formatYear } from '../../format.js';
 import {
   PAGE_LEDE,
   PRIVACY_NOTE,
@@ -183,7 +184,11 @@ function renderChallenge(challenge, view, handlers) {
       });
       item.appendChild(primary);
       const meta = [];
-      meta.push(target.year == null ? 'Year Unknown' : String(target.year));
+      meta.push(
+        target.year == null
+          ? 'Year Unknown'
+          : (target.yearApprox ? 'c. ' : '') + formatYear(target.year),
+      );
       meta.push(target.deathsLabel === 'Unknown' ? 'Deaths Unknown' : 'Deaths ' + target.deathsLabel);
       item.appendChild(el('span', { class: 'wx-card-meta', text: ' — ' + meta.join(' · ') }));
       if (visited) {

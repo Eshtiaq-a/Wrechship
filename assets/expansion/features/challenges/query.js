@@ -303,6 +303,7 @@ function toTarget(row, challenge) {
     slug: row.slug,
     name: row.name,
     year: row.year,
+    yearApprox: row.yearApprox === true || row.yearApprox === 1,
     cls: row.cls,
     deathsLabel: deathsLabel(row),
     wreckHref: '/wreck/' + row.slug + '/',
