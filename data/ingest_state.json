@@ -1,12 +1,12 @@
 {
-  "auto_last_run": "2026-12-01T04:44:36.703922+00:00",
+  "auto_last_run": "2027-01-02T12:13:53.060552+00:00",
   "auto_years": [
-    2026,
-    2025
+    2027,
+    2026
   ],
-  "auto_since": "2026-10-17",
-  "auto_candidates": 157,
-  "auto_catalogue_before": 3641,
-  "auto_catalogue_after": 3768,
+  "auto_since": "2026-11-03",
+  "auto_candidates": 396,
+  "auto_catalogue_before": 20938,
+  "auto_catalogue_after": 21007,
   "auto_dry_run": false
 }
