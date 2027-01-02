@@ -27,7 +27,7 @@ Accepted `index.json` shapes (normalized to `{ n, rows, meta }`):
 
 `meta.json` should include `{ n, generated }`. Session cache key: `wreckship:expansion:index:` + `meta.generated`. Cache misses, quota errors, and private-mode storage fall through to the network. Failures throw `IndexLoadError` with `code` of `network` | `http` | `parse` | `invalid` | `unsupported`.
 
-Row fields: `slug, name, year|null, date|null, lat, lon, cls, deaths|null, deathsText|null, seaId, precision, periodId, regionId, oceanId`.
+Row fields: `slug, name, year|null, yearFrom|null, yearTo|null, yearApprox, date|null, lat, lon, cls, deaths|null, deathsText|null, seaId, precision, periodId, regionId, oceanId`. BCE years are negative. `formatYear(-1200)` is `1200 BCE`. A cross-decade range keeps `year` null and sets `yearFrom`/`yearTo`.
 
 - `deaths: null` and empty / `Unknown` `deathsText` → Unknown
 - `deaths: 0` → recorded zero (`deathsKind` = `integer`)
@@ -69,7 +69,7 @@ Whitelist (`URL_KEYS`, stable write order):
 - `readState` accepts `location.search`, a query string, `URLSearchParams`, or a `URL`.
 - Returned object has a null prototype. Keys `__proto__`, `constructor`, `prototype`, and any key outside the schema are dropped.
 - Multi-value facets accept commas or repeated keys. Unknown buckets use `unknown`.
-- Integers are clamped: years 1200–2149, deaths 0–100000, page 1–10000. Inverted ranges are swapped.
+- Integers are clamped: years -1200–2149, deaths 0–100000, page 1–10000. Inverted ranges are swapped.
 - `writeState` returns a query string without `?`. Default `page=1` is omitted.
 - Pass `{ keys: { ... } }` or a field map to restrict a page to a subset of keys. Empty / omitted schema uses `DEFAULT_SCHEMA`.
 
@@ -80,7 +80,7 @@ T2 share links should use `yearFrom` / `yearTo` (published keys). `from` / `to` 
 `applyFilters(index, state)`:
 
 - AND across facets, OR within a facet
-- `yearFrom` / `yearTo` exclude unknown years
+- `yearFrom` / `yearTo` exclude unknown years. A row with a known `yearFrom`/`yearTo` range matches when that range overlaps the filter.
 - `year=unknown` selects the unknown-year bucket
 - `deathsMin` or `deathsMax` exclude Unknown; ranges match on overlap
 - `deathsMin >= 1` excludes Unknown and recorded zero

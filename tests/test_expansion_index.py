@@ -29,6 +29,9 @@ ROW_FIELDS = [
     "slug",
     "name",
     "year",
+    "yearFrom",
+    "yearTo",
+    "yearApprox",
     "date",
     "lat",
     "lon",
@@ -42,7 +45,16 @@ ROW_FIELDS = [
     "regionId",
     "oceanId",
 ]
-YEAR_TOKEN = re.compile(r"(1[0-9]{3}|20[0-9]{2}|21[0-9]{2})")
+DATE_CASES = {
+    "1200 BCE": {"year": -1200, "yearFrom": -1200, "yearTo": -1200, "yearApprox": False},
+    "830 CE (Approximately)": {"year": 830, "yearFrom": 830, "yearTo": 830, "yearApprox": True},
+    "1500– 1525": {"year": None, "yearFrom": 1500, "yearTo": 1525, "yearApprox": False},
+    "1495": {"year": 1495, "yearFrom": 1495, "yearTo": 1495, "yearApprox": False},
+    "December 1565": {"year": 1565, "yearFrom": 1565, "yearTo": 1565, "yearApprox": False},
+    "1418-01-01": {"year": 1418, "yearFrom": 1418, "yearTo": 1418, "yearApprox": False},
+    "1510-01-01": {"year": 1510, "yearFrom": 1510, "yearTo": 1510, "yearApprox": False},
+    "1608-10-20": {"year": 1608, "yearFrom": 1608, "yearTo": 1608, "yearApprox": False},
+}
 AUDIT_N = 20938
 AUDIT_SHA = "1657f9cd9412ddebbc75b0e8e9f61c1695ddba4bde943535cd8aa258a20cd1dd"
 GZIP_BUDGET = 450 * 1024
@@ -69,14 +81,7 @@ def catalogue_sha() -> str:
 
 
 def parse_year(date_value) -> int | None:
-    raw = str(date_value or "").strip()
-    if raw.lower() in {"", "unknown", "-", "n/a"}:
-        return None
-    match = YEAR_TOKEN.search(raw)
-    if not match:
-        return None
-    year = int(match.group(1))
-    return year if 1200 <= year <= 2149 else None
+    return gen.parse_year(date_value)
 
 
 def ensure_shards() -> None:
@@ -198,8 +203,9 @@ def test_schemas_exist():
     assert index_schema["properties"]["format"]["const"] == "columns-v1"
     assert [item["const"] for item in index_schema["properties"]["fields"]["prefixItems"]] == ROW_FIELDS
     assert index_schema["properties"]["columns"]["required"] == [
-        field for field in ROW_FIELDS if field != "slug"
+        field for field in ROW_FIELDS if field not in {"slug", "yearFrom", "yearTo"}
     ]
+    assert "yearRanges" in index_schema["required"]
     assert index_schema["$defs"]["meta"]["required"][-3:] == ["periods", "regions", "oceans"]
     assert "deathsKind" in index_schema["properties"]["dicts"]["required"]
     assert stats_schema["properties"]["deaths"]["required"] == [
@@ -244,8 +250,14 @@ def test_unknown_and_zero_honesty(built):
     expected = expected_from_catalogue(catalogue)
 
     for rec, row in zip(catalogue, rows):
-        year = parse_year(rec.get("date"))
+        parsed = gen.parse_date(rec.get("date"))
+        year = parsed["year"]
         assert row["year"] == year
+        assert row["yearFrom"] == parsed["yearFrom"]
+        assert row["yearTo"] == parsed["yearTo"]
+        assert row["yearApprox"] is parsed["yearApprox"]
+        if rec.get("date") not in (None, "") and str(rec.get("date")).strip().lower() not in {"unknown", "-", "n/a"}:
+            assert row["date"] == str(rec.get("date")).strip()
         if year is None:
             assert row["periodId"] is None
         deaths = rec.get("deaths")
@@ -416,9 +428,10 @@ def test_columns_v1_types_and_nulls(built):
     assert doc["format"] == "columns-v1"
     assert doc["fields"] == ROW_FIELDS
     for field in ROW_FIELDS:
-        if field == "slug":
+        if field in {"slug", "yearFrom", "yearTo"}:
             continue
         assert len(doc["columns"][field]) == n
+    assert isinstance(doc["yearRanges"], dict)
     for i, row in enumerate(built["rows"]):
         kind_off = doc["columns"]["deathsKind"][i]
         assert doc["dicts"]["deathsKind"][kind_off] == row["deathsKind"]
@@ -437,6 +450,41 @@ def test_columns_v1_types_and_nulls(built):
         assert meta[table]["derived"] is True
         assert isinstance(meta[table]["labels"], dict)
         assert meta[table]["notes"]
+
+
+def test_premodern_date_strings():
+    for raw, expected in DATE_CASES.items():
+        parsed = gen.parse_date(raw)
+        assert parsed == expected, raw
+        assert gen.catalogue_date(raw) == raw
+
+
+def test_premodern_catalogue_rows(built):
+    by_date = {}
+    for rec, row in zip(built["catalogue"], built["rows"]):
+        by_date.setdefault(str(rec.get("date")), row)
+    expected_names = {
+        "1200 BCE": "The Cape Gelidonya shipwreck",
+        "830 CE (Approximately)": "Belitung shipwreck",
+        "1500– 1525": "Highbourne Cay Wreck",
+        "1495": "Gribshunden",
+        "December 1565": "San Juan de Pasajes",
+        "1418-01-01": "Grace Dieu",
+        "1510-01-01": "Mary Rose",
+        "1608-10-20": "HMS Prince Royal",
+    }
+    for raw, name in expected_names.items():
+        row = by_date[raw]
+        assert row["name"] == name
+        assert row["date"] == raw
+        parsed = DATE_CASES[raw]
+        assert row["year"] == parsed["year"]
+        assert row["yearFrom"] == parsed["yearFrom"]
+        assert row["yearTo"] == parsed["yearTo"]
+        assert row["yearApprox"] is parsed["yearApprox"]
+    gelidonya = by_date["1200 BCE"]
+    assert gelidonya["year"] == -1200
+    assert gelidonya["periodId"] == "pre-1800"
 
 
 def test_generators_reject_missing_index(tmp_path):

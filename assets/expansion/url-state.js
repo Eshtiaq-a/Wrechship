@@ -35,7 +35,7 @@ export const URL_KEYS = Object.freeze([
 
 const FORBIDDEN_KEYS = new Set(['__proto__', 'prototype', 'constructor']);
 
-const YEAR_MIN = 1200;
+const YEAR_MIN = -1200;
 const YEAR_MAX = 2149;
 const DEATHS_MAX = 100000;
 const PAGE_MAX = 10000;

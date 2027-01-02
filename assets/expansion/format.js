@@ -36,13 +36,16 @@ export function formatNumber(value) {
 
 /**
  * Years are never grouped (`1912`, not `1,912`). Null / non-finite → Unknown.
+ * Negative years are BCE labels: `-1200` → `1200 BCE`.
  *
  * @param {unknown} year
  * @returns {string}
  */
 export function formatYear(year) {
   if (typeof year !== 'number' || !Number.isFinite(year)) return UNKNOWN_LABEL;
-  return String(Math.trunc(year));
+  const whole = Math.trunc(year);
+  if (whole < 0) return String(Math.abs(whole)) + ' BCE';
+  return String(whole);
 }
 
 /**

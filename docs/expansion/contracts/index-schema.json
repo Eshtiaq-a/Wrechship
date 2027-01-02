@@ -2,10 +2,10 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://www.wreckship.me/docs/expansion/contracts/index-schema.json",
   "title": "Wreckship expansion index (columns-v1)",
-  "description": "Wire format for dist/data/expansion/index.json. format is columns-v1. Consumers expand columns to row objects before filtering. slug is not stored as a column: slug = slugExceptions[i] if present, else slugify(name), where slugify is NFKD, strip combining marks, lowercase, non-alnum to hyphen. Dictionary columns store integer offsets into dicts, or null. Companion dist/data/expansion/meta.json holds n, generated, catalogueSha256, field dictionary, and period/region/ocean id-to-label tables. Unknown year is null. deaths is an integer only when deathsKind is integer, including recorded 0. deathsKind range and text keep deaths null and deathsText as the original string. Text figures are never numbers. periodId, regionId, and oceanId are derived and null when undecidable.",
+  "description": "Wire format for dist/data/expansion/index.json. format is columns-v1. Consumers expand columns to row objects before filtering. slug is not stored as a column: slug = slugExceptions[i] if present, else slugify(name), where slugify is NFKD, strip combining marks, lowercase, non-alnum to hyphen. Dictionary columns store integer offsets into dicts, or null. Companion dist/data/expansion/meta.json holds n, generated, catalogueSha256, field dictionary, and period/region/ocean id-to-label tables. Unknown year is null. BCE years are negative. A cross-decade range sets year null and keeps yearFrom/yearTo. yearApprox is true for Approximately, circa, or c. The catalogue date string is kept verbatim. deaths is an integer only when deathsKind is integer, including recorded 0. deathsKind range and text keep deaths null and deathsText as the original string. Text figures are never numbers. periodId, regionId, and oceanId are derived and null when undecidable.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["n", "format", "fields", "slugRule", "dicts", "columns", "slugExceptions"],
+  "required": ["n", "format", "fields", "slugRule", "dicts", "columns", "slugExceptions", "yearRanges"],
   "properties": {
     "n": {
       "type": "integer",
@@ -19,12 +19,15 @@
     "fields": {
       "description": "Expanded row field order. slug is reconstructed and is not a column.",
       "type": "array",
-      "minItems": 15,
-      "maxItems": 15,
+      "minItems": 18,
+      "maxItems": 18,
       "prefixItems": [
         { "const": "slug" },
         { "const": "name" },
         { "const": "year" },
+        { "const": "yearFrom" },
+        { "const": "yearTo" },
+        { "const": "yearApprox" },
         { "const": "date" },
         { "const": "lat" },
         { "const": "lon" },
@@ -67,6 +70,7 @@
       "required": [
         "name",
         "year",
+        "yearApprox",
         "date",
         "lat",
         "lon",
@@ -83,9 +87,14 @@
       "properties": {
         "name": { "$ref": "#/$defs/stringColumn" },
         "year": {
-          "description": "Parsed year, or null when unknown.",
+          "description": "Single parsed year, or null when unknown or when a range crosses a decade. BCE years are negative, so 1200 BCE is -1200.",
           "type": "array",
           "items": { "type": ["integer", "null"] }
+        },
+        "yearApprox": {
+          "description": "True when the catalogue date says Approximately, circa, or c.",
+          "type": "array",
+          "items": { "type": "boolean" }
         },
         "date": {
           "description": "Catalogue date string, or null when unknown.",
@@ -129,6 +138,16 @@
       "type": "object",
       "additionalProperties": { "type": "string", "minLength": 1 },
       "description": "Decimal catalogue index to shard slug when slugify(name) is not the shard slug."
+    },
+    "yearRanges": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 2,
+        "items": { "type": "integer" }
+      },
+      "description": "Decimal catalogue index to [yearFrom, yearTo] when the bounds are not the single year. Point dates omit the entry; expanders set yearFrom and yearTo to year."
     }
   },
   "$defs": {
@@ -165,6 +184,9 @@
         "slug",
         "name",
         "year",
+        "yearFrom",
+        "yearTo",
+        "yearApprox",
         "date",
         "lat",
         "lon",
@@ -183,11 +205,23 @@
         "name": { "type": "string" },
         "year": {
           "type": ["integer", "null"],
-          "description": "null means unknown year."
+          "description": "null means unknown year or a cross-decade range. BCE years are negative."
+        },
+        "yearFrom": {
+          "type": ["integer", "null"],
+          "description": "Earlier bound of the parsed date. null when unknown."
+        },
+        "yearTo": {
+          "type": ["integer", "null"],
+          "description": "Later bound of the parsed date. null when unknown."
+        },
+        "yearApprox": {
+          "type": "boolean",
+          "description": "True when the catalogue date is marked Approximately, circa, or c."
         },
         "date": {
           "type": ["string", "null"],
-          "description": "null means unknown date."
+          "description": "Verbatim catalogue date string. null means unknown date."
         },
         "lat": { "type": "number" },
         "lon": { "type": "number" },
