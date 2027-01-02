@@ -1,0 +1,136 @@
+{
+  "schema": "t3-factcheck-v1",
+  "slug": "wilhelm-gustloff",
+  "role": "fact-checker",
+  "accessed": "2027-01-01",
+  "research_file": "data/expansion/stories/research/wilhelm-gustloff.json",
+  "catalogue_link": {
+    "story_slug": "wilhelm-gustloff",
+    "catalogue_name": "MV Wilhelm Gustloff",
+    "incidents_index": 2,
+    "deaths": 9343,
+    "note": "Canonical row matches incidents.js and notable_histories.json. Duplicates wilhelm-gustloff-2 (deaths 9400) and wilhelm-gustloff-3 (deaths 9343) are listed as related."
+  },
+  "fetch_notes": [
+    "curl returned 403 for kids.britannica.com Wilhelm Gustloff and deutsche-digitale-bibliothek.de; WebFetch retrieved both pages and quotes were checked against that text.",
+    "NDR fact-box labels on the live page use 'Bauwerft: Blohm + Voss' (no spaces around the colon). Historian quotes used 'Bauwerft : Blohm + Voss'. Treated as trivial punctuation."
+  ],
+  "items": {
+    "gustloff-cat-slug": {
+      "verdict": "pass",
+      "reason": "Slug wilhelm-gustloff maps to MV Wilhelm Gustloff, incidents.js index 2."
+    },
+    "gustloff-cat-name": {
+      "verdict": "pass",
+      "reason": "incidents.js name MV Wilhelm Gustloff."
+    },
+    "gustloff-cat-date": {
+      "verdict": "pass",
+      "reason": "incidents.js date 1945-01-30."
+    },
+    "gustloff-cat-deaths": {
+      "verdict": "pass",
+      "reason": "incidents.js deaths 9343. Historian presents Britannica estimated 9,000 and duplicate 9400 with attribution."
+    },
+    "gustloff-cat-coords": {
+      "verdict": "pass",
+      "reason": "incidents.js 55.1247, 17.4166, exact."
+    },
+    "gustloff-cat-sea": {
+      "verdict": "pass",
+      "reason": "incidents.js sea Baltic Sea, off Pomerania."
+    },
+    "gustloff-cat-cls": {
+      "verdict": "pass",
+      "reason": "incidents.js cls military."
+    },
+    "gustloff-builder": {
+      "verdict": "pass",
+      "reason": "NDR fact-box has Bauwerft: Blohm + Voss and Heimathafen: Hamburg. DDB title quote appears on the WebFetch page. Colon spacing is trivial."
+    },
+    "gustloff-launch": {
+      "verdict": "pass",
+      "reason": "NDR Stapellauf: 5. Mai 1937 appears. Britannica launch quote appears on the WebFetch page. DDB title appears; DDB page also dates the photo 05.05.1937."
+    },
+    "gustloff-tonnage-length": {
+      "verdict": "pass",
+      "reason": "NDR BRT: 25.484 and Gesamtlänge: 208,50 Meter appear. Britannica 684 feet (208.5 metres) / more than 25,000 tons appears. Figures are attributed by source."
+    },
+    "gustloff-owner": {
+      "verdict": "pass",
+      "reason": "NDR Eigner: Deutsche Arbeitsfront (DAF) appears."
+    },
+    "gustloff-casualties-range": {
+      "verdict": "pass",
+      "reason": "NDR, MDR, and Britannica casualty quotes appear. Item presents 9,343 / estimated 9,000 / 10,582 / estimated 10,000 / 1,239 / about 1,200 / duplicate catalogue 9400 with attribution."
+    },
+    "gustloff-geo": {
+      "verdict": "pass",
+      "reason": "MDR wreck quote appears: twelve nautical miles off the Polish coast, 48 metres depth. Catalogue coordinates match incidents.js."
+    },
+    "gustloff-s13": {
+      "verdict": "pass",
+      "reason": "Britannica quote appears on the WebFetch page and names S-13 and Capt. Aleksandr Marinesko."
+    },
+    "gustloff-ev-launch": {
+      "verdict": "pass",
+      "reason": "NDR Stapellauf: 5. Mai 1937 appears."
+    },
+    "gustloff-ev-depart": {
+      "verdict": "fix",
+      "reason": "Claim is departure from Gotenhafen toward Kiel on 1945-01-30. The attached NDR quote is the 21.16 torpedo/deaths sentence and does not mention Gotenhafen or Kiel. The NDR page does state the departure.",
+      "corrected_text": "Claim: Departure from Gotenhafen toward Kiel on 1945-01-30. Quote: 'Am 30. Januar 1945 legt die \"Wilhelm Gustloff\" von Gotenhafen in Richtung Kiel ab, um sich an der Evakuierung Ostpreußens zu beteiligen.'"
+    },
+    "gustloff-ev-torpedo": {
+      "verdict": "pass",
+      "reason": "NDR 21.16 / three torpedoes quote appears. Britannica 9:16 pm / three torpedoes quote appears."
+    },
+    "gustloff-ev-sink": {
+      "verdict": "pass",
+      "reason": "Britannica quote appears: hit by three torpedoes and sank over the course of one hour."
+    },
+    "gustloff-int-deadliest": {
+      "verdict": "fix",
+      "reason": "Labelled interpretation. Britannica ranking quote appears. The attached NDR quote is the 9,343 deaths sentence and does not contain the ranking. The NDR page does say the sinking is regarded as the greatest ship catastrophe in the world.",
+      "corrected_text": "Keep Britannica quote. Replace NDR quote with: 'Der Untergang der \"Wilhelm Gustloff\" gilt als größte Schiffskatastrophe der Welt.'"
+    },
+    "gustloff-int-warcrime": {
+      "verdict": "fix",
+      "reason": "Labelled interpretation. NDR war-crime quote appears. The attached Britannica quote is the 10,000 aboard / 1,239 survivors sentence and does not mention war-crime allegations. The Britannica page does contain the war-crime sentence.",
+      "corrected_text": "Replace Britannica quote with: 'Despite the high number of civilian deaths, allegations that sinking the Gustloff constituted a war crime are largely unfounded, because of the presence of weapons and nearly 1,000 military personnel on board.' Keep the NDR quote."
+    },
+    "wilhelm-gustloff-rel-goya": {
+      "verdict": "pass",
+      "reason": "Catalogue row Goya matches incidents.js (date 16 April 1945, deaths 7200) and the live wreck-page quote."
+    },
+    "wilhelm-gustloff-rel-general-von-steuben": {
+      "verdict": "fix",
+      "reason": "Catalogue row SS General von Steuben matches the live quote. The claim that the catalogue description states S-13 sank this ship 11 days after Gustloff is true of incidents.js desc, but that sentence is not in the cited wreck-page blurb. Live page text fetched here mentions S-13 and does not contain '11 days'.",
+      "corrected_text": "Claim: Catalogue row SS General von Steuben exists (10 February 1945, 4,500 casualties). If the 11-days statement is kept, quote the catalogue desc: 'torpedoed by Soviet submarine S-13 (the same sub that sank the Wilhelm Gustloff 11 days prior)'."
+    },
+    "wilhelm-gustloff-rel-cap-arcona": {
+      "verdict": "pass",
+      "reason": "Catalogue row Cap Arcona matches incidents.js deaths 4800-7000 and the live quote."
+    },
+    "wilhelm-gustloff-rel-thielbek": {
+      "verdict": "fix",
+      "reason": "Catalogue row Thielbek matches the live quote. The claim that NDR notes the British sank Thielbek on 3 May 1945 is not supported by the cited wreck-page quote. Catalogue desc says 'Sunk by British planes alongside Cap Arcona'.",
+      "corrected_text": "Claim: Catalogue row Thielbek exists (3 May 1945, 2,750 casualties). Catalogue desc: 'Sunk by British planes alongside Cap Arcona'."
+    },
+    "wilhelm-gustloff-rel-wilhelm-gustloff-2": {
+      "verdict": "pass",
+      "reason": "Duplicate Wilhelm Gustloff row deaths 9400 matches incidents.js index 63 and the live quote."
+    },
+    "wilhelm-gustloff-rel-wilhelm-gustloff-3": {
+      "verdict": "pass",
+      "reason": "Duplicate Wilhelm Gustloff row deaths 9343, sea international waters, matches incidents.js index 491 and the live quote."
+    }
+  },
+  "totals": {
+    "pass": 21,
+    "fix": 5,
+    "fail": 0,
+    "unverifiable": 0
+  },
+  "item_count": 26
+}

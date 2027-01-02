@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="sharp" data-buttons="solid">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>T2 UI harness</title>
+  <link rel="stylesheet" href="/assets/assets/system.css">
+  <link rel="stylesheet" href="/assets/assets/ui/cards.css">
+  <link rel="stylesheet" href="/assets/assets/motion/motion.css">
+  <link rel="stylesheet" href="/assets/assets/layout/layout.css">
+  <link rel="stylesheet" href="/assets/expansion/expansion.css">
+  <link rel="stylesheet" href="/assets/expansion/features/timeline/page.css">
+</head>
+<body class="wx-page">
+  <main class="wx-main"><div class="wrap"><div id="timeline-root"></div></div></main>
+  <script type="module">
+    import { timelineQuery, censusFromMeta, PERIODS } from "/assets/expansion/features/timeline/query.js";
+    import { TIMELINE_COPY } from "/assets/expansion/features/timeline/copy.js";
+    import { timelineHref } from "/assets/expansion/features/timeline/url.js";
+    import { mountTimeline } from "/assets/expansion/features/timeline/ui.js";
+    import { deathsKind, deathsLabel } from "/assets/expansion/data.js";
+
+    const fixture = await fetch("/tests/expansion/t2/fixtures/timeline-index.json").then((r) => r.json());
+    const root = document.getElementById("timeline-root");
+    let state = {};
+    const census = censusFromMeta(fixture, null);
+
+    function render() {
+      mountTimeline(root, {
+        copy: TIMELINE_COPY,
+        periods: PERIODS,
+        state,
+        result: timelineQuery(fixture, state),
+        source: "index",
+        census,
+      }, {
+        onFilter(next) { state = { ...state, ...next, page: 1 }; render(); },
+        onPage(page) { state = { ...state, page }; render(); },
+        hrefFor: timelineHref,
+        wreckHref: (slug) => `/wreck/${encodeURIComponent(slug)}/`,
+        yearHref: (year) => `/year/${year}/`,
+        deathsLabel,
+        deathsKind,
+      });
+      window.__timelineReady = true;
+    }
+    render();
+  </script>
+</body>
+</html>

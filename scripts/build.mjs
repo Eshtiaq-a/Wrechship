@@ -86,7 +86,7 @@ if (fs.existsSync(path.join(ROOT, 'wreck'))) {
 }
 
 // Copy other directories/pages (internal docs/ excluded from deployed dist/)
-for (const page of ['about', 'year', 'category', 'api', 'explore', 'wrecks', 'attribution', 'contribute', 'compare', 'contact', 'newsletter', 'privacy', 'cookies', 'embeds', 'library', 'near-me', 'samples', 'marchioness-disaster', 'deadliest', 'on-this-day', 'places', 'shipwreck-map']) {
+for (const page of ['about', 'year', 'category', 'api', 'explore', 'wrecks', 'attribution', 'contribute', 'compare', 'contact', 'newsletter', 'privacy', 'cookies', 'embeds', 'library', 'near-me', 'samples', 'marchioness-disaster', 'deadliest', 'on-this-day', 'places', 'shipwreck-map', 'stats', 'stories', 'discover', 'timeline', 'quiz', 'challenges']) {
   const src = path.join(ROOT, page);
   const dest = path.join(OUT_DIR, page);
   if (fs.existsSync(src)) {
@@ -345,6 +345,23 @@ self.addEventListener('fetch', e => {
   // Cloudflare Pages Functions always have index.json after `npm run build`.
   console.log('Generating wreck data shards...');
   execFileSync('python3', [path.join(ROOT, 'scripts', 'generate_shards.py')], {
+    cwd: ROOT,
+    stdio: 'inherit',
+  });
+
+  // Expansion catalogue index and stats. Slugs come from dist/data/shards/index.json.
+  console.log('Generating expansion catalogue index...');
+  execFileSync('python3', [path.join(ROOT, 'scripts', 'generate_expansion_index.py')], {
+    cwd: ROOT,
+    stdio: 'inherit',
+  });
+  console.log('Generating expansion stats summary...');
+  execFileSync('python3', [path.join(ROOT, 'scripts', 'generate_expansion_stats.py')], {
+    cwd: ROOT,
+    stdio: 'inherit',
+  });
+  console.log('Generating memorial story pages...');
+  execFileSync('python3', [path.join(ROOT, 'scripts', 'build_stories.py')], {
     cwd: ROOT,
     stdio: 'inherit',
   });

@@ -338,7 +338,7 @@ async function main() {
   console.log('\n=== 6. SITEMAP-PAGES.XML FULL AUDIT ===');
   const pagesSitemapXml = readDist('sitemap-pages.xml');
   const pageLocs = [...pagesSitemapXml.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
-  check('dist/sitemap-pages.xml has 36 URLs', pageLocs.length === 36, `${pageLocs.length} URLs`);
+  check('dist/sitemap-pages.xml has 47 URLs', pageLocs.length === 47, `${pageLocs.length} URLs`);
 
   for (const loc of pageLocs) {
     const pathname = decodeURIComponent(new URL(loc).pathname);

@@ -2,141 +2,160 @@
  * Wreckship Embeddable Wreck Card
  * Usage: <script src="https://www.wreckship.me/embeds/wreck-card.js"></script>
  * Then: <wreckship-wreck-card data-slug="titanic"></wreckship-wreck-card>
+ *
+ * Fetches /api/wreck/<slug>.json. Catalogue strings are written with textContent.
+ * Missing casualties stay Unknown. Recorded 0 stays 0.
  */
 
-class WreckshipWreckCard extends HTMLElement {
-  constructor() {
-    super();
-    this.attachShadow({ mode: 'open' });
-    this.loading = true;
-    this.error = false;
-  }
+(function () {
+  'use strict';
 
-  static get observedAttributes() {
-    return ['data-slug', 'data-theme', 'data-size'];
-  }
+  var ORIGIN = 'https://www.wreckship.me';
+  var script = document.currentScript;
 
-  connectedCallback() {
-    const slug = this.getAttribute('data-slug');
-    if (slug) {
-      this.fetchWreckData(slug);
-    }
-  }
-
-  attributeChangedCallback(name, oldValue, newValue) {
-    if (name === 'data-slug' && newValue && !oldValue) {
-      this.fetchWreckData(newValue);
-    }
-  }
-
-  async fetchWreckData(slug) {
-    this.loading = true;
-    this.render();
-
+  function originOf() {
     try {
-      const response = await fetch(`https://www.wreckship.me/api/wrecks/${slug}`);
-      if (!response.ok) throw new Error('Wreck not found');
-      const wreck = await response.json();
-      this.wreck = wreck;
-      this.loading = false;
+      if (script && script.src) return new URL(script.src).origin;
+    } catch (e) {}
+    return ORIGIN;
+  }
+
+  var BASE = originOf();
+
+  function casualtiesLabel(value) {
+    if (value == null || value === '') return 'Unknown';
+    if (typeof value === 'number' && isFinite(value)) return String(value);
+    var raw = String(value).trim();
+    if (!raw || raw.toLowerCase() === 'unknown') return 'Unknown';
+    return raw;
+  }
+
+  function textOrUnknown(value) {
+    if (value == null) return 'Unknown';
+    var raw = String(value).trim();
+    return raw ? raw : 'Unknown';
+  }
+
+  class WreckshipWreckCard extends HTMLElement {
+    constructor() {
+      super();
+      this.attachShadow({ mode: 'open' });
+      this.loading = true;
       this.error = false;
-    } catch (e) {
-      console.error('WreckshipWreckCard error:', e);
-      this.loading = false;
-      this.error = true;
       this.wreck = null;
     }
-    this.render();
-  }
 
-  render() {
-    const theme = this.getAttribute('data-theme') || 'light';
-    const size = this.getAttribute('data-size') || 'medium';
-    const isDark = theme === 'dark';
-
-    if (this.error) {
-      this.shadowRoot.innerHTML = `
-        <style>
-          :host { display: block; font-family: system-ui, sans-serif; }
-          .error { padding: 1rem; text-align: center; color: #666; }
-        </style>
-        <div class="error">Wreck not found</div>
-      `;
-      return;
+    static get observedAttributes() {
+      return ['data-slug', 'data-theme', 'data-size'];
     }
 
-    if (this.loading || !this.wreck) {
-      this.shadowRoot.innerHTML = `
-        <style>
-          :host { display: block; font-family: system-ui, sans-serif; }
-          .skeleton { padding: 1rem; background: #f5f5f5; border-radius: 8px; }
-          .skeleton h3 { height: 1.2rem; background: #e0e0e0; border-radius: 4px; margin-bottom: 0.5rem; }
-          .skeleton p { height: 0.9rem; background: #e0e0e0; border-radius: 4px; }
-        </style>
-        <div class="skeleton">
-          <h3></h3>
-          <p></p>
-        </div>
-      `;
-      return;
+    connectedCallback() {
+      var slug = this.getAttribute('data-slug');
+      if (slug) this.fetchWreckData(slug);
     }
 
-    const wreck = this.wreck;
-    const color = this.getCategoryColor(wreck.cls);
-    const bg = isDark ? '#0d1826' : '#f8fafc';
-    const text = isDark ? '#e0e5ec' : '#1e293b';
+    attributeChangedCallback(name, oldValue, newValue) {
+      if (name === 'data-slug' && newValue && newValue !== oldValue) {
+        this.fetchWreckData(newValue);
+      }
+    }
 
-    this.shadowRoot.innerHTML = `
-      <style>
-        :host {
-          display: block;
-          font-family: system-ui, sans-serif;
-          max-width: 300px;
-          font-size: ${size === 'small' ? '14px' : size === 'large' ? '18px' : '16px'};
-        }
-        .card {
-          background: ${bg};
-          border-radius: 12px;
-          padding: 1.25rem;
-          border-left: 4px solid ${color};
-          box-shadow: 0 2px 8px rgba(0,0,0,${isDark ? '0.3' : '0.1'});
-          text-decoration: none;
-          color: ${text};
-          transition: transform 0.2s;
-        }
-        .card:hover { transform: translateY(-2px); }
-        .name { font-weight: 700; margin-bottom: 0.5rem; }
-        .meta { font-size: 0.85rem; color: ${isDark ? '#94a3b8' : '#64748b'}; }
-        .source { font-size: 0.75rem; color: ${isDark ? '#64748b' : '#475569'}; margin-top: 0.75rem; }
-      </style>
-      <a href="https://www.wreckship.me/wreck/${slug}/" class="card" target="_blank" rel="noopener">
-        <div class="name">${wreck.name}</div>
-        <div class="meta">${wreck.date} • ${wreck.sea}</div>
-        <div class="source">Source: Wreckship Database</div>
-      </a>
-    `;
+    fetchWreckData(slug) {
+      var self = this;
+      this.loading = true;
+      this.error = false;
+      this.render();
+      var url = BASE + '/api/wreck/' + encodeURIComponent(slug) + '.json';
+      fetch(url, { method: 'GET', credentials: 'omit' })
+        .then(function (response) {
+          if (!response.ok) throw new Error('missing');
+          return response.json();
+        })
+        .then(function (feature) {
+          var props = feature && feature.properties ? feature.properties : feature;
+          self.wreck = props || null;
+          self.loading = false;
+          self.error = !self.wreck;
+          self.render();
+        })
+        .catch(function () {
+          self.loading = false;
+          self.error = true;
+          self.wreck = null;
+          self.render();
+        });
+    }
+
+    render() {
+      var theme = this.getAttribute('data-theme') || 'light';
+      var size = this.getAttribute('data-size') || 'medium';
+      var isDark = theme === 'dark';
+      var root = this.shadowRoot;
+      root.textContent = '';
+
+      var style = document.createElement('style');
+      style.textContent =
+        ':host{display:block;font-family:system-ui,sans-serif;max-width:300px;font-size:' +
+        (size === 'small' ? '14px' : size === 'large' ? '18px' : '16px') +
+        '}' +
+        '.card{display:block;background:' + (isDark ? '#0d1826' : '#f8fafc') +
+        ';border-radius:12px;padding:1.25rem;border-left:4px solid #2dd4bf;box-shadow:0 2px 8px rgba(0,0,0,' +
+        (isDark ? '0.3' : '0.1') + ');text-decoration:none;color:' + (isDark ? '#e0e5ec' : '#1e293b') + '}' +
+        '.name{font-weight:700;margin-bottom:0.5rem}' +
+        '.meta{font-size:0.85rem;color:' + (isDark ? '#94a3b8' : '#64748b') + '}' +
+        '.source{font-size:0.75rem;margin-top:0.75rem;color:' + (isDark ? '#64748b' : '#475569') + '}' +
+        '.error,.skeleton{padding:1rem;color:#64748b}';
+      root.appendChild(style);
+
+      if (this.error) {
+        var err = document.createElement('div');
+        err.className = 'error';
+        err.textContent = 'Wreck not found';
+        root.appendChild(err);
+        return;
+      }
+
+      if (this.loading || !this.wreck) {
+        var sk = document.createElement('div');
+        sk.className = 'skeleton';
+        sk.textContent = 'Loading wreck…';
+        root.appendChild(sk);
+        return;
+      }
+
+      var wreck = this.wreck;
+      var slug = wreck.slug || this.getAttribute('data-slug') || '';
+      var href = wreck.canonicalUrl || (ORIGIN + '/wreck/' + encodeURIComponent(slug) + '/');
+      var card = document.createElement('a');
+      card.className = 'card';
+      card.href = href;
+      card.target = '_blank';
+      card.rel = 'noopener';
+
+      var name = document.createElement('div');
+      name.className = 'name';
+      name.textContent = textOrUnknown(wreck.name);
+      card.appendChild(name);
+
+      var meta = document.createElement('div');
+      meta.className = 'meta';
+      meta.textContent =
+        textOrUnknown(wreck.date) +
+        ' • ' +
+        textOrUnknown(wreck.bodyOfWater) +
+        ' • Casualties: ' +
+        casualtiesLabel(wreck.casualties);
+      card.appendChild(meta);
+
+      var source = document.createElement('div');
+      source.className = 'source';
+      source.textContent = 'Source: Wreckship Database';
+      card.appendChild(source);
+      root.appendChild(card);
+    }
   }
 
-  getCategoryColor(cls) {
-    const colors = {
-      military: '#e8734a',
-      ferry: '#2dd4bf',
-      submarine: '#a78bfa',
-      cargo: '#e3b23c',
-      enviro: '#c98b4a',
-      submersible: '#7c5cbf',
-      other: '#6b9080'
-    };
-    return colors[cls] || '#6b9080';
+  if (!customElements.get('wreckship-wreck-card')) {
+    customElements.define('wreckship-wreck-card', WreckshipWreckCard);
   }
-}
-
-// Register the custom element
-if (!customElements.get('wreckship-wreck-card')) {
-  customElements.define('wreckship-wreck-card', WreckshipWreckCard);
-}
-
-// Export for module systems
-if (typeof module !== 'undefined' && module.exports) {
-  module.exports = WreckshipWreckCard;
-}
+})();

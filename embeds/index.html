@@ -3,13 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Embed Wreckship Wreck Cards</title>
-  <meta name="description" content="Embed interactive shipwreck cards from Wreckship on your website or blog. Simple JavaScript with customizable themes and sizes.">
+  <title>Embed Wreckship Maps and Wreck Cards</title>
+  <meta name="description" content="Embed a tile-free Wreckship catalogue map or a wreck card on your website. Script widgets only. No iframe.">
   <link rel="canonical" href="https://www.wreckship.me/embeds/">
   <meta name="robots" content="index,follow">
-  
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&family=Inter:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/pages.css">
+  <link rel="stylesheet" href="/assets/expansion/expansion.css">
   <style>
     .embeds-container { max-width: 800px; margin: 0 auto; padding: 2rem; }
     .code-block { background: var(--panel-solid); border-radius: 8px; padding: 1rem; margin: 1rem 0; overflow-x: auto; font-family: var(--font-mono); font-size: 0.9rem; }
@@ -20,38 +19,41 @@
   <header class="site-header">
     <a href="/" class="brand"><span class="dot"></span>WRECKSHIP</a>
   </header>
-  
+
   <main id="main" class="embeds-container">
-    <h1>Embed Wreckship Wreck Cards</h1>
-    <p>Display interactive shipwreck information on your blog, article, or project. Visitors can click to explore the full wreck details on Wreckship.</p>
-    
-    <h2>Installation</h2>
-    <p>Add this script to your page (before </p><code></body></code> tag):</p>
-    <div class="code-block">
-&lt;script src="https://www.wreckship.me/embeds/wreck-card.js"&gt;&lt;/script&gt;
-    </div>
-    
-    <h2>Usage</h2>
-    <p>Embed a wreck card by adding this tag:</p>
-    <div class="code-block">
-&lt;wreckship-wreck-card data-slug="titanic"&gt;&lt;/wreckship-wreck-card&gt;
-    </div>
-    
-    <h3>Available Props</h3>
+    <h1>Embed Wreckship maps and wreck cards</h1>
+    <p>Display catalogue wrecks on your blog, article, or project. Visitors can open the full record on Wreckship. Widgets are classic scripts. They do not use iframes. Wreckship pages send <code>X-Frame-Options: DENY</code>.</p>
+
+    <h2>Embed the map</h2>
+    <p>Add a mount node and the map script. The widget draws catalogue coordinates on canvas with a Natural Earth coastline. It does not load third-party map tiles.</p>
+    <div class="code-block">&lt;div data-wreckship-map data-height="420" data-theme="dark"&gt;&lt;/div&gt;
+&lt;script src="https://www.wreckship.me/embeds/map.js" defer&gt;&lt;/script&gt;</div>
+    <h3>Map configuration</h3>
     <ul>
-      <li><code>data-slug</code> - Wreck identifier (e.g., "titanic", "rms-titanic")</li>
-      <li><code>data-theme</code> - "light" or "dark" (default: light)</li>
-      <li><code>data-size</code> - "small", "medium", or "large" (default: medium)</li>
+      <li><code>data-height</code> — canvas height in pixels (default 420)</li>
+      <li><code>data-theme</code> — <code>dark</code> or <code>light</code></li>
+      <li>Shared filter keys as data attributes: <code>data-q</code>, <code>data-cls</code>, <code>data-year</code>, <code>data-year-from</code>, <code>data-year-to</code>, <code>data-period</code>, <code>data-deaths</code>, <code>data-deaths-min</code>, <code>data-deaths-max</code>, <code>data-sea</code>, <code>data-region</code>, <code>data-ocean</code></li>
     </ul>
-    
-    <h2>Example</h2>
-    <p>Default (light theme, medium size):</p>
-    <div style="opacity: 0.5;">
-      <script>
-        // Example card would render here
-        document.write('<div style="background:#f8fafc; border-left:4px solid #2dd4bf; padding:1.25rem; border-radius:8px; max-width:300px;"><div style="font-weight:700; margin-bottom:0.5rem;">RMS Titanic</div><div style="font-size:0.85rem; color:#64748b;">1912 • North Atlantic</div><div style="font-size:0.75rem; color:#475569; margin-top:0.75rem;">Source: Wreckship Database</div></div>');
-      </script>
+    <p>The host page must allow <code>script-src</code> and <code>connect-src</code> for <code>https://www.wreckship.me</code>. Unknown casualties stay labelled Unknown. Generate a snippet with the current filters on the <a href="/shipwreck-map/">shipwreck map</a>.</p>
+
+    <h2>Embed a wreck card</h2>
+    <p>Add this script to your page (before the closing <code>&lt;/body&gt;</code> tag):</p>
+    <div class="code-block">&lt;script src="https://www.wreckship.me/embeds/wreck-card.js"&gt;&lt;/script&gt;</div>
+    <p>Embed a wreck card by adding this tag:</p>
+    <div class="code-block">&lt;wreckship-wreck-card data-slug="titanic"&gt;&lt;/wreckship-wreck-card&gt;</div>
+    <h3>Card attributes</h3>
+    <ul>
+      <li><code>data-slug</code> — wreck identifier (for example <code>titanic</code>)</li>
+      <li><code>data-theme</code> — <code>light</code> or <code>dark</code> (default: light)</li>
+      <li><code>data-size</code> — <code>small</code>, <code>medium</code>, or <code>large</code> (default: medium)</li>
+    </ul>
+    <p>The card reads <code>/api/wreck/&lt;slug&gt;.json</code>. Missing casualties are shown as Unknown.</p>
+
+    <h2>Example card</h2>
+    <div class="example">
+      <wreckship-wreck-card data-slug="titanic" data-theme="dark"></wreckship-wreck-card>
     </div>
   </main>
+  <script src="/embeds/wreck-card.js"></script>
 </body>
 </html>

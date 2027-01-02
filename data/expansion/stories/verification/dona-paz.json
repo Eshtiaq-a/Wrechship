@@ -1,0 +1,116 @@
+{
+  "schema": "t3-factcheck-v1",
+  "slug": "dona-paz",
+  "role": "fact-checker",
+  "accessed": "2027-01-01",
+  "research_file": "data/expansion/stories/research/dona-paz.json",
+  "catalogue_link": {
+    "story_slug": "dona-paz",
+    "catalogue_name": "MV Doña Paz",
+    "incidents_index": 82,
+    "deaths": 4386,
+    "note": "Canonical row matches incidents.js and notable_histories.json. Duplicate dona-paz-2 (name Dona Paz, deaths 4386, coords 12.5, 122, precision exact) is listed as related. Alias doña-paz is not a notable_histories key."
+  },
+  "fetch_notes": [
+    "curl returned 403 for the UPI archive URL; WebFetch retrieved the article and quotes were checked against that text.",
+    "BMI list PDF fetched and text-extracted. Table cells are present, but the historian quotes join cells with pipe characters that are not on the PDF."
+  ],
+  "items": {
+    "dona-cat-slug": {
+      "verdict": "pass",
+      "reason": "Slug dona-paz maps to MV Doña Paz, incidents.js index 82."
+    },
+    "dona-cat-name": {
+      "verdict": "pass",
+      "reason": "incidents.js name MV Doña Paz."
+    },
+    "dona-cat-date": {
+      "verdict": "pass",
+      "reason": "incidents.js date 1987-12-20."
+    },
+    "dona-cat-deaths": {
+      "verdict": "pass",
+      "reason": "incidents.js deaths 4386. Historian deaths_vs_sources presents BMI 1,840, UPI 1,600, LA Times at least 2,000, Supreme Court estimated 4,000, Wikipedia 4,363 with attribution."
+    },
+    "dona-cat-coords": {
+      "verdict": "pass",
+      "reason": "incidents.js 12.25, 121.78, precision approx."
+    },
+    "dona-cat-sea": {
+      "verdict": "pass",
+      "reason": "incidents.js sea Tablas Strait, Philippines."
+    },
+    "dona-cat-cls": {
+      "verdict": "pass",
+      "reason": "incidents.js cls ferry."
+    },
+    "dona-operator": {
+      "verdict": "fix",
+      "reason": "Lawphil quote appears and supports Sulpicio Lines, Inc. as owner and operator. The attached UPI quote is about Vector fault and 1,600 lives and does not state ownership. The UPI article later says Sulpicio Lines, owner of the Dona Paz.",
+      "corrected_text": "Keep the Lawphil quote. Replace the UPI quote with: 'Authorities Wednesday suspended passenger service by Sulpicio Lines, owner of the Dona Paz and the Dona Marilyn...'"
+    },
+    "dona-vector": {
+      "verdict": "pass",
+      "reason": "Lawphil quote appears: MT Vector loaded with 8,800 barrels of petroleum products shipped by Caltex."
+    },
+    "dona-casualties-range": {
+      "verdict": "fix",
+      "reason": "Death/survivor values match the fetched sources and are presented as a conflicting range with attribution. The two BMI quotes are pipe-joined reconstructions; those exact strings are not on the PDF. Other quotes (UPI via WebFetch, LA Times, Lawphil, Wikipedia, catalogue) appear.",
+      "corrected_text": "Replace BMI quotes with the PDF wording. PDF text, not a pipe-joined line: 'MV DONA PAZ (Sulpicio Lines Inc) Vs MT VECTOR (Vector Shipping Company)'; 'BMI-653-87 (Collision)'; 'Tablas Strait bet.Marinduque and Mindoro'; '20 Dec. 1987'; '22 Mar 1988'; dead/missing '1,827' '13' '1,840'; survivors '24' '2' '26'. Keep the range values and attributions."
+    },
+    "dona-geo": {
+      "verdict": "fix",
+      "reason": "Supreme Court, UPI, and catalogue place quotes appear. The BMI place quote is the same pipe-joined reconstruction and is not verbatim on the PDF. Place name Tablas Strait bet.Marinduque and Mindoro is on the PDF.",
+      "corrected_text": "Replace the BMI quote with PDF wording: 'Tablas Strait bet.Marinduque and Mindoro'. Keep the other attributed place statements."
+    },
+    "dona-flag": {
+      "verdict": "pass",
+      "reason": "Lawphil quote supports Philippine operator Sulpicio Lines. Claim states flag was not independently verified from a register."
+    },
+    "dona-ev-vector-depart": {
+      "verdict": "pass",
+      "reason": "Lawphil quote appears: 19 December 1987, about 8:00 p.m., Limay, Bataan."
+    },
+    "dona-ev-paz-depart": {
+      "verdict": "pass",
+      "reason": "Lawphil quote appears: 20 December 1987, about 6:30 a.m., Tacloban, 59 crew, 1,493 passengers on the clearance."
+    },
+    "dona-ev-collision": {
+      "verdict": "pass",
+      "reason": "Lawphil quote appears: about 10:30 p.m. of December 20, 1987, vicinity of Dumali Point."
+    },
+    "dona-ev-bmi": {
+      "verdict": "fix",
+      "reason": "BMI findings date 22 Mar 1988 is on the PDF. The attached quote is the pipe-joined reconstruction, not verbatim PDF text.",
+      "corrected_text": "Quote from the PDF: '22 Mar 1988' in the MV DONA PAZ / MT VECTOR row, and 'Findings dtd  22 March 1988'."
+    },
+    "dona-ev-upi-report": {
+      "verdict": "pass",
+      "reason": "UPI WebFetch page is dated Nov. 3, 1988 and contains the cited ruling quote."
+    },
+    "dona-int-fault": {
+      "verdict": "pass",
+      "reason": "Labelled interpretation. UPI quote appears. Lawphil quote appears: BMI Case No. 659-87 found Vector, Francisco Soriano, and Vector Shipping Corporation at fault. Case-number conflict with BMI-653-87 is recorded in conflicts."
+    },
+    "dona-int-deadliest": {
+      "verdict": "fix",
+      "reason": "Labelled interpretation. Wikipedia quote appears and calls it the deadliest peacetime maritime disaster. The attached catalogue wreck-page blurb does not contain that ranking. incidents.js desc does: 'it is the deadliest peacetime maritime disaster in history.' The live page Wikipedia section also uses that ranking with the 4,363 figure.",
+      "corrected_text": "Keep the Wikipedia quote. For the catalogue ranking, quote incidents.js desc: 'With over 4,300 estimated deaths, it is the deadliest peacetime maritime disaster in history.'"
+    },
+    "dona-paz-rel-dona-paz-2": {
+      "verdict": "pass",
+      "reason": "Duplicate catalogue row Dona Paz, deaths 4386, coords 12.5, 122, precision exact, matches incidents.js index 3606 and the live quote."
+    },
+    "dona-paz-rel-herald-of-free-enterprise": {
+      "verdict": "pass",
+      "reason": "Catalogue row Herald of Free Enterprise matches the canonical live quote (6 March 1987, 193 casualties)."
+    }
+  },
+  "totals": {
+    "pass": 16,
+    "fix": 5,
+    "fail": 0,
+    "unverifiable": 0
+  },
+  "item_count": 21
+}

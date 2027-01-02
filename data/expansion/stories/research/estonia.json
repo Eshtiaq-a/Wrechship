@@ -1,0 +1,582 @@
+{
+  "schema": "t3-research-v1",
+  "slug": "estonia",
+  "role": "historian",
+  "accessed": "2027-01-02",
+  "catalogue": {
+    "slug": "estonia",
+    "shard_index": {
+      "chunk": 0,
+      "row": 87
+    },
+    "name": "MS Estonia",
+    "date": "1994-09-28",
+    "lat": 59.38,
+    "lon": 21.69,
+    "cls": "ferry",
+    "deaths": 852,
+    "sea": "Baltic Sea, between Estonia and Sweden",
+    "precision": "exact",
+    "desc": "The bow visor separated in heavy seas, flooding the car deck. The ferry capsized and sank in under an hour — the deadliest peacetime shipwreck in European waters since WWII.",
+    "src": [
+      "https://en.wikipedia.org/wiki/MS_Estonia",
+      "https://en.wikipedia.org/wiki/List_of_accidents_and_disasters_by_death_toll#Peacetime_maritime",
+      "https://www.wikidata.org/wiki/Q828458"
+    ],
+    "canonical_note": "DATA-AUDIT.md names Estonia 852 as the canonical story row and warns that the substring estonia matches Prestonian. Duplicate catalogue row estonia-2 (name Estonia, deaths 852). Prestonian is a different Scottish wreck.",
+    "deaths_vs_sources": "Catalogue deaths 852 matches JAIC (852 lost; 137 survived of 989) and SHK (852 died of 989). JAIC Chapter 1 says 138 rescued of whom one later died."
+  },
+  "catalogue_items": [
+    {
+      "id": "estonia-cat-slug",
+      "kind": "catalogue",
+      "claim": "Canonical shard-index slug.",
+      "value": "estonia",
+      "sources": [
+        {
+          "title": "MS Estonia wreck page",
+          "publisher": "Wreckship",
+          "url": "https://www.wreckship.me/wreck/estonia/",
+          "accessed": "2027-01-02",
+          "quote": "MS Estonia is a documented passenger/ferry shipwreck from 28 September 1994 located in Baltic Sea, between Estonia and Sweden at coordinates 59.3800°N, 21.6900°E (exact position accuracy) with 852 recorded casualties."
+        }
+      ]
+    },
+    {
+      "id": "estonia-cat-name",
+      "kind": "catalogue",
+      "claim": "Catalogue name.",
+      "value": "MS Estonia",
+      "sources": [
+        {
+          "title": "MS Estonia wreck page",
+          "publisher": "Wreckship",
+          "url": "https://www.wreckship.me/wreck/estonia/",
+          "accessed": "2027-01-02",
+          "quote": "MS Estonia is a documented passenger/ferry shipwreck from 28 September 1994 located in Baltic Sea, between Estonia and Sweden at coordinates 59.3800°N, 21.6900°E (exact position accuracy) with 852 recorded casualties."
+        }
+      ]
+    },
+    {
+      "id": "estonia-cat-date",
+      "kind": "catalogue",
+      "claim": "Catalogue date.",
+      "value": "1994-09-28",
+      "sources": [
+        {
+          "title": "MS Estonia wreck page",
+          "publisher": "Wreckship",
+          "url": "https://www.wreckship.me/wreck/estonia/",
+          "accessed": "2027-01-02",
+          "quote": "MS Estonia is a documented passenger/ferry shipwreck from 28 September 1994 located in Baltic Sea, between Estonia and Sweden at coordinates 59.3800°N, 21.6900°E (exact position accuracy) with 852 recorded casualties."
+        }
+      ]
+    },
+    {
+      "id": "estonia-cat-deaths",
+      "kind": "catalogue",
+      "claim": "Catalogue deaths figure.",
+      "value": 852,
+      "sources": [
+        {
+          "title": "MS Estonia wreck page",
+          "publisher": "Wreckship",
+          "url": "https://www.wreckship.me/wreck/estonia/",
+          "accessed": "2027-01-02",
+          "quote": "MS Estonia is a documented passenger/ferry shipwreck from 28 September 1994 located in Baltic Sea, between Estonia and Sweden at coordinates 59.3800°N, 21.6900°E (exact position accuracy) with 852 recorded casualties."
+        }
+      ]
+    },
+    {
+      "id": "estonia-cat-coords",
+      "kind": "catalogue",
+      "claim": "Catalogue coordinates and precision.",
+      "value": {
+        "lat": 59.38,
+        "lon": 21.69,
+        "precision": "exact"
+      },
+      "sources": [
+        {
+          "title": "MS Estonia wreck page",
+          "publisher": "Wreckship",
+          "url": "https://www.wreckship.me/wreck/estonia/",
+          "accessed": "2027-01-02",
+          "quote": "MS Estonia is a documented passenger/ferry shipwreck from 28 September 1994 located in Baltic Sea, between Estonia and Sweden at coordinates 59.3800°N, 21.6900°E (exact position accuracy) with 852 recorded casualties."
+        }
+      ]
+    },
+    {
+      "id": "estonia-cat-sea",
+      "kind": "catalogue",
+      "claim": "Catalogue sea label.",
+      "value": "Baltic Sea, between Estonia and Sweden",
+      "sources": [
+        {
+          "title": "MS Estonia wreck page",
+          "publisher": "Wreckship",
+          "url": "https://www.wreckship.me/wreck/estonia/",
+          "accessed": "2027-01-02",
+          "quote": "MS Estonia is a documented passenger/ferry shipwreck from 28 September 1994 located in Baltic Sea, between Estonia and Sweden at coordinates 59.3800°N, 21.6900°E (exact position accuracy) with 852 recorded casualties."
+        }
+      ]
+    },
+    {
+      "id": "estonia-cat-cls",
+      "kind": "catalogue",
+      "claim": "Catalogue class label.",
+      "value": "ferry",
+      "sources": [
+        {
+          "title": "MS Estonia wreck page",
+          "publisher": "Wreckship",
+          "url": "https://www.wreckship.me/wreck/estonia/",
+          "accessed": "2027-01-02",
+          "quote": "MS Estonia is a documented passenger/ferry shipwreck from 28 September 1994 located in Baltic Sea, between Estonia and Sweden at coordinates 59.3800°N, 21.6900°E (exact position accuracy) with 852 recorded casualties."
+        }
+      ]
+    }
+  ],
+  "sourced": [
+    {
+      "id": "estonia-builder",
+      "kind": "sourced",
+      "claim": "Builder and delivery name.",
+      "value": {
+        "builder": "Jos. L. Meyer, Papenburg",
+        "delivered_as": "VIKING SALLY",
+        "delivered": "1980-06-29"
+      },
+      "sources": [
+        {
+          "title": "MV ESTONIA final report — Chapter 3 The Vessel",
+          "publisher": "Joint Accident Investigation Commission of Estonia, Finland and Sweden",
+          "url": "https://onse.fi/estonia/chapt03_1.html",
+          "accessed": "2027-01-02",
+          "quote": "The vessel was built by the shipyard Jos. L. Meyer at Papenburg in Germany in accordance with a building contract signed on 11 September 1979 between the yard and Rederiaktiebolaget Sally (Supplement)."
+        },
+        {
+          "title": "MV ESTONIA final report — Chapter 3 The Vessel",
+          "publisher": "Joint Accident Investigation Commission of Estonia, Finland and Sweden",
+          "url": "https://onse.fi/estonia/chapt03_1.html",
+          "accessed": "2027-01-02",
+          "quote": "The vessel was named VIKING SALLY and was delivered on 29 June 1980."
+        }
+      ]
+    },
+    {
+      "id": "estonia-particulars",
+      "kind": "sourced",
+      "claim": "Length overall and gross tonnage from JAIC.",
+      "value": {
+        "length_oa_m": 155.4,
+        "gross_tonnage": 15598
+      },
+      "sources": [
+        {
+          "title": "MV ESTONIA final report — Chapter 3 The Vessel",
+          "publisher": "Joint Accident Investigation Commission of Estonia, Finland and Sweden",
+          "url": "https://onse.fi/estonia/chapt03_1.html",
+          "accessed": "2027-01-02",
+          "quote": "Length, over all 155.40 m"
+        },
+        {
+          "title": "MV ESTONIA final report — Chapter 3 The Vessel",
+          "publisher": "Joint Accident Investigation Commission of Estonia, Finland and Sweden",
+          "url": "https://onse.fi/estonia/chapt03_1.html",
+          "accessed": "2027-01-02",
+          "quote": "Gross tonnage 15,598"
+        }
+      ]
+    },
+    {
+      "id": "estonia-flag-operator",
+      "kind": "sourced",
+      "claim": "Flag and 1993 owner.",
+      "value": {
+        "flag_at_loss": "Estonian",
+        "owner_1993": "Estline Marine Company Limited",
+        "finnish_flag_until": "1993-01-14"
+      },
+      "sources": [
+        {
+          "title": "MV ESTONIA final report — Chapter 1 The Accident",
+          "publisher": "Joint Accident Investigation Commission of Estonia, Finland and Sweden",
+          "url": "https://onse.fi/estonia/chapt01.html",
+          "accessed": "2027-01-02",
+          "quote": "The Estonian-flagged ro-ro passenger ferry ESTONIA (Figure 1.1) departed from Tallinn, the capital of Estonia, on 27 September 1994 at 1915 hrs for a scheduled voyage to Stockholm, the capital of Sweden (Figure 1.2). She carried 989 people, 803 of whom were passengers."
+        },
+        {
+          "title": "MV ESTONIA final report — Chapter 2 Ownership and operating history",
+          "publisher": "Joint Accident Investigation Commission of Estonia, Finland and Sweden",
+          "url": "https://onse.fi/estonia/chapt02.html",
+          "accessed": "2027-01-02",
+          "quote": "The ship was under Finnish supervision and flew the Finnish flag from delivery until 14 January 1993."
+        },
+        {
+          "title": "MV ESTONIA final report — Chapter 2 Ownership and operating history",
+          "publisher": "Joint Accident Investigation Commission of Estonia, Finland and Sweden",
+          "url": "https://onse.fi/estonia/chapt02.html",
+          "accessed": "2027-01-02",
+          "quote": "The vessel was delivered on 15 January 1993 to the Estline Marine Company Limited."
+        }
+      ]
+    },
+    {
+      "id": "estonia-casualties",
+      "kind": "sourced",
+      "claim": "JAIC and SHK casualty figures.",
+      "value": {
+        "aboard": 989,
+        "passengers": 803,
+        "survived": 137,
+        "died": 852,
+        "rescued_then_one_died": "138 rescued, one later died in hospital"
+      },
+      "sources": [
+        {
+          "title": "MV ESTONIA final report — Chapter 1 The Accident",
+          "publisher": "Joint Accident Investigation Commission of Estonia, Finland and Sweden",
+          "url": "https://onse.fi/estonia/chapt01.html",
+          "accessed": "2027-01-02",
+          "quote": "The Estonian-flagged ro-ro passenger ferry ESTONIA (Figure 1.1) departed from Tallinn, the capital of Estonia, on 27 September 1994 at 1915 hrs for a scheduled voyage to Stockholm, the capital of Sweden (Figure 1.2). She carried 989 people, 803 of whom were passengers."
+        },
+        {
+          "title": "MV ESTONIA final report — Chapter 20 Findings",
+          "publisher": "Joint Accident Investigation Commission of Estonia, Finland and Sweden",
+          "url": "https://onse.fi/estonia/chapt20.html",
+          "accessed": "2027-01-02",
+          "quote": "The ro-ro passenger ferry ESTONIA sank in the northern Baltic Sea during the early hours of 28 September 1994. Of the 989 people on board, 137 survived."
+        },
+        {
+          "title": "MV ESTONIA final report — Chapter 8 Observations after the accident",
+          "publisher": "Joint Accident Investigation Commission of Estonia, Finland and Sweden",
+          "url": "https://onse.fi/estonia/chapt08_6.html",
+          "accessed": "2027-01-02",
+          "quote": "A total of 852 persons lost their lives in the accident."
+        },
+        {
+          "title": "MV ESTONIA final report — Chapter 1 The Accident",
+          "publisher": "Joint Accident Investigation Commission of Estonia, Finland and Sweden",
+          "url": "https://onse.fi/estonia/chapt01.html",
+          "accessed": "2027-01-02",
+          "quote": "During the night and early morning, helicopters and assisting ships rescued 138 people, of whom one later died in hospital."
+        },
+        {
+          "title": "The MV ESTONIA Accident 1994",
+          "publisher": "Swedish Accident Investigation Authority (SHK)",
+          "url": "https://shk.se/engelska/the-swedish-accident-investigation-authority/areas-of-investigation/maritime/the-mv-estonia--accident-1994",
+          "accessed": "2027-01-02",
+          "quote": "Of the 989 people on board, 852 died."
+        }
+      ]
+    },
+    {
+      "id": "estonia-geo",
+      "kind": "sourced",
+      "claim": "Wreck position, depth, and waters.",
+      "value": {
+        "wreck": "59°22.9' N, 21°41.0' E",
+        "depth": "about 80 m (ch. 1); 85 m at bow and 74 m at stern (ch. 8)",
+        "waters": "international waters within Finland's Search and Rescue Region",
+        "catalogue": {
+          "lat": 59.38,
+          "lon": 21.69
+        }
+      },
+      "sources": [
+        {
+          "title": "MV ESTONIA final report — Chapter 1 The Accident",
+          "publisher": "Joint Accident Investigation Commission of Estonia, Finland and Sweden",
+          "url": "https://onse.fi/estonia/chapt01.html",
+          "accessed": "2027-01-02",
+          "quote": "The position of the wreck is 59°22,9´ N, 21°41,0´ E."
+        },
+        {
+          "title": "MV ESTONIA final report — Chapter 1 The Accident",
+          "publisher": "Joint Accident Investigation Commission of Estonia, Finland and Sweden",
+          "url": "https://onse.fi/estonia/chapt01.html",
+          "accessed": "2027-01-02",
+          "quote": "The wreck was found in international waters within Finland's Search and Rescue Region, resting on the seabed at a water depth of about 80 m with a heading of 95° and a starboard list of about 120°."
+        },
+        {
+          "title": "MV ESTONIA final report — Chapter 8 Locating the wreck",
+          "publisher": "Joint Accident Investigation Commission of Estonia, Finland and Sweden",
+          "url": "https://onse.fi/estonia/chapt08_1.html",
+          "accessed": "2027-01-02",
+          "quote": "The wreck is located at 59°22,9' N 21°41,0' E."
+        },
+        {
+          "title": "MS Estonia wreck page",
+          "publisher": "Wreckship",
+          "url": "https://www.wreckship.me/wreck/estonia/",
+          "accessed": "2027-01-02",
+          "quote": "MS Estonia is a documented passenger/ferry shipwreck from 28 September 1994 located in Baltic Sea, between Estonia and Sweden at coordinates 59.3800°N, 21.6900°E (exact position accuracy) with 852 recorded casualties."
+        }
+      ]
+    },
+    {
+      "id": "estonia-weather",
+      "kind": "sourced",
+      "claim": "Wind and wave height near 0100.",
+      "value": {
+        "wind": "south-westerly, 18-20 m/s",
+        "significant_wave_height": "about 4 m"
+      },
+      "sources": [
+        {
+          "title": "MV ESTONIA final report — Chapter 20 Findings",
+          "publisher": "JAIC",
+          "url": "https://onse.fi/estonia/chapt20.html",
+          "accessed": "2027-01-02",
+          "quote": "The wind at about 0100 hrs at the site of the accident was south-westerly, 18-20 m/s, and the significant wave height was about 4 m."
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "estonia-ev-depart",
+      "kind": "sourced",
+      "claim": "Departed Tallinn.",
+      "value": {
+        "when": "1994-09-27 19:15",
+        "tz": "Estonian time = UTC+2"
+      },
+      "sources": [
+        {
+          "title": "MV ESTONIA final report — Chapter 1 The Accident",
+          "publisher": "Joint Accident Investigation Commission of Estonia, Finland and Sweden",
+          "url": "https://onse.fi/estonia/chapt01.html",
+          "accessed": "2027-01-02",
+          "quote": "The Estonian-flagged ro-ro passenger ferry ESTONIA (Figure 1.1) departed from Tallinn, the capital of Estonia, on 27 September 1994 at 1915 hrs for a scheduled voyage to Stockholm, the capital of Sweden (Figure 1.2). She carried 989 people, 803 of whom were passengers."
+        },
+        {
+          "title": "MV ESTONIA final report — Summary",
+          "publisher": "Joint Accident Investigation Commission of Estonia, Finland and Sweden",
+          "url": "https://onse.fi/estonia/summary.html",
+          "accessed": "2027-01-02",
+          "quote": "If not otherwise stated all times in the report are given in Estonian time = UTC + 2 hrs."
+        }
+      ],
+      "time": "1994-09-27T19:15:00+02:00",
+      "timezone": "UTC+2"
+    },
+    {
+      "id": "estonia-ev-visor",
+      "kind": "sourced",
+      "claim": "Bow visor locking devices and hinges failed shortly after 0100.",
+      "value": {
+        "when": "1994-09-28 shortly after 01:00",
+        "tz": "UTC+2"
+      },
+      "sources": [
+        {
+          "title": "MV ESTONIA final report — Chapter 20 Findings",
+          "publisher": "Joint Accident Investigation Commission of Estonia, Finland and Sweden",
+          "url": "https://onse.fi/estonia/chapt20.html",
+          "accessed": "2027-01-02",
+          "quote": "The locking devices and the hinges of the bow visor failed fully under one or two wave impact loads on the visor shortly after 0100 hrs."
+        }
+      ],
+      "time": "1994-09-28T01:00:00+02:00",
+      "timezone": "UTC+2"
+    },
+    {
+      "id": "estonia-ev-mayday",
+      "kind": "sourced",
+      "claim": "First Mayday received.",
+      "value": {
+        "when": "1994-09-28 01:22",
+        "tz": "UTC+2"
+      },
+      "sources": [
+        {
+          "title": "MV ESTONIA final report — Chapter 1 The Accident",
+          "publisher": "Joint Accident Investigation Commission of Estonia, Finland and Sweden",
+          "url": "https://onse.fi/estonia/chapt01.html",
+          "accessed": "2027-01-02",
+          "quote": "A first Mayday call from the ESTONIA was received at 0122 hrs."
+        }
+      ],
+      "time": "1994-09-28T01:22:00+02:00",
+      "timezone": "UTC+2"
+    },
+    {
+      "id": "estonia-ev-sink",
+      "kind": "sourced",
+      "claim": "Disappeared from radar at about 0150.",
+      "value": {
+        "when": "1994-09-28 about 01:50",
+        "tz": "UTC+2"
+      },
+      "sources": [
+        {
+          "title": "MV ESTONIA final report — Chapter 1 The Accident",
+          "publisher": "Joint Accident Investigation Commission of Estonia, Finland and Sweden",
+          "url": "https://onse.fi/estonia/chapt01.html",
+          "accessed": "2027-01-02",
+          "quote": "The ship sank rapidly, stern first, and disappeared from the radar screens of ships in the area at about 0150 hrs."
+        },
+        {
+          "title": "MV ESTONIA final report — Summary",
+          "publisher": "Joint Accident Investigation Commission of Estonia, Finland and Sweden",
+          "url": "https://onse.fi/estonia/summary.html",
+          "accessed": "2027-01-02",
+          "quote": "This is the final report by the Joint Accident Investigation Commission on the background and sequence of events leading to the foundering of the ro-ro passenger ferry ESTONIA shortly before 0200 hrs on 28 September 1994, and on the subsequent rescue operation"
+        }
+      ],
+      "time": "1994-09-28T01:50:00+02:00",
+      "timezone": "UTC+2"
+    },
+    {
+      "id": "estonia-ev-report",
+      "kind": "sourced",
+      "claim": "JAIC final report dated December 1997.",
+      "value": "1997-12",
+      "sources": [
+        {
+          "title": "MV ESTONIA final report",
+          "publisher": "JAIC",
+          "url": "https://www.onse.fi/estonia/index.html",
+          "accessed": "2027-01-02",
+          "quote": "December 1997 ESTONIA"
+        }
+      ],
+      "time": "1997-12"
+    }
+  ],
+  "interpretation": [
+    {
+      "id": "estonia-int-cause",
+      "kind": "interpretation",
+      "claim": "JAIC found that bow-visor locks and hinges failed under wave impact, the visor forced the ramp open, and water entered the car deck.",
+      "value": "visor failure and car-deck flooding (JAIC findings)",
+      "sources": [
+        {
+          "title": "MV ESTONIA final report — Chapter 20 Findings",
+          "publisher": "Joint Accident Investigation Commission of Estonia, Finland and Sweden",
+          "url": "https://onse.fi/estonia/chapt20.html",
+          "accessed": "2027-01-02",
+          "quote": "The locking devices and the hinges of the bow visor failed fully under one or two wave impact loads on the visor shortly after 0100 hrs."
+        }
+      ],
+      "held_by": "Joint Accident Investigation Commission (Estonia, Finland, Sweden)"
+    },
+    {
+      "id": "estonia-int-peace",
+      "kind": "interpretation",
+      "claim": "JAIC preface describes the disaster as having taken the greatest toll of human life in the Baltic Sea in times of peace.",
+      "value": "greatest peacetime Baltic death toll (JAIC preface)",
+      "sources": [
+        {
+          "title": "MV ESTONIA final report — Preface",
+          "publisher": "Joint Accident Investigation Commission of Estonia, Finland and Sweden",
+          "url": "https://onse.fi/estonia/index.html",
+          "accessed": "2027-01-02",
+          "quote": "The Joint Accident Investigation Commission has concluded its investigation of the foundering of the MV ESTONIA, a disaster that has taken the greatest toll of human life in the Baltic Sea in times of peace."
+        }
+      ],
+      "held_by": "Joint Accident Investigation Commission"
+    },
+    {
+      "id": "estonia-int-imo",
+      "kind": "interpretation",
+      "claim": "JAIC states the accident prompted an extensive IMO investigation of ro-ro passenger ship safety.",
+      "value": "IMO ro-ro safety investigation after Estonia (JAIC summary)",
+      "sources": [
+        {
+          "title": "MV ESTONIA final report — Summary",
+          "publisher": "Joint Accident Investigation Commission of Estonia, Finland and Sweden",
+          "url": "https://onse.fi/estonia/summary.html",
+          "accessed": "2027-01-02",
+          "quote": "The ESTONIA accident prompted an extensive investigation within the International Maritime Organisation (IMO) on all aspects of ro-ro passenger ships' safety."
+        }
+      ],
+      "held_by": "Joint Accident Investigation Commission"
+    },
+    {
+      "id": "estonia-int-2020",
+      "kind": "interpretation",
+      "claim": "SHK records that film published on 28 September 2020 showed a previously unknown hole in the starboard side, after which a preliminary assessment was opened. This research file does not treat that later assessment as overturning the 1997 JAIC findings.",
+      "value": "2020 hole observation; later assessment opened (SHK page)",
+      "sources": [
+        {
+          "title": "The MV ESTONIA Accident 1994",
+          "publisher": "SHK",
+          "url": "https://shk.se/engelska/the-swedish-accident-investigation-authority/areas-of-investigation/maritime/the-mv-estonia--accident-1994",
+          "accessed": "2027-01-02",
+          "quote": "On 28 September 2020, a film material was published that showed a previously unknown hole in the ship's starboard side."
+        }
+      ],
+      "held_by": "Swedish Accident Investigation Authority (page text)"
+    }
+  ],
+  "related": [
+    {
+      "id": "estonia-rel-estonia-2",
+      "kind": "catalogue",
+      "slug": "estonia-2",
+      "name": "Estonia",
+      "claim": "Duplicate catalogue row for the same 1994 sinking; deaths 852.",
+      "value": "estonia-2",
+      "sources": [
+        {
+          "title": "Estonia duplicate wreck page",
+          "publisher": "Wreckship",
+          "url": "https://www.wreckship.me/wreck/estonia-2/",
+          "accessed": "2027-01-02",
+          "quote": "Estonia is a documented cargo/merchant shipwreck from 28 September 1994 located in international waters at coordinates 59.3830°N, 21.7000°E (exact position accuracy) with 852 recorded casualties."
+        }
+      ]
+    },
+    {
+      "id": "estonia-rel-herald-of-free-enterprise",
+      "kind": "catalogue",
+      "slug": "herald-of-free-enterprise",
+      "name": "Herald of Free Enterprise",
+      "claim": "JAIC summary discusses the 1987 Herald of Free Enterprise accident in the chapter on ro-ro safety before Estonia.",
+      "value": "herald-of-free-enterprise",
+      "sources": [
+        {
+          "title": "Herald of Free Enterprise wreck page",
+          "publisher": "Wreckship",
+          "url": "https://www.wreckship.me/wreck/herald-of-free-enterprise/",
+          "accessed": "2027-01-02",
+          "quote": "Herald of Free Enterprise is a documented passenger/ferry shipwreck from 6 March 1987 located in Off Zeebrugge, Belgium at coordinates 51.3500°N, 3.2000°E (exact position accuracy) with 193 recorded casualties."
+        }
+      ]
+    },
+    {
+      "id": "estonia-rel-prestonian",
+      "kind": "catalogue",
+      "slug": "prestonian",
+      "name": "Prestonian",
+      "claim": "DATA-AUDIT.md warns that the substring estonia matches Prestonian. Different wreck; not related by incident.",
+      "value": "prestonian",
+      "sources": [
+        {
+          "title": "Prestonian wreck page",
+          "publisher": "Wreckship",
+          "url": "https://www.wreckship.me/wreck/prestonian/",
+          "accessed": "2027-01-02",
+          "quote": "Prestonian is a documented cargo/merchant shipwreck located in international waters at coordinates 57.6838°N, 2.1610°W (approx position accuracy)."
+        }
+      ]
+    }
+  ],
+  "conflicts": [
+    "Deaths: catalogue, JAIC, and SHK agree on 852.",
+    "Survivors: JAIC findings 137 survived; Chapter 1 says 138 rescued of whom one later died.",
+    "Coordinates: catalogue 59.38, 21.69 vs JAIC wreck 59°22.9' N, 21°41.0' E.",
+    "Depth: Chapter 1 about 80 m; Chapter 8 85 m at bow and 74 m at stern.",
+    "Catalogue date is 1994-09-28 (sinking date); departure was 1994-09-27 19:15 Estonian time."
+  ],
+  "unverified": [
+    "Distance from the wreck to the nearest shore was not stated as a single sourced figure on the fetched JAIC pages.",
+    "The 2020–2023 later investigations were not fully fetched; only the SHK note of the 2020 film was used."
+  ],
+  "factCheck": {
+    "status": "pending"
+  }
+}
