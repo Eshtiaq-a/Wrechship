@@ -1,0 +1,506 @@
+/* T4 compare page. Structure only. Colour, type, radius, and glow come from
+   the homepage palette (--p-*) and system.css / cards.css. Swap those tokens
+   when the design-system PR publishes the shared set. */
+
+:root {
+  --bg: var(--p-bg);
+  --surface: var(--p-surface);
+  --ink: var(--p-ink);
+  --muted: var(--p-muted);
+  --accent: var(--p-accent);
+  --accent-ink: var(--p-accent-ink);
+  --card: var(--p-surface);
+  --action: var(--p-action);
+  --action-ink: var(--p-action-ink);
+  --text: var(--p-ink);
+  --text-dim: var(--p-muted);
+  --panel-bg: var(--p-surface);
+  --panel-solid: var(--p-surface);
+  --panel-border: var(--line);
+  --ferry: var(--p-accent);
+  --font-body: var(--font-text);
+}
+
+body {
+  background: var(--p-bg);
+  color: var(--p-ink);
+  font-family: var(--font-text);
+}
+
+/* Original compare header markup is unchanged. These rules keep the same
+   destinations and give the links the homepage nav treatment. */
+.site-header {
+  background: var(--p-bg);
+  border-bottom: 1px solid var(--line);
+}
+
+.site-header .brand {
+  color: var(--p-ink);
+  font-family: var(--font-display);
+}
+
+.site-header .brand .dot {
+  background: var(--p-accent);
+  box-shadow: 0 0 8px var(--p-accent);
+}
+
+.site-header nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2) var(--s-4);
+}
+
+.site-header nav a {
+  color: var(--p-muted);
+  text-decoration: none;
+  font-family: var(--font-text);
+  font-size: var(--t-small);
+  padding: var(--s-2) var(--s-3);
+  border-radius: var(--r-sm);
+}
+
+.site-header nav a:hover,
+.site-header nav a:focus-visible {
+  color: var(--p-ink);
+  background: color-mix(in oklab, var(--p-ink) 8%, transparent);
+}
+
+.page-container {
+  max-width: var(--container);
+}
+
+/* Homepage system.css makes every main > section one screen tall. Compare is a
+   catalogue tool, so those sections keep their content height. */
+html[data-type="software"] main.page-container > section {
+  height: auto;
+  min-height: 0;
+  padding: 0;
+}
+
+footer {
+  margin-top: var(--s-7);
+  color: var(--p-muted);
+}
+
+footer a {
+  color: var(--p-muted);
+}
+
+.cmp-status,
+.cmp-hint,
+.cmp-honesty,
+.cmp-empty p,
+.cmp-selected-empty,
+.cmp-result-meta,
+.cmp-chip-meta {
+  color: var(--p-muted);
+}
+
+.cmp-status {
+  margin: 0 auto var(--s-4);
+}
+
+.cmp-picker,
+.cmp-results-panel,
+.cmp-empty,
+.cmp-missing {
+  margin: 0 auto var(--s-5);
+  scroll-margin-top: var(--nav);
+}
+
+.cmp-section-title,
+.cmp-empty-title,
+.cmp-card-title,
+.compare-title {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  letter-spacing: var(--display-tracking);
+  color: var(--p-ink);
+}
+
+.cmp-label {
+  display: block;
+  margin-bottom: var(--s-2);
+}
+
+.cmp-combo {
+  position: relative;
+  margin: var(--s-4) 0;
+}
+
+.cmp-search {
+  width: 100%;
+  height: var(--btn-h);
+  padding: 0 var(--s-4);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-sm);
+  background: var(--p-bg);
+  color: var(--p-ink);
+  font: inherit;
+}
+
+.cmp-results {
+  margin: var(--s-2) 0 0;
+  max-height: 240px;
+  overflow: auto;
+  background: var(--p-surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+}
+
+.cmp-result {
+  padding: var(--s-3) var(--s-4);
+  cursor: pointer;
+  border-bottom: 1px solid var(--line);
+}
+
+.cmp-result:last-child {
+  border-bottom: none;
+}
+
+.cmp-result.is-active,
+.cmp-result:hover {
+  background: color-mix(in oklab, var(--p-accent) 12%, var(--p-surface));
+}
+
+.cmp-result-name,
+.cmp-chip-name {
+  font-weight: 600;
+}
+
+.cmp-chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+}
+
+.cmp-chip {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+  background: var(--p-bg);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  padding: var(--s-3) var(--s-4);
+  min-width: 160px;
+}
+
+.cmp-chip-remove {
+  align-self: flex-start;
+  margin-top: var(--s-2);
+}
+
+.cmp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+  margin-top: var(--s-4);
+}
+
+.cmp-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.cmp-missing {
+  border-color: var(--p-accent);
+}
+
+.cmp-missing ul {
+  padding-left: var(--s-5);
+  list-style: disc;
+}
+
+.cmp-empty {
+  text-align: center;
+  padding: var(--s-7) var(--s-4);
+}
+
+.cmp-table-wrap.card {
+  padding: 0;
+  overflow-x: auto;
+  border-color: color-mix(in oklab, var(--p-accent) 16%, transparent);
+  box-shadow: 0 24px 60px color-mix(in oklab, var(--p-bg) 58%, transparent);
+}
+
+.cmp-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 640px;
+}
+
+.cmp-table caption {
+  text-align: left;
+  padding: var(--s-4) var(--s-4) var(--s-2);
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+}
+
+.cmp-table th,
+.cmp-table td {
+  text-align: left;
+  vertical-align: top;
+  padding: var(--s-3) var(--s-4);
+  border-bottom: 1px solid var(--line);
+}
+
+.cmp-table thead th {
+  font-family: var(--font-display);
+  background: color-mix(in oklab, var(--p-accent) 8%, var(--p-surface));
+}
+
+.cmp-table tbody th {
+  color: var(--p-muted);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.cmp-wreck-link {
+  color: var(--p-accent);
+}
+
+.cmp-value {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  align-items: center;
+}
+
+.cmp-value.is-highlight .cmp-value-text {
+  color: var(--p-accent);
+  font-weight: 700;
+}
+
+.cmp-badge {
+  background: color-mix(in oklab, var(--p-muted) 22%, var(--p-surface));
+  color: var(--p-muted);
+}
+
+.cmp-badge--range,
+.cmp-badge--derived {
+  background: color-mix(in oklab, var(--p-accent) 18%, var(--p-surface));
+  color: var(--p-accent);
+}
+
+.cmp-badge--zero,
+.cmp-badge--highlight {
+  background: var(--p-accent);
+  color: var(--p-accent-ink);
+}
+
+.cmp-cards {
+  display: none;
+  gap: var(--card-gap);
+}
+
+.cmp-card.card {
+  scroll-margin-top: var(--nav);
+  border-color: color-mix(in oklab, var(--p-accent) 16%, transparent);
+  box-shadow: 0 24px 60px color-mix(in oklab, var(--p-bg) 58%, transparent);
+}
+
+.cmp-card-fields {
+  display: grid;
+  grid-template-columns: 8.5rem 1fr;
+  gap: var(--s-2) var(--s-3);
+  margin: var(--s-3) 0 0;
+}
+
+.cmp-card-fields dt {
+  color: var(--p-muted);
+  font-weight: 600;
+}
+
+.cmp-card-fields dd {
+  margin: 0;
+}
+
+html[data-type="software"] main.page-container > section.compare-hero {
+  text-align: center;
+  padding: var(--s-7) var(--s-4) var(--s-5);
+}
+
+.compare-title,
+.page-container h1,
+.page-container h2,
+.page-container h3 {
+  text-transform: none;
+  border-bottom: none;
+  letter-spacing: var(--display-tracking);
+  font-weight: var(--display-weight);
+}
+
+.compare-title {
+  font-size: var(--t-h1);
+  margin-bottom: var(--s-3);
+}
+
+.compare-subtitle {
+  color: var(--p-muted);
+  max-width: 640px;
+  margin: 0 auto var(--s-5);
+}
+
+.guide-section.card {
+  max-width: 900px;
+  margin: var(--s-7) auto 0;
+  line-height: 1.7;
+}
+
+.guide-section h2,
+.guide-section h3 {
+  font-family: var(--font-display);
+  color: var(--p-ink);
+}
+
+.guide-section h2 {
+  font-size: var(--t-h3);
+  margin: 0 0 var(--s-3);
+}
+
+.guide-section h3 {
+  font-size: var(--t-card);
+  margin: var(--s-5) 0 var(--s-2);
+}
+
+.guide-section p,
+.guide-section li,
+.metrics-table td {
+  color: var(--p-muted);
+  font-size: var(--t-small);
+}
+
+.guide-section a {
+  color: var(--p-accent);
+}
+
+.metrics-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: var(--s-4) 0;
+}
+
+.metrics-table th,
+.metrics-table td {
+  text-align: left;
+  padding: var(--s-3);
+  border-bottom: 1px solid var(--line);
+}
+
+.metrics-table th {
+  color: var(--p-ink);
+  font-family: var(--font-display);
+}
+
+.cmp-distance,
+.cmp-chart {
+  margin-top: var(--s-5);
+}
+
+.cmp-distance-list,
+.cmp-chart-list {
+  list-style: none;
+  margin: var(--s-4) 0 0;
+  padding: 0;
+  display: grid;
+  gap: var(--s-3);
+}
+
+.cmp-distance-pair {
+  display: grid;
+  gap: var(--s-2);
+  padding-bottom: var(--s-3);
+  border-bottom: 1px solid var(--line);
+}
+
+.cmp-distance-names,
+.cmp-chart-name {
+  color: var(--p-ink);
+  font-family: var(--font-display);
+}
+
+.cmp-distance-values,
+.cmp-chart-label {
+  color: var(--p-accent);
+  font-family: var(--font-mono);
+}
+
+.cmp-distance-caveat,
+.cmp-chart-empty {
+  margin: 0;
+  color: var(--p-muted);
+  font-size: var(--t-small);
+}
+
+.cmp-chart-head {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s-3);
+  margin-bottom: var(--s-2);
+}
+
+.cmp-chart-track {
+  position: relative;
+  min-height: 1.25rem;
+}
+
+.cmp-chart-svg {
+  display: block;
+  width: 100%;
+  height: 12px;
+}
+
+.cmp-chart-track-fill {
+  fill: color-mix(in oklab, var(--p-surface) 70%, var(--p-muted));
+}
+
+.cmp-chart-bar--integer,
+.cmp-chart-bar--year {
+  fill: var(--p-accent);
+}
+
+.cmp-chart-bar--range {
+  fill: color-mix(in oklab, var(--p-accent) 55%, var(--p-surface));
+}
+
+.cmp-chart-track--empty .cmp-chart-empty {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+}
+
+.cmp-badge--text {
+  color: var(--p-ink);
+}
+
+@media (max-width: 720px) {
+  .cmp-table-wrap {
+    display: none;
+  }
+
+  .cmp-cards {
+    display: grid;
+  }
+
+  .cmp-card-fields {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .site-header nav {
+    width: 100%;
+  }
+}
+
+@media (max-width: 390px) {
+  html[data-type="software"] main.page-container > section.compare-hero {
+    padding: var(--s-5) var(--s-3) var(--s-4);
+  }
+
+  .guide-section.card {
+    padding: var(--s-4);
+  }
+}
