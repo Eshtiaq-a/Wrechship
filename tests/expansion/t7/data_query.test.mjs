@@ -446,6 +446,9 @@ describe("T7 quiz helpers", () => {
   test("known fields stay honest", () => {
     assert.equal(query.knownYear({ year: 1912 }), 1912, "known year");
     assert.equal(query.knownYear({ year: null }), null, "unknown year stays null");
+    assert.equal(query.knownYear({ year: 830, yearApprox: true }), null, "approximate year excluded");
+    assert.equal(query.knownYear({ year: null, yearFrom: 1500, yearTo: 1525 }), null, "range year excluded");
+    assert.equal(query.knownYear({ year: -1200 }), -1200, "BCE year stays exact");
     assert.equal(query.knownIntegerDeaths({ deaths: 0 }), 0, "recorded zero kept");
     assert.equal(query.knownIntegerDeaths({ deaths: null }), null, "unknown deaths");
     assert.equal(

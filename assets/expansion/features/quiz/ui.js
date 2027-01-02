@@ -287,12 +287,16 @@ export function mountQuiz(root, payload) {
       "aria-labelledby": "quiz-prompt",
     });
     question.choices.forEach((choice, idx) => {
+      const label =
+        question.type === "year" && typeof choice === "number"
+          ? (choice < 0 ? `${Math.abs(choice)} BCE` : String(choice))
+          : String(choice);
       const btn = el("button", {
         type: "button",
         class: reducedMotion() ? "quiz-choice" : "quiz-choice is-enter",
         "data-choice-index": String(idx),
         "data-choice-value": String(choice),
-      }, [el("kbd", { text: String(idx + 1) }), el("span", { text: String(choice) })]);
+      }, [el("kbd", { text: String(idx + 1) }), el("span", { text: label })]);
       btn.addEventListener("click", () => choose(idx));
       choices.appendChild(btn);
     });

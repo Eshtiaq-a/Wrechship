@@ -16,6 +16,7 @@ import {
   normalizeIndex as expandSharedIndex,
   rowsOf,
 } from "../../data.js";
+import { formatYear } from "../../format.js";
 
 export const QUIZ_LENGTH = 10;
 
@@ -185,6 +186,18 @@ function pick(list, rand) {
 
 export function knownYear(row) {
   if (!row) return null;
+  if (row.yearApprox === true || row.yearApprox === 1) return null;
+  const from = row.yearFrom;
+  const to = row.yearTo;
+  if (
+    typeof from === "number" &&
+    typeof to === "number" &&
+    Number.isFinite(from) &&
+    Number.isFinite(to) &&
+    from !== to
+  ) {
+    return null;
+  }
   const year = row.year;
   if (typeof year === "number" && Number.isFinite(year)) return year;
   if (typeof year === "string" && /^-?\d+$/.test(year.trim())) {
@@ -338,7 +351,7 @@ function yearQuestion(row, pool, rand) {
       prompt: `In which year did ${row.name} sink?`,
       choices: [year, ...wrong],
       answer: year,
-      explanation: `The catalogue year for ${row.name} is ${year}${dateBit}. Undated records are not used.`,
+      explanation: `The catalogue year for ${row.name} is ${formatYear(year)}${dateBit}. Undated, approximate, and range years are not used.`,
       facts: [{ field: "year", value: year, slug: row.slug }],
       links: [wreckLink(row.slug)],
     },
@@ -465,7 +478,7 @@ function sankFirstQuestion(pool, rand) {
   const ordered = picked
     .slice()
     .sort((a, b) => knownYear(a) - knownYear(b))
-    .map((row) => `${row.name} (${knownYear(row)})`)
+    .map((row) => `${row.name} (${formatYear(knownYear(row))})`)
     .join(", ");
   return finishQuestion(
     {
